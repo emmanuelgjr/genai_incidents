@@ -155,6 +155,16 @@ Drafter told to close finding 3: add the missing CHANGELOG [Unreleased] entries 
   - self-firing assertions for mutants a, b and c;
   - a corrected docstring.
   The gate re-runs only the three mutants as external edits.
+- **The D176 specialist went idle about 19 h after the D177 ruling** (its worktree held a complete uncommitted edit). **Stopped (TaskStop)**, per the agreement-3 replace heuristic.
+  - The foreman inspected the edit: it implements D177 exactly.
+  - The foreman ran the notice tests (20 passed) and drift (clean), then committed it on the specialist's behalf as **`e0bce816`** (pushed, verified).
+  - Gate-d176 re-running only the 3 mutants as external edits.
+
+**Refresh PR #118 opened** 2026-11-29 13:27Z (head d615ed9c, base 14514c5b; only board commits since).
+- Checks: dispatched Validate and a11y on d615ed9c both SUCCESS; CodeQL passed; labels data-refresh and automated; **no needs-ruling, corpus flips 0** (D156(a) live).
+- **The D120 report is larger than D155's offline prediction:** 9 new AIID rows; 163 AIID rows changed (attack_vector 153, owasp_asi 154, mitre_atlas 111, owasp_llm 111, severity 47 High→Medium). D155 predicted 34 offline, plus 124 description-decided and 7 non-derivable rows for the refresh to settle (≈165), so this is plausible. But an aggregate match is not proof (agreement 6d).
+- **Dispatched label-scientist `review-pr118`** for a per-entity review: its own diff, per-row D155 attribution with an UNEXPLAINED list, the 34 predicted rows, a severity sample, the new rows, the non-AIID files, and the corpus-flip confirmation.
+- **The merge is the user's call (D112).** It interacts with the cut: merging adds 9 rows, so the notes figures would be re-derived.
 
 ---
 #### (history) D172 dispatch
