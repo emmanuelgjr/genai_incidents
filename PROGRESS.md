@@ -214,7 +214,7 @@ The notes drafter is told to re-derive every figure against the new main.
 - the NOTICE-DATA digest is f9671972…;
 - the stale "Pages lags" sentence is replaced with dated measurements;
 - suite 1741p.
-**Gate-notes re-gating on cdde9247**, re-deriving every figure, including #118, itself.
+**Gate-notes re-gating on `555ec43e`**, the true head: one more commit after cdde9247, which rewrites the Pages passage (+6/−9). The foreman first briefed cdde9247 and corrected it. The gate re-derives every figure, including #118, itself.
 
 ---
 #### (history) D172 dispatch
