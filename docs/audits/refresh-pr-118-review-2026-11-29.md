@@ -485,3 +485,7 @@ for n in sys.argv[2:]:
     print(f'AIID-{n}: desc_len={len(desc)} whole-word={W.findall(desc)} rce-substring-words={sub}')
     print('   ',desc[:230].replace('\n',' '))
 ```
+
+## Addendum (same day): staleness against the moved `main`
+
+`main` advanced 8 commits past the PR base while this review ran: `14514c5b..9c1b8961`, the D176/D177 notice-test work and board entries. Two files overlap with the PR: `README.md` and `docs/DATASHEET.md`. `git merge-tree --write-tree origin/main d615ed9c` is clean (rc 0). The merged tree differs from `origin/main` in exactly the PR's 35 files, with the same +29,536/-24,059 shortstat as `14514c5b..d615ed9c`, so a merge would not revert the newer `main` work. In `README.md`, the merged-tree diff is only the `stats:` tokens. **A7:** following the PR body's own guidance, confirm that the dispatched "Validate dataset" and integrity runs are green against the merge result before merging. The alternative is to re-run the workflow. That would re-fetch upstream and may change the row set this review certified.
