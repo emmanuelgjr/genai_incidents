@@ -89,6 +89,35 @@ Drafter told to close finding 3: add the missing CHANGELOG [Unreleased] entries 
 - D174 HF republish: folded into the v2.14.0 release publish, or a manual dispatch if the cut slips;
 - merge main into release/v2.14.0-notes to finalise the D172 sections.
 
+**Update, post-merge.**
+- **CI on f849ec54:** all green. Validate 46207623543, Pages 46207623489 and a11y 46207623532 succeeded, and CodeQL succeeded.
+- **[R] Live Pages check:** /NOTICE-DATA, /data/NOTICE-DATA, /taxii2/NOTICE-DATA and /misp/NOTICE-DATA all return 200 with sha256 762a4880… (= the committed blob). /LICENSE-DATA returns 9ba9550a… (= blob) and /LICENSES/Apache-2.0.txt returns 074e6e32…. **Pages is now compliant.**
+- **Confirmed:** the extensionless files are served as `application/octet-stream`, so the footer link downloads rather than displays. This is an advisory for the notes.
+
+**Notes:** `235ccdd8` adds the D175 header and the CHANGELOG [Unreleased] catch-up (D155, O1, D166, D169, 11 Dependabot merges, refresh PRs #103/#110, and the six-flip known issue). The drafter now finalises the D172 sections.
+
+**Update:**
+- **Notes finalised at `599c41a1`.** Main is merged in. 0 PENDING D172 markers remain; the only PLACEHOLDERs left are the release date and the step-8b DOI. The diff from main is CHANGELOG (+29) and the notes (+650). **Gate-notes dispatched** (step-1 gate: full re-derivation and claim spot-checks).
+- **D176 pushed `74202ce7`** (SOURCE_LICENSES 1 line; test_notice_distribution +109/−15). **Gate-d176 dispatched** to run the mutations itself.
+- **Gate-d176 BOUNCE #1 on 74202ce7.** One defect: "the three" is a hardcoded constant (AIM_GROUP = 3) and is never parsed from the text. The mutant changing NOTICE-DATA "one of the three" to "one of the four" PASSES (19 passed). That is agreement 6, form (a).
+  - **Everything else passes:**
+    - mutants M11, M11b, "ships with every copy", M12, dropping AIM, twelve/thirteen at 3 sites, "other eleven" and the pages copy-line all FAIL, as they should;
+    - the §2.3 claim holds by two routes: 4,956/4,956 ghsa-tagged rows carry the link, and 2,061/2,062 description-matched rows do (INC-02355 is AVID-built); all 106 GHSA-only rows carry the id; no CVE-backed GHSA record contributed its id;
+    - full suite 1740p/1s/1x.
+  - **Advisories:** lowercase the BANNED_PHRASES literal; §2.3 should say "built from the GitHub Advisory Database".
+  - Redispatched.
+- **Gate-notes BOUNCE #1 on 599c41a1.** Every data figure re-derives exactly: 15990/29/12/16031; +365/−0; 2,007/339; flips; per-merge figures; exports 65,647 / 31 / 102,730. The D172 digests are blob-identical across 10 copy sites; the Verification blocks printed their expected outputs; full suite 1739p. Defects:
+  1. **CHANGELOG:24 has two literal 0x08 bytes** (escape collapse in the D155 regex).
+  2. **"The dataset licence is unchanged" is false.** D96/D99 made the LLM files CC-BY-SA AND CC-BY; D133 added owasp_dsgai; D101 made ingest/ LicenseRef-upstream-terms; CITATION went from 1 exception to 5.
+  3. **REVISIONS** is new in this release, not "rows 3–4".
+  4. **The step-5 list misses the D96 "next release" lines** (README:426, TAXONOMIES:22, NOTICE-DATA:282, dep5:186). Re-tensing NOTICE-DATA changes the digest the notes publish.
+  5. Step-5 item 5 is false (the CHANGELOG entries were already added).
+  6. The #103/#110 "merged" dates are the run dates (the merges were 11-10 and 11-24).
+
+  **Advisories:** Pages already serves the notices; the ATLAS 1,744 vs 1,740 explanation; 35 rows without `updated`; Medium is the pipeline default; 44 uses lines; stamp deltas; the `__init__.py:183` docstring says atlas 2026.09; CORRECTIONS:76 is a dated record.
+
+  **Foreman routing:** the D96 re-tense of the live surfaces (incl. NOTICE-DATA and dep5) plus the __init__ docstring were **added to D176**, so they land BEFORE the notes are finalised. The notes then re-measure the digests after D176 merges. The notes drafter is fixing 1, 2, 3, 5, 6 and the advisories now.
+
 ---
 #### (history) D172 dispatch
 
