@@ -132,6 +132,23 @@ Drafter told to close finding 3: add the missing CHANGELOG [Unreleased] entries 
   - a new live-surfaces test.
   - Specialist reports 1741p. [R] NOTICE-DATA blob sha256 f9671972… and dep5 e76c6198…; 0 control bytes; no remaining live "next release" except the kept dated ruling label.
   - **Gate-d176 re-gating on 6035db23.**
+- **Gate-d176 BOUNCE #2 on 6035db23, so this ESCALATES to the user.** One defect: the new live-surfaces test bans only the six old sentences word for word, not the bare claim.
+  - **Mutants that SURVIVED (20 passed):**
+    - (a) README gains "The rewrite will land in the next release.";
+    - (b) dep5 gains "it is to be rewritten in the next release.";
+    - (c) SOURCE_LICENSES L639 reverted to "rewrite owed next release". SOURCE_LICENSES is not checked at all.
+  - The test's docstring overstates what it checks.
+  - **Everything else PASSES:**
+    - three→four, the dep5 variant and the name swap all FAIL when made as external edits;
+    - M11, M12 and twelve FAIL;
+    - the re-tense wording is true (D175), names no future version, and leaves dated records untouched;
+    - §2.3 matches NOTICE-DATA's term;
+    - the docstring atlas is 2026.10;
+    - drift clean; the diff is in scope; the full suite is pending.
+  - **Gate's proposed fix:**
+    - ban the bare phrase "next release" in README, TAXONOMIES, DATASHEET, NOTICE-DATA and dep5 (none has a legitimate use);
+    - add SOURCE_LICENSES with a narrower rule (allow only the exact dated D96 ruling string, or check only the §3.7 clause and the L639 row);
+    - add a self-firing assertion.
 
 ---
 #### (history) D172 dispatch
