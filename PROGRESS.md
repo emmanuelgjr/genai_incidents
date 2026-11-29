@@ -14,6 +14,50 @@ The foreman's premise check is `docs/audits/v2.13.0-premise-check-2026-10-06.md`
 - **⚖ D53, USER RULING 2026-10-09 (item 7 bounce #2): "Fix + full re-gate".** The user chose this over the foreman's recommended "apply verbatim + string check". The specialist fixes R3 and re-reads the whole memo for other occurrence-as-row uses and false corrections-note claims. A **fresh** red-reviewer then gates the whole memo.
 - **Item 6:** bounce #1 fixes are at `3e8ed477` (pushed). They cover the `status` field + retirement cost, the 0 / 1,382 split with B1 redefined as an overlay strip, and the browse/CSV channel plus a new **option C** (re-ingest, presented and not recommended). Because of item 7's false corrections note, the re-gate is a full pass that checks the note's claims against the body, not only the diff.
 
+### 🧭 2026-11-27 — USER GOAL: "finish this release" → cut **v2.14.0**
+
+**Scope:** everything on main since v2.13.0 (78 non-board merges), plus D172 once it is gated and merged.
+
+**Plan (VERSIONING.md):**
+1. **Step 1:** draft the notes and gate them before any bump.
+2. **Step 2:** bump the five version strings, as listed in VERSIONING step 2, including the ingest request-header version literal and its two quotes in INGESTION_CONDUCT.md. Promote CHANGELOG [Unreleased].
+3. **Step 3:** build → commit → mark_release → rebuild, with the field-level no-row-change check.
+4. **Step 4:** the drift check.
+5. **Step 5:** the prose sweep, including methods.md:116 and the README Latest-release paragraph trap. a11y must be green.
+6. **Pre-publish gate**, then **step 6:** tag the merge commit.
+7. **Step 7:** publish the Release, then byte-verify the body.
+8. **Step 8:** the Zenodo DOI, then the step-8b notes re-sync.
+9. **Step 9:** registries (PyPI, HF `genai-incidents`, release assets with `sha256sum -c`, Pages STIX/TAXII).
+
+**D174 republish:** the release's huggingface.yml run republishes HF with the notices. If the cut slips, the foreman dispatches it manually after D172 merges, as ruled.
+
+**Step 1 dispatched in parallel with D172:** distribution-engineer is drafting docs/releases/v2.14.0.md on `release/v2.14.0-notes` (worktree gi-wt-notes). The D172 section is marked PENDING until D172 merges. The count identity must include unverified_count, and the drafter must list the carried "next release" items.
+
+**Update: step-1 draft `24e44493` on release/v2.14.0-notes (pushed, verified; notes file only).**
+- **Figures re-derived** against the tree and the v2.13.0 tag:
+  - 15,990 / 29 / 12 / 16,031, and the identity including unverified holds;
+  - landmark 2,080;
+  - +365 / −0 rows; 2,007 existing rows changed;
+  - additions: AIID 174 (113 + 37 + 24), AIAAIC 5, HIAI 186;
+  - 1,740 ATLAS re-maps against the tag (the CHANGELOG's 1,744 was measured at merge);
+  - STIX 65,647 objects; MISP 31 events.
+- **Checks:** drift clean; OWASP naming guard 120 passed; full suite 1721p.
+- **Findings:**
+  1. **Six AIID rows flipped ai-harm→security at the D114 lift** (the rce substring bug; INC-01371/04094/04801/07170/08167/08169). This is undisclosed in the CHANGELOG; D155 fixes it at the next AIID refresh.
+  2. All 174 new AIID rows are `security`.
+  3. **The CHANGELOG [Unreleased] is missing** D155, O1, D166, refresh PRs #103/#110 and the Dependabot merges.
+  4. dep5 "eleven" (fixed by D172).
+  5. validate.py's "fails from 2.14.0" precision tripwire is neutralised by D76.
+- **Carried items:**
+  - D96/D99 OWASP rewrite NOT done; disclosed; DATASHEET:186 and SOURCE_LICENSES ~463/639 re-tense at step 5;
+  - methods.md:116 → 2026.10 at step 5;
+  - reuse-lint re-run;
+  - D130-3 batches 2–4 (94 rows) not in this release.
+
+**D175 USER RULINGS (2026-11-27):** version **v2.14.0** (minor; "Recommended"); D96/D99 **ship and disclose** ("Recommended").
+
+Drafter told to close finding 3: add the missing CHANGELOG [Unreleased] entries and the six-flip line now, on the notes branch, with no promotion. Then merge main in after D172 merges, and then the notes gate runs.
+
 ### 🔄 2026-11-26 — D172 IN PROGRESS: ship licence notices in every copy and correct the notice texts (distribution-engineer)
 
 This implements D171 R1/R2/R3/R4/R7/R8/R9/R10 from the D169 audit. Branch `d172-notice-compliance`, worktree gi-wt-d172, base `1a4158e8`. The brief requires:
@@ -73,6 +117,16 @@ Gate-d172 dispatched, covering:
 3. **Republish: "Republish HF now".** After D172 merges and main is green, the foreman manually dispatches huggingface.yml so the live HF dataset carries the notices. Release assets wait for the next release. The notice text must stay true before the republish (A1 clause, scoped to "from this change on").
 
 Redispatched to the specialist with defects 1–5 under these rulings, plus the eol=lf and card-consistency advisories.
+
+**Update: bounce-1 fix `3c7807e2`, on 5ec4e580; pushed and verified.**
+- **D1:** the A1 ending is restored, scoped to "copies built … from this change on". There is no republish claim, and a new test guards it.
+- **D2:** GHSA attribution via the reference link; the id is claimed for GHSA-only rows only; the 200-char cut and title rewrites are added.
+- **D3:** both NVD title forms.
+- **D4: CORRECTIONS full history.** The specialist inspected all 15 PyPI releases: **2.0.0–2.8.0** carry LICENSE and LICENSE-DATA only; **2.9.0–2.13.0** also carry NOTICE-DATA; none carries the Apache text. Zenodo 2.9.0–2.12.0 is named as uninspected.
+- **D5:** "thirteen", with NVD separate, "nine of the other ten", and an arithmetic test.
+- **Advisories:** eol=lf in .gitattributes; HF card consistency; the wiring test tightened.
+- **Results:** pytest 1739p/1s/1x; drift clean; no data change.
+Gate-d172 re-gating, including verifying 2.9.0/2.10.0 and sampling release assets.
 ### ✅ 2026-11-26 — D169 DONE: licensing review merged to main (gate-d169 string-check PASS on `b9a02898` after bounce #2; user ruling D170). Awaiting USER RULINGS on §8F
 
 **Final gate (string-check under D170): PASS, no defects.**
