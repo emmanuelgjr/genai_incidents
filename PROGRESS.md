@@ -33,6 +33,31 @@ The foreman's premise check is `docs/audits/v2.13.0-premise-check-2026-10-06.md`
 
 **Step 1 dispatched in parallel with D172:** distribution-engineer is drafting docs/releases/v2.14.0.md on `release/v2.14.0-notes` (worktree gi-wt-notes). The D172 section is marked PENDING until D172 merges. The count identity must include unverified_count, and the drafter must list the carried "next release" items.
 
+**Update: step-1 draft `24e44493` on release/v2.14.0-notes (pushed, verified; notes file only).**
+- **Figures re-derived** against the tree and the v2.13.0 tag:
+  - 15,990 / 29 / 12 / 16,031, and the identity including unverified holds;
+  - landmark 2,080;
+  - +365 / −0 rows; 2,007 existing rows changed;
+  - additions: AIID 174 (113 + 37 + 24), AIAAIC 5, HIAI 186;
+  - 1,740 ATLAS re-maps against the tag (the CHANGELOG's 1,744 was measured at merge);
+  - STIX 65,647 objects; MISP 31 events.
+- **Checks:** drift clean; OWASP naming guard 120 passed; full suite 1721p.
+- **Findings:**
+  1. **Six AIID rows flipped ai-harm→security at the D114 lift** (the rce substring bug; INC-01371/04094/04801/07170/08167/08169). This is undisclosed in the CHANGELOG; D155 fixes it at the next AIID refresh.
+  2. All 174 new AIID rows are `security`.
+  3. **The CHANGELOG [Unreleased] is missing** D155, O1, D166, refresh PRs #103/#110 and the Dependabot merges.
+  4. dep5 "eleven" (fixed by D172).
+  5. validate.py's "fails from 2.14.0" precision tripwire is neutralised by D76.
+- **Carried items:**
+  - D96/D99 OWASP rewrite NOT done; disclosed; DATASHEET:186 and SOURCE_LICENSES ~463/639 re-tense at step 5;
+  - methods.md:116 → 2026.10 at step 5;
+  - reuse-lint re-run;
+  - D130-3 batches 2–4 (94 rows) not in this release.
+
+**D175 USER RULINGS (2026-11-27):** version **v2.14.0** (minor; "Recommended"); D96/D99 **ship and disclose** ("Recommended").
+
+Drafter told to close finding 3: add the missing CHANGELOG [Unreleased] entries and the six-flip line now, on the notes branch, with no promotion. Then merge main in after D172 merges, and then the notes gate runs.
+
 ### 🔄 2026-11-26 — D172 IN PROGRESS: ship licence notices in every copy and correct the notice texts (distribution-engineer)
 
 This implements D171 R1/R2/R3/R4/R7/R8/R9/R10 from the D169 audit. Branch `d172-notice-compliance`, worktree gi-wt-d172, base `1a4158e8`. The brief requires:
