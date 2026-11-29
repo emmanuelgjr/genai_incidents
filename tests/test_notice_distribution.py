@@ -11,6 +11,7 @@ copy step, a missing source, an altered copy.
 from __future__ import annotations
 
 import json
+import re
 import subprocess
 import sys
 import zipfile
@@ -171,11 +172,32 @@ def test_pages_root_notices_come_from_the_cli_step_the_workflow_runs(tmp_path):
     assert subprocess.run(v, capture_output=True).returncode == 1
 
 
+def _live_lines(text: str) -> list[str]:
+    out = []
+    for l in text.splitlines():
+        l = l.strip()
+        if l and not l.startswith("#"):
+            out.append(l[len("run: "):] if l.startswith("run: ") else l)
+    return out
+
+
+PAGES_REQUIRED = ("python scripts/export_integrity.py notices --out docs",
+                  "python scripts/export_integrity.py verify-notices --out _site",
+                  'python scripts/export_integrity.py verify-notices --out "_site/$d"')
+
+
+def _missing_live(text: str) -> list[str]:
+    live = _live_lines(text)
+    return [r for r in PAGES_REQUIRED if r not in live]
+
+
 def test_pages_workflow_copies_and_verifies_the_notices_and_footers_link_relatively():
     wf = (ROOT / ".github" / "workflows" / "pages.yml").read_text(encoding="utf-8")
-    assert "export_integrity.py notices --out docs" in wf
-    assert "verify-notices --out _site" + chr(10) in wf   # the root check, not just the loop's "_site/$d"
-    assert 'verify-notices --out "_site/$d"' in wf
+    assert _missing_live(wf) == []
+    # prove it fires: comment out each required line / delete it
+    for r in PAGES_REQUIRED:
+        assert _missing_live(wf.replace(r, "# " + r)) == [r], r
+        assert _missing_live(wf.replace(r, "")) == [r], r
     rel = (ROOT / ".github" / "workflows" / "release-assets.yml").read_text(encoding="utf-8")
     assert "verify-notices --out dist/release --flat" in rel
     index = (ROOT / "docs" / "index.html").read_text(encoding="utf-8")
@@ -213,19 +235,91 @@ def _flat(path: str) -> str:
     return " ".join((ROOT / path).read_text(encoding="utf-8").split())
 
 
+BANNED_PHRASES = ("ships with every copy", "distributed from this project's own channels",
+                  "the Zenodo record, the Hugging Face")   # compared lowercased on both sides
+REQUIRED_PHRASES = ("the notice duty is met only for copies that carry the notices", "from this change on include")
+
+
+def _published_claim_errors(text: str) -> list[str]:
+    t = " ".join(text.split()).lower()
+    errs = [f"missing: {r}" for r in REQUIRED_PHRASES if r.lower() not in t]
+    errs += [f"banned: {b}" for b in BANNED_PHRASES if b.lower() in t]
+    return errs
+
+
 @pytest.mark.parametrize("path", ["NOTICE-DATA", ".reuse/dep5"])
 def test_notice_text_makes_no_claim_about_already_published_copies(path):
-    t = _flat(path).lower()
-    assert "the notice duty is met only for copies that carry the notices" in t
-    assert "from this change on include" in t
-    for bad in ("ships with every copy", "distributed from this project's own channels", "the Zenodo record, the Hugging Face"):
-        assert bad not in t, bad
+    text = (ROOT / path).read_text(encoding="utf-8")
+    assert _published_claim_errors(text) == []
+    # prove it fires: reinsert each banned phrase (as written, capitalised) into a copy
+    for bad in BANNED_PHRASES:
+        assert _published_claim_errors(text + " " + bad.capitalize()) == [f"banned: {bad}"], bad
+    assert _published_claim_errors(" ".join(text.split()).replace("from this change on include", "x")) != []
+
+
+NUMBERS = {"three": 3, "four": 4, "five": 5, "six": 6, "seven": 7, "eight": 8, "nine": 9, "ten": 10,
+           "eleven": 11, "twelve": 12, "thirteen": 13, "fourteen": 14, "fifteen": 15, "sixteen": 16}
+AIM_GROUP = 3        # AIAAIC, AIID, AIM: the three whose row text is reduced (named in the text)
+
+
+def _count_enumerated_sources(notice: str) -> int:
+    """Count the items of the 'detailed in full below:' enumeration, parsed not
+    string-matched: strip parentheticals, protect the two names that contain
+    'and', split on commas and 'and'."""
+    flat = " ".join(notice.split())
+    m = re.search(r"obligation detailed in full below: (.*?)\(MIT, attribution; facts and links only\)", flat)
+    assert m, "enumeration not found"
+    seg = re.sub(r"\([^)]*\)", "", m.group(1))
+    seg = seg.replace("Risks and Mitigations", "Risks_and_Mitigations").replace("Incidents and Hazards", "Incidents_and_Hazards")
+    items = [x.strip() for x in re.split(r",|\band\b", seg) if x.strip() and x.strip() != "the"]
+    return len(items)
+
+
+def _count_errors(notice: str, dep5: str) -> list[str]:
+    flat = " ".join(notice.split())
+    n = _count_enumerated_sources(notice)
+    errs = []
+    word = re.search(r"As of this writing, (\w+) upstream sources carry an obligation", flat).group(1)
+    if NUMBERS[word] != n:
+        errs.append(f"NOTICE-DATA says {word} but the enumeration has {n} items")
+    for pat in (r"enumeration of the (\w+) above", r"one of the (\w+) sources above"):
+        w = re.search(pat, flat).group(1)
+        if NUMBERS[w] != n:
+            errs.append(f"NOTICE-DATA '{pat}' says {w}, enumeration has {n}")
+    m = re.search(r"For (\w+) of the other (\w+) \(", flat)
+    some, other = NUMBERS[m.group(1)], NUMBERS[m.group(2)]
+    if other != n - AIM_GROUP:
+        errs.append(f"'the other {m.group(2)}' is not {n} minus the three")
+    if some != other - 1:
+        errs.append(f"'{m.group(1)} of the other {m.group(2)}' leaves {other - some} exceptions; the text names one (the round-ups)")
+    d = " ".join(dep5.split())
+    dw = re.search(r"the (\w+) sources NOTICE-DATA names", d).group(1)
+    if NUMBERS[dw] != n:
+        errs.append(f"dep5 says {dw}, enumeration has {n}")
+    m2 = re.search(r"For (\w+) of the other (\w+) named there", d)
+    if (m2.group(1), m2.group(2)) != (m.group(1), m.group(2)):
+        errs.append("dep5 'N of the other M' differs from NOTICE-DATA")
+    return errs
 
 
 def test_source_counts_are_arithmetically_consistent():
-    t = _flat("NOTICE-DATA")
-    assert "thirteen upstream sources carry an obligation" in t
-    assert "one of the thirteen sources above" in t and "For nine of the other ten" in t
-    assert "twelve" not in t.lower().replace("twelve months", "")
-    d = _flat(".reuse/dep5")
-    assert "thirteen sources NOTICE-DATA names" in d and "nine of the other ten" in d
+    notice = (ROOT / "NOTICE-DATA").read_text(encoding="utf-8")
+    dep5 = (ROOT / ".reuse" / "dep5").read_text(encoding="utf-8")
+    assert _count_enumerated_sources(notice) == 13
+    assert _count_errors(notice, dep5) == []
+    assert "twelve" not in " ".join(notice.split()).lower()
+
+
+def test_source_count_check_fires_when_a_source_is_dropped_from_the_list():
+    notice = (ROOT / "NOTICE-DATA").read_text(encoding="utf-8")
+    dep5 = (ROOT / ".reuse" / "dep5").read_text(encoding="utf-8")
+    flat_drop = notice.replace("the GitHub Advisory Database (CC BY 4.0 notice and credit),", "")
+    assert flat_drop != notice
+    assert _count_enumerated_sources(flat_drop) == 12
+    assert any("says thirteen but the enumeration has 12" in e for e in _count_errors(flat_drop, dep5))
+    # adding an item without updating the words fires too
+    added = notice.replace("and the hackingincidents.ai ledger", "the Example Source, and the hackingincidents.ai ledger")
+    assert added != notice and _count_enumerated_sources(added) == 14
+    assert _count_errors(added, dep5)
+    # and dropping one of the three breaks the "other ten" arithmetic
+    assert any("the other" in e for e in _count_errors(notice.replace("For nine of the other ten", "For nine of the other nine"), dep5))
