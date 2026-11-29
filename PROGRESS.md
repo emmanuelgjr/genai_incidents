@@ -99,6 +99,13 @@ Drafter told to close finding 3: add the missing CHANGELOG [Unreleased] entries 
 **Update:**
 - **Notes finalised at `599c41a1`.** Main is merged in. 0 PENDING D172 markers remain; the only PLACEHOLDERs left are the release date and the step-8b DOI. The diff from main is CHANGELOG (+29) and the notes (+650). **Gate-notes dispatched** (step-1 gate: full re-derivation and claim spot-checks).
 - **D176 pushed `74202ce7`** (SOURCE_LICENSES 1 line; test_notice_distribution +109/−15). **Gate-d176 dispatched** to run the mutations itself.
+- **Gate-d176 BOUNCE #1 on 74202ce7.** One defect: "the three" is a hardcoded constant (AIM_GROUP = 3) and is never parsed from the text. The mutant changing NOTICE-DATA "one of the three" to "one of the four" PASSES (19 passed). That is agreement 6, form (a).
+  - **Everything else passes:**
+    - mutants M11, M11b, "ships with every copy", M12, dropping AIM, twelve/thirteen at 3 sites, "other eleven" and the pages copy-line all FAIL, as they should;
+    - the §2.3 claim holds by two routes: 4,956/4,956 ghsa-tagged rows carry the link, and 2,061/2,062 description-matched rows do (INC-02355 is AVID-built); all 106 GHSA-only rows carry the id; no CVE-backed GHSA record contributed its id;
+    - full suite 1740p/1s/1x.
+  - **Advisories:** lowercase the BANNED_PHRASES literal; §2.3 should say "built from the GitHub Advisory Database".
+  - Redispatched.
 
 ---
 #### (history) D172 dispatch
