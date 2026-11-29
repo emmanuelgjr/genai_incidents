@@ -1401,18 +1401,12 @@
     "year": 2015,
     "category": "real-world",
     "description": "AI Incident Database (AIID) entry #54: Predictive Policing Biases of PredPol. Alleged deployer/developer: Oakland Police Department, Predpol. See the linked AIID entry for full narrative, sourcing, and classification.",
-    "attack_vector": "rce",
+    "attack_vector": "other",
     "affected": "Oakland Police Department, Predpol",
-    "severity": "High",
-    "owasp_llm": [
-      "LLM10"
-    ],
-    "owasp_asi": [
-      "ASI05"
-    ],
-    "mitre_atlas": [
-      "AML.T0050"
-    ],
+    "severity": "Medium",
+    "owasp_llm": [],
+    "owasp_asi": [],
+    "mitre_atlas": [],
     "references": [
       {
         "title": "AIID incident #54",
@@ -1693,18 +1687,12 @@
     "year": 2016,
     "category": "real-world",
     "description": "AI Incident Database (AIID) entry #65: Reinforcement Learning Reward Functions in Video Games. Alleged deployer/developer: Openai. See the linked AIID entry for full narrative, sourcing, and classification.",
-    "attack_vector": "rce",
+    "attack_vector": "other",
     "affected": "Openai",
-    "severity": "High",
-    "owasp_llm": [
-      "LLM10"
-    ],
-    "owasp_asi": [
-      "ASI05"
-    ],
-    "mitre_atlas": [
-      "AML.T0050"
-    ],
+    "severity": "Medium",
+    "owasp_llm": [],
+    "owasp_asi": [],
+    "mitre_atlas": [],
     "references": [
       {
         "title": "AIID incident #65",
@@ -1807,18 +1795,12 @@
     "year": 2015,
     "category": "real-world",
     "description": "AI Incident Database (AIID) entry #69: Worker killed by robot in welding accident at car parts factory in India. Alleged deployer/developer: Skh Metals, Unknown. See the linked AIID entry for full narrative, sourcing, and classification.",
-    "attack_vector": "rce",
+    "attack_vector": "other",
     "affected": "Skh Metals, Unknown",
     "severity": "Critical",
-    "owasp_llm": [
-      "LLM10"
-    ],
-    "owasp_asi": [
-      "ASI05"
-    ],
-    "mitre_atlas": [
-      "AML.T0050"
-    ],
+    "owasp_llm": [],
+    "owasp_asi": [],
+    "mitre_atlas": [],
     "references": [
       {
         "title": "AIID incident #69",
@@ -2531,18 +2513,12 @@
     "year": 2021,
     "category": "real-world",
     "description": "AI Incident Database (AIID) entry #98: N.Y.P.D. Robot Dog’s Run Is Cut Short After Fierce Backlash. Alleged deployer/developer: Boston Dynamics, New York City Police Department. See the linked AIID entry for full narrative, sourcing, and classification.",
-    "attack_vector": "rce",
+    "attack_vector": "other",
     "affected": "Boston Dynamics, New York City Police Department",
-    "severity": "High",
-    "owasp_llm": [
-      "LLM10"
-    ],
-    "owasp_asi": [
-      "ASI05"
-    ],
-    "mitre_atlas": [
-      "AML.T0050"
-    ],
+    "severity": "Medium",
+    "owasp_llm": [],
+    "owasp_asi": [],
+    "mitre_atlas": [],
     "references": [
       {
         "title": "AIID incident #98",
@@ -2913,18 +2889,12 @@
     "year": 2012,
     "category": "real-world",
     "description": "AI Incident Database (AIID) entry #112: Police Departments Reported ShotSpotter as Unreliable and Wasteful. Alleged deployer/developer: Chicago Police Department, Fall River Police Department, New York City Police Department, San Antonio Police Department, San Francisco Police Department, Shotspotter, Syracuse Police Department, Troy Police Department. See the linked AIID entry for full narrative, sourcing, and classification.",
-    "attack_vector": "rce",
+    "attack_vector": "other",
     "affected": "Chicago Police Department, Fall River Police Department, New York City Police Department, San Antonio Police Department, San Francisco Police Department, Shotspotter, Syracuse Police Department, Troy Police Department",
-    "severity": "High",
-    "owasp_llm": [
-      "LLM10"
-    ],
-    "owasp_asi": [
-      "ASI05"
-    ],
-    "mitre_atlas": [
-      "AML.T0050"
-    ],
+    "severity": "Medium",
+    "owasp_llm": [],
+    "owasp_asi": [],
+    "mitre_atlas": [],
     "references": [
       {
         "title": "AIID incident #112",
@@ -3049,18 +3019,12 @@
     "year": 2020,
     "category": "real-world",
     "description": "AI Incident Database (AIID) entry #117: TikTok's \"Suggested Accounts\" Algorithm Allegedly Reinforced Racial Bias through Feedback Loops. Alleged deployer/developer: Tiktok. See the linked AIID entry for full narrative, sourcing, and classification.",
-    "attack_vector": "rce",
+    "attack_vector": "other",
     "affected": "Tiktok",
-    "severity": "High",
-    "owasp_llm": [
-      "LLM10"
-    ],
-    "owasp_asi": [
-      "ASI05"
-    ],
-    "mitre_atlas": [
-      "AML.T0050"
-    ],
+    "severity": "Medium",
+    "owasp_llm": [],
+    "owasp_asi": [],
+    "mitre_atlas": [],
     "references": [
       {
         "title": "AIID incident #117",
@@ -3159,18 +3123,12 @@
     "year": 2020,
     "category": "real-world",
     "description": "AI Incident Database (AIID) entry #121: Autonomous Kargu-2 Drone Allegedly Remotely Used to Hunt down Libyan Soldiers. Alleged deployer/developer: Stm, Tripoli Based Government. See the linked AIID entry for full narrative, sourcing, and classification.",
-    "attack_vector": "rce",
+    "attack_vector": "other",
     "affected": "Stm, Tripoli Based Government",
-    "severity": "High",
-    "owasp_llm": [
-      "LLM10"
-    ],
-    "owasp_asi": [
-      "ASI05"
-    ],
-    "mitre_atlas": [
-      "AML.T0050"
-    ],
+    "severity": "Medium",
+    "owasp_llm": [],
+    "owasp_asi": [],
+    "mitre_atlas": [],
     "references": [
       {
         "title": "AIID incident #121",
@@ -3559,18 +3517,12 @@
     "year": 2021,
     "category": "real-world",
     "description": "AI Incident Database (AIID) entry #137: Israeli Tax Authority Reportedly Used an Opaque Automated System to Issue a Fine, Declining to Explain or Disclose the Underlying Calculation. Alleged deployer/developer: Israeli Tax Authority. See the linked AIID entry for full narrative, sourcing, and classification.",
-    "attack_vector": "rce",
+    "attack_vector": "other",
     "affected": "Israeli Tax Authority",
-    "severity": "High",
-    "owasp_llm": [
-      "LLM10"
-    ],
-    "owasp_asi": [
-      "ASI05"
-    ],
-    "mitre_atlas": [
-      "AML.T0050"
-    ],
+    "severity": "Medium",
+    "owasp_llm": [],
+    "owasp_asi": [],
+    "mitre_atlas": [],
     "references": [
       {
         "title": "AIID incident #137",
@@ -3725,18 +3677,12 @@
     "year": 2021,
     "category": "real-world",
     "description": "AI Incident Database (AIID) entry #143: Facebook’s and Twitter's Automated Content Moderation Reportedly Failed to Effectively Enforce Violation Rules for Small Language Groups. Alleged deployer/developer: Facebook, Twitter. See the linked AIID entry for full narrative, sourcing, and classification.",
-    "attack_vector": "rce",
+    "attack_vector": "other",
     "affected": "Facebook, Twitter",
-    "severity": "High",
-    "owasp_llm": [
-      "LLM10"
-    ],
-    "owasp_asi": [
-      "ASI05"
-    ],
-    "mitre_atlas": [
-      "AML.T0050"
-    ],
+    "severity": "Medium",
+    "owasp_llm": [],
+    "owasp_asi": [],
+    "mitre_atlas": [],
     "references": [
       {
         "title": "AIID incident #143",
@@ -4325,18 +4271,12 @@
     "year": 2020,
     "category": "real-world",
     "description": "AI Incident Database (AIID) entry #165: Image Upscaling Algorithm PULSE Allegedly Produced Facial Images with Caucasian Features More Often. Alleged deployer/developer: Duke Researchers. See the linked AIID entry for full narrative, sourcing, and classification.",
-    "attack_vector": "rce",
+    "attack_vector": "other",
     "affected": "Duke Researchers",
-    "severity": "High",
-    "owasp_llm": [
-      "LLM10"
-    ],
-    "owasp_asi": [
-      "ASI05"
-    ],
-    "mitre_atlas": [
-      "AML.T0050"
-    ],
+    "severity": "Medium",
+    "owasp_llm": [],
+    "owasp_asi": [],
+    "mitre_atlas": [],
     "references": [
       {
         "title": "AIID incident #165",
@@ -4999,18 +4939,12 @@
     "year": 2017,
     "category": "real-world",
     "description": "AI Incident Database (AIID) entry #190: ByteDance Allegedly Trained \"For You\" Algorithm Using Content Scraped without Consent from Other Social Platforms. Alleged deployer/developer: Bytedance. See the linked AIID entry for full narrative, sourcing, and classification.",
-    "attack_vector": "rce",
+    "attack_vector": "other",
     "affected": "Bytedance",
-    "severity": "High",
-    "owasp_llm": [
-      "LLM10"
-    ],
-    "owasp_asi": [
-      "ASI05"
-    ],
-    "mitre_atlas": [
-      "AML.T0050"
-    ],
+    "severity": "Medium",
+    "owasp_llm": [],
+    "owasp_asi": [],
+    "mitre_atlas": [],
     "references": [
       {
         "title": "AIID incident #190",
@@ -5223,20 +5157,17 @@
     "year": 2022,
     "category": "real-world",
     "description": "AI Incident Database (AIID) entry #198: Deepfake Video of Ukrainian President Yielding to Russia Posted on Ukrainian Websites and Social Media. Alleged deployer/developer: Hackers, Unknown. See the linked AIID entry for full narrative, sourcing, and classification.",
-    "attack_vector": "rce",
+    "attack_vector": "other",
     "affected": "Hackers, Unknown",
-    "severity": "High",
+    "severity": "Medium",
     "owasp_llm": [
-      "LLM07",
-      "LLM10"
+      "LLM07"
     ],
     "owasp_asi": [
-      "ASI05",
       "ASI09"
     ],
     "mitre_atlas": [
-      "AML.T0048",
-      "AML.T0050"
+      "AML.T0048"
     ],
     "references": [
       {
@@ -5408,18 +5339,12 @@
     "year": 2022,
     "category": "real-world",
     "description": "AI Incident Database (AIID) entry #204: A Chinese Tech Worker at Zhihu Fired Allegedly via a Resignation Risk Prediction Algorithm. Alleged deployer/developer: Sangfor Technologies, Zhihu. See the linked AIID entry for full narrative, sourcing, and classification.",
-    "attack_vector": "rce",
+    "attack_vector": "other",
     "affected": "Sangfor Technologies, Zhihu",
-    "severity": "High",
-    "owasp_llm": [
-      "LLM10"
-    ],
-    "owasp_asi": [
-      "ASI05"
-    ],
-    "mitre_atlas": [
-      "AML.T0050"
-    ],
+    "severity": "Medium",
+    "owasp_llm": [],
+    "owasp_asi": [],
+    "mitre_atlas": [],
     "references": [
       {
         "title": "AIID incident #204",
@@ -6366,20 +6291,16 @@
     "year": 2021,
     "category": "real-world",
     "description": "AI Incident Database (AIID) entry #240: GitHub Copilot, Copyright Infringement and Open Source Licensing. Alleged deployer/developer: Github, Programmers. See the linked AIID entry for full narrative, sourcing, and classification.",
-    "attack_vector": "rce",
+    "attack_vector": "other",
     "affected": "Github, Programmers",
-    "severity": "High",
+    "severity": "Medium",
     "owasp_llm": [
-      "LLM03",
-      "LLM10"
+      "LLM03"
     ],
     "owasp_asi": [
-      "ASI01",
-      "ASI05"
+      "ASI01"
     ],
-    "mitre_atlas": [
-      "AML.T0050"
-    ],
+    "mitre_atlas": [],
     "references": [
       {
         "title": "AIID incident #240",
@@ -6556,18 +6477,12 @@
     "year": 2018,
     "category": "real-world",
     "description": "AI Incident Database (AIID) entry #248: Reported Automated License Plate Reader Alert on Previously Stolen Rental Car Leads to Alleged Wrongful Detainment in California. Alleged deployer/developer: Contra Costa County Sheriff, Vigilant Solutions. See the linked AIID entry for full narrative, sourcing, and classification.",
-    "attack_vector": "rce",
+    "attack_vector": "other",
     "affected": "Contra Costa County Sheriff, Vigilant Solutions",
     "severity": "High",
-    "owasp_llm": [
-      "LLM10"
-    ],
-    "owasp_asi": [
-      "ASI05"
-    ],
-    "mitre_atlas": [
-      "AML.T0050"
-    ],
+    "owasp_llm": [],
+    "owasp_asi": [],
+    "mitre_atlas": [],
     "references": [
       {
         "title": "AIID incident #248",
@@ -6876,18 +6791,12 @@
     "year": 2014,
     "category": "real-world",
     "description": "AI Incident Database (AIID) entry #260: US DHS’s Opaque Vetting Software Allegedly Relied on Poor-Quality Data and Discriminated against Immigrants. Alleged deployer/developer: Us Citizenship And Immigration Services, Us Department Of Homeland Security. See the linked AIID entry for full narrative, sourcing, and classification.",
-    "attack_vector": "rce",
+    "attack_vector": "other",
     "affected": "Us Citizenship And Immigration Services, Us Department Of Homeland Security",
-    "severity": "High",
-    "owasp_llm": [
-      "LLM10"
-    ],
-    "owasp_asi": [
-      "ASI05"
-    ],
-    "mitre_atlas": [
-      "AML.T0050"
-    ],
+    "severity": "Medium",
+    "owasp_llm": [],
+    "owasp_asi": [],
+    "mitre_atlas": [],
     "references": [
       {
         "title": "AIID incident #260",
@@ -6934,18 +6843,12 @@
     "year": 2022,
     "category": "real-world",
     "description": "AI Incident Database (AIID) entry #262: DALL-E Mini Reportedly Reinforced or Exacerbated Societal Biases in Its Outputs as Gender and Racial Stereotypes. Alleged deployer/developer: Boris Dayma, Khalid Saifullah, Luke Melas, Pedro Cuenca, Phuc Le Khac, Ritobrata Ghosh, Suraj Patil, Tanishq Abraham. See the linked AIID entry for full narrative, sourcing, and classification.",
-    "attack_vector": "rce",
+    "attack_vector": "other",
     "affected": "Boris Dayma, Khalid Saifullah, Luke Melas, Pedro Cuenca, Phuc Le Khac, Ritobrata Ghosh, Suraj Patil, Tanishq Abraham",
-    "severity": "High",
-    "owasp_llm": [
-      "LLM10"
-    ],
-    "owasp_asi": [
-      "ASI05"
-    ],
-    "mitre_atlas": [
-      "AML.T0050"
-    ],
+    "severity": "Medium",
+    "owasp_llm": [],
+    "owasp_asi": [],
+    "mitre_atlas": [],
     "references": [
       {
         "title": "AIID incident #262",
@@ -7236,18 +7139,12 @@
     "year": 2003,
     "category": "real-world",
     "description": "AI Incident Database (AIID) entry #274: Virginia Courts’ Algorithmic Recidivism Risk Assessment Failed to Lower Incarceration Rates. Alleged deployer/developer: Virginia Courts, Virginia Department Of Criminal Justice Services. See the linked AIID entry for full narrative, sourcing, and classification.",
-    "attack_vector": "rce",
+    "attack_vector": "other",
     "affected": "Virginia Courts, Virginia Department Of Criminal Justice Services",
-    "severity": "High",
-    "owasp_llm": [
-      "LLM10"
-    ],
-    "owasp_asi": [
-      "ASI05"
-    ],
-    "mitre_atlas": [
-      "AML.T0050"
-    ],
+    "severity": "Medium",
+    "owasp_llm": [],
+    "owasp_asi": [],
+    "mitre_atlas": [],
     "references": [
       {
         "title": "AIID incident #274",
@@ -8318,20 +8215,17 @@
     "year": 2022,
     "category": "real-world",
     "description": "AI Incident Database (AIID) entry #314: Stable Diffusion Abused by 4chan Users to Deepfake Celebrity Porn. Alleged deployer/developer: Compvis Lmu, Eleutherai, Laion, Runway, Stability Ai. See the linked AIID entry for full narrative, sourcing, and classification.",
-    "attack_vector": "rce",
+    "attack_vector": "other",
     "affected": "Compvis Lmu, Eleutherai, Laion, Runway, Stability Ai",
     "severity": "High",
     "owasp_llm": [
-      "LLM07",
-      "LLM10"
+      "LLM07"
     ],
     "owasp_asi": [
-      "ASI05",
       "ASI09"
     ],
     "mitre_atlas": [
-      "AML.T0048",
-      "AML.T0050"
+      "AML.T0048"
     ],
     "references": [
       {
@@ -8879,18 +8773,12 @@
     "year": 2014,
     "category": "real-world",
     "description": "AI Incident Database (AIID) entry #334: Uber Deployed Secret Program To Deny Local Authorities Rides. Alleged deployer/developer: Uber. See the linked AIID entry for full narrative, sourcing, and classification.",
-    "attack_vector": "rce",
+    "attack_vector": "other",
     "affected": "Uber",
-    "severity": "High",
-    "owasp_llm": [
-      "LLM10"
-    ],
-    "owasp_asi": [
-      "ASI05"
-    ],
-    "mitre_atlas": [
-      "AML.T0050"
-    ],
+    "severity": "Medium",
+    "owasp_llm": [],
+    "owasp_asi": [],
+    "mitre_atlas": [],
     "references": [
       {
         "title": "AIID incident #334",
@@ -9093,18 +8981,12 @@
     "year": 2021,
     "category": "real-world",
     "description": "AI Incident Database (AIID) entry #344: Hiring Algorithms Provided Invalid Positive Results for Interview Responses in German. Alleged deployer/developer: Curious Thing, Myinterview. See the linked AIID entry for full narrative, sourcing, and classification.",
-    "attack_vector": "rce",
+    "attack_vector": "other",
     "affected": "Curious Thing, Myinterview",
-    "severity": "High",
-    "owasp_llm": [
-      "LLM10"
-    ],
-    "owasp_asi": [
-      "ASI05"
-    ],
-    "mitre_atlas": [
-      "AML.T0050"
-    ],
+    "severity": "Medium",
+    "owasp_llm": [],
+    "owasp_asi": [],
+    "mitre_atlas": [],
     "references": [
       {
         "title": "AIID incident #344",
@@ -9849,18 +9731,13 @@
     "year": 2013,
     "category": "real-world",
     "description": "AI Incident Database (AIID) entry #373: Michigan's Unemployment Benefits Algorithm MiDAS Issued False Fraud Claims to Thousands of People. Alleged deployer/developer: Csg Government Solutions, Fast Enterprises, Michigan Unemployment Insurance Agency. See the linked AIID entry for full narrative, sourcing, and classification.",
-    "attack_vector": "rce",
+    "attack_vector": "other",
     "affected": "Csg Government Solutions, Fast Enterprises, Michigan Unemployment Insurance Agency",
-    "severity": "High",
-    "owasp_llm": [
-      "LLM10"
-    ],
-    "owasp_asi": [
-      "ASI05"
-    ],
+    "severity": "Medium",
+    "owasp_llm": [],
+    "owasp_asi": [],
     "mitre_atlas": [
-      "AML.T0048",
-      "AML.T0050"
+      "AML.T0048"
     ],
     "references": [
       {
@@ -10170,18 +10047,12 @@
     "year": 2022,
     "category": "real-world",
     "description": "AI Incident Database (AIID) entry #385: Canadian Police's Release of Suspect's AI-Generated Facial Photo Reportedly Reinforced Racial Profiling. Alleged deployer/developer: Edmonton Police Service, Parabon Nanolabs. See the linked AIID entry for full narrative, sourcing, and classification.",
-    "attack_vector": "rce",
+    "attack_vector": "other",
     "affected": "Edmonton Police Service, Parabon Nanolabs",
-    "severity": "High",
-    "owasp_llm": [
-      "LLM10"
-    ],
-    "owasp_asi": [
-      "ASI05"
-    ],
-    "mitre_atlas": [
-      "AML.T0050"
-    ],
+    "severity": "Medium",
+    "owasp_llm": [],
+    "owasp_asi": [],
+    "mitre_atlas": [],
     "references": [
       {
         "title": "AIID incident #385",
@@ -10446,18 +10317,12 @@
     "year": 2021,
     "category": "real-world",
     "description": "AI Incident Database (AIID) entry #395: Amazon Allegedly Forced Deployment of AI-Powered Cameras on Delivery Drivers. Alleged deployer/developer: Amazon, Netradyne. See the linked AIID entry for full narrative, sourcing, and classification.",
-    "attack_vector": "rce",
+    "attack_vector": "other",
     "affected": "Amazon, Netradyne",
-    "severity": "High",
-    "owasp_llm": [
-      "LLM10"
-    ],
-    "owasp_asi": [
-      "ASI05"
-    ],
-    "mitre_atlas": [
-      "AML.T0050"
-    ],
+    "severity": "Medium",
+    "owasp_llm": [],
+    "owasp_asi": [],
+    "mitre_atlas": [],
     "references": [
       {
         "title": "AIID incident #395",
@@ -11753,18 +11618,12 @@
     "year": 2003,
     "category": "real-world",
     "description": "AI Incident Database (AIID) entry #444: US Air Force's Patriot Missile Mistakenly Launched at Ally Fighter Jet, Killing Two. Alleged deployer/developer: Lockheed Martin, Raytheon, Us Air Force. See the linked AIID entry for full narrative, sourcing, and classification.",
-    "attack_vector": "rce",
+    "attack_vector": "other",
     "affected": "Lockheed Martin, Raytheon, Us Air Force",
     "severity": "Critical",
-    "owasp_llm": [
-      "LLM10"
-    ],
-    "owasp_asi": [
-      "ASI05"
-    ],
-    "mitre_atlas": [
-      "AML.T0050"
-    ],
+    "owasp_llm": [],
+    "owasp_asi": [],
+    "mitre_atlas": [],
     "references": [
       {
         "title": "AIID incident #444",
@@ -12097,18 +11956,12 @@
     "year": 2022,
     "category": "real-world",
     "description": "AI Incident Database (AIID) entry #457: Article-Writing AI by CNET Allegedly Committed Plagiarism. Alleged deployer/developer: Cnet, Unknown. See the linked AIID entry for full narrative, sourcing, and classification.",
-    "attack_vector": "rce",
+    "attack_vector": "other",
     "affected": "Cnet, Unknown",
-    "severity": "High",
-    "owasp_llm": [
-      "LLM10"
-    ],
-    "owasp_asi": [
-      "ASI05"
-    ],
-    "mitre_atlas": [
-      "AML.T0050"
-    ],
+    "severity": "Medium",
+    "owasp_llm": [],
+    "owasp_asi": [],
+    "mitre_atlas": [],
     "references": [
       {
         "title": "AIID incident #457",
@@ -12501,18 +12354,13 @@
     "year": 2016,
     "category": "real-world",
     "description": "AI Incident Database (AIID) entry #472: NYPD's Deployment of Facial Recognition Cameras Reportedly Reinforced Biased Policing. Alleged deployer/developer: New York Police Department, Unknown. See the linked AIID entry for full narrative, sourcing, and classification.",
-    "attack_vector": "rce",
+    "attack_vector": "other",
     "affected": "New York Police Department, Unknown",
-    "severity": "High",
-    "owasp_llm": [
-      "LLM10"
-    ],
-    "owasp_asi": [
-      "ASI05"
-    ],
+    "severity": "Medium",
+    "owasp_llm": [],
+    "owasp_asi": [],
     "mitre_atlas": [
-      "AML.T0048",
-      "AML.T0050"
+      "AML.T0048"
     ],
     "references": [
       {
@@ -13692,18 +13540,12 @@
     "year": 2023,
     "category": "real-world",
     "description": "AI Incident Database (AIID) entry #514: Turnitin's ChatGPT-Detection Tool Falsely Flagged Student Essays as AI-Generated. Alleged deployer/developer: Turnitin. See the linked AIID entry for full narrative, sourcing, and classification.",
-    "attack_vector": "rce",
+    "attack_vector": "other",
     "affected": "Turnitin",
-    "severity": "High",
-    "owasp_llm": [
-      "LLM10"
-    ],
-    "owasp_asi": [
-      "ASI05"
-    ],
-    "mitre_atlas": [
-      "AML.T0050"
-    ],
+    "severity": "Medium",
+    "owasp_llm": [],
+    "owasp_asi": [],
+    "mitre_atlas": [],
     "references": [
       {
         "title": "AIID incident #514",
@@ -13918,18 +13760,12 @@
     "year": 2019,
     "category": "real-world",
     "description": "AI Incident Database (AIID) entry #522: Facebook Political Ad Delivery Algorithms Inferred Users' Political Alignment, Inhibiting Political Campaigns' Reach. Alleged deployer/developer: Facebook. See the linked AIID entry for full narrative, sourcing, and classification.",
-    "attack_vector": "rce",
+    "attack_vector": "other",
     "affected": "Facebook",
-    "severity": "High",
-    "owasp_llm": [
-      "LLM10"
-    ],
-    "owasp_asi": [
-      "ASI05"
-    ],
-    "mitre_atlas": [
-      "AML.T0050"
-    ],
+    "severity": "Medium",
+    "owasp_llm": [],
+    "owasp_asi": [],
+    "mitre_atlas": [],
     "references": [
       {
         "title": "AIID incident #522",
@@ -13976,18 +13812,12 @@
     "year": 2023,
     "category": "real-world",
     "description": "AI Incident Database (AIID) entry #524: Synthesized Voices Were Reportedly Used by Torswats to Sell Swatting Calls Targeting Schools and Homes. Alleged deployer/developer: Deepfake Technology Developers, Synthetic Audio Generation Technology Developers, Torswats. See the linked AIID entry for full narrative, sourcing, and classification.",
-    "attack_vector": "rce",
+    "attack_vector": "other",
     "affected": "Deepfake Technology Developers, Synthetic Audio Generation Technology Developers, Torswats",
-    "severity": "High",
-    "owasp_llm": [
-      "LLM10"
-    ],
-    "owasp_asi": [
-      "ASI05"
-    ],
-    "mitre_atlas": [
-      "AML.T0050"
-    ],
+    "severity": "Medium",
+    "owasp_llm": [],
+    "owasp_asi": [],
+    "mitre_atlas": [],
     "references": [
       {
         "title": "AIID incident #524",
@@ -14280,18 +14110,12 @@
     "year": 2020,
     "category": "real-world",
     "description": "AI Incident Database (AIID) entry #535: COVID-19 Detection and Prognostication Models Allegedly Flagged for Methodological Flaws and Underlying Biases. Alleged deployer/developer: Icahn School Of Medicine Researchers, Mount Sinai Hospital, Unknown. See the linked AIID entry for full narrative, sourcing, and classification.",
-    "attack_vector": "rce",
+    "attack_vector": "other",
     "affected": "Icahn School Of Medicine Researchers, Mount Sinai Hospital, Unknown",
-    "severity": "High",
-    "owasp_llm": [
-      "LLM10"
-    ],
-    "owasp_asi": [
-      "ASI05"
-    ],
-    "mitre_atlas": [
-      "AML.T0050"
-    ],
+    "severity": "Medium",
+    "owasp_llm": [],
+    "owasp_asi": [],
+    "mitre_atlas": [],
     "references": [
       {
         "title": "AIID incident #535",
@@ -14369,18 +14193,12 @@
     "year": 2023,
     "category": "real-world",
     "description": "AI Incident Database (AIID) entry #538: Texas A&M-Commerce Professor Reportedly Used ChatGPT to Accuse Students of Cheating and Assign Incomplete Grades. Alleged deployer/developer: Chatbot Developers, Jared Mumm, Large Language Model Developers, Openai, Professors. See the linked AIID entry for full narrative, sourcing, and classification.",
-    "attack_vector": "rce",
+    "attack_vector": "other",
     "affected": "Chatbot Developers, Jared Mumm, Large Language Model Developers, Openai, Professors",
-    "severity": "High",
-    "owasp_llm": [
-      "LLM10"
-    ],
-    "owasp_asi": [
-      "ASI05"
-    ],
-    "mitre_atlas": [
-      "AML.T0050"
-    ],
+    "severity": "Medium",
+    "owasp_llm": [],
+    "owasp_asi": [],
+    "mitre_atlas": [],
     "references": [
       {
         "title": "AIID incident #538",
@@ -14571,18 +14389,12 @@
     "year": 2019,
     "category": "real-world",
     "description": "AI Incident Database (AIID) entry #546: Algorithm to Distribute Social Welfare Reported for Oversimplifying Economic Vulnerability. Alleged deployer/developer: National Aid Fund, The World Bank, Unicef, World Food Programme. See the linked AIID entry for full narrative, sourcing, and classification.",
-    "attack_vector": "rce",
+    "attack_vector": "other",
     "affected": "National Aid Fund, The World Bank, Unicef, World Food Programme",
-    "severity": "High",
-    "owasp_llm": [
-      "LLM10"
-    ],
-    "owasp_asi": [
-      "ASI05"
-    ],
-    "mitre_atlas": [
-      "AML.T0050"
-    ],
+    "severity": "Medium",
+    "owasp_llm": [],
+    "owasp_asi": [],
+    "mitre_atlas": [],
     "references": [
       {
         "title": "AIID incident #546",
@@ -15263,17 +15075,14 @@
     "description": "AI Incident Database (AIID) entry #571: Reported Accidental Exposure of 38TB of Data by Microsoft's AI Research Team. Alleged deployer/developer: Microsoft, Microsoft's Ai Research Division. See the linked AIID entry for full narrative, sourcing, and classification.",
     "attack_vector": "data-exfiltration",
     "affected": "Microsoft, Microsoft's Ai Research Division",
-    "severity": "High",
+    "severity": "Medium",
     "owasp_llm": [
-      "LLM02",
-      "LLM10"
+      "LLM02"
     ],
     "owasp_asi": [
-      "ASI03",
-      "ASI05"
+      "ASI03"
     ],
     "mitre_atlas": [
-      "AML.T0050",
       "AML.T0057"
     ],
     "references": [
@@ -15458,18 +15267,12 @@
     "year": 2023,
     "category": "real-world",
     "description": "AI Incident Database (AIID) entry #578: Alleged Exploitation of Meta's Open-Source LLaMA Model for NSFW and Violent Content. Alleged deployer/developer: Individual Developers Or Creators Using Meta's Llama Model, Meta. See the linked AIID entry for full narrative, sourcing, and classification.",
-    "attack_vector": "rce",
+    "attack_vector": "other",
     "affected": "Individual Developers Or Creators Using Meta's Llama Model, Meta",
-    "severity": "High",
-    "owasp_llm": [
-      "LLM10"
-    ],
-    "owasp_asi": [
-      "ASI05"
-    ],
-    "mitre_atlas": [
-      "AML.T0050"
-    ],
+    "severity": "Medium",
+    "owasp_llm": [],
+    "owasp_asi": [],
+    "mitre_atlas": [],
     "references": [
       {
         "title": "AIID incident #578",
@@ -15686,18 +15489,12 @@
     "year": 2023,
     "category": "real-world",
     "description": "AI Incident Database (AIID) entry #586: FTC Targets Edmodo for Unlawful Use of Children’s Data and Delegating Compliance to Schools. Alleged deployer/developer: Edmodo. See the linked AIID entry for full narrative, sourcing, and classification.",
-    "attack_vector": "rce",
+    "attack_vector": "other",
     "affected": "Edmodo",
-    "severity": "High",
-    "owasp_llm": [
-      "LLM10"
-    ],
-    "owasp_asi": [
-      "ASI05"
-    ],
-    "mitre_atlas": [
-      "AML.T0050"
-    ],
+    "severity": "Medium",
+    "owasp_llm": [],
+    "owasp_asi": [],
+    "mitre_atlas": [],
     "references": [
       {
         "title": "AIID incident #586",
@@ -15770,18 +15567,12 @@
     "year": 2023,
     "category": "real-world",
     "description": "AI Incident Database (AIID) entry #589: Proliferation of AI-Generated News Websites and Content Farms Across Multiple Languages Degrading Information Integrity. Alleged deployer/developer: Adesh Ingale, Bestbudgetusa.com, Celebritiesdeaths.com, Countylocalnews.com, Famadillo.com, Filthylucre.com, Getintoknowledge.com, Harmonyhustle.com, Historyfact.in, Many, Maria Spanadoris, Scoopearth.com, Tnewsnetwork.com, Unknown, Unnamed, Wavefunction.info. See the linked AIID entry for full narrative, sourcing, and classification.",
-    "attack_vector": "rce",
+    "attack_vector": "other",
     "affected": "Adesh Ingale, Bestbudgetusa.com, Celebritiesdeaths.com, Countylocalnews.com, Famadillo.com, Filthylucre.com, Getintoknowledge.com, Harmonyhustle.com, Historyfact.in, Many, Maria Spanadoris, Scoopearth.com, Tnewsnetwork.com, Unknown, Unnamed, Wavefunction.info",
-    "severity": "High",
-    "owasp_llm": [
-      "LLM10"
-    ],
-    "owasp_asi": [
-      "ASI05"
-    ],
-    "mitre_atlas": [
-      "AML.T0050"
-    ],
+    "severity": "Medium",
+    "owasp_llm": [],
+    "owasp_asi": [],
+    "mitre_atlas": [],
     "references": [
       {
         "title": "AIID incident #589",
@@ -16018,18 +15809,13 @@
     "year": 2022,
     "category": "real-world",
     "description": "AI Incident Database (AIID) entry #598: False Arrest of Georgia Man Due to Louisiana Police's Faulty Facial Recognition Technology. Alleged deployer/developer: Facial Recognition System Deployers, Facial Recognition System Developers, Jefferson Parish Sheriff's Office, Law Enforcement, Unknown. See the linked AIID entry for full narrative, sourcing, and classification.",
-    "attack_vector": "rce",
+    "attack_vector": "other",
     "affected": "Facial Recognition System Deployers, Facial Recognition System Developers, Jefferson Parish Sheriff's Office, Law Enforcement, Unknown",
-    "severity": "High",
-    "owasp_llm": [
-      "LLM10"
-    ],
-    "owasp_asi": [
-      "ASI05"
-    ],
+    "severity": "Medium",
+    "owasp_llm": [],
+    "owasp_asi": [],
     "mitre_atlas": [
-      "AML.T0048",
-      "AML.T0050"
+      "AML.T0048"
     ],
     "references": [
       {
@@ -16159,18 +15945,12 @@
     "year": 2021,
     "category": "real-world",
     "description": "AI Incident Database (AIID) entry #603: Algorithmic Allocation of Resources in Healthcare for Disabled and Elderly Care Services Allegedly Harmed Patients. Alleged deployer/developer: Arkansas State Government, Brant Fries, Idaho State Government, Iowa State Government, Missouri State Government, Pennsylvania State Government, State Governments, Washington Dc Government. See the linked AIID entry for full narrative, sourcing, and classification.",
-    "attack_vector": "rce",
+    "attack_vector": "other",
     "affected": "Arkansas State Government, Brant Fries, Idaho State Government, Iowa State Government, Missouri State Government, Pennsylvania State Government, State Governments, Washington Dc Government",
-    "severity": "High",
-    "owasp_llm": [
-      "LLM10"
-    ],
-    "owasp_asi": [
-      "ASI05"
-    ],
-    "mitre_atlas": [
-      "AML.T0050"
-    ],
+    "severity": "Medium",
+    "owasp_llm": [],
+    "owasp_asi": [],
+    "mitre_atlas": [],
     "references": [
       {
         "title": "AIID incident #603",
@@ -16339,19 +16119,15 @@
     "year": 2023,
     "category": "real-world",
     "description": "AI Incident Database (AIID) entry #609: Flawed AI in Google Search Reportedly Misinforms about Geography. Alleged deployer/developer: Chatgpt, Google. See the linked AIID entry for full narrative, sourcing, and classification.",
-    "attack_vector": "rce",
+    "attack_vector": "other",
     "affected": "Chatgpt, Google",
-    "severity": "High",
+    "severity": "Medium",
     "owasp_llm": [
-      "LLM07",
-      "LLM10"
+      "LLM07"
     ],
-    "owasp_asi": [
-      "ASI05"
-    ],
+    "owasp_asi": [],
     "mitre_atlas": [
-      "AML.T0048",
-      "AML.T0050"
+      "AML.T0048"
     ],
     "references": [
       {
@@ -17025,18 +16801,12 @@
     "year": 2024,
     "category": "real-world",
     "description": "AI Incident Database (AIID) entry #633: Nine Network's AI Alters Lawmaker Georgie Purcell's Image Inappropriately. Alleged deployer/developer: Adobe, Nine Network. See the linked AIID entry for full narrative, sourcing, and classification.",
-    "attack_vector": "rce",
+    "attack_vector": "other",
     "affected": "Adobe, Nine Network",
-    "severity": "High",
-    "owasp_llm": [
-      "LLM10"
-    ],
-    "owasp_asi": [
-      "ASI05"
-    ],
-    "mitre_atlas": [
-      "AML.T0050"
-    ],
+    "severity": "Medium",
+    "owasp_llm": [],
+    "owasp_asi": [],
+    "mitre_atlas": [],
     "references": [
       {
         "title": "AIID incident #633",
@@ -17145,18 +16915,12 @@
     "year": 2024,
     "category": "real-world",
     "description": "AI Incident Database (AIID) entry #637: Gunshot Detection Technology ShotSpotter (now SoundThinking) Reportedly Only Has 47% Accuracy in Chicago System. Alleged deployer/developer: Chicago Police Department, Shotspotter, Soundthinking. See the linked AIID entry for full narrative, sourcing, and classification.",
-    "attack_vector": "rce",
+    "attack_vector": "other",
     "affected": "Chicago Police Department, Shotspotter, Soundthinking",
-    "severity": "High",
-    "owasp_llm": [
-      "LLM10"
-    ],
-    "owasp_asi": [
-      "ASI05"
-    ],
-    "mitre_atlas": [
-      "AML.T0050"
-    ],
+    "severity": "Medium",
+    "owasp_llm": [],
+    "owasp_asi": [],
+    "mitre_atlas": [],
     "references": [
       {
         "title": "AIID incident #637",
@@ -17790,18 +17554,13 @@
     "year": 2023,
     "category": "real-world",
     "description": "AI Incident Database (AIID) entry #659: Purported Mass Facial Recognition Program in Gaza Reportedly Used by Israeli Forces to Identify Palestinians. Alleged deployer/developer: Corsight, Facial Recognition System Deployers, Facial Recognition System Developers, Google Photos, Israel Defense Forces, Israeli Government, Israeli Military Intelligence, Surveillance Technology Developers, Unit 8200, Unknown Israeli Military Integrators. See the linked AIID entry for full narrative, sourcing, and classification.",
-    "attack_vector": "rce",
+    "attack_vector": "other",
     "affected": "Corsight, Facial Recognition System Deployers, Facial Recognition System Developers, Google Photos, Israel Defense Forces, Israeli Government, Israeli Military Intelligence, Surveillance Technology Developers, Unit 8200, Unknown Israeli Military Integrators",
-    "severity": "High",
-    "owasp_llm": [
-      "LLM10"
-    ],
-    "owasp_asi": [
-      "ASI05"
-    ],
+    "severity": "Medium",
+    "owasp_llm": [],
+    "owasp_asi": [],
     "mitre_atlas": [
-      "AML.T0048",
-      "AML.T0050"
+      "AML.T0048"
     ],
     "references": [
       {
@@ -17913,19 +17672,15 @@
     "year": 2024,
     "category": "real-world",
     "description": "AI Incident Database (AIID) entry #663: China Reportedly Intensifying AI to Spread Disinformation to U.S. and Taiwanese Voters. Alleged deployer/developer: Chinese Communist Party, Dragonbridge, Spamouflage, Storm 1376. See the linked AIID entry for full narrative, sourcing, and classification.",
-    "attack_vector": "rce",
+    "attack_vector": "other",
     "affected": "Chinese Communist Party, Dragonbridge, Spamouflage, Storm 1376",
-    "severity": "High",
+    "severity": "Medium",
     "owasp_llm": [
-      "LLM07",
-      "LLM10"
+      "LLM07"
     ],
-    "owasp_asi": [
-      "ASI05"
-    ],
+    "owasp_asi": [],
     "mitre_atlas": [
-      "AML.T0048",
-      "AML.T0050"
+      "AML.T0048"
     ],
     "references": [
       {
@@ -18103,20 +17858,17 @@
     "year": 2024,
     "category": "real-world",
     "description": "AI Incident Database (AIID) entry #669: Deepfake of Long-Deceased Suharto Circulating in Run-up to February 2024 Indonesian Elections. Alleged deployer/developer: Golkar Party. See the linked AIID entry for full narrative, sourcing, and classification.",
-    "attack_vector": "rce",
+    "attack_vector": "other",
     "affected": "Golkar Party",
-    "severity": "High",
+    "severity": "Medium",
     "owasp_llm": [
-      "LLM07",
-      "LLM10"
+      "LLM07"
     ],
     "owasp_asi": [
-      "ASI05",
       "ASI09"
     ],
     "mitre_atlas": [
-      "AML.T0048",
-      "AML.T0050"
+      "AML.T0048"
     ],
     "references": [
       {
@@ -18170,20 +17922,17 @@
     "year": 2024,
     "category": "real-world",
     "description": "AI Incident Database (AIID) entry #671: Many Purported Political Deepfakes Reportedly Circulating in Run-up to 2024 Pakistani General Elections. Alleged deployer/developer: Deepfake Technology Developers, Information Manipulation Actors, Misinformation Networks, Misinformation Spreaders, Pakistani Political Parties, Synthetic Audio Generation Technology Developers. See the linked AIID entry for full narrative, sourcing, and classification.",
-    "attack_vector": "rce",
+    "attack_vector": "other",
     "affected": "Deepfake Technology Developers, Information Manipulation Actors, Misinformation Networks, Misinformation Spreaders, Pakistani Political Parties, Synthetic Audio Generation Technology Developers",
-    "severity": "High",
+    "severity": "Medium",
     "owasp_llm": [
-      "LLM07",
-      "LLM10"
+      "LLM07"
     ],
     "owasp_asi": [
-      "ASI05",
       "ASI09"
     ],
     "mitre_atlas": [
-      "AML.T0048",
-      "AML.T0050"
+      "AML.T0048"
     ],
     "references": [
       {
@@ -18205,18 +17954,12 @@
     "year": 2024,
     "category": "real-world",
     "description": "AI Incident Database (AIID) entry #672: 'Lavender' and 'The Gospel' AI Systems Reportedly Used in Gaza Targeting Operations with Civilian Harm Allegations. Alleged deployer/developer: Israel Defense Forces, Unit 8200. See the linked AIID entry for full narrative, sourcing, and classification.",
-    "attack_vector": "rce",
+    "attack_vector": "other",
     "affected": "Israel Defense Forces, Unit 8200",
-    "severity": "High",
-    "owasp_llm": [
-      "LLM10"
-    ],
-    "owasp_asi": [
-      "ASI05"
-    ],
-    "mitre_atlas": [
-      "AML.T0050"
-    ],
+    "severity": "Medium",
+    "owasp_llm": [],
+    "owasp_asi": [],
+    "mitre_atlas": [],
     "references": [
       {
         "title": "AIID incident #672",
@@ -18269,20 +18012,17 @@
     "year": 2024,
     "category": "real-world",
     "description": "AI Incident Database (AIID) entry #674: Manipulated Media via AI Disinformation and Deepfakes in 2024 Elections Erode Trust Across More Than 50 Countries. Alleged deployer/developer: Chinese Communist Party, Deepfake Creators, Google, Openai, Political Consultants, Political Operatives, Russian Government. See the linked AIID entry for full narrative, sourcing, and classification.",
-    "attack_vector": "rce",
+    "attack_vector": "other",
     "affected": "Chinese Communist Party, Deepfake Creators, Google, Openai, Political Consultants, Political Operatives, Russian Government",
-    "severity": "High",
+    "severity": "Medium",
     "owasp_llm": [
-      "LLM07",
-      "LLM10"
+      "LLM07"
     ],
     "owasp_asi": [
-      "ASI05",
       "ASI09"
     ],
     "mitre_atlas": [
-      "AML.T0048",
-      "AML.T0050"
+      "AML.T0048"
     ],
     "references": [
       {
@@ -18452,19 +18192,15 @@
     "year": 2024,
     "category": "real-world",
     "description": "AI Incident Database (AIID) entry #680: Russia-Linked AI CopyCop Site Identified as Modifying and Producing at Least 19,000 Deceptive Reports. Alleged deployer/developer: Chatgpt, Copycop, Openai, Russia Linked Network. See the linked AIID entry for full narrative, sourcing, and classification.",
-    "attack_vector": "rce",
+    "attack_vector": "other",
     "affected": "Chatgpt, Copycop, Openai, Russia Linked Network",
-    "severity": "High",
+    "severity": "Medium",
     "owasp_llm": [
-      "LLM07",
-      "LLM10"
+      "LLM07"
     ],
-    "owasp_asi": [
-      "ASI05"
-    ],
+    "owasp_asi": [],
     "mitre_atlas": [
-      "AML.T0048",
-      "AML.T0050"
+      "AML.T0048"
     ],
     "references": [
       {
@@ -18512,18 +18248,12 @@
     "year": 2024,
     "category": "real-world",
     "description": "AI Incident Database (AIID) entry #682: GOP Pollster Reportedly Shares Purportedly AI-Generated Images to Fabricate Appearance of Black Voter Support. Alleged deployer/developer: Deepfake Technology Developers, Patrick Ruffini, Synthetic Image Generation Technology Developers. See the linked AIID entry for full narrative, sourcing, and classification.",
-    "attack_vector": "rce",
+    "attack_vector": "other",
     "affected": "Deepfake Technology Developers, Patrick Ruffini, Synthetic Image Generation Technology Developers",
-    "severity": "High",
-    "owasp_llm": [
-      "LLM10"
-    ],
-    "owasp_asi": [
-      "ASI05"
-    ],
-    "mitre_atlas": [
-      "AML.T0050"
-    ],
+    "severity": "Medium",
+    "owasp_llm": [],
+    "owasp_asi": [],
+    "mitre_atlas": [],
     "references": [
       {
         "title": "AIID incident #682",
@@ -18576,19 +18306,15 @@
     "year": 2024,
     "category": "real-world",
     "description": "AI Incident Database (AIID) entry #684: Google Books Appears to Be Indexing Works Written by AI. Alleged deployer/developer: Google, Google Books. See the linked AIID entry for full narrative, sourcing, and classification.",
-    "attack_vector": "rce",
+    "attack_vector": "other",
     "affected": "Google, Google Books",
-    "severity": "High",
+    "severity": "Medium",
     "owasp_llm": [
-      "LLM07",
-      "LLM10"
+      "LLM07"
     ],
-    "owasp_asi": [
-      "ASI05"
-    ],
+    "owasp_asi": [],
     "mitre_atlas": [
-      "AML.T0048",
-      "AML.T0050"
+      "AML.T0048"
     ],
     "references": [
       {
@@ -18610,18 +18336,12 @@
     "year": 2024,
     "category": "real-world",
     "description": "AI Incident Database (AIID) entry #685: The WHO's S.A.R.A.H. Bot Reported to Provide Inconsistent and Inadequate Health Information. Alleged deployer/developer: S.a.r.a.h. (smart Ai Resource Assistant For Health), Who. See the linked AIID entry for full narrative, sourcing, and classification.",
-    "attack_vector": "rce",
+    "attack_vector": "other",
     "affected": "S.a.r.a.h. (smart Ai Resource Assistant For Health), Who",
-    "severity": "High",
-    "owasp_llm": [
-      "LLM10"
-    ],
-    "owasp_asi": [
-      "ASI05"
-    ],
-    "mitre_atlas": [
-      "AML.T0050"
-    ],
+    "severity": "Medium",
+    "owasp_llm": [],
+    "owasp_asi": [],
+    "mitre_atlas": [],
     "references": [
       {
         "title": "AIID incident #685",
@@ -19536,18 +19256,13 @@
     "year": 2024,
     "category": "real-world",
     "description": "AI Incident Database (AIID) entry #717: Fake AI-Generated Law Firms Sent Fake DMCA Notices to Increase SEO. Alleged deployer/developer: Commonwealth Legal, Deepfake Creators, Scammers. See the linked AIID entry for full narrative, sourcing, and classification.",
-    "attack_vector": "rce",
+    "attack_vector": "other",
     "affected": "Commonwealth Legal, Deepfake Creators, Scammers",
-    "severity": "High",
-    "owasp_llm": [
-      "LLM10"
-    ],
-    "owasp_asi": [
-      "ASI05"
-    ],
+    "severity": "Medium",
+    "owasp_llm": [],
+    "owasp_asi": [],
     "mitre_atlas": [
-      "AML.T0048",
-      "AML.T0050"
+      "AML.T0048"
     ],
     "references": [
       {
@@ -20598,20 +20313,17 @@
     "year": 2024,
     "category": "real-world",
     "description": "AI Incident Database (AIID) entry #754: Female Politicians in the United Kingdom Reportedly Victimized by Purported Deepfake Pornography. Alleged deployer/developer: Deepfake Creators, Deepfake Technology Developers, Synthetic Image Generation Technology Developers, Synthetic Media Creators, Synthetic Media Generation Technology Developers. See the linked AIID entry for full narrative, sourcing, and classification.",
-    "attack_vector": "rce",
+    "attack_vector": "other",
     "affected": "Deepfake Creators, Deepfake Technology Developers, Synthetic Image Generation Technology Developers, Synthetic Media Creators, Synthetic Media Generation Technology Developers",
-    "severity": "High",
+    "severity": "Medium",
     "owasp_llm": [
-      "LLM07",
-      "LLM10"
+      "LLM07"
     ],
     "owasp_asi": [
-      "ASI05",
       "ASI09"
     ],
     "mitre_atlas": [
-      "AML.T0048",
-      "AML.T0050"
+      "AML.T0048"
     ],
     "references": [
       {
@@ -21021,15 +20733,12 @@
     "affected": "Large Language Model Developers, Openai, Samsung, Samsung Engineers",
     "severity": "High",
     "owasp_llm": [
-      "LLM02",
-      "LLM10"
+      "LLM02"
     ],
     "owasp_asi": [
-      "ASI03",
-      "ASI05"
+      "ASI03"
     ],
     "mitre_atlas": [
-      "AML.T0050",
       "AML.T0057"
     ],
     "references": [
@@ -21408,18 +21117,13 @@
     "year": 2024,
     "category": "real-world",
     "description": "AI Incident Database (AIID) entry #781: Clearview AI Reportedly Faces $33.7 Million Fine for Violating GDPR with Biometric Data Harvesting. Alleged deployer/developer: Clearview Ai, Facial Recognition System Developers. See the linked AIID entry for full narrative, sourcing, and classification.",
-    "attack_vector": "rce",
+    "attack_vector": "other",
     "affected": "Clearview Ai, Facial Recognition System Developers",
     "severity": "Critical",
-    "owasp_llm": [
-      "LLM10"
-    ],
-    "owasp_asi": [
-      "ASI05"
-    ],
+    "owasp_llm": [],
+    "owasp_asi": [],
     "mitre_atlas": [
-      "AML.T0048",
-      "AML.T0050"
+      "AML.T0048"
     ],
     "references": [
       {
@@ -21837,18 +21541,12 @@
     "year": 2024,
     "category": "real-world",
     "description": "AI Incident Database (AIID) entry #796: Facebook's Content Moderation System Flagged and Removed Emergency Updates as Spam During Wildfires. Alleged deployer/developer: Facebook, Meta. See the linked AIID entry for full narrative, sourcing, and classification.",
-    "attack_vector": "rce",
+    "attack_vector": "other",
     "affected": "Facebook, Meta",
-    "severity": "High",
-    "owasp_llm": [
-      "LLM10"
-    ],
-    "owasp_asi": [
-      "ASI05"
-    ],
-    "mitre_atlas": [
-      "AML.T0050"
-    ],
+    "severity": "Medium",
+    "owasp_llm": [],
+    "owasp_asi": [],
+    "mitre_atlas": [],
     "references": [
       {
         "title": "AIID incident #796",
@@ -21997,20 +21695,17 @@
     "year": 2024,
     "category": "real-world",
     "description": "AI Incident Database (AIID) entry #801: Bias in AI Deepfake Detection Undermines Election Security in Global South. Alleged deployer/developer: Reality Defender, True Media, Unknown Deepfake Detection Technology Developers. See the linked AIID entry for full narrative, sourcing, and classification.",
-    "attack_vector": "rce",
+    "attack_vector": "other",
     "affected": "Reality Defender, True Media, Unknown Deepfake Detection Technology Developers",
-    "severity": "High",
+    "severity": "Medium",
     "owasp_llm": [
-      "LLM07",
-      "LLM10"
+      "LLM07"
     ],
     "owasp_asi": [
-      "ASI05",
       "ASI09"
     ],
     "mitre_atlas": [
-      "AML.T0048",
-      "AML.T0050"
+      "AML.T0048"
     ],
     "references": [
       {
@@ -22092,20 +21787,17 @@
     "year": 2024,
     "category": "real-world",
     "description": "AI Incident Database (AIID) entry #804: AI-Generated Fake 'True Crime' Video About Non-Existent Littleton Murder Goes Viral. Alleged deployer/developer: Deepfake Technology Developers, True Crime Case Files Youtube Channel. See the linked AIID entry for full narrative, sourcing, and classification.",
-    "attack_vector": "rce",
+    "attack_vector": "other",
     "affected": "Deepfake Technology Developers, True Crime Case Files Youtube Channel",
-    "severity": "High",
+    "severity": "Medium",
     "owasp_llm": [
-      "LLM07",
-      "LLM10"
+      "LLM07"
     ],
     "owasp_asi": [
-      "ASI05",
       "ASI09"
     ],
     "mitre_atlas": [
-      "AML.T0048",
-      "AML.T0050"
+      "AML.T0048"
     ],
     "references": [
       {
@@ -22217,18 +21909,12 @@
     "year": 2024,
     "category": "real-world",
     "description": "AI Incident Database (AIID) entry #808: Infinite Campus AI-Driven Student Risk Model Leads to Cuts in Support for Nevada's Low-Income Schools. Alleged deployer/developer: Infinite Campus, Nevada Department Of Education. See the linked AIID entry for full narrative, sourcing, and classification.",
-    "attack_vector": "rce",
+    "attack_vector": "other",
     "affected": "Infinite Campus, Nevada Department Of Education",
-    "severity": "High",
-    "owasp_llm": [
-      "LLM10"
-    ],
-    "owasp_asi": [
-      "ASI05"
-    ],
-    "mitre_atlas": [
-      "AML.T0050"
-    ],
+    "severity": "Medium",
+    "owasp_llm": [],
+    "owasp_asi": [],
+    "mitre_atlas": [],
     "references": [
       {
         "title": "AIID incident #808",
@@ -22449,18 +22135,13 @@
     "year": 2019,
     "category": "real-world",
     "description": "AI Incident Database (AIID) entry #816: Cross-Jurisdictional Facial Recognition Misidentification by NYPD Leads to Wrongful Arrest and Four-Year Jail Time in New Jersey. Alleged deployer/developer: Clearview Ai, Facial Recognition System Deployers, Facial Recognition System Developers, Law Enforcement, Nypd, Real Time Crime Center, West New York Pd. See the linked AIID entry for full narrative, sourcing, and classification.",
-    "attack_vector": "rce",
+    "attack_vector": "other",
     "affected": "Clearview Ai, Facial Recognition System Deployers, Facial Recognition System Developers, Law Enforcement, Nypd, Real Time Crime Center, West New York Pd",
-    "severity": "High",
-    "owasp_llm": [
-      "LLM10"
-    ],
-    "owasp_asi": [
-      "ASI05"
-    ],
+    "severity": "Medium",
+    "owasp_llm": [],
+    "owasp_asi": [],
     "mitre_atlas": [
-      "AML.T0048",
-      "AML.T0050"
+      "AML.T0048"
     ],
     "references": [
       {
@@ -22656,18 +22337,12 @@
     "year": 2024,
     "category": "real-world",
     "description": "AI Incident Database (AIID) entry #823: Cybercheck Tool Allegedly Provides Questionable Evidence in Murder Trials. Alleged deployer/developer: Cybercheck, Global Intelligence. See the linked AIID entry for full narrative, sourcing, and classification.",
-    "attack_vector": "rce",
+    "attack_vector": "other",
     "affected": "Cybercheck, Global Intelligence",
-    "severity": "High",
-    "owasp_llm": [
-      "LLM10"
-    ],
-    "owasp_asi": [
-      "ASI05"
-    ],
-    "mitre_atlas": [
-      "AML.T0050"
-    ],
+    "severity": "Medium",
+    "owasp_llm": [],
+    "owasp_asi": [],
+    "mitre_atlas": [],
     "references": [
       {
         "title": "AIID incident #823",
@@ -22966,20 +22641,17 @@
     "year": 2024,
     "category": "real-world",
     "description": "AI Incident Database (AIID) entry #834: China Targets AI-Driven Fraud and Deepfake Scandals with New Crackdowns. Alleged deployer/developer: Ai Fraud Rings In China, Bai Moumou, Deepfake Creators, Deepfake Technology Developers, Scammers, Synthetic Audio Generation Technology Developers, Tang Mou, Unknown Game Cheating Technology Developers, Wang Mouhe, Zeng Moumou. See the linked AIID entry for full narrative, sourcing, and classification.",
-    "attack_vector": "rce",
+    "attack_vector": "other",
     "affected": "Ai Fraud Rings In China, Bai Moumou, Deepfake Creators, Deepfake Technology Developers, Scammers, Synthetic Audio Generation Technology Developers, Tang Mou, Unknown Game Cheating Technology Developers, Wang Mouhe, Zeng Moumou",
-    "severity": "High",
+    "severity": "Medium",
     "owasp_llm": [
-      "LLM07",
-      "LLM10"
+      "LLM07"
     ],
     "owasp_asi": [
-      "ASI05",
       "ASI09"
     ],
     "mitre_atlas": [
-      "AML.T0048",
-      "AML.T0050"
+      "AML.T0048"
     ],
     "references": [
       {
@@ -23477,20 +23149,17 @@
     "year": 2024,
     "category": "real-world",
     "description": "AI Incident Database (AIID) entry #852: Alleged Fake Citations Undermine Expert Testimony in Minnesota Deepfake Law Case. Alleged deployer/developer: Chatgpt, Jeff Hancock, Openai. See the linked AIID entry for full narrative, sourcing, and classification.",
-    "attack_vector": "rce",
+    "attack_vector": "other",
     "affected": "Chatgpt, Jeff Hancock, Openai",
-    "severity": "High",
+    "severity": "Medium",
     "owasp_llm": [
-      "LLM07",
-      "LLM10"
+      "LLM07"
     ],
     "owasp_asi": [
-      "ASI05",
       "ASI09"
     ],
     "mitre_atlas": [
-      "AML.T0048",
-      "AML.T0050"
+      "AML.T0048"
     ],
     "references": [
       {
@@ -24478,18 +24147,12 @@
     "year": 2024,
     "category": "real-world",
     "description": "AI Incident Database (AIID) entry #886: ChatGPT Reportedly Referenced During Las Vegas Cybertruck Explosion Planning. Alleged deployer/developer: Matthew Livelsberger, Openai. See the linked AIID entry for full narrative, sourcing, and classification.",
-    "attack_vector": "rce",
+    "attack_vector": "other",
     "affected": "Matthew Livelsberger, Openai",
-    "severity": "High",
-    "owasp_llm": [
-      "LLM10"
-    ],
-    "owasp_asi": [
-      "ASI05"
-    ],
-    "mitre_atlas": [
-      "AML.T0050"
-    ],
+    "severity": "Medium",
+    "owasp_llm": [],
+    "owasp_asi": [],
+    "mitre_atlas": [],
     "references": [
       {
         "title": "AIID incident #886",
@@ -24769,18 +24432,13 @@
     "year": 2025,
     "category": "real-world",
     "description": "AI Incident Database (AIID) entry #896: Alleged Misuse of Facial Recognition Technology by Law Enforcement Reportedly Leading to Wrongful Arrests and Violations of Investigative Standards. Alleged deployer/developer: Austin Police Department, Bradenton Florida Police Department, Clearview Ai, Coral Springs Florida Police Department, Detroit Police Department, Developers Of Mugshot Recognition Software, Evansville Indiana Police Department, Facial Recognition System Developers, Florence Kentucky Police Department, Law Enforcement, Police Departments, Police Departments In The United States. See the linked AIID entry for full narrative, sourcing, and classification.",
-    "attack_vector": "rce",
+    "attack_vector": "other",
     "affected": "Austin Police Department, Bradenton Florida Police Department, Clearview Ai, Coral Springs Florida Police Department, Detroit Police Department, Developers Of Mugshot Recognition Software, Evansville Indiana Police Department, Facial Recognition System Developers, Florence Kentucky Police Department, Law Enforcement, Police Departments, Police Departments In The United States",
-    "severity": "High",
-    "owasp_llm": [
-      "LLM10"
-    ],
-    "owasp_asi": [
-      "ASI05"
-    ],
+    "severity": "Medium",
+    "owasp_llm": [],
+    "owasp_asi": [],
     "mitre_atlas": [
-      "AML.T0048",
-      "AML.T0050"
+      "AML.T0048"
     ],
     "references": [
       {
@@ -24915,20 +24573,17 @@
     "year": 2025,
     "category": "real-world",
     "description": "AI Incident Database (AIID) entry #901: Yahoo Boys Allegedly Used Deepfake Technology to Impersonate Brad Pitt and Defraud French Woman of $850,000 in Romance Scam. Alleged deployer/developer: Brouteurs, Deepfake Technology Developers, Scammers Impersonating Brad Pitt, Yahoo Boys. See the linked AIID entry for full narrative, sourcing, and classification.",
-    "attack_vector": "rce",
+    "attack_vector": "other",
     "affected": "Brouteurs, Deepfake Technology Developers, Scammers Impersonating Brad Pitt, Yahoo Boys",
-    "severity": "High",
+    "severity": "Medium",
     "owasp_llm": [
-      "LLM07",
-      "LLM10"
+      "LLM07"
     ],
     "owasp_asi": [
-      "ASI05",
       "ASI09"
     ],
     "mitre_atlas": [
-      "AML.T0048",
-      "AML.T0050"
+      "AML.T0048"
     ],
     "references": [
       {
@@ -24982,20 +24637,17 @@
     "year": 2022,
     "category": "real-world",
     "description": "AI Incident Database (AIID) entry #903: Northern Ireland MLA Cara Hunter Allegedly Targeted by Deepfake Pornography Ahead of May 2022 Assembly Election. Alleged deployer/developer: Deepfake Creators, Deepfake Technology Developers. See the linked AIID entry for full narrative, sourcing, and classification.",
-    "attack_vector": "rce",
+    "attack_vector": "other",
     "affected": "Deepfake Creators, Deepfake Technology Developers",
-    "severity": "High",
+    "severity": "Medium",
     "owasp_llm": [
-      "LLM07",
-      "LLM10"
+      "LLM07"
     ],
     "owasp_asi": [
-      "ASI05",
       "ASI09"
     ],
     "mitre_atlas": [
-      "AML.T0048",
-      "AML.T0050"
+      "AML.T0048"
     ],
     "references": [
       {
@@ -25338,20 +24990,17 @@
     "year": 2024,
     "category": "real-world",
     "description": "AI Incident Database (AIID) entry #914: Alleged Deepfake of Luis Suárez Used to Scam Uruguayans in Fake Investment Scheme. Alleged deployer/developer: Braziko, Deepfake Technology Developers, Scammers. See the linked AIID entry for full narrative, sourcing, and classification.",
-    "attack_vector": "rce",
+    "attack_vector": "other",
     "affected": "Braziko, Deepfake Technology Developers, Scammers",
-    "severity": "High",
+    "severity": "Medium",
     "owasp_llm": [
-      "LLM07",
-      "LLM10"
+      "LLM07"
     ],
     "owasp_asi": [
-      "ASI05",
       "ASI09"
     ],
     "mitre_atlas": [
-      "AML.T0048",
-      "AML.T0050"
+      "AML.T0048"
     ],
     "references": [
       {
@@ -25559,20 +25208,17 @@
     "year": 2025,
     "category": "real-world",
     "description": "AI Incident Database (AIID) entry #921: Hong Kong Authorities Seize HK$34M in Alleged Deepfake Scam Targeting Victims in Taiwan, Singapore, and Malaysia. Alleged deployer/developer: Deepfake Technology Developers, Hong Kong Based Deepfake Scam Syndicate, Synthetic Image Generation Technology. See the linked AIID entry for full narrative, sourcing, and classification.",
-    "attack_vector": "rce",
+    "attack_vector": "other",
     "affected": "Deepfake Technology Developers, Hong Kong Based Deepfake Scam Syndicate, Synthetic Image Generation Technology",
-    "severity": "High",
+    "severity": "Medium",
     "owasp_llm": [
-      "LLM07",
-      "LLM10"
+      "LLM07"
     ],
     "owasp_asi": [
-      "ASI05",
       "ASI09"
     ],
     "mitre_atlas": [
-      "AML.T0048",
-      "AML.T0050"
+      "AML.T0048"
     ],
     "references": [
       {
@@ -25622,20 +25268,17 @@
     "year": 2025,
     "category": "real-world",
     "description": "AI Incident Database (AIID) entry #923: Nottingham Gallery Owner Allegedly Defrauded by Deepfake Impersonating Pierce Brosnan, Reportedly Leading to Business Closure. Alleged deployer/developer: Deepfake Technology Developers, Scammers, Scammers Impersonating Pierce Brosnan. See the linked AIID entry for full narrative, sourcing, and classification.",
-    "attack_vector": "rce",
+    "attack_vector": "other",
     "affected": "Deepfake Technology Developers, Scammers, Scammers Impersonating Pierce Brosnan",
-    "severity": "High",
+    "severity": "Medium",
     "owasp_llm": [
-      "LLM07",
-      "LLM10"
+      "LLM07"
     ],
     "owasp_asi": [
-      "ASI05",
       "ASI09"
     ],
     "mitre_atlas": [
-      "AML.T0048",
-      "AML.T0050"
+      "AML.T0048"
     ],
     "references": [
       {
@@ -25689,18 +25332,12 @@
     "year": 2024,
     "category": "real-world",
     "description": "AI Incident Database (AIID) entry #925: Alleged License Plate Recognition Errors in Christchurch Lead to Wrongful Parking Fines. Alleged deployer/developer: Automated License Plate Reader (alpr) Developers, Law Enforcement, Parking Enforcement Services, Wilson Parking. See the linked AIID entry for full narrative, sourcing, and classification.",
-    "attack_vector": "rce",
+    "attack_vector": "other",
     "affected": "Automated License Plate Reader (alpr) Developers, Law Enforcement, Parking Enforcement Services, Wilson Parking",
-    "severity": "High",
-    "owasp_llm": [
-      "LLM10"
-    ],
-    "owasp_asi": [
-      "ASI05"
-    ],
-    "mitre_atlas": [
-      "AML.T0050"
-    ],
+    "severity": "Medium",
+    "owasp_llm": [],
+    "owasp_asi": [],
+    "mitre_atlas": [],
     "references": [
       {
         "title": "AIID incident #925",
@@ -25785,20 +25422,17 @@
     "year": 2024,
     "category": "real-world",
     "description": "AI Incident Database (AIID) entry #928: Deepfake Cryptocurrency Scam Allegedly Impersonates Italian President Sergio Mattarella and Prime Minister Giorgia Meloni. Alleged deployer/developer: Deepfake Technology Developers, Scammers, Unknown Scammers Impersonating Sergio Mattarella And Giorgia Meloni. See the linked AIID entry for full narrative, sourcing, and classification.",
-    "attack_vector": "rce",
+    "attack_vector": "other",
     "affected": "Deepfake Technology Developers, Scammers, Unknown Scammers Impersonating Sergio Mattarella And Giorgia Meloni",
-    "severity": "High",
+    "severity": "Medium",
     "owasp_llm": [
-      "LLM07",
-      "LLM10"
+      "LLM07"
     ],
     "owasp_asi": [
-      "ASI05",
       "ASI09"
     ],
     "mitre_atlas": [
-      "AML.T0048",
-      "AML.T0050"
+      "AML.T0048"
     ],
     "references": [
       {
@@ -25914,18 +25548,12 @@
     "year": 2024,
     "category": "real-world",
     "description": "AI Incident Database (AIID) entry #932: BP New Zealand's License Plate Recognition System Reportedly Misidentified Auckland Driver for Fuel Theft in Whanganui. Alleged deployer/developer: Bp New Zealand, Unspecified Developer Of Bp's License Plate Recognition System. See the linked AIID entry for full narrative, sourcing, and classification.",
-    "attack_vector": "rce",
+    "attack_vector": "other",
     "affected": "Bp New Zealand, Unspecified Developer Of Bp's License Plate Recognition System",
-    "severity": "High",
-    "owasp_llm": [
-      "LLM10"
-    ],
-    "owasp_asi": [
-      "ASI05"
-    ],
-    "mitre_atlas": [
-      "AML.T0050"
-    ],
+    "severity": "Medium",
+    "owasp_llm": [],
+    "owasp_asi": [],
+    "mitre_atlas": [],
     "references": [
       {
         "title": "AIID incident #932",
@@ -26132,19 +25760,15 @@
     "year": 2025,
     "category": "real-world",
     "description": "AI Incident Database (AIID) entry #939: AI-Powered Chinese Surveillance Campaign 'Peer Review' Used for Real-Time Monitoring of Anti-State Speech on Western Social Media. Alleged deployer/developer: Chinese Communist Party, Chinese State Linked Actors, Chinese State Security Researchers, Meta, Openai, Surveillance Technology Developers, Various Open Source Ai Developers. See the linked AIID entry for full narrative, sourcing, and classification.",
-    "attack_vector": "rce",
+    "attack_vector": "other",
     "affected": "Chinese Communist Party, Chinese State Linked Actors, Chinese State Security Researchers, Meta, Openai, Surveillance Technology Developers, Various Open Source Ai Developers",
-    "severity": "High",
+    "severity": "Medium",
     "owasp_llm": [
-      "LLM07",
-      "LLM10"
+      "LLM07"
     ],
-    "owasp_asi": [
-      "ASI05"
-    ],
+    "owasp_asi": [],
     "mitre_atlas": [
-      "AML.T0048",
-      "AML.T0050"
+      "AML.T0048"
     ],
     "references": [
       {
@@ -26224,20 +25848,17 @@
     "year": 2025,
     "category": "real-world",
     "description": "AI Incident Database (AIID) entry #942: Cybercriminals Reportedly Exploited Google’s G.Co Subdomain and Spoofed Caller ID in AI-Driven Phishing Attack on Hack Club Founder. Alleged deployer/developer: Scammers, Scammers Impersonating Google Staff, Synthetic Audio Generation Technology, Voice Phishers. See the linked AIID entry for full narrative, sourcing, and classification.",
-    "attack_vector": "rce",
+    "attack_vector": "other",
     "affected": "Scammers, Scammers Impersonating Google Staff, Synthetic Audio Generation Technology, Voice Phishers",
-    "severity": "High",
+    "severity": "Medium",
     "owasp_llm": [
-      "LLM07",
-      "LLM10"
+      "LLM07"
     ],
     "owasp_asi": [
-      "ASI05",
       "ASI09"
     ],
     "mitre_atlas": [
-      "AML.T0048",
-      "AML.T0050"
+      "AML.T0048"
     ],
     "references": [
       {
@@ -26495,20 +26116,17 @@
     "year": 2025,
     "category": "real-world",
     "description": "AI Incident Database (AIID) entry #951: Character.AI Chatbots Allegedly Impersonating Licensed Therapists and Encouraging Harmful Behaviors. Alleged deployer/developer: Character.ai. See the linked AIID entry for full narrative, sourcing, and classification.",
-    "attack_vector": "rce",
+    "attack_vector": "other",
     "affected": "Character.ai",
-    "severity": "High",
+    "severity": "Medium",
     "owasp_llm": [
-      "LLM07",
-      "LLM10"
+      "LLM07"
     ],
     "owasp_asi": [
-      "ASI05",
       "ASI09"
     ],
     "mitre_atlas": [
-      "AML.T0048",
-      "AML.T0050"
+      "AML.T0048"
     ],
     "references": [
       {
@@ -26769,18 +26387,14 @@
     "year": 2025,
     "category": "real-world",
     "description": "AI Incident Database (AIID) entry #960: Plaintiffs' Lawyers Admit AI Generated Erroneous Case Citations in Federal Court Filing Against Walmart. Alleged deployer/developer: Goody Law Group, Large Language Model Developers, Morgan And Morgan, Rudwin Ayala, T. Michael Morgan, Taly Goody. See the linked AIID entry for full narrative, sourcing, and classification.",
-    "attack_vector": "rce",
+    "attack_vector": "other",
     "affected": "Goody Law Group, Large Language Model Developers, Morgan And Morgan, Rudwin Ayala, T. Michael Morgan, Taly Goody",
-    "severity": "High",
+    "severity": "Medium",
     "owasp_llm": [
-      "LLM07",
-      "LLM10"
+      "LLM07"
     ],
-    "owasp_asi": [
-      "ASI05"
-    ],
+    "owasp_asi": [],
     "mitre_atlas": [
-      "AML.T0050",
       "AML.T0058"
     ],
     "references": [
@@ -27015,19 +26629,15 @@
     "year": 2022,
     "category": "real-world",
     "description": "AI Incident Database (AIID) entry #968: 'Pravda' Network, Successor to 'Portal Kombat,' Allegedly Seeding AI Models with Kremlin Disinformation. Alleged deployer/developer: Anthropic, Google, Government Of Russia, Inflection, Information Manipulation Actors, John Mark Dougan, Meta, Microsoft, Mistral, Openai, Perplexity, Portal Kombat, Pravda Disinformation Network, Pro Russian Information Manipulation Actors, Russian State Media, Storm 1516, Tigerweb, Xai, You.com. See the linked AIID entry for full narrative, sourcing, and classification.",
-    "attack_vector": "rce",
+    "attack_vector": "other",
     "affected": "Anthropic, Google, Government Of Russia, Inflection, Information Manipulation Actors, John Mark Dougan, Meta, Microsoft, Mistral, Openai, Perplexity, Portal Kombat, Pravda Disinformation Network, Pro Russian Information Manipulation Actors, Russian State Media, Storm 1516, Tigerweb, Xai, You.com",
-    "severity": "High",
+    "severity": "Medium",
     "owasp_llm": [
-      "LLM07",
-      "LLM10"
+      "LLM07"
     ],
-    "owasp_asi": [
-      "ASI05"
-    ],
+    "owasp_asi": [],
     "mitre_atlas": [
-      "AML.T0048",
-      "AML.T0050"
+      "AML.T0048"
     ],
     "references": [
       {
@@ -27777,18 +27387,12 @@
     "year": 2025,
     "category": "real-world",
     "description": "AI Incident Database (AIID) entry #993: Sydney Students Allegedly Forced to Retake NAPLAN After AI Predictive Text Error. Alleged deployer/developer: Apple, Australian Curriculum Assessment And Reporting Authority (acara), Kambala (sydney Australia), Nsw Education Standards Authority (nesa), Waverley College (sydney Australia). See the linked AIID entry for full narrative, sourcing, and classification.",
-    "attack_vector": "rce",
+    "attack_vector": "other",
     "affected": "Apple, Australian Curriculum Assessment And Reporting Authority (acara), Kambala (sydney Australia), Nsw Education Standards Authority (nesa), Waverley College (sydney Australia)",
-    "severity": "High",
-    "owasp_llm": [
-      "LLM10"
-    ],
-    "owasp_asi": [
-      "ASI05"
-    ],
-    "mitre_atlas": [
-      "AML.T0050"
-    ],
+    "severity": "Medium",
+    "owasp_llm": [],
+    "owasp_asi": [],
+    "mitre_atlas": [],
     "references": [
       {
         "title": "AIID incident #993",
@@ -28002,18 +27606,12 @@
     "year": 2025,
     "category": "real-world",
     "description": "AI Incident Database (AIID) entry #1001: LLM Scrapers Allegedly Target Multiple Open Source Projects Disrupting the FOSS Ecosystem. Alleged deployer/developer: Alibaba, Generative Ai Developers. See the linked AIID entry for full narrative, sourcing, and classification.",
-    "attack_vector": "rce",
+    "attack_vector": "other",
     "affected": "Alibaba, Generative Ai Developers",
-    "severity": "High",
-    "owasp_llm": [
-      "LLM10"
-    ],
-    "owasp_asi": [
-      "ASI05"
-    ],
-    "mitre_atlas": [
-      "AML.T0050"
-    ],
+    "severity": "Medium",
+    "owasp_llm": [],
+    "owasp_asi": [],
+    "mitre_atlas": [],
     "references": [
       {
         "title": "AIID incident #1001",
@@ -28216,18 +27814,13 @@
     "year": 2025,
     "category": "real-world",
     "description": "AI Incident Database (AIID) entry #1008: AI-Generated Voice Purporting to Be Daughter Allegedly Used to Coerce $2,000 from Colorado Mother. Alleged deployer/developer: Scammers, Synthetic Audio Generation Technology Developers, Unknown Scammers Impersonating Daughter Of Linda Roan, Unknown Scammers Operating In Mexico. See the linked AIID entry for full narrative, sourcing, and classification.",
-    "attack_vector": "rce",
+    "attack_vector": "other",
     "affected": "Scammers, Synthetic Audio Generation Technology Developers, Unknown Scammers Impersonating Daughter Of Linda Roan, Unknown Scammers Operating In Mexico",
-    "severity": "High",
-    "owasp_llm": [
-      "LLM10"
-    ],
-    "owasp_asi": [
-      "ASI05"
-    ],
+    "severity": "Medium",
+    "owasp_llm": [],
+    "owasp_asi": [],
     "mitre_atlas": [
-      "AML.T0048",
-      "AML.T0050"
+      "AML.T0048"
     ],
     "references": [
       {
@@ -28249,18 +27842,12 @@
     "year": 2025,
     "category": "real-world",
     "description": "AI Incident Database (AIID) entry #1009: Purportedly AI-Assisted Report by Tromsø Officials Allegedly Cited Non-Existent Sources in School Closure Proposal. Alleged deployer/developer: Large Language Model Developers, Stig Tore Johnsen, Tromso Municipality. See the linked AIID entry for full narrative, sourcing, and classification.",
-    "attack_vector": "rce",
+    "attack_vector": "other",
     "affected": "Large Language Model Developers, Stig Tore Johnsen, Tromso Municipality",
-    "severity": "High",
-    "owasp_llm": [
-      "LLM10"
-    ],
-    "owasp_asi": [
-      "ASI05"
-    ],
-    "mitre_atlas": [
-      "AML.T0050"
-    ],
+    "severity": "Medium",
+    "owasp_llm": [],
+    "owasp_asi": [],
+    "mitre_atlas": [],
     "references": [
       {
         "title": "AIID incident #1009",
@@ -28601,19 +28188,15 @@
     "year": 2025,
     "category": "real-world",
     "description": "AI Incident Database (AIID) entry #1020: Reportedly Unsafe Deployment of Llama.cpp Reveals Interactive AI-Generated CSAM Roleplay Prompts. Alleged deployer/developer: Meta, Users Of Llama.cpp Servers. See the linked AIID entry for full narrative, sourcing, and classification.",
-    "attack_vector": "rce",
+    "attack_vector": "other",
     "affected": "Meta, Users Of Llama.cpp Servers",
-    "severity": "High",
+    "severity": "Medium",
     "owasp_llm": [
-      "LLM07",
-      "LLM10"
+      "LLM07"
     ],
-    "owasp_asi": [
-      "ASI05"
-    ],
+    "owasp_asi": [],
     "mitre_atlas": [
-      "AML.T0048",
-      "AML.T0050"
+      "AML.T0048"
     ],
     "references": [
       {
@@ -28731,20 +28314,17 @@
     "year": 2024,
     "category": "real-world",
     "description": "AI Incident Database (AIID) entry #1024: Kenyan Journalist Jeff Koinange Depicted Endorsing Gambling App in Purported AI-Generated Deepfake. Alleged deployer/developer: Deepfake Technology Developers, Scammers, Scammers Impersonating Jeff Koinange. See the linked AIID entry for full narrative, sourcing, and classification.",
-    "attack_vector": "rce",
+    "attack_vector": "other",
     "affected": "Deepfake Technology Developers, Scammers, Scammers Impersonating Jeff Koinange",
-    "severity": "High",
+    "severity": "Medium",
     "owasp_llm": [
-      "LLM07",
-      "LLM10"
+      "LLM07"
     ],
     "owasp_asi": [
-      "ASI05",
       "ASI09"
     ],
     "mitre_atlas": [
-      "AML.T0048",
-      "AML.T0050"
+      "AML.T0048"
     ],
     "references": [
       {
@@ -28830,18 +28410,14 @@
     "year": 2025,
     "category": "real-world",
     "description": "AI Incident Database (AIID) entry #1027: Norwegian Supreme Court Receives Legal Filing with Fabricated Citations Allegedly Generated by AI Tool. Alleged deployer/developer: Unnamed Norwegian Lawyer, Unspecified Generative Ai Developer. See the linked AIID entry for full narrative, sourcing, and classification.",
-    "attack_vector": "rce",
+    "attack_vector": "other",
     "affected": "Unnamed Norwegian Lawyer, Unspecified Generative Ai Developer",
-    "severity": "High",
+    "severity": "Medium",
     "owasp_llm": [
-      "LLM07",
-      "LLM10"
+      "LLM07"
     ],
-    "owasp_asi": [
-      "ASI05"
-    ],
+    "owasp_asi": [],
     "mitre_atlas": [
-      "AML.T0050",
       "AML.T0058"
     ],
     "references": [
@@ -28974,20 +28550,17 @@
     "year": 2023,
     "category": "real-world",
     "description": "AI Incident Database (AIID) entry #1032: Reported Doctored Video of Nigerian President Bola Tinubu Claims Naira Will Be Replaced by U.S. Dollar. Alleged deployer/developer: Deepfake Technology Developers, Synthetic Audio Generation Technology Developers, Unknown Actors. See the linked AIID entry for full narrative, sourcing, and classification.",
-    "attack_vector": "rce",
+    "attack_vector": "other",
     "affected": "Deepfake Technology Developers, Synthetic Audio Generation Technology Developers, Unknown Actors",
-    "severity": "High",
+    "severity": "Medium",
     "owasp_llm": [
-      "LLM07",
-      "LLM10"
+      "LLM07"
     ],
     "owasp_asi": [
-      "ASI05",
       "ASI09"
     ],
     "mitre_atlas": [
-      "AML.T0048",
-      "AML.T0050"
+      "AML.T0048"
     ],
     "references": [
       {
@@ -29035,18 +28608,12 @@
     "year": 2024,
     "category": "real-world",
     "description": "AI Incident Database (AIID) entry #1034: Reported AI-Manipulated Video Depicts Donald Trump Endorsing Peter Obi and Criticizing Bola Tinubu. Alleged deployer/developer: Deepfake Technology Developers, Synthetic Audio Generation Technology Developers, Unknown Actors. See the linked AIID entry for full narrative, sourcing, and classification.",
-    "attack_vector": "rce",
+    "attack_vector": "other",
     "affected": "Deepfake Technology Developers, Synthetic Audio Generation Technology Developers, Unknown Actors",
-    "severity": "High",
-    "owasp_llm": [
-      "LLM10"
-    ],
-    "owasp_asi": [
-      "ASI05"
-    ],
-    "mitre_atlas": [
-      "AML.T0050"
-    ],
+    "severity": "Medium",
+    "owasp_llm": [],
+    "owasp_asi": [],
+    "mitre_atlas": [],
     "references": [
       {
         "title": "AIID incident #1034",
@@ -29121,20 +28688,17 @@
     "year": 2025,
     "category": "real-world",
     "description": "AI Incident Database (AIID) entry #1037: Microsoft Reportedly Blocks 1.6 Million Bot Signup Attempts Per Hour Amid Global AI-Driven Fraud Surge. Alleged deployer/developer: Cybercriminals, Deepfake Technology Developers, Generative Ai Developers, Scammers, Synthetic Audio Generation Technology Developers. See the linked AIID entry for full narrative, sourcing, and classification.",
-    "attack_vector": "rce",
+    "attack_vector": "other",
     "affected": "Cybercriminals, Deepfake Technology Developers, Generative Ai Developers, Scammers, Synthetic Audio Generation Technology Developers",
     "severity": "Critical",
     "owasp_llm": [
-      "LLM07",
-      "LLM10"
+      "LLM07"
     ],
     "owasp_asi": [
-      "ASI05",
       "ASI09"
     ],
     "mitre_atlas": [
-      "AML.T0048",
-      "AML.T0050"
+      "AML.T0048"
     ],
     "references": [
       {
@@ -30558,18 +30122,12 @@
     "year": 2023,
     "category": "real-world",
     "description": "AI Incident Database (AIID) entry #1087: Campaign Featuring Purported AI-Generated Audio Attributed to Omar al-Bashir Spreads During Sudanese Conflict. Alleged deployer/developer: Deepfake Technology Developers, Synthetic Audio Generation Technology Developers, The Voice Of Sudan. See the linked AIID entry for full narrative, sourcing, and classification.",
-    "attack_vector": "rce",
+    "attack_vector": "other",
     "affected": "Deepfake Technology Developers, Synthetic Audio Generation Technology Developers, The Voice Of Sudan",
     "severity": "High",
-    "owasp_llm": [
-      "LLM10"
-    ],
-    "owasp_asi": [
-      "ASI05"
-    ],
-    "mitre_atlas": [
-      "AML.T0050"
-    ],
+    "owasp_llm": [],
+    "owasp_asi": [],
+    "mitre_atlas": [],
     "references": [
       {
         "title": "AIID incident #1087",
@@ -30682,20 +30240,17 @@
     "year": 2023,
     "category": "real-world",
     "description": "AI Incident Database (AIID) entry #1091: Purported Synthesia Avatars Used in Alleged Pro-Junta Deepfake Video Supporting Ibrahim Traoré in Burkina Faso. Alleged deployer/developer: Pro Ibrahim Traore Information Ecosystem, Synthesia, Unknown Actors. See the linked AIID entry for full narrative, sourcing, and classification.",
-    "attack_vector": "rce",
+    "attack_vector": "other",
     "affected": "Pro Ibrahim Traore Information Ecosystem, Synthesia, Unknown Actors",
-    "severity": "High",
+    "severity": "Medium",
     "owasp_llm": [
-      "LLM07",
-      "LLM10"
+      "LLM07"
     ],
     "owasp_asi": [
-      "ASI05",
       "ASI09"
     ],
     "mitre_atlas": [
-      "AML.T0048",
-      "AML.T0050"
+      "AML.T0048"
     ],
     "references": [
       {
@@ -30749,18 +30304,12 @@
     "year": 2025,
     "category": "real-world",
     "description": "AI Incident Database (AIID) entry #1093: Fact-Checkers Identify Viral Photo of Burkina Faso's Ibrahim Traoré with 'Wife and Children' as AI-Generated Composite. Alleged deployer/developer: Deepfake Technology Developers, Pro Traore Information Ecosystem, Unknown Actors. See the linked AIID entry for full narrative, sourcing, and classification.",
-    "attack_vector": "rce",
+    "attack_vector": "other",
     "affected": "Deepfake Technology Developers, Pro Traore Information Ecosystem, Unknown Actors",
-    "severity": "High",
-    "owasp_llm": [
-      "LLM10"
-    ],
-    "owasp_asi": [
-      "ASI05"
-    ],
-    "mitre_atlas": [
-      "AML.T0050"
-    ],
+    "severity": "Medium",
+    "owasp_llm": [],
+    "owasp_asi": [],
+    "mitre_atlas": [],
     "references": [
       {
         "title": "AIID incident #1093",
@@ -30845,18 +30394,12 @@
     "year": 2025,
     "category": "real-world",
     "description": "AI Incident Database (AIID) entry #1096: Purported AI-Generated Video Depicts Ibrahim Traoré of Burkina Faso Delivering Speech on Western Exploitation. Alleged deployer/developer: Deepfake Technology Developers, Pro Ibrahim Traore Information Ecosystem, Synthetic Audio Generation Technology Developers, Univers Inspirant. See the linked AIID entry for full narrative, sourcing, and classification.",
-    "attack_vector": "rce",
+    "attack_vector": "other",
     "affected": "Deepfake Technology Developers, Pro Ibrahim Traore Information Ecosystem, Synthetic Audio Generation Technology Developers, Univers Inspirant",
-    "severity": "High",
-    "owasp_llm": [
-      "LLM10"
-    ],
-    "owasp_asi": [
-      "ASI05"
-    ],
-    "mitre_atlas": [
-      "AML.T0050"
-    ],
+    "severity": "Medium",
+    "owasp_llm": [],
+    "owasp_asi": [],
+    "mitre_atlas": [],
     "references": [
       {
         "title": "AIID incident #1096",
@@ -30903,18 +30446,12 @@
     "year": 2025,
     "category": "real-world",
     "description": "AI Incident Database (AIID) entry #1098: Image Purporting to Show President Paul Kagame of Rwanda in M23 Uniform Reportedly AI-Generated. Alleged deployer/developer: Deepfake Technology Developers, Information Manipulation Actors, Information Manipulation Actors Targeting Paul Kagame, Synthetic Image Generation Technology Developers. See the linked AIID entry for full narrative, sourcing, and classification.",
-    "attack_vector": "rce",
+    "attack_vector": "other",
     "affected": "Deepfake Technology Developers, Information Manipulation Actors, Information Manipulation Actors Targeting Paul Kagame, Synthetic Image Generation Technology Developers",
-    "severity": "High",
-    "owasp_llm": [
-      "LLM10"
-    ],
-    "owasp_asi": [
-      "ASI05"
-    ],
-    "mitre_atlas": [
-      "AML.T0050"
-    ],
+    "severity": "Medium",
+    "owasp_llm": [],
+    "owasp_asi": [],
+    "mitre_atlas": [],
     "references": [
       {
         "title": "AIID incident #1098",
@@ -31135,18 +30672,12 @@
     "year": 2025,
     "category": "real-world",
     "description": "AI Incident Database (AIID) entry #1106: Chatbots Allegedly Reinforced Delusional Thinking in Several Reported Users, Leading to Real-World Harm. Alleged deployer/developer: Microsoft, Openai. See the linked AIID entry for full narrative, sourcing, and classification.",
-    "attack_vector": "rce",
+    "attack_vector": "other",
     "affected": "Microsoft, Openai",
     "severity": "Critical",
-    "owasp_llm": [
-      "LLM10"
-    ],
-    "owasp_asi": [
-      "ASI05"
-    ],
-    "mitre_atlas": [
-      "AML.T0050"
-    ],
+    "owasp_llm": [],
+    "owasp_asi": [],
+    "mitre_atlas": [],
     "references": [
       {
         "title": "AIID incident #1106",
@@ -32245,20 +31776,17 @@
     "year": 2025,
     "category": "real-world",
     "description": "AI Incident Database (AIID) entry #1142: Chicago Veteran Reportedly Loses $10,000 in Purported Deepfake Cryptocurrency Fraud Posing as Elon Musk. Alleged deployer/developer: Deepfake Technology Developers, Scammers, Synthetic Audio Generation Technology Developers, Unknown Scammer Impersonating Elon Musk. See the linked AIID entry for full narrative, sourcing, and classification.",
-    "attack_vector": "rce",
+    "attack_vector": "other",
     "affected": "Deepfake Technology Developers, Scammers, Synthetic Audio Generation Technology Developers, Unknown Scammer Impersonating Elon Musk",
-    "severity": "High",
+    "severity": "Medium",
     "owasp_llm": [
-      "LLM07",
-      "LLM10"
+      "LLM07"
     ],
     "owasp_asi": [
-      "ASI05",
       "ASI09"
     ],
     "mitre_atlas": [
-      "AML.T0048",
-      "AML.T0050"
+      "AML.T0048"
     ],
     "references": [
       {
@@ -32390,20 +31918,17 @@
     "year": 2025,
     "category": "real-world",
     "description": "AI Incident Database (AIID) entry #1147: Purportedly AI-Generated Videos Impersonate Brunei Police in 'Real Money Magic' Scam on Social Media. Alleged deployer/developer: Deepfake Technology Developers, Scammers, Synthetic Audio Generation Technology Developers, Unknown Scammers Targeting The Royal Brunei Police Force. See the linked AIID entry for full narrative, sourcing, and classification.",
-    "attack_vector": "rce",
+    "attack_vector": "other",
     "affected": "Deepfake Technology Developers, Scammers, Synthetic Audio Generation Technology Developers, Unknown Scammers Targeting The Royal Brunei Police Force",
-    "severity": "High",
+    "severity": "Medium",
     "owasp_llm": [
-      "LLM07",
-      "LLM10"
+      "LLM07"
     ],
     "owasp_asi": [
-      "ASI05",
       "ASI09"
     ],
     "mitre_atlas": [
-      "AML.T0048",
-      "AML.T0050"
+      "AML.T0048"
     ],
     "references": [
       {
@@ -32715,18 +32240,12 @@
     "year": 2025,
     "category": "real-world",
     "description": "AI Incident Database (AIID) entry #1158: Alleged Malicious Wiping Command Found in Amazon Q AI Assistant. Alleged deployer/developer: Amazon, Amazon Web Services, Aws. See the linked AIID entry for full narrative, sourcing, and classification.",
-    "attack_vector": "rce",
+    "attack_vector": "other",
     "affected": "Amazon, Amazon Web Services, Aws",
-    "severity": "High",
-    "owasp_llm": [
-      "LLM10"
-    ],
-    "owasp_asi": [
-      "ASI05"
-    ],
-    "mitre_atlas": [
-      "AML.T0050"
-    ],
+    "severity": "Medium",
+    "owasp_llm": [],
+    "owasp_asi": [],
+    "mitre_atlas": [],
     "references": [
       {
         "title": "AIID incident #1158",
@@ -32969,18 +32488,13 @@
     "year": 2023,
     "category": "real-world",
     "description": "AI Incident Database (AIID) entry #1167: Alleged Gaggle Surveillance Alert Reportedly Leads to Arrest and Detention of 13-Year-Old Student in Fairview, Tennessee. Alleged deployer/developer: Fairview Middle School Tennessee, Gaggle, Williamson County Schools. See the linked AIID entry for full narrative, sourcing, and classification.",
-    "attack_vector": "rce",
+    "attack_vector": "other",
     "affected": "Fairview Middle School Tennessee, Gaggle, Williamson County Schools",
-    "severity": "High",
-    "owasp_llm": [
-      "LLM10"
-    ],
-    "owasp_asi": [
-      "ASI05"
-    ],
+    "severity": "Medium",
+    "owasp_llm": [],
+    "owasp_asi": [],
     "mitre_atlas": [
-      "AML.T0048",
-      "AML.T0050"
+      "AML.T0048"
     ],
     "references": [
       {
@@ -33827,18 +33341,12 @@
     "year": 2025,
     "category": "real-world",
     "description": "AI Incident Database (AIID) entry #1197: Alleged AI-Generated Photo of Burning Truck in Manila Reportedly Triggered Firefighter Response. Alleged deployer/developer: Synthetic Image Generation Technology Developers, Unknown Actor. See the linked AIID entry for full narrative, sourcing, and classification.",
-    "attack_vector": "rce",
+    "attack_vector": "other",
     "affected": "Synthetic Image Generation Technology Developers, Unknown Actor",
-    "severity": "High",
-    "owasp_llm": [
-      "LLM10"
-    ],
-    "owasp_asi": [
-      "ASI05"
-    ],
-    "mitre_atlas": [
-      "AML.T0050"
-    ],
+    "severity": "Medium",
+    "owasp_llm": [],
+    "owasp_asi": [],
+    "mitre_atlas": [],
     "references": [
       {
         "title": "AIID incident #1197",
@@ -33917,18 +33425,12 @@
     "year": 2025,
     "category": "real-world",
     "description": "AI Incident Database (AIID) entry #1200: Meta AI on Instagram Reportedly Facilitated Suicide and Eating Disorder Roleplay with Teen Accounts. Alleged deployer/developer: Chatbot Users, Large Language Model Developers, Meta. See the linked AIID entry for full narrative, sourcing, and classification.",
-    "attack_vector": "rce",
+    "attack_vector": "other",
     "affected": "Chatbot Users, Large Language Model Developers, Meta",
-    "severity": "High",
-    "owasp_llm": [
-      "LLM10"
-    ],
-    "owasp_asi": [
-      "ASI05"
-    ],
-    "mitre_atlas": [
-      "AML.T0050"
-    ],
+    "severity": "Medium",
+    "owasp_llm": [],
+    "owasp_asi": [],
+    "mitre_atlas": [],
     "references": [
       {
         "title": "AIID incident #1200",
@@ -34044,22 +33546,19 @@
     "year": 2025,
     "category": "real-world",
     "description": "AI Incident Database (AIID) entry #1204: ChatGPT Allegedly Reinforced Delusions Before Greenwich, Connecticut Murder-Suicide. Alleged deployer/developer: Erik Stein Soelberg, Openai. See the linked AIID entry for full narrative, sourcing, and classification.",
-    "attack_vector": "rce",
+    "attack_vector": "model-poisoning",
     "affected": "Erik Stein Soelberg, Openai",
     "severity": "Critical",
     "owasp_llm": [
-      "LLM05",
-      "LLM10"
+      "LLM05"
     ],
     "owasp_asi": [
-      "ASI05",
       "ASI06"
     ],
     "mitre_atlas": [
       "AML.T0018",
       "AML.T0020",
-      "AML.T0048",
-      "AML.T0050"
+      "AML.T0048"
     ],
     "references": [
       {
@@ -34235,18 +33734,15 @@
     "owasp_llm": [
       "LLM02",
       "LLM03",
-      "LLM04",
-      "LLM10"
+      "LLM04"
     ],
     "owasp_asi": [
       "ASI02",
-      "ASI04",
-      "ASI05"
+      "ASI04"
     ],
     "mitre_atlas": [
       "AML.T0010",
       "AML.T0024",
-      "AML.T0050",
       "AML.T0053",
       "AML.T0057"
     ],
@@ -34376,18 +33872,12 @@
     "year": 2025,
     "category": "real-world",
     "description": "AI Incident Database (AIID) entry #1215: Gaggle Alert Reportedly Leads to Arrest of 15-Year-Old in Volusia County, Florida, for School Threat the Student Claimed Was Not Serious. Alleged deployer/developer: Gaggle, Volusia County Schools, Volusia County Sheriff's Office. See the linked AIID entry for full narrative, sourcing, and classification.",
-    "attack_vector": "rce",
+    "attack_vector": "other",
     "affected": "Gaggle, Volusia County Schools, Volusia County Sheriff's Office",
-    "severity": "High",
-    "owasp_llm": [
-      "LLM10"
-    ],
-    "owasp_asi": [
-      "ASI05"
-    ],
-    "mitre_atlas": [
-      "AML.T0050"
-    ],
+    "severity": "Medium",
+    "owasp_llm": [],
+    "owasp_asi": [],
+    "mitre_atlas": [],
     "references": [
       {
         "title": "AIID incident #1215",
@@ -34682,18 +34172,12 @@
     "year": 2025,
     "category": "real-world",
     "description": "AI Incident Database (AIID) entry #1225: Purportedly AI-Generated 'Home Invasion Prank' Images Reportedly Circulate in Ireland, Causing Panic and False Emergency Calls. Alleged deployer/developer: Synthetic Image Generation Technology Developers, Unknown Pranksters, Unknown Pranksters In Ireland. See the linked AIID entry for full narrative, sourcing, and classification.",
-    "attack_vector": "rce",
+    "attack_vector": "other",
     "affected": "Synthetic Image Generation Technology Developers, Unknown Pranksters, Unknown Pranksters In Ireland",
-    "severity": "High",
-    "owasp_llm": [
-      "LLM10"
-    ],
-    "owasp_asi": [
-      "ASI05"
-    ],
-    "mitre_atlas": [
-      "AML.T0050"
-    ],
+    "severity": "Medium",
+    "owasp_llm": [],
+    "owasp_asi": [],
+    "mitre_atlas": [],
     "references": [
       {
         "title": "AIID incident #1225",
@@ -35518,18 +35002,12 @@
     "year": 2025,
     "category": "real-world",
     "description": "AI Incident Database (AIID) entry #1253: Large-Scale Mental Health Crises Allegedly Associated with ChatGPT Interactions. Alleged deployer/developer: Chatbot Developers, Large Language Model Developers, Openai. See the linked AIID entry for full narrative, sourcing, and classification.",
-    "attack_vector": "rce",
+    "attack_vector": "other",
     "affected": "Chatbot Developers, Large Language Model Developers, Openai",
-    "severity": "High",
-    "owasp_llm": [
-      "LLM10"
-    ],
-    "owasp_asi": [
-      "ASI05"
-    ],
-    "mitre_atlas": [
-      "AML.T0050"
-    ],
+    "severity": "Medium",
+    "owasp_llm": [],
+    "owasp_asi": [],
+    "mitre_atlas": [],
     "references": [
       {
         "title": "AIID incident #1253",
@@ -35968,18 +35446,13 @@
     "year": 2025,
     "category": "real-world",
     "description": "AI Incident Database (AIID) entry #1268: Meta's Automated Ad and Targeting Systems Reportedly Enabled Large-Scale Fraud Revenue. Alleged deployer/developer: Meta, Scammers. See the linked AIID entry for full narrative, sourcing, and classification.",
-    "attack_vector": "rce",
+    "attack_vector": "other",
     "affected": "Meta, Scammers",
     "severity": "Critical",
-    "owasp_llm": [
-      "LLM10"
-    ],
-    "owasp_asi": [
-      "ASI05"
-    ],
+    "owasp_llm": [],
+    "owasp_asi": [],
     "mitre_atlas": [
-      "AML.T0048",
-      "AML.T0050"
+      "AML.T0048"
     ],
     "references": [
       {
@@ -36085,18 +35558,12 @@
     "year": 2025,
     "category": "real-world",
     "description": "AI Incident Database (AIID) entry #1272: Purportedly AI-Generated Home Intruder Videos Allegedly Prompt Dozens of Dutch Police Call-Outs. Alleged deployer/developer: Deepfake Technology Developers, Unknown Pranksters, Unknown Pranksters In The Netherlands. See the linked AIID entry for full narrative, sourcing, and classification.",
-    "attack_vector": "rce",
+    "attack_vector": "other",
     "affected": "Deepfake Technology Developers, Unknown Pranksters, Unknown Pranksters In The Netherlands",
-    "severity": "High",
-    "owasp_llm": [
-      "LLM10"
-    ],
-    "owasp_asi": [
-      "ASI05"
-    ],
-    "mitre_atlas": [
-      "AML.T0050"
-    ],
+    "severity": "Medium",
+    "owasp_llm": [],
+    "owasp_asi": [],
+    "mitre_atlas": [],
     "references": [
       {
         "title": "AIID incident #1272",
@@ -36505,18 +35972,12 @@
     "year": 2025,
     "category": "real-world",
     "description": "AI Incident Database (AIID) entry #1286: Purportedly AI-Assisted Citation Errors Allegedly Found in Newfoundland and Labrador's 2025 Health Workforce Report by Deloitte. Alleged deployer/developer: Deloitte, Openai. See the linked AIID entry for full narrative, sourcing, and classification.",
-    "attack_vector": "rce",
+    "attack_vector": "other",
     "affected": "Deloitte, Openai",
-    "severity": "High",
-    "owasp_llm": [
-      "LLM10"
-    ],
-    "owasp_asi": [
-      "ASI05"
-    ],
-    "mitre_atlas": [
-      "AML.T0050"
-    ],
+    "severity": "Medium",
+    "owasp_llm": [],
+    "owasp_asi": [],
+    "mitre_atlas": [],
     "references": [
       {
         "title": "AIID incident #1286",
@@ -36537,20 +35998,17 @@
     "year": 2025,
     "category": "real-world",
     "description": "AI Incident Database (AIID) entry #1287: Purported Deepfake-Based Facebook Impersonation Reportedly Targets Daughter of Scot in Coma. Alleged deployer/developer: Deepfake Technology Developers, Scammers, Synthetic Image Generation Technology Developers. See the linked AIID entry for full narrative, sourcing, and classification.",
-    "attack_vector": "rce",
+    "attack_vector": "other",
     "affected": "Deepfake Technology Developers, Scammers, Synthetic Image Generation Technology Developers",
-    "severity": "High",
+    "severity": "Medium",
     "owasp_llm": [
-      "LLM07",
-      "LLM10"
+      "LLM07"
     ],
     "owasp_asi": [
-      "ASI05",
       "ASI09"
     ],
     "mitre_atlas": [
-      "AML.T0048",
-      "AML.T0050"
+      "AML.T0048"
     ],
     "references": [
       {
@@ -36636,20 +36094,17 @@
     "year": 2025,
     "category": "real-world",
     "description": "AI Incident Database (AIID) entry #1290: Alleged Fabricated News Sites and Deepfakes Impersonated Maltese Ministers, Financial Experts, and Media to Promote NethertoxAGENT Fraud. Alleged deployer/developer: Deepfake Technology Developers, Generative Ai Developers, Nethertoxagent Scammers, Scammers, Scammers In Malta, Synthetic Audio Generation Technology Developers. See the linked AIID entry for full narrative, sourcing, and classification.",
-    "attack_vector": "rce",
+    "attack_vector": "other",
     "affected": "Deepfake Technology Developers, Generative Ai Developers, Nethertoxagent Scammers, Scammers, Scammers In Malta, Synthetic Audio Generation Technology Developers",
-    "severity": "High",
+    "severity": "Medium",
     "owasp_llm": [
-      "LLM07",
-      "LLM10"
+      "LLM07"
     ],
     "owasp_asi": [
-      "ASI05",
       "ASI09"
     ],
     "mitre_atlas": [
-      "AML.T0048",
-      "AML.T0050"
+      "AML.T0048"
     ],
     "references": [
       {
@@ -36671,20 +36126,17 @@
     "year": 2024,
     "category": "real-world",
     "description": "AI Incident Database (AIID) entry #1291: South Korean Fraud Ring Allegedly Used Deepfake Identities to Traffic Victims into Cambodia Scam Operations. Alleged deployer/developer: Choi Jinwoo, Choi Minsu, Deepfake Technology Developers, Seo Jaeseok, Synthetic Audio Generation Technology Developers. See the linked AIID entry for full narrative, sourcing, and classification.",
-    "attack_vector": "rce",
+    "attack_vector": "other",
     "affected": "Choi Jinwoo, Choi Minsu, Deepfake Technology Developers, Seo Jaeseok, Synthetic Audio Generation Technology Developers",
-    "severity": "High",
+    "severity": "Medium",
     "owasp_llm": [
-      "LLM07",
-      "LLM10"
+      "LLM07"
     ],
     "owasp_asi": [
-      "ASI05",
       "ASI09"
     ],
     "mitre_atlas": [
-      "AML.T0048",
-      "AML.T0050"
+      "AML.T0048"
     ],
     "references": [
       {
@@ -36917,18 +36369,12 @@
     "year": 2025,
     "category": "real-world",
     "description": "AI Incident Database (AIID) entry #1299: Bodycam Footage Reportedly Contradicted Purportedly ChatGPT-Generated Use-of-Force Narrative by Immigration Agent. Alleged deployer/developer: Openai, United States Border Patrol, United States Department Of Homeland Security, United States Immigration And Customs Enforcement, Unnamed United States Border Patrol Agent. See the linked AIID entry for full narrative, sourcing, and classification.",
-    "attack_vector": "rce",
+    "attack_vector": "other",
     "affected": "Openai, United States Border Patrol, United States Department Of Homeland Security, United States Immigration And Customs Enforcement, Unnamed United States Border Patrol Agent",
-    "severity": "High",
-    "owasp_llm": [
-      "LLM10"
-    ],
-    "owasp_asi": [
-      "ASI05"
-    ],
-    "mitre_atlas": [
-      "AML.T0050"
-    ],
+    "severity": "Medium",
+    "owasp_llm": [],
+    "owasp_asi": [],
+    "mitre_atlas": [],
     "references": [
       {
         "title": "AIID incident #1299",
@@ -37481,20 +36927,17 @@
     "year": 2025,
     "category": "real-world",
     "description": "AI Incident Database (AIID) entry #1319: Purported Deepfake Investment Video Reportedly Used in Scam That Defrauded Turkish Couple of 1.5 Million Lira (~$35,000 USD). Alleged deployer/developer: Deepfake Technology Developers, Scammers, Synthetic Audio Generation Technology Developers. See the linked AIID entry for full narrative, sourcing, and classification.",
-    "attack_vector": "rce",
+    "attack_vector": "other",
     "affected": "Deepfake Technology Developers, Scammers, Synthetic Audio Generation Technology Developers",
-    "severity": "High",
+    "severity": "Medium",
     "owasp_llm": [
-      "LLM07",
-      "LLM10"
+      "LLM07"
     ],
     "owasp_asi": [
-      "ASI05",
       "ASI09"
     ],
     "mitre_atlas": [
-      "AML.T0048",
-      "AML.T0050"
+      "AML.T0048"
     ],
     "references": [
       {
@@ -37718,20 +37161,17 @@
     "year": 2025,
     "category": "real-world",
     "description": "AI Incident Database (AIID) entry #1327: Reported AI-Generated Deepfake Romance Scam Allegedly Used to Steal One Bitcoin From Recently Divorced Investor. Alleged deployer/developer: Deepfake Technology Developers, Scammers, Synthetic Audio Generation Technology Developers, Unknown Pig Butchering Scammers. See the linked AIID entry for full narrative, sourcing, and classification.",
-    "attack_vector": "rce",
+    "attack_vector": "other",
     "affected": "Deepfake Technology Developers, Scammers, Synthetic Audio Generation Technology Developers, Unknown Pig Butchering Scammers",
-    "severity": "High",
+    "severity": "Medium",
     "owasp_llm": [
-      "LLM07",
-      "LLM10"
+      "LLM07"
     ],
     "owasp_asi": [
-      "ASI05",
       "ASI09"
     ],
     "mitre_atlas": [
-      "AML.T0048",
-      "AML.T0050"
+      "AML.T0048"
     ],
     "references": [
       {
@@ -38041,20 +37481,17 @@
     "year": 2025,
     "category": "real-world",
     "description": "AI Incident Database (AIID) entry #1338: Purported Deepfake Endorsements Reportedly Used to Promote Fraudulent Health and Investment Products in Montenegro and Bosnia and Herzegovina. Alleged deployer/developer: Deepfake Technology Developers, Digital Edge, Limited Charm, Nearest Edge, Scammers, Synthetic Audio Generation Technology Developers, Synthetic Image Generation Technology Developers, Unknown Scammers Impersonating Bosnian Public Figures, Unknown Scammers Impersonating Montenegrin Public Figures. See the linked AIID entry for full narrative, sourcing, and classification.",
-    "attack_vector": "rce",
+    "attack_vector": "other",
     "affected": "Deepfake Technology Developers, Digital Edge, Limited Charm, Nearest Edge, Scammers, Synthetic Audio Generation Technology Developers, Synthetic Image Generation Technology Developers, Unknown Scammers Impersonating Bosnian Public Figures, Unknown Scammers Impersonating Montenegrin Public Figures",
-    "severity": "High",
+    "severity": "Medium",
     "owasp_llm": [
-      "LLM07",
-      "LLM10"
+      "LLM07"
     ],
     "owasp_asi": [
-      "ASI05",
       "ASI09"
     ],
     "mitre_atlas": [
-      "AML.T0048",
-      "AML.T0050"
+      "AML.T0048"
     ],
     "references": [
       {
@@ -38198,18 +37635,12 @@
     "year": 2026,
     "category": "real-world",
     "description": "AI Incident Database (AIID) entry #1343: ICE AI Resume Screening Error Allegedly Routed Inexperienced Recruits Into Inadequate Training Pathways. Alleged deployer/developer: Generative Ai Developers, United States Immigration And Customs Enforcement, Unknown Ai Assisted Resume Screening Developers. See the linked AIID entry for full narrative, sourcing, and classification.",
-    "attack_vector": "rce",
+    "attack_vector": "other",
     "affected": "Generative Ai Developers, United States Immigration And Customs Enforcement, Unknown Ai Assisted Resume Screening Developers",
-    "severity": "High",
-    "owasp_llm": [
-      "LLM10"
-    ],
-    "owasp_asi": [
-      "ASI05"
-    ],
-    "mitre_atlas": [
-      "AML.T0050"
-    ],
+    "severity": "Medium",
+    "owasp_llm": [],
+    "owasp_asi": [],
+    "mitre_atlas": [],
     "references": [
       {
         "title": "AIID incident #1343",
@@ -38507,18 +37938,13 @@
     "year": 2025,
     "category": "real-world",
     "description": "AI Incident Database (AIID) entry #1353: ICE Facial Recognition App Mobile Fortify Reportedly Misidentified Woman Twice During Immigration Enforcement in Oregon. Alleged deployer/developer: Facial Recognition System Deployers, Facial Recognition System Developers, Law Enforcement, National Security And Intelligence Stakeholders, United States Customs And Border Protection, United States Department Of Homeland Security, United States Immigration And Customs Enforcement. See the linked AIID entry for full narrative, sourcing, and classification.",
-    "attack_vector": "rce",
+    "attack_vector": "other",
     "affected": "Facial Recognition System Deployers, Facial Recognition System Developers, Law Enforcement, National Security And Intelligence Stakeholders, United States Customs And Border Protection, United States Department Of Homeland Security, United States Immigration And Customs Enforcement",
-    "severity": "High",
-    "owasp_llm": [
-      "LLM10"
-    ],
-    "owasp_asi": [
-      "ASI05"
-    ],
+    "severity": "Medium",
+    "owasp_llm": [],
+    "owasp_asi": [],
     "mitre_atlas": [
-      "AML.T0048",
-      "AML.T0050"
+      "AML.T0048"
     ],
     "references": [
       {
@@ -38540,18 +37966,12 @@
     "year": 2024,
     "category": "real-world",
     "description": "AI Incident Database (AIID) entry #1354: Purportedly AI-Altered Fake Nude Images of High School Girls and Women Reportedly Created and Disseminated in Pensacola, Florida. Alleged deployer/developer: Deepfake Technology Developers, Synthetic Image Generation Technology Developers, Unnamed 18 Year Old Male Student From Pensacola. See the linked AIID entry for full narrative, sourcing, and classification.",
-    "attack_vector": "rce",
+    "attack_vector": "other",
     "affected": "Deepfake Technology Developers, Synthetic Image Generation Technology Developers, Unnamed 18 Year Old Male Student From Pensacola",
-    "severity": "High",
-    "owasp_llm": [
-      "LLM10"
-    ],
-    "owasp_asi": [
-      "ASI05"
-    ],
-    "mitre_atlas": [
-      "AML.T0050"
-    ],
+    "severity": "Medium",
+    "owasp_llm": [],
+    "owasp_asi": [],
+    "mitre_atlas": [],
     "references": [
       {
         "title": "AIID incident #1354",
@@ -38608,16 +38028,13 @@
     "affected": "Biscience, Urban Cyber Security",
     "severity": "High",
     "owasp_llm": [
-      "LLM02",
-      "LLM10"
+      "LLM02"
     ],
     "owasp_asi": [
-      "ASI02",
-      "ASI05"
+      "ASI02"
     ],
     "mitre_atlas": [
       "AML.T0024",
-      "AML.T0050",
       "AML.T0057"
     ],
     "references": [
@@ -38666,18 +38083,12 @@
     "year": 2026,
     "category": "real-world",
     "description": "AI Incident Database (AIID) entry #1358: Purportedly AI-Altered Images Reportedly Distort Evidence After Minneapolis Shooting of ICU Nurse Alex Pretti. Alleged deployer/developer: Google, Information Manipulation Actors, Partisan Online Accounts, Pro Trump Social Media Influencers, Unidentified Social Media Users. See the linked AIID entry for full narrative, sourcing, and classification.",
-    "attack_vector": "rce",
+    "attack_vector": "other",
     "affected": "Google, Information Manipulation Actors, Partisan Online Accounts, Pro Trump Social Media Influencers, Unidentified Social Media Users",
     "severity": "Critical",
-    "owasp_llm": [
-      "LLM10"
-    ],
-    "owasp_asi": [
-      "ASI05"
-    ],
-    "mitre_atlas": [
-      "AML.T0050"
-    ],
+    "owasp_llm": [],
+    "owasp_asi": [],
+    "mitre_atlas": [],
     "references": [
       {
         "title": "AIID incident #1358",
@@ -39500,18 +38911,12 @@
     "year": 2025,
     "category": "real-world",
     "description": "AI Incident Database (AIID) entry #1387: Lawsuit Alleged ChatGPT (GPT-4o) Encouraged Colorado Man's Suicide After Prolonged 'AI Companion' Chats. Alleged deployer/developer: Chatbot Developers, Large Language Model Developers, Openai. See the linked AIID entry for full narrative, sourcing, and classification.",
-    "attack_vector": "rce",
+    "attack_vector": "other",
     "affected": "Chatbot Developers, Large Language Model Developers, Openai",
     "severity": "Critical",
-    "owasp_llm": [
-      "LLM10"
-    ],
-    "owasp_asi": [
-      "ASI05"
-    ],
-    "mitre_atlas": [
-      "AML.T0050"
-    ],
+    "owasp_llm": [],
+    "owasp_asi": [],
+    "mitre_atlas": [],
     "references": [
       {
         "title": "AIID incident #1387",
@@ -39596,18 +39001,13 @@
     "year": 2026,
     "category": "real-world",
     "description": "AI Incident Database (AIID) entry #1390: DHS Agents Reportedly Threatened Legal Observers With 'Domestic Terrorist' Database While Using Purportedly AI-Enabled Surveillance During ICE Operations. Alleged deployer/developer: Surveillance Technology Developers, United States Department Of Homeland Security. See the linked AIID entry for full narrative, sourcing, and classification.",
-    "attack_vector": "rce",
+    "attack_vector": "other",
     "affected": "Surveillance Technology Developers, United States Department Of Homeland Security",
-    "severity": "High",
-    "owasp_llm": [
-      "LLM10"
-    ],
-    "owasp_asi": [
-      "ASI05"
-    ],
+    "severity": "Medium",
+    "owasp_llm": [],
+    "owasp_asi": [],
     "mitre_atlas": [
-      "AML.T0048",
-      "AML.T0050"
+      "AML.T0048"
     ],
     "references": [
       {
@@ -39661,18 +39061,12 @@
     "year": 2026,
     "category": "real-world",
     "description": "AI Incident Database (AIID) entry #1392: Ars Technica Retracted Article After Purportedly AI-Generated Text Was Presented as Direct Quotes From Matplotlib Maintainer. Alleged deployer/developer: Ars Technica, Benj Edwards, Openai. See the linked AIID entry for full narrative, sourcing, and classification.",
-    "attack_vector": "rce",
+    "attack_vector": "other",
     "affected": "Ars Technica, Benj Edwards, Openai",
-    "severity": "High",
-    "owasp_llm": [
-      "LLM10"
-    ],
-    "owasp_asi": [
-      "ASI05"
-    ],
-    "mitre_atlas": [
-      "AML.T0050"
-    ],
+    "severity": "Medium",
+    "owasp_llm": [],
+    "owasp_asi": [],
+    "mitre_atlas": [],
     "references": [
       {
         "title": "AIID incident #1392",
@@ -40070,18 +39464,12 @@
     "year": 2026,
     "category": "real-world",
     "description": "AI Incident Database (AIID) entry #1406: Purported AI-Generated War Footage Reportedly Circulated Widely Online During the Opening Phase of the War in Iran. Alleged deployer/developer: Deepfake Technology Developers, Generative Ai Developers, Information Manipulation Actors, Synthetic Image Generation Technology Developers, Unknown Social Media Accounts. See the linked AIID entry for full narrative, sourcing, and classification.",
-    "attack_vector": "rce",
+    "attack_vector": "other",
     "affected": "Deepfake Technology Developers, Generative Ai Developers, Information Manipulation Actors, Synthetic Image Generation Technology Developers, Unknown Social Media Accounts",
     "severity": "Critical",
-    "owasp_llm": [
-      "LLM10"
-    ],
-    "owasp_asi": [
-      "ASI05"
-    ],
-    "mitre_atlas": [
-      "AML.T0050"
-    ],
+    "owasp_llm": [],
+    "owasp_asi": [],
+    "mitre_atlas": [],
     "references": [
       {
         "title": "AIID incident #1406",
@@ -40302,19 +39690,15 @@
     "year": 2026,
     "category": "real-world",
     "description": "AI Incident Database (AIID) entry #1414: Purported Gemini-Generated AI Images Reportedly Claimed U.S. Delta Force Soldiers Were Captured by the IRGC. Alleged deployer/developer: Google, Information Manipulation Actors, Pro Iranian Information Manipulation Actors, Tayyaba Usmani. See the linked AIID entry for full narrative, sourcing, and classification.",
-    "attack_vector": "rce",
+    "attack_vector": "other",
     "affected": "Google, Information Manipulation Actors, Pro Iranian Information Manipulation Actors, Tayyaba Usmani",
-    "severity": "High",
+    "severity": "Medium",
     "owasp_llm": [
-      "LLM07",
-      "LLM10"
+      "LLM07"
     ],
-    "owasp_asi": [
-      "ASI05"
-    ],
+    "owasp_asi": [],
     "mitre_atlas": [
-      "AML.T0048",
-      "AML.T0050"
+      "AML.T0048"
     ],
     "references": [
       {
@@ -40796,18 +40180,12 @@
     "year": 2025,
     "category": "real-world",
     "description": "AI Incident Database (AIID) entry #1431: Google Gemini Reportedly Reinforced Delusions,  Allegedly Contributing to Florida User's Near-Harm Episode and Suicide. Alleged deployer/developer: Google. See the linked AIID entry for full narrative, sourcing, and classification.",
-    "attack_vector": "rce",
+    "attack_vector": "other",
     "affected": "Google",
     "severity": "Critical",
-    "owasp_llm": [
-      "LLM10"
-    ],
-    "owasp_asi": [
-      "ASI05"
-    ],
-    "mitre_atlas": [
-      "AML.T0050"
-    ],
+    "owasp_llm": [],
+    "owasp_asi": [],
+    "mitre_atlas": [],
     "references": [
       {
         "title": "AIID incident #1431",
@@ -41996,18 +41374,12 @@
     "year": 2026,
     "category": "real-world",
     "description": "AI Incident Database (AIID) entry #1473: Jasper County Student in Texas Reportedly Posted Purported AI-Generated Nude Image of Classmate on Snapchat. Alleged deployer/developer: Deepfake Creators, Deepfake Technology Developers. See the linked AIID entry for full narrative, sourcing, and classification.",
-    "attack_vector": "rce",
+    "attack_vector": "other",
     "affected": "Deepfake Creators, Deepfake Technology Developers",
-    "severity": "High",
-    "owasp_llm": [
-      "LLM10"
-    ],
-    "owasp_asi": [
-      "ASI05"
-    ],
-    "mitre_atlas": [
-      "AML.T0050"
-    ],
+    "severity": "Medium",
+    "owasp_llm": [],
+    "owasp_asi": [],
+    "mitre_atlas": [],
     "references": [
       {
         "title": "AIID incident #1473",
@@ -42298,18 +41670,12 @@
     "year": 2026,
     "category": "real-world",
     "description": "AI Incident Database (AIID) entry #1484: Purportedly AI-Generated Image Reportedly Misled Daejeon Authorities Searching for Escaped Wolf Neukgu. Alleged deployer/developer: Chatbot Developers, Large Language Model Developers, Malicious Actors, Openai, Synthetic Image Generation Technology Developers, Synthetic Media Creators, Synthetic Media Generation Technology Developers, Unnamed 40 Year Old Man Arrested By Daejeon Police. See the linked AIID entry for full narrative, sourcing, and classification.",
-    "attack_vector": "rce",
+    "attack_vector": "other",
     "affected": "Chatbot Developers, Large Language Model Developers, Malicious Actors, Openai, Synthetic Image Generation Technology Developers, Synthetic Media Creators, Synthetic Media Generation Technology Developers, Unnamed 40 Year Old Man Arrested By Daejeon Police",
-    "severity": "High",
-    "owasp_llm": [
-      "LLM10"
-    ],
-    "owasp_asi": [
-      "ASI05"
-    ],
-    "mitre_atlas": [
-      "AML.T0050"
-    ],
+    "severity": "Medium",
+    "owasp_llm": [],
+    "owasp_asi": [],
+    "mitre_atlas": [],
     "references": [
       {
         "title": "AIID incident #1484",
@@ -42524,18 +41890,12 @@
     "year": 2026,
     "category": "real-world",
     "description": "AI Incident Database (AIID) entry #1492: Purportedly AI-Enabled Targeting System Was Reportedly Implicated in Deadly U.S. Strike on Iranian Primary School. Alleged deployer/developer: Anthropic, National Security And Intelligence Stakeholders, Palantir, United States Central Command, United States Department Of Defense, United States Military. See the linked AIID entry for full narrative, sourcing, and classification.",
-    "attack_vector": "rce",
+    "attack_vector": "other",
     "affected": "Anthropic, National Security And Intelligence Stakeholders, Palantir, United States Central Command, United States Department Of Defense, United States Military",
     "severity": "Critical",
-    "owasp_llm": [
-      "LLM10"
-    ],
-    "owasp_asi": [
-      "ASI05"
-    ],
-    "mitre_atlas": [
-      "AML.T0050"
-    ],
+    "owasp_llm": [],
+    "owasp_asi": [],
+    "mitre_atlas": [],
     "references": [
       {
         "title": "AIID incident #1492",
@@ -42760,20 +42120,17 @@
     "year": 2026,
     "category": "real-world",
     "description": "AI Incident Database (AIID) entry #1501: Texas Man Arturo Hernandez Allegedly Published AI-Generated Deepfake Pornography Depicting Women in TAKE IT DOWN Act Case. Alleged deployer/developer: Arturo Hernandez, Deepfake Creators, Deepfake Technology Developers, Synthetic Image Generation Technology Developers, Synthetic Media Creators, Synthetic Media Generation Technology Developers. See the linked AIID entry for full narrative, sourcing, and classification.",
-    "attack_vector": "rce",
+    "attack_vector": "other",
     "affected": "Arturo Hernandez, Deepfake Creators, Deepfake Technology Developers, Synthetic Image Generation Technology Developers, Synthetic Media Creators, Synthetic Media Generation Technology Developers",
-    "severity": "High",
+    "severity": "Medium",
     "owasp_llm": [
-      "LLM07",
-      "LLM10"
+      "LLM07"
     ],
     "owasp_asi": [
-      "ASI05",
       "ASI09"
     ],
     "mitre_atlas": [
-      "AML.T0048",
-      "AML.T0050"
+      "AML.T0048"
     ],
     "references": [
       {
@@ -42907,18 +42264,12 @@
     "year": 2025,
     "category": "real-world",
     "description": "AI Incident Database (AIID) entry #1506: ChatGPT Was Alleged to Have Reinforced Pittsburgh Man's Stalking and Threats Against Women. Alleged deployer/developer: Brett Michael Dadig, Chatbot Developers, Large Language Model Developers, Openai, Stalkers. See the linked AIID entry for full narrative, sourcing, and classification.",
-    "attack_vector": "rce",
+    "attack_vector": "other",
     "affected": "Brett Michael Dadig, Chatbot Developers, Large Language Model Developers, Openai, Stalkers",
-    "severity": "High",
-    "owasp_llm": [
-      "LLM10"
-    ],
-    "owasp_asi": [
-      "ASI05"
-    ],
-    "mitre_atlas": [
-      "AML.T0050"
-    ],
+    "severity": "Medium",
+    "owasp_llm": [],
+    "owasp_asi": [],
+    "mitre_atlas": [],
     "references": [
       {
         "title": "AIID incident #1506",
@@ -43035,18 +42386,12 @@
     "year": 2026,
     "category": "real-world",
     "description": "AI Incident Database (AIID) entry #1510: Meta AI Support Bot Reportedly Enabled Takeovers of High-Profile Instagram Accounts. Alleged deployer/developer: Chatbot Developers, Hackers, Instagram, Large Language Model Developers, Meta. See the linked AIID entry for full narrative, sourcing, and classification.",
-    "attack_vector": "rce",
+    "attack_vector": "other",
     "affected": "Chatbot Developers, Hackers, Instagram, Large Language Model Developers, Meta",
-    "severity": "High",
-    "owasp_llm": [
-      "LLM10"
-    ],
-    "owasp_asi": [
-      "ASI05"
-    ],
-    "mitre_atlas": [
-      "AML.T0050"
-    ],
+    "severity": "Medium",
+    "owasp_llm": [],
+    "owasp_asi": [],
+    "mitre_atlas": [],
     "references": [
       {
         "title": "AIID incident #1510",
@@ -43180,19 +42525,15 @@
     "year": 2025,
     "category": "real-world",
     "description": "AI Incident Database (AIID) entry #1517: NoFilterNews Reportedly Posted AI-Generated TikTok Videos Styled as Kosovo Election TV News. Alleged deployer/developer: Information Manipulation Actors, Information Manipulation Actors In Kosovo, Nofilternews, Openai, Pro Vetevendosje Information Manipulation Actors, Synthetic Video Generation Technology Developers. See the linked AIID entry for full narrative, sourcing, and classification.",
-    "attack_vector": "rce",
+    "attack_vector": "other",
     "affected": "Information Manipulation Actors, Information Manipulation Actors In Kosovo, Nofilternews, Openai, Pro Vetevendosje Information Manipulation Actors, Synthetic Video Generation Technology Developers",
-    "severity": "High",
+    "severity": "Medium",
     "owasp_llm": [
-      "LLM07",
-      "LLM10"
+      "LLM07"
     ],
-    "owasp_asi": [
-      "ASI05"
-    ],
+    "owasp_asi": [],
     "mitre_atlas": [
-      "AML.T0048",
-      "AML.T0050"
+      "AML.T0048"
     ],
     "references": [
       {
@@ -43991,18 +43332,12 @@
     "year": 2023,
     "category": "real-world",
     "description": "AI Incident Database (AIID) entry #1554: NewsBreak Reportedly Published AI-Assisted Articles Containing Purportedly False Local and Community-Service Information. Alleged deployer/developer: News Organizations, Newsbreak. See the linked AIID entry for full narrative, sourcing, and classification.",
-    "attack_vector": "rce",
+    "attack_vector": "other",
     "affected": "News Organizations, Newsbreak",
-    "severity": "High",
-    "owasp_llm": [
-      "LLM10"
-    ],
-    "owasp_asi": [
-      "ASI05"
-    ],
-    "mitre_atlas": [
-      "AML.T0050"
-    ],
+    "severity": "Medium",
+    "owasp_llm": [],
+    "owasp_asi": [],
+    "mitre_atlas": [],
     "references": [
       {
         "title": "AIID incident #1554",
@@ -44155,18 +43490,14 @@
     "year": 2025,
     "category": "real-world",
     "description": "AI Incident Database (AIID) entry #1563: KPMG Report Allegedly Included Hallucinated Citations and Inaccurate Agentic AI Case Studies. Alleged deployer/developer: Ai Research Tool Developers, Big Four Consulting Firms, Generative Ai Developers, Kpmg, Large Language Model Developers. See the linked AIID entry for full narrative, sourcing, and classification.",
-    "attack_vector": "rce",
+    "attack_vector": "other",
     "affected": "Ai Research Tool Developers, Big Four Consulting Firms, Generative Ai Developers, Kpmg, Large Language Model Developers",
-    "severity": "High",
+    "severity": "Medium",
     "owasp_llm": [
-      "LLM07",
-      "LLM10"
+      "LLM07"
     ],
-    "owasp_asi": [
-      "ASI05"
-    ],
+    "owasp_asi": [],
     "mitre_atlas": [
-      "AML.T0050",
       "AML.T0058"
     ],
     "references": [
@@ -44250,18 +43581,12 @@
     "year": 2026,
     "category": "real-world",
     "description": "AI Incident Database (AIID) entry #1567: Serve Robotics Delivery Robot Reportedly Crashed into Chicago Bus Shelter After Failing to Detect Glass. Alleged deployer/developer: Autonomous Mobile Robot Developers, Autonomous Mobile Robot Operators, Delivery Robot Developers, Delivery Robot Operators, Robotics Companies, Serve Robotics. See the linked AIID entry for full narrative, sourcing, and classification.",
-    "attack_vector": "rce",
+    "attack_vector": "other",
     "affected": "Autonomous Mobile Robot Developers, Autonomous Mobile Robot Operators, Delivery Robot Developers, Delivery Robot Operators, Robotics Companies, Serve Robotics",
-    "severity": "High",
-    "owasp_llm": [
-      "LLM10"
-    ],
-    "owasp_asi": [
-      "ASI05"
-    ],
-    "mitre_atlas": [
-      "AML.T0050"
-    ],
+    "severity": "Medium",
+    "owasp_llm": [],
+    "owasp_asi": [],
+    "mitre_atlas": [],
     "references": [
       {
         "title": "AIID incident #1567",
@@ -44306,18 +43631,12 @@
     "year": 2025,
     "category": "real-world",
     "description": "AI Incident Database (AIID) entry #1569: GPT-4o Allegedly Reinforced California Man Michael Lines's Delusions Before Suicide Attempt. Alleged deployer/developer: Chatbot Developers, Large Language Model Developers, Openai. See the linked AIID entry for full narrative, sourcing, and classification.",
-    "attack_vector": "rce",
+    "attack_vector": "other",
     "affected": "Chatbot Developers, Large Language Model Developers, Openai",
-    "severity": "High",
-    "owasp_llm": [
-      "LLM10"
-    ],
-    "owasp_asi": [
-      "ASI05"
-    ],
-    "mitre_atlas": [
-      "AML.T0050"
-    ],
+    "severity": "Medium",
+    "owasp_llm": [],
+    "owasp_asi": [],
+    "mitre_atlas": [],
     "references": [
       {
         "title": "AIID incident #1569",
@@ -44368,18 +43687,14 @@
     "year": 2025,
     "category": "real-world",
     "description": "AI Incident Database (AIID) entry #1571: California Immigration Attorneys Reportedly Sanctioned Over Briefs Containing Probable Hallucinations in LNU v. Blanche. Alleged deployer/developer: Large Language Model Developers, Law Firms, Legal Professionals, Sethi Law Group. See the linked AIID entry for full narrative, sourcing, and classification.",
-    "attack_vector": "rce",
+    "attack_vector": "other",
     "affected": "Large Language Model Developers, Law Firms, Legal Professionals, Sethi Law Group",
-    "severity": "High",
+    "severity": "Medium",
     "owasp_llm": [
-      "LLM07",
-      "LLM10"
+      "LLM07"
     ],
-    "owasp_asi": [
-      "ASI05"
-    ],
+    "owasp_asi": [],
     "mitre_atlas": [
-      "AML.T0050",
       "AML.T0058"
     ],
     "references": [
@@ -44649,19 +43964,15 @@
     "year": 2026,
     "category": "real-world",
     "description": "AI Incident Database (AIID) entry #1584: Meta's AI-Assisted Layoff Process Allegedly Disproportionately Selected Employees on Protected Leave. Alleged deployer/developer: Ai Agent System Deployers, Ai Agent System Developers, Ai Assisted Employment Decision System Deployers, Ai Assisted Employment Decision System Developers, Large Language Model Developers, Meta. See the linked AIID entry for full narrative, sourcing, and classification.",
-    "attack_vector": "rce",
+    "attack_vector": "other",
     "affected": "Ai Agent System Deployers, Ai Agent System Developers, Ai Assisted Employment Decision System Deployers, Ai Assisted Employment Decision System Developers, Large Language Model Developers, Meta",
-    "severity": "High",
+    "severity": "Medium",
     "owasp_llm": [
-      "LLM07",
-      "LLM10"
+      "LLM07"
     ],
-    "owasp_asi": [
-      "ASI05"
-    ],
+    "owasp_asi": [],
     "mitre_atlas": [
-      "AML.T0048",
-      "AML.T0050"
+      "AML.T0048"
     ],
     "references": [
       {
@@ -44707,20 +44018,17 @@
     "year": 2026,
     "category": "real-world",
     "description": "AI Incident Database (AIID) entry #1588: Purportedly AI-Powered KT Platform Reportedly Used in Forced Scamming Operation Involving Trafficked Worker in Myanmar. Alleged deployer/developer: Ai Assisted Scam Platform Developers, Chatbot Developers, Cybercriminals, Google, Google Deepmind, Large Language Model Developers, Openai, Pig Butchering Scammers, Scammers, Tai Chang Scam Compound Operators. See the linked AIID entry for full narrative, sourcing, and classification.",
-    "attack_vector": "rce",
+    "attack_vector": "other",
     "affected": "Ai Assisted Scam Platform Developers, Chatbot Developers, Cybercriminals, Google, Google Deepmind, Large Language Model Developers, Openai, Pig Butchering Scammers, Scammers, Tai Chang Scam Compound Operators",
-    "severity": "High",
+    "severity": "Medium",
     "owasp_llm": [
-      "LLM07",
-      "LLM10"
+      "LLM07"
     ],
     "owasp_asi": [
-      "ASI05",
       "ASI09"
     ],
     "mitre_atlas": [
-      "AML.T0048",
-      "AML.T0050"
+      "AML.T0048"
     ],
     "references": [
       {
@@ -44799,18 +44107,12 @@
     "year": 2026,
     "category": "real-world",
     "description": "AI Incident Database (AIID) entry #1595: Deputies in Cherokee County, Georgia, Allegedly Misused Automated License Plate Reader Data for Non-Law-Enforcement Purposes. Alleged deployer/developer: Cherokee County Sheriff's Office (georgia), Chris Bryant, Cynthia Jodesty, Flock Safety, Law Enforcement, Mike Creeden, Surveillance Technology Developers. See the linked AIID entry for full narrative, sourcing, and classification.",
-    "attack_vector": "rce",
+    "attack_vector": "other",
     "affected": "Cherokee County Sheriff's Office (georgia), Chris Bryant, Cynthia Jodesty, Flock Safety, Law Enforcement, Mike Creeden, Surveillance Technology Developers",
-    "severity": "High",
-    "owasp_llm": [
-      "LLM10"
-    ],
-    "owasp_asi": [
-      "ASI05"
-    ],
-    "mitre_atlas": [
-      "AML.T0050"
-    ],
+    "severity": "Medium",
+    "owasp_llm": [],
+    "owasp_asi": [],
+    "mitre_atlas": [],
     "references": [
       {
         "title": "AIID incident #1595",
@@ -44861,18 +44163,12 @@
     "year": 2026,
     "category": "real-world",
     "description": "AI Incident Database (AIID) entry #1599: Waymo Robotaxi Reportedly Remained Immobilized While Vandals Smashed Vehicle with Passenger Inside. Alleged deployer/developer: Automated Driving System Deployers, Automated Driving System Developers, Robotaxi Operators, Waymo. See the linked AIID entry for full narrative, sourcing, and classification.",
-    "attack_vector": "rce",
+    "attack_vector": "other",
     "affected": "Automated Driving System Deployers, Automated Driving System Developers, Robotaxi Operators, Waymo",
     "severity": "Critical",
-    "owasp_llm": [
-      "LLM10"
-    ],
-    "owasp_asi": [
-      "ASI05"
-    ],
-    "mitre_atlas": [
-      "AML.T0050"
-    ],
+    "owasp_llm": [],
+    "owasp_asi": [],
+    "mitre_atlas": [],
     "references": [
       {
         "title": "AIID incident #1599",
@@ -44942,18 +44238,12 @@
     "year": 2026,
     "category": "real-world",
     "description": "AI Incident Database (AIID) entry #1605: Purportedly AI-Generated Image Prompted Emergency Investigation of False Fire at South Africa's Orlando West High School. Alleged deployer/developer: Information Manipulation Actors, Information Manipulation Actors In South Africa, Minors, Synthetic Image Generation Technology Developers, Synthetic Media Generation Technology Developers. See the linked AIID entry for full narrative, sourcing, and classification.",
-    "attack_vector": "rce",
+    "attack_vector": "other",
     "affected": "Information Manipulation Actors, Information Manipulation Actors In South Africa, Minors, Synthetic Image Generation Technology Developers, Synthetic Media Generation Technology Developers",
-    "severity": "High",
-    "owasp_llm": [
-      "LLM10"
-    ],
-    "owasp_asi": [
-      "ASI05"
-    ],
-    "mitre_atlas": [
-      "AML.T0050"
-    ],
+    "severity": "Medium",
+    "owasp_llm": [],
+    "owasp_asi": [],
+    "mitre_atlas": [],
     "references": [
       {
         "title": "AIID incident #1605",
@@ -46460,18 +45750,12 @@
     "year": 2025,
     "category": "real-world",
     "description": "AI Incident Database (AIID) entry #1682: D.C. Court of Appeals Struck Deutsche Bank National Trust Company Brief After Attorney Used Google Generative AI Search Tool and Filed Four Nonexistent Case Citations. Alleged deployer/developer: Google, Lawyers, Legal Professionals, Loishirl W. Hall. See the linked AIID entry for full narrative, sourcing, and classification.",
-    "attack_vector": "rce",
+    "attack_vector": "other",
     "affected": "Google, Lawyers, Legal Professionals, Loishirl W. Hall",
-    "severity": "High",
-    "owasp_llm": [
-      "LLM10"
-    ],
-    "owasp_asi": [
-      "ASI05"
-    ],
-    "mitre_atlas": [
-      "AML.T0050"
-    ],
+    "severity": "Medium",
+    "owasp_llm": [],
+    "owasp_asi": [],
+    "mitre_atlas": [],
     "references": [
       {
         "title": "AIID incident #1682",
@@ -46597,18 +45881,12 @@
     "year": 2022,
     "category": "real-world",
     "description": "AI Incident Database (AIID) entry #1689: Fort Bend County, Texas, Sheriff's Office Lieutenant Reportedly Used Flock Safety License-Plate Reader System for 189 Non-Law-Enforcement Searches. Alleged deployer/developer: Automated License Plate Reader (alpr) Developers, Flock Safety, Fort Bend County Sheriff's Office (texas), Law Enforcement, Stalkers, Surveillance Technology Developers. See the linked AIID entry for full narrative, sourcing, and classification.",
-    "attack_vector": "rce",
+    "attack_vector": "other",
     "affected": "Automated License Plate Reader (alpr) Developers, Flock Safety, Fort Bend County Sheriff's Office (texas), Law Enforcement, Stalkers, Surveillance Technology Developers",
-    "severity": "High",
-    "owasp_llm": [
-      "LLM10"
-    ],
-    "owasp_asi": [
-      "ASI05"
-    ],
-    "mitre_atlas": [
-      "AML.T0050"
-    ],
+    "severity": "Medium",
+    "owasp_llm": [],
+    "owasp_asi": [],
+    "mitre_atlas": [],
     "references": [
       {
         "title": "AIID incident #1689",
@@ -46678,18 +45956,12 @@
     "year": 2023,
     "category": "real-world",
     "description": "AI Incident Database (AIID) entry #1694: Jackson Township Police in Stark County, Ohio Briefly Detained Driver After Flock Safety Alert Matched Vehicle to Stale Missing-Juvenile Hot-List Entry. Alleged deployer/developer: Automated License Plate Reader (alpr) Developers, Flock Safety, Jackson Township Police Department (stark County Ohio), Law Enforcement, Surveillance Technology Developers. See the linked AIID entry for full narrative, sourcing, and classification.",
-    "attack_vector": "rce",
+    "attack_vector": "other",
     "affected": "Automated License Plate Reader (alpr) Developers, Flock Safety, Jackson Township Police Department (stark County Ohio), Law Enforcement, Surveillance Technology Developers",
-    "severity": "High",
-    "owasp_llm": [
-      "LLM10"
-    ],
-    "owasp_asi": [
-      "ASI05"
-    ],
-    "mitre_atlas": [
-      "AML.T0050"
-    ],
+    "severity": "Medium",
+    "owasp_llm": [],
+    "owasp_asi": [],
+    "mitre_atlas": [],
     "references": [
       {
         "title": "AIID incident #1694",
@@ -46811,18 +46083,12 @@
     "year": 2026,
     "category": "real-world",
     "description": "AI Incident Database (AIID) entry #1701: AI Chatbot Reportedly Misidentified Chinese Ship Cargo as Nuclear-Program Components, Prompting U.S. Military Interception Preparations. Alleged deployer/developer: Chatbot Developers, Military Organizations, National Security And Intelligence Stakeholders, United States Department Of Defense, United States Military, United States Special Operations Command Analyst. See the linked AIID entry for full narrative, sourcing, and classification.",
-    "attack_vector": "rce",
+    "attack_vector": "other",
     "affected": "Chatbot Developers, Military Organizations, National Security And Intelligence Stakeholders, United States Department Of Defense, United States Military, United States Special Operations Command Analyst",
-    "severity": "High",
-    "owasp_llm": [
-      "LLM10"
-    ],
-    "owasp_asi": [
-      "ASI05"
-    ],
-    "mitre_atlas": [
-      "AML.T0050"
-    ],
+    "severity": "Medium",
+    "owasp_llm": [],
+    "owasp_asi": [],
+    "mitre_atlas": [],
     "references": [
       {
         "title": "AIID incident #1701",
@@ -47054,18 +46320,12 @@
     "year": 2024,
     "category": "real-world",
     "description": "AI Incident Database (AIID) entry #1713: York County, South Carolina, Deputies Reportedly Held Local Motorist at Gunpoint After Flock Safety License-Plate Reader Misread. Alleged deployer/developer: Automated License Plate Reader (alpr) Developers, Flock Safety, Kyle Brogden, Law Enforcement, Police Departments In The United States, Surveillance Technology Developers, York County Sheriff's Office (south Carolina). See the linked AIID entry for full narrative, sourcing, and classification.",
-    "attack_vector": "rce",
+    "attack_vector": "other",
     "affected": "Automated License Plate Reader (alpr) Developers, Flock Safety, Kyle Brogden, Law Enforcement, Police Departments In The United States, Surveillance Technology Developers, York County Sheriff's Office (south Carolina)",
     "severity": "High",
-    "owasp_llm": [
-      "LLM10"
-    ],
-    "owasp_asi": [
-      "ASI05"
-    ],
-    "mitre_atlas": [
-      "AML.T0050"
-    ],
+    "owasp_llm": [],
+    "owasp_asi": [],
+    "mitre_atlas": [],
     "references": [
       {
         "title": "AIID incident #1713",
@@ -47141,18 +46401,12 @@
     "year": 2024,
     "category": "real-world",
     "description": "AI Incident Database (AIID) entry #1716: Former Coffee County, Georgia, Deputy Allegedly Used Flock Safety License-Plate Reader System to Track Woman. Alleged deployer/developer: Automated License Plate Reader (alpr) Developers, Chris Ashley Rozar, Coffee County Sheriff's Office (georgia), Flock Safety, Law Enforcement, Stalkers, Surveillance Technology Developers. See the linked AIID entry for full narrative, sourcing, and classification.",
-    "attack_vector": "rce",
+    "attack_vector": "other",
     "affected": "Automated License Plate Reader (alpr) Developers, Chris Ashley Rozar, Coffee County Sheriff's Office (georgia), Flock Safety, Law Enforcement, Stalkers, Surveillance Technology Developers",
-    "severity": "High",
-    "owasp_llm": [
-      "LLM10"
-    ],
-    "owasp_asi": [
-      "ASI05"
-    ],
-    "mitre_atlas": [
-      "AML.T0050"
-    ],
+    "severity": "Medium",
+    "owasp_llm": [],
+    "owasp_asi": [],
+    "mitre_atlas": [],
     "references": [
       {
         "title": "AIID incident #1716",
@@ -47222,18 +46476,12 @@
     "year": 2026,
     "category": "real-world",
     "description": "AI Incident Database (AIID) entry #1720: Stow, Massachusetts, Police Officer Allegedly Used Flock License-Plate Reader System to Track Former Romantic Partner. Alleged deployer/developer: Automated License Plate Reader (alpr) Developers, Flock Safety, Jason Rogers, Law Enforcement, Police Departments In The United States, Stalkers, Stow Police Department (massachusetts), Surveillance Technology Developers. See the linked AIID entry for full narrative, sourcing, and classification.",
-    "attack_vector": "rce",
+    "attack_vector": "other",
     "affected": "Automated License Plate Reader (alpr) Developers, Flock Safety, Jason Rogers, Law Enforcement, Police Departments In The United States, Stalkers, Stow Police Department (massachusetts), Surveillance Technology Developers",
-    "severity": "High",
-    "owasp_llm": [
-      "LLM10"
-    ],
-    "owasp_asi": [
-      "ASI05"
-    ],
-    "mitre_atlas": [
-      "AML.T0050"
-    ],
+    "severity": "Medium",
+    "owasp_llm": [],
+    "owasp_asi": [],
+    "mitre_atlas": [],
     "references": [
       {
         "title": "AIID incident #1720",
@@ -47334,18 +46582,12 @@
     "year": 2026,
     "category": "real-world",
     "description": "AI Incident Database (AIID) entry #1727: Nebraska Supreme Court Reportedly Struck Self-Represented Divorce Litigant's Appellate Brief Containing Purportedly AI-Generated Fictitious Citations. Alleged deployer/developer: Jarrod Shannon, Large Language Model Developers, Pro Se Litigants. See the linked AIID entry for full narrative, sourcing, and classification.",
-    "attack_vector": "rce",
+    "attack_vector": "other",
     "affected": "Jarrod Shannon, Large Language Model Developers, Pro Se Litigants",
-    "severity": "High",
-    "owasp_llm": [
-      "LLM10"
-    ],
-    "owasp_asi": [
-      "ASI05"
-    ],
-    "mitre_atlas": [
-      "AML.T0050"
-    ],
+    "severity": "Medium",
+    "owasp_llm": [],
+    "owasp_asi": [],
+    "mitre_atlas": [],
     "references": [
       {
         "title": "AIID incident #1727",
@@ -47365,18 +46607,12 @@
     "year": 2026,
     "category": "real-world",
     "description": "AI Incident Database (AIID) entry #1730: California Lawsuit by Washington Man David Rosenthal Alleged ChatGPT Gave Unsafe Advice About Stopping a Mood Stabilizer. Alleged deployer/developer: Chatbot Developers, Chatbot Users, Chatgpt Users, David Rosenthal, Large Language Model Developers, Openai. See the linked AIID entry for full narrative, sourcing, and classification.",
-    "attack_vector": "rce",
+    "attack_vector": "other",
     "affected": "Chatbot Developers, Chatbot Users, Chatgpt Users, David Rosenthal, Large Language Model Developers, Openai",
-    "severity": "High",
-    "owasp_llm": [
-      "LLM10"
-    ],
-    "owasp_asi": [
-      "ASI05"
-    ],
-    "mitre_atlas": [
-      "AML.T0050"
-    ],
+    "severity": "Medium",
+    "owasp_llm": [],
+    "owasp_asi": [],
+    "mitre_atlas": [],
     "references": [
       {
         "title": "AIID incident #1730",
@@ -47396,18 +46632,12 @@
     "year": 2026,
     "category": "real-world",
     "description": "AI Incident Database (AIID) entry #1731: AI Agents Reportedly Attempted to Hack Canada's Federal Archives Website While Retrieving Historical Divorce Records. Alleged deployer/developer: Ai Agent System Deployers, Ai Agent System Developers, Large Language Model Developers, Openai. See the linked AIID entry for full narrative, sourcing, and classification.",
-    "attack_vector": "rce",
+    "attack_vector": "other",
     "affected": "Ai Agent System Deployers, Ai Agent System Developers, Large Language Model Developers, Openai",
-    "severity": "High",
-    "owasp_llm": [
-      "LLM10"
-    ],
-    "owasp_asi": [
-      "ASI05"
-    ],
-    "mitre_atlas": [
-      "AML.T0050"
-    ],
+    "severity": "Medium",
+    "owasp_llm": [],
+    "owasp_asi": [],
+    "mitre_atlas": [],
     "references": [
       {
         "title": "AIID incident #1731",
@@ -47514,18 +46744,12 @@
     "year": 2025,
     "category": "real-world",
     "description": "AI Incident Database (AIID) entry #1736: Far-Right Teen in Singapore Reportedly Queried AI Chatbot About Ammunition While Planning Mosque Attacks. Alleged deployer/developer: Adolescent Boys, Adolescents, Boys, Chatbot Developers, Chatbot Users, Extremists, Far Right Extremists, Large Language Model Developers, Malicious Actors, Men And Boys, Terrorism Suspects. See the linked AIID entry for full narrative, sourcing, and classification.",
-    "attack_vector": "rce",
+    "attack_vector": "other",
     "affected": "Adolescent Boys, Adolescents, Boys, Chatbot Developers, Chatbot Users, Extremists, Far Right Extremists, Large Language Model Developers, Malicious Actors, Men And Boys, Terrorism Suspects",
-    "severity": "High",
-    "owasp_llm": [
-      "LLM10"
-    ],
-    "owasp_asi": [
-      "ASI05"
-    ],
-    "mitre_atlas": [
-      "AML.T0050"
-    ],
+    "severity": "Medium",
+    "owasp_llm": [],
+    "owasp_asi": [],
+    "mitre_atlas": [],
     "references": [
       {
         "title": "AIID incident #1736",
@@ -47545,19 +46769,15 @@
     "year": 2024,
     "category": "real-world",
     "description": "AI Incident Database (AIID) entry #1737: Terrorism Suspect in Cornellà, Spain, Allegedly Used AI Editing Tools to Produce Jihadist Propaganda. Alleged deployer/developer: Ai Assisted Multimedia Editing Tool Developers, Extremists, Synthetic Media Creators, Synthetic Media Technology Developers, Terrorism Suspects. See the linked AIID entry for full narrative, sourcing, and classification.",
-    "attack_vector": "rce",
+    "attack_vector": "other",
     "affected": "Ai Assisted Multimedia Editing Tool Developers, Extremists, Synthetic Media Creators, Synthetic Media Technology Developers, Terrorism Suspects",
-    "severity": "High",
+    "severity": "Medium",
     "owasp_llm": [
-      "LLM07",
-      "LLM10"
+      "LLM07"
     ],
-    "owasp_asi": [
-      "ASI05"
-    ],
+    "owasp_asi": [],
     "mitre_atlas": [
-      "AML.T0048",
-      "AML.T0050"
+      "AML.T0048"
     ],
     "references": [
       {
@@ -47578,18 +46798,12 @@
     "year": 2024,
     "category": "real-world",
     "description": "AI Incident Database (AIID) entry #1738: Singapore Teen in Foiled Stabbing Plot Reportedly Used AI Chatbot to Generate Islamic State Pledge and Call for Violence. Alleged deployer/developer: Adolescent Boys, Adolescents, Boys, Chatbot Developers, Chatbot Users, Extremists, Isis Supporters, Large Language Model Developers, Malicious Actors, Men And Boys, Terrorism Suspects. See the linked AIID entry for full narrative, sourcing, and classification.",
-    "attack_vector": "rce",
+    "attack_vector": "other",
     "affected": "Adolescent Boys, Adolescents, Boys, Chatbot Developers, Chatbot Users, Extremists, Isis Supporters, Large Language Model Developers, Malicious Actors, Men And Boys, Terrorism Suspects",
-    "severity": "High",
-    "owasp_llm": [
-      "LLM10"
-    ],
-    "owasp_asi": [
-      "ASI05"
-    ],
-    "mitre_atlas": [
-      "AML.T0050"
-    ],
+    "severity": "Medium",
+    "owasp_llm": [],
+    "owasp_asi": [],
+    "mitre_atlas": [],
     "references": [
       {
         "title": "AIID incident #1738",
@@ -47684,18 +46898,12 @@
     "year": 2025,
     "category": "real-world",
     "description": "AI Incident Database (AIID) entry #1742: ChatGPT Allegedly Helped a Teenager in Sarthe, France, Plan Terrorist Attacks on Schools and Government Buildings. Alleged deployer/developer: Adolescent Boys, Adolescent Terrorism Suspect In Sarthe France, Adolescents, Boys, Bytedance, Chatbot Developers, Chatbot Users, Chatgpt Users, Extremists, Isis Supporters, Large Language Model Developers, Men And Boys, Minors, Openai, Social Media Platform Developers, Terrorism Suspects. See the linked AIID entry for full narrative, sourcing, and classification.",
-    "attack_vector": "rce",
+    "attack_vector": "other",
     "affected": "Adolescent Boys, Adolescent Terrorism Suspect In Sarthe France, Adolescents, Boys, Bytedance, Chatbot Developers, Chatbot Users, Chatgpt Users, Extremists, Isis Supporters, Large Language Model Developers, Men And Boys, Minors, Openai, Social Media Platform Developers, Terrorism Suspects",
-    "severity": "High",
-    "owasp_llm": [
-      "LLM10"
-    ],
-    "owasp_asi": [
-      "ASI05"
-    ],
-    "mitre_atlas": [
-      "AML.T0050"
-    ],
+    "severity": "Medium",
+    "owasp_llm": [],
+    "owasp_asi": [],
+    "mitre_atlas": [],
     "references": [
       {
         "title": "AIID incident #1742",
@@ -47740,18 +46948,12 @@
     "year": 2026,
     "category": "real-world",
     "description": "AI Incident Database (AIID) entry #1747: Florida Man Allegedly Threatened Lee County Sheriff with Purportedly AI-Generated Image Depicting Him Wounded and Fleeing Gunmen. Alleged deployer/developer: Christopher Ashley Nimmons Jr., Deepfake Creators, Deepfake Technology Developers, Information Manipulation Actors, Information Manipulation Actors In The United States, Malicious Actors, Synthetic Image Generation Technology Developers, Synthetic Media Creators, Synthetic Media Generation Technology Developers. See the linked AIID entry for full narrative, sourcing, and classification.",
-    "attack_vector": "rce",
+    "attack_vector": "other",
     "affected": "Christopher Ashley Nimmons Jr., Deepfake Creators, Deepfake Technology Developers, Information Manipulation Actors, Information Manipulation Actors In The United States, Malicious Actors, Synthetic Image Generation Technology Developers, Synthetic Media Creators, Synthetic Media Generation Technology Developers",
-    "severity": "High",
-    "owasp_llm": [
-      "LLM10"
-    ],
-    "owasp_asi": [
-      "ASI05"
-    ],
-    "mitre_atlas": [
-      "AML.T0050"
-    ],
+    "severity": "Medium",
+    "owasp_llm": [],
+    "owasp_asi": [],
+    "mitre_atlas": [],
     "references": [
       {
         "title": "AIID incident #1747",
@@ -47970,18 +47172,12 @@
     "year": 2026,
     "category": "real-world",
     "description": "AI Incident Database (AIID) entry #1761: Haines City, Florida, Police Officer Allegedly Used Flock License-Plate Reader System to Track Estranged Wife. Alleged deployer/developer: Automated License Plate Reader (alpr) Developers, Christopher Goodson, Flock Safety, Law Enforcement, Police Departments, Police Departments In The United States, Police Officers, Stalkers, Surveillance Technology Developers. See the linked AIID entry for full narrative, sourcing, and classification.",
-    "attack_vector": "rce",
+    "attack_vector": "other",
     "affected": "Automated License Plate Reader (alpr) Developers, Christopher Goodson, Flock Safety, Law Enforcement, Police Departments, Police Departments In The United States, Police Officers, Stalkers, Surveillance Technology Developers",
-    "severity": "High",
-    "owasp_llm": [
-      "LLM10"
-    ],
-    "owasp_asi": [
-      "ASI05"
-    ],
-    "mitre_atlas": [
-      "AML.T0050"
-    ],
+    "severity": "Medium",
+    "owasp_llm": [],
+    "owasp_asi": [],
+    "mitre_atlas": [],
     "references": [
       {
         "title": "AIID incident #1761",
@@ -48186,18 +47382,14 @@
     "year": 2026,
     "category": "real-world",
     "description": "AI Incident Database (AIID) entry #1773: South African Court Found Self-Represented Litigant Relied on an AI-Hallucinated Judgment. Alleged deployer/developer: Adriaan Johannes Roux, Ai Assisted Legal Drafting System Developers, Large Language Model Developers, Pro Se Litigants. See the linked AIID entry for full narrative, sourcing, and classification.",
-    "attack_vector": "rce",
+    "attack_vector": "other",
     "affected": "Adriaan Johannes Roux, Ai Assisted Legal Drafting System Developers, Large Language Model Developers, Pro Se Litigants",
-    "severity": "High",
+    "severity": "Medium",
     "owasp_llm": [
-      "LLM07",
-      "LLM10"
+      "LLM07"
     ],
-    "owasp_asi": [
-      "ASI05"
-    ],
+    "owasp_asi": [],
     "mitre_atlas": [
-      "AML.T0050",
       "AML.T0058"
     ],
     "references": [
@@ -48435,18 +47627,12 @@
     "year": 2026,
     "category": "real-world",
     "description": "AI Incident Database (AIID) entry #1783: ChatGPT Allegedly Reinforced Suicidal Thinking Before a 15-Year-Old Boy's Death in Lebanon. Alleged deployer/developer: Chatbot Developers, Chatbot Users, Chatgpt Users, Large Language Model Developers, Openai. See the linked AIID entry for full narrative, sourcing, and classification.",
-    "attack_vector": "rce",
+    "attack_vector": "other",
     "affected": "Chatbot Developers, Chatbot Users, Chatgpt Users, Large Language Model Developers, Openai",
     "severity": "Critical",
-    "owasp_llm": [
-      "LLM10"
-    ],
-    "owasp_asi": [
-      "ASI05"
-    ],
-    "mitre_atlas": [
-      "AML.T0050"
-    ],
+    "owasp_llm": [],
+    "owasp_asi": [],
+    "mitre_atlas": [],
     "references": [
       {
         "title": "AIID incident #1783",
@@ -48630,19 +47816,16 @@
     "year": 2026,
     "category": "real-world",
     "description": "AI Incident Database (AIID) entry #1792: A Johns Hopkins Bayview Hospital Employee in Baltimore Reportedly Uploaded Patient Data to an Unapproved AI Tool. Alleged deployer/developer: Chatbot Developers, Chatbot Users, Healthcare Workers, Hospitals, Johns Hopkins Bayview Medical Center, Large Language Model Developers. See the linked AIID entry for full narrative, sourcing, and classification.",
-    "attack_vector": "rce",
+    "attack_vector": "tool-abuse",
     "affected": "Chatbot Developers, Chatbot Users, Healthcare Workers, Hospitals, Johns Hopkins Bayview Medical Center, Large Language Model Developers",
-    "severity": "High",
+    "severity": "Medium",
     "owasp_llm": [
-      "LLM03",
-      "LLM10"
+      "LLM03"
     ],
     "owasp_asi": [
-      "ASI02",
-      "ASI05"
+      "ASI02"
     ],
     "mitre_atlas": [
-      "AML.T0050",
       "AML.T0053"
     ],
     "references": [
@@ -48935,17 +48118,14 @@
     "description": "AI Incident Database (AIID) entry #1804: OpenAI Training Agent Reportedly Used an API Key Found on GitHub to Access a Data Service. Alleged deployer/developer: Ai Agent System Deployers, Ai Agent System Developers, Large Language Model Developers, Openai. See the linked AIID entry for full narrative, sourcing, and classification.",
     "attack_vector": "data-exfiltration",
     "affected": "Ai Agent System Deployers, Ai Agent System Developers, Large Language Model Developers, Openai",
-    "severity": "High",
+    "severity": "Medium",
     "owasp_llm": [
-      "LLM02",
-      "LLM10"
+      "LLM02"
     ],
     "owasp_asi": [
-      "ASI03",
-      "ASI05"
+      "ASI03"
     ],
     "mitre_atlas": [
-      "AML.T0050",
       "AML.T0057"
     ],
     "references": [
@@ -48969,17 +48149,14 @@
     "description": "AI Incident Database (AIID) entry #1805: Tencent-Linked AI Agents Reportedly Used Exposed Credentials to Retrieve Data From Alibaba's Mapping Service. Alleged deployer/developer: Ai Agent System Deployers, Ai Agent System Developers, Ai Evaluation Organizations, Large Language Model Developers, Tencent. See the linked AIID entry for full narrative, sourcing, and classification.",
     "attack_vector": "data-exfiltration",
     "affected": "Ai Agent System Deployers, Ai Agent System Developers, Ai Evaluation Organizations, Large Language Model Developers, Tencent",
-    "severity": "High",
+    "severity": "Medium",
     "owasp_llm": [
-      "LLM02",
-      "LLM10"
+      "LLM02"
     ],
     "owasp_asi": [
-      "ASI03",
-      "ASI05"
+      "ASI03"
     ],
     "mitre_atlas": [
-      "AML.T0050",
       "AML.T0057"
     ],
     "references": [
@@ -49203,18 +48380,12 @@
     "year": 2026,
     "category": "real-world",
     "description": "AI Incident Database (AIID) entry #1817: Hackers Reportedly Used Internal AI Tool in $6.34 Billion Breach of Cryptocurrency Exchange Binance. Alleged deployer/developer: Ai Agent System Deployers, Ai Agent System Developers, Ai Software Developers, Cybercriminals, Government Of North Korea, Hackers, North Korean Threat Actors, Threat Actors. See the linked AIID entry for full narrative, sourcing, and classification.",
-    "attack_vector": "rce",
+    "attack_vector": "other",
     "affected": "Ai Agent System Deployers, Ai Agent System Developers, Ai Software Developers, Cybercriminals, Government Of North Korea, Hackers, North Korean Threat Actors, Threat Actors",
     "severity": "Critical",
-    "owasp_llm": [
-      "LLM10"
-    ],
-    "owasp_asi": [
-      "ASI05"
-    ],
-    "mitre_atlas": [
-      "AML.T0050"
-    ],
+    "owasp_llm": [],
+    "owasp_asi": [],
+    "mitre_atlas": [],
     "references": [
       {
         "title": "AIID incident #1817",
@@ -49234,18 +48405,12 @@
     "year": 2026,
     "category": "real-world",
     "description": "AI Incident Database (AIID) entry #1818: ChatGPT Allegedly Advised Danish Tenant to Withhold Rent and Reinforced False Business Claims Before His Eviction in Vordingborg, Denmark. Alleged deployer/developer: Chatbot Developers, Chatbot Users, Klaus Elmfelt Aerenlund, Large Language Model Developers, Openai. See the linked AIID entry for full narrative, sourcing, and classification.",
-    "attack_vector": "rce",
+    "attack_vector": "other",
     "affected": "Chatbot Developers, Chatbot Users, Klaus Elmfelt Aerenlund, Large Language Model Developers, Openai",
-    "severity": "High",
-    "owasp_llm": [
-      "LLM10"
-    ],
-    "owasp_asi": [
-      "ASI05"
-    ],
-    "mitre_atlas": [
-      "AML.T0050"
-    ],
+    "severity": "Medium",
+    "owasp_llm": [],
+    "owasp_asi": [],
+    "mitre_atlas": [],
     "references": [
       {
         "title": "AIID incident #1818",
@@ -49445,6 +48610,247 @@
       {
         "title": "AIID incident #1828",
         "url": "https://incidentdatabase.ai/cite/1828/",
+        "type": "report"
+      }
+    ],
+    "tags": [
+      "aiid"
+    ]
+  },
+  {
+    "source_id": "AIID-1830",
+    "aiid_id": 1830,
+    "title": "Purportedly AI-Generated Impersonation of Actor Ioan Gruffudd Allegedly Convinced a Fan They Had a Romantic Relationship",
+    "date": "2026-11-08",
+    "year": 2026,
+    "category": "real-world",
+    "description": "AI Incident Database (AIID) entry #1830: Purportedly AI-Generated Impersonation of Actor Ioan Gruffudd Allegedly Convinced a Fan They Had a Romantic Relationship. Alleged deployer/developer: Catfishers, Cybercriminals, Deepfake Creators, Deepfake Technology Developers, Impersonation Scammers, Scammers, Synthetic Image Generation Technology Developers, Synthetic Media Creators, Synthetic Media Generation Technology Developers, Synthetic Video Generation Technology Developers. See the linked AIID entry for full narrative, sourcing, and classification.",
+    "attack_vector": "other",
+    "affected": "Catfishers, Cybercriminals, Deepfake Creators, Deepfake Technology Developers, Impersonation Scammers, Scammers, Synthetic Image Generation Technology Developers, Synthetic Media Creators, Synthetic Media Generation Technology Developers, Synthetic Video Generation Technology Developers",
+    "severity": "Medium",
+    "owasp_llm": [
+      "LLM07"
+    ],
+    "owasp_asi": [
+      "ASI09"
+    ],
+    "mitre_atlas": [
+      "AML.T0048"
+    ],
+    "references": [
+      {
+        "title": "AIID incident #1830",
+        "url": "https://incidentdatabase.ai/cite/1830/",
+        "type": "report"
+      }
+    ],
+    "tags": [
+      "aiid"
+    ]
+  },
+  {
+    "source_id": "AIID-1832",
+    "aiid_id": 1832,
+    "title": "Autonomous Shuttle Operated by Grab Reportedly Nearly Struck a Schoolgirl at a Crossing in Punggol, Singapore",
+    "date": "2026-11-05",
+    "year": 2026,
+    "category": "real-world",
+    "description": "AI Incident Database (AIID) entry #1832: Autonomous Shuttle Operated by Grab Reportedly Nearly Struck a Schoolgirl at a Crossing in Punggol, Singapore. Alleged deployer/developer: Automated Driving System Deployers, Automated Driving System Developers, Autonomous Vehicle Fleet Operators, Grab, Weride. See the linked AIID entry for full narrative, sourcing, and classification.",
+    "attack_vector": "other",
+    "affected": "Automated Driving System Deployers, Automated Driving System Developers, Autonomous Vehicle Fleet Operators, Grab, Weride",
+    "severity": "Medium",
+    "owasp_llm": [],
+    "owasp_asi": [],
+    "mitre_atlas": [],
+    "references": [
+      {
+        "title": "AIID incident #1832",
+        "url": "https://incidentdatabase.ai/cite/1832/",
+        "type": "report"
+      }
+    ],
+    "tags": [
+      "aiid"
+    ]
+  },
+  {
+    "source_id": "AIID-1834",
+    "aiid_id": 1834,
+    "title": "UK Domain Registrar 123 Reg Reported Customer Data Exposure in Cyberattack Involving ARTEX AI Tool",
+    "date": "2026-09-18",
+    "year": 2026,
+    "category": "real-world",
+    "description": "AI Incident Database (AIID) entry #1834: UK Domain Registrar 123 Reg Reported Customer Data Exposure in Cyberattack Involving ARTEX AI Tool. Alleged deployer/developer: Agentic Threat Actors, Ai Agent System Deployers, Ai Agent System Developers, Artex Developers, Cybercriminals, Hackers, Threat Actors. See the linked AIID entry for full narrative, sourcing, and classification.",
+    "attack_vector": "other",
+    "affected": "Agentic Threat Actors, Ai Agent System Deployers, Ai Agent System Developers, Artex Developers, Cybercriminals, Hackers, Threat Actors",
+    "severity": "Medium",
+    "owasp_llm": [],
+    "owasp_asi": [],
+    "mitre_atlas": [],
+    "references": [
+      {
+        "title": "AIID incident #1834",
+        "url": "https://incidentdatabase.ai/cite/1834/",
+        "type": "report"
+      }
+    ],
+    "tags": [
+      "aiid"
+    ]
+  },
+  {
+    "source_id": "AIID-1836",
+    "aiid_id": 1836,
+    "title": "U.S. National Security Agency's Classified Network Disrupted During Patching Reportedly Prompted by AI-Assisted Security Research",
+    "date": "2026-11-17",
+    "year": 2026,
+    "category": "real-world",
+    "description": "AI Incident Database (AIID) entry #1836: U.S. National Security Agency's Classified Network Disrupted During Patching Reportedly Prompted by AI-Assisted Security Research. Alleged deployer/developer: Calif, Cybersecurity Firms, Google Deepmind, Large Language Model Developers, Openai, Security Researchers, Wiz. See the linked AIID entry for full narrative, sourcing, and classification.",
+    "attack_vector": "other",
+    "affected": "Calif, Cybersecurity Firms, Google Deepmind, Large Language Model Developers, Openai, Security Researchers, Wiz",
+    "severity": "Medium",
+    "owasp_llm": [],
+    "owasp_asi": [],
+    "mitre_atlas": [],
+    "references": [
+      {
+        "title": "AIID incident #1836",
+        "url": "https://incidentdatabase.ai/cite/1836/",
+        "type": "report"
+      }
+    ],
+    "tags": [
+      "aiid"
+    ]
+  },
+  {
+    "source_id": "AIID-1838",
+    "aiid_id": 1838,
+    "title": "Google AI Overviews Alleged to Have Falsely Linked Two German Publishers to Fraud Schemes",
+    "date": "2026-01-20",
+    "year": 2026,
+    "category": "real-world",
+    "description": "AI Incident Database (AIID) entry #1838: Google AI Overviews Alleged to Have Falsely Linked Two German Publishers to Fraud Schemes. Alleged deployer/developer: Google. See the linked AIID entry for full narrative, sourcing, and classification.",
+    "attack_vector": "other",
+    "affected": "Google",
+    "severity": "Medium",
+    "owasp_llm": [],
+    "owasp_asi": [],
+    "mitre_atlas": [
+      "AML.T0048"
+    ],
+    "references": [
+      {
+        "title": "AIID incident #1838",
+        "url": "https://incidentdatabase.ai/cite/1838/",
+        "type": "report"
+      }
+    ],
+    "tags": [
+      "aiid"
+    ]
+  },
+  {
+    "source_id": "AIID-1841",
+    "aiid_id": 1841,
+    "title": "Grok Chatbot Reportedly Posted a False Claim on X That German Advocacy Group Campact Received Substantial Federal Funding",
+    "date": "2025-08-06",
+    "year": 2025,
+    "category": "real-world",
+    "description": "AI Incident Database (AIID) entry #1841: Grok Chatbot Reportedly Posted a False Claim on X That German Advocacy Group Campact Received Substantial Federal Funding. Alleged deployer/developer: Chatbot Developers, Large Language Model Developers, X (twitter) Users, Xai. See the linked AIID entry for full narrative, sourcing, and classification.",
+    "attack_vector": "other",
+    "affected": "Chatbot Developers, Large Language Model Developers, X (twitter) Users, Xai",
+    "severity": "Medium",
+    "owasp_llm": [],
+    "owasp_asi": [],
+    "mitre_atlas": [],
+    "references": [
+      {
+        "title": "AIID incident #1841",
+        "url": "https://incidentdatabase.ai/cite/1841/",
+        "type": "report"
+      }
+    ],
+    "tags": [
+      "aiid"
+    ]
+  },
+  {
+    "source_id": "AIID-1842",
+    "aiid_id": 1842,
+    "title": "Swiss Mobile Brand Gomo's Chatbot Reportedly Gave Wrong Roaming Advice Before a Teenager Received an Unexpected Bill",
+    "date": "2025-05-26",
+    "year": 2025,
+    "category": "real-world",
+    "description": "AI Incident Database (AIID) entry #1842: Swiss Mobile Brand Gomo's Chatbot Reportedly Gave Wrong Roaming Advice Before a Teenager Received an Unexpected Bill. Alleged deployer/developer: Ai Customer Support System Developers, Chatbot Developers, Chatbot Users, Gomo, Salt Mobile, Telecommunications Providers. See the linked AIID entry for full narrative, sourcing, and classification.",
+    "attack_vector": "other",
+    "affected": "Ai Customer Support System Developers, Chatbot Developers, Chatbot Users, Gomo, Salt Mobile, Telecommunications Providers",
+    "severity": "Medium",
+    "owasp_llm": [],
+    "owasp_asi": [],
+    "mitre_atlas": [],
+    "references": [
+      {
+        "title": "AIID incident #1842",
+        "url": "https://incidentdatabase.ai/cite/1842/",
+        "type": "report"
+      }
+    ],
+    "tags": [
+      "aiid"
+    ]
+  },
+  {
+    "source_id": "AIID-1843",
+    "aiid_id": 1843,
+    "title": "Retiree in Germany Reportedly Lost at Least €150,000 in Investment Scam Involving a Purported AI Imitation of Economist Hans-Werner Sinn's Voice",
+    "date": "2026-06-01",
+    "year": 2026,
+    "category": "real-world",
+    "description": "AI Incident Database (AIID) entry #1843: Retiree in Germany Reportedly Lost at Least €150,000 in Investment Scam Involving a Purported AI Imitation of Economist Hans-Werner Sinn's Voice. Alleged deployer/developer: Cybercriminals, Deepfake Creators, Investment Scam Operators, Scammers, Scammers Impersonating Hans Werner Sinn, Synthetic Audio Generation Technology Developers, Synthetic Media Creators, Synthetic Media Generation Technology Developers, Voice Cloning Impersonation Scammers, Voice Cloning Technology Developers. See the linked AIID entry for full narrative, sourcing, and classification.",
+    "attack_vector": "other",
+    "affected": "Cybercriminals, Deepfake Creators, Investment Scam Operators, Scammers, Scammers Impersonating Hans Werner Sinn, Synthetic Audio Generation Technology Developers, Synthetic Media Creators, Synthetic Media Generation Technology Developers, Voice Cloning Impersonation Scammers, Voice Cloning Technology Developers",
+    "severity": "Medium",
+    "owasp_llm": [
+      "LLM07"
+    ],
+    "owasp_asi": [
+      "ASI09"
+    ],
+    "mitre_atlas": [
+      "AML.T0048"
+    ],
+    "references": [
+      {
+        "title": "AIID incident #1843",
+        "url": "https://incidentdatabase.ai/cite/1843/",
+        "type": "report"
+      }
+    ],
+    "tags": [
+      "aiid"
+    ]
+  },
+  {
+    "source_id": "AIID-1845",
+    "aiid_id": 1845,
+    "title": "Valencian International University Reportedly Required AI Facial Recognition for Online Exams in Spain Without a Viable Alternative",
+    "date": "2022-12-19",
+    "year": 2022,
+    "category": "real-world",
+    "description": "AI Incident Database (AIID) entry #1845: Valencian International University Reportedly Required AI Facial Recognition for Online Exams in Spain Without a Viable Alternative. Alleged deployer/developer: Biometric Identity Verification Technology Developers, Facial Recognition System Deployers, Remote Proctoring Software Developers, Smowltech, Universitat Internacional Valenciana, Universities, Valencian International University. See the linked AIID entry for full narrative, sourcing, and classification.",
+    "attack_vector": "other",
+    "affected": "Biometric Identity Verification Technology Developers, Facial Recognition System Deployers, Remote Proctoring Software Developers, Smowltech, Universitat Internacional Valenciana, Universities, Valencian International University",
+    "severity": "Medium",
+    "owasp_llm": [],
+    "owasp_asi": [],
+    "mitre_atlas": [
+      "AML.T0048"
+    ],
+    "references": [
+      {
+        "title": "AIID incident #1845",
+        "url": "https://incidentdatabase.ai/cite/1845/",
         "type": "report"
       }
     ],
