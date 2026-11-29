@@ -346,3 +346,19 @@ def test_source_count_check_fires_when_a_source_is_dropped_from_the_list():
     assert wrong_name != notice and any("AIM group names" in e for e in _count_errors(wrong_name, dep5))
     # and dropping one of the three breaks the "other ten" arithmetic
     assert any("the other" in e for e in _count_errors(notice.replace("For nine of the other ten", "For nine of the other nine"), dep5))
+
+
+STALE_REWRITE_PHRASES = ("scheduled to be paraphrased in the next release", "scheduled to be rewritten as the",
+                         "to be rewritten as the project's own paraphrase in the next release",
+                         "has not happened yet", "and has not been yet", "it has not been yet")
+
+
+def test_live_surfaces_do_not_promise_the_llm_rewrite_for_the_next_release():
+    """D175: the D96/D99 OWASP LLM description rewrite was not done for v2.14.0 (ship and
+    disclose), so no live surface may say it is coming 'in the next release'. Dated
+    records (CORRECTIONS.md, audits, PROGRESS.md) are not checked: they are records."""
+    for path in ("README.md", "docs/TAXONOMIES.md", "docs/DATASHEET.md", "NOTICE-DATA", ".reuse/dep5"):
+        t = " ".join((ROOT / path).read_text(encoding="utf-8").split()).lower()
+        for bad in STALE_REWRITE_PHRASES:
+            assert bad.lower() not in t, (path, bad)
+        assert "planned for the release after v2.13.0" in t and "has not been done" in t, path

@@ -279,8 +279,10 @@ files (including INCIDENTS.md, docs/TAXONOMIES.md and the charts and site
 that display them). All three mapping files are carved out of the CC BY
 4.0 grant for this material (CC BY-SA 4.0; see .reuse/dep5 and the OWASP
 LLM Top 10 row, section 3.7, of docs/SOURCE_LICENSES.md; decisions D96 and
-D99). The descriptions and scope text are scheduled to be rewritten as the
-project's own paraphrase in the next release. Every release that carried
+D99). A rewrite of the descriptions and scope text as the project's own
+paraphrase was planned for the release after v2.13.0 and has not been done;
+until it is, the files stay under the CC BY-SA 4.0 carve-out described here.
+Every release that carried
 each of these files, from its introduction, shipped it under CC BY 4.0
 without this attribution (the 2026 file and the crosswalk first shipped in
 v2.10.0), as recorded in CORRECTIONS.md.
