@@ -159,6 +159,11 @@ Drafter told to close finding 3: add the missing CHANGELOG [Unreleased] entries 
   - The foreman inspected the edit: it implements D177 exactly.
   - The foreman ran the notice tests (20 passed) and drift (clean), then committed it on the specialist's behalf as **`e0bce816`** (pushed, verified).
   - Gate-d176 re-running only the 3 mutants as external edits.
+- **Gate-d176 string-check PASS on `e0bce816` (D177), no defects.**
+  - Mutants a, b and c each FAIL as external edits (1 failed / 19 passed); the TAXONOMIES control fails as expected; the unmodified tree passes (20).
+  - The diff is only the test file. The exemption is exact and self-tested.
+  - Full suite on 6035db23: 1741p/1s/1x; drift clean.
+  **D176 MERGED.** [R] The merge's second parent equals the gated tip. NOTICE-DATA blob f9671972…; dep5 blob e76c6198….
 
 **Refresh PR #118 opened** 2026-11-29 13:27Z (head d615ed9c, base 14514c5b; only board commits since).
 - Checks: dispatched Validate and a11y on d615ed9c both SUCCESS; CodeQL passed; labels data-refresh and automated; **no needs-ruling, corpus flips 0** (D156(a) live).
