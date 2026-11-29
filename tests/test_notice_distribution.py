@@ -348,17 +348,63 @@ def test_source_count_check_fires_when_a_source_is_dropped_from_the_list():
     assert any("the other" in e for e in _count_errors(notice.replace("For nine of the other ten", "For nine of the other nine"), dep5))
 
 
-STALE_REWRITE_PHRASES = ("scheduled to be paraphrased in the next release", "scheduled to be rewritten as the",
-                         "to be rewritten as the project's own paraphrase in the next release",
-                         "has not happened yet", "and has not been yet", "it has not been yet")
+STALE_REWRITE_PHRASES = ("next release", "scheduled to be rewritten as the", "has not happened yet",
+                         "and has not been yet", "it has not been yet")
+FIVE_SURFACES = ("README.md", "docs/TAXONOMIES.md", "docs/DATASHEET.md", "NOTICE-DATA", ".reuse/dep5")
+# The one dated ruling string kept on purpose under agreement 4 (SOURCE_LICENSES 3.7 Action cell).
+D96_RULING = "RULED D96 (user, 2026-10-13): carve out now, rewrite next release."
+
+
+def _stale_rewrite_errors(path: str, text: str) -> list[str]:
+    """Whitespace-flattened, lowercased. On the five surfaces: the bare phrase 'next release' and
+    the other stale phrases are banned, and 'planned for the release after v2.13.0' and 'has not been
+    done' are required. docs/SOURCE_LICENSES.md: 'next release' (and the other stale phrases) are
+    banned after removing the one exact D96 ruling string above; no required phrase."""
+    flat = " ".join(text.split())
+    if path == "docs/SOURCE_LICENSES.md":
+        flat = flat.replace(D96_RULING, "")
+    t = flat.lower()
+    errs = [f"{path}: banned {b!r}" for b in STALE_REWRITE_PHRASES if b in t]
+    if path in FIVE_SURFACES:
+        errs += [f"{path}: missing {r!r}" for r in ("planned for the release after v2.13.0", "has not been done")
+                 if r not in t]
+    return errs
 
 
 def test_live_surfaces_do_not_promise_the_llm_rewrite_for_the_next_release():
-    """D175: the D96/D99 OWASP LLM description rewrite was not done for v2.14.0 (ship and
-    disclose), so no live surface may say it is coming 'in the next release'. Dated
-    records (CORRECTIONS.md, audits, PROGRESS.md) are not checked: they are records."""
-    for path in ("README.md", "docs/TAXONOMIES.md", "docs/DATASHEET.md", "NOTICE-DATA", ".reuse/dep5"):
-        t = " ".join((ROOT / path).read_text(encoding="utf-8").split()).lower()
-        for bad in STALE_REWRITE_PHRASES:
-            assert bad.lower() not in t, (path, bad)
-        assert "planned for the release after v2.13.0" in t and "has not been done" in t, path
+    """D175/D177. Checks, as whitespace-flattened lowercase text: README.md, docs/TAXONOMIES.md,
+    docs/DATASHEET.md, NOTICE-DATA and .reuse/dep5 contain no 'next release' and none of the other
+    stale phrases, and do contain 'planned for the release after v2.13.0' and 'has not been done';
+    docs/SOURCE_LICENSES.md contains no 'next release' once the one exact dated D96 ruling string
+    is removed. Not checked: dated records (CORRECTIONS.md, audits, PROGRESS.md, CHANGELOG).
+    The mutation half inserts three stale wordings into in-memory copies and requires failure."""
+    texts = {p: (ROOT / p).read_text(encoding="utf-8") for p in (*FIVE_SURFACES, "docs/SOURCE_LICENSES.md")}
+    for path, text in texts.items():
+        assert _stale_rewrite_errors(path, text) == [], path
+    assert D96_RULING in " ".join(texts["docs/SOURCE_LICENSES.md"].split()), "the kept ruling string moved"
+
+    # (a) README: a promise before "See NOTICE-DATA" in the OWASP LLM bullet
+    readme = " ".join(texts["README.md"].split())
+    a = "carve-out described here. See [`NOTICE-DATA`]"
+    assert a in readme
+    mut = readme.replace(a, "carve-out described here. The rewrite will land in the next release. See [`NOTICE-DATA`]", 1)
+    assert any("next release" in e for e in _stale_rewrite_errors("README.md", mut))
+    # (b) dep5: the OWASP LLM stanza
+    dep5 = " ".join(texts[".reuse/dep5"].split())
+    b = "described here. See NOTICE-DATA,"
+    assert b in dep5
+    mut = dep5.replace(b, "described here. it is to be rewritten in the next release. See NOTICE-DATA,", 1)
+    assert any("next release" in e for e in _stale_rewrite_errors(".reuse/dep5", mut))
+    # (c) SOURCE_LICENSES: the 3.7 summary row reverted to the old wording
+    sl = " ".join(texts["docs/SOURCE_LICENSES.md"].split())
+    c = "rewrite owed (planned for the release after v2.13.0, not done; user ruling D175)"
+    assert c in sl
+    mut = sl.replace(c, "rewrite owed next release", 1)
+    assert any("next release" in e for e in _stale_rewrite_errors("docs/SOURCE_LICENSES.md", mut))
+    # the exemption is exact: another 'next release' next to the kept string still fires
+    mut = sl.replace(D96_RULING, D96_RULING + " It lands in the next release.", 1)
+    assert any("next release" in e for e in _stale_rewrite_errors("docs/SOURCE_LICENSES.md", mut))
+    # and the required phrases are required
+    for path in FIVE_SURFACES:
+        flat = " ".join(texts[path].split())
+        assert _stale_rewrite_errors(path, flat.replace("has not been done", "x")), path
