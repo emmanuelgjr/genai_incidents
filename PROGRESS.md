@@ -117,6 +117,59 @@ Drafter told to close finding 3: add the missing CHANGELOG [Unreleased] entries 
   **Advisories:** Pages already serves the notices; the ATLAS 1,744 vs 1,740 explanation; 35 rows without `updated`; Medium is the pipeline default; 44 uses lines; stamp deltas; the `__init__.py:183` docstring says atlas 2026.09; CORRECTIONS:76 is a dated record.
 
   **Foreman routing:** the D96 re-tense of the live surfaces (incl. NOTICE-DATA and dep5) plus the __init__ docstring were **added to D176**, so they land BEFORE the notes are finalised. The notes then re-measure the digests after D176 merges. The notes drafter is fixing 1, 2, 3, 5, 6 and the advisories now.
+- **Notes fixes `6c1dcb5b`** (pushed). [R] 0 control bytes in the committed CHANGELOG and notes.
+  - Licence-surface changes since the tag are disclosed.
+  - REVISIONS is described as new.
+  - The release-to-release export stamp moves are measured.
+  - The dates are fixed.
+  - The ATLAS D130-2L figure is measured at 4, not the gate's 5; for re-gate.
+  - The step-5 D96 item is marked PENDING D176.
+- **D176 bounce-1 fix `3a9791ac`:** the group word is parsed from the text, the names are checked, and there are self-firing assertions; plus the two advisories.
+- **D176 scope addition `6035db23`:**
+  - the D175 re-tense of the D96 "next release" lines on 7 live surfaces;
+  - the dated SOURCE_LICENSES D96 ruling text is kept, with an inline D175 update;
+  - the __init__ docstring atlas updated to 2026.10;
+  - a new live-surfaces test.
+  - Specialist reports 1741p. [R] NOTICE-DATA blob sha256 f9671972… and dep5 e76c6198…; 0 control bytes; no remaining live "next release" except the kept dated ruling label.
+  - **Gate-d176 re-gating on 6035db23.**
+- **Gate-d176 BOUNCE #2 on 6035db23, so this ESCALATES to the user.** One defect: the new live-surfaces test bans only the six old sentences word for word, not the bare claim.
+  - **Mutants that SURVIVED (20 passed):**
+    - (a) README gains "The rewrite will land in the next release.";
+    - (b) dep5 gains "it is to be rewritten in the next release.";
+    - (c) SOURCE_LICENSES L639 reverted to "rewrite owed next release". SOURCE_LICENSES is not checked at all.
+  - The test's docstring overstates what it checks.
+  - **Everything else PASSES:**
+    - three→four, the dep5 variant and the name swap all FAIL when made as external edits;
+    - M11, M12 and twelve FAIL;
+    - the re-tense wording is true (D175), names no future version, and leaves dated records untouched;
+    - §2.3 matches NOTICE-DATA's term;
+    - the docstring atlas is 2026.10;
+    - drift clean; the diff is in scope; the full suite is pending.
+  - **Gate's proposed fix:**
+    - ban the bare phrase "next release" in README, TAXONOMIES, DATASHEET, NOTICE-DATA and dep5 (none has a legitimate use);
+    - add SOURCE_LICENSES with a narrower rule (allow only the exact dated D96 ruling string, or check only the §3.7 clause and the L639 row);
+    - add a self-firing assertion.
+- **D177 USER RULING (2026-11-29): "Apply verbatim + string check (Recommended)".** The specialist applies the gate's fix exactly:
+  - the bare "next release" ban on the 5 surfaces;
+  - SOURCE_LICENSES checked with only the exact dated D96 ruling string excepted;
+  - self-firing assertions for mutants a, b and c;
+  - a corrected docstring.
+  The gate re-runs only the three mutants as external edits.
+- **The D176 specialist went idle about 19 h after the D177 ruling** (its worktree held a complete uncommitted edit). **Stopped (TaskStop)**, per the agreement-3 replace heuristic.
+  - The foreman inspected the edit: it implements D177 exactly.
+  - The foreman ran the notice tests (20 passed) and drift (clean), then committed it on the specialist's behalf as **`e0bce816`** (pushed, verified).
+  - Gate-d176 re-running only the 3 mutants as external edits.
+- **Gate-d176 string-check PASS on `e0bce816` (D177), no defects.**
+  - Mutants a, b and c each FAIL as external edits (1 failed / 19 passed); the TAXONOMIES control fails as expected; the unmodified tree passes (20).
+  - The diff is only the test file. The exemption is exact and self-tested.
+  - Full suite on 6035db23: 1741p/1s/1x; drift clean.
+  **D176 MERGED.** [R] The merge's second parent equals the gated tip. NOTICE-DATA blob f9671972…; dep5 blob e76c6198….
+
+**Refresh PR #118 opened** 2026-11-29 13:27Z (head d615ed9c, base 14514c5b; only board commits since).
+- Checks: dispatched Validate and a11y on d615ed9c both SUCCESS; CodeQL passed; labels data-refresh and automated; **no needs-ruling, corpus flips 0** (D156(a) live).
+- **The D120 report is larger than D155's offline prediction:** 9 new AIID rows; 163 AIID rows changed (attack_vector 153, owasp_asi 154, mitre_atlas 111, owasp_llm 111, severity 47 High→Medium). D155 predicted 34 offline, plus 124 description-decided and 7 non-derivable rows for the refresh to settle (≈165), so this is plausible. But an aggregate match is not proof (agreement 6d).
+- **Dispatched label-scientist `review-pr118`** for a per-entity review: its own diff, per-row D155 attribution with an UNEXPLAINED list, the 34 predicted rows, a severity sample, the new rows, the non-AIID files, and the corpus-flip confirmation.
+- **The merge is the user's call (D112).** It interacts with the cut: merging adds 9 rows, so the notes figures would be re-derived.
 
 ---
 #### (history) D172 dispatch

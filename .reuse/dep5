@@ -183,8 +183,10 @@ Comment: Carve-out from the "data/* INCIDENTS.md mappings/*" stanza above
  mappings/owasp_llm_2025_to_2026.json (decision D99) holds all 20 risk
  names and 10 scope_change strings that were measured against the 2026
  edition's source files (LLM00_Preface.md and the LLM01-LLM10 files): 2 verbatim, 3 near-verbatim or shared-phrase, 5 own.
- The descriptions and scope_change strings are to be rewritten as the
- project's own paraphrase in the next release. See NOTICE-DATA,
+ A rewrite of the descriptions and scope_change strings as the
+ project's own paraphrase was planned for the release after v2.13.0 and has
+ not been done; until it is, the files stay under the CC BY-SA 4.0 carve-out
+ described here. See NOTICE-DATA,
  docs/SOURCE_LICENSES.md section 3.7 and
  docs/audits/licensing-overlap-measurements-2026-10-13.md.
 
