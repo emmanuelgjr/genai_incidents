@@ -106,6 +106,17 @@ Drafter told to close finding 3: add the missing CHANGELOG [Unreleased] entries 
     - full suite 1740p/1s/1x.
   - **Advisories:** lowercase the BANNED_PHRASES literal; §2.3 should say "built from the GitHub Advisory Database".
   - Redispatched.
+- **Gate-notes BOUNCE #1 on 599c41a1.** Every data figure re-derives exactly: 15990/29/12/16031; +365/−0; 2,007/339; flips; per-merge figures; exports 65,647 / 31 / 102,730. The D172 digests are blob-identical across 10 copy sites; the Verification blocks printed their expected outputs; full suite 1739p. Defects:
+  1. **CHANGELOG:24 has two literal 0x08 bytes** (escape collapse in the D155 regex).
+  2. **"The dataset licence is unchanged" is false.** D96/D99 made the LLM files CC-BY-SA AND CC-BY; D133 added owasp_dsgai; D101 made ingest/ LicenseRef-upstream-terms; CITATION went from 1 exception to 5.
+  3. **REVISIONS** is new in this release, not "rows 3–4".
+  4. **The step-5 list misses the D96 "next release" lines** (README:426, TAXONOMIES:22, NOTICE-DATA:282, dep5:186). Re-tensing NOTICE-DATA changes the digest the notes publish.
+  5. Step-5 item 5 is false (the CHANGELOG entries were already added).
+  6. The #103/#110 "merged" dates are the run dates (the merges were 11-10 and 11-24).
+
+  **Advisories:** Pages already serves the notices; the ATLAS 1,744 vs 1,740 explanation; 35 rows without `updated`; Medium is the pipeline default; 44 uses lines; stamp deltas; the `__init__.py:183` docstring says atlas 2026.09; CORRECTIONS:76 is a dated record.
+
+  **Foreman routing:** the D96 re-tense of the live surfaces (incl. NOTICE-DATA and dep5) plus the __init__ docstring were **added to D176**, so they land BEFORE the notes are finalised. The notes then re-measure the digests after D176 merges. The notes drafter is fixing 1, 2, 3, 5, 6 and the advisories now.
 
 ---
 #### (history) D172 dispatch
