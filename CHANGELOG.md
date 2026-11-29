@@ -21,7 +21,7 @@ ingest expansions, patch bumps for routine refreshes and bug fixes.
 
 ### Fixed - AIID `rce` substring matched inside ordinary words (D155; tooling only, takes effect at the next networked AIID refresh)
 
-- Merged `d7017c5c`. `scripts/scrape_aiid.py`'s attack-vector rule `rce` and the `severity_for` High seeding matched the substring inside "enforcement", "Reinforced", "source" and the like; both now use a word boundary (`rce`). **No data row changes in this entry**: the merge reads `ingest/aiid_full.json` as stored and never calls the classifier, so the fix applies only when a networked AIID snapshot is next ingested (the weekly refresh; the refresh PR's per-field report will show the delta). `SECURITY_KEYWORDS` (the admission filter) is deliberately unchanged. Tests: `tests/test_d155_aiid_rce_boundary.py` (11 cases; 6 fail against the old code). Evidence and alternative rules with the same flaw (reported, not changed): `docs/audits/d155-aiid-rce-boundary-2026-11-25.md`.
+- Merged `d7017c5c`. `scripts/scrape_aiid.py`'s attack-vector rule `rce` and the `severity_for` High seeding matched the substring inside "enforcement", "Reinforced", "source" and the like; both now use a word boundary (`\brce\b`). **No data row changes in this entry**: the merge reads `ingest/aiid_full.json` as stored and never calls the classifier, so the fix applies only when a networked AIID snapshot is next ingested (the weekly refresh; the refresh PR's per-field report will show the delta). `SECURITY_KEYWORDS` (the admission filter) is deliberately unchanged. Tests: `tests/test_d155_aiid_rce_boundary.py` (11 cases; 6 fail against the old code). Evidence and alternative rules with the same flaw (reported, not changed): `docs/audits/d155-aiid-rce-boundary-2026-11-25.md`.
 
 ### Changed - INC-07572 pinned to `corpus: ai-harm` (O1; one row; AIID corpus audit)
 
@@ -33,8 +33,8 @@ ingest expansions, patch bumps for routine refreshes and bug fixes.
 
 ### Added - weekly refresh PRs #103 and #110 (data; AIID rows)
 
-- **#103** (merged `9ccc0f45`, 2026-11-08): +37 AIID rows, INC-17334 to INC-17370; `incident_count` 15,745 -> 15,782 as recorded by the merge (the later D130-2 and D130-3a markings are counted separately above); 9 existing rows changed.
-- **#110** (merged `f6f3e36c`, 2026-11-22): +24 AIID rows, INC-17371 to INC-17394; `incident_count` 15,780 -> 15,804; 33 existing rows changed, including INC-07572's corpus flip (pinned back by O1, above). Both PRs also refreshed the CVE sweep (`as_of` dates on retracted and disputed rows).
+- **#103** (merged `9ccc0f45`, 2026-11-10; refresh run of 2026-11-08): +37 AIID rows, INC-17334 to INC-17370; `incident_count` 15,745 -> 15,782 as recorded by the merge (the later D130-2 and D130-3a markings are counted separately above); 9 existing rows changed.
+- **#110** (merged `f6f3e36c`, 2026-11-24; refresh run of 2026-11-22): +24 AIID rows, INC-17371 to INC-17394; `incident_count` 15,780 -> 15,804; 33 existing rows changed, including INC-07572's corpus flip (pinned back by O1, above). Both PRs also refreshed the CVE sweep (`as_of` dates on retracted and disputed rows).
 
 ### Changed - public licence and source-list surfaces aligned with the hackingincidents.ai source (D168)
 
