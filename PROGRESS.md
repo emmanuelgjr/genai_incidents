@@ -198,6 +198,12 @@ Drafter told to close finding 3: add the missing CHANGELOG [Unreleased] entries 
 
 **[R] Foreman trial merge** of auto-refresh/data onto origin/main (9c1b8961): clean, exactly the 35 PR files, check_stats_drift clean, incident_count 15,999, landmark 2,089.
 
+**D178 USER RULING (2026-11-29): "Merge, include in v2.14.0 (Recommended)".** Before the merge, main was green after D176 (validate 46305931583 and a11y 46305931675 SUCCESS on 9c1b8961). **#118 MERGED as `8c2a004b`.** [R] stats show incident_count 15,999 and landmark 2,089. The review audit is merged to main. Post-merge CI is being watched.
+
+**Carried follow-ups from the #118 review:** A1 (dated D155 audit update for AIID-443/947/994), A3 (the LLM07→AML.T0115.001 mapping review, WS2), A4 (flag new-row corpus), A5 (severity rubric), A6 (D120 table truncation).
+
+The notes drafter is told to re-derive every figure against the new main.
+
 ---
 #### (history) D172 dispatch
 
