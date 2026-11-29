@@ -149,6 +149,12 @@ Drafter told to close finding 3: add the missing CHANGELOG [Unreleased] entries 
     - ban the bare phrase "next release" in README, TAXONOMIES, DATASHEET, NOTICE-DATA and dep5 (none has a legitimate use);
     - add SOURCE_LICENSES with a narrower rule (allow only the exact dated D96 ruling string, or check only the §3.7 clause and the L639 row);
     - add a self-firing assertion.
+- **D177 USER RULING (2026-11-29): "Apply verbatim + string check (Recommended)".** The specialist applies the gate's fix exactly:
+  - the bare "next release" ban on the 5 surfaces;
+  - SOURCE_LICENSES checked with only the exact dated D96 ruling string excepted;
+  - self-firing assertions for mutants a, b and c;
+  - a corrected docstring.
+  The gate re-runs only the three mutants as external edits.
 
 ---
 #### (history) D172 dispatch
