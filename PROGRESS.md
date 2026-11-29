@@ -58,7 +58,39 @@ The foreman's premise check is `docs/audits/v2.13.0-premise-check-2026-10-06.md`
 
 Drafter told to close finding 3: add the missing CHANGELOG [Unreleased] entries and the six-flip line now, on the notes branch, with no promotion. Then merge main in after D172 merges, and then the notes gate runs.
 
-### 🔄 2026-11-26 — D172 IN PROGRESS: ship licence notices in every copy and correct the notice texts (distribution-engineer)
+### ✅ 2026-11-29 — D172 DONE: re-gate PASS on `3c7807e2`, MERGED to main. Every copy built from this change on ships NOTICE-DATA, LICENSE-DATA and LICENSES/Apache-2.0.txt
+
+**Gate verdict (re-gate): PASS, no defects.** The verdict was sent only after one re-prompt; the gate had gone idle for about 40 h. The gate checked:
+1. **Shipping clause:** the A1 ending is restored. A sweep for every-copy claims finds only 2 code comments.
+2. **GHSA:** 1,134 of 1,135 GHSA-text rows carry the advisory link; the exception, INC-02355, is AVID-built. All 105 GHSA-only rows carry a GHSA id.
+3. **NVD:** both title forms are named.
+4. **CORRECTIONS is true:**
+   - all 30 PyPI files: 2.0.0–2.8.0 carry LICENSE and LICENSE-DATA; 2.9.0–2.13.0 add NOTICE-DATA; none carries the Apache text;
+   - the Zenodo 23328791 archive was downloaded: NOTICE-DATA and LICENSE-DATA, no Apache text;
+   - no tag has LICENSES/Apache-2.0.txt;
+   - v2.0.0, 2.5.0, 2.9.0, 2.11.0 and 2.12.0 have no release assets.
+5. **Counts:** 13 = 3 + (9 + round-ups), with NVD separate.
+
+**Evidence:**
+- 1739p/1s/1x on a fresh LF clone.
+- The full build chain on an autocrlf clone: `sha256sum -c` OK in 5 trees, and all 6 copy sites plus both zips are blob-identical (NOTICE-DATA 762a4880…).
+- eol fixed.
+
+**Advisories, routed as D176 (must land before the v2.14.0 cut):**
+- (a) the truth-at-head test's banned phrase "the Zenodo record, the Hugging Face" can never match lowercased text (mutant M11 passes);
+- (b) the "arithmetic" test only checks that strings are present (mutant M12, dropping GHSA, passes);
+- (c) the SOURCE_LICENSES §2.3 GHSA Action cell is stale (it claims the GHSA id is in references for CVE rows; pre-existing);
+- the Pages wiring test probably still passes when the copy line is commented out; the CI verify-notices step backs it.
+
+**Stray check:** main tree clean. The merge's second parent was verified to equal the gated tip; 19 files changed; no data change.
+
+**Next:**
+- watch post-merge CI;
+- D174 HF republish: folded into the v2.14.0 release publish, or a manual dispatch if the cut slips;
+- merge main into release/v2.14.0-notes to finalise the D172 sections.
+
+---
+#### (history) D172 dispatch
 
 This implements D171 R1/R2/R3/R4/R7/R8/R9/R10 from the D169 audit. Branch `d172-notice-compliance`, worktree gi-wt-d172, base `1a4158e8`. The brief requires:
 - NOTICE-DATA, LICENSE-DATA and the Apache-2.0 text byte-identical in HF, the release assets, Pages and STIX/TAXII/MISP, with tests that are proven to fire;
