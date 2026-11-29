@@ -117,6 +117,21 @@ Drafter told to close finding 3: add the missing CHANGELOG [Unreleased] entries 
   **Advisories:** Pages already serves the notices; the ATLAS 1,744 vs 1,740 explanation; 35 rows without `updated`; Medium is the pipeline default; 44 uses lines; stamp deltas; the `__init__.py:183` docstring says atlas 2026.09; CORRECTIONS:76 is a dated record.
 
   **Foreman routing:** the D96 re-tense of the live surfaces (incl. NOTICE-DATA and dep5) plus the __init__ docstring were **added to D176**, so they land BEFORE the notes are finalised. The notes then re-measure the digests after D176 merges. The notes drafter is fixing 1, 2, 3, 5, 6 and the advisories now.
+- **Notes fixes `6c1dcb5b`** (pushed). [R] 0 control bytes in the committed CHANGELOG and notes.
+  - Licence-surface changes since the tag are disclosed.
+  - REVISIONS is described as new.
+  - The release-to-release export stamp moves are measured.
+  - The dates are fixed.
+  - The ATLAS D130-2L figure is measured at 4, not the gate's 5; for re-gate.
+  - The step-5 D96 item is marked PENDING D176.
+- **D176 bounce-1 fix `3a9791ac`:** the group word is parsed from the text, the names are checked, and there are self-firing assertions; plus the two advisories.
+- **D176 scope addition `6035db23`:**
+  - the D175 re-tense of the D96 "next release" lines on 7 live surfaces;
+  - the dated SOURCE_LICENSES D96 ruling text is kept, with an inline D175 update;
+  - the __init__ docstring atlas updated to 2026.10;
+  - a new live-surfaces test.
+  - Specialist reports 1741p. [R] NOTICE-DATA blob sha256 f9671972… and dep5 e76c6198…; 0 control bytes; no remaining live "next release" except the kept dated ruling label.
+  - **Gate-d176 re-gating on 6035db23.**
 
 ---
 #### (history) D172 dispatch
