@@ -236,7 +236,7 @@ def _flat(path: str) -> str:
 
 
 BANNED_PHRASES = ("ships with every copy", "distributed from this project's own channels",
-                  "the Zenodo record, the Hugging Face")   # compared lowercased on both sides
+                  "the zenodo record, the hugging face")   # lowercase literals; compared lowercased on both sides
 REQUIRED_PHRASES = ("the notice duty is met only for copies that carry the notices", "from this change on include")
 
 
@@ -259,7 +259,16 @@ def test_notice_text_makes_no_claim_about_already_published_copies(path):
 
 NUMBERS = {"three": 3, "four": 4, "five": 5, "six": 6, "seven": 7, "eight": 8, "nine": 9, "ten": 10,
            "eleven": 11, "twelve": 12, "thirteen": 13, "fourteen": 14, "fifteen": 15, "sixteen": 16}
-AIM_GROUP = 3        # AIAAIC, AIID, AIM: the three whose row text is reduced (named in the text)
+AIM_GROUP_NAMES = {"AIAAIC", "AIID", "AIM"}   # the group the AIM paragraph says AIM belongs to
+
+
+def _aim_group(text: str) -> tuple[int, set[str]]:
+    """(the number word's value, the names) from 'With X and Y, it is one of the <N> whose row text';
+    AIM itself is the third name. Read from the text, never a constant."""
+    flat = " ".join(text.split())
+    m = re.search(r"With (\w+) and (\w+), it is one of the (\w+) whose row text", flat)
+    assert m, "AIM-group sentence not found"
+    return NUMBERS[m.group(3)], {m.group(1), m.group(2), "AIM"}
 
 
 def _count_enumerated_sources(notice: str) -> int:
@@ -288,8 +297,15 @@ def _count_errors(notice: str, dep5: str) -> list[str]:
             errs.append(f"NOTICE-DATA '{pat}' says {w}, enumeration has {n}")
     m = re.search(r"For (\w+) of the other (\w+) \(", flat)
     some, other = NUMBERS[m.group(1)], NUMBERS[m.group(2)]
-    if other != n - AIM_GROUP:
-        errs.append(f"'the other {m.group(2)}' is not {n} minus the three")
+    for label, txt in (("NOTICE-DATA", notice), ("dep5", dep5)):
+        size, names = _aim_group(txt)
+        if names != AIM_GROUP_NAMES:
+            errs.append(f"{label}: the AIM group names {sorted(names)}, expected {sorted(AIM_GROUP_NAMES)}")
+        if size != len(names):
+            errs.append(f"{label}: 'one of the' group word says {size} but names {len(names)} sources")
+    group = _aim_group(notice)[0]
+    if other != n - group:
+        errs.append(f"'the other {m.group(2)}' is not {n} minus the group of {group}")
     if some != other - 1:
         errs.append(f"'{m.group(1)} of the other {m.group(2)}' leaves {other - some} exceptions; the text names one (the round-ups)")
     d = " ".join(dep5.split())
@@ -321,5 +337,12 @@ def test_source_count_check_fires_when_a_source_is_dropped_from_the_list():
     added = notice.replace("and the hackingincidents.ai ledger", "the Example Source, and the hackingincidents.ai ledger")
     assert added != notice and _count_enumerated_sources(added) == 14
     assert _count_errors(added, dep5)
+    # the group word: three -> four must fire in NOTICE-DATA and in dep5
+    four = notice.replace("it is one of the three", "it is one of the four")
+    assert four != notice and any("group word says 4 but names 3" in e for e in _count_errors(four, dep5))
+    four_d = dep5.replace("it is one of the three", "it is one of the four")
+    assert four_d != dep5 and any("dep5: 'one of the' group word says 4" in e for e in _count_errors(notice, four_d))
+    wrong_name = notice.replace("With AIAAIC and AIID, it is", "With AIAAIC and OECD, it is")
+    assert wrong_name != notice and any("AIM group names" in e for e in _count_errors(wrong_name, dep5))
     # and dropping one of the three breaks the "other ten" arithmetic
     assert any("the other" in e for e in _count_errors(notice.replace("For nine of the other ten", "For nine of the other nine"), dep5))

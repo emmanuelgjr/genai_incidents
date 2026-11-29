@@ -288,7 +288,7 @@ against `securityAdvisories`, both `GENERAL` and `MALWARE` classifications).
 | Scrape-permitted | **YES** — accessed via GitHub's official authenticated GraphQL API (`gh api graphql`), not scraping. |
 | Redistribute-verbatim | **YES**, with attribution. |
 | Relicense-compatible | **YES** — CC-BY 4.0 is directly compatible with this project's CC-BY relicense (no share-alike conflict). |
-| Action | **(a) compatible.** Confirm the render layer credits "GitHub Advisory Database" per entry (every GHSA-text row carries the advisory link in `references`; the GHSA id is in `source_ids` only for rows built from a GHSA record with no CVE id; see `NOTICE-DATA`). |
+| Action | **(a) compatible.** Confirm the render layer credits "GitHub Advisory Database" per entry (every row built from the GitHub Advisory Database carries the advisory link in `references`; the GHSA id is in `source_ids` only for rows built from a GHSA record with no CVE id; see `NOTICE-DATA`). |
 | Date-checked | 2026-07-15 |
 
 ### 2.4 OSV.dev
