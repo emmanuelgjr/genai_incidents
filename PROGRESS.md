@@ -171,6 +171,39 @@ Drafter told to close finding 3: add the missing CHANGELOG [Unreleased] entries 
 - **Dispatched label-scientist `review-pr118`** for a per-entity review: its own diff, per-row D155 attribution with an UNEXPLAINED list, the 34 predicted rows, a severity sample, the new rows, the non-AIID files, and the corpus-flip confirmation.
 - **The merge is the user's call (D112).** It interacts with the cut: merging adds 9 rows, so the notes figures would be re-derived.
 
+**Update: review-pr118 (label-scientist) verdict: MERGEABLE WITH ADVISORIES; 0 UNEXPLAINED** (0 of 172 changed rows, 0 of 9 added). The audit is `docs/audits/refresh-pr-118-review-2026-11-29.md` on review/pr118-2026-11-29 @ ae1c7903 (pushed). Findings:
+- **Own whole-object compare:** 16,031 → 16,040 rows (+9 / −0); 172 changed.
+  - 163 AIID-carrying rows: the field counts and all 197 listed before/after values equal D120 exactly.
+  - 9 non-AIID rows change only status_reason.as_of: INC-01560/1/2 (retracted) and 6 disputed rows.
+  - No title, description, corpus, tier, status or references change.
+- **Attribution:**
+  - All 163 rows pass a strict D155 signature (LLM10/ASI05/AML.T0050 dropped; rce→other/step-4c seeds; High→Medium).
+  - 3 rows gained labels via step 4c.
+  - **D155 audit premise correction:** AIID-443/947/994 correctly stay `rce` via the ransom rule (170 = 161 + 9).
+- **The 34 predicted rows:** all changed exactly as predicted.
+- **Severity:** 47 titles have no real RCE term. 10 seeded AIID pages were fetched: every one contains "rce" inside a word.
+- **New rows:** 9, all Medium/landmark/security; 5 look ai-harm (known default, D154).
+- **KEV:** +18 entries, none on corpus rows.
+- **Flips:** 0, confirmed with a fire-proof.
+- **Stats:** 15,990 → 15,999; landmark 2,080 → 2,089.
+
+**Advisories:**
+- A1: dated update to the D155 audit;
+- A2: masking by held co-sources;
+- A3: LLM07→AML.T0115.001 mapping on 2,571 rows, including 1,197/1,295 deepfakes (a WS2 table review);
+- A4: flag new-row corpus;
+- A5: severity rubric;
+- A6: the D120 table truncates at 150;
+- A7: main has moved.
+
+**[R] Foreman trial merge** of auto-refresh/data onto origin/main (9c1b8961): clean, exactly the 35 PR files, check_stats_drift clean, incident_count 15,999, landmark 2,089.
+
+**D178 USER RULING (2026-11-29): "Merge, include in v2.14.0 (Recommended)".** Before the merge, main was green after D176 (validate 46305931583 and a11y 46305931675 SUCCESS on 9c1b8961). **#118 MERGED as `8c2a004b`.** [R] stats show incident_count 15,999 and landmark 2,089. The review audit is merged to main. Post-merge CI is being watched.
+
+**Carried follow-ups from the #118 review:** A1 (dated D155 audit update for AIID-443/947/994), A3 (the LLM07→AML.T0115.001 mapping review, WS2), A4 (flag new-row corpus), A5 (severity rubric), A6 (D120 table truncation).
+
+The notes drafter is told to re-derive every figure against the new main.
+
 ---
 #### (history) D172 dispatch
 
