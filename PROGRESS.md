@@ -204,6 +204,18 @@ Drafter told to close finding 3: add the missing CHANGELOG [Unreleased] entries 
 
 The notes drafter is told to re-derive every figure against the new main.
 
+**Post-#118 CI is green on 6e467f2e** (validate 46307310497, Pages 46307310522, a11y 46307310567). [R] Live Pages /NOTICE-DATA hashes to f9671972… (= blob).
+
+**Notes re-derived for #118 and D176**, at `b9c562f5`, then `4fce5593`, then `cdde9247` (pushed; 0 control bytes in the committed blobs):
+- 15,999 / 29 / 12 / 16,040; landmark 2,089;
+- +374/−0 rows; 2,115 changed (459 beyond the quiet fields);
+- STIX 65,556; MISP 31 events, 102,748 attributes;
+- D155 described as shipped via #118 (0 corpus flips; the six D114-lift flips stand; the ransom correction);
+- the NOTICE-DATA digest is f9671972…;
+- the stale "Pages lags" sentence is replaced with dated measurements;
+- suite 1741p.
+**Gate-notes re-gating on cdde9247**, re-deriving every figure, including #118, itself.
+
 ---
 #### (history) D172 dispatch
 
