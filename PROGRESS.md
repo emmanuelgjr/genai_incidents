@@ -89,6 +89,13 @@ Drafter told to close finding 3: add the missing CHANGELOG [Unreleased] entries 
 - D174 HF republish: folded into the v2.14.0 release publish, or a manual dispatch if the cut slips;
 - merge main into release/v2.14.0-notes to finalise the D172 sections.
 
+**Update, post-merge.**
+- **CI on f849ec54:** all green. Validate 46207623543, Pages 46207623489 and a11y 46207623532 succeeded, and CodeQL succeeded.
+- **[R] Live Pages check:** /NOTICE-DATA, /data/NOTICE-DATA, /taxii2/NOTICE-DATA and /misp/NOTICE-DATA all return 200 with sha256 762a4880… (= the committed blob). /LICENSE-DATA returns 9ba9550a… (= blob) and /LICENSES/Apache-2.0.txt returns 074e6e32…. **Pages is now compliant.**
+- **Confirmed:** the extensionless files are served as `application/octet-stream`, so the footer link downloads rather than displays. This is an advisory for the notes.
+
+**Notes:** `235ccdd8` adds the D175 header and the CHANGELOG [Unreleased] catch-up (D155, O1, D166, D169, 11 Dependabot merges, refresh PRs #103/#110, and the six-flip known issue). The drafter now finalises the D172 sections.
+
 ---
 #### (history) D172 dispatch
 
