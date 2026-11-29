@@ -96,6 +96,10 @@ Drafter told to close finding 3: add the missing CHANGELOG [Unreleased] entries 
 
 **Notes:** `235ccdd8` adds the D175 header and the CHANGELOG [Unreleased] catch-up (D155, O1, D166, D169, 11 Dependabot merges, refresh PRs #103/#110, and the six-flip known issue). The drafter now finalises the D172 sections.
 
+**Update:**
+- **Notes finalised at `599c41a1`.** Main is merged in. 0 PENDING D172 markers remain; the only PLACEHOLDERs left are the release date and the step-8b DOI. The diff from main is CHANGELOG (+29) and the notes (+650). **Gate-notes dispatched** (step-1 gate: full re-derivation and claim spot-checks).
+- **D176 pushed `74202ce7`** (SOURCE_LICENSES 1 line; test_notice_distribution +109/−15). **Gate-d176 dispatched** to run the mutations itself.
+
 ---
 #### (history) D172 dispatch
 
