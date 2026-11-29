@@ -216,6 +216,22 @@ The notes drafter is told to re-derive every figure against the new main.
 - suite 1741p.
 **Gate-notes re-gating on `555ec43e`**, the true head: one more commit after cdde9247, which rewrites the Pages passage (+6/−9). The foreman first briefed cdde9247 and corrected it. The gate re-derives every figure, including #118, itself.
 
+**Update: gate-notes BOUNCE #2 on 555ec43e, so this ESCALATES to the user.**
+- **All 6 bounce-1 defects are fixed.** Every data figure re-derives exactly: the counts, +374, 2,115, the field table, the #118 per-merge figures, the ransom correction (via the live AIID pages), STIX/MISP, and 30 digest copies. Live Pages is true.
+- **Defects** (all mechanical):
+  1. **Provenance:** L6-7 and L589 say the figures were measured at ca5ea111 (2026-11-27), but they include #118 (8c2a004b, 2026-11-29). At ca5ea111 the commands give 15,990.
+  2. **Verification expected outputs:**
+     - block 2 says "ATLAS union 1740" (prints 1811);
+     - block 3 expects "15845 81 {…81}" but HEAD now includes #118; compare `2c56658f^1` with `2c56658f`;
+     - reuse is now 505/581 and 501/581, not 502/578 and 498/578.
+  3. **L117:** "D130-2L merged after the ATLAS refresh … on 4 rows" is false. It merged BEFORE (bc6d1c43 is an ancestor of eecb3fb0) and moved 5 rows, 4 of them not also re-pinned.
+- **Full suite:** pending at the gate.
+- **Advisories:**
+  - **Foreman error:** the foreman moved the gate tree mid-run (cdde9247 → 555ec43e) instead of telling the gate. Lesson: never move a gate's tree while it is running; message it instead.
+  - There is no D176 CHANGELOG entry.
+  - The D155 relabel has no CORRECTIONS row; say whether that is deliberate.
+- **Gate proposal:** apply verbatim plus a string check.
+
 ---
 #### (history) D172 dispatch
 
