@@ -334,6 +334,24 @@ Plan approved: `C:/Users/emman/.claude/plans/robust-tickling-firefly-of-5322e17f
 
 **D181 USER RULING (2026-11-30): "Parallel agents (Recommended)".** Track B runs about 9 read-only auditors in parallel, then a consolidation pass.
 
+**Track B dispatched (2026-11-30): 9 parallel auditors** in the shared worktree gi-wt-audit (branch `audit/repo-2026-12` at 6e071791).
+- Each writes only `docs/audits/repo-audit-2026-12/0N-*.md`; the foreman commits them together.
+- All are briefed with the privacy-guarded files off-limits, scratch-only mutations and no network calls to upstream sources.
+
+| # | Auditor (agent type) | Dimension |
+|---|---|---|
+| 1 | pipeline-engineer | build path |
+| 2 | label-scientist | labels |
+| 3 | license-auditor | licensing |
+| 4 | pipeline-engineer | CI/workflows |
+| 5 | general-purpose | vacuous checks, with mutations in a scratch clone |
+| 6 | distribution-engineer | single-sourcing |
+| 7 | distribution-engineer | exports/API |
+| 8 | general-purpose | docs truth |
+| 9 | pipeline-engineer | ingest/egress |
+
+Consolidation into REGISTER.md follows. Track A starts once B's dimension 5 reports, so its checks target the measured survivors.
+
 ---
 #### (history) D172 dispatch
 
