@@ -236,6 +236,7 @@ The notes drafter is told to re-derive every figure against the new main.
 1. **Notes:** apply verbatim plus a string check. That means the provenance SHA and date, the 3 Verification expected outputs (block 3 now compares 2c56658f^1 with 2c56658f), and the gate's D130-2L sentence, plus a D176 CHANGELOG line.
 2. **CORRECTIONS: add a row** for the D155 relabel of 163 AIID rows (153 attack_vector off rce; LLM10/ASI05/AML.T0050 removed; 47 High→Medium), shipped via #118.
 The gate then re-runs only the Verification blocks plus string checks.
+- **The notes drafter stalled about 5 h after D179** (its local HEAD was an unpushed merge 4babf430, with a clean tree). **Stopped (TaskStop)** per agreement 3. **A fresh distribution-engineer `notes-fix-d179` is dispatched** with the exact D179 edit list, continuing from the local merge.
 
 ---
 #### (history) D172 dispatch
