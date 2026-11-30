@@ -42,7 +42,14 @@ jobs:
       - name: Install dependencies
         run: pip install -r requirements.txt
 
+      - name: Install datasets (D182 HF load test)
+        # tests/test_hf_load_dataset.py really calls datasets.load_dataset on
+        # the built bundle. Not in requirements.txt: only this job needs it.
+        run: pip install "datasets>=3.6,<6"
+
       - name: Unit tests
+        env:
+          REQUIRE_DATASETS: "1"  # missing datasets fails the test instead of skipping it
         run: pytest tests -q
 
       - name: Re-merge from ingest sources

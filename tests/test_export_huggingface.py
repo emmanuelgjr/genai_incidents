@@ -36,7 +36,7 @@ def test_card_defines_source_freshness_because_the_jsonl_ships_it(tmp_path):
     # `references[].title` values, which splitlines() would treat as line
     # breaks and shred those records.
     lines = [l for l in jsonl.read_text(encoding="utf-8").split("\n") if l]
-    marked = [r for r in map(json.loads, lines) if "source_freshness" in r]
+    marked = [r for r in map(json.loads, lines) if r.get("source_freshness") is not None]
     card = (tmp_path / "README.md").read_text(encoding="utf-8")
     if not marked:
         assert True  # nothing shipped, nothing to document
@@ -62,7 +62,7 @@ def test_card_states_review_by_and_that_disputed_rows_stay_counted(tmp_path):
     card = (tmp_path / "README.md").read_text(encoding="utf-8")
     assert "{status, as_of, sources, review_by}" in card
     assert "`review_by` is the date a human is due to re-decide" in card
-    assert all("review_by" in r["source_freshness"] for r in rows if "source_freshness" in r)
+    assert all("review_by" in r["source_freshness"] for r in rows if r.get("source_freshness") is not None)  # D182: absent keys are now null
     disputed = [r for r in rows if r.get("status") == "disputed"]
     assert len(disputed) == stats["disputed_count"] > 0
     assert f"{stats['disputed_count']:,} of the rows above carry `status: disputed`" in card
