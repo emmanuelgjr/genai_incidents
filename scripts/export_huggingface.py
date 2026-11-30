@@ -131,7 +131,7 @@ Key fields per record (full reference in the data dictionary):
 you load `incidents.jsonl` on its own with `load_dataset("json", data_files=...)`, pass the
 schema this card declares; otherwise the loader infers types from the first block and fails on
 keys that are null there. Run this in the folder holding `README.md` and `incidents.jsonl`
-(`Features._from_yaml_list` is a `datasets` internal, tested with `datasets` 3.6 to 5.2):
+(`Features._from_yaml_list` is a `datasets` internal, tested with one release each of `datasets` 3.6 and 5.2):
 
 ```python
 import yaml
