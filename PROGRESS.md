@@ -260,6 +260,13 @@ The gate then re-runs only the Verification blocks plus string checks.
   - **The user ran the header-version bump with `!`:** 2 files, +2/−2.
   - A count check shows one remaining 2.13.0 in the conduct doc (line 75). That needs a second user edit; it has been asked for.
   - **Step 3 released to the cut agent**, which commits the user's edits by path only.
+- **Cut steps 3–5 done by `cut-v2140`:** b033801d (3a), 6a0b2579 (3e) and 999f9b20 (the second header quote, which the user edited with `!` at conduct-doc line 75). Pushed and verified.
+  - **mark_release:** last_release.json 2.14.0, 2026-11-30, rows_sha256 463c1c4a…, 15,999 / 29 / 12 / 22 / 2,089.
+  - **Field-level check:** top {version}, the ID set unchanged, 0 entries changed. All 3 min.json copies say 2.14.0 with 16,040 rows.
+  - **Drift:** clean, after a README:144 unmarked "1,811" was replaced with a pointer.
+  - **Tests:** full suite 1740p/2s/1x; validate and lint OK; a11y 46341806769 success.
+  - [R] The foreman's own checks: the conduct doc has 2.13.0 count 0; drift clean at 999f9b20.
+  - **Pre-publish gate `gate-prepub` dispatched** on 999f9b20. Privacy constraint: the two guarded files are verified indirectly only.
 
 ---
 #### (history) D172 dispatch
