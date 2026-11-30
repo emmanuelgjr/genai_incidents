@@ -64,7 +64,7 @@ caught at gate review, not by this file. Run both checks as part of step
 Ruling D132 (2026-10-14): no surface pairs a **release** version with
 **post-release** counts. Between cuts `data/stats.json` `version`, the build
 manifest, the HF card, `INCIDENTS.md`, the site header and the README badge cell
-read `<last-release>+main` (today `2.13.0+main`). At a cut the suffix is dropped:
+read `<last-release>+main` (e.g. `2.13.0+main` between v2.13.0 and v2.14.0). At a cut the suffix is dropped:
 the version becomes the new release and is plain again.
 
 **How the build knows, with no network, no model and no git.**

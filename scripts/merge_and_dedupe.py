@@ -4075,7 +4075,7 @@ def main():
     n_retracted = sum(1 for e in deduped if e.get("status") == "retracted")
     n_unverified = sum(1 for e in deduped if e.get("status") == "unverified")
     out = {
-        "version": "2.13.0",
+        "version": "2.14.0",
         "generated": generated,
         "description": (
             "A consolidated, machine-readable index of GenAI and agentic AI security "

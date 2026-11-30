@@ -7,9 +7,11 @@ ingest expansions, patch bumps for routine refreshes and bug fixes.
 
 ## [Unreleased]
 
+## [2.14.0] — 2026-11-30
+
 ### Fixed - notice tests made able to fail, and the "next release" lines re-tensed (D175, D176; merge `f51e2dcd`; no data change)
 
-- The notice tests can now fail: banned phrases are lowercased, the source count and group word are parsed, and the bare "next release" is banned. The D96 "next release" lines were re-tensed (D175) on README, TAXONOMIES, DATASHEET, NOTICE-DATA, `.reuse/dep5` and SOURCE_LICENSES, in the GHSA section 2.3 Action cell, and in the atlas docstring example.
+- The notice tests can now fail: banned phrases are lowercased, the source count and group word are parsed, and the bare "next release" is banned. The D96 "next release" lines were re-tensed (D175) on README, TAXONOMIES, DATASHEET, NOTICE-DATA, `.reuse/dep5` and SOURCE_LICENSES; the GHSA section 2.3 Action cell and the atlas docstring example were corrected.
 
 ### Changed - licence-obligation review of the distribution surfaces (D169, rulings D170, D171, D174; audit only, no data change)
 

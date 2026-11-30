@@ -48,8 +48,8 @@ abstract: >-
   OWASP LLM description text, are CC BY-SA 4.0); two entries (INC-02646, INC-03233) carried OWASP round-up text
   under CC BY-SA 4.0 up to v2.13.0, since rewritten; ingest/ snapshots
   keep their upstream terms; see NOTICE-DATA.
-version: "2.13.0"
-date-released: "2026-10-13"
+version: "2.14.0"
+date-released: "2026-11-30"
 preferred-citation:
   type: dataset
   title: "GenAI & Agentic AI Security Incidents"
@@ -58,6 +58,6 @@ preferred-citation:
       given-names: "Emmanuel"
       alias: "emmanuelgjr"
   year: 2026
-  version: "2.13.0"
+  version: "2.14.0"
   doi: 10.5281/zenodo.20248675
   url: "https://doi.org/10.5281/zenodo.20248675"
