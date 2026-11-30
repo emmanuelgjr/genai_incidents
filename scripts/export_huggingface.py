@@ -18,6 +18,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import re
 import sys
 from pathlib import Path
 
@@ -114,8 +115,8 @@ Key fields per record (full reference in the data dictionary):
   says nothing about vetting level. Cite the landmark count, not the corpus total,
   when you mean "headline incidents"
 - `corpus` — `security` or `ai-harm`
-- `source_freshness` — present only on rows whose upstream source has stopped refreshing (see below)
-- `status` — present only on a row that is not standing as published (absence means it stands).
+- `source_freshness` — null unless the row's upstream source has stopped refreshing (see below)
+- `status` — null on a row that stands as published (absent from the full JSON).
   {disputed} of the rows above carry `status: disputed`: every CVE record they rest on is
   listed by the CVE Program as published but disputed. They are **counted** in the {count}
   and carry a lowered `confidence`. `status: retracted` rows are those whose CVEs the CVE Program
@@ -124,6 +125,14 @@ Key fields per record (full reference in the data dictionary):
   `status: unverified` means the row has no confirmed source (the maintainers could not confirm
   its references support it): it is excluded from the incident count, left out of this export,
   and kept in the full JSON on GitHub, where it still resolves by ID.
+
+### Dates
+
+Every date field whose values are all full ISO dates (`YYYY-MM-DD`; for example `added`, `updated`,
+`first_seen`, `last_seen`, `disclosure_date`) is declared `date32`, so `load_dataset` returns them as
+date values; `.isoformat()` gives the string in the file. A field with any other value shape, such as
+`date` (which has partial values like `2023-04`), stays a string. The file itself holds plain strings.
+Every row carries every key; a key that does not apply to a row is null (absent from the full JSON).
 
 ### Loading the raw JSONL file
 
@@ -143,7 +152,7 @@ ds = load_dataset("json", data_files="incidents.jsonl", features=features, split
 
 ### Source freshness
 
-Some rows carry a `source_freshness` object (`{{status, as_of, sources, review_by}}`). It says that
+Some rows carry a non-null `source_freshness` object (`{{status, as_of, sources, review_by}}`). It says that
 the **upstream source that supplied the row has stopped refreshing** — not that the row
 was withdrawn, superseded, or is wrong. The two are independent facts, and the field
 exists because conflating them is how a dataset comes to mislead without any single
@@ -157,7 +166,7 @@ registry, **not** the build date. Everything that source contributed to the row,
 including any taxonomy or risk-tier tags it supplied, is current through `as_of` and no
 further. `review_by` is the date a human is due to re-decide whether that source is
 refreshed or retired (the `until` of the registry hold); it is a declared date that
-nothing evaluates, not a claim that anything happens then. (Exception, user ruling D124, 2026-10-13: AIRI Navigator was retired by D108 on 2026-10-13, so on its rows `review_by` is a date to re-check whether the site has returned, not an open decision.) Absence of the field means no *tracked* source feeding the row is known to be
+nothing evaluates, not a claim that anything happens then. (Exception, user ruling D124, 2026-10-13: AIRI Navigator was retired by D108 on 2026-10-13, so on its rows `review_by` is a date to re-check whether the site has returned, not an open decision.) A null `source_freshness` (absent from the full JSON) means no *tracked* source feeding the row is known to be
 stale — not that the row has been verified current. Full definition, the registry's own
 fields, and what the registry does and does not cover:
 [`docs/DATA_DICTIONARY.md` → Source freshness](https://github.com/emmanuelgjr/genai_incidents/blob/main/docs/DATA_DICTIONARY.md#source-freshness),
@@ -263,6 +272,9 @@ repository keep their own upstream terms and are not shipped here. `NOTICE-DATA`
 #      not infer a type at all (a null-only first block would otherwise infer
 #      the null type and fail on the first real value).
 
+_ISO_DATE = re.compile(r"\d{4}-\d{2}-\d{2}")
+
+
 def _merge_type(a, b, path):
     """Merge two inferred type descriptors; a None descriptor means 'only nulls seen'."""
     if a is None:
@@ -280,6 +292,8 @@ def _merge_type(a, b, path):
         return a
     if {a, b} == {"int64", "float64"}:
         return "float64"
+    if {a, b} == {"date32", "string"}:
+        return "string"   # D183: one non-date value keeps the whole field string
     raise SystemExit(f"[hf] field {path} has inconsistent types {a!r} vs {b!r}; "
                      "cannot publish a typed schema")
 
@@ -294,7 +308,10 @@ def _infer(v, path):
     if isinstance(v, float):
         return "float64"
     if isinstance(v, str):
-        return "string"
+        # D183: a field whose non-null values ALL are full ISO dates is typed
+        # date32 (merge turns any mix into string). Without this the loader
+        # infers timestamp and rewrites "2026-05-11" as "2026-05-11 00:00:00".
+        return "date32" if _ISO_DATE.fullmatch(v) else "string"
     if isinstance(v, list):
         t = None
         for x in v:

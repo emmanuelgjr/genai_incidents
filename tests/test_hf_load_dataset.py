@@ -65,13 +65,50 @@ def test_non_null_values_equal_the_source_rows(built):
         (DATA / "incidents.json").read_text(encoding="utf-8"))["incidents"]}
 
     def strip(v):
+        # type-exact: (type, value) so 7 != 7.0 and True != 1
         if isinstance(v, dict):
             return {k: strip(x) for k, x in v.items() if x is not None}
         if isinstance(v, list):
             return [strip(x) for x in v]
-        return v
+        return (type(v).__name__, v)
     for r in _rows(jsonl):
         assert strip(r) == strip(src[r["id"]]), r["id"]
+
+
+def _norm(v):
+    """Loaded value -> JSON-file value. Only date32 values (-> isoformat) are
+    normalised; None is handled by the caller (added nulls)."""
+    import datetime
+    if isinstance(v, datetime.datetime):
+        raise AssertionError(f"timestamp where a date was declared: {v!r}")
+    if isinstance(v, datetime.date):
+        return v.isoformat()
+    if isinstance(v, dict):
+        return {k: _norm(x) for k, x in v.items()}
+    if isinstance(v, list):
+        return [_norm(x) for x in v]
+    return v
+
+
+def _same(loaded, filed):
+    """Value-by-value, type-exact. A loaded null is equal to a null in the file."""
+    if isinstance(filed, dict):
+        return (isinstance(loaded, dict) and loaded.keys() == filed.keys()
+                and all(_same(loaded[k], filed[k]) for k in filed))
+    if isinstance(filed, list):
+        return (isinstance(loaded, list) and len(loaded) == len(filed)
+                and all(_same(a, b) for a, b in zip(loaded, filed)))
+    return type(loaded) is type(filed) and loaded == filed
+
+
+def assert_loaded_equals_file(ds, jsonl):
+    rows = _rows(jsonl)
+    assert len(ds) == len(rows)
+    bad = []
+    for i, (got, want) in enumerate(zip(ds, rows)):
+        if not _same(_norm(got), want):
+            bad.append(want["id"])
+    assert not bad, f"{len(bad)} loaded rows differ from their JSONL line, e.g. {bad[:3]}"
 
 
 def test_load_dataset_on_the_built_folder_like_the_hub(built, tmp_path):
@@ -85,6 +122,7 @@ def test_load_dataset_on_the_built_folder_like_the_hub(built, tmp_path):
     want = sum(1 for r in _rows(out / "incidents.jsonl") if r["disclosure_date"] is not None)
     assert want > 0
     assert n - ds["disclosure_date"].count(None) == want
+    assert_loaded_equals_file(ds, out / "incidents.jsonl")
 
 
 def test_the_load_test_fires_on_the_v2_14_0_shape(built, tmp_path):
@@ -121,4 +159,29 @@ def test_documented_raw_jsonl_recipe_runs_verbatim(built, tmp_path, monkeypatch)
     ns: dict = {}
     exec(compile(code, "card-snippet", "exec"), ns)
     assert len(ns["ds"]) == n
+    assert_loaded_equals_file(ns["ds"], out / "incidents.jsonl")
     assert n == json.loads((DATA / "stats.json").read_text(encoding="utf-8"))["incident_count"]
+
+
+def test_all_iso_date_fields_are_typed_date32_and_partial_ones_are_not(built):
+    import re
+    feats = hf.infer_features(_rows(built[2]))
+    assert feats["added"] == "date32" and feats["disclosure_date"] == "date32"
+    assert feats["date"] == "string"      # holds partial values such as 2023-04
+    assert feats["source_freshness"]["as_of"] == "date32"
+    iso = re.compile(r"\d{4}-\d{2}-\d{2}")
+
+    def walk(t, vals, name):
+        if t == "date32":
+            assert vals and all(iso.fullmatch(v) for v in vals), name
+        elif isinstance(t, dict):
+            for k in t:
+                walk(t[k], [x[k] for x in vals if isinstance(x, dict) and x.get(k) is not None], f"{name}.{k}")
+        elif isinstance(t, list):
+            walk(t[0], [y for x in vals for y in x], name + "[]")
+        elif t == "string":
+            vs = [v for v in vals if isinstance(v, str)]
+            assert not (vs and all(iso.fullmatch(v) for v in vs)), f"{name}: all-ISO but typed string"
+    rows = _rows(built[2])
+    for k, t in feats.items():
+        walk(t, [r[k] for r in rows if r[k] is not None], k)
