@@ -18,6 +18,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import re
 import sys
 from pathlib import Path
 
@@ -55,7 +56,7 @@ size_categories:
 configs:
   - config_name: default
     data_files: incidents.jsonl
----
+{features_yaml}---
 
 # GenAI & Agentic AI Security Incidents
 
@@ -114,8 +115,8 @@ Key fields per record (full reference in the data dictionary):
   says nothing about vetting level. Cite the landmark count, not the corpus total,
   when you mean "headline incidents"
 - `corpus` — `security` or `ai-harm`
-- `source_freshness` — present only on rows whose upstream source has stopped refreshing (see below)
-- `status` — present only on a row that is not standing as published (absence means it stands).
+- `source_freshness` — null unless the row's upstream source has stopped refreshing (see below)
+- `status` — null on a row that stands as published (absent from the full JSON).
   {disputed} of the rows above carry `status: disputed`: every CVE record they rest on is
   listed by the CVE Program as published but disputed. They are **counted** in the {count}
   and carry a lowered `confidence`. `status: retracted` rows are those whose CVEs the CVE Program
@@ -125,9 +126,33 @@ Key fields per record (full reference in the data dictionary):
   its references support it): it is excluded from the incident count, left out of this export,
   and kept in the full JSON on GitHub, where it still resolves by ID.
 
+### Dates
+
+Every date field whose values are all full ISO dates (`YYYY-MM-DD`; for example `added`, `updated`,
+`first_seen`, `last_seen`, `disclosure_date`) is declared `date32`, so `load_dataset` returns them as
+date values; `.isoformat()` gives the string in the file. A field with any other value shape, such as
+`date` (which has partial values like `2023-04`), stays a string. The file itself holds plain strings.
+Every row carries every key; a key that does not apply to a row is null (absent from the full JSON).
+
+### Loading the raw JSONL file
+
+`load_dataset("{repo}")` and loading a downloaded copy of this folder work as shown above. If
+you load `incidents.jsonl` on its own with `load_dataset("json", data_files=...)`, pass the
+schema this card declares; otherwise the loader infers types from the first block and fails on
+keys that are null there. Run this in the folder holding `README.md` and `incidents.jsonl`
+(`Features._from_yaml_list` is a `datasets` internal, tested with one release each of `datasets` 3.6 and 5.2):
+
+```python
+import yaml
+from datasets import Features, load_dataset
+card = open("README.md", encoding="utf-8").read().split("---")[1]
+features = Features._from_yaml_list(yaml.safe_load(card)["dataset_info"]["features"])
+ds = load_dataset("json", data_files="incidents.jsonl", features=features, split="train")
+```
+
 ### Source freshness
 
-Some rows carry a `source_freshness` object (`{{status, as_of, sources, review_by}}`). It says that
+Some rows carry a non-null `source_freshness` object (`{{status, as_of, sources, review_by}}`). It says that
 the **upstream source that supplied the row has stopped refreshing** — not that the row
 was withdrawn, superseded, or is wrong. The two are independent facts, and the field
 exists because conflating them is how a dataset comes to mislead without any single
@@ -141,7 +166,7 @@ registry, **not** the build date. Everything that source contributed to the row,
 including any taxonomy or risk-tier tags it supplied, is current through `as_of` and no
 further. `review_by` is the date a human is due to re-decide whether that source is
 refreshed or retired (the `until` of the registry hold); it is a declared date that
-nothing evaluates, not a claim that anything happens then. (Exception, user ruling D124, 2026-10-13: AIRI Navigator was retired by D108 on 2026-10-13, so on its rows `review_by` is a date to re-check whether the site has returned, not an open decision.) Absence of the field means no *tracked* source feeding the row is known to be
+nothing evaluates, not a claim that anything happens then. (Exception, user ruling D124, 2026-10-13: AIRI Navigator was retired by D108 on 2026-10-13, so on its rows `review_by` is a date to re-check whether the site has returned, not an open decision.) A null `source_freshness` (absent from the full JSON) means no *tracked* source feeding the row is known to be
 stale — not that the row has been verified current. Full definition, the registry's own
 fields, and what the registry does and does not cover:
 [`docs/DATA_DICTIONARY.md` → Source freshness](https://github.com/emmanuelgjr/genai_incidents/blob/main/docs/DATA_DICTIONARY.md#source-freshness),
@@ -236,6 +261,136 @@ repository keep their own upstream terms and are not shipped here. `NOTICE-DATA`
 """
 
 
+# --- D182: uniform schema -------------------------------------------------
+# The `datasets` JSON loader fixes its schema from the first ~10 MB block and
+# fails on any key (or nested struct field) that first appears later. v2.14.0
+# shipped a key (`disclosure_date`) first seen at byte 38.6 MB, so
+# load_dataset() raised. Two defences, both derived from the data (not a list
+# of known keys, so a future sparse key is covered):
+#   1. every row carries the union of all keys, null where absent;
+#   2. the card declares explicit `dataset_info.features`, so the loader does
+#      not infer a type at all (a null-only first block would otherwise infer
+#      the null type and fail on the first real value).
+
+_ISO_DATE = re.compile(r"\d{4}-\d{2}-\d{2}")
+
+
+def _merge_type(a, b, path):
+    """Merge two inferred type descriptors; a None descriptor means 'only nulls seen'."""
+    if a is None:
+        return b
+    if b is None:
+        return a
+    if isinstance(a, dict) and isinstance(b, dict):
+        out = dict(a)
+        for k, v in b.items():
+            out[k] = _merge_type(out.get(k), v, f"{path}.{k}") if k in out else v
+        return out
+    if isinstance(a, list) and isinstance(b, list):
+        return [_merge_type(a[0], b[0], path + "[]")]
+    if a == b:
+        return a
+    if {a, b} == {"int64", "float64"}:
+        return "float64"
+    if {a, b} == {"date32", "string"}:
+        return "string"   # D183: one non-date value keeps the whole field string
+    raise SystemExit(f"[hf] field {path} has inconsistent types {a!r} vs {b!r}; "
+                     "cannot publish a typed schema")
+
+
+def _infer(v, path):
+    if v is None:
+        return None
+    if isinstance(v, bool):
+        return "bool"
+    if isinstance(v, int):
+        return "int64"
+    if isinstance(v, float):
+        return "float64"
+    if isinstance(v, str):
+        # D183: a field whose non-null values ALL are full ISO dates is typed
+        # date32 (merge turns any mix into string). Without this the loader
+        # infers timestamp and rewrites "2026-05-11" as "2026-05-11 00:00:00".
+        return "date32" if _ISO_DATE.fullmatch(v) else "string"
+    if isinstance(v, list):
+        t = None
+        for x in v:
+            t = _merge_type(t, _infer(x, path + "[]"), path + "[]")
+        return [t]
+    if isinstance(v, dict):
+        return {k: _infer(x, f"{path}.{k}") for k, x in v.items()}
+    raise SystemExit(f"[hf] unsupported value type {type(v).__name__} at {path}")
+
+
+def _finalise(t):
+    """Unseen element/leaf types (only nulls or empty lists) fall back to string."""
+    if t is None:
+        return "string"
+    if isinstance(t, list):
+        return [_finalise(t[0])]
+    if isinstance(t, dict):
+        return {k: _finalise(t[k]) for k in sorted(t)}
+    return t
+
+
+def infer_features(rows):
+    """Union schema over all rows: {key: type descriptor}, keys sorted."""
+    sch = {}
+    for r in rows:
+        for k, v in r.items():
+            sch[k] = _merge_type(sch.get(k), _infer(v, k), k)
+    return {k: _finalise(sch[k]) for k in sorted(sch)}
+
+
+def _unify(v, t):
+    """Fill missing struct fields with None, recursively, so the typed
+    structures are uniform too (key order sorted)."""
+    if v is None:
+        return None
+    if isinstance(t, dict):
+        return {k: _unify(v.get(k), t[k]) for k in sorted(t)}
+    if isinstance(t, list):
+        return [_unify(x, t[0]) for x in v]
+    if t == "float64" and isinstance(v, int) and not isinstance(v, bool):
+        return float(v)
+    return v
+
+
+def uniform_rows(rows):
+    feats = infer_features(rows)
+    return [{k: _unify(r.get(k), feats[k]) for k in feats} for r in rows], feats
+
+
+def _feature_lines(name, t, ind):
+    """Lines (no newlines) declaring one named feature in dataset_info YAML."""
+    pad = "  " * ind
+    out = [f"{pad}- name: {name}"]
+    if isinstance(t, list):
+        t = t[0] if not isinstance(t[0], list) else None
+        if t is None:
+            raise SystemExit("[hf] nested list-of-list unsupported")
+        if isinstance(t, str):
+            return out + [f"{pad}  list: {t}"]
+        out.append(f"{pad}  list:")
+        for k in sorted(t):
+            out += _feature_lines(k, t[k], ind + 2)
+        return out
+    if isinstance(t, dict):
+        out.append(f"{pad}  struct:")
+        for k in sorted(t):
+            out += _feature_lines(k, t[k], ind + 2)
+        return out
+    return out + [f"{pad}  dtype: {t}"]
+
+
+def features_yaml(feats, n):
+    lines = ["dataset_info:", "  config_name: default", "  features:"]
+    for k in sorted(feats):
+        lines += _feature_lines(k, feats[k], 2)
+    lines += ["  splits:", "    - name: train", f"      num_examples: {n}"]
+    return chr(10).join(lines) + chr(10)
+
+
 def build(out_dir: Path) -> tuple[int, Path]:
     # NOTE FOR WS3-T6 (invariant 7, `description_safe`) -- read before you
     # change the line that writes each row.
@@ -259,6 +414,7 @@ def build(out_dir: Path) -> tuple[int, Path]:
     # primary source) entries stay in data/incidents.json so their IDs
     # resolve, but are not published into downstream feeds.
     incidents = [e for e in incidents if stands(e)]
+    incidents, feats = uniform_rows(incidents)
     out_dir.mkdir(parents=True, exist_ok=True)
     jsonl = out_dir / "incidents.jsonl"
     with jsonl.open("w", encoding="utf-8", newline="\n") as fh:
@@ -279,7 +435,7 @@ def build(out_dir: Path) -> tuple[int, Path]:
     size_cat = ("n<1K" if n < 1_000 else "1K<n<10K" if n < 10_000
                 else "10K<n<100K" if n < 100_000 else "100K<n<1M")
     card = CARD.format(count=f"{n:,}", disputed=f"{disputed:,}", version=(st.get("version") if stats_path.exists() else None) or raw.get("version", "?"),
-                       size_cat=size_cat, repo="emmanuelgjr/genai-incidents",
+                       size_cat=size_cat, features_yaml=features_yaml(feats, n), repo="emmanuelgjr/genai-incidents",
                        taxonomy_versions=as_text(taxonomy_versions()))
     (out_dir / "README.md").write_text(card, encoding="utf-8", newline="\n")
     # v2.13.0 item 8: provenance + integrity ride with the upload (the whole
