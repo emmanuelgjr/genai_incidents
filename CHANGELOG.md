@@ -7,6 +7,46 @@ ingest expansions, patch bumps for routine refreshes and bug fixes.
 
 ## [Unreleased]
 
+### Fixed - notice tests made able to fail, and the "next release" lines re-tensed (D175, D176; merge `f51e2dcd`; no data change)
+
+- The notice tests can now fail: banned phrases are lowercased, the source count and group word are parsed, and the bare "next release" is banned. The D96 "next release" lines were re-tensed (D175) on README, TAXONOMIES, DATASHEET, NOTICE-DATA, `.reuse/dep5` and SOURCE_LICENSES, in the GHSA section 2.3 Action cell, and in the atlas docstring example.
+
+### Changed - licence-obligation review of the distribution surfaces (D169, rulings D170, D171, D174; audit only, no data change)
+
+- Merged `e213192c`. The review (`docs/audits/D169-licence-obligation-gaps-2026-11-26.md`) found that the licence notices were not carried in several distributed copies (the Hugging Face dataset, the GitHub Release assets, the Pages downloads, the STIX/TAXII/MISP trees), that the Apache-2.0 text was distributed nowhere, that the NOTICE-DATA sentence about marked rows was broader than the data, and that the Hugging Face card summary named neither MIT exception. It records the corrections as drafts; the live surfaces are changed by D172 (not part of this entry). User rulings D171 and D174 decided the shape: ship the notices in every copy, correct the texts, state the correction in `CORRECTIONS.md`, set the package licence expression to `MIT AND CC-BY-4.0`, republish the Hugging Face dataset after the change merges.
+
+### Fixed - Linux-only `validate` failure in the corpus-flip step tests (D166; test infrastructure only, data unchanged)
+
+- Merged `c5c6c5f0`. `validate` had failed on every push to `main` from the D156(a) merge (`8b6df9a9`, 2026-11-25) because the PATH wrapper used by the corpus-flip step-harness tests lacked the execute bit on Linux. It is now `chmod`ed, with a stub-ran sentinel so a harness that never ran the stub cannot pass, and a mutant test (M3). No script, workflow or data logic changed.
+
+### Changed - Dependabot bumps merged (11 PRs: #105 to #109, #111 to #116)
+
+- Ten GitHub Actions version bumps (checkout #105, setup-chrome #106, pypi-publish #107, create-pull-request #108, configure-pages #109, setup-python #113, upload-pages-artifact #112, deploy-pages #114, upload-artifact #115, download-artifact #116) and one accessibility-test npm bump (#111), merged at `89a9825c`, `f275e609`, `88d7f393`, `eee312fa`, `35c27d0c`, `446f6972`, `33802ddd`, `8724a4d2`, `d9527f00`, `a96c0c52` and `836e72c9`. Every bumped action stays SHA-pinned (`tests/test_actions_pinned.py`). Sunday 2026-11-29's scheduled refresh is the first real run of these bumps, because the refresh, pages and publish workflows do not run on PRs. Data unchanged.
+
+### Fixed - AIID `rce` substring matched inside ordinary words (D155; code merged `d7017c5c`, data effect shipped by refresh PR #118)
+
+- Merged `d7017c5c`. `scripts/scrape_aiid.py`'s attack-vector rule `rce` and the `severity_for` High seeding matched the substring inside "enforcement", "Reinforced", "source" and the like; both now use a word boundary (`\brce\b`). **No data row changes in this merge**: it reads `ingest/aiid_full.json` as stored and never calls the classifier, so the fix applied only when a networked AIID snapshot was next ingested, which was refresh PR #118 (below, user ruling D178). `SECURITY_KEYWORDS` (the admission filter) is deliberately unchanged. Tests: `tests/test_d155_aiid_rce_boundary.py` (11 cases; 6 fail against the old code). Evidence and alternative rules with the same flaw (reported, not changed): `docs/audits/d155-aiid-rce-boundary-2026-11-25.md`.
+
+### Changed - INC-07572 pinned to `corpus: ai-harm` (O1; one row; AIID corpus audit)
+
+- Merged `ea2574bc`. Refresh PR #110 flipped INC-07572 (predictive policing) from `ai-harm` to `security` through the same `rce` artifact (the AIID description embeds "Law Enforcement", and the corpus classifier read `rce` inside "enforcement"). A `data/curation_overrides.json` entry pins it back. It is the only data change in the merge. The audit (`docs/audits/aiid-corpus-classifier-2026-11-24.md`) also measures the wider AIID corpus labelling: it is a diagnosis and an option menu, and no mass relabel was made (D153 defines the corpus, D154 requires a second-annotator study before any relabel).
+
+### Known issue - six existing AIID rows moved `ai-harm` to `security` at the D114 lift, and the 183 new AIID rows are all `security`
+
+- The D114 AIID lift (INC-17221 to INC-17333, above) changed `corpus` from `ai-harm` to `security` on six existing rows: INC-01371, INC-04094, INC-04801, INC-07170, INC-08167, INC-08169 (facial-recognition misidentification cases). The cause is the `rce` artifact fixed in code by D155 (above); the six rows are **not** corrected in the data, and the lift's entry does not declare them. D155 reached the data through refresh PR #118 (below), which relabelled attack vector, severity and framework codes on 163 AIID rows but made **0 corpus changes**, so the six flips stand. All 183 AIID rows added since v2.13.0 carry `corpus: security` (the classifier's no-match fallthrough accounts for much of that). Correcting the labels waits on D154's second-annotator study and a user ruling on the option; until then a consumer that splits on `corpus` should treat the AIID `security` population as unreliable at the margin. Counts: `docs/audits/aiid-corpus-classifier-2026-11-24.md`. From D156(a)/D158 the weekly refresh PR flags every corpus change as `needs-ruling`.
+
+### Changed - weekly refresh PR #118: D155 first live run, +9 AIID rows, 163 AIID rows relabelled (D178)
+
+- Merged `8c2a004b` (2026-11-29; refresh run of 2026-11-29; user ruling D178 put it into v2.14.0). `incident_count` 15,990 -> 15,999 (rows 16,031 -> 16,040); `landmark_count` 2,080 -> 2,089. **+9 AIID rows**, INC-17581 to INC-17589 (AIID-1830, 1832, 1834, 1836, 1838, 1841, 1842, 1843, 1845). Per-entity review: `docs/audits/refresh-pr-118-review-2026-11-29.md` (0 of 172 changed rows and 0 of 9 added rows unexplained).
+- **D155's effect has now shipped.** 163 existing AIID-carrying rows change, each exactly the `rce`-artifact signature: `attack_vector` 153 (all from `rce`), `owasp_asi` 154 (`ASI05` removed), `mitre_atlas` and `owasp_llm` 111 each (`AML.T0050`, `LLM10` removed), `nist_ai_rmf` 108, `mitre_atlas_tactics` 106, `severity` 47 (all High -> Medium), plus `updated` and `last_seen` on all 163. Three rows (INC-02781, INC-17333, INC-17358) gain labels from the merge's backfill step because the fix left them with no framework mapping. 9 retracted or disputed rows change only `status_reason.as_of` (the weekly CVE sweep).
+- **0 corpus flips, 0 removed rows, no title, description, status, tier or reference change.** The six D114-lift corpus flips are not reversed (Known issue, above).
+- **Premise correction.** AIID-443, AIID-947 and AIID-994 stay `rce` (the separate `ransom` rule matches "ransomware" or "ransom" in their descriptions; D155 left that rule alone). Nine snapshot rows remain `rce` (six by `ransom` in the title, these three by it in the description); 170 = 161 moved + 9 kept. This corrects the D155 audit's "124 description-decided rows", which includes these three.
+
+### Added - weekly refresh PRs #103 and #110 (data; AIID rows)
+
+- **#103** (merged `9ccc0f45`, 2026-11-10; refresh run of 2026-11-08): +37 AIID rows, INC-17334 to INC-17370; `incident_count` 15,745 -> 15,782 as recorded by the merge (the later D130-2 and D130-3a markings are counted separately above); 9 existing rows changed.
+- **#110** (merged `f6f3e36c`, 2026-11-24; refresh run of 2026-11-22): +24 AIID rows, INC-17371 to INC-17394; `incident_count` 15,780 -> 15,804; 33 existing rows changed, including INC-07572's corpus flip (pinned back by O1, above). Both PRs also refreshed the CVE sweep (`as_of` dates on retracted and disputed rows).
+
 ### Changed - public licence and source-list surfaces aligned with the hackingincidents.ai source (D168)
 
 - `NOTICE-DATA` now counts twelve upstream sources with an obligation (adds the ledger); `README.md`, `docs/DATASHEET.md` and the Hugging Face card gain the ledger source entry and an MIT attribution exception bullet (and AVID's MIT notice bullet); the Hugging Face card and datasheet source lists now say the AIRI source is retired (2026-10-13, D108) with its rows kept and marked stale. No data change.
