@@ -256,6 +256,10 @@ The gate then re-runs only the Verification blocks plus string checks.
   - **A privacy plugin blocks agent and foreman tool access to the ingest request-header source file** (see VERSIONING step 2, fifth bullet). So that version bump, together with its two quotes in the ingestion conduct doc, is handed to the USER as a one-line command run with the `!` prefix.
   - The cut agent holds step 3 until that is done, and the drift check verifies it at step 4.
   - **Proposed follow-up (user's call):** move that literal's personal part into configuration.
+- **Cut step 2: done by `cut-v2140` at `93a0b7b0`.** This covers the version strings, the CITATION date 2026-11-30, the CHANGELOG promotion, the README Latest-release paragraph, methods.md:116 → 2026.10, the notes' dated sentences, and the three gate advisories.
+  - **The user ran the header-version bump with `!`:** 2 files, +2/−2.
+  - A count check shows one remaining 2.13.0 in the conduct doc (line 75). That needs a second user edit; it has been asked for.
+  - **Step 3 released to the cut agent**, which commits the user's edits by path only.
 
 ---
 #### (history) D172 dispatch
