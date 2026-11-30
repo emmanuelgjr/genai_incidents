@@ -284,6 +284,15 @@ The gate then re-runs only the Verification blocks plus string checks.
   - **Advisory:** the header-version drift check was not proven to fire (the classifier denied the mutation). The conduct doc has no automated version guard. That is a follow-up for the audit.
   - **Gate's plan:** after the fix, a string-check re-gate on defects 1–4 plus a11y green on the fixed head. No data re-derivation.
 - **Pre-publish bounce-1 fix `ca55a275`** (README, DATA_DICTIONARY, VERSIONING:67, notes; +16/−17; no data change). It covers D1–D4 and a live-surface sweep for not-yet-released wording. Suite 1740p; drift clean; 0 control bytes. **a11y dispatched on ca55a275, run 46345703829** (D5). **Gate-prepub string-check re-gate dispatched.**
+- **Gate-prepub re-gate PASS on `ca55a275`, no defects.**
+  - D1–D4 verified by word-diff and the gate's own measurements; the sweep grep leaves no stale hits; the notes no longer read as a draft.
+  - Scope: 4 files, no data change. Drift, links, the naming guard (140) and control bytes all clean.
+  - **D5:** a11y 46345703829 SUCCESS on ca55a275.
+  - merge-tree clean.
+  - **Advisory:** notes L578 ("all three done at the cut") contradicts item 2 ("done in D176, before the cut"). Item 2 is self-dated, so the foreman **folds the fix into the step-8b notes edit** rather than adding a pre-tag commit.
+- **✅ CUT STEP 6:** merged release/v2.14.0-cut into main `--no-ff` as **`09c2b4af`** ([R] merge parent 2 = ca55a275; drift clean). Annotated tag **v2.14.0** (1db3f49f) **peels to 09c2b4af = origin/main**. Both are pushed and verified with ls-remote.
+- **✅ CUT STEP 7:** GitHub Release **v2.14.0 PUBLISHED** (https://github.com/emmanuelgjr/genai_incidents/releases/tag/v2.14.0). **[R] The body is byte-identical to `git show v2.14.0:docs/releases/v2.14.0.md`** (47,935 = 47,935 bytes, UTF-8 compare).
+- **Next:** step 8 (Zenodo DOI, then the 8b notes re-sync plus the L578 wording) and step 9 (release-assets, HF, PyPI, Pages, Zenodo registries).
 
 ---
 #### (history) D172 dispatch
