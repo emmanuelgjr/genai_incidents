@@ -237,6 +237,14 @@ The notes drafter is told to re-derive every figure against the new main.
 2. **CORRECTIONS: add a row** for the D155 relabel of 163 AIID rows (153 attack_vector off rce; LLM10/ASI05/AML.T0050 removed; 47 High→Medium), shipped via #118.
 The gate then re-runs only the Verification blocks plus string checks.
 - **The notes drafter stalled about 5 h after D179** (its local HEAD was an unpushed merge 4babf430, with a clean tree). **Stopped (TaskStop)** per agreement 3. **A fresh distribution-engineer `notes-fix-d179` is dispatched** with the exact D179 edit list, continuing from the local merge.
+- **`notes-fix-d179` pushed `70003cc9`:**
+  - provenance names 7da51138 and 2026-11-29 (data identical to 8c2a004b);
+  - Verification block 2 now says 1811; block 3 compares 2c56658f^1 with 2c56658f; reuse is 505/581 and 501/581;
+  - the gate's D130-2L sentence verbatim;
+  - a D176 CHANGELOG line;
+  - **a new CORRECTIONS top row for the D155 relabel (D179)**, with the notes' Corrections section now saying 63 rows.
+  It ran all 4 blocks plus reuse, and every printed output equals its expectation. Drift clean; naming guard 120; 0 control bytes in the 3 committed blobs.
+  **Gate-notes string-check dispatched on 70003cc9** (the gate was idle when its tree was moved).
 
 ---
 #### (history) D172 dispatch
