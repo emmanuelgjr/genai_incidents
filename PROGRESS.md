@@ -232,6 +232,11 @@ The notes drafter is told to re-derive every figure against the new main.
   - The D155 relabel has no CORRECTIONS row; say whether that is deliberate.
 - **Gate proposal:** apply verbatim plus a string check.
 
+**D179 USER RULINGS (2026-11-29), both "(Recommended)":**
+1. **Notes:** apply verbatim plus a string check. That means the provenance SHA and date, the 3 Verification expected outputs (block 3 now compares 2c56658f^1 with 2c56658f), and the gate's D130-2L sentence, plus a D176 CHANGELOG line.
+2. **CORRECTIONS: add a row** for the D155 relabel of 163 AIID rows (153 attack_vector off rce; LLM10/ASI05/AML.T0050 removed; 47 High→Medium), shipped via #118.
+The gate then re-runs only the Verification blocks plus string checks.
+
 ---
 #### (history) D172 dispatch
 
