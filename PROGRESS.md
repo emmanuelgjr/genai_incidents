@@ -267,6 +267,14 @@ The gate then re-runs only the Verification blocks plus string checks.
   - **Tests:** full suite 1740p/2s/1x; validate and lint OK; a11y 46341806769 success.
   - [R] The foreman's own checks: the conduct doc has 2.13.0 count 0; drift clean at 999f9b20.
   - **Pre-publish gate `gate-prepub` dispatched** on 999f9b20. Privacy constraint: the two guarded files are verified indirectly only.
+- **Pre-publish gate BOUNCE #1 on 999f9b20.** The version bump, the data and the merge are correct. Defects:
+  1. **README:144:** "43 landmark rows demoted" is wrong; it was 31 feed + 12 landmark, with 9 leaving landmark.
+  2. **README:144:** "copies published before this release never carried them" contradicts the D172 CORRECTIONS row (the 2.9–2.13 wheels/sdists and Zenodo carried NOTICE-DATA and LICENSE-DATA).
+  3. **D134 "not yet in a PyPI release"** is now false at README:25, README:144 (the v2.12 text) and DATA_DICTIONARY:280.
+  4. **The notes still read as a pre-cut DRAFT:** L3 "DRAFT, step 1"; the L576-592 step-5 list says "none is done" (methods.md is already 2026.10); L739 "this draft".
+  5. **a11y:** the cut touches docs/** (INGESTION_CONDUCT), so run 46341806769 on 6a0b2579 does not cover the commit being tagged. **The foreman's brief premise was wrong.** A run must be dispatched on the fixed head before the tag.
+- **Advisory:** the CHANGELOG D176 rewording was intended (gate-notes advisory i).
+- Fixes 1–4 are redispatched to cut-v2140. The foreman dispatches a11y on the new head.
 
 ---
 #### (history) D172 dispatch
