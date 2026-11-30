@@ -465,6 +465,17 @@ Consolidation into REGISTER.md follows. Track A starts once B's dimension 5 repo
   - **Equality test:** type-exact, proven with a mutation.
   - **Results:** 1745p/4s/1x; drift clean.
   - **CI dispatched as run 46430448262. A fresh gate, `gate-d182b`, is dispatched.**
+- **✅ gate-d182b re-gate PASS on `097cd6d8`, no defects** (the verdict came after one prompt).
+  - **(a)** The gate's own type-exact walker: 0 value differences on 15,999 rows across datasets 3.6.0 and 5.2.0, folder and recipe. f9d7c1ca gives 66,866 differences.
+  - **(c)** Against the first-published HF file (sha256 29e5e2b3, HF commit 6dcad5c6): 0 value or type differences, identical order. The added nulls fall only on top-level keys that were absent.
+  - **E5:** the test fires on the old exporter.
+  - **E10:** CI 46430448262 success; 1749 passed on 3.12/3.13 with datasets 5.2.0 and no skips.
+  - The CORRECTIONS text is verbatim; the card is true; scope is 5 files with no data change.
+  - **Advisories, carried to the register:**
+    - A1: _infer should validate calendar dates (fromisoformat) and refuse invalid ones; guard against a future all-ISO batch inside a mixed field, or datetime strings, which load tests would catch but the build does not refuse;
+    - A2: an int/float mix would flip 7 to 7.0 (none today);
+    - A4: CI tests datasets 5.2 only.
+- **D182 MERGED as `d31c55bd`.** [R] The merge's second parent equals the gated tip. Next: main validate green, then dispatch huggingface.yml (it has no inputs and builds from main; the data blobs are identical to v2.14.0), then verify the live load value by value.
 
 **USER GOAL "release V2.14.0 then a hard audit of the whole repo": BOTH PARTS MET.** v2.14.0 is published and verified on every channel (above), and the hard audit with its ranked register is merged. **NEXT:** the user rules on RU-01..20, D182 finishes (in flight), then the waves begin.
 
