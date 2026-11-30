@@ -125,6 +125,22 @@ Key fields per record (full reference in the data dictionary):
   its references support it): it is excluded from the incident count, left out of this export,
   and kept in the full JSON on GitHub, where it still resolves by ID.
 
+### Loading the raw JSONL file
+
+`load_dataset("{repo}")` and loading a downloaded copy of this folder work as shown above. If
+you load `incidents.jsonl` on its own with `load_dataset("json", data_files=...)`, pass the
+schema this card declares; otherwise the loader infers types from the first block and fails on
+keys that are null there. Run this in the folder holding `README.md` and `incidents.jsonl`
+(`Features._from_yaml_list` is a `datasets` internal, tested with `datasets` 3.6 to 5.2):
+
+```python
+import yaml
+from datasets import Features, load_dataset
+card = open("README.md", encoding="utf-8").read().split("---")[1]
+features = Features._from_yaml_list(yaml.safe_load(card)["dataset_info"]["features"])
+ds = load_dataset("json", data_files="incidents.jsonl", features=features, split="train")
+```
+
 ### Source freshness
 
 Some rows carry a `source_freshness` object (`{{status, as_of, sources, review_by}}`). It says that

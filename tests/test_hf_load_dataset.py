@@ -104,3 +104,21 @@ def test_the_load_test_fires_on_the_v2_14_0_shape(built, tmp_path):
         encoding="utf-8")
     with pytest.raises(Exception):
         ds_mod.load_dataset(str(old), split="train", cache_dir=str(tmp_path / "c"))
+
+
+def test_documented_raw_jsonl_recipe_runs_verbatim(built, tmp_path, monkeypatch):
+    """Executes the card's own "Loading the raw JSONL file" snippet, unedited,
+    in the built folder, and checks the row count."""
+    _datasets()
+    import re
+    out, n, _ = built
+    card = (out / "README.md").read_text(encoding="utf-8")
+    sec = card.split("### Loading the raw JSONL file", 1)[1].split("### ", 1)[0]
+    code = re.search("```python" + chr(10) + "(.*?)```", sec, re.S).group(1)
+    assert "features=features" in code
+    monkeypatch.chdir(out)
+    monkeypatch.setenv("HF_DATASETS_CACHE", str(tmp_path / "cache"))
+    ns: dict = {}
+    exec(compile(code, "card-snippet", "exec"), ns)
+    assert len(ns["ds"]) == n
+    assert n == json.loads((DATA / "stats.json").read_text(encoding="utf-8"))["incident_count"]
