@@ -377,6 +377,57 @@ Consolidation into REGISTER.md follows. Track A starts once B's dimension 5 repo
 - CI dispatched on f9d7c1ca as run 46356646823;
 - **gate-d182 dispatched.**
 
+**Track B, all 9 audit dimensions are complete; committed on audit/repo-2026-12 at `ae717d20`** (pushed and verified; 0 control bytes; no PII). Headlines:
+- **01 build path:** idempotent and deterministic on the happy path.
+  - B1: corrupt curation/cwe_capec input is swallowed, rc 0 (229 rows regress, 6,805 lose capec).
+  - B2: a corrupt id_deprecations is rewritten 1,083 → 30, rc 0, and validate passes.
+  - B4: ingest filename order changes 12 rows.
+  - B3: keyless rows get a new INC id per build.
+  - B6/B7: merge drops cvss_score and content_license; overrides miss the retained rows.
+- **02 labels:** sample error rates (one annotator): mitre_atlas 84%, owasp_asi 79%, owasp_llm 67%, corpus 27%, severity 21%, attack_vector 11%. ATLAS F1 is 0.18 against MITRE, vs a naive 0.16.
+  - CVE ingest default LLM04/ASI04→AML.T0010 on 7,765 rows.
+  - code-exec labels on 4,218 non-exec rows.
+  - the OECD "OECD-" prefix gives "reviewed" on 3,929 rows.
+  - LLM07→T0115.001 on 2,571 rows.
+  - the OECD rce substring on 1,367 rows.
+  - **The foreman's brief figure "334 extra codes on 57 rows" was refuted** (it is 219 on 51 of 54 rows).
+- **03 licensing:**
+  - L-01 HIGH: the legacy OWASP agentic tracker's text is copied verbatim and its licence is unknown, with no licence row.
+  - plus the src/ data dep5 gap, missing CVE/NVD/GHSA notices in README/DATASHEET, author spelled 4 ways, and stale outreach.
+- **04 CI:**
+  - CI-01: main is unprotected (the ruleset includes nothing and requires a non-existent "security" check).
+  - about 93% of changes land before validate.
+  - no `if: always()`.
+  - the refresh suite skips 6.
+  - publish channels have no CI precondition.
+- **05 vacuous checks:** 46 mutations, 14 survivors.
+  - M02b: a dropped row is re-id'd with no tombstone, and the whole suite passes.
+  - M28/M29: a content_license drop passes.
+  - M01: no duplicate-id check.
+  - M21: a corrupted export passes once SUMS are regenerated.
+  - M32: there is no per-row change guard outside corpus.
+  - The foreman's brief figure "1,285 tests" was wrong; it is 1,743.
+- **06 single-sourcing:** S6-01: `genai_incidents.VERSION` is "2.0.0" in the 2.14.0 wheel. A cut needs 8 hand edits in 6 files. A single `_version.py` is proposed.
+- **07 exports/API:**
+  - **F1: the HF load_dataset break (now D182).**
+  - F2: v2.14.0 silently withdrew 12 incident SDOs and 1,967 relationships without `revoked`.
+  - F3: every attack-pattern URL is the same.
+  - F4: query() returns 16,040 vs load_incidents 15,999.
+  - F5: the bundle fails strict STIX validation.
+- **08 docs truth:** 141 claims checked, with 11 false, 11 stale and 16 misleading.
+  - quality_tier does not mean human-reviewed.
+  - attack_vector `other` is 28.5%, not ~36%.
+  - garak/promptfoo are 1 row each.
+  - the site's "every entry mapped to four taxonomies" is false for 1,368 rows.
+- **09 ingest:**
+  - I9-02: the AIID snapshot has no row floor or column check (1,735 → ~454 with rc 0).
+  - I9-07: a 404 can overwrite REJECTED, so a CVE is silently un-retracted.
+  - I9-01: partial NVD/GHSA/OSV failures are cached.
+  - gh and the AIID scraper bypass the chokepoint.
+  - freshness.json is 140 days stale.
+
+**Consolidation dispatched:** `audit-register` (general-purpose) writes REGISTER.md, ranked P0–P3, de-duplicated, with rulings and fix waves.
+
 ---
 #### (history) D172 dispatch
 
