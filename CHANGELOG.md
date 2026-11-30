@@ -7,6 +7,10 @@ ingest expansions, patch bumps for routine refreshes and bug fixes.
 
 ## [Unreleased]
 
+### Fixed - notice tests made able to fail, and the "next release" lines re-tensed (D175, D176; merge `f51e2dcd`; no data change)
+
+- The notice tests can now fail: banned phrases are lowercased, the source count and group word are parsed, and the bare "next release" is banned. The D96 "next release" lines were re-tensed (D175) on README, TAXONOMIES, DATASHEET, NOTICE-DATA, `.reuse/dep5` and SOURCE_LICENSES, in the GHSA section 2.3 Action cell, and in the atlas docstring example.
+
 ### Changed - licence-obligation review of the distribution surfaces (D169, rulings D170, D171, D174; audit only, no data change)
 
 - Merged `e213192c`. The review (`docs/audits/D169-licence-obligation-gaps-2026-11-26.md`) found that the licence notices were not carried in several distributed copies (the Hugging Face dataset, the GitHub Release assets, the Pages downloads, the STIX/TAXII/MISP trees), that the Apache-2.0 text was distributed nowhere, that the NOTICE-DATA sentence about marked rows was broader than the data, and that the Hugging Face card summary named neither MIT exception. It records the corrections as drafts; the live surfaces are changed by D172 (not part of this entry). User rulings D171 and D174 decided the shape: ship the notices in every copy, correct the texts, state the correction in `CORRECTIONS.md`, set the package licence expression to `MIT AND CC-BY-4.0`, republish the Hugging Face dataset after the change merges.
