@@ -293,6 +293,10 @@ The gate then re-runs only the Verification blocks plus string checks.
 - **✅ CUT STEP 6:** merged release/v2.14.0-cut into main `--no-ff` as **`09c2b4af`** ([R] merge parent 2 = ca55a275; drift clean). Annotated tag **v2.14.0** (1db3f49f) **peels to 09c2b4af = origin/main**. Both are pushed and verified with ls-remote.
 - **✅ CUT STEP 7:** GitHub Release **v2.14.0 PUBLISHED** (https://github.com/emmanuelgjr/genai_incidents/releases/tag/v2.14.0). **[R] The body is byte-identical to `git show v2.14.0:docs/releases/v2.14.0.md`** (47,935 = 47,935 bytes, UTF-8 compare).
 - **Next:** step 8 (Zenodo DOI, then the 8b notes re-sync plus the L578 wording) and step 9 (release-assets, HF, PyPI, Pages, Zenodo registries).
+- **✅ CUT STEP 8:** Zenodo minted version record **24669294**, DOI **10.5281/zenodo.24669294** (version 2.14.0, concept 10.5281/zenodo.20248675, archive genai_incidents-v2.14.0.zip). [R] Verified by doi.org 302 and the record API.
+  - **Step 8b:** cut-v2140 `cc1ccbde` (notes only) fills the DOI, uses the v2.13.0-pattern 8b sentence, and applies the gate-prepub L578 wording fix. Foreman string check: the diff is exactly the 2 declared edits, 0 placeholders, the DOI present, 0 control bytes.
+  - Merged to main as `b5e4a9e4`; drift clean.
+  - **The Release body was re-synced with `gh release edit`, and [R] it is byte-identical to origin/main's notes** (48,179 bytes; the DOI is present).
 
 ---
 #### (history) D172 dispatch
