@@ -1,11 +1,11 @@
 {
-  "version": "2.13.0",
-  "released": "2026-10-13",
-  "tag": "v2.13.0",
-  "rows_sha256": "2e6519a0b115056bf898e27e3f16c71e431214b2891e0872da4a6687a1308d2c",
-  "incident_count": 15637,
+  "version": "2.14.0",
+  "released": "2026-11-30",
+  "tag": "v2.14.0",
+  "rows_sha256": "463c1c4a870edfed548ae185402f2f5ec3cdc19c6291d5d6e58cb6967061d329",
+  "incident_count": 15999,
   "retracted_count": 29,
-  "unverified_count": 0,
+  "unverified_count": 12,
   "disputed_count": 22,
-  "landmark_count": 1915
+  "landmark_count": 2089
 }
