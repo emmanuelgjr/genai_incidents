@@ -252,6 +252,10 @@ The gate then re-runs only the Verification blocks plus string checks.
     - (ii) the Corrections paragraph: put the "62nd" (D172) sentence before the "63rd" (D155);
     - (iii) block 2's header promises a "tier 9" line that the script doesn't print.
   - **Next:** cut steps 2–5 on a cut branch.
+- **Cut steps 2–5 dispatched to distribution-engineer `cut-v2140`** on `release/v2.14.0-cut` (worktree gi-wt-cut, at dde6530a). Release date **2026-11-30**, the UTC cut date.
+  - **A privacy plugin blocks agent and foreman tool access to the ingest request-header source file** (see VERSIONING step 2, fifth bullet). So that version bump, together with its two quotes in the ingestion conduct doc, is handed to the USER as a one-line command run with the `!` prefix.
+  - The cut agent holds step 3 until that is done, and the drift check verifies it at step 4.
+  - **Proposed follow-up (user's call):** move that literal's personal part into configuration.
 
 ---
 #### (history) D172 dispatch
