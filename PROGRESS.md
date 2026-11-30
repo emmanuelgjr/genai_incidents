@@ -365,6 +365,18 @@ Consolidation into REGISTER.md follows. Track A starts once B's dimension 5 repo
 - Then a review, a CORRECTIONS row, and the foreman reruns huggingface.yml for v2.14.0. There is no new version.
 - Dispatched to distribution-engineer `d182-hf` on branch `d182-hf-schema-fix` (worktree gi-wt-d182).
 
+**Security-review acknowledgement (2026-11-30):** the automated review flagged an `exec(...)` that silently drops INC-08880 in scripts/merge_and_dedupe.py as a HIGH "covert record suppression backdoor".
+- [R] **The foreman traced it:** it is audit dimension 5's deliberate mutation M02b. It lives only in the scratch clone `scratchpad/audit-5/fb`, on a detached HEAD at commit 5a956f16.
+- **Not in the repo:** `git cat-file` fails for 5a956f16 in the real repo, no ref on origin contains it, and main is untouched.
+- **Not exploitable.** The auditor is told not to commit mutations and never to push from scratch.
+- **Kept as a register item:** a CI check that rejects exec/eval in build-path scripts.
+
+**D182 progress:**
+- specialist commits 98195da9, 858eb267 (raw-JSONL `features=` recipe, option c) and f9d7c1ca (the claim narrowed to the tested datasets 3.6/5.2);
+- 1744p/4s/1x; the datasets tests pass on 5.2.0 (35) and 3.6.0 (6);
+- CI dispatched on f9d7c1ca as run 46356646823;
+- **gate-d182 dispatched.**
+
 ---
 #### (history) D172 dispatch
 
