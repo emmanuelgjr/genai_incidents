@@ -458,6 +458,13 @@ Consolidation into REGISTER.md follows. Track A starts once B's dimension 5 repo
 
 **D183 USER RULING (2026-11-30): "Typed dates (date32) (Recommended)".** Every all-ISO-date string field is declared date32; mixed fields such as `date` stay string. A new per-row, value-by-value load-equality test is required, failing on f9d7c1ca and passing after the fix, on both datasets versions. Redispatched to d182-hf.
 - **d182-hf and gate-d182 stalled** (no branch movement for about 8 h after the bounce; clean tree). **Both stopped (TaskStop)**, per agreement 3. **Branch CI run 46356646823 SUCCESS:** it installed datasets 5.2.0 and ran 1748 passed / 1 xfailed on 3.12 and 3.13, so the REQUIRE_DATASETS step works in CI. **A fresh distribution-engineer `d182-fix2` is dispatched** with the self-contained bounce-1 brief: D183 typed dates; a value-by-value load-equality test that fails on f9d7c1ca; the gate's CORRECTIONS wording; card sentence fixes; a type-exact equality test. A fresh gate follows.
+- **d182-fix2 pushed `097cd6d8`** (3 files, +87/−7).
+  - **D183 typed dates:** 9 fields are date32 (added, updated, first_seen, last_seen, disclosure_date, kev_date_added, source_freshness.as_of/review_by, status_reason.as_of); `date` stays string.
+  - **New test:** a type-exact, value-by-value `assert_loaded_equals_file`. It FAILED on f9d7c1ca ("15999 loaded rows differ") and PASSES 7/7 on datasets 3.6.0 and 5.2.0.
+  - **Wording:** the CORRECTIONS row uses the gate's wording verbatim plus a proven loading sentence; the card's absent-key sentences are fixed and a Dates section added.
+  - **Equality test:** type-exact, proven with a mutation.
+  - **Results:** 1745p/4s/1x; drift clean.
+  - **CI dispatched as run 46430448262. A fresh gate, `gate-d182b`, is dispatched.**
 
 **USER GOAL "release V2.14.0 then a hard audit of the whole repo": BOTH PARTS MET.** v2.14.0 is published and verified on every channel (above), and the hard audit with its ranked register is merged. **NEXT:** the user rules on RU-01..20, D182 finishes (in flight), then the waves begin.
 
