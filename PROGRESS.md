@@ -245,6 +245,13 @@ The gate then re-runs only the Verification blocks plus string checks.
   - **a new CORRECTIONS top row for the D155 relabel (D179)**, with the notes' Corrections section now saying 63 rows.
   It ran all 4 blocks plus reuse, and every printed output equals its expectation. Drift clean; naming guard 120; 0 control bytes in the 3 committed blobs.
   **Gate-notes string-check dispatched on 70003cc9** (the gate was idle when its tree was moved).
+- **✅ v2.14.0 CUT STEP 1 DONE: gate-notes string-check PASS on `70003cc9` (D179), no defects. MERGED to main.**
+  - **Gate evidence:** all 4 Verification blocks plus reuse print their expectations; provenance is true (data at 7da51138 = 8c2a004b); D130-2L is verbatim and true; the CORRECTIONS D155 row matches the gate's own #118 measurements (163 / 153 / ASI05 154 / LLM10 111 / AML.T0050 111 / 47); 63 CORRECTIONS rows since the tag; 0 control bytes; links clean; naming guard plus notice tests 140; drift and validate clean; full suite at 555ec43e 1741p/1s/1x.
+  - **Advisories, carried to step 5 (wording):**
+    - (i) the CHANGELOG D176 line should say the GHSA cell and the docstring were "corrected", not re-tensed;
+    - (ii) the Corrections paragraph: put the "62nd" (D172) sentence before the "63rd" (D155);
+    - (iii) block 2's header promises a "tier 9" line that the script doesn't print.
+  - **Next:** cut steps 2–5 on a cut branch.
 
 ---
 #### (history) D172 dispatch
