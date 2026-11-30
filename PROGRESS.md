@@ -476,6 +476,11 @@ Consolidation into REGISTER.md follows. Track A starts once B's dimension 5 repo
     - A2: an int/float mix would flip 7 to 7.0 (none today);
     - A4: CI tests datasets 5.2 only.
 - **D182 MERGED as `d31c55bd`.** [R] The merge's second parent equals the gated tip. Next: main validate green, then dispatch huggingface.yml (it has no inputs and builds from main; the data blobs are identical to v2.14.0), then verify the live load value by value.
+- **✅ D182 DONE: HF republished and live-verified [R].** main validate is green on d31c55bd and aa10fc4f. `huggingface.yml` was dispatched on main, run 46441652965 SUCCESS ("[hf] wrote 15999 records … pushed"). The HF dataset revision is now db19793a 2026-11-30T14:41:12.000Z.
+  - **Foreman's own Hub check:** in a scratch venv with datasets 5.2, `load_dataset("emmanuelgjr/genai-incidents", split="train", download_mode="force_redownload")` returns **15,999 rows**. Compared value by value against the live `incidents.jsonl` (normalising dates with isoformat and dropping the added nulls): **0 rows differ**. `added` loads as `datetime.date(2026, 5, 11)`, while the file holds "2026-05-11".
+  - **Audit item IP-1 (07 F1) is closed.**
+  - The CORRECTIONS row stays true as written ("replace … when next published"). An optional in-place update would name revision db19793a and the 2026-11-30 republish.
+
 
 **USER GOAL "release V2.14.0 then a hard audit of the whole repo": BOTH PARTS MET.** v2.14.0 is published and verified on every channel (above), and the hard audit with its ranked register is merged. **NEXT:** the user rules on RU-01..20, D182 finishes (in flight), then the waves begin.
 
