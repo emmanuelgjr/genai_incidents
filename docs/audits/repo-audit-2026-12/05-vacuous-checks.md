@@ -157,7 +157,8 @@ Also measured:
 | S10 | **M11/M34/M35/M13b: drift and next-release sweeps cover too few surfaces** | Readers of DATA_DICTIONARY, SOURCE_LICENSES, VERSIONING and TAXONOMIES totals | **LOW-MED** | Extend `check_unmarked_totals` to every live doc surface (all non-dated `docs/*.md`, the HF card, NOTICE-DATA). Add a "5+ digit bare number followed by incidents/rows/entries" pattern. Extend the next-release test to the same list. Must fail on M11, M13b, M34 and M35 |
 | S11 | **K6: mutant X4 still survives** | Refresh-PR reviewers: an rc-0 checker that writes no report gives an empty note with no UNKNOWN flag | **LOW** | Add `'exit 0'` (no file written) to the parametrize list of `test_step_checker_failure_without_a_report_flags_unknown`. Must fail with X4 applied |
 | S12 | **K3a: MISP freshness test self-consistent** | none directly (K3b, `test_real_exports_drop_every_class`, catches the exporter mutation) | **LOW** | Make `test_misp_real_feed_marked_incident_set_equals_marked_rows` run `export_misp.main()` on the unfiltered rows instead of filtering them itself |
-| S13 | **History-dependent tests skip silently in shallow jobs** (§4) | Reviewers of refresh, atlas and cve-enrich PRs | **LOW-MED** | `fetch-depth: 0` (tags) in auto-refresh, atlas-refresh and cve-enrich before `pytest`, or `-rs` with a fail-on-skip allowlist |
+| S13 | **History-dependent tests skip silently in shallow jobs** (§5) | Reviewers of refresh, atlas and cve-enrich PRs | **LOW-MED** | `fetch-depth: 0` (tags) in auto-refresh, atlas-refresh and cve-enrich before `pytest`, or `-rs` with a fail-on-skip allowlist |
+| S15 | **No CI check rejects `exec`/`eval` (or any unreviewed code-path injection) in build-path scripts.** M02b, M01, M28 and M32 were each a two-line `exec(...)` hook committed into `scripts/merge_and_dedupe.py`. With the hook committed, CI's rebuild reproduced the bad output and the porcelain step stayed clean. M02b's state (one row silently removed and re-minted) passed validate, drift, lint and **the full suite**. (Raised by the foreman's automated security review of the scratch clone. I confirmed it.) Today `grep -nE "\b(exec\|eval)\s*\("` over `scripts/*.py` and `src/` finds none, so the guard would be cheap and currently clean | Supply-chain: a malicious or careless PR can suppress or alter specific rows through the build path, and no test notices (cf. S1, S5) | **MED** | A pytest that AST-scans `scripts/*.py` and `src/**/*.py` for `exec`/`eval`/`compile` calls and `__import__`, with an explicit allowlist (empty today). Or ruff `S102`/`S307` in validate.yml. Fire-proof input: the M02b hook line must make it fail. This does not replace S1: the ID-ledger check is what catches the *effect* whatever the mechanism |
 | S14 | Order-dependent d42 test; env-sensitive cve_rejections test; XSS scan on a missing dir | Maintainers (false red or false green under reordering) | **LOW** | Reset the abort-sentence module state in a fixture. `monkeypatch.delenv(GENAI_OVERRIDE_BASELINE)` in that test. `test -d docs/incidents \|\| exit 1` before the scan |
 
 ## 4. Known instances, re-tested
@@ -200,6 +201,22 @@ Also measured:
 - **atlas-refresh's PR does not get validate.yml** unless it is closed and reopened (its own PR body says so). Its
   history tests then run only in that later CI.
 
+### 5a. Process note: committed mutations (foreman instruction, 2026-11-30)
+
+- **What I did:** for the full-suite runs (M01, M02, M02b, M28, M32) I committed each mutation, the `exec` hook
+  included, to a **detached HEAD in a scratch clone** (`audit-5/fa`–`fd`; the M02b commit was `5a956f16`).
+- **Push status:** nothing was pushed. Each scratch clone's `origin` is the real local repo.
+- **Checked after the foreman's note:**
+  - `git log --all --grep "audit mutation|audit M02b"` in `C:/repos/genai_incidents` finds only the foreman's own board
+    commit, which names the flag.
+  - `5a956f16` is not an object in the real repo.
+  - I deleted the four clones. The remaining clones (`mut`, `tree`, `ro`) sit at `6e071791` with empty porcelain.
+- **For the next auditor:** apply mutations as working-tree edits only and restore them with `git checkout -- <file>`.
+  Never commit a mutation and never push from a scratch clone.
+- **Committing is not optional for some cases.** A full-suite result that needs the mutation committed (tests that
+  compare HEAD with the working tree) should be run in a clone **whose `origin` is removed first**
+  (`git remote remove origin`). A push then has nowhere to go.
+
 ## 6. Reproduce
 
 **Setup** (scratch only, never in a repo tree; use absolute forward-slash paths):
@@ -233,7 +250,7 @@ ignored tree.
 Then run `GENAI_OVERRIDE_BASELINE=HEAD python scripts/merge_and_dedupe.py && python scripts/render_markdown.py && python scripts/render_docs_stats.py`.
 Then `rm -f docs/data/incidents.core.json`; validate.yml never has that file (§1.1).
 Then run the guards **without** `GENAI_OVERRIDE_BASELINE` in the environment.
-For a full-suite run, commit everything including the hook (`git -c user.name=audit -c user.email=audit@localhost commit -qam x`), then run `pytest tests -q -rfEsx`.
+For a full-suite run, do it **only in an origin-less clone** (§5a): commit everything, including the hook, there, then run `pytest tests -q -rfEsx`. Never commit in a clone whose origin is the real repo.
 
 **SNIPPET per case:**
 
