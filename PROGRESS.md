@@ -283,6 +283,7 @@ The gate then re-runs only the Verification blocks plus string checks.
   - (h) `merge-tree` with origin/main is clean (tree 4f1088cd); the only extra is PROGRESS.md.
   - **Advisory:** the header-version drift check was not proven to fire (the classifier denied the mutation). The conduct doc has no automated version guard. That is a follow-up for the audit.
   - **Gate's plan:** after the fix, a string-check re-gate on defects 1–4 plus a11y green on the fixed head. No data re-derivation.
+- **Pre-publish bounce-1 fix `ca55a275`** (README, DATA_DICTIONARY, VERSIONING:67, notes; +16/−17; no data change). It covers D1–D4 and a live-surface sweep for not-yet-released wording. Suite 1740p; drift clean; 0 control bytes. **a11y dispatched on ca55a275, run 46345703829** (D5). **Gate-prepub string-check re-gate dispatched.**
 
 ---
 #### (history) D172 dispatch
