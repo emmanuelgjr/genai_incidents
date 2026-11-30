@@ -428,6 +428,29 @@ Consolidation into REGISTER.md follows. Track A starts once B's dimension 5 repo
 
 **Consolidation dispatched:** `audit-register` (general-purpose) writes REGISTER.md, ranked P0–P3, de-duplicated, with rulings and fix waves.
 
+**✅ TRACK B HARD AUDIT COMPLETE (2026-11-30).** The 9 dimension reports plus `docs/audits/repo-audit-2026-12/REGISTER.md` are merged to main as **`14e105e5`** (`--no-ff` of audit/repo-2026-12 @ the register commit; 10 files, +2,612; 0 control bytes; no PII). The dim-5 addendum (S15 exec/eval ban, the M02b result, the scratch-mutation rule §5a) is included.
+
+**REGISTER:** 85 ranked items plus 2 in progress (IP-1 is D182; IP-2 is the security flag, which maps to R06/R21).
+- **P0, 5 items:**
+  - R01: legacy OWASP agentic tracker text copied verbatim, licence unknown, up to 108 rows;
+  - R02: v2.14.0 withdrew 12 SDOs and 1,967 relationships without `revoked`, while README says "none removed";
+  - R03: all 54 attack-pattern URLs are identical;
+  - R04: strict STIX validation fails;
+  - R05: VERSION is "2.0.0" in the wheel.
+- **P1, 26 items,** led by:
+  - R06: published-ID continuity is unguarded (M02b), with no duplicate-id check and deprecations rewritten 1,083 → 30;
+  - R07: a content_license drop goes undetected;
+  - R08: corrupt curation/CAPEC input is swallowed;
+  - R09: no main-red alert (D167);
+  - R10: no per-row field-delta check in PR CI.
+- **P2:** 42 items. **P3:** 12 items.
+- **User rulings:** RU-01..RU-20.
+- **Foreman decisions:** FD-1..3.
+- **Fix waves:** W0 (D182) → W1 (merge-path hardening, R06 first) → W2 (guards, Track A2) → W3 (CI) → W4 (exports/API) → W5 (licence) → W6 (label rules, Track C, after C1 label_method and C2 benchmark) → W7 (docs truth) → W8 (ingest) → W9 (data backlog).
+- **Key dependencies:** R06 must come before any data-changing wave, and W2 before the W5 and W7 text edits.
+
+**USER GOAL "release V2.14.0 then a hard audit of the whole repo": BOTH PARTS MET.** v2.14.0 is published and verified on every channel (above), and the hard audit with its ranked register is merged. **NEXT:** the user rules on RU-01..20, D182 finishes (in flight), then the waves begin.
+
 ---
 #### (history) D172 dispatch
 
