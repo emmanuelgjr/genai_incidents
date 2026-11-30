@@ -297,6 +297,42 @@ The gate then re-runs only the Verification blocks plus string checks.
   - **Step 8b:** cut-v2140 `cc1ccbde` (notes only) fills the DOI, uses the v2.13.0-pattern 8b sentence, and applies the gate-prepub L578 wording fix. Foreman string check: the diff is exactly the 2 declared edits, 0 placeholders, the DOI present, 0 control bytes.
   - Merged to main as `b5e4a9e4`; drift clean.
   - **The Release body was re-synced with `gh release edit`, and [R] it is byte-identical to origin/main's notes** (48,179 bytes; the DOI is present).
+- **✅ CUT STEP 9: v2.14.0 VERIFIED ON EVERY CHANNEL [R]** (foreman, 2026-11-30):
+  - **Workflows:** PyPI 46346023426, HF 46346023379, release-assets 46346023375 and Pages 46345997768 all SUCCESS.
+  - **PyPI:** latest version is 2.14.0; license_expression `MIT AND CC-BY-4.0`; both the wheel and the sdist are present.
+  - **HF** (`emmanuelgjr/genai-incidents`): the card says Version 2.14.0; build_manifest is 2.14.0 at commit 09c2b4af; the files now include **NOTICE-DATA, LICENSE-DATA and LICENSES/Apache-2.0.txt**, so the D174 republish is satisfied.
+  - **Release assets:** 9 assets, including NOTICE-DATA, LICENSE-DATA and Apache-2.0.txt. All 8 SHA256SUMS entries are OK when streamed and hashed; the manifest commit 09c2b4af equals the tag and says 15,999 incidents.
+  - **Live Pages:** STIX 65,556 objects / 15,999 incidents; TAXII 65,556; site data version 2.14.0.
+  - **v2.14.0 RELEASE COMPLETE.**
+
+## 🧭 2026-11-30: USER GOAL (part 2) + /plan: hard repo audit, first-pass accuracy, measured labels
+
+Plan approved: `C:/Users/emman/.claude/plans/robust-tickling-firefly-of-5322e17f-1c5b-48a2-a789-90c5ee179498.md`.
+
+**Research inputs (Explore agents, read-only):**
+- **Bounce rate:** 51 of 75 gated tasks (68%) bounced; 18 (24%) escalated.
+- **Defect location:** 81% of defects are prose, not code. Second bounces mostly come from new content added in the fix.
+- **Lessons:** they exist only in memory and on the board, not in `.claude/agents/*.md`.
+- **Labels:**
+  - every label is rule, table or default;
+  - 4,002 rows get the default Medium severity, and merge takes the max;
+  - corpus falls through to security (about 45% of AIID corpus wrong);
+  - the LLM07→AML.T0115.001 rule hits 2,571 rows;
+  - no per-label method is recorded;
+  - WS2-T1/T2/T3/T5 are not started.
+
+**Tracks:**
+- **A:** specialist checklists, CLAUDE.md agreements, a control-byte test, a prose-drift check, self_check.py, gate-on-CI, a main-red alert (D167).
+- **B:** a 9-dimension read-only hard audit and a ranked REGISTER.
+- **C:** label_method provenance, the ATLAS benchmark, rule fixes, a severity rubric, then an assisted relabel.
+
+**D180 USER RULING (2026-11-30): "Yes, assisted + sample review (Recommended)".**
+- Model-assisted labels may ship.
+- They must be generated offline with a fixed seed, committed as a source-of-record file, and applied via overrides marked `assisted`.
+- A human reviews a stratified sample, and agreement is measured.
+- There is no model in the build path. WS2-T2 stays the long-term target.
+
+**D181 USER RULING (2026-11-30): "Parallel agents (Recommended)".** Track B runs about 9 read-only auditors in parallel, then a consolidation pass.
 
 ---
 #### (history) D172 dispatch
