@@ -449,6 +449,15 @@ Consolidation into REGISTER.md follows. Track A starts once B's dimension 5 repo
 - **Fix waves:** W0 (D182) → W1 (merge-path hardening, R06 first) → W2 (guards, Track A2) → W3 (CI) → W4 (exports/API) → W5 (licence) → W6 (label rules, Track C, after C1 label_method and C2 benchmark) → W7 (docs truth) → W8 (ingest) → W9 (data backlog).
 - **Key dependencies:** R06 must come before any data-changing wave, and W2 before the W5 and W7 text edits.
 
+**D182 gate BOUNCE #1 on f9d7c1ca (gate-d182).** The load works but changes values.
+1. **ISO dates are rewritten on load:** "2026-05-11" becomes "2026-05-11 00:00:00", because pyarrow infers timestamp[s] and datasets casts it to string. This happens on datasets 3.6.0 and 5.2.0, for both the folder load and the card recipe. Rows affected: added, updated, first_seen and last_seen on 15,999; source_freshness dates on 1,382; disclosure_date on 65; status_reason.as_of on 22; kev_date_added on 19. **The load tests only counted rows** (agreement 6, form d).
+2. **The CORRECTIONS row is false at merge:** "was republished" is not true yet. The gate supplied wording that holds before and after the republish.
+3. **Card sentences** at :118, :146 and :160 still describe absent keys.
+
+**Advisory:** int vs float (7 → 7.0) cannot be seen by the equality test.
+
+**D183 USER RULING (2026-11-30): "Typed dates (date32) (Recommended)".** Every all-ISO-date string field is declared date32; mixed fields such as `date` stay string. A new per-row, value-by-value load-equality test is required, failing on f9d7c1ca and passing after the fix, on both datasets versions. Redispatched to d182-hf.
+
 **USER GOAL "release V2.14.0 then a hard audit of the whole repo": BOTH PARTS MET.** v2.14.0 is published and verified on every channel (above), and the hard audit with its ranked register is merged. **NEXT:** the user rules on RU-01..20, D182 finishes (in flight), then the waves begin.
 
 ---
