@@ -275,6 +275,14 @@ The gate then re-runs only the Verification blocks plus string checks.
   5. **a11y:** the cut touches docs/** (INGESTION_CONDUCT), so run 46341806769 on 6a0b2579 does not cover the commit being tagged. **The foreman's brief premise was wrong.** A run must be dispatched on the fixed head before the tag.
 - **Advisory:** the CHANGELOG D176 rewording was intended (gate-notes advisory i).
 - Fixes 1–4 are redispatched to cut-v2140. The foreman dispatches a11y on the new head.
+- **Gate-prepub evidence (the rest of its verdict):**
+  - (a) All 2.14.0 literals verified. The guarded files were checked by counts only: common.py 0/1 and the conduct doc 0/2.
+  - (b) Field-level: top {version}, IDs 16040/16040, 0 changed. **rows_sha256 re-derived = 463c1c4a…**, equal to the marker. Counts equal. The 3 min.json copies are byte-identical at 2.14.0.
+  - (c) drift, validate and lint all clean.
+  - (f) Full suite on 999f9b20: 1740p/2s/1x. The skips are network-guard sendmsg and release_label without the tag.
+  - (h) `merge-tree` with origin/main is clean (tree 4f1088cd); the only extra is PROGRESS.md.
+  - **Advisory:** the header-version drift check was not proven to fire (the classifier denied the mutation). The conduct doc has no automated version guard. That is a follow-up for the audit.
+  - **Gate's plan:** after the fix, a string-check re-gate on defects 1–4 plus a11y green on the fixed head. No data re-derivation.
 
 ---
 #### (history) D172 dispatch
