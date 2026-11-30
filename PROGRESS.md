@@ -352,6 +352,19 @@ Plan approved: `C:/Users/emman/.claude/plans/robust-tickling-firefly-of-5322e17f
 
 Consolidation into REGISTER.md follows. Track A starts once B's dimension 5 reports, so its checks target the measured survivors.
 
+**Audit progress:** dimensions 1–4 and 6–9 are written and committed at `475f9ef8` on audit/repo-2026-12 (pushed; 0 control bytes; no PII). Dimension 5 is still running.
+
+**🔴 URGENT finding (audit 07 F1): the v2.14.0 Hugging Face dataset is broken for consumers.**
+- `load_dataset("emmanuelgjr/genai-incidents")` fails, and the auditor reproduced it with datasets 5.2.0 and 3.6.0.
+- [R] **The foreman confirmed it by a different route:** streaming the published incidents.jsonl, the sparse key `disclosure_date` first appears at row 15,807, byte 38,604,487 of 39,052,015. Every other sparse key appears before byte 6.5 MB.
+- PyPI, the GitHub assets and Pages are not affected.
+
+**D182 USER RULING (2026-11-30): "Fix + republish HF only (Recommended)".**
+- Every row in the HF export carries every key (null where absent), and row content is unchanged.
+- A CI test runs load_dataset (or equivalent) and is proven to fail on the old export.
+- Then a review, a CORRECTIONS row, and the foreman reruns huggingface.yml for v2.14.0. There is no new version.
+- Dispatched to distribution-engineer `d182-hf` on branch `d182-hf-schema-fix` (worktree gi-wt-d182).
+
 ---
 #### (history) D172 dispatch
 
