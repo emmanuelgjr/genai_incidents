@@ -1,0 +1,4 @@
+CLAIM R19 committed: retained rows=9 (sources: ['GHSA']); override keys hitting a retained row today=0
+CLAIM R19 build rc=0; retained INC-08844 severity Medium -> Medium (override said Low; status=retained)
+CLAIM R19 control INC-13432 severity Medium -> Low (override said Low)
+CLAIM R19 typo key GHSA-zzzz-v1v1-typo: build rc=0, any log line naming it=False; rows changed overall=1 {'severity': 1}

@@ -1,0 +1,1 @@
+CLAIM R08 freshness: build rc=0 validate rc=1 rows_changed=1382 updated_restamped=0 ids_gone=0 ids_new=0 capec_rows_lost=0 curation_log_line=yes top_fields=[('source_freshness', 1382)]

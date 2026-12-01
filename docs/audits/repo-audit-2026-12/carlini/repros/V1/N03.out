@@ -1,0 +1,2 @@
+CLAIM N03 rows with references duplicated under normalize_url=90; surplus reference entries=97; variant kinds={'scheme': 6, 'trailing-slash': 13, 'fragment': 58, 'www/case/other': 13}; sample=['INC-09707', 'INC-00572', 'INC-00584', 'INC-08699', 'INC-00033']
+CLAIM N03 fire-proof: after merge_into(row, empty) the same rows have duplicates=0

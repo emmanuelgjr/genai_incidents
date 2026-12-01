@@ -1,0 +1,3 @@
+CLAIM R27 unit on real row INC-07566 (['AIID-1']): pair_inputs_changed=False -> passed (not held); True -> HELD: - content change INC-07566 (D71): 2 field(s) ['description', 'severity'] on 'Google’s Yo
+CLAIM R27 reachability: REQUIRED_SUPPRESSION_MARKER_SHA256=None; _check_oecd_lift_precondition(True) raised OecdLiftPreconditionError; held files=['aiid_incidents.json', 'aiid_oecd_relationships.json', 'oecd_aim_full_incidents.json', 'airi_navigator_incidents.json']; lifted (never held) files=['aiid_full.json', 'aiid_full.provenance.json']
+CLAIM R27 compensation: auto-refresh.yml runs aiid_change_report.py=True; check_corpus_flips.py=True

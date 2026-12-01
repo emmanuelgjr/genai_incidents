@@ -1,0 +1,5 @@
+CLAIM R63 archive build env={}: parse rc=0 merge rc=1; first FATAL='[FATAL] D114 binding precondition: a held OECD-side input differs from HEAD, but suppression (A3) has not been built and gated: no suppression mechanism is regi'
+CLAIM R63 archive build env={'MERGE_ALLOW_FIRST_BUILD': '1'}: parse rc=0 merge rc=1; first FATAL='[FATAL] D114 binding precondition: a held OECD-side input differs from HEAD, but suppression (A3) has not been built and gated: no suppression mechanism is regi'
+CLAIM R63 control (git clone): merge rc=0 rows_changed=0
+CLAIM R63 a `SNAPSHOT` make variable / build input: Makefile mentions=0 merge_and_dedupe.py mentions=0; build shells out to git: `_git(` call sites in merge_and_dedupe.py=7
+CLAIM R63 DATASHEET rebuild/re-derive lines: [(59, '[`data/curation_overrides.json`](../data/curation_overrides.json) and survive rebuilds.'), (61, 'calendar days (CI re-derives all outputs and fails on any drift).'), (75, 'Re-derive: `python scripts/wilson_ci.py --check`'), (113, "auto` pending human re-review. Where the audit re-derived a row's title or")]

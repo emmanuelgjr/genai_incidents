@@ -1,0 +1,4 @@
+CLAIM N02 corpus: rows with an EMPTY title_key=1 ['INC-17567']; their source families=['HIAI']
+[info] keys: ja='ai' ja2='' ru=''
+CLAIM N02 unrelated CJK + Cyrillic titles, no CVE, 1 year apart: 2 -> 1 rows (merged title kept: ['HIAI-v1-a', 'OECD-AIM-v1-b'])
+CLAIM N02 control English titles: 2 -> 2; control same non-Latin titles 4 years apart: 2 -> 2
