@@ -1,5 +1,7 @@
 # Repo audit 2026-12: consolidated, ranked register
 
+> **Update 2026-11-30, Carlini-loop verification. This register is superseded on figures, not on items.** Every item was re-verified by reproduction plus an independent judge: see `carlini/RESULT.md` (0 refuted, 64 confirmed, 21 corrected, and 20 new findings). Where a figure, scope or tier here differs from RESULT.md section 2, RESULT.md governs. This file is kept as written (agreement 4). Do not regenerate it.
+
 > **Dated record, do-not-regenerate** (CLAUDE.md agreement 4). Written 2026-11-30.
 > - **Built from:** the nine dimension files in this directory (`01-build-path.md` to `09-ingest.md`) as they stand at `680ac446` on `audit/repo-2026-12`. The brief named `ae717d20`; `680ac446` is one commit later and adds only dimension 5's S15 finding, the M02b full-suite result and the scratch-mutation process note. All of it is used here.
 > - **Board inputs:** `PROGRESS.md` lines 1-830 in this worktree (the board as of `6e071791`), plus the newer entries on `origin/main` up to `1e791aaf` (D182, the security-review acknowledgement, the audit headline), the older register `docs/audits/followups-register-2026-10-13.md`, and the approved plan (Tracks A/B/C).
