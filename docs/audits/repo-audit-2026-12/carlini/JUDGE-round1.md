@@ -223,4 +223,60 @@ Method: I reran every repro with V1_SCRATCH pointed at scratchpad/j1-clones. All
 ### 4. Count
 CONFIRMED 11 (R06, R17, R18, R19, R20, R27, R63, R72, N01, N02, N03) · PARTIAL 4 (R07, R08, R15, R80) · REFUTED 0 · UNVERIFIABLE 0 = 15, which matches the table. R18, R19, R63 and R72 are rerun-only (R18 with a code read); the other 11 had an independent route.
 
+## J3 on V3 (CI/tests), V3 at `d803ee9b`
+
+J3 verdict on V3 (CI/tests): 14 CONFIRMED, 7 PARTIAL, 0 REFUTED, 0 UNVERIFIABLE. Four disagreements with V3: R21 undercounts, R09's 33 does reproduce, N03 is not new (it is R26), and N01 is not P1.
+
+Tree C:/repos/gi-wt-carlini at d803ee9b. `git symbolic-ref -q HEAD` gives refs/heads/audit/carlini-2026-12, so HEAD is still attached. I wrote nothing. I did not open ingest/common.py or docs/INGESTION_CONDUCT.md (glob-excluded from every scan) and did not run check_stats_drift.py.
+
+### 1. Verdicts
+| id | judge verdict | evidence (route + observation) | disagreement with V3 |
+|---|---|---|---|
+| R09 | PARTIAL | Pulled the validate run list myself (limit 1000), then bucketed by UTC day and by trigger. Last 400 runs: push 370, PR 21, dispatch 9. Push failures 2026-10-12..11-26: 12+1+4+2+29 = 48. Longest push red streak is 31 (11-25T13:25Z to 11-26T20:42Z). auto-refresh schedule: 13 straight failures (07-19 to 10-11). No workflow uses `workflow_run`. The only `issues: write` is refresh-overdue-alert. | V3 says "no timezone gives 33". 33 does reproduce: all-event failures on 2026-11-26 UTC = 33 (29 push + 2 pull_request + 2 workflow_dispatch). The register mixed scopes: push-only is 29, all events is 33. |
+| R10 | CONFIRMED | Read the repro. The mutation reaches the guarded value (my reading: own per-entity diff shows 2 severity deltas). The control (corpus flip) fires check_corpus_flips. grep: only auto-refresh.yml calls check_corpus_flips. Not rerun (expensive). | none |
+| R11 | CONFIRMED | DATA_DICTIONARY.md:76 still says 3,767 rows from "three sources". Live data: 3,958 rows (cve 2,171, aiaaic 1,522, hackingincidents 186, avid 79). | none (repro defect D7) |
+| R12 | CONFIRMED | My own byte count over `git ls-files` (images and the 2 excluded files skipped), plus a separate rg pass over .github: 5 bytes in 2 files. `scripts/ingest_arxiv_oaipmh.py` has 4 x 0x08. `docs/board-archive/PROGRESS-log-to-2026-10-04.md` has 1 x 0x15 (`content: "\x15A0"`, a collapsed CSS escape). Guards: only `atlas_pin.py:92` (ATLAS names) and its test. No schema or tree-wide control-byte check. | none |
+| R13 | CONFIRMED | Rerun matches. validate.yml has 7 steps after Unit tests, none with an `if:`. No `fail-fast:` key, so the default (true) applies. | none |
+| R14 | CONFIRMED | Read all 6 skip sites: 5 need history (tags v2.10.0, the release-label tag, PINNED_COMMIT), 1 needs a clean data/incidents.json. `fetch-depth: 0` only in validate.yml. All 4 pytest calls are `-q` with no `-r`. | Scope: atlas-refresh's pytest is `continue-on-error: true` (line 136). It is a tabulated advisory, not a "hard gate". |
+| R21 | PARTIAL, corrected to 2 calls | Grep over all of scripts/: `scripts/readme_assets/tax.py:2` does `exec(open(...flow.py).read().split('def flow')[0])`, and `scrape_aiid.py:104` calls `__import__`. src/ has none. ingest/ has no other .py file. tax.py is tracked (since 0c4b51cc) but is called from no Makefile target or workflow. | V3's 1 comes from a non-recursive scan (`scripts/*.py`). A recursive allowlist (the chokepoint test uses rglob) needs 2 entries. |
+| R23 | CONFIRMED | huggingface.yml has no test step, and an empty HF_TOKEN takes the warning branch and exits 0. The smoke step is `build --wheel` only. No test checks wheel contents (grep of tests/ for pyproject/whl/hatch). | none |
+| R24 | PARTIAL (agree) | Rerun matches. Only auto-refresh.yml:662 dispatches. cve-enrich has no render or drift step. atlas-refresh renders (line 103) but has no drift step. | none |
+| R25 | CONFIRMED | `gh api` branches/main/protection: 404. `rules/branches/main`: length 0. Ruleset 16562468: include=[], exclude=[], bypass_actors=[]. Its rules include update, creation, deletion and required_signatures. required_status_checks = `security`. No CODEOWNERS at root, .github/ or docs/. | Extra: an empty-bypass `creation` rule would also block branch creation if targeted. |
+| R29 | CONFIRMED, 5 sites | grep finds 5 distinct skip sites. | The CLAIM line still prints 6 (D2). |
+| R30 | CONFIRMED, figure is window-bound | Joined all pages runs (265) against all validate push SHAs myself. 17 successful deploys landed on SHAs whose only validate push conclusion is failure (2026-05-17 to 11-26). The repro rerun gives 8 under its limits (pages 200, validate 600). Permissions are workflow-level in pages.yml:24-27. | 8 is a lower bound. The all-time figure is 17. |
+| R75 | CONFIRMED | pages.yml grants `pages: write` and `id-token: write` at workflow level, so build inherits them. Default token: write, can_approve true. Rerun matches. | none |
+| R76 | CONFIRMED | dependabot.yml lists only github-actions. Rerun matches. | none |
+| R77 | PARTIAL (agree) | rg: inline `${{ }}` sits in 3 run blocks (auto-refresh.yml:746 and :778, tripwire:33-34). Runs 39111557156 and 40178341113 are both at 3488160f and cancelled. That revision's auto-refresh.yml has only cve-sweep and refresh. finalize first appears in 41902fff (2026-10-29). | none |
+| R81 | CONFIRMED | Read sub-claim (e) myself: `grep -r ... \|\| true` on a missing directory gives empty output, which reports "shards clean". The other sub-claims each pair with a control in the .out file. Not rerun. | none |
+| N01 | PARTIAL (defect real, tier and origin wrong) | Python bytes: 4 x 0x08, lines 141 and 147 (2 each). I pulled `_CONCRETE_ABSTRACT` out with ast.literal_eval and compiled it with re.I. "CVE-2025-1234", "cve", "an RCE" and "rce" all give False. Control phrases give True. With 0x08 replaced by `\b`: True. Scope offline: 55 arXiv rows shipped (ingest/wave12_arxiv.json). Provenance only keeps aggregate stats (10,209 not_selected, no per-reason split), and the harvest cache is gitignored and absent, so the rejected count cannot be measured. | (a) Origin: the bytes are in e2da4ade (2026-10-03, file creation), not 941868e6. (b) Tier: ingest_arxiv_oaipmh.py runs only from the manual `make ingest-arxiv`. It is not in ingest-all or any workflow, so the effect is limited to the next manual harvest. P2 or P3, not P1. |
+| N02 | PARTIAL (narrower than claimed) | My run without `datasets`: 4 passed, 3 skipped. With REQUIRE_DATASETS=1: 3 failed, 4 passed. grep: only validate.yml installs `datasets` and sets REQUIRE_DATASETS. requirements.txt has no `datasets`. huggingface.yml runs no test. | "Cannot fail where it matters" overstates. The 4 non-`datasets` tests run in every gate, including `test_every_row_has_the_same_key_set`, which asserts the exact v2.14.0 sparse-key shape. Only the real `load_dataset` calls (type and cast issues) are blind. Also, atlas-refresh's pytest is continue-on-error anyway. |
+| N03 | PARTIAL (measurement holds, NOT NEW) | Read test_network_chokepoint.py. NETWORK_CALL_TARGETS has no aiohttp, socket.socket or subprocess entry, and resolution goes through import bindings only. grep of scripts/ and ingest/: no aiohttp, urllib3, `socket.`, curl or OpenerDirector in use. | This is REGISTER R26 (from 09 I9-03), which lists subprocess, build_opener().open, aliasing, urllib3, aiohttp and socket.socket().connect. V3's real contribution is upgrading R26's [A] to [R], with one correction: urllib3, OpenerDirector and the alias are caught, incidentally, by the literal-grep test. The docstring scopes the test to HTTP(S) per D22, so socket connect is partly out of scope by design. |
+| N04 | CONFIRMED | Imported check_pins from tests/ and checked each form against yaml.safe_load. Flow-style gives [] while yaml sees `actions/checkout@v4`. docker://alpine:latest gives []. A third survivor V3 missed: a quoted key `"uses": actions/checkout@v4` also gives []. | The docker exemption is deliberate: test_pin_check_fires asserts `docker://alpine:3` gives []. So it is a design gap, not an oversight. |
+| N05 | CONFIRMED | Rebuilt validate.yml:130-131's grep pipeline in bash. `<div onmouseover=...>`, `<div style=...>`, `<DIV onclick=x>` and `<div/onmouseover=alert(1)>`: nothing leaked. `<img onerror>`: leaked. Novel: 04 CI-21 and R81 cover only the missing-directory case. | Tier: this is a backstop behind md_safe_text, and only a regression that leaks div tags alone can slip past it. I'd say P3. P2 is defensible. |
+
+Novelty: N01, N02, N04 and N05 are not in REGISTER.md or 01-09. R12's register text cites 0x08 bytes in CHANGELOG, a different site. N03 duplicates R26.
+
+### 2. Defects in V3's repros
+- D1. R21: `glob(scripts/*.py)` is not recursive, so it misses `scripts/readme_assets/tax.py:2` exec(). The docstring's fire-proof says "reports 0 on the clean tree", but the clean tree reports 1.
+- D2. R29: the CLAIM prints `platform_conditional_skip_sites=6` against the report's own corrected 5 (the AST pass double-counts).
+- D3. R09: the repro never tests event scope, so "33 does not reproduce" is wrong. All-event failures that day are exactly 33.
+- D4. R30: the figure depends on `--limit` (pages 200, validate 600) and the report does not state the window. The all-time count is 17.
+- D5. N01: wrong origin commit (941868e6; it should be e2da4ade). Tier P1 ignores that the script is manual-only.
+- D6. N02: the gate detector looks for REQUIRE_DATASETS only in the steps' text, so job- or workflow-level `env` would be missed. Today grep shows none, so the result is unaffected. It also ignores `continue-on-error` on atlas-refresh.
+- D7. R11: `vs_doc=3767` is a hard-coded literal in the CLAIM, so it prints 3767 whatever the doc says (form a). The line content was checked only for the dated phrase.
+- D8. N03: labelled NEW, but it is R26 / I9-03.
+- D9. R23: `smoke_installs_wheel` is a substring test ('install dist' or '.whl'). It is weak, but correct today.
+
+### 3. Advisories
+- A1. Fold N03 into R26, and correct R26: urllib3, OpenerDirector and the alias are caught incidentally. Add `"uses":` (quoted key) to N04's fix list.
+- A2. R25 fix (RU-15): the ruleset's `creation` and `update` rules have empty bypass_actors, so targeting `main` as written would block every push and branch creation.
+- A3. scripts/readme_assets/tax.py execs another file's source text. It is outside the build path, but any R21 allowlist must name it or it must be rewritten.
+- A4. Not verified by rerun: R10, R11, R14, R23 and R81 (mutation and suite repros). I judged them by reading the repros plus my own static checks. API and YAML repros rerun and matched their .out files: N01, R09, R13, R24, R25, R29, R30, R75, R76, R77.
+- A5. Tree: git status shows untracked repros/H1/, H2/ and H3/, created 2026-11-30 20:23-20:27 -0500. H2/H02.out is 0 bytes. They look like another hunter's in-progress output, and I did not create them. The foreman should attribute them.
+
+### 4. Count
+21 items: 14 CONFIRMED (R10, R11, R12, R13, R14, R23, R25, R29, R30, R75, R76, R81, N04, N05), 7 PARTIAL (R09, R21, R24, R77, N01, N02, N03), 0 REFUTED, 0 UNVERIFIABLE.
+
+> **Foreman (A5):** the untracked H1/H2/H3 directories belong to the round-2 hunters, which were dispatched at 20:20.
+
 > **Foreman note (2026-11-30), on J5/V5 R55 above.** The export.arxiv.org contact in V5's R55 came from the foreman's brief, which named that endpoint without checking SOURCE_LICENSES:602's recorded `Disallow: /`. The error is the foreman's, not V5's. Three batched calls were made, 3.5 s apart, and no fetched text is committed. Future repros use OAI-PMH or a cache only.
