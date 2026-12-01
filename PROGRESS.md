@@ -305,6 +305,19 @@ The gate then re-runs only the Verification blocks plus string checks.
   - **Live Pages:** STIX 65,556 objects / 15,999 incidents; TAXII 65,556; site data version 2.14.0.
   - **v2.14.0 RELEASE COMPLETE.**
 
+## 🧭 2026-11-30: USER GOAL (part 3): "hard audit the whole repo. apply the carlini loop, verify opportunities for improvement."
+
+- **Method:** `docs/audits/repo-audit-2026-12/carlini/README.md` on `audit/carlini-2026-12` (aaddcb37, pushed, ls-remote equal). No finding counts unless it has a reproduction that runs and is proven to fire, and a fresh judge has failed to refute it by a different route. Verdicts are CONFIRMED, PARTIAL, REFUTED or UNVERIFIABLE. The loop stops on a hunt round with zero judge-confirmed new findings, or after 3 rounds.
+- **Round 1 dispatched:** six parallel verifiers (D181 scale), one REGISTER slice each:
+  - V1 build/ID: R06-08, 15, 17-20, 27, 63, 72, 80;
+  - V2 exports/API: R02-05, 22, 31, 43, 44, 61, 62, 74, 82;
+  - V3 CI/tests: R09-14, 21, 23-25, 29, 30, 75-77, 81;
+  - V4 labels: R32-42, 46, 48, 65-69;
+  - V5 licence/docs: R01, 45, 47, 49-60, 64, 71, 73;
+  - V6 ingest/residue: R16, 26, 28, 70, 78, 79, 83-85.
+  Each also hunts for new findings under the same rule. Agents write only to `carlini/`, and the foreman commits.
+- **The fix waves stay paused**, pending the RU-01..20 rulings, which now get a verified register.
+
 ## 🧭 2026-11-30: USER GOAL (part 2) + /plan: hard repo audit, first-pass accuracy, measured labels
 
 Plan approved: `C:/Users/emman/.claude/plans/robust-tickling-firefly-of-5322e17f-1c5b-48a2-a789-90c5ee179498.md`.
