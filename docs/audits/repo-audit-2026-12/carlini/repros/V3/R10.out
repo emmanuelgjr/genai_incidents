@@ -1,0 +1,16 @@
+workflows invoking check_corpus_flips: ['auto-refresh.yml']
+per-entity diff vs HEAD (severity, corpus): [('INC-02454', 'severity', 'High', 'Critical'), ('INC-03211', 'severity', 'Critical', 'High')]
+  validate.py          rc=0 integrity: no duplicate CVE/source keys; all deprecations resolve.
+  lint_atlas_ids.py    rc=0 [lint-atlas] OK: 71 distinct AML.* ids checked against pinned ATLAS 2026.10; none absent or deprecated; every retained tactic is achieved by a technique; pin ma
+  check_stats_drift.py rc=0 [check-stats-drift] clean: 5 doc surfaces match data/stats.json, no unmarked hardcoded totals; Latest-release line, version metadata and HF card template consis
+  check_corpus_flips   rc=0 [corpus-flips] flips=0 undeclared=0 added=0 removed=0
+  full_suite           rc=0 1744 passed, 5 skipped, 1 xfailed, 1 warning in 1334.20s (0:22:14)
+CLAIM R10 M32(severity swap) workflows_running_flip_check=['auto-refresh.yml'] entity_deltas=2 validate.py_rc=0 lint_atlas_ids.py_rc=0 check_stats_drift.py_rc=0 check_corpus_flips_rc=0 full_suite_rc=0
+--- fire-proof (--control, M04)
+workflows invoking check_corpus_flips: ['auto-refresh.yml']
+per-entity diff vs HEAD (severity, corpus): [('INC-02454', 'corpus', 'ai-harm', 'security')]
+  validate.py          rc=0 integrity: no duplicate CVE/source keys; all deprecations resolve.
+  lint_atlas_ids.py    rc=0 [lint-atlas] OK: 71 distinct AML.* ids checked against pinned ATLAS 2026.10; none absent or deprecated; every retained tactic is achieved by a technique; pin ma
+  check_stats_drift.py rc=0 [check-stats-drift] clean: 5 doc surfaces match data/stats.json, no unmarked hardcoded totals; Latest-release line, version metadata and HF card template consis
+  check_corpus_flips   rc=1 [corpus-flips] flips=1 undeclared=1 added=0 removed=0
+CLAIM R10 CONTROL(M04 corpus flip) workflows_running_flip_check=['auto-refresh.yml'] entity_deltas=1 validate.py_rc=0 lint_atlas_ids.py_rc=0 check_stats_drift.py_rc=0 check_corpus_flips_rc=1

@@ -1,0 +1,4 @@
+docker_latest   yaml_uses='docker://alpine:latest'         rc=0 4 passed in 0.14s -> SURVIVED
+flow_style      yaml_uses='actions/checkout@v4'            rc=0 4 passed in 0.11s -> SURVIVED
+FIRE_block_tag  yaml_uses='actions/checkout@v4'            rc=1 1 failed, 3 passed in 0.16s -> CAUGHT
+CLAIM N04 docker_latest=SURVIVED flow_style=SURVIVED FIRE_block_tag=CAUGHT

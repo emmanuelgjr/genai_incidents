@@ -1,0 +1,15 @@
+ignored-file check: git status --porcelain -> clean
+a_X4                         rc=0 30 passed in 29.84s
+a_FIRE_K8                    rc=1 7 failed, 23 passed in 29.37s
+b_K3a                        rc=0 12 passed, 19 deselected, 1 warning in 8.79s
+b_FIRE_K3b                   rc=1 1 failed, 8 deselected in 171.04s (0:02:51)
+c_order_rej_then_d42         rc=1 1 failed, 64 passed, 1 warning in 5.30s
+c_CTRL_d42_then_rej          rc=0 65 passed, 1 warning in 6.25s
+d_with_BASELINE=HEAD         rc=1 1 failed, 1 warning in 1.10s
+d_CTRL_without               rc=0 1 passed, 1 warning in 0.95s
+e_missing_dir                rc=0 shards clean: no raw HTML tags beyond the incident-anchor wrappers.
+e_FIRE_planted_script        rc=1 ::error::Raw HTML tags found in rendered shards (stored-XSS risk). Route the offending field through md_safe_text()/safe
+f_CTRL_fresh_core            rc=0 
+f_stale_core_present         rc=1 
+f_core_absent                rc=0 
+CLAIM R81 a_X4=0 a_FIRE_K8=1 b_K3a=0 b_FIRE_K3b=1 c_order_rej_then_d42=1 c_CTRL_d42_then_rej=0 d_with_BASELINE=HEAD=1 d_CTRL_without=0 e_missing_dir=0 e_FIRE_planted_script=1 f_CTRL_fresh_core=0 f_stale_core_present=1 f_core_absent=0

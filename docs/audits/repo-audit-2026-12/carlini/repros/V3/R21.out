@@ -1,0 +1,8 @@
+banned calls in 57 build-path files: ['scripts\\scrape_aiid.py:104:__import__'] | guards found: []
+FIRE scanner on clean clone -> ['scripts\\scrape_aiid.py:104:__import__']
+FIRE scanner on mutated clone -> ['scripts\\merge_and_dedupe.py:4074:eval', 'scripts\\scrape_aiid.py:104:__import__']
+source-reading tests: ['tests/test_atlas_refresh.py', 'tests/test_d114_aiid_lift.py', 'tests/test_d121_loud_abort.py', 'tests/test_d127_job_aware_abort.py', 'tests/test_d129_corrupt_ingest.py', 'tests/test_d131_zero_row_ingest.py', 'tests/test_landmark_distribution.py', 'tests/test_network_chokepoint.py', 'tests/test_owasp_asi_naming.py', 'tests/test_refresh_decouple_workflow.py']
+source_tests (0, '397 passed, 1 xfailed, 1 warning in 276.56s (0:04:36)')
+merge (0, '')
+porcelain_after_merge (0, 'clean')
+CLAIM R21 banned_calls_now=1 guards=0 source_tests=0 merge=0 porcelain_after_merge=clean

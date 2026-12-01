@@ -1,0 +1,7 @@
+pull_request rule params: {'require_code_owner_review': True, 'required_approving_review_count': 1}
+rulesets: [(16562468, 'genai_incidents_ruleset', 'active')] include: [[]] bypass: [[]]
+rule types: ['deletion', 'non_fast_forward', 'creation', 'update', 'required_signatures', 'required_linear_history', 'code_quality', 'copilot_code_review', 'code_scanning', 'required_status_checks', 'pull_request', 'required_deployments']
+contexts produced on last 30 main commits: ['Analyze (actions)', 'Analyze (javascript-typescript)', 'Analyze (python)', 'a11y', 'assets', 'build', 'build-and-publish', 'check', 'deploy', 'publish', 'update-pip-graph', 'validate (3.12)', 'validate (3.13)']
+CLAIM R25 branch_protection=none(404) effective_rules_on_main=0 ruleset_include=[[]] required_checks=['security'] required_checks_never_produced=['security'] codeowners_present=False signatures_required=True verified_commits_last30=30 update_rule_present=True
+--- fire-proof (--fire)
+FIRE is 'validate (3.12)' produced on the last 3 main commits? True ['Analyze (actions)', 'Analyze (javascript-typescript)', 'Analyze (python)', 'check', 'publish', 'validate (3.12)', 'validate (3.13)']

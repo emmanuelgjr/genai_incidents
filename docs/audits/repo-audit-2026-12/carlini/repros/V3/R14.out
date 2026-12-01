@@ -1,0 +1,15 @@
+auto-refresh.yml:refresh {'fetch_depth': 1, 'pytest': 'pytest tests -q', 'prints_skips': False}
+atlas-refresh.yml:refresh {'fetch_depth': 1, 'pytest': 'pytest tests -q', 'prints_skips': False}
+cve-enrich.yml:enrich {'fetch_depth': 1, 'pytest': 'pytest tests -q', 'prints_skips': False}
+validate.yml:validate {'fetch_depth': 0, 'pytest': 'pytest tests -q', 'prints_skips': False}
+refresh run 46264449111: ['1734 passed, 6 skipped, 1 xfailed in 724.42s']
+validate run 46443020615 (33302858): ['1749 passed, 1 xfailed in 557.63s', '1749 passed, 1 xfailed in 569.23s']
+shallow clone commits=1: ['199 passed, 5 skipped, 1 warning in 58.65s']
+   SKIPPED [1] tests\test_release_label.py:84: tag v2.14.0 not present (shallow clone)
+   SKIPPED [1] tests\test_precision_audit.py:181: neither 6da13032 (shallow clone?) nor matching working data is available
+   SKIPPED [1] tests\test_precision_audit.py:198: neither 6da13032 (shallow clone?) nor matching working data is available
+   SKIPPED [1] tests\test_precision_audit.py:662: neither 6da13032 (shallow clone?) nor matching working data is available
+   SKIPPED [1] tests\test_resolve_id_status.py:338: release tag v2.10.0 not available in this checkout
+dirty-tree run: ['SKIPPED [1] tests\\test_check_corpus_flips.py:321: data/incidents.json has uncommitted changes'] 29 passed, 1 skipped in 25.88s
+FIRE full-history clone C:/Users/emman/AppData/Local/Temp/claude/e05d0f5ce3dc99fe/5322e17f-1c5b-48a2-a789-90c5ee179498/scratchpad/v3-mut: skips=0 ['204 passed, 1 warning in 72.16s (0:01:12)']
+CLAIM R14 shallow_pytest_gates=3 ['auto-refresh.yml:refresh', 'atlas-refresh.yml:refresh', 'cve-enrich.yml:enrich'] gates_without_skip_report=4 history_skips_in_depth1_clone=6

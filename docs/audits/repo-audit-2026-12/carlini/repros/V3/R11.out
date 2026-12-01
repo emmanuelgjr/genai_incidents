@@ -1,0 +1,9 @@
+CTRL  README.md                  drift_rc=1 tests_rc=0 ['32 passed, 1 warning in 14.41s'] rerender_keeps_plant=True -> CAUGHT
+M11   README.md                  drift_rc=0 tests_rc=0 ['32 passed, 1 warning in 14.12s'] rerender_keeps_plant=True -> SURVIVED
+M34   docs/DATA_DICTIONARY.md    drift_rc=0 tests_rc=0 ['32 passed, 1 warning in 17.87s'] rerender_keeps_plant=True -> SURVIVED
+M35   docs/SOURCE_LICENSES.md    drift_rc=0 tests_rc=0 ['32 passed, 1 warning in 14.16s'] rerender_keeps_plant=True -> SURVIVED
+M13b  docs/DATA_DICTIONARY.md    drift_rc=0 tests_rc=0 ['32 passed, 1 warning in 14.37s'] rerender_keeps_plant=True -> SURVIVED
+CTRL2 README.md                  drift_rc=0 tests_rc=1 ['1 failed, 31 passed, 1 warning in 14.31s'] rerender_keeps_plant=True -> CAUGHT
+DOC_SURFACES: ['README.md', 'docs/DATASHEET.md', 'docs/index.html', 'docs/_config.yml', 'CITATION.cff']
+DATA_DICTIONARY:76 says 3,767 / cve 2,171 / aiaaic 1,517 / avid 79; dated phrase present: True | live rows: 3958 {'aiaaic': 1522, 'cve': 2171, 'avid': 79, 'hackingincidents': 186}
+CLAIM R11 drift_surfaces=5 CTRL=CAUGHT M11=SURVIVED M34=SURVIVED M35=SURVIVED M13b=SURVIVED CTRL2=CAUGHT content_license_rows_now=3958 vs_doc=3767

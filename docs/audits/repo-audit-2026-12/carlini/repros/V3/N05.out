@@ -1,0 +1,4 @@
+div_event_handler    rc=0 shards clean: no raw HTML tags beyond the incident-anchor wrappers. -> SURVIVED
+div_style_overlay    rc=0 shards clean: no raw HTML tags beyond the incident-anchor wrappers. -> SURVIVED
+FIRE_img_onerror     rc=1       1 <img -> CAUGHT
+CLAIM N05 div_event_handler=SURVIVED div_style_overlay=SURVIVED FIRE_img_onerror=CAUGHT
