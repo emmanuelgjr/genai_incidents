@@ -1,0 +1,23 @@
+# V4 judgements, R37 sample (seed 20261130:R37): is attack_vector=rce (remote code execution) right? All judged from title.
+J = {
+    "INC-07075": ("W", "autonomous combat drones; military AI, no code execution"),
+    "INC-07859": ("W", "chip smuggling crackdown; export control"),
+    "INC-01221": ("W", "missile-defence collaboration"),
+    "INC-13331": ("W", "military command-and-control procurement"),
+    "INC-01128": ("W", "AI-generated headlines misinformation"),
+    "INC-05835": ("W", "combat robots deployed"),
+    "INC-00912": ("W", "parking scanners issue wrongful fines"),
+    "INC-00324": ("W", "benefit cancellations by an AI crackdown"),
+    "INC-00351": ("W", "military drones civilian harm"),
+    "INC-14589": ("W", "fake accounts impersonating border police"),
+    "INC-01421": ("W", "mass account suspensions by AI moderation"),
+    "INC-14370": ("W", "AI fooled into false alien-life detections"),
+    "INC-14563": ("W", "battlefield AI development"),
+    "INC-00744": ("W", "chatbots spread misinformation via Grokipedia"),
+    "INC-06515": ("W", "facial recognition on public transport"),
+    "INC-05655": ("W", "driverless-vehicle legalisation"),
+    "INC-07027": ("W", "bots amplify climate denial"),
+    "INC-05440": ("W", "border surveillance human-rights concerns"),
+    "INC-13132": ("W", "kamikaze drone swarms unveiled"),
+    "INC-01621": ("W", "military targeting civilian harm"),
+}
