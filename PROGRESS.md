@@ -305,6 +305,16 @@ The gate then re-runs only the Verification blocks plus string checks.
   - **Live Pages:** STIX 65,556 objects / 15,999 incidents; TAXII 65,556; site data version 2.14.0.
   - **v2.14.0 RELEASE COMPLETE.**
 
+## 🧭 2026-12-01: USER GOAL (part 4): "hard audit the whole repository, apply carlini loop. check opportunity for improvements and build the next phase T2 etc."
+
+- **Premise check (foreman):** the hard audit (Track B, `14e105e5`) and the Carlini loop (`c6ed8b28`, #119) are already merged. RESULT §4 ranks the fixes by mechanism, so this run **builds**. It starts with the work that needs no RU ruling, while RU-01..20 go to the user.
+- **Dispatched in parallel, 2026-12-01** (disjoint file sets, one worktree each, all branched from 49e9ab97 and pushed):
+  1. **W1-§4.1, the merge-input shrink guard + R08 fail-closed loaders.** pipeline-engineer `w1-shrink`; worktree gi-wt-w1; branch `ws4/w1-input-shrink-guard-2026-12-01`. It closes R08, R79d, R15, R16(b,c), R28, H1-C2/C3/C4/C5, V6-N1/N2 per RESULT §4.1. Expected data delta: ZERO.
+  2. **WS2-T1 / Track C2, the ATLAS benchmark** (`scripts/benchmark_atlas.py`, `docs/LABEL_QUALITY.md`, a 2-pt F1 regression gate; activates invariant 8). label-scientist `ws2t1-bench`; worktree gi-wt-ws2t1; branch `ws2/t1-atlas-benchmark-2026-12-01`. The brief requires that the heuristic be scored with the source-provided ATLAS ids WITHHELD, because comparing MITRE ids copied into rows against MITRE would be form (a). No labels change (D154).
+  3. **Track A1, the "Before you report" checklist in every `.claude/agents/*.md`, the gate checklist, and CLAUDE.md working agreement 7.** governance-scribe `a1-checklists` (no Bash; the foreman commits); worktree gi-wt-a1; branch `ws5/a1-specialist-checklists-2026-12-01`. Content: plan A1 + RESULT §5.
+- Each task goes to its own red-reviewer gate on report. Per the new A3 rule in the briefs, no PASS is recorded without a green branch CI run.
+- **WS2-T2 (the human validation study) stays BLOCKED** on the second annotator (WS5-T2a / RU-20 e4). C4 (the D180 assisted relabel) is its interim route.
+
 ## 🧭 2026-11-30: USER GOAL (part 3): "hard audit the whole repo. apply the carlini loop, verify opportunities for improvement."
 
 - **Method:** `docs/audits/repo-audit-2026-12/carlini/README.md` on `audit/carlini-2026-12` (aaddcb37, pushed, ls-remote equal). No finding counts unless it has a reproduction that runs and is proven to fire, and a fresh judge has failed to refute it by a different route. Verdicts are CONFIRMED, PARTIAL, REFUTED or UNVERIFIABLE. The loop stops on a hunt round with zero judge-confirmed new findings, or after 3 rounds.
