@@ -1,0 +1,5 @@
+steps after Unit tests with no if: ['Re-merge from ingest sources', 'Validate incidents.json against schema', 'Lint ATLAS ids against the pinned release', 'Re-render INCIDENTS.md + doc stats and ensure no drift', 'Check doc surfaces for hardcoded counts (invariant 6)', 'Scan rendered shards for raw HTML (stored-XSS guard)', 'Build pip package (smoke)']
+example: (45893025533, 'validate (3.12)', {'Re-merge from ingest sources': 'skipped', 'Validate incidents.json against schema': 'skipped', 'Lint ATLAS ids against the pinned release': 'skipped', 'Re-render INCIDENTS.md + doc stats and ensure no drift': 'skipped', 'Check doc surfaces for hardcoded counts (invariant 6)': 'skipped', 'Scan rendered shards for raw HTML (stored-XSS guard)': 'skipped', 'Build pip package (smoke)': 'skipped'})
+CLAIM R13 unguarded_later_steps=7 fail_fast=True failed_push_runs_examined=48 jobs_with_tests_red_and_all_later_guards_skipped=36 runs_with_a_leg_cancelled_by_failfast=48
+--- fire-proof (--fire)
+FIRE corrected workflow -> ([], False) (expected ([], False))

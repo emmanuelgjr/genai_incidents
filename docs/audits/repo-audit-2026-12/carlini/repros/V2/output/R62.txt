@@ -1,0 +1,4 @@
+CLAIM R62 aliasing via=query observe_by_id=True observe_load_incidents=True leaked=True
+CLAIM R62 control deepcopy leaked=False
+CLAIM R62 non_standing_ids=41 resolve_id_status={'live': 41} resolve_id_returns_self=41 has_standing_field=False fields=['id', 'status', 'successor', 'group', 'by_release', 'reason', 'release']
+CLAIM R62 deprecated_ids_resolving_to_non_standing {} examples=[]

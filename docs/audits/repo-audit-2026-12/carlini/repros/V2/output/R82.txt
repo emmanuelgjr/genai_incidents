@@ -1,0 +1,8 @@
+CLAIM R82 F10 selftest in_taxonomy_bad=0 made_up_bad=1
+CLAIM R82 F10 distinct_veris_tags=27 not_in_taxonomy=8 uses=5320 values=['"Evade Defenses"', '"Exploit vuln"', '"Hijack"', '"Insecure deserialization"', '"Partner"', '"Prompt injection"', '"S - LLM application"', '"User breakout"']
+CLAIM R82 F11 events=31 largest=[('2026', 53510), ('2025', 11780), ('2024', 9654)]
+CLAIM R82 F12 by_id_lowercase=None by_cve_int=AttributeError query_year_str=0 standing_rejected_pairs=7 rejected_matches=7
+CLAIM R82 F15 has_py_typed=False
+CLAIM R82 S6-07 export_stix.py EXPORTER_VERSION=[1]
+CLAIM R82 S6-07 export_misp.py EXPORTER_VERSION=[1]
+CLAIM R82 F13 uuid_versions={5: 65556} extension_definitions=0

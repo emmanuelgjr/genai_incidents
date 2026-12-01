@@ -1,0 +1,12 @@
+CLAIM H01 incidents.json rows=16040 invalid_as_validate_py_runs=0 invalid_with_schema_formats=116 error_kinds={('format', 'references.[].url'): 175}
+  example ('INC-02671', ('format', 'references.[].url'), "'https://vocentar.com/\\u043c\\u0430\\u0441\\u043a-\\u043c\\u043e\\u0440\\u0430\\u0448\\u0435-\\u0434")
+  example ('INC-00498', ('format', 'references.[].url'), "'https://www.annahar.com/technology/artificial-intelligence/285550/\\u0635\\u0648\\u0631-\\u06")
+  example ('INC-06923', ('format', 'references.[].url'), "'https://www.youm7.com/story/2020/1/2/\\u0647\\u0643\\u0630\\u0627-\\u062a\\u0643\\u0634\\u0641-\\u")
+  example ('INC-06923', ('format', 'references.[].url'), "'https://www.alarabiya.net/ar/technology/2020/01/02/\\u0647\\u0643\\u0630\\u0627-\\u062a\\u0643\\")
+CLAIM H01 release incidents.min.json rows=16040 invalid_with_schema_formats=16040
+CLAIM H01 data/id_deprecations.json errors_plain=0 errors_formats=0
+CLAIM H01 data/source_freshness.json errors_plain=0 errors_formats=0
+CLAIM H01 build_manifest.json errors=0
+CLAIM H01 misp/build_manifest.json errors=0
+CLAIM H01 taxii/build_manifest.json errors=0
+CLAIM H01 FIRE control_clean=True planted_bad_uri plain=0 formats=1

@@ -1,0 +1,4 @@
+CLAIM H04 features declared=50 {'declared_not_in_rows': [], 'row_keys_not_declared': [], 'rows_missing_some_key': 0, 'date32_rule_violations': [], 'num_examples': 15999, 'lines': 15999}
+CLAIM H04 prose records=15,999 rows=15999 manifest_incident_count=15999; disputed prose=22 rows=22 manifest=22; dsgai_rows=69 (0.43%); pins_prose_eq_manifest=True prose={'atlas': '2026.10', 'owasp_llm': '2026', 'owasp_asi': '2026', 'capec': None, 'veris': '1.4.1', 'owasp_dsgai': '2026', 'maestro': '1.0', 'nist_ai_rmf': '1.0'} manifest={'atlas': '2026.10', 'owasp_llm': '2026', 'owasp_asi': '2026', 'capec': None, 'veris': '1.4.1', 'owasp_dsgai': '2026', 'maestro': '1.0', 'nist_ai_rmf': '1.0'}
+CLAIM H04 status_values_in_export={None: 15977, 'disputed': 22} landmark_rows=2089 manifest_landmark=2089
+CLAIM H04 FIRE mutated={'rows_missing_some_key': 1, 'date32_rule_violations': [('updated', 'not_all_iso', 'date32')]}

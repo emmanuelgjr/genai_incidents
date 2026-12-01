@@ -1,0 +1,6 @@
+code: scripts/ingest_external.py:154: if any(k in s_lower for k in ["critical", "ransomware", "rce", "remote code execution", "$1 billion", "millions of"]):
+CLAIM H3-A6 atlas_full.json: 13 Critical of 57; 7 are Critical ONLY because 'rce' occurs inside a word: ATLAS-AML.CS0006[enforcement, source], ATLAS-AML.CS0007[resources, source], ATLAS-AML.CS0019[source], ATLAS-AML.CS0023[source], ATLAS-AML.CS0037[sources], ATLAS-AML.CS0040[resources], ATLAS-AML.CS0047[resources]
+CLAIM H3-A6 shipped: 7 rows all Critical=True; single-source (severity attributable to this rule alone): INC-07190 'GPT-2 Model Replication'
+    INC-07190 W: GPT-2 model replication by researchers (CS0007); no harm event that would warrant Critical; trigger is 'source'
+CLAIM H3-A6 judged sample n=1 of 1: 1/1 wrong, Wilson95 [0.21, 1.00] (B counted as not-wrong)
+CLAIM H3-A6-fire committed list on 'researchers replicated the open-source model' -> Critical; control 'researchers replicated the model' -> High

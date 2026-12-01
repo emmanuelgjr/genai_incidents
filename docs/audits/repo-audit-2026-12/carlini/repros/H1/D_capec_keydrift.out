@@ -1,0 +1,1 @@
+CLAIM H1-D-capec_keydrift mappings/cwe_capec.json key 'cwe_to_capec' renamed 'cwe_to_capec_v2' (valid JSON); parse=0 merge=0 render=0 docs_stats=0 validate=0 lint_atlas=0; changed_rows=6805 ids_lost=0 ids_new=0; retracted 29->29; capec_rows 6814->9; vector_other 4560->4560; kev_rows 19->19; fields[capec_ids 6805]

@@ -1,0 +1,9 @@
+[deprecation-coverage] 2 checked, 1063 unverifiable (no persisted retired_source_ids -- pre-WS4-T15 record)
+CLAIM R06 ledger universe: 16946 distinct ids across all release tags
+CLAIM R06 control: committed corpus validate problems=0 ledger_missing=0 dup_ids=0
+[deprecation-coverage] 2 checked, 1063 unverifiable (no persisted retired_source_ids -- pre-WS4-T15 record)
+CLAIM R06 dup-id variant: validate problems=0 (id-related=0) independent dup_ids=1 ledger_missing=1
+[deprecation-coverage] 2 checked, 1063 unverifiable (no persisted retired_source_ids -- pre-WS4-T15 record)
+CLAIM R06 drop-INC-08880 variant: validate problems=0 independent ledger_missing=['INC-08880']
+CLAIM R06 truncated-deprecations: build rc=0 records 1084 -> 30; validate rc=0
+CLAIM R06 truncated-deprecations: ids published in ANY release tag now neither live nor tombstoned=886 (last tag only: 0); live rows=16040

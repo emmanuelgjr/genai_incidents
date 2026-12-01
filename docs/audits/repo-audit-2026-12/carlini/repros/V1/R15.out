@@ -1,0 +1,5 @@
+CLAIM R15 code: keep rule `relevant or iid in existing_ids` present=True; CSV columns read=['Alleged deployer of AI system', 'Alleged developer of AI system', 'Incident ID', 'Risk Domain', 'date', 'description', 'duplicate_incident_number', 'incident_id', 'title', 'true_incident_number']; header/required-column assertion present=False; yield floor present=False; only abort on output size: `if not out` present=True
+CLAIM R15 committed: aiid_full rows=1735; provenance written/relevant/preserved=1735/1281/454; AIID ids in corpus=1735; snapshot rows whose id is in the corpus=1735
+CLAIM R15 S1 description column renamed, corpus intact: 1735 -> 1735 kept (relevant by title alone=992)
+CLAIM R15 S2 description renamed AND incidents.json unparseable: 1735 -> 992 kept
+CLAIM R15 S3 description intact, incidents.json unparseable: 1735 -> 1281 kept (provenance's own relevant count; 454 preserved rows lost)

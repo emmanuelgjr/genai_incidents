@@ -1,0 +1,1 @@
+CLAIM H1-C-attach ingest/wave13_hackingincidents.attach.json shortened to 1 row; parse=0 merge=0 render=0 docs_stats=0 validate=0 lint_atlas=0; changed_rows=80 ids_lost=0 ids_new=0 rows_with_references: 16040->16040; fields[references 80]; sample=['INC-00196', 'INC-00260', 'INC-00265', 'INC-00266'] new=[]

@@ -1,0 +1,18 @@
+CLAIM R72 INC-07566: live, 1 source_ids, families=['AIID'], distinct member titles=1, title='Google’s YouTube Kids App Presents Inappropriate Content'
+CLAIM R72 INC-08177: live, 19 source_ids, families=['AIID', 'EXT', 'INC', 'LEGACY-INC', 'RES-anthropic-aug', 'RES-anthropic-dprk', 'RES-anthropic-extortion', 'RES-anthropic-ransomware-sale', 'RES-anthropic-vibe-extort', 'VTR-anthropic-aug', 'VTR-microsoft-jasper-sleet'], distinct member titles=22, title='Ongoing Purported AI-Assisted Identity Fraud Enables Unautho'
+CLAIM R72 INC-02320: live, 4 source_ids, families=['VTR-anthropic-mar'], distinct member titles=4, title='Anthropic March 2025 — "Influence-as-a-Service" multi-person'
+CLAIM R72 INC-02999: live, 5 source_ids, families=['VTR-openai-feb'], distinct member titles=5, title='OpenAI Feb 2025 — "Peer Review" Chinese surveillance social-'
+CLAIM R72 INC-02680: live, 4 source_ids, families=['VTR-google-gtig-apt', 'VTR-google-gtig-dprk-apt', 'VTR-google-gtig-prc-apt', 'VTR-google-tag-coldriver'], distinct member titles=4, title='GTIG — Iranian APT42 used Gemini extensively across attack l'
+CLAIM R72 INC-08183: live, 7 source_ids, families=['AIID', 'ATLAS-AML.CS', 'ATLAS-RESEARCH-ProjectGradio', 'EXT', 'RES-etr-bard-exfil'], distinct member titles=10, title='Google Bard Conversation Exfiltration'
+CLAIM R72 INC-08450: live, 3 source_ids, families=['CVE', 'GHSA-wx', 'MAL'], distinct member titles=3, title='Malicious code in @beproduct/nestjs-auth (0.1.2 through 0.1.'
+CLAIM R72 INC-02646: live, 12 source_ids, families=['CVE', 'EXT', 'INC', 'OWASP-GENAI-Q'], distinct member titles=11, title='GPT-4.1 jailbreak via tool poisoning'
+CLAIM R72 INC-02454: live, 2 source_ids, families=['INC'], distinct member titles=0, title='Clearview AI facial-image scraping - BIPA class action settl'
+CLAIM R72 INC-02774: live, 2 source_ids, families=['INC'], distinct member titles=0, title='Italy Garante closes ChatGPT investigation: EUR 15 million f'
+CLAIM R72 INC-04179: live, 2 source_ids, families=['INC'], distinct member titles=0, title='Sama data labelers and content moderators in Kenya on OpenAI'
+CLAIM R72 INC-04142: live, 5 source_ids, families=['ARXIV', 'INC', 'REDTEAM-agentdojo'], distinct member titles=3, title='RAG corpus poisoning — embedding-space manipulation to force'
+CLAIM R72 INC-04067: live, 3 source_ids, families=['ARXIV', 'ATLAS-RESEARCH-Carlini-NN-Stealing', 'INC'], distinct member titles=1, title='OpenAI GPT-4 system prompt extraction toolkit — systematic p'
+CLAIM R72 INC-08183 carries AIID-898=True; AIID-898 member titles=['aiid incident 898 oecd tracked', 'alleged llmjacking targets ai cloud services with stolen credentials']
+CLAIM R72 pair INC-03248/INC-01349: both live; shared reference URL keys=0; titles='Sysdig AI-Accelerated Cloud Attack: Admin Privileg' | 'LLM-Driven Attack Compromises AWS Administrator Pr'
+CLAIM R72 pair INC-02850/INC-10278: both live; shared reference URL keys=0; titles='Malicious Nx npm Packages Reportedly Weaponize AI ' | 'Malicious versions of Nx were published'
+CLAIM R72 pair INC-07566/INC-01349: both live; shared reference URL keys=0; titles='Google’s YouTube Kids App Presents Inappropriate C' | 'LLM-Driven Attack Compromises AWS Administrator Pr'
+CLAIM R72 Wilson(1/40)=0.443%..12.881%; x HIAI-sourced rows (186) = 0.8..24.0

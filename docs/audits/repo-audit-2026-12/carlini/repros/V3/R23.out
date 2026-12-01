@@ -1,0 +1,6 @@
+HF block with empty token: 0 ::warning::HF_TOKEN not set — building artifact only, skipping upload. | STUB python scripts/export_huggingface.py
+mutated wheel: smoke-command rc, data files in wheel -> (0, [])
+CLAIM R23 gating={'publish.yml': {'needs': [], 'runs_tests_or_checks_validate': False}, 'huggingface.yml': {'needs': [], 'runs_tests_or_checks_validate': False}, 'release-assets.yml': {'needs': [], 'runs_tests_or_checks_validate': False}} pypi_protection_rules=[] pypi_branch_policy=None hf_empty_token_step_rc=0 smoke_installs_wheel=False mutated_wheel_smoke_rc=0 mutated_wheel_data_files=0
+--- fire-proof
+FIRE corrected HF block, empty token -> (1, '::warning::HF_TOKEN not set — building artifact only, skipping upload.')
+FIRE unmutated wheel: build rc, data files -> (0, ['genai_incidents/data/id_deprecations.json', 'genai_incidents/data/incidents.min.json', 'genai_incidents/data/taxonomy_versions.json'])

@@ -1,0 +1,30 @@
+# V4 judgements on a simple random sample of 25 standing rows (seed 20261130:HEADLINE).
+# Tuple = (mitre_atlas any-wrong, owasp_asi any-wrong, atlas wrong ONLY because of AML.T0010 [sensitivity], note)
+# Strict readings as in 02 §2.1: T0010 asserts a supply-chain COMPROMISE; ASI needs an agentic system.
+J = {
+    "INC-08817": ("W", "W", True,  "OpenClaw sandbox escape: T0050 ok, T0010 not a compromise; ASI05 ok, ASI04 not"),
+    "INC-12308": ("W", "W", False, "Struts XSS: T0050/ASI05 not code exec, no agent"),
+    "INC-07379": ("W", "W", False, "bad AI carols: T0050 no interpreter; ASI08 no agent"),
+    "INC-10772": ("W", "W", False, "OctoPrint XSS"),
+    "INC-14455": ("W", "W", False, "forensic AI finds arson suspects: rce substring artefact"),
+    "INC-02488": ("W", "W", False, "deepfake applicants: T0115.001 wrong; ASI09 no agent"),
+    "INC-08860": ("W", "W", True,  "Giskard template injection: T0050 ok, T0010 wrong; no agent"),
+    "INC-11380": ("W", "W", False, "TinyMCE XSS"),
+    "INC-13467": ("W", "W", True,  "AI-Trader info disclosure: T0010 wrong; ASI04 wrong"),
+    "INC-11268": ("W", "W", True,  "moby privilege escalation: T0010 only; no agent"),
+    "INC-08064": ("na", "na", False, "robotic medevac: no codes"),
+    "INC-14330": ("W", "na", False, "malicious content harm: T0115.001 wrong"),
+    "INC-16455": ("W", "W", True,  "PraisonAI code injection: T0010 wrong; ASI04 (should be ASI05)"),
+    "INC-15480": ("W", "W", True,  "VS Code bypass: T0010 only; no agent"),
+    "INC-10158": ("W", "W", True,  "Spark weak encryption: T0010 only; not AI"),
+    "INC-10852": ("W", "W", False, "clipboard XSS"),
+    "INC-01350": ("W", "W", True,  "fastchat vuln: T0010 only; no agent"),
+    "INC-08217": ("W", "W", True,  "Linux kernel overflow: T0010 only; not AI"),
+    "INC-02385": ("W", "W", False, "CSAM creation: T0053/T0115.001 wrong; ASI02/09 no agent"),
+    "INC-05571": ("W", "W", False, "school facial recognition: T0010/T0053 wrong; ASI no agent"),
+    "INC-00953": ("W", "W", False, "Grok deepfakes: T0050/T0115.001 wrong; ASI05 wrong"),
+    "INC-01162": ("na", "na", False, "self-diagnosis risks: no codes"),
+    "INC-01052": ("na", "na", False, "voice-actor clone removal: no codes"),
+    "INC-14888": ("na", "na", False, "brain-robot interface: no codes"),
+    "INC-04403": ("W", "W", False, "AI mushroom books: T0050 wrong; ASI08 no agent"),
+}

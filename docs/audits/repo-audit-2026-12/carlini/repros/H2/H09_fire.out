@@ -1,0 +1,4 @@
+  [validate rc=1] tail:   - incidents.min.json: incident_count 15999 + 29 retracted + 12 unverified != 16039 entries
+CLAIM H09 mode=fire rc={'parse_existing': 0, 'merge': 0, 'validate': 1, 'lint_atlas_ids': 0, 'render_markdown': 0, 'render_docs_stats': 0, 'check_stats_drift': 1, 'second_render_changes': [], 'targeted_tests': 1, 'targeted_tests_summary': '7 failed, 334 passed, 1 xfailed in 460.84s (0:07:40)'}
+CLAIM H09 mode=fire per_entity_severity_deltas={'data/incidents.min.json': [], 'data/incidents.min.json rows': 16039, 'src/genai_incidents/data/incidents.min.json': [], 'src/genai_incidents/data/incidents.min.json rows': 16039, 'docs/data/incidents.min.json': [], 'docs/data/incidents.min.json rows': 16039} severity_histogram_preserved=True
+CLAIM H09 mode=fire clone_restored_clean=True leftover=''

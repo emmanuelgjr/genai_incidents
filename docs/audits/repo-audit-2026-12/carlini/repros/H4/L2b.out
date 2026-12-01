@@ -1,0 +1,21 @@
+v2.10.0 -> v2.11.0: rows changed with `updated` unmoved = 0
+   non-content fields: {}
+   CONTROL content fields (non-retained): {}; on retained rows: {}
+   examples: {}
+v2.11.0 -> v2.12.0: rows changed with `updated` unmoved = 0
+   non-content fields: {}
+   CONTROL content fields (non-retained): {}; on retained rows: {}
+   examples: {}
+v2.12.0 -> v2.13.0: rows changed with `updated` unmoved = 2853
+   non-content fields: {'description_provenance': 2555, 'description_source': 2555, 'source_freshness': 276, 'status_reason': 22}
+   CONTROL content fields (non-retained): {}; on retained rows: {}
+   examples: {'description_source': ['INC-00037', 'INC-00038', 'INC-00040'], 'description_provenance': ['INC-00037', 'INC-00038', 'INC-00040'], 'source_freshness': ['INC-00577', 'INC-00661', 'INC-00674'], 'status_reason': ['INC-00601', 'INC-01561', 'INC-01562']}
+v2.13.0 -> v2.14.0: rows changed with `updated` unmoved = 41
+   non-content fields: {'status_reason': 41}
+   CONTROL content fields (non-retained): {}; on retained rows: {}
+   examples: {'status_reason': ['INC-01561', 'INC-01562', 'INC-03838']}
+v2.14.0 -> HEAD: rows changed with `updated` unmoved = 0
+   non-content fields: {}
+   CONTROL content fields (non-retained): {}; on retained rows: {}
+   examples: {}
+CLAIM H4-L2b non-content field changes without an `updated` move, summed over 5 steps: {'description_provenance': 2555, 'description_source': 2555, 'source_freshness': 276, 'status_reason': 63}; content-field control (non-retained): {}

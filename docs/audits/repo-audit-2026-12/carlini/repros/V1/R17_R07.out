@@ -1,0 +1,31 @@
+CLAIM R07 unit merge_into: content_license=None cvss_score=None cvss_vector=CVSS:3.1/AV:N description_source=None
+CLAIM R07 census[HEAD]: AIAAIC-sourced marked/total=(1522, 1522) AVID-sourced=(79, 313) HIAI-sourced=(186, 186) CVE-TOU-marked rows=2171
+CLAIM R07 HEAD cvss: vector-without-score=84 score-without-vector=53
+CLAIM R17 identity: real-gate rc=0 []
+CLAIM R17 identity: gate-stubbed rc=0 rows_changed=0 ids_gone=0 ids_new=0 changed_rows_with_OECD/AIID_source=0 non_gated=0 fields={}
+CLAIM R17 identity: sample changed ids=[]
+CLAIM R07 census[identity]: AIAAIC-sourced marked/total=(1522, 1522) AVID-sourced=(79, 313) HIAI-sourced=(186, 186) CVE-TOU-marked rows=2171
+CLAIM R17 reverse: real-gate rc=1 ["[curation] override 'CVE-2025-15514' (row ['CVE-2025-15514', 'CVE-2026-42248', 'CVE-2026-42249', 'CVE-2026-5757']): references_remove lists 1 URL(s) not on the row: ['https://ollama.com/']. The upstre"]
+CLAIM R17 reverse: gate-stubbed rc=1 rows_changed=0 ids_gone=0 ids_new=0 changed_rows_with_OECD/AIID_source=0 non_gated=0 fields={}
+CLAIM R17 reverse: sample changed ids=[]
+CLAIM R07 census[reverse]: AIAAIC-sourced marked/total=(1522, 1522) AVID-sourced=(79, 313) HIAI-sourced=(186, 186) CVE-TOU-marked rows=2171
+CLAIM R17 swap_cve: real-gate rc=1 ["[curation] override 'CVE-2025-15514' (row ['CVE-2025-15514', 'CVE-2026-42248', 'CVE-2026-42249', 'CVE-2026-5757']): references_remove lists 1 URL(s) not on the row: ['https://ollama.com/']. The upstre"]
+CLAIM R17 swap_cve: gate-stubbed rc=1 rows_changed=0 ids_gone=0 ids_new=0 changed_rows_with_OECD/AIID_source=0 non_gated=0 fields={}
+CLAIM R17 swap_cve: sample changed ids=[]
+CLAIM R07 census[swap_cve]: AIAAIC-sourced marked/total=(1522, 1522) AVID-sourced=(79, 313) HIAI-sourced=(186, 186) CVE-TOU-marked rows=2171
+CLAIM R17 swap_aiaaic: real-gate rc=0 []
+CLAIM R17 swap_aiaaic: gate-stubbed rc=0 rows_changed=77 ids_gone=1 ids_new=0 changed_rows_with_OECD/AIID_source=0 non_gated=77 fields={'references': 77, 'description': 77, 'affected': 76, 'description_provenance': 76, 'title': 76, 'description_source': 76, 'attack_vector': 30, 'date': 8, 'year': 7, 'mitre_atlas': 1, 'tags': 1, 'source_ids': 1}
+CLAIM R17 swap_aiaaic: sample changed ids=['INC-02399', 'INC-02466', 'INC-02773', 'INC-03471', 'INC-03531', 'INC-03535', 'INC-03583', 'INC-03588']
+CLAIM R07 census[swap_aiaaic]: AIAAIC-sourced marked/total=(1521, 1521) AVID-sourced=(79, 313) HIAI-sourced=(186, 186) CVE-TOU-marked rows=2171
+CLAIM R17 swap_avid: real-gate rc=1 ['Build refused; nothing was written. The cause is the refusal listed here.']
+CLAIM R17 swap_avid: gate-stubbed rc=1 rows_changed=0 ids_gone=0 ids_new=0 changed_rows_with_OECD/AIID_source=0 non_gated=0 fields={}
+CLAIM R17 swap_avid: sample changed ids=[]
+CLAIM R07 census[swap_avid]: AIAAIC-sourced marked/total=(1522, 1522) AVID-sourced=(79, 313) HIAI-sourced=(186, 186) CVE-TOU-marked rows=2171
+CLAIM R17 swap_atlas: real-gate rc=1 ['[FATAL] D42/D25(a)+D67+D71: this build would write OECD/AIID-driven change(s) (merges/retitles/title edits/content changes of published IDs, or added OECD/AIID rows) that the user has not approved (4)', 'Build refused; nothing was written. The cause is the refusal listed here. Nothing was written. This freeze is deliberate (D58/D67/D71, stage 1): a weekly refresh that reaches this gate fails closed un']
+CLAIM R17 swap_atlas: gate-stubbed rc=0 rows_changed=38 ids_gone=0 ids_new=0 changed_rows_with_OECD/AIID_source=5 non_gated=33 fields={'references': 37, 'description': 33, 'affected': 31, 'attack_vector': 30, 'category': 11, 'title': 9, 'date': 4, 'maestro_layers': 2, 'year': 2}
+CLAIM R17 swap_atlas: sample changed ids=['INC-01723', 'INC-02254', 'INC-02607', 'INC-02828', 'INC-02899', 'INC-03209', 'INC-03784', 'INC-03863']
+CLAIM R07 census[swap_atlas]: AIAAIC-sourced marked/total=(1522, 1522) AVID-sourced=(79, 313) HIAI-sourced=(186, 186) CVE-TOU-marked rows=2171
+CLAIM R17 aiaaic_last: real-gate rc=0 []
+CLAIM R17 aiaaic_last: gate-stubbed rc=0 rows_changed=77 ids_gone=1 ids_new=0 changed_rows_with_OECD/AIID_source=0 non_gated=77 fields={'references': 77, 'description': 77, 'affected': 76, 'description_provenance': 76, 'title': 76, 'description_source': 76, 'attack_vector': 30, 'date': 8, 'year': 7, 'mitre_atlas': 1, 'tags': 1, 'source_ids': 1}
+CLAIM R17 aiaaic_last: sample changed ids=['INC-02399', 'INC-02466', 'INC-02773', 'INC-03471', 'INC-03531', 'INC-03535', 'INC-03583', 'INC-03588']
+CLAIM R07 census[aiaaic_last]: AIAAIC-sourced marked/total=(1521, 1521) AVID-sourced=(79, 313) HIAI-sourced=(186, 186) CVE-TOU-marked rows=2171

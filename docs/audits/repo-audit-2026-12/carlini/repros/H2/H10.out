@@ -1,0 +1,4 @@
+CLAIM H10 registry_taxonomies=186 namespaces_in_feed={'genai-incidents': (227745, False), 'mitre-atlas': (31238, False), 'veris': (12862, True), 'tlp': (31, True)}
+CLAIM H10 unregistered_namespaces={'genai-incidents': 227745, 'mitre-atlas': 31238} unregistered_tag_uses=258983 of 271876
+CLAIM H10 mitre-atlas:technique distinct=54 uses=31238 values_present_in_MISP_ATLAS_galaxy=51/54 (uses 29421) -- emitted as a tag namespace, not as misp-galaxy:mitre-atlas-attack-pattern
+CLAIM H10 FIRE tlp_registered=True veris_registered=True tlp_clear_value=True bogus_registered=False

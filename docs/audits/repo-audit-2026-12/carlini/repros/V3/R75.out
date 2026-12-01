@@ -1,0 +1,5 @@
+over-privileged: ['pages.yml:build holds pages:write unused', 'pages.yml:build holds id-token:write unused']
+contents:write jobs running ingest/fetch code: ['atlas-refresh.yml:refresh', 'auto-refresh.yml:refresh', 'cve-enrich.yml:enrich']
+CLAIM R75 overprivileged_jobs=2 write_jobs_running_ingest=3 checkouts_without_persist_false=13/13 default_perm=write actions_can_approve=True sha_pinning_required=False
+--- fire-proof (--fire)
+FIRE pages.yml with perms on deploy only -> [] (expected [])

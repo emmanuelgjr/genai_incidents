@@ -1,0 +1,6 @@
+0x08 bytes at offsets [7229, 7235, 7657, 7661] lines [141, 147]
+select(CVE abstract) -> (False, {'concrete': False})
+select(RCE abstract) -> (False, {'concrete': False})
+FIRE select(control 'in the wild') -> (True, {'headline': 'jailbreaking', 'target_terms': ['chatgpt', 'large language models'], 'concrete': 'in the wild'})
+FIRE corrected pattern on 'CVE-2025-12345' -> True | shipped CONCRETE_RE -> False
+CLAIM N01 backspace_bytes=4 lines=[141, 147] cve_only_paper_selected=False rce_only_paper_selected=False control_selected=True

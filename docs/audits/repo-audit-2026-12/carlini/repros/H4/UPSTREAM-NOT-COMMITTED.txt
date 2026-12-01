@@ -1,0 +1,6 @@
+The upstream/ cache (11 cvelistV5 and 13 GHSA records, fetched anonymously on 2026-11-30) is deliberately not committed.
+It is third-party record text under the CVE Terms of Use and GHSA terms. A rerun refetches it (raw.githubusercontent.com, no gh).
+The foreman moved it to the session scratchpad.
+
+WARNING (K4 defect 1): L1_ghsa_placeholder_vector.py writes fetched records into repros/H4/upstream/ and its .out files into repros/H4/.
+Run it only from a scratch copy of this directory, never in place.

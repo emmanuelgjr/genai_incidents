@@ -1,0 +1,8 @@
+CLAIM H08 dd_fields=48 schema_props=50 data_keys=50 min_keys=22 hf_keys=50
+CLAIM H08 DATA_DICTIONARY_vs_schema documented_not_in_schema=[] schema_not_documented=['last_seen', 'updated']
+CLAIM H08 schema_vs_data declared_never_present=[] present_not_declared=[]
+CLAIM H08 DATA_DICTIONARY_vs_data documented_never_present=[] present_not_documented=['last_seen', 'updated']
+CLAIM H08 hf_vs_data in_hf_not_data=[] in_data_not_hf=[]
+CLAIM H08 min_keys=['affected', 'attack_vector', 'content_license', 'corpus', 'cve_ids', 'date', 'description', 'id', 'mitre_atlas', 'nist_ai_rmf', 'owasp_asi', 'owasp_llm', 'primary_reference', 'quality_tier', 'rejected_cve_ids', 'severity', 'source_freshness', 'status', 'tags', 'tier', 'title', 'year']
+CLAIM H08 schema_props_on_zero_rows=[]
+CLAIM H08 FIRE removed=added reported=['added', 'last_seen', 'updated']

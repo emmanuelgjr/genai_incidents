@@ -1,0 +1,7 @@
+window 2026-10-12..2026-12-01 runs=400 events={'push': 370, 'workflow_dispatch': 9, 'pull_request': 21}
+push-to-main runs=370 failed=48 top failure days=[('2026-11-26', 29), ('2026-10-13', 12), ('2026-10-29', 4)]
+workflows parsed=11 alerting-on-validate=[]
+CLAIM R09 push=370 pr=21 push_failed=48 fail_2026-11-26=29 longest_main_red_streak=31 alerting_workflows=0 autorefresh_longest_sched_red=13
+--- fire-proof (--fire)
+FIRE alert-detector on a workflow that alerts -> ['main-red-alert.yml (workflow_run on validate)'] => no-defect
+FIRE streak on synthetic [S,F,F,C,F,S,F] -> 3 (expected 3)

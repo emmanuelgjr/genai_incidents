@@ -1,0 +1,7 @@
+dependabot ecosystems: ['github-actions'] uncovered manifests: {'bundler': ['docs/Gemfile'], 'pip': ['pyproject.toml', 'requirements.txt'], 'npm': ['tests/a11y/package.json']}
+bare (unpinned) pip installs: ['huggingface.yml:publish:huggingface_hub', 'pages.yml:build:pillow', 'publish.yml:build-and-publish:build', 'validate.yml:validate:build']
+dependabot alerts by state: {'fixed': 15} high: {'fixed': 4}
+CLAIM R76 dependabot_ecosystems=['github-actions'] uncovered_ecosystems=['bundler', 'npm', 'pip'] unpinned_workflow_pip_installs=4 ['build', 'huggingface_hub', 'pillow'] hash_install_anywhere=False python_lockfiles=[]
+--- fire-proof (--fire)
+FIRE classify: ([('foo==1.2', 'pinned')], True)
+FIRE full dependabot config uncovered -> {} (expected {})

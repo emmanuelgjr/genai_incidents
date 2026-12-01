@@ -1,0 +1,9 @@
+C0-class constants in tests/ and scripts/: ["scripts\\atlas_pin.py:92:'^[^<>`\\\\x00-\\\\x1f]{1,200}$'"]
+control bytes in tracked text files now: [('docs/board-archive/PROGRESS-log-to-2026-10-04.md', 154017, 21), ('scripts/ingest_arxiv_oaipmh.py', 7229, 8), ('scripts/ingest_arxiv_oaipmh.py', 7235, 8), ('scripts/ingest_arxiv_oaipmh.py', 7657, 8), ('scripts/ingest_arxiv_oaipmh.py', 7661, 8)] count 5
+FIRE clean clone scan -> 5
+FIRE mutated clone scan -> [('README.md', 28, 7), ('docs/board-archive/PROGRESS-log-to-2026-10-04.md', 154017, 21), ('scripts/ingest_arxiv_oaipmh.py', 7229, 8)]
+drift (0, '[check-stats-drift] clean: 5 doc surfaces match data/stats.json, no unmarked hardcoded totals; Latest-release line, version metadata and HF card template consistent')
+validate (0, 'integrity: no duplicate CVE/source keys; all deprecations resolve.')
+doc_tests (0, '91 passed, 1 warning in 19.49s')
+rerender_keeps_byte (True, '')
+CLAIM R12 ctrl_class_constants=1 repo_file_ctrl_byte_guards=0 ctrl_bytes_in_tracked_files_now=5 BEL_in_README_guard_rcs={'drift': 0, 'validate': 0, 'doc_tests': 0, 'rerender_keeps_byte': True}

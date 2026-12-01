@@ -1,0 +1,9 @@
+CLAIM R02 removed_by_type {'attack-pattern': 4, 'relationship': 1967, 'x-genai-incident': 12}
+CLAIM R02 incident_ids_removed_from_published_bundle 12 ['INC-00570', 'INC-02353', 'INC-02703', 'INC-02922', 'INC-03247', 'INC-03444', 'INC-03447', 'INC-03491', 'INC-03570', 'INC-03573', 'INC-03810', 'INC-04310']
+CLAIM R02 revoked_tombstones_in_v214 0
+CLAIM R02 data_route_standing_at_v213_not_at_head 12 statuses={'unverified': 12}
+CLAIM R02 bundle_set_equals_data_set True
+CLAIM R02 attack_patterns_removed 4 ['AML.T0024.001', 'AML.T0024.002', 'AML.T0056', 'AML.T0057'] added ['AML.T0085.002', 'AML.T0085.003', 'AML.T0137.002']
+CLAIM R02 v213_incident_sdos_referencing_removed_technique 1734
+CLAIM R02 notes_disclose_unverified_omitted_from_stix True
+CLAIM R02 notes_mention_revoked False notes_mention_1967 False

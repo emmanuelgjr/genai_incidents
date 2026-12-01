@@ -1,0 +1,6 @@
+CLAIM R80/B10 merged row keys with added 2026-05-01 (CVE key) and 2025-01-01 (source key): added=2026-05-01 (min would be 2025-01-01)
+CLAIM R80/B11 _load_prev_timestamps name uses (excluding def)=0; old_id in main: stores at [3525, 3557, 3665], loads at [3509, 3558, 3558, 3687, 3560, 3690, 3561, 3691, 3666, 3681]; literal '2.14.0' at lines [4078]
+CLAIM R80/B12 normalize_url: https://Example.com/Path/A -> example.com/path/a; https://example.com:443/path/a -> example.com:443/path/a; https://user@example.com/x -> user@example.com/x; https://example.com/p%7Ea -> example.com/p%7ea; https://example.com/p~a -> example.com/p~a; ftp://example.com/x -> ftp://example.com/x; HTTPS://WWW.example.com/x -> example.com/x
+CLAIM R80/B13 Makefile .NOTPARALLEL present=False; build line='build: merge render render-docs-stats validate lint-atlas'
+CLAIM R80 rows without `updated` in data/incidents.json=0 of 16040
+CLAIM R80/B15 removal-only build: rc=0 rows 16040 -> 16039 (removed ['INC-08226']); rows with updated=today=0; generated 2026-11-29 -> 2026-11-29 (build date 2026-12-01)

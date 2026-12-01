@@ -1,0 +1,25 @@
+code: scripts/ingest_oecd_aim.py:90 (table starts :75); emitters of LLM04/ASI04 in the table: [('supply chain', ['LLM04'], ['ASI04'], 'supply-chain')]; map_taxonomy uses bare `kw in text`: True; word boundary: no
+CLAIM H3-A1 rule fires on 110 of 4160 OECD ingest rows; shipped rows 110: LLM04 110, ASI04 110, AML.T0010 110, attack_vector=supply-chain 20
+  shipped rows with no software-supply-chain word (['software', 'package', 'npm', 'pypi', 'dependency', 'library', 'repository', 'github', 'plugin', 'extension', 'sdk', 'update']) in committed title/ref titles: 93/110
+    INC-14316 title='AI Cybersecurity Tools Pose Imminent Global Risk, Prompting Regulatory and Insurance Shift'
+    INC-01115 title='Google Gemini AI API Key Exposure Leads to Data and Financial Breaches in Android Apps'
+    INC-00780 title="China's Use of AI for Espionage and Election Interference in Taiwan"
+    INC-02027 title='US Probes Illegal Smuggling of Nvidia AI Chips to China via Thailand'
+    INC-00626 title="Anthropic's Mythos AI Uncovers Critical macOS Security Vulnerabilities"
+    INC-07124 title='WeRide Begins Fully Driverless Vehicle Testing in China, Raising AI Safety Concerns'
+    INC-07741 title='AI-Driven RAM Shortage Intensifies Global Supply Crisis'
+    INC-01966 title='Ukrainian AI-Enabled Military Drone Production Expands Across Europe'
+    INC-14222 title="Anthropic's Mythos AI Model Raises Cybersecurity Risks for Indian Enterprises"
+    INC-07115 title='Walmart Deploys Fully Driverless Delivery Trucks in Arkansas with Gatik'
+    INC-14316 W: AI cyber tools as a global risk / insurance; no software or model supply chain
+    INC-01115 W: hard-coded Gemini API keys in Android apps; key exposure, not a supply-chain compromise
+    INC-00780 W: China espionage / semiconductor talent poaching in Taiwan; geopolitical supply chain
+    INC-02027 W: smuggling of Nvidia chips to China; physical goods supply chain
+    INC-00626 W: Mythos finds macOS vulnerabilities; no supply chain
+    INC-07124 W: WeRide driverless-vehicle testing; no supply chain
+    INC-07741 W: AI-driven RAM shortage; hardware market supply
+    INC-01966 W: Ukrainian drone production expanding in Europe; manufacturing supply chain
+    INC-14222 W: Mythos cyber risk for Indian enterprises; no supply chain
+    INC-07115 W: Walmart driverless delivery trucks; logistics supply chain
+CLAIM H3-A1 judged sample n=10 of 110: 10/10 wrong, Wilson95 [0.72, 1.00] (B counted as not-wrong)
+CLAIM H3-A1-fire 'us probes nvidia chip smuggling amid supply chain concerns' -> (['LLM04'], ['ASI04'], 'supply-chain'); control 'us probes nvidia chip smuggling' -> ([], [], 'other')

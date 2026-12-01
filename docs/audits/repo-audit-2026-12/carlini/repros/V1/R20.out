@@ -1,0 +1,6 @@
+CLAIM R20 unit: normalize_entry(keyless) is None=False; source_ids=[] cve_ids=None
+CLAIM R20 committed: rows with no source_id and no CVE=0; legacy_consolidated rows=239 (of which keyless before the LEGACY- stamp=62); output rows carrying a LEGACY-/INC- source id=176
+CLAIM R20 build1: rc=0 keyless_ids=['INC-17590'] control_ids=['INC-17591'] tombstones_for_earlier_keyless_ids=0
+CLAIM R20 build2: rc=0 keyless_ids=['INC-17592'] control_ids=['INC-17591'] tombstones_for_earlier_keyless_ids=0
+CLAIM R20 build3: rc=0 keyless_ids=['INC-17593'] control_ids=['INC-17591'] tombstones_for_earlier_keyless_ids=0
+CLAIM R20 validate after 3 builds: rc=0

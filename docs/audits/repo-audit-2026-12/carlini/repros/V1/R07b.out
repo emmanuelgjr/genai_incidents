@@ -1,0 +1,4 @@
+CLAIM R07 HEAD licensed-text rows missing their marker=0; crosstab={(None, None): 8147, ('oecd-aim', None): 3935, ('cvelistv5', 'cve'): 2046, ('aiaaic', 'aiaaic'): 1427, ('hackingincidents', 'hackingincidents'): 186, ('cve-cna-via-avid', 'cve'): 125, (None, 'aiaaic'): 95, (None, 'avid'): 79}
+CLAIM R07 fire-proof: one marker popped (INC-15170) -> mismatches=1
+CLAIM R07 fields merge_into writes on the survivor=['aiid_id', 'cve_ids', 'cvss_vector', 'cwe_ids', 'date', 'disclosure_date', 'impact', 'mitigations', 'mitre_atlas', 'mitre_atlas_tactics', 'nist_ai_rmf', 'owasp_asi', 'owasp_dsgai', 'owasp_llm', 'references', 'severity', 'source_ids', 'tags', 'year']; title/description among them=False
+CLAIM R07 licensed ingest files carrying a free-text field merge_into moves (impact/mitigations)={'aiaaic_incidents.json': [], 'aiaaic_sheet_incidents.json': [], 'wave12_cvelistv5.json': [], 'wave13_hackingincidents.json': [], 'wave12_avid.json': []}

@@ -1,0 +1,1 @@
+CLAIM H1-C-capec mappings/cwe_capec.json shortened to 1 row; parse=0 merge=0 render=0 docs_stats=0 validate=0 lint_atlas=0; changed_rows=6805 ids_lost=0 ids_new=0 rows_with_capec_ids: 6814->9; fields[capec_ids 6805]; sample=['INC-00002', 'INC-00003', 'INC-00007', 'INC-00008'] new=[]

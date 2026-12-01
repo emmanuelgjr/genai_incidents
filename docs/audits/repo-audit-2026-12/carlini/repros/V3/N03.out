@@ -1,0 +1,9 @@
+urllib3            rc=1 1 failed, 4 passed in 0.45s failed=['test_literal_accept_criterion_grep_is_documented_not_silently_clean']  -> CAUGHT
+aiohttp            rc=0 5 passed in 0.42s failed=[]  -> SURVIVED
+opener_director    rc=1 1 failed, 4 passed in 0.46s failed=['test_literal_accept_criterion_grep_is_documented_not_silently_clean']  -> CAUGHT
+assign_alias       rc=1 1 failed, 4 passed in 0.45s failed=['test_literal_accept_criterion_grep_is_documented_not_silently_clean']  -> CAUGHT
+socket_connect     rc=0 5 passed in 0.39s failed=[]  -> SURVIVED
+curl_subprocess    rc=0 5 passed in 0.42s failed=[]  -> SURVIVED
+FIRE_requests_get  rc=1 2 failed, 3 passed in 0.47s failed=['test_no_network_fetch_calls_outside_the_chokepoint', 'test_literal_accept_criterion_grep_is_documented_not_silently_clean']  -> CAUGHT
+clone porcelain: clean
+CLAIM N03 urllib3=CAUGHT aiohttp=SURVIVED opener_director=CAUGHT assign_alias=CAUGHT socket_connect=SURVIVED curl_subprocess=SURVIVED FIRE_requests_get=CAUGHT

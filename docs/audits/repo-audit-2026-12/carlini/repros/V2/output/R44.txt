@@ -1,0 +1,6 @@
+CLAIM R44 selftest marked_sdo=True marked_tag=True unmarked_sdo=False
+CLAIM R44 disputed_rows_in_release_asset=22
+CLAIM R44 stix disputed_present=22 machine_marked=0 free_text_mentions_disput=5
+CLAIM R44 taxii disputed_present=22 machine_marked=0 free_text_mentions_disput=5
+CLAIM R44 misp disputed_present=22 marked_attributes=0
+CLAIM R44 hf disputed_present=22 carries_status=22

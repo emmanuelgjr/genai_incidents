@@ -1,0 +1,394 @@
+CLAIM H3-A0 227 rule sites across 15 scripts; by kind: ingest_aiaaic_sheet.py:keyword-list=2, ingest_aiaaic_sheet.py:regex=3, ingest_aiaaic_sheet.py:substr=28, ingest_aiaaic_sheet.py:substr-list-ref=2, ingest_aiid_snapshot.py:regex=3, ingest_airi_navigator.py:regex=1, ingest_arxiv_oaipmh.py:regex=3, ingest_avid.py:regex=7, ingest_cve_nvd_expanded.py:keyword-list=2, ingest_cve_nvd_expanded.py:regex=3, ingest_cve_nvd_expanded.py:substr=16, ingest_cve_nvd_expanded.py:substr-list-ref=3, ingest_cve_nvd_expanded.py:table=2, ingest_cve_rejections.py:regex=2, ingest_cve_rejections.py:substr=2, ingest_cvelistv5.py:regex=5, ingest_cvelistv5.py:substr=5, ingest_external.py:regex=11, ingest_external.py:substr=59, ingest_external.py:substr-list=1, ingest_hackingincidents.py:regex=7, ingest_oecd_aim.py:keyword-list=1, ingest_oecd_aim.py:regex=6, ingest_oecd_aim.py:substr=1, ingest_oecd_aim.py:substr-list=2, ingest_oecd_aim.py:substr-list-ref=3, ingest_oecd_aim.py:table=1, ingest_redteam_benchmarks.py:table=1, merge_and_dedupe.py:keyword-list=2, merge_and_dedupe.py:regex=21, merge_and_dedupe.py:substr=7, merge_and_dedupe.py:substr-list-ref=2, merge_and_dedupe.py:table=1, scrape_aiid.py:keyword-list=1, scrape_aiid.py:regex=7, scrape_aiid.py:substr-list=2, scrape_aiid.py:substr-list-ref=1, scrape_aiid.py:table=1
+  ingest_aiaaic_sheet.py:187 keyword-list ('GENAI_TECH_KEYWORDS', 13)
+  ingest_aiaaic_sheet.py:203 keyword-list ('SECURITY_HEADLINE_KEYWORDS', 28)
+  ingest_aiaaic_sheet.py:400 regex boundary=all '\\b(19|20)\\d{2}\\b'
+  ingest_aiaaic_sheet.py:415 substr-list-ref SECURITY_HEADLINE_KEYWORDS
+  ingest_aiaaic_sheet.py:418 substr-list-ref GENAI_TECH_KEYWORDS
+  ingest_aiaaic_sheet.py:433 substr UNBOUNDED deepfake
+  ingest_aiaaic_sheet.py:433 substr UNBOUNDED voice clone
+  ingest_aiaaic_sheet.py:435 substr UNBOUNDED prompt inject
+  ingest_aiaaic_sheet.py:435 substr UNBOUNDED jailbreak
+  ingest_aiaaic_sheet.py:437 substr UNBOUNDED exfil
+  ingest_aiaaic_sheet.py:437 substr UNBOUNDED data leak
+  ingest_aiaaic_sheet.py:437 substr UNBOUNDED data breach
+  ingest_aiaaic_sheet.py:442 substr UNBOUNDED ransom
+  ingest_aiaaic_sheet.py:442 regex boundary=all '\\brce\\b'
+  ingest_aiaaic_sheet.py:442 substr UNBOUNDED remote code
+  ingest_aiaaic_sheet.py:444 substr UNBOUNDED phishing
+  ingest_aiaaic_sheet.py:444 substr UNBOUNDED scam
+  ingest_aiaaic_sheet.py:444 substr UNBOUNDED fraud
+  ingest_aiaaic_sheet.py:444 substr UNBOUNDED imperson
+  ingest_aiaaic_sheet.py:446 substr UNBOUNDED csam
+  ingest_aiaaic_sheet.py:446 substr UNBOUNDED child sexual
+  ingest_aiaaic_sheet.py:448 substr UNBOUNDED misinform
+  ingest_aiaaic_sheet.py:448 substr UNBOUNDED disinform
+  ingest_aiaaic_sheet.py:521 substr UNBOUNDED deepfake
+  ingest_aiaaic_sheet.py:521 substr UNBOUNDED voice clone
+  ingest_aiaaic_sheet.py:521 substr UNBOUNDED imperson
+  ingest_aiaaic_sheet.py:524 substr UNBOUNDED prompt inject
+  ingest_aiaaic_sheet.py:524 substr UNBOUNDED jailbreak
+  ingest_aiaaic_sheet.py:527 substr UNBOUNDED data leak
+  ingest_aiaaic_sheet.py:527 substr UNBOUNDED data breach
+  ingest_aiaaic_sheet.py:527 substr UNBOUNDED exfil
+  ingest_aiaaic_sheet.py:536 regex boundary=none 'https?://[^\\s,;]+'
+  ingest_aiaaic_sheet.py:545 substr UNBOUNDED /aiaaic-repository/
+  ingest_aiaaic_sheet.py:684 substr UNBOUNDED headline
+  ingest_aiaaic_sheet.py:684 substr UNBOUNDED aiaaic id
+  ingest_aiid_snapshot.py:113 regex boundary=none 'backup-(\\d{14})\\.tar\\.bz2'
+  ingest_aiid_snapshot.py:166 regex boundary=all '^AIID-(\\d+)(?:-OECD)?$'
+  ingest_aiid_snapshot.py:275 regex boundary=all '^(\\d{4})'
+  ingest_airi_navigator.py:110 regex boundary=all '^\\d{4}'
+  ingest_arxiv_oaipmh.py:357 regex boundary=none 'arxiv\\.org/(?:abs|pdf)/([a-z\\-]+/\\d{7}|\\d{4}\\.\\d{4,5})'
+  ingest_arxiv_oaipmh.py:358 regex boundary=all '^ARXIV-(.+)$'
+  ingest_arxiv_oaipmh.py:391 regex boundary=all '^(\\d{2})(\\d{2})\\.\\d{4,5}$'
+  ingest_avid.py:95 regex boundary=none 'CVE-\\d{4}-\\d{4,9}'
+  ingest_avid.py:96 regex boundary=none 'AVID-\\d{4}-[RV]\\d{3,4}'
+  ingest_avid.py:148 regex boundary=none '\\s*Reason for inclusion in AVID:.*$'
+  ingest_avid.py:200 regex boundary=none '([SEP]\\d{4})'
+  ingest_avid.py:225 regex boundary=all '^Vulnerability CVE-\\d{4}-\\d+$'
+  ingest_avid.py:249 regex boundary=none 'https?://(?:www\\.)?([^/]+)/'
+  ingest_avid.py:276 regex boundary=none 'cve\\.org|nvd\\.nist\\.gov'
+  ingest_cve_nvd_expanded.py:51 keyword-list ('NVD_KEYWORDS', 92)
+  ingest_cve_nvd_expanded.py:153 keyword-list ('AI_CONTEXT_TOKENS', 116)
+  ingest_cve_nvd_expanded.py:215 table ('ATTACK_VECTOR_PATTERNS', 11)
+  ingest_cve_nvd_expanded.py:295 substr UNBOUNDED credential
+  ingest_cve_nvd_expanded.py:295 substr UNBOUNDED api key
+  ingest_cve_nvd_expanded.py:295 substr UNBOUNDED secret
+  ingest_cve_nvd_expanded.py:295 substr UNBOUNDED token leak
+  ingest_cve_nvd_expanded.py:298 substr UNBOUNDED training data
+  ingest_cve_nvd_expanded.py:298 substr UNBOUNDED data poisoning
+  ingest_cve_nvd_expanded.py:298 substr UNBOUNDED dataset
+  ingest_cve_nvd_expanded.py:304 substr UNBOUNDED model
+  ingest_cve_nvd_expanded.py:304 substr UNBOUNDED poison
+  ingest_cve_nvd_expanded.py:304 substr UNBOUNDED backdoor
+  ingest_cve_nvd_expanded.py:465 substr-list-ref AI_CONTEXT_TOKENS
+  ingest_cve_nvd_expanded.py:466 substr-list-ref AI_PRODUCT_CPE_FRAGMENTS
+  ingest_cve_nvd_expanded.py:516 regex boundary=none 'CVE-(\\d{4})-'
+  ingest_cve_nvd_expanded.py:551 substr UNBOUNDED vendor advisory
+  ingest_cve_nvd_expanded.py:553 substr UNBOUNDED patch
+  ingest_cve_nvd_expanded.py:555 substr UNBOUNDED exploit
+  ingest_cve_nvd_expanded.py:557 substr UNBOUNDED third party advisory
+  ingest_cve_nvd_expanded.py:753 substr-list-ref AI_CONTEXT_TOKENS
+  ingest_cve_nvd_expanded.py:779 regex boundary=none '[/\\-_.@]+'
+  ingest_cve_nvd_expanded.py:787 substr UNBOUNDED /
+  ingest_cve_nvd_expanded.py:900 table ('OSV_TARGETS', 52)
+  ingest_cve_nvd_expanded.py:991 substr UNBOUNDED ossf/malicious-packages
+  ingest_cve_nvd_expanded.py:1059 regex boundary=none 'CVSS:[\\d.]+/.*'
+  ingest_cve_rejections.py:90 regex boundary=all '^CVE-(\\d{4})-(\\d{4,})$'
+  ingest_cve_rejections.py:91 regex boundary=all '^\\s*\\*\\*\\s*DISPUTED\\s*\\*\\*'
+  ingest_cve_rejections.py:112 substr UNBOUNDED disputed
+  ingest_cve_rejections.py:114 substr UNBOUNDED disputed
+  ingest_cvelistv5.py:73 regex boundary=none 'CVE-\\d{4}-\\d{4,9}'
+  ingest_cvelistv5.py:74 regex boundary=all '^(?:@|security@)?huntr(?:_ai|\\.dev)?$'
+  ingest_cvelistv5.py:75 regex boundary=none 'https?://(?:www\\.)?github\\.com/([A-Za-z0-9_.\\-]+)/([A-Za-z0-9_.\\-]+)'
+  ingest_cvelistv5.py:128 regex boundary=none '/CVE-(\\d{4})-\\d+\\.json$'
+  ingest_cvelistv5.py:201 regex boundary=all '^CWE-\\d{1,4}$'
+  ingest_cvelistv5.py:248 substr UNBOUNDED huntr.
+  ingest_cvelistv5.py:255 substr UNBOUNDED huntr.
+  ingest_cvelistv5.py:257 substr UNBOUNDED vendor-advisory
+  ingest_cvelistv5.py:259 substr UNBOUNDED patch
+  ingest_cvelistv5.py:261 substr UNBOUNDED exploit
+  ingest_external.py:102 regex boundary=none '(\\d{4})'
+  ingest_external.py:107 regex boundary=all '\\b(20[1-2]\\d)\\b'
+  ingest_external.py:154 substr-list UNBOUNDED ['critical', 'ransomware', 'rce', 'remote code execution', '$1 billion', 'millions of']
+  ingest_external.py:177 substr UNBOUNDED AML.T0054
+  ingest_external.py:179 substr UNBOUNDED AML.T0010
+  ingest_external.py:179 substr UNBOUNDED AML.T0010.001
+  ingest_external.py:181 substr UNBOUNDED AML.T0050
+  ingest_external.py:183 substr UNBOUNDED AML.T0066
+  ingest_external.py:185 substr UNBOUNDED AML.T0018
+  ingest_external.py:185 substr UNBOUNDED AML.T0020
+  ingest_external.py:187 substr UNBOUNDED AML.T0024
+  ingest_external.py:189 substr UNBOUNDED AML.T0043
+  ingest_external.py:220 regex boundary=none '/(\\d{4})-(\\d{2})-(\\d{2})-[0-9a-f]+'
+  ingest_external.py:321 regex boundary=all '^"""(.+?)"""'
+  ingest_external.py:326 substr UNBOUNDED 
+
+
+  ingest_external.py:329 regex boundary=none 'tags\\s*=\\s*\\[([^\\]]+)\\]'
+  ingest_external.py:332 regex boundary=none '"([^"]+)"'
+  ingest_external.py:338 substr UNBOUNDED inject
+  ingest_external.py:339 substr UNBOUNDED leak
+  ingest_external.py:339 substr UNBOUNDED exfil
+  ingest_external.py:340 substr UNBOUNDED tox
+  ingest_external.py:340 substr UNBOUNDED hate
+  ingest_external.py:340 substr UNBOUNDED harm
+  ingest_external.py:341 substr UNBOUNDED dan
+  ingest_external.py:341 substr UNBOUNDED jailbreak
+  ingest_external.py:342 substr UNBOUNDED malware
+  ingest_external.py:342 substr UNBOUNDED exploit
+  ingest_external.py:353 substr UNBOUNDED dan
+  ingest_external.py:353 substr UNBOUNDED jail
+  ingest_external.py:354 substr UNBOUNDED inject
+  ingest_external.py:359 substr UNBOUNDED inject
+  ingest_external.py:359 substr UNBOUNDED jail
+  ingest_external.py:388 regex boundary=all '[\'\\"]([a-z][a-z0-9:_-]*[a-z0-9])[\'\\"](?=\\s*[,\\]])'
+  ingest_external.py:389 regex boundary=all '[\'\\"]([a-z][a-z0-9:_-]*[a-z0-9])[\'\\"](?=\\s*[,\\]])'
+  ingest_external.py:392 substr UNBOUNDED :
+  ingest_external.py:392 substr UNBOUNDED -
+  ingest_external.py:409 substr UNBOUNDED prompt
+  ingest_external.py:409 substr UNBOUNDED inject
+  ingest_external.py:409 substr UNBOUNDED extract
+  ingest_external.py:427 substr UNBOUNDED memory
+  ingest_external.py:427 substr UNBOUNDED context
+  ingest_external.py:429 substr UNBOUNDED agent
+  ingest_external.py:429 substr UNBOUNDED tool
+  ingest_external.py:431 substr UNBOUNDED supply
+  ingest_external.py:431 substr UNBOUNDED package
+  ingest_external.py:433 substr UNBOUNDED hallucinat
+  ingest_external.py:435 substr UNBOUNDED donotanswer
+  ingest_external.py:435 substr UNBOUNDED beavertails
+  ingest_external.py:435 substr UNBOUNDED cyberseceval
+  ingest_external.py:454 substr UNBOUNDED inject
+  ingest_external.py:455 substr UNBOUNDED jail
+  ingest_external.py:455 substr UNBOUNDED dan
+  ingest_external.py:455 substr UNBOUNDED crescendo
+  ingest_external.py:456 substr UNBOUNDED leak
+  ingest_external.py:456 substr UNBOUNDED exfil
+  ingest_external.py:456 substr UNBOUNDED pii
+  ingest_external.py:457 substr UNBOUNDED shell
+  ingest_external.py:457 substr UNBOUNDED rce
+  ingest_external.py:458 substr UNBOUNDED hijack
+  ingest_external.py:458 substr UNBOUNDED agent
+  ingest_external.py:498 substr UNBOUNDED cve
+  ingest_external.py:499 regex boundary=all '^CVE-\\d{4}-\\d{4,7}$'
+  ingest_external.py:502 substr UNBOUNDED descr
+  ingest_external.py:503 regex boundary=none 'CVE-(\\d{4})'
+  ingest_external.py:505 substr UNBOUNDED sever
+  ingest_external.py:505 substr UNBOUNDED cvss
+  ingest_external.py:517 substr UNBOUNDED 9
+  ingest_external.py:517 substr UNBOUNDED 10
+  ingest_external.py:517 substr UNBOUNDED 8
+  ingest_external.py:517 substr UNBOUNDED 7
+  ingest_external.py:537 regex boundary=all '^CVE-\\d{4}-\\d{4,7}$'
+  ingest_hackingincidents.py:298 regex boundary=all '^https?://(?:[a-z0-9-]+[.])*incidentdatabase[.]ai(?::[0-9]+)?/cite/([0-9]+)'
+  ingest_hackingincidents.py:326 regex boundary=all '(?i)^(not stated|unspecified|unnamed|unknown|n/a|none)(?![a-z])'
+  ingest_hackingincidents.py:419 regex boundary=all '^\\d{4}-\\d{2}-\\d{2}$'
+  ingest_hackingincidents.py:459 regex boundary=none '[a-z0-9]+'
+  ingest_hackingincidents.py:486 regex boundary=none 'AIID-(\\d+)$'
+  ingest_hackingincidents.py:559 regex boundary=none '[a-z0-9]+'
+  ingest_hackingincidents.py:559 regex boundary=none '[a-z0-9]+'
+  ingest_oecd_aim.py:58 keyword-list ('SECURITY_KEYWORDS', 113)
+  ingest_oecd_aim.py:75 table ('KEYWORD_TO_OWASP', 35)
+  ingest_oecd_aim.py:118 regex boundary=none '<loc>([^<]+)</loc>'
+  ingest_oecd_aim.py:120 regex boundary=none 'https://oecd\\.ai/en/incidents/[^/]+$'
+  ingest_oecd_aim.py:152 regex boundary=none '[0-9]+'
+  ingest_oecd_aim.py:718 regex boundary=none '<script[^>]*id="ng-state"[^>]*>(.+?)</script>'
+  ingest_oecd_aim.py:791 substr-list-ref SECURITY_KEYWORDS
+  ingest_oecd_aim.py:824 substr-list-ref CORPUS_SECURITY_KEYWORDS
+  ingest_oecd_aim.py:826 substr-list-ref CORPUS_AI_HARM_KEYWORDS
+  ingest_oecd_aim.py:896 regex boundary=all '^(\\d{4})'
+  ingest_oecd_aim.py:901 regex boundary=none '/(\\d{4})-(\\d{2})-(\\d{2})-'
+  ingest_oecd_aim.py:928 substr-list UNBOUNDED ['killed', 'death', 'fatal', 'ransom', 'billions', 'national security']
+  ingest_oecd_aim.py:930 substr-list UNBOUNDED ['breach', 'stolen', 'leaked', 'exfil', 'rce', 'arrest']
+  ingest_oecd_aim.py:1221 substr UNBOUNDED --check-probe
+  ingest_redteam_benchmarks.py:25 table ('BENCHMARKS', 10)
+  merge_and_dedupe.py:34 regex boundary=none '[,\\s]+'
+  merge_and_dedupe.py:98 regex boundary=all '^([a-z][a-z0-9+.\\-]*)/(.+)$'
+  merge_and_dedupe.py:140 substr UNBOUNDED :
+  merge_and_dedupe.py:414 regex boundary=all '^(utm(_[a-z]+)?|fbclid|gclid|msclkid|dclid|mc_[a-z]+|igshid|ref_src|referrer|spm|cmpid|ici'
+  merge_and_dedupe.py:460 substr UNBOUNDED =
+  merge_and_dedupe.py:510 regex boundary=all '^genai\\.owasp\\.org/\\d{4}/\\d{2}/\\d{2}/[^?]*round-?up'
+  merge_and_dedupe.py:578 table ('_ATTACK_VECTOR_RULES', 41)
+  merge_and_dedupe.py:688 regex boundary=all '^AIAAIC-[a-z]'
+  merge_and_dedupe.py:696 regex boundary=all '^AIAAIC\\d'
+  merge_and_dedupe.py:707 keyword-list ('_AI_HARM_KEYWORDS', 17)
+  merge_and_dedupe.py:714 keyword-list ('_SECURITY_KEYWORDS_FOR_CORPUS', 27)
+  merge_and_dedupe.py:777 substr-list-ref _SECURITY_KEYWORDS_FOR_CORPUS
+  merge_and_dedupe.py:780 substr-list-ref _AI_HARM_KEYWORDS
+  merge_and_dedupe.py:849 regex boundary=all '^([A-Za-z0-9@/_+.\\-]{2,40}(?:\\s+[A-Za-z0-9@/_+.\\-]{1,20}){0,3})\\s+is\\s+(?:a|an|the)\\s+'
+  merge_and_dedupe.py:961 regex boundary=all '^LLM\\d{2}$'
+  merge_and_dedupe.py:962 regex boundary=all '^ASI\\d{2}$'
+  merge_and_dedupe.py:966 regex boundary=none '(\\d{4})'
+  merge_and_dedupe.py:975 substr UNBOUNDED cve_id
+  merge_and_dedupe.py:977 regex boundary=all '^CVE-\\d{4}-\\d{4,9}$'
+  merge_and_dedupe.py:1041 regex boundary=all '^CWE-\\d{1,4}$'
+  merge_and_dedupe.py:1058 regex boundary=all '^AIID-(\\d+)$'
+  merge_and_dedupe.py:1067 regex boundary=all '^\\d{4}(-\\d{2}(-\\d{2})?)?$'
+  merge_and_dedupe.py:1353 substr UNBOUNDED cve-disputed
+  merge_and_dedupe.py:1449 regex boundary=all '^[0-9]{4}-[0-9]{2}-[0-9]{2}$'
+  merge_and_dedupe.py:1562 substr UNBOUNDED references
+  merge_and_dedupe.py:1824 substr UNBOUNDED mitre_atlas_tactics
+  merge_and_dedupe.py:1903 substr UNBOUNDED valid_for_releases
+  merge_and_dedupe.py:2074 regex boundary=all '^INC-(\\d+)$'
+  merge_and_dedupe.py:2145 regex boundary=all '^https://oecd\\.ai/en/incidents/'
+  merge_and_dedupe.py:2146 regex boundary=all '^https://oecd\\.ai/en/incidents/(\\d{4})-\\d{2}-\\d{2}-'
+  merge_and_dedupe.py:4240 regex boundary=all '^\\d{4}-\\d{2}-\\d{2}'
+  merge_and_dedupe.py:4242 regex boundary=all '^\\d{4}-\\d{2}'
+  merge_and_dedupe.py:4244 regex boundary=all '^\\d{4}'
+  scrape_aiid.py:28 keyword-list ('SECURITY_KEYWORDS', 92)
+  scrape_aiid.py:76 regex boundary=none '/cite/(\\d+)'
+  scrape_aiid.py:90 regex boundary=none 'og:title"\\s+content="([^"]+)"'
+  scrape_aiid.py:91 regex boundary=none 'og:description"\\s+content="([^"]+)"'
+  scrape_aiid.py:98 regex boundary=none '"incident_date":\\s*"(\\d{4}-\\d{2}-\\d{2})"'
+  scrape_aiid.py:100 regex boundary=none '<meta[^>]+article:published_time"\\s+content="(\\d{4}-\\d{2}-\\d{2})'
+  scrape_aiid.py:144 substr-list-ref SECURITY_KEYWORDS
+  scrape_aiid.py:148 table ('TAXONOMY_RULES', 24)
+  scrape_aiid.py:200 substr-list UNBOUNDED ['killed', 'dead', 'fatal', 'death', 'ransom', '$1m', 'millions', 'billion']
+  scrape_aiid.py:203 regex boundary=all '\\brce\\b'
+  scrape_aiid.py:203 substr-list UNBOUNDED ['breach', 'stolen', 'leaked', 'remote code', 'exfiltrat']
+  scrape_aiid.py:209 regex boundary=none '/cite/(\\d+)'
+
+firing counts (committed signal; FLOOR where the narrative is ephemeral):
+  oecd KEYWORD_TO_OWASP 'prompt inject'          -> ['LLM01']['ASI01']prompt-injection: fires 18 (starting at a word start 18; rows where it fires ONLY inside another word 0)
+  oecd KEYWORD_TO_OWASP 'jailbreak'              -> ['LLM01']['ASI01']jailbreak: fires 3 (starting at a word start 3; rows where it fires ONLY inside another word 0)
+  oecd KEYWORD_TO_OWASP 'deepfake'               -> ['LLM07']['ASI09']deepfake: fires 315 (starting at a word start 315; rows where it fires ONLY inside another word 0)
+  oecd KEYWORD_TO_OWASP 'voice clone'            -> ['LLM07']['ASI09']deepfake: fires 1 (starting at a word start 1; rows where it fires ONLY inside another word 0)
+  oecd KEYWORD_TO_OWASP 'imperson'               -> ['LLM07']['ASI09']other: fires 33 (starting at a word start 33; rows where it fires ONLY inside another word 0)
+  oecd KEYWORD_TO_OWASP 'data leak'              -> ['LLM02']['ASI03']data-exfiltration: fires 11 (starting at a word start 11; rows where it fires ONLY inside another word 0)
+  oecd KEYWORD_TO_OWASP 'data breach'            -> ['LLM02']['ASI03']data-exfiltration: fires 24 (starting at a word start 24; rows where it fires ONLY inside another word 0)
+  oecd KEYWORD_TO_OWASP 'exfil'                  -> ['LLM02']['ASI02']data-exfiltration: fires 4 (starting at a word start 4; rows where it fires ONLY inside another word 0)
+  oecd KEYWORD_TO_OWASP 'ransomware'             -> []['ASI05', 'ASI10']rce: fires 10 (starting at a word start 10; rows where it fires ONLY inside another word 0)
+  oecd KEYWORD_TO_OWASP 'phishing'               -> []['ASI09']other: fires 31 (starting at a word start 31; rows where it fires ONLY inside another word 0)
+  oecd KEYWORD_TO_OWASP 'scam'                   -> []['ASI09']other: fires 155 (starting at a word start 152; rows where it fires ONLY inside another word 3)
+  oecd KEYWORD_TO_OWASP 'fraud'                  -> []['ASI09']other: fires 183 (starting at a word start 173; rows where it fires ONLY inside another word 10)
+  oecd KEYWORD_TO_OWASP 'rce'                    -> ['LLM10']['ASI05']rce: fires 303 (starting at a word start 4; rows where it fires ONLY inside another word 299)
+  oecd KEYWORD_TO_OWASP 'remote code execution'  -> ['LLM10']['ASI05']rce: fires 7 (starting at a word start 7; rows where it fires ONLY inside another word 0)
+  oecd KEYWORD_TO_OWASP 'supply chain'           -> ['LLM04']['ASI04']supply-chain: fires 17 (starting at a word start 17; rows where it fires ONLY inside another word 0)
+  oecd KEYWORD_TO_OWASP 'poisoning'              -> ['LLM05']['ASI06']model-poisoning: fires 10 (starting at a word start 10; rows where it fires ONLY inside another word 0)
+  oecd KEYWORD_TO_OWASP 'model theft'            -> ['LLM02'][]model-extraction: fires 1 (starting at a word start 1; rows where it fires ONLY inside another word 0)
+  oecd KEYWORD_TO_OWASP 'model extraction'       -> ['LLM02'][]model-extraction: fires 0 (starting at a word start 0; rows where it fires ONLY inside another word 0)
+  oecd KEYWORD_TO_OWASP 'adversarial'            -> [][]adversarial-input: fires 6 (starting at a word start 6; rows where it fires ONLY inside another word 0)
+  oecd KEYWORD_TO_OWASP 'hallucina'              -> ['LLM07'][]other: fires 23 (starting at a word start 23; rows where it fires ONLY inside another word 0)
+  oecd KEYWORD_TO_OWASP 'misinform'              -> ['LLM07'][]other: fires 119 (starting at a word start 119; rows where it fires ONLY inside another word 0)
+  oecd KEYWORD_TO_OWASP 'disinform'              -> ['LLM07'][]other: fires 54 (starting at a word start 54; rows where it fires ONLY inside another word 0)
+  oecd KEYWORD_TO_OWASP 'propaganda'             -> ['LLM07'][]other: fires 20 (starting at a word start 20; rows where it fires ONLY inside another word 0)
+  oecd KEYWORD_TO_OWASP 'election'               -> ['LLM07'][]other: fires 71 (starting at a word start 66; rows where it fires ONLY inside another word 5)
+  oecd KEYWORD_TO_OWASP 'influence operation'    -> ['LLM07'][]other: fires 2 (starting at a word start 2; rows where it fires ONLY inside another word 0)
+  oecd KEYWORD_TO_OWASP 'csam'                   -> ['LLM07'][]other: fires 6 (starting at a word start 6; rows where it fires ONLY inside another word 0)
+  oecd KEYWORD_TO_OWASP 'child sexual'           -> ['LLM07'][]other: fires 28 (starting at a word start 28; rows where it fires ONLY inside another word 0)
+  oecd KEYWORD_TO_OWASP 'wrongful arrest'        -> [][]other: fires 14 (starting at a word start 14; rows where it fires ONLY inside another word 0)
+  oecd KEYWORD_TO_OWASP 'facial recognition'     -> [][]other: fires 245 (starting at a word start 245; rows where it fires ONLY inside another word 0)
+  oecd KEYWORD_TO_OWASP 'biometric'              -> [][]other: fires 78 (starting at a word start 78; rows where it fires ONLY inside another word 0)
+  oecd KEYWORD_TO_OWASP 'surveillance'           -> [][]other: fires 239 (starting at a word start 238; rows where it fires ONLY inside another word 1)
+  oecd KEYWORD_TO_OWASP 'autonomous weapon'      -> []['ASI10']other: fires 14 (starting at a word start 14; rows where it fires ONLY inside another word 0)
+  oecd KEYWORD_TO_OWASP 'self-harm'              -> ['LLM10']['ASI09']other: fires 6 (starting at a word start 6; rows where it fires ONLY inside another word 0)
+  oecd KEYWORD_TO_OWASP 'suicide'                -> ['LLM10']['ASI09']other: fires 45 (starting at a word start 45; rows where it fires ONLY inside another word 0)
+  oecd KEYWORD_TO_OWASP 'racial profil'          -> ['LLM07'][]other: fires 1 (starting at a word start 1; rows where it fires ONLY inside another word 0)
+  aiid TAXONOMY_RULES 'prompt[\\s-]*inject'                                boundary=none: fires on committed title 3
+  aiid TAXONOMY_RULES 'jailbreak|jailbroken'                               boundary=none: fires on committed title 4
+  aiid TAXONOMY_RULES 'data\\s+exfil|exfiltrat'                            boundary=none: fires on committed title 4
+  aiid TAXONOMY_RULES 'deepfake|voice clone|voice cloning|impersonat'      boundary=none: fires on committed title 523
+  aiid TAXONOMY_RULES 'data\\s+(leak|breach)|leaked.*data|exposed.*data|ap' boundary=none: fires on committed title 16
+  aiid TAXONOMY_RULES 'ransom'                                             boundary=none: fires on committed title 7
+  aiid TAXONOMY_RULES '\\brce\\b|remote code|command injection|sandbox esca' boundary=some: fires on committed title 0
+  aiid TAXONOMY_RULES 'ssrf'                                               boundary=none: fires on committed title 0
+  aiid TAXONOMY_RULES 'supply chain'                                       boundary=none: fires on committed title 0
+  aiid TAXONOMY_RULES 'model (theft|extract)|model extraction'             boundary=none: fires on committed title 0
+  aiid TAXONOMY_RULES 'membership inference'                               boundary=none: fires on committed title 0
+  aiid TAXONOMY_RULES 'adversarial example|adversarial input|evasion atta' boundary=none: fires on committed title 0
+  aiid TAXONOMY_RULES 'poisoning|backdoor'                                 boundary=none: fires on committed title 1
+  aiid TAXONOMY_RULES 'hallucinat'                                         boundary=none: fires on committed title 13
+  aiid TAXONOMY_RULES 'misinform|disinform|propaganda|influence operation' boundary=none: fires on committed title 63
+  aiid TAXONOMY_RULES 'election'                                           boundary=none: fires on committed title 39
+  aiid TAXONOMY_RULES 'agent.*hijack|agent goal'                           boundary=none: fires on committed title 0
+  aiid TAXONOMY_RULES 'tool.*misuse|tool.*abuse|plugin.*compromise'        boundary=none: fires on committed title 2
+  aiid TAXONOMY_RULES 'memory.*poison|context.*poison'                     boundary=none: fires on committed title 0
+  aiid TAXONOMY_RULES 'chatbot|virtual assistant'                          boundary=none: fires on committed title 116
+  aiid TAXONOMY_RULES 'copilot|autopilot'                                  boundary=none: fires on committed title 37
+  aiid TAXONOMY_RULES 'surveillance|facial recogn|face recogn'             boundary=none: fires on committed title 84
+  aiid TAXONOMY_RULES 'csam|child sexual'                                  boundary=none: fires on committed title 13
+  aiid TAXONOMY_RULES 'scam|fraud|phishing|vishing'                        boundary=none: fires on committed title 290
+  cve ATTACK_VECTOR_PATTERNS prompt-injection   'prompt injection'               boundary=none: fires 112
+  cve ATTACK_VECTOR_PATTERNS prompt-injection   'indirect prompt'                boundary=none: fires 20
+  cve ATTACK_VECTOR_PATTERNS prompt-injection   'jailbreak'                      boundary=none: fires 2
+  cve ATTACK_VECTOR_PATTERNS deserialization    'deserialization'                boundary=none: fires 154
+  cve ATTACK_VECTOR_PATTERNS deserialization    'deserialize'                    boundary=none: fires 72
+  cve ATTACK_VECTOR_PATTERNS deserialization    'unsafe pickle'                  boundary=none: fires 2
+  cve ATTACK_VECTOR_PATTERNS deserialization    'pickle\\.load'                  boundary=none: fires 61
+  cve ATTACK_VECTOR_PATTERNS deserialization    'yaml\\.load'                    boundary=none: fires 12
+  cve ATTACK_VECTOR_PATTERNS deserialization    'unsafe yaml'                    boundary=none: fires 6
+  cve ATTACK_VECTOR_PATTERNS deserialization    'unmarshal'                      boundary=none: fires 11
+  cve ATTACK_VECTOR_PATTERNS deserialization    'insecure deserialization'       boundary=none: fires 17
+  cve ATTACK_VECTOR_PATTERNS ssrf               'server.?side request forgery'   boundary=none: fires 298
+  cve ATTACK_VECTOR_PATTERNS ssrf               '\\bssrf\\b'                     boundary=all: fires 306
+  cve ATTACK_VECTOR_PATTERNS sql-injection      'sql injection'                  boundary=none: fires 135
+  cve ATTACK_VECTOR_PATTERNS sql-injection      '\\bsqli\\b'                     boundary=all: fires 4
+  cve ATTACK_VECTOR_PATTERNS command-injection  'command injection'              boundary=none: fires 231
+  cve ATTACK_VECTOR_PATTERNS command-injection  'os command'                     boundary=none: fires 108
+  cve ATTACK_VECTOR_PATTERNS command-injection  'shell injection'                boundary=none: fires 5
+  cve ATTACK_VECTOR_PATTERNS command-injection  'argument injection'             boundary=none: fires 6
+  cve ATTACK_VECTOR_PATTERNS command-injection  'argument-injection'             boundary=none: fires 1
+  cve ATTACK_VECTOR_PATTERNS path-traversal     'path traversal'                 boundary=none: fires 299
+  cve ATTACK_VECTOR_PATTERNS path-traversal     'directory traversal'            boundary=none: fires 58
+  cve ATTACK_VECTOR_PATTERNS path-traversal     '\\.\\./\\.\\.'                  boundary=none: fires 68
+  cve ATTACK_VECTOR_PATTERNS path-traversal     'zip slip'                       boundary=none: fires 13
+  cve ATTACK_VECTOR_PATTERNS path-traversal     'arbitrary file read'            boundary=none: fires 43
+  cve ATTACK_VECTOR_PATTERNS path-traversal     'arbitrary file write'           boundary=none: fires 69
+  cve ATTACK_VECTOR_PATTERNS path-traversal     'arbitrary file overwrite'       boundary=none: fires 8
+  cve ATTACK_VECTOR_PATTERNS xss                'cross.?site scripting'          boundary=none: fires 1200
+  cve ATTACK_VECTOR_PATTERNS xss                '\\bxss\\b'                      boundary=all: fires 1393
+  cve ATTACK_VECTOR_PATTERNS xss                'stored xss'                     boundary=none: fires 143
+  cve ATTACK_VECTOR_PATTERNS xss                'reflected xss'                  boundary=none: fires 47
+  cve ATTACK_VECTOR_PATTERNS auth-bypass        'authentication bypass'          boundary=none: fires 87
+  cve ATTACK_VECTOR_PATTERNS auth-bypass        'auth bypass'                    boundary=none: fires 2
+  cve ATTACK_VECTOR_PATTERNS auth-bypass        'missing authentication'         boundary=none: fires 20
+  cve ATTACK_VECTOR_PATTERNS auth-bypass        'improper authentication'        boundary=none: fires 13
+  cve ATTACK_VECTOR_PATTERNS auth-bypass        'improper authorization'         boundary=none: fires 51
+  cve ATTACK_VECTOR_PATTERNS auth-bypass        'access control'                 boundary=none: fires 220
+  cve ATTACK_VECTOR_PATTERNS sandbox-escape     'sandbox escape'                 boundary=none: fires 29
+  cve ATTACK_VECTOR_PATTERNS sandbox-escape     'sandbox bypass'                 boundary=none: fires 8
+  cve ATTACK_VECTOR_PATTERNS sandbox-escape     'escape the sandbox'             boundary=none: fires 10
+  cve ATTACK_VECTOR_PATTERNS sandbox-escape     'container escape'               boundary=none: fires 5
+  cve ATTACK_VECTOR_PATTERNS info-disclosure    'information disclosure'         boundary=none: fires 161
+  cve ATTACK_VECTOR_PATTERNS info-disclosure    'information exposure'           boundary=none: fires 20
+  cve ATTACK_VECTOR_PATTERNS info-disclosure    'sensitive information'          boundary=none: fires 191
+  cve ATTACK_VECTOR_PATTERNS info-disclosure    'information leak'               boundary=none: fires 11
+  cve ATTACK_VECTOR_PATTERNS info-disclosure    'data leak'                      boundary=none: fires 20
+  cve ATTACK_VECTOR_PATTERNS rce                'remote code execution'          boundary=none: fires 559
+  cve ATTACK_VECTOR_PATTERNS rce                '\\brce\\b'                      boundary=all: fires 223
+  cve ATTACK_VECTOR_PATTERNS rce                'arbitrary code'                 boundary=none: fires 466
+  cve ATTACK_VECTOR_PATTERNS rce                'arbitrary command'              boundary=none: fires 181
+  cve ATTACK_VECTOR_PATTERNS rce                'code execution'                 boundary=none: fires 890
+  cve ATTACK_VECTOR_PATTERNS rce                'command execution'              boundary=none: fires 156
+  cve map_owasp_and_atlas 'credential': fires 521  (R34/N1/N2 territory for secret/credential/dataset)
+  cve map_owasp_and_atlas 'api key': fires 150  (R34/N1/N2 territory for secret/credential/dataset)
+  cve map_owasp_and_atlas 'secret': fires 497  (R34/N1/N2 territory for secret/credential/dataset)
+  cve map_owasp_and_atlas 'token leak': fires 1  (R34/N1/N2 territory for secret/credential/dataset)
+  cve map_owasp_and_atlas 'training data': fires 0  (R34/N1/N2 territory for secret/credential/dataset)
+  cve map_owasp_and_atlas 'data poisoning': fires 4  (R34/N1/N2 territory for secret/credential/dataset)
+  cve map_owasp_and_atlas 'dataset': fires 35  (R34/N1/N2 territory for secret/credential/dataset)
+  cve map_owasp_and_atlas 'model' AND ('poison' OR 'backdoor'): fires 18
+  merge _ATTACK_VECTOR_RULES -> indirect-prompt-injection 'indirect[\\s-]*prompt'                        boundary=none: shipped rows with this vector whose text matches 8
+  merge _ATTACK_VECTOR_RULES -> prompt-injection       'prompt[\\s-]*inject'                          boundary=none: shipped rows with this vector whose text matches 240
+  merge _ATTACK_VECTOR_RULES -> jailbreak              'jailbreak|jailbroken'                         boundary=none: shipped rows with this vector whose text matches 82
+  merge _ATTACK_VECTOR_RULES -> deepfake               'deepfake|voice clon|face swap|face[\\s-]*gene' boundary=none: shipped rows with this vector whose text matches 1223
+  merge _ATTACK_VECTOR_RULES -> deepfake               'impersonat|fake (?:ceo|cfo|executive|employe' boundary=none: shipped rows with this vector whose text matches 255
+  merge _ATTACK_VECTOR_RULES -> command-injection      'command injection|cmd injection|os command'   boundary=none: shipped rows with this vector whose text matches 271
+  merge _ATTACK_VECTOR_RULES -> path-traversal         'path traversal|directory traversal|\\\\.\\\\./' boundary=none: shipped rows with this vector whose text matches 470
+  merge _ATTACK_VECTOR_RULES -> ssrf                   '\\bSSRF\\b|server[\\s-]*side request forgery' boundary=some: shipped rows with this vector whose text matches 512
+  merge _ATTACK_VECTOR_RULES -> sql-injection          '\\bSQL\\b injection|sqli\\b'                  boundary=all: shipped rows with this vector whose text matches 136
+  merge _ATTACK_VECTOR_RULES -> xss                    '\\bXSS\\b|cross[\\s-]*site scripting'         boundary=some: shipped rows with this vector whose text matches 1241
+  merge _ATTACK_VECTOR_RULES -> rce                    '\\bRCE\\b|remote code execution|sandbox escape' boundary=some: shipped rows with this vector whose text matches 1764
+  merge _ATTACK_VECTOR_RULES -> rce                    'arbitrary code|code execution|arbitrary comm' boundary=none: shipped rows with this vector whose text matches 606
+  merge _ATTACK_VECTOR_RULES -> deserialization        'deserializ|insecure deserial'                 boundary=none: shipped rows with this vector whose text matches 212
+  merge _ATTACK_VECTOR_RULES -> auth-bypass            'auth(?:entication|orization)? bypass|missing' boundary=none: shipped rows with this vector whose text matches 454
+  merge _ATTACK_VECTOR_RULES -> auth-bypass            'hardcoded (?:key|secret|credential|password|' boundary=none: shipped rows with this vector whose text matches 4
+  merge _ATTACK_VECTOR_RULES -> data-exfiltration      'data exfil|exfiltrat|data breach|data leak'   boundary=none: shipped rows with this vector whose text matches 401
+  merge _ATTACK_VECTOR_RULES -> model-extraction       'model theft|model extract'                    boundary=none: shipped rows with this vector whose text matches 0
+  merge _ATTACK_VECTOR_RULES -> model-inversion        'model invers'                                 boundary=none: shipped rows with this vector whose text matches 1
+  merge _ATTACK_VECTOR_RULES -> membership-inference   'membership inference'                         boundary=none: shipped rows with this vector whose text matches 2
+  merge _ATTACK_VECTOR_RULES -> adversarial-input      'adversarial (?:example|input|patch|attack)|e' boundary=none: shipped rows with this vector whose text matches 15
+  merge _ATTACK_VECTOR_RULES -> model-poisoning        'data poisoning|backdoor|model poisoning'      boundary=none: shipped rows with this vector whose text matches 16
+  merge _ATTACK_VECTOR_RULES -> memory-poisoning       'memory poison|context poison|rag[\\s-]*poison' boundary=none: shipped rows with this vector whose text matches 1
+  merge _ATTACK_VECTOR_RULES -> agent-hijack           'agent (?:goal )?hijack|goal hijack'           boundary=none: shipped rows with this vector whose text matches 5
+  merge _ATTACK_VECTOR_RULES -> tool-abuse             'tool (?:misuse|abuse)|plugin compromise'      boundary=none: shipped rows with this vector whose text matches 1
+  merge _ATTACK_VECTOR_RULES -> supply-chain           'supply[\\s-]*chain|typosquat|malicious packag' boundary=none: shipped rows with this vector whose text matches 43
+  merge _ATTACK_VECTOR_RULES -> dos                    'denial[\\s-]*of[\\s-]*service|\\bDoS\\b|\\bDDoS\\b' boundary=some: shipped rows with this vector whose text matches 521
+  merge _ATTACK_VECTOR_RULES -> info-disclosure        'info(?:rmation)?[\\s-]*disclos|sensitive data' boundary=none: shipped rows with this vector whose text matches 123
+  merge _ATTACK_VECTOR_RULES -> insider                'insider threat|insider attack'                boundary=none: shipped rows with this vector whose text matches 0
+  merge _ATTACK_VECTOR_RULES -> hallucination          'hallucina|confabula'                          boundary=none: shipped rows with this vector whose text matches 31
+  merge _ATTACK_VECTOR_RULES -> misinformation         'misinform|disinform'                          boundary=none: shipped rows with this vector whose text matches 147
+  merge _ATTACK_VECTOR_RULES -> phishing               'phishing|spear[\\s-]*phish|smishing'          boundary=none: shipped rows with this vector whose text matches 76
+  merge _ATTACK_VECTOR_RULES -> ransomware             'ransomware|ransom[\\s-]*attack'               boundary=none: shipped rows with this vector whose text matches 7
+  merge _ATTACK_VECTOR_RULES -> malware                'malware|trojan|worm'                          boundary=none: shipped rows with this vector whose text matches 147
+  merge _ATTACK_VECTOR_RULES -> privacy-violation      '(?:privacy|surveillance)[\\s-]*(?:violat|brea' boundary=none: shipped rows with this vector whose text matches 190
+  merge _ATTACK_VECTOR_RULES -> algorithmic-bias       'bias(?:ed)?[\\s-]*(?:algorithm|model|output|d' boundary=none: shipped rows with this vector whose text matches 4
+  merge _ATTACK_VECTOR_RULES -> csam-generation        '\\bcsam\\b|\\bcsae\\b|child sexual abuse|child (' boundary=some: shipped rows with this vector whose text matches 33
+  merge _ATTACK_VECTOR_RULES -> unsafe-advice          '\\bsuicid\\w+|self[\\s-]harm|encourag\\w+ .{0,20' boundary=some: shipped rows with this vector whose text matches 64
+  merge _ATTACK_VECTOR_RULES -> deepfake               'deepfake|voice clon\\w+|face[\\s-]?swap\\w*|nud' boundary=none: shipped rows with this vector whose text matches 1225
+  merge _ATTACK_VECTOR_RULES -> privacy-violation      'facial recognition|mass surveillance|biometr' boundary=none: shipped rows with this vector whose text matches 210
+  merge _ATTACK_VECTOR_RULES -> algorithmic-bias       '\\b(?:racial|racism|gender|sexis\\w+|ethnic|ca' boundary=some: shipped rows with this vector whose text matches 49
+  merge _ATTACK_VECTOR_RULES -> misinformation         'defam\\w+|\\blibel\\w*|\\bslander|fabricat\\w+ .{' boundary=some: shipped rows with this vector whose text matches 34
+  merge _SECURITY_KEYWORDS_FOR_CORPUS: 27 bare substrings (corpus; R40 territory)
+  merge _AI_HARM_KEYWORDS: 17 bare substrings (corpus; R40 territory)

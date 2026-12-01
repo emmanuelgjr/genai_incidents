@@ -1,0 +1,3 @@
+{"nodeid": "test_self.py::test_empty", "outcome": "passed", "checks_hit": 0}
+{"nodeid": "test_self.py::test_guarded", "outcome": "passed", "checks_hit": 0}
+{"nodeid": "test_self.py::test_one_assert", "outcome": "passed", "checks_hit": 1}

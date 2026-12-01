@@ -1,0 +1,5 @@
+datasets importable here: False
+pytest gates: {'atlas-refresh.yml:refresh': {'installs_datasets': False, 'REQUIRE_DATASETS': False}, 'auto-refresh.yml:refresh': {'installs_datasets': False, 'REQUIRE_DATASETS': False}, 'cve-enrich.yml:enrich': {'installs_datasets': False, 'REQUIRE_DATASETS': False}, 'validate.yml:validate': {'installs_datasets': True, 'REQUIRE_DATASETS': True}}
+refresh-shaped env: 0 4 passed, 3 skipped in 14.16s ["SKIPPED [3] tests\\test_hf_load_dataset.py:29: could not import 'datasets': No module named 'datasets'"]
+FIRE REQUIRE_DATASETS=1: 1 3 failed, 4 passed in 14.64s
+CLAIM N02 pytest_gates=4 gates_where_hf_load_test_can_skip=['atlas-refresh.yml:refresh', 'auto-refresh.yml:refresh', 'cve-enrich.yml:enrich'] skips_in_refresh_shaped_env=3 required_mode_rc=1

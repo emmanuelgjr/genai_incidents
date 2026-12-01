@@ -1,0 +1,5 @@
+platform-conditional skip sites: ['tests\\test_auto_refresh_workflow.py:527', 'tests\\test_auto_refresh_workflow.py:528', 'tests\\test_check_corpus_flips.py:256', 'tests\\test_network_guard.py:134', 'tests\\test_newly_retracted_report.py:145', 'tests\\test_persist_refresh_state.py:65']
+validate run 46543260179 job labels: [('validate (3.13)', ['ubuntu-latest']), ('validate (3.12)', ['ubuntu-latest'])]
+CLAIM R29 jobs=16 non_ubuntu_runners=0 platform_conditional_skip_sites=6
+--- fire-proof (--fire)
+FIRE -> [('x.yml', 't', 'windows-latest')]

@@ -1,0 +1,24 @@
+CLAIM H07b traced full=1750 shallow=1750 zero_check_passes full=21 shallow=21 both=21 only_shallow=[]
+   ZERO tests/test_d114_aiid_lift.py::test_precondition_is_dormant_while_oecd_is_held
+   ZERO tests/test_d42_refresh_merge_gate.py::test_already_published_aiid_id_is_not_an_addition
+   ZERO tests/test_d42_refresh_merge_gate.py::test_approved_add_is_allowed
+   ZERO tests/test_d42_refresh_merge_gate.py::test_approved_content_change_is_allowed
+   ZERO tests/test_d42_refresh_merge_gate.py::test_content_change_is_not_held_when_pair_inputs_are_committed
+   ZERO tests/test_d42_refresh_merge_gate.py::test_content_change_on_non_oecd_aiid_row_is_not_held
+   ZERO tests/test_d42_refresh_merge_gate.py::test_curated_retitle_without_absorbing_gated_ids_is_not_gated
+   ZERO tests/test_d42_refresh_merge_gate.py::test_merge_of_never_published_id_is_not_gated
+   ZERO tests/test_d42_refresh_merge_gate.py::test_non_oecd_aiid_merge_is_not_gated
+   ZERO tests/test_d42_refresh_merge_gate.py::test_other_deprecation_reasons_are_not_gated
+   ZERO tests/test_d42_refresh_merge_gate.py::test_title_edit_on_non_oecd_aiid_row_is_not_gated
+   ZERO tests/test_d42_refresh_merge_gate.py::test_unchanged_row_is_not_a_content_change
+   ZERO tests/test_network_guard.py::test_whole_loopback_block_is_loopback_not_just_127_0_0_1
+   ZERO tests/test_override_delete_mechanisms.py::test_key_matching_a_row_is_not_dangling
+   ZERO tests/test_stats_docs.py::test_render_text_unknown_marker_key_raises
+   ZERO tests/test_taxonomy_revisions_frozen.py::test_at_most_one_unfrozen_row
+   ZERO tests/test_unverified_real_corpus.py::test_landmark_count_reproducible_from_full_file
+   ZERO tests/test_unverified_real_corpus.py::test_landmark_count_reproducible_from_min_json
+   ZERO tests/test_unverified_real_corpus.py::test_manifest_counts_agree_with_the_corpus
+   ZERO tests/test_unverified_real_corpus.py::test_misp_real_feed_marked_set
+   ZERO tests/test_validate.py::test_provenance_printed_summaries_are_ascii
+CLAIM H07b h2-pytest-full.txt summary=1745 passed, 4 skipped, 1 xfailed in 2854.96s (0:47:34) skips=[('tests\\test_hf_load_dataset.py', '29', "could not import 'datasets': No module named 'datasets'"), ('tests\\test_network_guard.py', '134', 'socket.sendmsg is not available on this platform')]
+CLAIM H07b h2-pytest-shallow.txt summary=1740 passed, 9 skipped, 1 xfailed in 2840.04s (0:47:20) skips=[('tests\\test_hf_load_dataset.py', '29', "could not import 'datasets': No module named 'datasets'"), ('tests\\test_network_guard.py', '134', 'socket.sendmsg is not available on this platform'), ('tests\\test_precision_audit.py', '181', 'neither 6da13032 (shallow clone?) nor matching working data '), ('tests\\test_precision_audit.py', '198', 'neither 6da13032 (shallow clone?) nor matching working data '), ('tests\\test_precision_audit.py', '662', 'neither 6da13032 (shallow clone?) nor matching working data '), ('tests\\test_release_label.py', '84', 'tag v2.14.0 not present (shallow clone)'), ('tests\\test_resolve_id_status.py', '338', 'release tag v2.10.0 not available in this checkout')]

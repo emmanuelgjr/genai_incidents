@@ -1,0 +1,7 @@
+CLAIM H3-C2 curated cve_incidents rows shipping their curated description: 43; compared with cvelistV5 43 (not found []); bands {'0.50-0.80': 6, 'lt0.30': 30, '0.30-0.50': 7}; max coverage 0.78
+    CVE-2026-31951 -> INC-01328 cov=0.78
+    CVE-2023-6020 -> INC-01723 cov=0.73
+    CVE-2024-31462 -> INC-04223 cov=0.65
+    CVE-2025-1979 -> INC-03147 cov=0.55
+    CVE-2023-29374 -> INC-01291 cov=0.54
+CLAIM H3-C2-fire positive control: CNA text of CVE-2023-29374 vs its own record cov=1.00 (identity), its first 200 chars with articles dropped cov=0.86; negative control vs another record cov=0.10

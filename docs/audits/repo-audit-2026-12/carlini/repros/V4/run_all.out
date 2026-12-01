@@ -1,0 +1,76 @@
+CLAIM R32 rows_with_T0115.001=2571 (standing 2571); of_which_LLM07=2571; deepfake 1197/1295; poison-term-in-title=9
+CLAIM R32-fire fill_taxonomy(LLM07)=['AML.T0115.001']; control LLM01=['AML.T0051']; LLM07 with cell removed (in-memory)=[]
+CLAIM R32-sample wrong 20/20 = 100% (Wilson95 84-100%) seed=20261130:R32
+CLAIM R33 AML.T0050: on 6871 rows; non-code-exec vector 4081 (excl sqli) / 4216 (sqli counted non-code)
+CLAIM R33 ASI05: on 5719 rows; non-code-exec vector 2955 (excl sqli) / 3089 (sqli counted non-code)
+CLAIM R33 LLM10: on 6772 rows; non-code-exec vector 4007 (excl sqli) / 4142 (sqli counted non-code)
+CLAIM R33-fire query on command-injection rows (label correct class) flags 0; 280/325 of them carry ASI05
+CLAIM R33-sample ASI05 wrong on non-code-exec rows: 18/20 = 90% (Wilson95 70-97%) seed=20261130:R33
+CLAIM R34 cve-class rows=7891; LLM04=7759 ASI04=7765 T0010=7765; attack_vector=supply-chain 7
+CLAIM R34-fire map_owasp_and_atlas(xss blog)=(['LLM04', 'LLM10'], ['ASI04', 'ASI05'], []); (overflow,other)=(['LLM04'], ['ASI04'], []) -> LLM04/ASI04 emitted with no supply-chain signal
+CLAIM R34-sample LLM04 strict(first-party bug = wrong): wrong 15/19 = 79% (Wilson95 57-91%) seed=20261130:R34
+CLAIM R34-sample ASI04 (no agentic supply chain = wrong): wrong 16/19 = 84% (Wilson95 62-94%) seed=20261130:R34
+CLAIM R34-sample T0010 strict (no compromise = wrong): wrong 16/19 = 84% (Wilson95 62-94%) seed=20261130:R34
+CLAIM R35 standing=15999; reviewed=11244; reviewed by source-id rule alone=11125; reviewed rows with ANY override key=121; overrides setting quality_tier=163, of which touch a label field=35
+CLAIM R35-fire rows matched by a quality_tier override (the class where the claim holds) = 163; share of 'reviewed'+'curated' standing rows that are such = 163/11353
+CLAIM R36 rows with an OECD-AIM- source id=4104, reviewed=4099; OECD-only rows=3933, reviewed&high=3931, of which single-id=3929
+CLAIM R36-fire _classify_quality_tier(OECD-AIM-12345)=reviewed (docstring says auto); controls AIAAIC1234=auto, PROMPTFOO-x=auto; _derive_confidence(reviewed,1 src)=high
+CLAIM R37 oecd-class rows=3937; attack_vector=rce 1372; real code-exec term 11; no term 1361 (LLM10 1354, ASI05 1361, T0050 1361); severity {'Critical': 381, 'High': 979, 'Medium': 1}; 'rce'-inside-a-word visible 245
+CLAIM R37 oecd rows with a non-rce vector, ASI05, no real term = 377; vectors [('deepfake', 193), ('data-exfiltration', 154), ('prompt-injection', 19), ('jailbreak', 11)]
+CLAIM R37-fire 'nhtsa probes tesla crash, according to sources'->(['LLM10'], ['ASI05'], 'rce'); 'police force deploys camera'->(['LLM10'], ['ASI05'], 'rce'); 'ai model trained on scraped resources'->(['LLM10'], ['ASI05'], 'rce'); 'school bans chatbot'->([], [], 'other')
+CLAIM R37-sample attack_vector=rce wrong 20/20 = 100% (Wilson95 84-100%) seed=20261130:R37
+CLAIM R38 attack_vector=other & LLM10 & T0050: 905; by class [('aiid', 486), ('aiaaic', 348), ('cve', 44), ('oecd', 16), ('legacy', 5), ('other', 4), ('atlas', 2)]
+CLAIM R38 AIAAIC-sheet rows in data=1504; Transparency-tagged 701 of which carry LLM08 700; Accountability-tagged 557 carry LLM03 556
+CLAIM R38-fire AIAAIC rows without Transparency tag carrying LLM08: 0/803; without Accountability tag carrying LLM03: 1
+CLAIM R38-sample LLM10+T0050 wrong on attack_vector=other rows: 20/20 = 100% (Wilson95 84-100%) seed=20261130:R38
+CLAIM R39 ASI-bearing rows=13625; no agentic signal: broad proxy 10992, narrow proxy 11378
+CLAIM R39-fire title-MCP ASI rows 616, flagged by broad proxy 0
+CLAIM R39-sample proxy precision (truly no agent) 16/20 = 80% (Wilson95 58-92%); ASI wrong (no-agent rule) 18/20 = 90% (Wilson95 70-97%) seed=20261130:R39
+CLAIM R40 no-cve standing rows labelled security with NO security keyword in title/desc/tags (pure fallthrough, by stored text) = 2091
+CLAIM R40-fire _classify_corpus(neutral harm text)=security; with harm keyword=ai-harm; 'resource' substring=security
+CLAIM R40-sample corpus wrong 12/30 = 40% (Wilson95 25-58%) on no-cve rows (N=8553) -> est 3421 rows (range 2103-4933); share of all standing 21.4% seed=20261130:R40
+CLAIM R41 (a) non-CVSS rows 9155, severity Medium 4002; by class [('aiaaic', 1359), ('oecd', 1155), ('aiid', 541), ('cve', 524)]
+CLAIM R41 (c) CVSS rows 6885; outside v3 band 323 (above 210); after allowing v2 band on v2-vector rows 323; multi-source among out-of-band 184
+CLAIM R41 (c2) single-source out-of-band rows 139 -> max-on-merge cannot explain these; the label already disagrees with the score at ingest (ingest_cve_nvd_expanded.py:481 takes the source's baseSeverity label, :823 GHSA's own label)
+CLAIM R41 (d) standing Critical 2717, without CVSS 1703
+CLAIM R41-fire _normalise_severity {'None': 'Medium', "''": 'Medium', "'bogus'": 'Medium', "'medium'": 'Medium', "'Low'": 'Low'}; merge_into(Low<-High)=High; merge_into(real Low <- missing normalised at :1020)=Medium (normalize_entry runs before merge, so a missing value outranks a real Low)
+CLAIM R42 pinned YAML case studies=77 (gold technique links 705); corpus rows carrying a case-study id=54 covering 57; missing 20 (AML.CS0057..AML.CS0076)
+CLAIM R42 repo exact-ID all rows {'tp': 68, 'fp': 219, 'fn': 384, 'P': 0.237, 'R': 0.15, 'F1': 0.184}
+CLAIM R42 repo exact-ID single-CS rows only (n=52) {'tp': 58, 'fp': 199, 'fn': 363, 'P': 0.226, 'R': 0.138, 'F1': 0.171}
+CLAIM R42 naive top3 ['AML.T0065', 'AML.T0015', 'AML.T0051.001'] {'tp': 50, 'fp': 112, 'fn': 402, 'P': 0.309, 'R': 0.111, 'F1': 0.163}; untuned constant ['AML.T0051'] {'tp': 1, 'fp': 53, 'fn': 451, 'P': 0.019, 'R': 0.002, 'F1': 0.004}
+CLAIM R42 rows carrying >=1 technique MITRE does not list: 51/54; extra technique codes 219
+CLAIM R42-fire perfect prediction control {'tp': 452, 'fp': 0, 'fn': 0, 'P': 1.0, 'R': 1.0, 'F1': 1.0} ; empty prediction {'tp': 0, 'fp': 0, 'fn': 452, 'P': 0.0, 'R': 0.0, 'F1': 0.0}
+CLAIM R42 extra tactic codes (row tactics not among the case studies' employs tactics) 97
+CLAIM HEADLINE mitre_atlas any-wrong 21/21 = 100% (Wilson95 85-100%) (SRS of standing rows) seed=20261130:HEADLINE
+CLAIM HEADLINE owasp_asi any-wrong 20/20 = 100% (Wilson95 84-100%) (SRS of standing rows) seed=20261130:HEADLINE
+CLAIM HEADLINE mitre_atlas any-wrong if AML.T0010 were accepted (RU-03 b): 12/21 = 57% (Wilson95 37-76%)
+CLAIM R46 standing other 4554/15999 = 28.5%; of them corpus=security 4239; all rows 4560/16040
+CLAIM R46-fire claim would hold if share were within 31-41%; observed 28.5%; 'harm incidents' would need corpus=ai-harm, observed ai-harm 315
+CLAIM R48 source_count == len(source_ids) on 16040/16040; rows with count>=2: 1340, all ids from one family: 719; families [('CVE', 547), ('AIAAIC', 82), ('AIID', 31), ('GHSA', 31)]
+CLAIM R48-fire multi-family rows with count>=2 = 621 (not flagged); flagged+unflagged = 1340 == 1340
+CLAIM R65 ShadowLeak table vs stored INC-03210: owasp_llm doc LLM01,LLM02,LLM03 vs stored ['LLM01']; 'used heavily' list ['AML.T0010', 'AML.T0018', 'AML.T0020', 'AML.T0024', 'AML.T0048', 'AML.T0051', 'AML.T0053', 'AML.T0054', 'AML.T0066', 'AML.T0070', 'AML.T0085'] with standing use [('AML.T0010', 8685), ('AML.T0018', 100), ('AML.T0020', 198), ('AML.T0024', 364), ('AML.T0048', 4746), ('AML.T0051', 785), ('AML.T0053', 1400), ('AML.T0054', 75), ('AML.T0066', 149), ('AML.T0070', 18), ('AML.T0085', 1816)]
+CLAIM R65 VERIS unmapped vectors in data: [('other', 4554), ('adversarial-input', 92), ('algorithmic-bias', 56), ('ransomware', 7)]; TAXONOMIES:255 names only algorithmic-bias, adversarial-input, other
+CLAIM R66 'non-fatal' titles 3: INC-05513=Critical[aiid], INC-07335=Critical[aiid], INC-02340=Critical[aiid]
+CLAIM R66 AIID rce rows whose title is a voice/kidnap/scam story 4: INC-04766 sev=Critical asi=['ASI05', 'ASI09', 'ASI10'], INC-02215 sev=Critical asi=['ASI05', 'ASI09', 'ASI10'], INC-04309 sev=Critical asi=['ASI05', 'ASI09', 'ASI10'], INC-17238 sev=Critical asi=['ASI05', 'ASI10']
+CLAIM R66 'election' titles 114; carry LLM07 107; vectors [('deepfake', 49), ('misinformation', 27), ('rce', 19), ('other', 11)]
+CLAIM R66-fire severity_for('tesla in non-fatal collision')=Critical; control ('tesla in minor collision')=Medium; ('chatbot missed deadline')=Critical; map_taxonomy('scammers demand ransom using cloned voice')={'owasp_llm': [], 'owasp_asi': ['ASI05', 'ASI10'], 'mitre_atlas': ['AML.T0048'], 'attack_vector': 'rce'}; ('election officials adopt ai translation') llm=['LLM07']; ('upgd firmware')av=adversarial-input
+CLAIM R67 cells in code: ASI_TO_ATLAS[ASI06]=['AML.T0066'] (:275); ASI_TO_ATLAS[ASI07]=['AML.T0053']; ASI_TO_NIST[ASI07]=['MAP-4.1'] (:287); LLM_TO_NIST[LLM07]=['MEASURE-2.8'] (:281); _VECTOR_TO_OWASP_LLM[memory-poisoning]=['LLM05'] (:300); deepfake=['LLM07']
+CLAIM R67 rows: ASI06 141, ASI07 26, LLM07 2571 (carry MEASURE-2.8 2571), attack_vector memory-poisoning 7
+CLAIM R67-fire ASI06 rows carrying T0066 141/141, carrying T0080* 0
+CLAIM R68 attack_vector=other rows 4560/16040; by class [('cve', 1319), ('oecd', 1280), ('aiid', 928), ('aiaaic', 871), ('hack', 61)]
+CLAIM R68-sample MISS (existing value applies) 5/20 = 25% (Wilson95 11-47%) of 'other' rows -> est 1140 rows; seed=20261130:R68
+CLAIM R69 rows with an HIAI- id 186 (HIAI-only 186); severity {'Medium': 186}; no OWASP/ASI/ATLAS code 147; attack_vector other 61; vectors [('other', 61), ('malware', 56), ('deepfake', 29), ('phishing', 24), ('ransomware', 6), ('agent-hijack', 5)]
+CLAIM R69 HIAI data-exfiltration rows 2: labels [((('LLM02',), ('AML.T0085.002',)), 2)]
+CLAIM R69-fire seed+fill for a codeless data-exfiltration row -> llm=['LLM02'] atlas=['AML.T0085.002']; control (vector=other) -> (None, [])
+CLAIM N1 CVE rows with trigger term 987, of which ASI03 986; CVE rows with ASI03 1668: trigger present 986, vector auth-bypass 578, neither 336
+CLAIM N2 CVE rows with trigger term 54, of which LLM05 54 / T0020 54; CVE rows with LLM05 72: trigger present 54; vector model-poisoning/backdoor among them 2
+CLAIM N-fire f('Verifiable Secret Sharing library crashes', dos)=(['LLM04'], ['ASI03', 'ASI04'], []); f('XSS in dataset viewer page', xss)=(['LLM04', 'LLM05', 'LLM10'], ['ASI04', 'ASI05'], ['AML.T0020']); control f('XSS in viewer page', xss)=(['LLM04', 'LLM10'], ['ASI04', 'ASI05'], [])
+CLAIM N1 sampling population (trigger & ASI03 & vector != auth-bypass) = 754; N2 population (trigger & LLM05) = 54
+CLAIM N1-sample ASI03 wrong 12/15 = 80% (Wilson95 55-93%) seed=20261130:N1
+CLAIM N2-sample LLM05+T0020 wrong 12/15 = 80% (Wilson95 55-93%) seed=20261130:N2
+CLAIM N3 aiid: Critical rows whose title has a scale word and no death/injury/ransom term = 7
+CLAIM N3 oecd: Critical rows whose title has a scale word and no death/injury/ransom term = 7
+CLAIM N3-fire severity_for('chatbot gives wrong answers to millions of users')=Critical; control ('chatbot gives wrong answers to many users')=Medium
+CLAIM N3-census Critical wrong (rubric) 10/14 = 71% (Wilson95 45-88%) -- full census of the title-hit set, not a sample
+CLAIM SELFCHECK max |V4 wilson - scripts/wilson_ci.wilson| over [(20, 20), (18, 20), (15, 19), (12, 30), (5, 20), (0, 12), (47, 56)] = 0.00e+00
+CLAIM SELFCHECK judgement-id guard fires on a mismatched judgement file (as intended)

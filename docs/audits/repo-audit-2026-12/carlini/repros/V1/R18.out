@@ -1,0 +1,8 @@
+[info] normalised lengths 80/80; keys equal=True
+CLAIM R18 T1 title-prefix (no CVE): 2->1 rows; control (differ <80 chars): 2->2
+CLAIM R18 T2 same pair with disjoint CVEs: 2->2 rows (cve_disjoint guard)
+CLAIM R18 T3 shared unregistered digest URL, distinct titles, no CVE, two families: 2->1; control (registered aggregate URL): 2->2
+CLAIM R18 corpus: rows=16040 titles whose normalised form exceeds 80 chars (key is a prefix)=5428 (33.8%) [raw title >80 chars=5556]; title_key groups >1 row=85; groups that collide ONLY because of the 80-char cut=10; of those with >=2 no-CVE members=0
+   e.g. ['INC-01185', 'INC-03891', 'INC-12467'] cves=[7, 1, 1]
+   e.g. ['INC-04052', 'INC-16159'] cves=[3, 1]
+   e.g. ['INC-15891', 'INC-16152', 'INC-16153', 'INC-16154', 'INC-16155', 'INC-16156', 'INC-16157', 'INC-16158', 'INC-16160', 'INC-16161', 'INC-16162', 'INC-16163', 'INC-16164', 'INC-16165'] cves=[1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]

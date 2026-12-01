@@ -1,0 +1,4 @@
+pages deploys that succeeded on a sha whose validate failed (first 5): [(45740733985, '9019539d', '2026-11-26'), (45738777561, 'd9527f00', '2026-11-26'), (45738753579, '33802ddd', '2026-11-26'), (45623512970, '8b6df9a9', '2026-11-25'), (38380132616, '7e735caf', '2026-10-13')]
+CLAIM R30 pages_gated_on_validate=False test_steps_in_build=[] pages_push_runs=200 successful_deploys_on_red_validate_sha=8
+--- fire-proof (--fire)
+FIRE workflow_run-gated pages -> True

@@ -1,0 +1,3 @@
+CLAIM N02 bundle bad_cve_refs=2173 incident_sdos_affected=2173
+CLAIM N02 data standing_rows_with_reference_type_cve=2173
+CLAIM N02 validator INC-03889 published cve_oneof_errors=1 corrected cve_oneof_errors=0

@@ -1,0 +1,64 @@
+CLAIM H4-L1-census ingest/cve_nvd_expanded.json rows=9263 with_ghsa_id=5950; cvss_score==0: 1432 (of which ghsa_id set: 1432); score==0 AND a vector: 13, all C:N/I:N/A:N: 13; all-None-impact vectors overall: 15 (13 GHSA path)
+  control: GHSA-path rows with score>0: 4518, of which all-None-impact vector: 0
+CLAIM H4-L1-shipped rows with an all-None-impact vector: 13; with a cvss_score: 0; shipped severities ['High', 'Low', 'Medium']
+POP  INC-13700 GHSA-rp72-5v5q-2446 ghsa=GHSA-rp72-5v5q-2446 ingest(score=0.0 sev=Low vec=CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:N) shipped(sev=Low score=None vec=CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:N vec_base=0.0)
+      GHSA record: found=True severity[]=['CVSS_V3 CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:N'] database_specific.severity=LOW
+      cvelistV5: found=False metrics=[]
+      -> true=Low shipped=Low : right
+POP  INC-13706 CVE-2026-48813 ghsa=GHSA-4c3c-r6p8-c863 ingest(score=0.0 sev=Low vec=CVSS:3.1/AV:L/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:N) shipped(sev=Low score=None vec=CVSS:3.1/AV:L/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:N vec_base=0.0)
+      GHSA record: found=True severity[]=['CVSS_V4 CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:N/VI:H/VA:N/SC:N/SI:N/SA:N'] database_specific.severity=HIGH
+      cvelistV5: found=True metrics=['cna/cvssV4_0 8.7 HIGH CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:N/VI:H/VA:N/SC:N/SI:N/SA:N']
+      -> true=High shipped=Low : under
+POP  INC-08485 GHSA-jgg6-4rpr-wfh7 ghsa=GHSA-jgg6-4rpr-wfh7 ingest(score=0.0 sev=Low vec=CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:N/I:N/A:N) shipped(sev=Low score=None vec=CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:N/I:N/A:N vec_base=0.0)
+      GHSA record: found=True severity[]=['CVSS_V3 CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:N/I:N/A:N'] database_specific.severity=LOW
+      cvelistV5: found=False metrics=[]
+      -> true=Low shipped=Low : right
+POP  INC-08854 CVE-2026-32178 ghsa=GHSA-vmwf-m9c5-3jvc ingest(score=0.0 sev=Low vec=CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:N) shipped(sev=Low score=None vec=CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:N vec_base=0.0)
+      GHSA record: found=True severity[]=['CVSS_V3 CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:N'] database_specific.severity=LOW
+      cvelistV5: found=True metrics=['cna/cvssV3_1 7.5 HIGH CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N/E:U/RL:O/RC:C', 'adp:redhat-SADP/cvssV3_1 7.5 HIGH CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N']
+      -> true=High shipped=Low : under
+POP  INC-08880 GHSA-3jp4-mhh4-gcgr ghsa=GHSA-3jp4-mhh4-gcgr ingest(score=0.0 sev=Low vec=CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:N/I:N/A:N) shipped(sev=Low score=2.0 vec=CVSS:3.1/AV:N/AC:H/PR:H/UI:R/S:U/C:L/I:N/A:N vec_base=2.0)
+      GHSA record: found=True severity[]=['CVSS_V3 CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:N/I:N/A:N'] database_specific.severity=LOW
+      cvelistV5: found=False metrics=[]
+      -> true=Low shipped=Low : right
+POP  INC-09203 GHSA-q926-c743-49qj ghsa=GHSA-q926-c743-49qj ingest(score=0.0 sev=Low vec=CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:N) shipped(sev=Low score=None vec=CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:N vec_base=0.0)
+      GHSA record: found=True severity[]=['CVSS_V3 CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:N'] database_specific.severity=LOW
+      cvelistV5: found=False metrics=[]
+      -> true=Low shipped=Low : right
+POP  INC-09366 CVE-2026-24005 ghsa=GHSA-9fj4-3849-rv9g ingest(score=0.0 sev=Low vec=CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:N/I:N/A:N) shipped(sev=Low score=None vec=CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:N/I:N/A:N vec_base=0.0)
+      GHSA record: found=True severity[]=['CVSS_V3 CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:N/I:N/A:N'] database_specific.severity=LOW
+      cvelistV5: found=True metrics=['cna/cvssV3_1 0 NONE CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:N/I:N/A:N']
+      -> true=None shipped=Low : over
+POP  INC-10467 CVE-2025-47280 ghsa=GHSA-2qrj-g9hq-chph ingest(score=0.0 sev=Low vec=CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:N/I:N/A:N) shipped(sev=Low score=None vec=CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:N/I:N/A:N vec_base=0.0)
+      GHSA record: found=True severity[]=['CVSS_V3 CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:N/I:N/A:N', 'CVSS_V4 CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:P/VC:N/VI:N/VA:N/SC:L/SI:H/SA:N/E:U'] database_specific.severity=LOW
+      cvelistV5: found=True metrics=['cna/cvssV4_0 2.3 LOW CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:P/VC:N/VI:N/VA:N/SC:L/SI:H/SA:N/E:U']
+      -> true=Low shipped=Low : right
+POP  INC-10748 CVE-2024-53261 ghsa=GHSA-rjjv-87mx-6x3h ingest(score=0.0 sev=Low vec=CVSS:3.1/AV:A/AC:L/PR:N/UI:R/S:C/C:N/I:N/A:N) shipped(sev=Low score=None vec=CVSS:3.1/AV:A/AC:L/PR:N/UI:R/S:C/C:N/I:N/A:N vec_base=0.0)
+      GHSA record: found=True severity[]=['CVSS_V3 CVSS:3.1/AV:A/AC:L/PR:N/UI:R/S:C/C:N/I:N/A:N'] database_specific.severity=LOW
+      cvelistV5: found=True metrics=['cna/cvssV4_0 2 LOW CVSS:4.0/AV:N/AC:H/AT:P/PR:L/UI:A/VC:L/VI:L/VA:N/SC:N/SI:N/SA:N']
+      -> true=Low shipped=Low : right
+POP  INC-10802 CVE-2024-48915 ghsa=GHSA-fmj7-7gfw-64pg ingest(score=0.0 sev=High vec=CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:N) shipped(sev=High score=None vec=CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:N vec_base=0.0)
+      GHSA record: found=True severity[]=['CVSS_V3 CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:N', 'CVSS_V4 CVSS:4.0/AV:N/AC:H/AT:N/PR:N/UI:P/VC:H/VI:H/VA:N/SC:N/SI:N/SA:N'] database_specific.severity=HIGH
+      cvelistV5: found=True metrics=['cna/cvssV4_0 8.7 HIGH CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:N/VI:H/VA:N/SC:N/SI:N/SA:N']
+      -> true=High shipped=High : right
+POP  INC-10803 CVE-2024-47876 ghsa=GHSA-cx95-q6gx-w4qp ingest(score=0.0 sev=High vec=CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:N) shipped(sev=High score=None vec=CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:N vec_base=0.0)
+      GHSA record: found=True severity[]=['CVSS_V3 CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:N', 'CVSS_V4 CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:N/VI:H/VA:N/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X'] database_specific.severity=HIGH
+      cvelistV5: found=True metrics=['cna/cvssV4_0 8.7 HIGH CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:N/VI:H/VA:N/SC:N/SI:N/SA:N']
+      -> true=High shipped=High : right
+POP  INC-11317 CVE-2023-48227 ghsa=GHSA-335x-5wcm-8jv2 ingest(score=0.0 sev=Low vec=CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:N/I:N/A:N) shipped(sev=Low score=None vec=CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:N/I:N/A:N vec_base=0.0)
+      GHSA record: found=True severity[]=['CVSS_V3 CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:N/I:N/A:N'] database_specific.severity=LOW
+      cvelistV5: found=True metrics=['cna/cvssV3_1 4.3 MEDIUM CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:N/I:L/A:N']
+      -> true=Medium shipped=Low : under
+POP  INC-11318 CVE-2023-38694 ghsa=GHSA-xxc6-35r7-796w ingest(score=0.0 sev=Low vec=CVSS:3.1/AV:N/AC:L/PR:H/UI:R/S:U/C:N/I:N/A:N) shipped(sev=Low score=None vec=CVSS:3.1/AV:N/AC:L/PR:H/UI:R/S:U/C:N/I:N/A:N vec_base=0.0)
+      GHSA record: found=True severity[]=['CVSS_V3 CVSS:3.1/AV:N/AC:L/PR:H/UI:R/S:U/C:N/I:N/A:N'] database_specific.severity=LOW
+      cvelistV5: found=True metrics=['cna/cvssV3_1 3.5 LOW CVSS:3.1/AV:N/AC:L/PR:H/UI:R/S:U/C:L/I:L/A:N']
+      -> true=Low shipped=Low : right
+CTRL INC-13461 CVE-2026-55611 ghsa=None ingest(score=None sev=None vec=CVSS:3.1/AV:N/AC:L/PR:H/UI:N/S:U/C:N/I:N/A:N) shipped(sev=Medium score=None vec=CVSS:3.1/AV:N/AC:L/PR:H/UI:N/S:U/C:N/I:N/A:N vec_base=0.0)
+      GHSA record: found=False severity[]=[] database_specific.severity=None
+      cvelistV5: found=True metrics=['cna/cvssV3_1 0 NONE CVSS:3.1/AV:N/AC:L/PR:H/UI:N/S:U/C:N/I:N/A:N']
+      -> true=None shipped=Medium : over
+CTRL - CVE-2026-27167 ghsa=None ingest(score=None sev=None vec=CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:N) shipped(sev=None score=None vec=None vec_base=None)
+      GHSA record: found=False severity[]=[] database_specific.severity=None
+      cvelistV5: found=True metrics=['cna/cvssV3_1 0 NONE CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:N']
+      -> true=None shipped=None : unknown
+CLAIM H4-L1-upstream population=13 GHSA-path placeholder rows: shipped severity right=9 under=3 over=1 unknown=0; GETs this run=24

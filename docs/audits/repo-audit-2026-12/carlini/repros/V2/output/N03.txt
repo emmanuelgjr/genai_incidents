@@ -1,0 +1,8 @@
+CLAIM N03 selftest misp_match=True
+CLAIM N03 owasp_llm rows=14089 stix=14089 misp=14089 hf=14089 stix_identity_pins=True misp_event_pins=True
+CLAIM N03 owasp_asi rows=13589 stix=13589 misp=13589 hf=13589 stix_identity_pins=True misp_event_pins=True
+CLAIM N03 mitre_atlas rows=14428 stix=14428 misp=14428 hf=14428 stix_identity_pins=True misp_event_pins=True
+CLAIM N03 nist_ai_rmf rows=14616 stix=14616 misp=0 hf=14616 stix_identity_pins=True misp_event_pins=True
+CLAIM N03 owasp_dsgai rows=69 stix=0 misp=0 hf=69 stix_identity_pins=True misp_event_pins=True
+CLAIM N03 maestro_layers rows=85 stix=0 misp=0 hf=85 stix_identity_pins=True misp_event_pins=True
+CLAIM N03 capec_ids rows=6787 stix=0 misp=0 hf=6787 stix_identity_pins=True misp_event_pins=False

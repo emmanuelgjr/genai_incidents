@@ -1,0 +1,8 @@
+no concurrency & no full timeouts: ['a11y.yml', 'huggingface.yml', 'publish.yml', 'refresh-pr-closed-tripwire.yml', 'release-assets.yml', 'validate.yml']
+a11y consumes but does not filter on: ['scripts/verify_data_integrity.py'] | in pages filter not a11y: ['.github/workflows/pages.yml', 'LICENSE-DATA', 'LICENSES/**', 'NOTICE-DATA', 'data/incidents.json', 'data/stats.json', 'scripts/export_misp.py', 'scripts/export_stix.py', 'scripts/export_taxii.py']
+inline ${{ }} in run: ['auto-refresh.yml:finalize:Persist source health counters to refresh-state branch: ${{ github.token }}, ${{ github.repository }}', 'auto-refresh.yml:finalize:Persist OECD skip-probe state to refresh-state branch: ${{ github.token }}, ${{ github.repository }}', 'refresh-pr-closed-tripwire.yml:notify:Comment on the closed-unmerged PR: ${{ github.event.pull_request.number }}, ${{ github.repository }}']
+auto-refresh 39111557156 @ 3488160f jobs run: [('cve-sweep', 'success'), ('refresh', 'cancelled')] | jobs defined in the workflow at that sha: ['cve-sweep', 'refresh']
+auto-refresh 40178341113 @ 3488160f jobs run: [('cve-sweep', 'success'), ('refresh', 'cancelled')] | jobs defined in the workflow at that sha: ['cve-sweep', 'refresh']
+CLAIM R77 workflows_without_concurrency_or_timeouts=6 a11y_consumed_not_filtered=['scripts/verify_data_integrity.py'] inline_expr_in_run=3 classifier_versions_untested=['3.10', '3.11'] tested=['3.12', '3.13'] requires_python=>=3.10
+--- fire-proof (--fire)
+FIRE conc added -> [] | a11y filter completed -> []

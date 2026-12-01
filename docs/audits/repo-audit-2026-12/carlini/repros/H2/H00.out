@@ -1,0 +1,7 @@
+CLAIM H00 'H01 schema format not enforced': base_hits=0 [] round2_hits=0 []
+CLAIM H00 'H01 added/updated no pattern': base_hits=0 [] round2_hits=0 []
+CLAIM H00 'H09 slim per-entity fidelity': base_hits=0 [] round2_hits=0 []
+CLAIM H00 'H09 wheel copy wrong values': base_hits=0 [] round2_hits=0 []
+CLAIM H00 'H10 mitre-atlas namespace': base_hits=2 [('05-vacuous-checks.md', 154), ('V1-round1.md', 30)] round2_hits=0 []
+CLAIM H00 'H05 mojibake': base_hits=2 [('V2-round1.md', 50), ('V6-round1.md', 53)] round2_hits=5 [('H1-round2.md', 22), ('H1-round2.md', 104), ('H1-round2.md', 106), ('H1-round2.md', 107), ('H1-round2.md', 112)]
+CLAIM H00 'FIRE': base_hits=7 [('09-ingest.md', 28), ('JUDGE-round1.md', 70), ('JUDGE-round1.md', 84), ('V1-round1.md', 52), ('V2-round1.md', 50), ('V6-round1.md', 27), ('V6-round1.md', 53)] round2_hits=4 [('H1-round2.md', 21), ('H1-round2.md', 104), ('H1-round2.md', 111), ('H1-round2.md', 112)]

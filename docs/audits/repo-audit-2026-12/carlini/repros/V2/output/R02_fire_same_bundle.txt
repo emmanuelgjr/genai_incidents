@@ -1,0 +1,7 @@
+CLAIM R02 removed_by_type {}
+CLAIM R02 incident_ids_removed_from_published_bundle 0 []
+CLAIM R02 revoked_tombstones_in_v214 0
+CLAIM R02 data_route_standing_at_v213_not_at_head 12 statuses={'unverified': 12}
+CLAIM R02 bundle_set_equals_data_set False
+CLAIM R02 attack_patterns_removed 0 [] added []
+CLAIM R02 v213_incident_sdos_referencing_removed_technique 0

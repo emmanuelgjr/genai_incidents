@@ -1,0 +1,10 @@
+CLAIM R43 published all query=16040 standing_from_release_asset=15999 over=41
+CLAIM R43 published year=2026 query=7690 standing_from_release_asset=7684 over=6
+CLAIM R43 published has_cve=True query=7475 standing_from_release_asset=7446 over=29
+CLAIM R43 published severity=Critical query=2726 standing_from_release_asset=2717 over=9
+CLAIM R43 published load_incidents=15999 manifest_incident_count=15999
+CLAIM R43 control all query=15999 standing_from_release_asset=15999 over=0
+CLAIM R43 control year=2026 query=7684 standing_from_release_asset=7684 over=0
+CLAIM R43 control has_cve=True query=7446 standing_from_release_asset=7446 over=0
+CLAIM R43 control severity=Critical query=2717 standing_from_release_asset=2717 over=0
+CLAIM R43 control load_incidents=15999 manifest_incident_count=15999

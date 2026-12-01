@@ -1,0 +1,13 @@
+  TRUE  aiaaic-curated         SOURCE_LICENSES:[53]: stated 95; observed 95
+  FALSE aiaaic-sheet-rows      SOURCE_LICENSES:[53]: stated '1,504-row ingest/aiaaic_sheet_incidents.json'; observed 1509
+  TRUE  research-rows          SOURCE_LICENSES:[184]: stated 135; observed 135
+  TRUE  vtr-rows               SOURCE_LICENSES:[213]: stated 82; observed 82
+  TRUE  airi-rows              NOTICE-DATA:[399]: stated 1457; observed 1457
+  TRUE  aiid-curated           NOTICE-DATA:[398]: stated '63 (AIID-id rows)'; observed 63 AIID-id rows (+48 EXT- rows in the same file)
+  TRUE  aiid-always-template   SOURCE_LICENSES:[97]: stated 'persisted description always templated'; observed 0 non-template of 1735
+  TRUE  nvd-title-177          NOTICE-DATA:[105]: stated "177 + '...' when > 180"; observed [(571, 'if len(first) > 180:'), (572, 'first = first[:177] + "..."')]
+  TRUE  ghsa-1500              NOTICE-DATA:[126]: stated 1500; observed [(881, '"description": description[:1500],'), (1111, '"description": description[:1500],')]
+  TRUE  hiai-3s                SOURCE_LICENSES:[245]: stated '3 s'; observed [(238, 'body, _ = fetch_once(LEDGER_URL, timeout=120, min_interval=3.0)')]
+  FALSE oecd-lines             SOURCE_LICENSES:[146]: stated 'classify_corpus_signal() at scripts/ingest_oecd_aim.py lines 188-209'; observed defined at :807-828; lines 188-209 hold: '' .. '#'
+CLAIM H3-D1 11 sentences recomputed, 2 false at HEAD: aiaaic-sheet-rows @ SOURCE_LICENSES:[53]; oecd-lines @ SOURCE_LICENSES:[146]
+CLAIM H3-D1-fire control: stating 82 for research_incidents.json would be FALSE; stating 1,509 for the sheet would be TRUE

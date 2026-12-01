@@ -1,0 +1,3 @@
+CLAIM N01 selftest bad={'U+FFFD': 1, 'non_ascii': 1, 'whitespace': 1, 'not_rfc3986': 2} good={'U+FFFD': 0, 'non_ascii': 0, 'whitespace': 0, 'not_rfc3986': 0}
+CLAIM N01 bundle_urls=86803 {'U+FFFD': 0, 'non_ascii': 173, 'whitespace': 3, 'not_rfc3986': 175} incident_sdos_affected=116
+CLAIM N01 data_standing_ref_urls=77617 {'U+FFFD': 0, 'non_ascii': 173, 'whitespace': 3, 'not_rfc3986': 175} rows_with_U+FFFD=0 first=[]

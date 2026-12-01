@@ -1,0 +1,5 @@
+CLAIM H4-L1b-control HEAD vector-without-score rows=84; unpatched scratch rebuild gives 84 (same set: True)
+CLAIM H4-L1b-route1 A vector copy has score 0.0 (dropped as falsy): 12; B vector copy has score>0 but is not the merge target (merge_into takes vector, not score): 71; C vector copy carries NO score (source path never parses one): 1
+  route1 C-class source files of the vector copy: {'cve_nvd_expanded.json': 1}
+CLAIM H4-L1b-route2-falsy rc=0: of 84 rows, 44 gain a cvss_score (44 of them 0.0), 40 still vector-only; gained rows by route-1 class {'B': 32, 'A': 12}; corpus vector-without-score after patch = 40
+CLAIM H4-L1b-route2-merge rc=0: of 84 rows, 71 gain a cvss_score (0 of them 0.0), 13 still vector-only; gained rows by route-1 class {'B': 71}; corpus vector-without-score after patch = 13

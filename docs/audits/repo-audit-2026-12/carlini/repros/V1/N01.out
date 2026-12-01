@@ -1,0 +1,2 @@
+CLAIM N01 keyless-A: build1 rc=0 A=INC-17590; build2 rc=0; build3 rc=0 B=INC-17590; A still live=False; INC-17590 now titled 'V1 probe incident B: image model generates un'; tombstone for INC-17590=0; validate rc=0; retention warning=['[retention] WARNING: 1 eligible prior(s) had no source_id/cve_id and could not be retained']
+CLAIM N01 control-keyed-A: build1 rc=0 A=INC-17590; build2 rc=0; build3 rc=0 B=INC-17591; A still live=True (retained); INC-17590 now titled 'V1 probe incident A: chatbot leaks support ti'; tombstone for INC-17590=0; validate rc=0; retention warning=[]
