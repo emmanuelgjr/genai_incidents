@@ -317,6 +317,24 @@ The gate then re-runs only the Verification blocks plus string checks.
   - V6 ingest/residue: R16, 26, 28, 70, 78, 79, 83-85.
   Each also hunts for new findings under the same rule. Agents write only to `carlini/`, and the foreman commits.
 - **The fix waves stay paused**, pending the RU-01..20 rulings, which now get a verified register.
+- **Round 1 judged (`11724969` on `audit/carlini-2026-12`, pushed).** All 85 register items had a verifier and then a fresh red-reviewer judge. The judges refuted **0** of the 85. **The PARTIAL corrections that matter:**
+  - **R01:** at least 92 copied tracker rows, not "1 up to 108". The upstream is CC BY-SA 4.0 by file-hash identity.
+  - **R04:** 15,993 of 15,999 SDOs are invalid. 2,289 are still invalid after the empty lists are stripped. The N02 fix must parse the CVE id from the URL.
+  - **R15:** the headline is refuted. A renamed column loses 0 rows, but labels change silently on 121 to 182 rows.
+  - **R17:** 77 rows, not 12, and a published id gets merged.
+  - **R06:** check (a) must cover every tag (886 unresolvable ids).
+  - **R21:** the allowlist needs 2 entries, including an `exec` in `scripts/readme_assets/tax.py`.
+  - **R30:** 17 Pages deploys on red SHAs.
+  - **R79d:** raised to P1. A 1-row KEV feed drops 18 of 19 flags.
+- **Judge-confirmed new findings, round 1:**
+  - J1 N02, P1 candidate: an empty title key merges a non-Latin row into published INC-17567;
+  - J4 N1 and N2: CVE substring rules;
+  - J2 N01 and N03: invalid URIs; pinned taxonomies with no codes;
+  - J5 N01, N03 and N04: curated rows copied from the tracker; unlabelled fixtures; a dangling blob still served by SHA;
+  - J3 N04 and N05: pin test bypasses; the XSS backstop matches on tag name only.
+  Several others were folded into existing items or downgraded.
+- **Foreman error recorded:** the V5 brief named export.arxiv.org, which is robots-Disallowed per SOURCE_LICENSES:602. That produced 3 calls and no committed text.
+- **Round 2 dispatched** as variant hunters H1 (build/ingest), H2 (exports/CI) and H3 (labels/licence).
 
 ## 🧭 2026-11-30: USER GOAL (part 2) + /plan: hard repo audit, first-pass accuracy, measured labels
 
