@@ -1,0 +1,97 @@
+{
+  "$comment": "WS2-T1 / invariant 8 baseline. Written only by `python scripts/benchmark_atlas.py --write-baseline`; a change to this file is a reviewed re-baseline, never a fix for a red gate.",
+  "atlas_version": "2026.10",
+  "measured": "2026-12-01",
+  "tolerance_points": 2.0,
+  "case_studies": [
+    "AML.CS0000",
+    "AML.CS0001",
+    "AML.CS0002",
+    "AML.CS0003",
+    "AML.CS0004",
+    "AML.CS0005",
+    "AML.CS0006",
+    "AML.CS0007",
+    "AML.CS0008",
+    "AML.CS0009",
+    "AML.CS0010",
+    "AML.CS0011",
+    "AML.CS0012",
+    "AML.CS0013",
+    "AML.CS0014",
+    "AML.CS0015",
+    "AML.CS0016",
+    "AML.CS0017",
+    "AML.CS0018",
+    "AML.CS0019",
+    "AML.CS0020",
+    "AML.CS0021",
+    "AML.CS0022",
+    "AML.CS0023",
+    "AML.CS0024",
+    "AML.CS0025",
+    "AML.CS0026",
+    "AML.CS0027",
+    "AML.CS0028",
+    "AML.CS0029",
+    "AML.CS0030",
+    "AML.CS0031",
+    "AML.CS0032",
+    "AML.CS0033",
+    "AML.CS0034",
+    "AML.CS0035",
+    "AML.CS0036",
+    "AML.CS0037",
+    "AML.CS0038",
+    "AML.CS0039",
+    "AML.CS0040",
+    "AML.CS0041",
+    "AML.CS0042",
+    "AML.CS0043",
+    "AML.CS0044",
+    "AML.CS0045",
+    "AML.CS0046",
+    "AML.CS0047",
+    "AML.CS0048",
+    "AML.CS0049",
+    "AML.CS0050",
+    "AML.CS0051",
+    "AML.CS0052",
+    "AML.CS0053",
+    "AML.CS0054",
+    "AML.CS0055",
+    "AML.CS0056"
+  ],
+  "gated": {
+    "merge_text": {
+      "exact": {
+        "micro_f1": 0.0281,
+        "macro_f1": 0.0081
+      },
+      "parent": {
+        "micro_f1": 0.113,
+        "macro_f1": 0.0247
+      }
+    },
+    "merge_owasp": {
+      "exact": {
+        "micro_f1": 0.0831,
+        "macro_f1": 0.0185
+      },
+      "parent": {
+        "micro_f1": 0.1969,
+        "macro_f1": 0.0433
+      }
+    },
+    "legacy_owasp": {
+      "exact": {
+        "micro_f1": 0.1427,
+        "macro_f1": 0.0413
+      },
+      "parent": {
+        "micro_f1": 0.2216,
+        "macro_f1": 0.0685
+      }
+    }
+  }
+}

@@ -1,4 +1,4 @@
-.PHONY: integrity verify-integrity package-manifest release-assets build validate lint-atlas atlas-fetch atlas-pin render merge install clean test stix taxii misp huggingface ingest-cve ingest-kev ingest-cve-rejections ingest-airi ingest-aiaaic ingest-aiid ingest-oecd-aim ingest-redteam ingest-avid ingest-hackingincidents ingest-cvelistv5 ingest-arxiv ingest-all render-docs-stats check-stats-drift docs-data verify-docs-data check-dead-filters a11y
+.PHONY: benchmark-atlas integrity verify-integrity package-manifest release-assets build validate lint-atlas atlas-fetch atlas-pin render merge install clean test stix taxii misp huggingface ingest-cve ingest-kev ingest-cve-rejections ingest-airi ingest-aiaaic ingest-aiid ingest-oecd-aim ingest-redteam ingest-avid ingest-hackingincidents ingest-cvelistv5 ingest-arxiv ingest-all render-docs-stats check-stats-drift docs-data verify-docs-data check-dead-filters a11y
 
 install:
 	pip install -r requirements.txt
@@ -35,6 +35,12 @@ validate:
 # snapshot under ingest/atlas/. Offline; part of `make build`.
 lint-atlas:
 	python scripts/lint_atlas_ids.py
+
+# WS2-T1 / invariant 8: ATLAS ground-truth benchmark. Regenerates the block in
+# docs/LABEL_QUALITY.md, then runs the CI gate (2-point F1 regression + doc drift).
+benchmark-atlas:
+	python scripts/benchmark_atlas.py --write-docs
+	python scripts/benchmark_atlas.py --check
 
 # NETWORK (not part of `make build`): pull the latest ATLAS release through
 # ingest/common.py into ingest/atlas/ (+ sha256 provenance), then re-derive the

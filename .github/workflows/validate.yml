@@ -100,6 +100,14 @@ jobs:
       - name: Lint ATLAS ids against the pinned release
         run: python scripts/lint_atlas_ids.py
 
+      # WS2-T1 / plan invariant 8: scores the merge heuristics against MITRE's own
+      # ATLAS case-study labels (pinned release under ingest/atlas/) and fails if
+      # any gated F1 is more than 2 points below docs/benchmark_atlas_baseline.json,
+      # or if docs/LABEL_QUALITY.md's generated block is stale. Offline; runs on
+      # the re-merged tree. Fire-proofs: tests/test_benchmark_atlas.py.
+      - name: ATLAS benchmark gate (invariant 8)
+        run: python scripts/benchmark_atlas.py --check
+
       - name: Re-render INCIDENTS.md + doc stats and ensure no drift
         run: |
           python scripts/render_markdown.py
