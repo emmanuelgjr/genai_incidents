@@ -1,0 +1,1 @@
+CLAIM H1-C-cwevec mappings/cwe_attack_vector.json shortened to 1 row; parse=0 merge=0 render=0 docs_stats=0 validate=0 lint_atlas=0; changed_rows=1084 ids_lost=0 ids_new=0 rows_with_attack_vector: 16040->16040 attack_vector=other: 4560->5616; fields[attack_vector 1084]; sample=['INC-00016', 'INC-00572', 'INC-00617', 'INC-00632'] new=[]

@@ -1,0 +1,1 @@
+CLAIM H1-C-rej ingest/cve_rejections.json shortened to 1 row; parse=0 merge=0 render=0 docs_stats=0 validate=0 lint_atlas=0; changed_rows=57 ids_lost=0 ids_new=0 rows_with_status: 63->12 retracted: 29->0; fields[status 51, status_reason 51, rejected_cve_ids 35, confidence 22]; sample=['INC-00035', 'INC-00601', 'INC-01291', 'INC-01560'] new=[]

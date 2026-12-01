@@ -1,0 +1,29 @@
+CLAIM H1-N files_searched=17
+CLAIM H1-N FIRE(R79d): hits=1
+   JUDGE-round1.md:68 | R79 | CONFIRMED; R79d P1 raise SUPPORTED, with a narrower trigger | Rerun a-g match. Different route on d: a real build in the scratch clone with a 1-row KEV 
+CLAIM H1-N H1-C/D cwe_attack_vector: hits=1
+   01-build-path.md:34 | B1 | high | `scripts/merge_and_dedupe.py:1939-1953` (`_load_curation_overrides`); also `:1975` (freshness registry), `:67-73` (issue88), `:101-109` (cwe_capec
+CLAIM H1-N H1-C attach.json short: hits=6
+   07-exports-api.md:13 1. **F1 HIGH.** `load_dataset("emmanuelgjr/genai-incidents")`, the Hugging Face card's own Quickstart, **fails** on the published v2.14.0 JSONL (`datasets` 5.2.
+   REGISTER.md:84 | **R40** | Corpus labels: the classifier falls through to `security`. | 02 L8; BRD D154 hold; BRD #118 A4 (flag new-row corpus); BRD gate-d161 / #118 (5 new ro
+   REGISTER.md:96 | **R52** | **The freshness registry is 140 days behind** and covers 3 sources, while README:219 says it gives "the status of every source this project actively
+   REGISTER.md:113 | **R69** | **D165: label rules for AI-as-weapon rows** (the hackingincidents.ai ingest) | BRD D164/D165 (not started); BRD gate-d161 A3 | 186 rows are all defa
+   REGISTER.md:116 | **R72** | **Known over-merge and dedupe residue on the board** | BRD gate-d161 A1 (residual dupes), A2 (INC-08177, INC-02320/02999/02680), INC-08183, INC-0324
+   V6-round1.md:26 | R78 | Provenance is incomplete and mostly not recomputable, and no output sha256 is recorded anywhere. | `R78_provenance_recomputable.py` | Method: every 64-h
+CLAIM H1-N H1-C/D cve_rejections short/absent: hits=0
+CLAIM H1-N H1-C/D capec well-formed/keydrift: hits=2
+   08-docs-truth.md:197 | 76 | DATASHEET:204-205 | `taxonomy_versions` covers ATLAS, OWASP LLM, ASI, DSGAI, CAPEC, VERIS, MAESTRO, NIST | T | stats.json `taxonomy_versions` keys (8; `c
+   JUDGE-round1.md:164 | N03 | PARTIAL | Raw-text route with no tag-prefix assumption: of the data code values, MISP has 0/32 NIST, 0/20 DSGAI and 0/414 CAPEC (the 3 raw hits are inci
+CLAIM H1-N H1-D envelope key drift: hits=0
+CLAIM H1-N H1-B mitigation order: hits=3
+   01-build-path.md:40 | B7 | medium | `:4198-4211` (`merge_into` field lists) | **Not-merged single-value fields silently drop the absorbed source's value.** Unioned: owasp/nist/atla
+   JUDGE-round1.md:72 | N2 | PARTIAL: mechanism real, recommend folding into R16 (not a standalone P1) | Read main(): it reads only OUT_FILE and today's log, with no feeder watermark
+   V1-round1.md:26 | R07 | `merge_into` drops `content_license` (also `cvss_score`, `description_*`); no guard notices. | `R17_R07_load_order.py` → `R17_R07.out` (unit + census); 
+CLAIM H1-N H1-B tag order: hits=3
+   01-build-path.md:13 Makefile order (`build.sh`, below). Evidence tags: **[R]** re-derived by me now
+   01-build-path.md:37 | B4 | high | `:3366` `sorted(INGEST.glob("*.json"))`, `dedupe_entries` first-seen-wins (`:2330-2405`), `merge_into` (`:4198`) | **Output depends on ingest file
+   01-build-path.md:40 | B7 | medium | `:4198-4211` (`merge_into` field lists) | **Not-merged single-value fields silently drop the absorbed source's value.** Unioned: owasp/nist/atla
+CLAIM H1-N H1-E mojibake: hits=2
+   V2-round1.md:50 | N01 | 175 reference URLs in the STIX bundle (116 incident SDOs) are not RFC 3986 URIs. 173 are raw non-ASCII IRIs (Cyrillic, Arabic and German paths) and 3 co
+   V6-round1.md:53 | B7 U+FFFD mojibake | FIXED | 0 U+FFFD in `owasp_llm_top10_2025.json`, `avid_owasp_incidents.json` and `data/incidents.json`. | R79e shows that the same counte
+CLAIM H1-N H1-E OpenVINO/INC-12565: hits=0

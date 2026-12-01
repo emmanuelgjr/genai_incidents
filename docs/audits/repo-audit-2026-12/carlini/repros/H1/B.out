@@ -1,0 +1,3 @@
+CLAIM H1-B1 parse_rc=0 legacy_rows_with_mitigations=114 shipped_cross_tab={('alphabetised', 'multi'): 40, ('author-order', 'multi'): 3, ('author-order', 'single'): 57, ('other-change', 'multi'): 6} examples=['INC-04027', 'INC-04208', 'INC-03967']
+CLAIM H1-B2 tags_cross_tab={('sorted', 'multi'): 1340, ('sorted', 'single'): 12946, ('unsorted', 'single'): 1754}
+CLAIM H1-B3 row=INC-04853 order_kept_by_normalize_entry=True tags_kept_by_normalize_entry=True order_kept_after_merge_with_empty_source=False tags_kept_after_merge=False
