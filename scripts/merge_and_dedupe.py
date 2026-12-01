@@ -39,29 +39,28 @@ except ImportError:  # pragma: no cover - script path fallback
     import input_guard
 
 
-def _load_committed_json(path, required: bool = True):
+def _load_committed_json(path, default=None, required: bool = False):
     """Parse a committed curation/mapping/snapshot input, FAIL CLOSED (R08).
 
     A corrupt or unreadable file raises SystemExit; it never degrades to ``{}``
     (a truncated curation_overrides.json used to regress 229 rows and a truncated
     cwe_capec.json 6,805, both with rc 0). ``required=True`` also refuses a missing
-    file; ``required=False`` returns None for a missing file only. A well-formed
+    file; otherwise a missing file returns ``default`` (a test's tmp tree has no
+    mappings; in the repo a deleted committed input is a shrink to zero and is
+    refused by scripts/input_guard.py with "(file missing)"). A well-formed
     but SHORT file is a different failure, caught by scripts/input_guard.py."""
     path = Path(path)
-    try:
-        suffix = " " + abort_sentence()
-    except NameError:  # called at import time, before abort_sentence is defined
-        suffix = ""
+    # abort_sentence() is defined further down; a call at import time has none to append.
     if not path.exists():
         if required:
             raise SystemExit(f"[FATAL] R08: committed input {path} is missing; refusing to build "
-                             "with an empty substitute." + suffix)
-        return None
+                             "with an empty substitute." + (" " + abort_sentence() if "abort_sentence" in globals() else ""))
+        return default
     try:
         return json.loads(path.read_text(encoding="utf-8"))
     except (ValueError, OSError) as exc:  # ValueError covers JSONDecodeError + UnicodeDecodeError
         raise SystemExit(f"[FATAL] R08: committed input {path} is unreadable "
-                         f"({type(exc).__name__}: {exc}); refusing to build on it." + suffix) from exc
+                         f"({type(exc).__name__}: {exc}); refusing to build on it." + (" " + abort_sentence() if "abort_sentence" in globals() else "")) from exc
 
 
 _AFFECTED_SPLIT = re.compile(r"[,\s]+")
@@ -98,9 +97,9 @@ _ISSUE88_PATH = Path(__file__).resolve().parents[1] / "data" / "issue88_remediat
 
 
 def _load_issue88() -> tuple[set[str], set[str]]:
-    m = _load_committed_json(_ISSUE88_PATH)
+    m = _load_committed_json(_ISSUE88_PATH, {})
     if not isinstance(m, dict):
-        raise SystemExit(f"[FATAL] R08: {_ISSUE88_PATH} is not a JSON object; refusing to build.")
+        raise SystemExit(f"[FATAL] R08: {_ISSUE88_PATH} is not a JSON object; refusing to build." + (" " + abort_sentence() if "abort_sentence" in globals() else ""))
     return (set(m.get("exclude") or {}),
             set(m.get("exclude_suppress_source_ids") or []))
 
@@ -134,7 +133,7 @@ def _load_cwe_capec() -> dict[str, list[str]]:
     """Authoritative CWE -> [CAPEC, ...] map (mappings/cwe_capec.json, built by
     scripts/build_cwe_capec.py from MITRE's CAPEC corpus). Reading the committed
     map keeps the build deterministic. Returns {} if absent."""
-    raw = _load_committed_json(_CWE_CAPEC_PATH)
+    raw = _load_committed_json(_CWE_CAPEC_PATH, {})
     return raw.get("cwe_to_capec", {}) if isinstance(raw, dict) else {}
 
 
@@ -257,7 +256,7 @@ DATA.mkdir(parents=True, exist_ok=True)
 
 def _load_atlas_technique_tactics() -> dict[str, list[str]]:
     """technique-id -> [tactic-id, ...] from the committed ATLAS reference."""
-    m = _load_committed_json(MAPPINGS / "mitre_atlas.json")
+    m = _load_committed_json(MAPPINGS / "mitre_atlas.json", {})
     return {tid: e["tactics"] for tid, e in (m.get("techniques") or {}).items()
             if isinstance(e, dict) and e.get("tactics")}
 
@@ -270,7 +269,7 @@ def _load_atlas_translations() -> dict[str, str]:
     release (mappings/atlas_id_translations.json). Mechanical translation only:
     the heuristics that EMIT the old ids are unchanged; this keeps their output
     valid against the pin (scripts/lint_atlas_ids.py enforces that)."""
-    raw = _load_committed_json(MAPPINGS / "atlas_id_translations.json")
+    raw = _load_committed_json(MAPPINGS / "atlas_id_translations.json", {})
     return {k: v["to"] for k, v in (raw.get("translations") or {}).items()
             if isinstance(v, dict) and v.get("to")}
 
@@ -1316,7 +1315,7 @@ def load_cwe_vector_map() -> dict[str, str]:
     caller must apply the unanimity rule — reclassify only when every mappable
     CWE on the entry agrees on a single vector.
     """
-    data = _load_committed_json(CWE_VECTOR_PATH)
+    data = _load_committed_json(CWE_VECTOR_PATH, {})
     return data.get("cwe_to_vector", {})
 
 
@@ -1335,7 +1334,7 @@ def _load_cisa_kev() -> dict[str, dict]:
     knownRansomwareCampaignUse}}``. Reading the committed snapshot (refreshed
     by the data workflows) rather than the live CISA feed keeps the build
     deterministic. Returns ``{}`` if the snapshot is absent."""
-    raw = _load_committed_json(CISA_KEV_PATH)
+    raw = _load_committed_json(CISA_KEV_PATH, {})
     return raw.get("vulnerabilities", {}) if isinstance(raw, dict) else {}
 
 
@@ -1344,7 +1343,7 @@ def _load_cve_rejections() -> dict[str, dict]:
     return ``{cve_id: record}`` for the REJECTED CVEs only. Reading the
     snapshot rather than the CVE feeds keeps the build offline and
     deterministic. Returns ``{}`` if the snapshot is absent."""
-    raw = _load_committed_json(CVE_REJECTIONS_PATH)
+    raw = _load_committed_json(CVE_REJECTIONS_PATH, {})
     states = raw.get("states", {}) if isinstance(raw, dict) else {}
     return {c: r for c, r in states.items() if r.get("state") == "REJECTED"}
 
@@ -1371,7 +1370,7 @@ def _load_cve_disputes() -> dict[str, dict]:
     snapshot (v2.13.0 item 3). DISPUTED is a CNA/ADP ``disputed`` tag or a
     ``** DISPUTED **`` description prefix on a PUBLISHED record, never a
     ``cveMetadata.state``; the sweep records it as ``disputed: true``."""
-    raw = _load_committed_json(CVE_REJECTIONS_PATH)
+    raw = _load_committed_json(CVE_REJECTIONS_PATH, {})
     states = raw.get("states", {}) if isinstance(raw, dict) else {}
     return {c: r for c, r in states.items()
             if r.get("state") == "PUBLISHED" and r.get("disputed")}
@@ -1951,7 +1950,7 @@ def _load_curation_overrides() -> dict[str, dict]:
     rebuilds. Keys starting with ``_`` (e.g. ``_note``) are metadata and are
     not written onto the entry.
     """
-    raw = _load_committed_json(CURATION_OVERRIDES_PATH)
+    raw = _load_committed_json(CURATION_OVERRIDES_PATH, {})
     return raw.get("overrides", {}) if isinstance(raw, dict) else {}
 
 
@@ -1969,7 +1968,7 @@ def _load_source_freshness_registry() -> dict[str, dict]:
     to close. Returns ``{}`` if the registry is absent or malformed, which
     degrades to "mark nothing" rather than failing the build.
     """
-    raw = _load_committed_json(SOURCE_FRESHNESS_PATH)
+    raw = _load_committed_json(SOURCE_FRESHNESS_PATH, {})
     return raw.get("sources", {}) if isinstance(raw, dict) else {}
 
 

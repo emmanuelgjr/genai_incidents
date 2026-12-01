@@ -229,11 +229,13 @@ def test_truncated_input_aborts_not_empty(tmp_path, monkeypatch, attr, fn, body)
         getattr(m, fn)()
 
 
-@pytest.mark.parametrize("attr,fn", [x for x in LOADERS if x[1] != "_load_deprecated_ids"])
-def test_missing_required_input_aborts(tmp_path, monkeypatch, attr, fn):
-    monkeypatch.setattr(m, attr, tmp_path / "gone.json")
+def test_missing_file_semantics(tmp_path):
+    """A missing file returns the caller's default (tmp trees have no mappings) unless required;
+    in the repo a deleted committed input is refused by the shrink guard (test_missing_file_counts_as_shrink)."""
+    gone = tmp_path / "gone.json"
+    assert m._load_committed_json(gone, {"d": 1}) == {"d": 1}
     with pytest.raises(SystemExit, match="R08"):
-        getattr(m, fn)()
+        m._load_committed_json(gone, required=True)
 
 
 def test_real_tree_loaders_still_load():
@@ -241,7 +243,7 @@ def test_real_tree_loaders_still_load():
     assert m._load_cisa_kev() and m._load_cve_rejections()
 
 
-@pytest.mark.parametrize("rel", ["data/curation_overrides.json", "mappings/cwe_capec.json"])
+@pytest.mark.parametrize("rel", ["data/curation_overrides.json", "mappings/mitre_atlas.json"])
 def test_truncated_input_makes_merge_exit_nonzero(tmp_path, rel):
     """End to end: a merge process whose input is truncated exits non-zero (not rc 0)."""
     root = tmp_path / "tree"
