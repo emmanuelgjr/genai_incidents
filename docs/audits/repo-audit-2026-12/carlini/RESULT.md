@@ -12,7 +12,7 @@
 | Agents | 6 verifiers (V1-V6), then 6 judges (J1-J6) | 3 hunters (H1-H3), then 3 judges (K1-K3) | 1 hunter (H4), then 1 judge (K4) |
 | Claims judged | 85 register items, plus 23 new | 23 | 3 |
 | Refuted | **0 of 85 register items** | 0 | 1 lead refuted (L1: the GHSA vectors are GitHub's own) |
-| New, judge-confirmed, not folded | 13 | 9 | 1 |
+| New findings that survived a judge | §3 rows 2, 5, 7, 10-17 (plus parts of 13, 16) | §3 rows 1, 3, 4, 6, 9, 19, 20 | §3 row 8 |
 
 - **Stop reason:** the 3-round cap, not a dry round. Round 3 still produced one new P2 (H4-03).
 - **Not re-hunted in round 3:** round 2's two strongest new items, H2-E1 and H2-A1, have had no variant hunt. Round 3 took only the judges' explicit leads.
