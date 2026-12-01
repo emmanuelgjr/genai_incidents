@@ -1,0 +1,5 @@
+CLAIM R61 pages readme_claims_exclusion=True fields=`tier`, `quality_tier`, `corpus`, `content_license` or `source_freshness`
+CLAIM R61 release_zip readme_claims_exclusion=True fields=`tier`, `quality_tier`, `corpus`, `content_license` or `source_freshness`
+CLAIM R61 code in__CONTENT_FIELDS {tier: True, quality_tier: True, corpus: True, content_license: True, source_freshness: False}
+CLAIM R61 label_only_changed_sdos=0 label_only_moved=0 label_only_kept=0 by_field={} ms_field_before_after={}
+CLAIM R61 any_label_change_by_field={'x_quality_tier': 43, 'x_corpus': 6, 'x_tier': 9} co_changed_fields={'external_references': 45, 'description': 19, 'x_mitre_atlas_tactics': 13, 'x_mitre_atlas': 13, 'name': 9, 'labels': 7, 'x_attack_vector': 7, 'x_nist_ai_rmf': 5, 'x_owasp_asi': 4, 'x_discovery_method': 3, 'x_owasp_llm': 2, 'x_category': 1, 'x_severity': 1, '__with_no_other_change': 0}

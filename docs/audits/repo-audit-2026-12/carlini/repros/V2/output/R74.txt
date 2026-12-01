@@ -1,0 +1,8 @@
+CLAIM R74 baseline_unmutated_clone drift_rc=0
+CLAIM R74 copy_without_conduct_doc file=pyproject.toml matched=0 drift_rc=0 :: [check-stats-drift] clean: 5 doc surfaces match data/stats.json, no unm
+CLAIM R74 control_pyproject file=pyproject.toml matched=1 drift_rc=1 ::   - pyproject.toml [project] version '2.14.1' != stats '2.14.0'
+CLAIM R74 V9_package_VERSION file=src/genai_incidents/__init__.py matched=1 drift_rc=0 :: [check-stats-drift] clean: 5 doc surfaces match data/stats.j
+CLAIM R74 V1_build_literal file=scripts/merge_and_dedupe.py matched=1 drift_rc=0 :: [check-stats-drift] clean: 5 doc surfaces match data/stats.json, n
+CLAIM R74 atlas_prose_TAXONOMIES file=docs/TAXONOMIES.md matched=1 drift_rc=0 :: [check-stats-drift] clean: 5 doc surfaces match data/stats.json, no u
+CLAIM R74 V8_conduct_doc_absent file=docs/INGESTION_CONDUCT.md matched=1 drift_rc=0 :: [check-stats-drift] clean: 5 doc surfaces match data/stats.json
+CLAIM R74 scripts_tests_mentioning_conduct_doc=6 that_open_it=[]

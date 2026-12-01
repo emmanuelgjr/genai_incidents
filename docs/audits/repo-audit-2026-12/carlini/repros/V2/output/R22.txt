@@ -1,0 +1,5 @@
+CLAIM R22 baseline rc=(0, '[verify-data-integrity] clean: docs/data (38 files), docs/taxii2 (11 files), docs/misp (38 files)')
+CLAIM R22 control_tamper_without_reseal incident=INC-04019 rc=(1, '  - data/incidents.stix.json: SHA-256 mismatch -- sums say 67671ee3a9ad157dbab3b4cd19de706e4cd0f2019c23f8d13e0597166e52986f, file hashes to e2728c4d086ea9d201a8')
+CLAIM R22 reseal gen rc=0
+CLAIM R22 M21-variant severity_flip+relationship_drop_resealed rc=(0, '[verify-data-integrity] clean: docs/data (38 files), docs/taxii2 (11 files), docs/misp (38 files)')
+CLAIM R22 M20-variant docs_misp_absent rc=(0, '[verify-data-integrity] clean: docs/data (38 files), docs/taxii2 (11 files)')

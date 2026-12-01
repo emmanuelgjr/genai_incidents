@@ -1,0 +1,1 @@
+CLAIM R03 ['v2', 'out', 'fixed_R03.stix.json'] n_attack_patterns=54 distinct_urls=41 url_mentions_own_id=54 most_common=[('https://atlas.mitre.org/techniques/AML.T0010', 4)]

@@ -1,0 +1,9 @@
+CLAIM R31 selftest synthetic_wf=(1, 0, 0) empty=(0, 0, 0)
+CLAIM R31 workflows signing_steps=0 cross_channel_compare_steps=0 clobber_uploads=1
+CLAIM R31 github_attestation_for_release_SHA256SUMS none (HTTP 404)
+CLAIM R31 min.json release=789258829dcc4fd5 wheel=789258829dcc4fd5 equal=True
+CLAIM R31 stix release=67671ee3a9ad157d pages=67671ee3a9ad157d equal=True
+CLAIM R31 taxii_sums_lines_differing ['build_manifest.json']
+CLAIM R31 build_manifest_differs built_at {'release': '"2026-11-30T03:16:04Z"', 'pages': '"2026-11-30T05:28:31Z"', 'hf': '"2026-11-30T14:23:17Z"', 'wheel': '"2026-11-30T03:16:04Z"'}
+CLAIM R31 build_manifest_differs commit {'release': '"09c2b4af0c58227273cf720', 'pages': '"14e105e5ca65bfd43af8c97', 'hf': '"aa10fc4f2b37224547daaa3', 'wheel': '"09c2b4af0c58227273cf720'}
+CLAIM R31 hf_vs_tag_data ids_equal=True n=15999 values_compared=493225 mismatches=0 non_null_fill_values=0

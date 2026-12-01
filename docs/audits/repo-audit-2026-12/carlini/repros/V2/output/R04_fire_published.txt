@@ -1,0 +1,18 @@
+CLAIM R04 empty_lists_by_path {'x-genai-incident.x_rejected_cve_ids': 1500, 'x-genai-incident.x_cve_ids': 1493, 'x-genai-incident.x_owasp_llm': 1472, 'x-genai-incident.x_owasp_asi': 1236, 'x-genai-incident.x_mitre_atlas': 1186, 'x-genai-incident.x_mitre_atlas_tactics': 1186, 'x-genai-incident.x_nist_ai_rmf': 1018, 'x-genai-incident.labels': 33}
+CLAIM R04 nulls_by_path {'identity.x_taxonomy_versions.capec': 1}
+CLAIM R04 validated=1501 invalid_objects=1500 by_type={'x-genai-incident': 1500}
+CLAIM R04 error 1500 :: x_rejected_cve_ids: empty arrays are not allowed
+CLAIM R04 error 1493 :: x_cve_ids: empty arrays are not allowed
+CLAIM R04 error 1472 :: x_owasp_llm: empty arrays are not allowed
+CLAIM R04 error 1236 :: x_owasp_asi: empty arrays are not allowed
+CLAIM R04 error 1186 :: x_mitre_atlas: empty arrays are not allowed
+CLAIM R04 error 1186 :: x_mitre_atlas_tactics: empty arrays are not allowed
+CLAIM R04 error 1018 :: x_nist_ai_rmf: empty arrays are not allowed
+CLAIM R04 error 87 :: external_references[n].url: <value> is not a 'uri'
+CLAIM R04 error 33 :: labels: [] should be non-empty
+CLAIM R04 error 33 :: labels: empty arrays are not allowed
+CLAIM N01 uri_error_example "x-genai-incident--9f560ecc-c9bc-5c09-8364-9f607956f272: external_references[7].url: 'https://www.jungewelt.de/artikel/370282.massen\xfcberwachung-stoppen.html' is "
+CLAIM N01 uri_error_example 'x-genai-incident--4442b552-f165-5f74-a23b-666d65161cd9: external_references[4].url: \'https://www.alaan.cc/article/350045/"\u0641\u064a\u0633\u0628\u0648\u0643-\u064a\u062d\u0638\u0631-\u0634\u0631\u0643\u0629-\u0625\u0633\u0631\u0627\u0626\u064a\u0644\u064a\u0629-"\u062a\u063a\u0633\u0644-\u0623\u062f\u0645\u063a\u0629'
+CLAIM N01 uri_error_example "x-genai-incident--f5f0ffc4-054a-579e-a7cc-9f06016d7f55: external_references[2].url: 'https://alwafd.news/\u062a\u0643\u0646\u0648\u0644\u0648\u062c\u064a\u0627/2787907-\u0627\u0644\u0630\u0643\u0627\u0621-\u0627\u0644\u0627\u0635\u0637\u0646\u0627\u0639\u064a-\u064a\u0636\u0628\u0637-\u0627\u0644\u0645\u0631\u0648\u0631-\u0641\u064a-\u062a\u0642\u0627\u0637\u0639"
+CLAIM N01 uri_error_example "x-genai-incident--f86b3cf7-a92a-5629-bb03-a018ef896333: external_references[2].url: 'https://www.youm7.com/story/2020/2/8/\u0627\u0644\u062c\u064a\u0634-\u0627\u0644\u0623\u0645\u0631\u064a\u0643\u0649-\u064a\u0647\u062f\u0641-\u0644\u062a\u0637\u0648\u064a\u0631-\u062a\u0643\u0646\u0648\u0644\u0648\u062c\u064a\u0627-\u062a"
+CLAIM N01 uri_error_example "x-genai-incident--f86b3cf7-a92a-5629-bb03-a018ef896333: external_references[4].url: 'http://aliwaa.com.lb/\u062f\u0648\u0644\u064a/\u0623\u062e\u0628\u0627\u0631-\u062f\u0648\u0644\u064a\u0629/\u0627\u0644\u062c\u064a\u0634-\u0627\u0644\u0623\u0645\u064a\u0631\u0643\u064a-\u064a\u0639\u0632-\u0632-\u0642\u062f\u0631\u0627\u062a\u0647-\u0627\u0644\u0642\u062a\u0627\u0644\u064a\u0629-"
