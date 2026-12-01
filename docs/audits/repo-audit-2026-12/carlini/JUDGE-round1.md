@@ -141,6 +141,8 @@ Tree C:/repos/gi-wt-carlini at 496df0d9, HEAD attached (symbolic-ref = refs/head
 
 J2 judge verdicts on V2 (exports/API): 8 CONFIRMED, 4 PARTIAL, 0 REFUTED on register items; N01 CONFIRMED, N02 and N03 PARTIAL. Every V2 figure reproduced exactly. The disagreements are about framing and repro quality, not numbers.
 
+> **J2's follow-up correction, received after the verdict:** "the first line's count was wrong ... The 12 register items: 9 CONFIRMED (R03, R05, R22, R31, R43, R44, R62, R74 [mechanisms only; its counts stay A], R82). 3 PARTIAL (R02, R04, R61). 0 REFUTED. 0 UNVERIFIABLE. The new findings: N01 CONFIRMED. N02 and N03 PARTIAL."
+
 ### 1. VERDICTS
 
 | id | judge verdict | evidence (route + observation) | disagreement with V2 |
