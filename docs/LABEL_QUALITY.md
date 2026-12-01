@@ -3,8 +3,9 @@
 This page puts measured error rates on the dataset's taxonomy mappings. It
 starts with MITRE ATLAS, because that is the one framework where an independent,
 official ground truth exists: MITRE's own technique labels on its ATLAS case
-studies. Other frameworks (OWASP LLM / ASI, NIST AI RMF) have no published
-ground truth. They will be measured by the human-annotation study (WS2-T2) and
+studies. The other frameworks (the OWASP Top 10 for LLM Applications, the
+OWASP Top 10 for Agentic Applications, NIST AI RMF) have no published ground
+truth. They will be measured by the human-annotation study (WS2-T2) and
 are **not** covered here.
 
 ## ATLAS benchmark (WS2-T1)
