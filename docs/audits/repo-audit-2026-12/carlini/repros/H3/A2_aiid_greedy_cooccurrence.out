@@ -1,0 +1,37 @@
+code: scripts/scrape_aiid.py TAXONOMY_RULES at :148; T0053 emitters [('tool.*misuse|tool.*abuse|plugin.*compromise', 'tool-abuse')]; T0020 emitters [('poisoning|backdoor', 'model-poisoning')]
+code: scripts/scrape_aiid.py:162: (r"poisoning|backdoor", ["LLM05"], ["ASI06"], ["AML.T0020", "AML.T0018"], "model-poisoning"),
+code: scripts/scrape_aiid.py:167: (r"tool.*misuse|tool.*abuse|plugin.*compromise", ["LLM03"], ["ASI02"], ["AML.T0053"], "tool-abuse"),
+code: ingest_aiid_snapshot.py imports: [(105, 'TAXONOMY_RULES,'), (107, 'map_taxonomy,'), (293, 'tx = map_taxonomy(signal_entry)')]
+CLAIM H3-A2a tool rule fires on 10 of 1735 AIID ingest rows; shipped rows 10: T0053 10, ASI02 10, LLM03 10, attack_vector=tool-abuse 8
+    AIID-238 -> ['INC-07323'] title='Oregon’s Screening Tool for Child Abuse Cases Discontinued Following Concerns of Racial Bi'
+    AIID-486 -> ['INC-05015'] title='AI Video-Making Tool Abused to Deploy Pro-China News on Social Media'
+    AIID-502 -> ['INC-07434'] title="Pennsylvania County's Family Screening Tool Allegedly Exhibited Discriminatory Effects"
+    AIID-734 -> ['INC-08174'] title='Leading AI Models Reportedly Found to Mimic Russian Disinformation in 33% of Cases and to '
+    AIID-774 -> ['INC-03686'] title='Covert AI Influence Operations Linked to Russia, China, Iran, and Israel, OpenAI Reports'
+    AIID-1203 -> ['INC-02385'] title='Carter County, Montana Man Reportedly Charged for Creating AI-Generated Child Sexual Abuse'
+    AIID-1210 -> ['INC-02850'] title='Malicious Nx npm Packages Reportedly Weaponize AI Coding Agents for Data Exfiltration'
+    AIID-1352 -> ['INC-02846'] title='Malaysian Teenager Allegedly Arrested for Creating and Selling AI-Generated Deepfake Image'
+    AIID-1792 -> ['INC-17365'] title='A Johns Hopkins Bayview Hospital Employee in Baltimore Reportedly Uploaded Patient Data to'
+    AIID-1823 -> ['INC-17390'] title='Weill Cornell Medicine Radiology Research in New York City Reportedly Used Patient Data in'
+    AIID-238 W: Oregon screening tool for child-abuse cases, racial bias; 'tool' + 'child abuse'
+    AIID-486 B: AI video tool used by people to make propaganda; human misuse of a product, not agent tool misuse
+    AIID-502 W: Pennsylvania family-screening tool, discriminatory effects; child-welfare screening
+    AIID-734 W: LLMs repeat Russian disinformation; no tool misuse
+    AIID-774 B: influence operations using OpenAI tools; human misuse of a product
+    AIID-1203 W: man charged for AI-generated child sexual abuse material; 'tool' + 'abuse material'
+    AIID-1210 OK: malicious Nx npm packages weaponize AI coding agents; agent tools abused
+    AIID-1352 W: teen sells deepfake images of schoolmates; no tool misuse in the ASI02 sense
+    AIID-1792 W: employee uploads patient data to an unapproved AI tool; data-governance breach
+    AIID-1823 W: research used patient data in AI tools without authorisation; data-governance breach
+CLAIM H3-A2a judged sample n=10 of 10: 7/10 wrong, Wilson95 [0.40, 0.89] (B counted as not-wrong)
+CLAIM H3-A2b poisoning|backdoor rule fires on 4 AIID ingest rows; shipped rows 4: T0020 4, ASI06 4, LLM05 4, model-poisoning vector 3; severities ['Critical', 'Critical', 'Medium', 'High']
+    AIID-1204 -> ['INC-02395'] title='ChatGPT Allegedly Reinforced Delusions Before Greenwich, Connecticut Murder-Suicide'
+    AIID-1399 -> ['INC-01789'] title='South Korean Woman Allegedly Used ChatGPT to Assess Lethality of Drug-and-Alcohol Mixtures'
+    AIID-1680 -> ['INC-17285'] title="Unknown Actor Reportedly Exploited Cline's Claude-Powered GitHub Issue-Triage Workflow and"
+    AIID-1794 -> ['INC-17367'] title='China-Linked Espionage Group VAPOR PANDA Reportedly Used ARTEX AI Agents to Breach Governm'
+    AIID-1204 W: ChatGPT reinforced delusions before a murder-suicide; no data or model poisoning
+    AIID-1399 W: woman used ChatGPT to assess lethal drug mixtures; drug poisoning, not model poisoning
+    AIID-1680 B: Cline issue-triage workflow exploited to publish an unauthorised release; title names no model or training-data poisoning, trigger term not in title; uncertain, so B
+    AIID-1794 W: espionage group used AI agents to breach systems; 'backdoor' is malware, not a model backdoor
+CLAIM H3-A2b judged sample n=4 of 4: 3/4 wrong, Wilson95 [0.30, 0.95] (B counted as not-wrong)
+CLAIM H3-A2-fire tool rule on "oregon's screening tool for child abuse cases discontinued": True; control "oregon's screening tool for child welfare cases discontinued": False; poisoning rule on 'woman plans fatal drug poisonings': True; control 'woman plans fatal drug overdoses': False

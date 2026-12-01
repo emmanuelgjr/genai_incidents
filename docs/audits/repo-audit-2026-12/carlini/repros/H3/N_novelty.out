@@ -1,0 +1,42 @@
+CLAIM NOVELTY H3-A1 OECD 'supply chain': 1 hit line(s)
+    V4-round1.md:181 [chip smuggl] | INC-07859 | Taiwan Cracks Down on Smuggling of Nvidia AI Chips to China | W | chip smuggling crackdown; export control |
+CLAIM NOVELTY H3-A2 AIID tool.*abuse / poisoning|backdoor: 11 hit line(s)
+    02-labels.md:193 [T0053] | LLM03 Excessive Agency (793) | T0053 AI Agent Tool Invocation | ok | |
+    02-labels.md:207 [T0053] | ASI02 Tool Misuse & Exploitation (737) | T0053 | ok | |
+    02-labels.md:212 [T0053] | ASI07 Insecure Inter-Agent Communication (26) | T0053 | weak | |
+    02-labels.md:401 [T0053] | INC-16330 | cve | ok | ok | ok | wrong | wrong | wrong | AI-Infra-Guard endpoint disclosure; T0024/T0053/T0085.002 spurious |
+    02-labels.md:430 [T0053] | INC-02423 | aiaaic | wrong | ok | ok | wrong | wrong | wrong | chatbot wrong location info; LLM03 Excessive Agency and T0053 do not fit |
+    02-labels.md:432 [T0053] | INC-06781 | aiaaic | ok | wrong | ok | wrong | wrong | wrong | bar-exam cyberattack (DDoS); av privacy-violation; LLM04/ASI/T0010/T0053 spurious |
+    02-labels.md:434 [T0053] | INC-00759 | aiaaic | ok | ok-b | ok | wrong | wrong | wrong | facial-recognition misidentification; LLM03/LLM08/T0053/T0085.003 spurious |
+    02-labels.md:438 [T0053] | INC-04748 | aiaaic | ok | miss | wrong | ok | wrong | wrong | 38TB exposure via SAS token; av other; Medium for a major data exposure; T0053/T0085.0
+    V4-round1.md:45 [T0053] | R67 | weak cells "ASI06 → T0080, ASI07 → MEASURE-2.7, LLM07 → MEASURE-2.5, memory-poisoning → LLM09/LLM01"; counts 141 / 26 / 2,571 / 7 | `R67_weak_
+    V4-round1.md:333 [T0053] | INC-02385 | Carter County, Montana Man Reportedly Charged for Creating AI-Generated Child Se | W | W | False | CSAM creation: T0053/T0115.001 wrong;
+    V4-round1.md:334 [T0053] | INC-05571 | Delhi government schools accused of facial recognition 'privacy abuse' | W | W | False | school facial recognition: T0010/T0053 wrong; A
+CLAIM NOVELTY H3-A3 OECD 'poisoning' / 'adversarial': 1 hit line(s)
+    V4-round1.md:339 [food poison|drug poison|mushroom] | INC-04403 | AI-generated mushroom foraging books flood Amazon | W | W | False | AI mushroom books: T0050 wrong; ASI08 no agent |
+CLAIM NOVELTY H3-A4 merge _ATTACK_VECTOR_RULES on CVE: 3 hit line(s)
+    02-labels.md:288 [impersonat[^\n]{0,80}(cve|deepfake)|deepfake[^\n]{0,80}impersonat] - **`scrape_aiid.py:148-174`:** `hallucinat → AML.T0058` is no. `ransom → rce + ASI05 + ASI10` is no. `copilot|autopilot → LLM03 + ASI01` is no. `deep
+    V4-round1.md:115 [impersonat[^\n]{0,80}(cve|deepfake)|deepfake[^\n]{0,80}impersonat] | INC-03108 | Purported Widespread Use of AI-Generated Deepfake Videos Impersonate Malaysian L | W | deepfake investment-scam videos; no model artifac
+    V4-round1.md:389 [impersonat[^\n]{0,80}(cve|deepfake)|deepfake[^\n]{0,80}impersonat] | INC-13338 | Reported Deepfake Video Impersonating Mark Carney Used in Nearly $1M Cryptocurre | W | ~$1M scam; material financial loss -> High |
+CLAIM NOVELTY H3-A5 CVE model+poison -> T0018: 3 hit line(s)
+    REGISTER.md:109 [T0018] | **R65** | TAXONOMIES examples do not match the data: the ShadowLeak table, the "key techniques used heavily" list, and VERIS unmapped values | 08 #9
+    08-docs-truth.md:234 [T0018] | 103 | TAX:114-128 | "Key LLM-era techniques used heavily in this dataset" | M | m2 row counts: T0070 20, T0054 75, T0018 102; the most-used techniqu
+    V4-round1.md:43 [T0018] | R65 | TAXONOMIES examples: ShadowLeak table ≠ INC-03210; "used heavily" lists T0070/T0054/T0018 **while T0010 and T0050 are omitted**; `ransomware` 
+CLAIM NOVELTY H3-A6 ATLAS severity 'rce' substring: 10 hit line(s)
+    02-labels.md:17 [atlas[^\n]{0,80}severity|severity[^\n]{0,80}atlas] - **Sample, [A], n=62, unweighted.** The share of rows carrying at least one wrong label is **mitre_atlas 84% · owasp_asi 79% · owasp_llm 67% · corpus
+    02-labels.md:76 [atlas[^\n]{0,80}severity|severity[^\n]{0,80}atlas] | class (pop) | corpus | attack_vector | severity | owasp_llm | owasp_asi | mitre_atlas |
+    02-labels.md:392 [atlas[^\n]{0,80}severity|severity[^\n]{0,80}atlas] Columns: corpus, attack_vector (av), severity (sev), owasp_llm (llm), owasp_asi (asi), mitre_atlas (atlas). Each verdict is `ok`, `ok-b` (borderline, 
+    02-labels.md:459 [atlas[^\n]{0,80}severity|severity[^\n]{0,80}atlas] The same table as `adjudication.csv`, which `score.py` reads, sha256 `f6cbf68b…fe2db0a`. Regenerate it from the rows above with the header `id,class,c
+    02-labels.md:895 [atlas[^\n]{0,80}severity|severity[^\n]{0,80}atlas] print(f"  corpus={e['corpus']} av={e['attack_vector']} sev={e['severity']} llm={e['owasp_llm']} asi={e['owasp_asi']} atlas={e['mitre_atlas']}")
+    02-labels.md:907 [atlas[^\n]{0,80}severity|severity[^\n]{0,80}atlas] F = ['corpus', 'attack_vector', 'severity', 'owasp_llm', 'owasp_asi', 'mitre_atlas']
+    08-docs-truth.md:122 [atlas[^\n]{0,80}severity|severity[^\n]{0,80}atlas] | 6 | README:40 | "Most taxonomy and severity labels are assigned by deterministic heuristics, not human review" | T | `data/curation_overrides.json`:
+    JUDGE-round1.md:194 [atlas[^\n]{0,80}severity|severity[^\n]{0,80}atlas] | R15 | PARTIAL | Different route: I ran the **real** build_entry and load_existing_aiid_ids, extracted from ingest_aiid_snapshot.py with ast, not a r
+    V3-round1.md:42 [atlas[^\n]{0,80}severity|severity[^\n]{0,80}atlas] Patch (plain statements, inserted before `# 9) Write outputs`, gated on `len(deduped) > 10000`) swaps `severity` between INC-02454 and INC-03211. I th
+    V4-round1.md:13 [atlas[^\n]{0,80}severity|severity[^\n]{0,80}atlas] (`fill_taxonomy`, `map_owasp_and_atlas`, `ingest_oecd_aim.map_taxonomy`, `scrape_aiid.severity_for/map_taxonomy`,
+CLAIM NOVELTY H3-B1 severity vs own cvss_vector: 3 hit line(s)
+    REGISTER.md:44 [cvss_vector[^\n]{0,80}(no|without|missing)[^\n]{0,20}score|vector[- ]only|own vector] | **R07** | **The `content_license` marker can be lost silently.** `merge_into` drops it (and `cvss_score` and `description_*`), and no guard notices 
+    01-build-path.md:40 [cvss_vector[^\n]{0,80}(no|without|missing)[^\n]{0,20}score|vector[- ]only|own vector] | B7 | medium | `:4198-4211` (`merge_into` field lists) | **Not-merged single-value fields silently drop the absorbed source's value.** Unioned: owasp
+    JUDGE-round1.md:45 [cvss_vector[^\n]{0,80}(no|without|missing)[^\n]{0,20}score|vector[- ]only|own vector] - Any OECD text query must strip the boilerplate "Classified attack vector: X." from descriptions, or every row self-matches its own vector. V4's R37 
+CLAIM NOVELTY H3-C1 AVID curated vs avid-db: 1 hit line(s)
+    REGISTER.md:97 [avid-db[^\n]{0,120}(compar|copy|verbatim)|text-compare the 109] | **R53** | **Licence populations with no SOURCE_LICENSES row** (D173): the curated `cve_incidents.json` rows, CVE rows with no matching ingest text, 
+CLAIM NOVELTY H3-D1 SOURCE_LICENSES 1,504 / lines 188-209: 0 hit line(s)
