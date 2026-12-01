@@ -1,0 +1,53 @@
+targets: capec CWE=CWE-204 (on 5 rows, map ['CAPEC-331', 'CAPEC-332', 'CAPEC-541', 'CAPEC-580']); dup=INC-00015 dup-control=INC-00021 drop=INC-00022 drop+reject=INC-00988
+  [S0 no-mutation] rows_examined=0 rows_changed_in_build=0 only_before=0 only_after=0
+  [S0 no-mutation] field counter over examined rows: {}
+  [S0 no-mutation] rows where a watched field moved: updated moved on 0, did NOT move on 0
+CLAIM H4-L2-S0 control_rebuild rc=0 rows_changed=0
+  [S1 capec] rows_examined=5 rows_changed_in_build=21 only_before=0 only_after=0
+  [S1 capec] field counter over examined rows: {'capec_ids': 5}
+  [S1 capec] rows where a watched field moved: updated moved on 0, did NOT move on 5
+    INC-00631: changed=['capec_ids'] updated 2026-06-10 -> 2026-06-10
+    INC-00894: changed=['capec_ids'] updated 2026-06-10 -> 2026-06-10
+    INC-10003: changed=['capec_ids'] updated 2026-10-29 -> 2026-10-29
+    INC-11427: changed=['capec_ids'] updated 2026-06-10 -> 2026-06-10
+    INC-13705: changed=['capec_ids'] updated 2026-10-06 -> 2026-10-06
+  [S1 control attack_vector] rows_examined=16 rows_changed_in_build=21 only_before=0 only_after=0
+  [S1 control attack_vector] field counter over examined rows: {'attack_vector': 16, 'last_seen': 16, 'updated': 16}
+  [S1 control attack_vector] rows where a watched field moved: updated moved on 16, did NOT move on 0
+    INC-00617: changed=['attack_vector', 'last_seen', 'updated'] updated 2026-10-29 -> 2026-12-01
+    INC-08388: changed=['attack_vector', 'last_seen', 'updated'] updated 2026-07-03 -> 2026-12-01
+    INC-08390: changed=['attack_vector', 'last_seen', 'updated'] updated 2026-07-03 -> 2026-12-01
+    INC-08400: changed=['attack_vector', 'last_seen', 'updated'] updated 2026-07-03 -> 2026-12-01
+    INC-08995: changed=['attack_vector', 'last_seen', 'updated'] updated 2026-10-06 -> 2026-12-01
+    INC-10789: changed=['attack_vector', 'last_seen', 'updated'] updated 2026-07-03 -> 2026-12-01
+CLAIM H4-L2-capec rc=0 dropped=CAPEC-580 from CWE-204: capec_ids changed on 5 rows, updated moved on 0, not on 5; last_seen moved on 0
+CLAIM H4-L2-capec-control attack_vector changed on 16 rows, updated moved on 16, not on 0
+  [S1] generated 2026-11-29 -> 2026-12-01 (control also changed rows, so generated may move here)
+CLAIM H4-L2-capec-generated rc=0 rows_changed=5 fields={'capec_ids': 5} generated 2026-11-29 -> 2026-11-29
+  [S2] merge rc=0; retention line: [cve-rejections] 29 retracted, 6 flagged-only, 22 disputed | [retention] carried 11/16040 eligible prior(s) no longer in any source
+CLAIM H4-L2-dup INC-00015 changed=['confidence', 'source_count', 'source_ids'] updated 2026-06-10 -> 2026-06-10 source_ids: ['CVE-2026-5029']->['CVE-2026-5029', 'GHSA-h4h4-0000-000a']; source_count: 1->2; confidence: 'medium'->'high'
+CLAIM H4-L2-dup-control(+ref) INC-00021 changed=['confidence', 'last_seen', 'references', 'source_count', 'source_ids', 'updated'] updated 2026-11-11 -> 2026-12-01 source_ids: ['CVE-2025-69893']->['CVE-2025-69893', 'GHSA-h4h4-0000-000b']; source_count: 1->2; confidence: 'medium'->'high'
+CLAIM H4-L2-drop->retained INC-00022 changed=['source_status'] updated 2026-06-10 -> 2026-06-10 source_status: 'active'->'retained'
+CLAIM H4-L2-drop+REJECTED INC-00988 changed=['rejected_cve_ids', 'source_status', 'status', 'status_reason'] updated 2026-06-10 -> 2026-06-10 source_status: 'active'->'retained'; status: None->'retracted'; rejected_cve_ids: None->['CVE-2026-42343']
+  [S2 source_freshness] rows_examined=4104 rows_changed_in_build=4108 only_before=0 only_after=0
+  [S2 source_freshness] field counter over examined rows: {'source_freshness': 4104}
+  [S2 source_freshness] rows where a watched field moved: updated moved on 0, did NOT move on 4104
+    INC-00001: changed=['source_freshness'] updated 2026-10-13 -> 2026-10-13
+    INC-00037: changed=['source_freshness'] updated 2026-07-31 -> 2026-07-31
+    INC-00038: changed=['source_freshness'] updated 2026-07-31 -> 2026-07-31
+    INC-00039: changed=['source_freshness'] updated 2026-10-06 -> 2026-10-06
+    INC-00040: changed=['source_freshness'] updated 2026-07-31 -> 2026-07-31
+    INC-00042: changed=['source_freshness'] updated 2026-07-31 -> 2026-07-31
+CLAIM H4-L2-freshness source_freshness changed on 4104 rows, updated moved on 0, not on 4104
+  [S3] purl ecosystems on HEAD rows: {'pkg:npm': 870, 'pkg:golang': 687, 'pkg:cargo': 128, 'pkg:composer': 904, 'pkg:pypi': 727, 'pkg:hex': 12, 'pkg:nuget': 214, 'pkg:gem': 97, 'pkg:maven': 747, 'pkg:swift': 12, 'pkg:pub': 2}
+  [S3 purl] rows_examined=12 rows_changed_in_build=13 only_before=0 only_after=0
+  [S3 purl] field counter over examined rows: {'purl': 12}
+  [S3 purl] rows where a watched field moved: updated moved on 0, did NOT move on 12
+    INC-08486: changed=['purl'] updated 2026-06-10 -> 2026-06-10
+    INC-08586: changed=['purl'] updated 2026-06-10 -> 2026-06-10
+    INC-09117: changed=['purl'] updated 2026-10-06 -> 2026-10-06
+    INC-10414: changed=['purl'] updated 2026-06-10 -> 2026-06-10
+    INC-10506: changed=['purl'] updated 2026-07-03 -> 2026-07-03
+    INC-10644: changed=['purl'] updated 2026-07-03 -> 2026-07-03
+CLAIM H4-L2-purl rc=0 purl changed on 12 rows (erlang->hex removed from code map), updated moved on 0, not on 12
+CLAIM H4-L2-purl-control INC-13445 (CVE-2026-49986) affected edited: changed=['affected', 'last_seen', 'purl', 'updated'] updated 2026-10-06 -> 2026-12-01
