@@ -1,0 +1,4 @@
+{
+  "_doc": "Reviewable acknowledgements for an intended SHRINK of a merge input (scripts/input_guard.py). An entry excuses exactly one transition: it must name the file, the measured collection, the baseline count and the new count, with a reason of at least 15 characters. It is inert once the shrink is committed (the baseline moves), so stale entries may be deleted. Hand-maintained like curation_overrides.json.",
+  "acks": []
+}

@@ -31,6 +31,39 @@ except ImportError:  # pragma: no cover - script path fallback
     _sys.path.insert(0, str(Path(__file__).resolve().parent))
     from ingest_cve_nvd_expanded import package_is_strongly_ai
 
+try:
+    import input_guard
+except ImportError:  # pragma: no cover - script path fallback
+    import sys as _sys2
+    _sys2.path.insert(0, str(Path(__file__).resolve().parent))
+    import input_guard
+
+
+def _load_committed_json(path, required: bool = True):
+    """Parse a committed curation/mapping/snapshot input, FAIL CLOSED (R08).
+
+    A corrupt or unreadable file raises SystemExit; it never degrades to ``{}``
+    (a truncated curation_overrides.json used to regress 229 rows and a truncated
+    cwe_capec.json 6,805, both with rc 0). ``required=True`` also refuses a missing
+    file; ``required=False`` returns None for a missing file only. A well-formed
+    but SHORT file is a different failure, caught by scripts/input_guard.py."""
+    path = Path(path)
+    try:
+        suffix = " " + abort_sentence()
+    except NameError:  # called at import time, before abort_sentence is defined
+        suffix = ""
+    if not path.exists():
+        if required:
+            raise SystemExit(f"[FATAL] R08: committed input {path} is missing; refusing to build "
+                             "with an empty substitute." + suffix)
+        return None
+    try:
+        return json.loads(path.read_text(encoding="utf-8"))
+    except (ValueError, OSError) as exc:  # ValueError covers JSONDecodeError + UnicodeDecodeError
+        raise SystemExit(f"[FATAL] R08: committed input {path} is unreadable "
+                         f"({type(exc).__name__}: {exc}); refusing to build on it." + suffix) from exc
+
+
 _AFFECTED_SPLIT = re.compile(r"[,\s]+")
 
 
@@ -65,12 +98,11 @@ _ISSUE88_PATH = Path(__file__).resolve().parents[1] / "data" / "issue88_remediat
 
 
 def _load_issue88() -> tuple[set[str], set[str]]:
-    try:
-        m = json.loads(_ISSUE88_PATH.read_text(encoding="utf-8"))
-        return (set(m.get("exclude") or {}),
-                set(m.get("exclude_suppress_source_ids") or []))
-    except (FileNotFoundError, json.JSONDecodeError, OSError):
-        return set(), set()
+    m = _load_committed_json(_ISSUE88_PATH)
+    if not isinstance(m, dict):
+        raise SystemExit(f"[FATAL] R08: {_ISSUE88_PATH} is not a JSON object; refusing to build.")
+    return (set(m.get("exclude") or {}),
+            set(m.get("exclude_suppress_source_ids") or []))
 
 
 ISSUE88_EXCLUDE, ISSUE88_SUPPRESS = _load_issue88()
@@ -102,10 +134,7 @@ def _load_cwe_capec() -> dict[str, list[str]]:
     """Authoritative CWE -> [CAPEC, ...] map (mappings/cwe_capec.json, built by
     scripts/build_cwe_capec.py from MITRE's CAPEC corpus). Reading the committed
     map keeps the build deterministic. Returns {} if absent."""
-    try:
-        raw = json.loads(_CWE_CAPEC_PATH.read_text(encoding="utf-8"))
-    except (FileNotFoundError, json.JSONDecodeError, OSError):
-        return {}
+    raw = _load_committed_json(_CWE_CAPEC_PATH)
     return raw.get("cwe_to_capec", {}) if isinstance(raw, dict) else {}
 
 
@@ -228,10 +257,7 @@ DATA.mkdir(parents=True, exist_ok=True)
 
 def _load_atlas_technique_tactics() -> dict[str, list[str]]:
     """technique-id -> [tactic-id, ...] from the committed ATLAS reference."""
-    try:
-        m = json.loads((MAPPINGS / "mitre_atlas.json").read_text(encoding="utf-8"))
-    except (FileNotFoundError, json.JSONDecodeError, OSError):
-        return {}
+    m = _load_committed_json(MAPPINGS / "mitre_atlas.json")
     return {tid: e["tactics"] for tid, e in (m.get("techniques") or {}).items()
             if isinstance(e, dict) and e.get("tactics")}
 
@@ -244,10 +270,7 @@ def _load_atlas_translations() -> dict[str, str]:
     release (mappings/atlas_id_translations.json). Mechanical translation only:
     the heuristics that EMIT the old ids are unchanged; this keeps their output
     valid against the pin (scripts/lint_atlas_ids.py enforces that)."""
-    try:
-        raw = json.loads((MAPPINGS / "atlas_id_translations.json").read_text(encoding="utf-8"))
-    except (FileNotFoundError, json.JSONDecodeError, OSError):
-        return {}
+    raw = _load_committed_json(MAPPINGS / "atlas_id_translations.json")
     return {k: v["to"] for k, v in (raw.get("translations") or {}).items()
             if isinstance(v, dict) and v.get("to")}
 
@@ -1293,9 +1316,7 @@ def load_cwe_vector_map() -> dict[str, str]:
     caller must apply the unanimity rule — reclassify only when every mappable
     CWE on the entry agrees on a single vector.
     """
-    if not CWE_VECTOR_PATH.exists():
-        return {}
-    data = json.loads(CWE_VECTOR_PATH.read_text(encoding="utf-8"))
+    data = _load_committed_json(CWE_VECTOR_PATH)
     return data.get("cwe_to_vector", {})
 
 
@@ -1314,12 +1335,7 @@ def _load_cisa_kev() -> dict[str, dict]:
     knownRansomwareCampaignUse}}``. Reading the committed snapshot (refreshed
     by the data workflows) rather than the live CISA feed keeps the build
     deterministic. Returns ``{}`` if the snapshot is absent."""
-    if not CISA_KEV_PATH.exists():
-        return {}
-    try:
-        raw = json.loads(CISA_KEV_PATH.read_text(encoding="utf-8"))
-    except (json.JSONDecodeError, OSError):
-        return {}
+    raw = _load_committed_json(CISA_KEV_PATH)
     return raw.get("vulnerabilities", {}) if isinstance(raw, dict) else {}
 
 
@@ -1328,12 +1344,7 @@ def _load_cve_rejections() -> dict[str, dict]:
     return ``{cve_id: record}`` for the REJECTED CVEs only. Reading the
     snapshot rather than the CVE feeds keeps the build offline and
     deterministic. Returns ``{}`` if the snapshot is absent."""
-    if not CVE_REJECTIONS_PATH.exists():
-        return {}
-    try:
-        raw = json.loads(CVE_REJECTIONS_PATH.read_text(encoding="utf-8"))
-    except (json.JSONDecodeError, OSError):
-        return {}
+    raw = _load_committed_json(CVE_REJECTIONS_PATH)
     states = raw.get("states", {}) if isinstance(raw, dict) else {}
     return {c: r for c, r in states.items() if r.get("state") == "REJECTED"}
 
@@ -1360,12 +1371,7 @@ def _load_cve_disputes() -> dict[str, dict]:
     snapshot (v2.13.0 item 3). DISPUTED is a CNA/ADP ``disputed`` tag or a
     ``** DISPUTED **`` description prefix on a PUBLISHED record, never a
     ``cveMetadata.state``; the sweep records it as ``disputed: true``."""
-    if not CVE_REJECTIONS_PATH.exists():
-        return {}
-    try:
-        raw = json.loads(CVE_REJECTIONS_PATH.read_text(encoding="utf-8"))
-    except (json.JSONDecodeError, OSError):
-        return {}
+    raw = _load_committed_json(CVE_REJECTIONS_PATH)
     states = raw.get("states", {}) if isinstance(raw, dict) else {}
     return {c: r for c, r in states.items()
             if r.get("state") == "PUBLISHED" and r.get("disputed")}
@@ -1945,12 +1951,7 @@ def _load_curation_overrides() -> dict[str, dict]:
     rebuilds. Keys starting with ``_`` (e.g. ``_note``) are metadata and are
     not written onto the entry.
     """
-    if not CURATION_OVERRIDES_PATH.exists():
-        return {}
-    try:
-        raw = json.loads(CURATION_OVERRIDES_PATH.read_text(encoding="utf-8"))
-    except (json.JSONDecodeError, OSError):
-        return {}
+    raw = _load_committed_json(CURATION_OVERRIDES_PATH)
     return raw.get("overrides", {}) if isinstance(raw, dict) else {}
 
 
@@ -1968,12 +1969,7 @@ def _load_source_freshness_registry() -> dict[str, dict]:
     to close. Returns ``{}`` if the registry is absent or malformed, which
     degrades to "mark nothing" rather than failing the build.
     """
-    if not SOURCE_FRESHNESS_PATH.exists():
-        return {}
-    try:
-        raw = json.loads(SOURCE_FRESHNESS_PATH.read_text(encoding="utf-8"))
-    except (json.JSONDecodeError, OSError):
-        return {}
+    raw = _load_committed_json(SOURCE_FRESHNESS_PATH)
     return raw.get("sources", {}) if isinstance(raw, dict) else {}
 
 
@@ -1992,11 +1988,8 @@ def _load_prev_incidents() -> list[dict]:
 def _load_deprecated_ids() -> set[str]:
     """Ids that were explicitly retired via merge/dedupe. These must never be
     resurrected by retention."""
-    if not DEPRECATIONS_PATH.exists():
-        return set()
-    try:
-        deprec = json.loads(DEPRECATIONS_PATH.read_text(encoding="utf-8"))
-    except (ValueError, OSError):
+    deprec = _load_committed_json(DEPRECATIONS_PATH, required=False)
+    if deprec is None:
         return set()
     if not isinstance(deprec, dict):
         return set()
@@ -2062,13 +2055,10 @@ def _load_prev_state() -> tuple[
         for s in e.get("source_ids") or []:
             timestamps.setdefault(s, (added, updated, snap))
     # Also walk previously-tombstoned IDs so we never accidentally reuse one.
-    if DEPRECATIONS_PATH.exists():
-        try:
-            deprec = json.loads(DEPRECATIONS_PATH.read_text(encoding="utf-8"))
-            for dep in deprec.get("deprecations", []):
-                seen_ids.add(dep.get("from", ""))
-        except (json.JSONDecodeError, OSError):
-            pass
+    deprec = _load_committed_json(DEPRECATIONS_PATH, required=False)
+    if isinstance(deprec, dict):
+        for dep in deprec.get("deprecations", []):
+            seen_ids.add(dep.get("from", ""))
     max_n = 0
     for i in seen_ids:
         m = re.match(r"^INC-(\d+)$", i)
@@ -3295,6 +3285,10 @@ def resolve_live_targets(
 
 def main():
     _WRITTEN.clear()  # D128: a run starts with nothing written (in-process callers reuse the module)
+    # W1-4.1: refuse a well-formed SHORT merge input vs its previous committed
+    # version (baseline: $GENAI_OVERRIDE_BASELINE, else HEAD) before anything is
+    # read or written. See scripts/input_guard.py for the per-context baselines.
+    input_guard.enforce(_override_root(), suffix=abort_sentence())
     # 0) Load the previous output: timestamps, the id-by-key map (so stable
     #    INC-* IDs survive a rebuild), and the monotonic ID counter.
     prev_ts, prev_id_by_key, next_id = _load_prev_state()
@@ -3835,13 +3829,9 @@ def main():
 
     # 8) Merge deprecations with the on-disk history and persist.
     prev_deprec: list[dict] = []
-    if DEPRECATIONS_PATH.exists():
-        try:
-            prev_deprec = json.loads(DEPRECATIONS_PATH.read_text(encoding="utf-8")).get(
-                "deprecations", []
-            )
-        except (json.JSONDecodeError, OSError):
-            prev_deprec = []
+    _prev_deprec_doc = _load_committed_json(DEPRECATIONS_PATH, required=False)
+    if isinstance(_prev_deprec_doc, dict):
+        prev_deprec = _prev_deprec_doc.get("deprecations", [])
     # WS4-T15: `prev_deprec` IS the append-only history on disk. It is
     # carried through VERBATIM and IN ORDER -- never re-derived, never
     # collapsed, never re-sorted. This build only APPENDS a fresh record

@@ -7,6 +7,11 @@ ingest expansions, patch bumps for routine refreshes and bug fixes.
 
 ## [Unreleased]
 
+### Added - merge-input shrink guard and fail-closed curation/mapping loaders (W1-4.1, audit 2026-12 R08; no data change)
+
+- `scripts/input_guard.py` compares every merge input (every `ingest/*.json` snapshot, `mappings/*.json`, `data/curation_overrides.json`, `id_deprecations.json`, `issue88_remediation.json`, `source_freshness.json`, `ingest/cisa_kev.json`, `cve_rejections.json`, the attach file and the `docs/audits` ruled-append and split ledgers) with its previous committed version and refuses a well-formed SHORT file (fewer keys or rows, a renamed key, a missing file). The baseline is `$GENAI_OVERRIDE_BASELINE` when set (PR CI: `HEAD^1`), otherwise `HEAD`; an unresolvable baseline or a shallow clone that cannot show it fails closed. An intended shrink is acknowledged by an exact entry (file, collection, old count, new count, reason) in `data/input_shrink_acks.json`. It runs first in `make build` (`make guard-inputs`), at the top of `merge_and_dedupe.py`, and in the validate.yml re-merge step.
+- Truncated or unreadable `curation_overrides.json`, `cwe_capec.json`, `cwe_attack_vector.json`, `cisa_kev.json`, `cve_rejections.json`, `source_freshness.json`, `mitre_atlas.json`, `atlas_id_translations.json`, `issue88_remediation.json` and `id_deprecations.json` now abort the build (`[FATAL] R08`) instead of degrading to an empty mapping with exit code 0.
+
 ## [2.14.0] — 2026-11-30
 
 ### Fixed - notice tests made able to fail, and the "next release" lines re-tensed (D175, D176; merge `f51e2dcd`; no data change)
