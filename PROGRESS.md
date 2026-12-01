@@ -335,6 +335,22 @@ The gate then re-runs only the Verification blocks plus string checks.
   Several others were folded into existing items or downgraded.
 - **Foreman error recorded:** the V5 brief named export.arxiv.org, which is robots-Disallowed per SOURCE_LICENSES:602. That produced 3 calls and no committed text.
 - **Round 2 dispatched** as variant hunters H1 (build/ingest), H2 (exports/CI) and H3 (labels/licence).
+- **✅ LOOP DONE, MERGED `c6ed8b28` (#119, all 7 checks green).** Result: `docs/audits/repo-audit-2026-12/carlini/RESULT.md`.
+  - **Rounds:** round 2 had 3 variant hunters and 3 judges; round 3 had 1 hunter and 1 judge. The loop stopped on the **3-round cap**: round 3 still found 1 new P2, H4-03, about fields written after the restamp. H2-E1 and H2-A1 were never variant-hunted.
+  - **Register:** 85 items, 64 CONFIRMED / 21 PARTIAL / **0 refuted**.
+  - **New findings:** 20 rows in RESULT §3. The top P1 is H2-E1: the slim min.json projection is never checked against the full rows.
+  - **Judges' tier corrections:** they cut 9 of the hunters' P1 claims. Running the full pytest suite and asking whether the trigger is reachable in CI accounted for most of the cuts.
+  - **Third-party records:** the upstream CVE/GHSA records fetched in round 3 were deliberately left uncommitted.
+  - **RESULT §4 re-ranks the fixes by mechanism:**
+    1. an input-shrink guard against the previous committed version (closes about 10 items);
+    2. a per-entity output and slim-projection guard in PR CI;
+    3. an all-tags ID contract;
+    4. STIX validity in CI, plus a FormatChecker;
+    5. per-rule label precision;
+    6. one RU-10 licence package;
+    7. CI hardening.
+  - **RESULT §5:** Track A checklist additions. Run the full suite before claiming a gate is green. State the trigger's reachability before proposing P1. Repros write to scratch only. Novelty checks search by mechanism, not by figure.
+- **NEXT:** the user rules on RU-01..20 against RESULT.md (verified figures). Then W1, starting with the input-shrink guard (RESULT §4.1).
 
 ## 🧭 2026-11-30: USER GOAL (part 2) + /plan: hard repo audit, first-pass accuracy, measured labels
 
