@@ -1,0 +1,6 @@
+CLAIM H02 schema.json events=31 attributes=102748 invalid_events=0 errors=0
+CLAIM H02 schema-lax.json events=31 attributes=102748 invalid_events=0 errors=0
+CLAIM H02 describeTypes type/category violations=0 {}
+CLAIM H02 hashes.csv lines=102748 distinct=101896 expected_distinct=101896 missing=0 extra=0
+CLAIM H02 manifest_vs_events entries=31 mismatches={'manifest-entry-without-event': 0}
+CLAIM H02 FIRE control_errors=0 planted_extra_key_errors=1 md5_in_Other_flagged=('type-not-allowed-in-category', 'md5', 'Other')

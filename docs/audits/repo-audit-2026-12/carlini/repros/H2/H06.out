@@ -1,0 +1,10 @@
+CLAIM H06 tracked_files_scanned=820 binary_skipped=2 forbidden_excluded=2
+CLAIM H06 L1 raw_control_bytes total=5 files={'docs/board-archive/PROGRESS-log-to-2026-10-04.md': 1, 'scripts/ingest_arxiv_oaipmh.py': 4}
+CLAIM H06 L2 python_constants_with_control_chars=5 escape_made=4 in_regex_call=0
+    ('docs/audits/repo-audit-2026-12/carlini/repros/V3/R12_no_control_byte_guard.py', 37, ['0x0'], 'escape', False)
+    ('docs/audits/repo-audit-2026-12/carlini/repros/V3/R12_no_control_byte_guard.py', 47, ['0x0'], 'escape', False)
+    ('scripts/ingest_arxiv_oaipmh.py', 141, ['0x8'], 'raw-byte', False)
+    ('tests/test_atlas_refresh.py', 375, ['0x1'], 'escape', False)
+    ('tests/test_persist_refresh_state.py', 100, ['0x0'], 'escape', False)
+CLAIM H06 L3 json_yaml_strings_with_control_chars total=0 files={}
+CLAIM H06 FIRE l2_control=[(3, ['0x8'], 'escape', True)] l3_escaped=0 l3_backspace=1

@@ -1,0 +1,9 @@
+CLAIM H11 stats.json_vs_recount mismatches={}
+CLAIM H11 last_release_vs_tag mismatches={}
+CLAIM H11 release/build_manifest mismatches={} commit=09c2b4af
+CLAIM H11 misp/build_manifest mismatches={} commit=09c2b4af
+CLAIM H11 taxii/build_manifest mismatches={} commit=09c2b4af
+CLAIM H11 hf/build_manifest mismatches={} commit=aa10fc4f
+CLAIM H11 release_min.json_envelope mismatches={} version=2.14.0 label=2.14.0
+CLAIM H11 stix_identity_x_taxonomy_versions_eq=True
+CLAIM H11 FIRE planted=['incident_count', 'taxonomy_versions']

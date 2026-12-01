@@ -1,0 +1,12 @@
+CLAIM H01b control=True row=INC-04853 validate_rc=0 ['16040/16040 entries valid; 0 with errors.'] stix_probe_rc=0 STIX created= 2026-05-11T00:00:00.000Z modified= 2026-10-29T00:00:00.001Z clone_clean=True
+CLAIM H01b control=True export_tests rc=0 79 passed, 3 skipped in 62.18s (0:01:02) failed=[]
+CLAIM H01b control=False row=INC-04853 validate_rc=0 ['16040/16040 entries valid; 0 with errors.'] stix_probe_rc=0 STIX created= 2026-02-30T00:00:00.000Z modified= 2026-02-30T00:00:00.000Z clone_clean=True
+CLAIM H01b control=False export_tests rc=0 79 passed, 3 skipped in 85.20s (0:01:25) failed=[]
+## with datasets 5.2.0 installed and REQUIRE_DATASETS=1 (validate.yml's environment for the Unit tests step)
+CLAIM H01b control=True row=INC-04853 validate_rc=0 ['16040/16040 entries valid; 0 with errors.'] stix_probe_rc=0 STIX created= 2026-05-11T00:00:00.000Z modified= 2026-10-29T00:00:00.001Z clone_clean=True
+CLAIM H01b control=True export_tests rc=0 82 passed in 112.51s (0:01:52) failed=[]
+CLAIM H01b control=False row=INC-04853 validate_rc=0 ['16040/16040 entries valid; 0 with errors.'] stix_probe_rc=0 STIX created= 2026-02-30T00:00:00.000Z modified= 2026-02-30T00:00:00.000Z clone_clean=True
+CLAIM H01b control=False export_tests rc=1 2 failed, 80 passed in 63.79s (0:01:03) failed=['FAILED tests/test_hf_load_dataset.py::test_load_dataset_on_the_built_folder_like_the_hub', 'FAILED tests/test_hf_load_dataset.py::test_documented_raw_jsonl_recipe_runs_verbatim']
+## soft variant, REQUIRE_DATASETS=1
+CLAIM H01b control=False soft=True row=INC-04853 validate_rc=0 ['16040/16040 entries valid; 0 with errors.'] stix_probe_rc=0 STIX created= 2026-05-11T00:00:00.000Z modified= 2026-05-11T00:00:00.000Z clone_clean=True
+CLAIM H01b control=False soft=True export_tests rc=1 2 failed, 80 passed in 74.13s (0:01:14) failed=['FAILED tests/test_hf_load_dataset.py::test_load_dataset_on_the_built_folder_like_the_hub', 'FAILED tests/test_hf_load_dataset.py::test_documented_raw_jsonl_recipe_runs_verbatim']

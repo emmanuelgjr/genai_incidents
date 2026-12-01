@@ -1,0 +1,9 @@
+CLAIM H05 data/incidents.json mojibake_strings=96 rows=48 standing_rows=48 c1_chars_in_them=1524 by_path={'.references[].title': 94, '.title': 1, '.description': 1}
+   ('INC-07120', '.references[].title', "'\\xe4\\xb8\\xa4\\xe5\\x85\\x83\\xe9\\x92\\xb1\\xe4\\xb9\\xb0\\xe5\\x88\\xb0\\xe4\\xb8\\x8a\\xe5\\x8d\\x83\\xe5\\xbc\\xa0\\xe4\\xba\\xba\\xe8\\x84\\xb8\\xe7\\x85\\xa7\\xe7\\x89\\x87 \\xe4\\xba\\xba'", '->', "'\\u4e24\\u5143\\u94b1\\u4e70\\u5230\\u4e0a\\u5343\\u5f20\\u4eba\\u8138\\u7167\\u7247 \\u4eba\\u8138\\u8bc6\\u522b\\u5e94\\u7528\\u8fb9'")
+   ('INC-07120', '.references[].title', "'\\xe4\\xb8\\xa4\\xe5\\x85\\x83\\xe9\\x92\\xb1\\xe8\\x83\\xbd\\xe4\\xb9\\xb0\\xe5\\x88\\xb0\\xe4\\xb8\\x8a\\xe5\\x8d\\x83\\xe5\\xbc\\xa0\\xe4\\xba\\xba\\xe8\\x84\\xb8\\xe7\\x85\\xa7\\xe7\\x89\\x87\\xef'", '->', "'\\u4e24\\u5143\\u94b1\\u80fd\\u4e70\\u5230\\u4e0a\\u5343\\u5f20\\u4eba\\u8138\\u7167\\u7247\\uff01\\u201c\\u5237\\u8138\\u201d\\u65f6\\u4ee3'")
+   ('INC-02671', '.references[].title', "'Grok-Chatbot von Musk schr\\xc3\\xa4nkt Bildgene'", '->', "'Grok-Chatbot von Mus'")
+CLAIM H05 source_prefix_of_affected_rows={'AIID': 2, 'CVE': 1, 'OECD': 45}
+CLAIM H05 HF incidents.jsonl mojibake_strings=96 rows=48 c1_chars=1524 by_path={'.references[].title': 94, '.description': 1, '.title': 1}
+CLAIM H05 STIX bundle mojibake_strings=96 objects=48 c1_chars=1524 by_path={'.external_references[].description': 94, '.name': 1, '.description': 1}
+CLAIM H05 MISP attributes mojibake_strings=1 attributes=1 c1_chars=0 by_path={'.value': 1}
+CLAIM H05 FIRE legit_flagged=[] planted_flagged=True repairs_to_original=True

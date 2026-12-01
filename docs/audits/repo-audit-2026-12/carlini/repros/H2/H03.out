@@ -1,0 +1,10 @@
+CLAIM H03 taxii_resource_rule_errors=0 {}
+CLAIM H03 envelope_objects=65556 manifest_records=65556 manifest_dupes=0 in_manifest_not_envelope=0 in_envelope_not_manifest=0 version_ne_modified=0
+CLAIM H03 date_added distinct=20 top=[('2026-05-16T00:00:00.000Z', 24125), ('2026-06-10T00:00:00.000Z', 16318), ('2024-01-01T00:00:00.000Z', 9187)] date_added_eq_created={('attack-pattern', True): 54, ('vulnerability', True): 9132, ('identity', True): 1, ('x-genai-incident', True): 15999, ('relationship', True): 40370}
+  attack-pattern: distinct_date_added=1 top=[('2024-01-01T00:00:00.000Z', 54)]
+  vulnerability: distinct_date_added=1 top=[('2024-01-01T00:00:00.000Z', 9132)]
+  identity: distinct_date_added=1 top=[('2024-01-01T00:00:00.000Z', 1)]
+  x-genai-incident: distinct_date_added=19 top=[('2026-05-16T00:00:00.000Z', 7272), ('2026-06-10T00:00:00.000Z', 4203)]
+  relationship: distinct_date_added=19 top=[('2026-05-16T00:00:00.000Z', 16853), ('2026-06-10T00:00:00.000Z', 12115)]
+CLAIM H03 envelope_vs_release_bundle same_ids=True differing_objects=0
+CLAIM H03 FIRE broken_copy_rule_errors={'discovery missing:title': 1, 'manifest missing:date_added': 1} version_ne_modified=1
