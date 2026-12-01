@@ -3287,7 +3287,9 @@ def main():
     # W1-4.1: refuse a well-formed SHORT merge input vs its previous committed
     # version (baseline: $GENAI_OVERRIDE_BASELINE, else HEAD) before anything is
     # read or written. See scripts/input_guard.py for the per-context baselines.
-    input_guard.enforce(_override_root(), suffix=abort_sentence())
+    # The baseline is the D140/D141 one, resolved (and failed closed) by the same code.
+    input_guard.enforce(_override_root(), _resolve_override_baseline(), use_env=False,
+                        suffix=abort_sentence())
     # 0) Load the previous output: timestamps, the id-by-key map (so stable
     #    INC-* IDs survive a rebuild), and the monotonic ID counter.
     prev_ts, prev_id_by_key, next_id = _load_prev_state()
