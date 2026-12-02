@@ -157,6 +157,9 @@ def test_planted_stale_count_is_caught_end_to_end(tmp_path, monkeypatch):
     monkeypatch.setattr(lib, "DOC_SURFACES", [surface])
     monkeypatch.setattr(checker, "DOC_SURFACES", [surface])
     monkeypatch.setattr(checker, "ROOT", tmp_path)
+    # W2/R11: the live-doc sweep reads its pinned baseline from the checked root
+    (tmp_path / "tests" / "baselines").mkdir(parents=True)
+    (tmp_path / "tests" / "baselines" / "live_docs_baseline.json").write_text("{}", encoding="utf-8")
 
     assert checker.main() == 1  # stale marker value: caught
 
