@@ -451,6 +451,7 @@ REGISTERED_PRODUCERS = {
     "audit_cve_bridge.py": "INTERNAL (audit report)",
     "make_og_image.py": "INTERNAL (renders counts into an image, no per-row fields)",
     "parse_existing.py": "INTERNAL (build input)",
+    "benchmark_atlas.py": "INTERNAL (WS2-T1 ATLAS benchmark; writes metrics to docs/LABEL_QUALITY.md, no per-row fields)",
     "ingest_aiaaic_sheet.py": "INTERNAL (ingest, reads the corpus for cross-reference)",
     "ingest_aiid_snapshot.py": "INTERNAL (ingest)",
     "ingest_cve_rejections.py": "INTERNAL (ingest, reads the corpus only for its CVE ids; writes a status snapshot, no per-row fields)",
