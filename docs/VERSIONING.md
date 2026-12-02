@@ -499,6 +499,7 @@ stamped:
 | STIX `attack-pattern` | `modified` | the pinned ATLAS `release_date` (floor 2024-01-01), same version suffix |
 | STIX `vulnerability` | `modified` | constant (a CVE object's content is its id), same version suffix |
 | STIX `identity` (carries `x_taxonomy_versions`) | `modified` | newest of every incident's `updated` and the taxonomy release dates, with `EXPORTER_VERSION + (revision − 1)` in the millisecond field, where *revision* is the 1-based position of the current `taxonomy_versions` in `scripts/taxonomy_versions.py` `REVISIONS` (`tv_revision()`); the only STIX object that carries the revision term |
+| STIX `revoked` tombstone (R02, D184 RU-08) | `modified` | strictly later than the last published version: the withdrawal release date with `EXPORTER_VERSION` in the millisecond field, or the last published `modified` + 1 ms if that is not later. The withdrawn set is `data/feed_withdrawals.json`, append-only, derived by `scripts/feed_withdrawals.py` from two release bundles; an id that is live again is not tombstoned |
 | TAXII `manifest.json` | `version` / `date_added` | the object's `modified` / `created` (no separate state) |
 | MISP event + manifest | `timestamp` | newest `updated` among the event's incidents (fallback `added`, then Jan 1 of the event's year), in Unix seconds, plus `scripts/export_misp.py` `EXPORTER_VERSION + (revision − 1)` seconds, *revision* as for the STIX `identity` row (every event carries the taxonomy-version machinetags) |
 
@@ -507,7 +508,7 @@ stamped:
 change keeps a byte-identical SDO across builds.
 
 **Bump `EXPORTER_VERSION` (STIX and/or MISP) in the same change as any of:**
-a new or removed `x_` property or machinetag, a changed `source_name`/comment,
+a new or removed `x_` property or machinetag (`x_status` and the `genai-incidents:status` tag, EXPORTER_VERSION 2), a changed `source_name`/comment,
 a changed mapping from entry to object, or a re-derivation of a field the
 exporter reads that is *not* in `_CONTENT_FIELDS` (`source_freshness` only:
 re-deriving it does not move `updated`; `tier`, `quality_tier`, `corpus` and
