@@ -35,7 +35,7 @@ import uuid
 from pathlib import Path
 
 from entry_status import stands
-from export_stix import build_bundle, NS, _owasp_llm_source_name
+from export_stix import build_bundle, load_withdrawals, NS, _owasp_llm_source_name
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data"
@@ -59,8 +59,8 @@ def _write(path: Path, obj: dict) -> None:
     )
 
 
-def build(incidents: list[dict]) -> int:
-    bundle = build_bundle(incidents)
+def build(incidents: list[dict], withdrawals: dict | None = None) -> int:
+    bundle = build_bundle(incidents, withdrawals)
     objects = bundle["objects"]
 
     api_root = f"{BASE_URL}/taxii2/api/"
@@ -209,7 +209,7 @@ def main() -> None:
     # primary source) entries stay in data/incidents.json so their IDs
     # resolve, but are not published into downstream feeds.
     incidents = [e for e in incidents if stands(e)]
-    n = build(incidents)
+    n = build(incidents, load_withdrawals())
     print(f"[taxii] wrote static TAXII-compatible discovery document ({n} objects, 1 collection) "
           f"-> docs/taxii2/  [collection {COLLECTION_ID}]")
 

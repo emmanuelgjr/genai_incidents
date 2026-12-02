@@ -136,6 +136,13 @@ jobs:
           fi
           echo "shards clean: no raw HTML tags beyond the incident-anchor wrappers."
 
+      - name: Validate the FULL STIX bundle with the reference validator (R04)
+        # Every object, not a sample: the 2026-12 audit's 1,457-object sample
+        # missed 2,173 invalid `cve` references. Fails on any invalid object.
+        run: |
+          python scripts/export_stix.py
+          python scripts/validate_stix_bundle.py data/incidents.stix.json
+
       - name: Build pip package (smoke)
         run: |
           pip install --quiet --upgrade build

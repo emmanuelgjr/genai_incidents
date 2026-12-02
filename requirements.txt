@@ -1,3 +1,4 @@
 jsonschema>=4.21,<5
 pytest>=8.0,<9
+stix2-validator>=3.2,<4  # reference STIX 2.1 validator: tests/test_export_stix.py + validate.yml (R04)
 PyYAML>=6.0,<7   # only needed by scripts/ingest_external.py for ATLAS YAML
