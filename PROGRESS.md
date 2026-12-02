@@ -570,6 +570,7 @@ The gate then re-runs only the Verification blocks plus string checks.
   - **benchmark_atlas --check gate OK** (the first merge-path change under invariant 8);
   - self_check 6/6.
   **PR #125** opened so the pull_request field-delta step checks W1's zero-data-delta claim. Merge when it is green.
+- **✅ W1 DONE (2026-12-02), merge ac8476cd** (second parent be7ea7d7). PR #125 CI was green on the integrated tip: validate 3.12/3.13 (run 46938634632), a11y, and CodeQL. The pull_request field-delta step printed `added=0 removed=0 fields_changed={} errors=0`, which confirms W1's zero-data-delta claim through a different route (agreement 6). The merge deletes no files. Gate record: bounce #1 (security fail-open, fixed in b0532ede), then the regate-w1 PASS (already on the board). W1-F follow-ups stay open as recorded. Next: integrate main into W4 (a631cf34), run W2's guards and the benchmark, get PR #124 green, then merge.
 - **WS2-T2 (the human validation study) stays BLOCKED** on the second annotator (WS5-T2a / RU-20 e4). C4 (the D180 assisted relabel) is its interim route.
 
 ## 🧭 2026-11-30: USER GOAL (part 3): "hard audit the whole repo. apply the carlini loop, verify opportunities for improvement."
