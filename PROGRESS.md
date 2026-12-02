@@ -536,6 +536,28 @@ The gate then re-runs only the Verification blocks plus string checks.
   - the leak test checks the helpers, not run_*; a bypass is caught by another route (`test_check_passes_at_head` + `--check`);
   - plus the bounce-1 follow-ups: ratchet, atlas-refresh PR-body re-baseline note, "armed: no" metrics, the plan :139 supersede note.
   **Integration before merge (foreman):** origin/main merged into the branch as `c9e05a07` (one Makefile .PHONY conflict, resolved as the union `benchmark-atlas self-check`). On the integrated tree: **self_check 6/6 ok** (W2's guards), check_stats_drift clean, `benchmark_atlas --check` gate OK. Branch CI 46933550556 dispatched on c9e05a07. Merge to main when it is green.
+- **✅ W1 re-gate PASS (regate-w1 on `7966f932`)**, after one re-prompt. **Gate verdict (testimony): "VERDICT: PASS. DEFECTS: none."**
+  **Evidence the gate measured by its own route:**
+  - scope is 5 files with no deletions;
+  - the guard's own enumeration gives 45 inputs / 56 measures (= the doc);
+  - the 200-row prior drop gives rc 0, with 200 lost / 191 minted per-entity (correctly listed as not covered);
+  - **a corrupt prior incidents.json → `[FATAL] R08`, nothing written** (the old code exited 1 only incidentally, via the CVE-2023-29374 curation check);
+  - the 3 new tests fail on the old code;
+  - **the zero-measure refusal fires** on a committed dict snapshot (the old code passed it silently); no current snapshot trips it;
+  - a clean build leaves data/ byte-identical;
+  - the CHANGELOG is checked line by line against the code (input_guard.py:207-208, :221, :82-87);
+  - scratch suite 1839p/5s/1x;
+  - CI 46808493319 headSha 7966f932 success;
+  - 0 control bytes.
+  **Advisories → follow-up W1-F:**
+  - the legacy shrink is caught on every tested drop (5 shapes) by the HIAI attachment check, not only "for that row" (the dated doc needs a dated note, not an edit);
+  - a stale comment at merge_and_dedupe.py:2787-2789;
+  - a latent swallow in the step-7 prev_generated read (~:3808; unreachable today);
+  - **`scripts/ingest_aiid_snapshot.py:155` swallows a corrupt data/incidents.json** (an R08 candidate on the ingest side);
+  - the no-.git WARNING applies only when GENAI_OVERRIDE_BASELINE is unset;
+  - a missing incidents.json is not a working first build in the repo (pre-existing);
+  - the optional fix was packaged in the same commit.
+  Merge after WS2-T1, with main integrated into the branch first and W2's guards run.
 - **WS2-T2 (the human validation study) stays BLOCKED** on the second annotator (WS5-T2a / RU-20 e4). C4 (the D180 assisted relabel) is its interim route.
 
 ## 🧭 2026-11-30: USER GOAL (part 3): "hard audit the whole repo. apply the carlini loop, verify opportunities for improvement."
