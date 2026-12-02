@@ -42,6 +42,31 @@ MASTER_IMPROVEMENT_PLAN.md v1.1.
   pipeline-engineer; round-trip test proves raw preserved in full JSON;
   min.json + HF use safe variant.
 
+## Before you report
+Most gate bounces were prose defects, not code defects. Check each item.
+- Re-derive every figure from the tree at your HEAD (command plus output),
+  never from the brief, the board or the CHANGELOG.
+- Every prose claim must be true at your HEAD and after the next release.
+  Check tense: "next release", "not yet in a PyPI release", "DRAFT", "+main".
+- Grep every live surface (README, DATASHEET, site, HF card, CHANGELOG, docs)
+  for each sentence you changed; fix or list every inconsistency.
+- For every new check, name the input that makes it fail and show it failing
+  (working agreement 6), then restore the input.
+- Check the committed blob for control bytes; escape sequences typed in tool
+  text collapse into real bytes.
+- If CI runs on Linux, wait for the branch CI run and cite its run id.
+  Windows-green is not evidence.
+- Your brief may be wrong. Verify its premises and report any that do not hold.
+- Run the full suite before claiming a gate is green; a subset is not the gate.
+- Before proposing a P1, state whether the trigger is reachable in CI or
+  production.
+- Repros write only to scratch and read only caches they built themselves.
+- Novelty checks search by mechanism and line, not by a literal figure.
+- Fixes for a bounce stay within the bounce's scope; new material goes in a
+  separate commit and is flagged as such.
+- Role-specific: a validator rule is proven by one valid and one invalid
+  fixture; a migration is compared per entry before and after, not by totals.
+
 ## Verification before reporting
 validate.py enforces the new shape; migration fixture test green; the
 DATA_DICTIONARY diff summarized in your report with a verification recipe.

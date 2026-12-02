@@ -1,12 +1,24 @@
-.PHONY: feed-withdrawals integrity verify-integrity package-manifest release-assets build validate lint-atlas atlas-fetch atlas-pin render merge install clean test stix taxii misp huggingface ingest-cve ingest-kev ingest-cve-rejections ingest-airi ingest-aiaaic ingest-aiid ingest-oecd-aim ingest-redteam ingest-avid ingest-hackingincidents ingest-cvelistv5 ingest-arxiv ingest-all render-docs-stats check-stats-drift docs-data verify-docs-data check-dead-filters a11y
+.PHONY: feed-withdrawals guard-inputs benchmark-atlas self-check integrity verify-integrity package-manifest release-assets build validate lint-atlas atlas-fetch atlas-pin render merge install clean test stix taxii misp huggingface ingest-cve ingest-kev ingest-cve-rejections ingest-airi ingest-aiaaic ingest-aiid ingest-oecd-aim ingest-redteam ingest-avid ingest-hackingincidents ingest-cvelistv5 ingest-arxiv ingest-all render-docs-stats check-stats-drift docs-data verify-docs-data check-dead-filters a11y
 
 install:
 	pip install -r requirements.txt
 
-build: merge render render-docs-stats validate lint-atlas
+build: guard-inputs merge render render-docs-stats validate lint-atlas
+
+# W1-4.1: refuse a well-formed SHORT merge input vs its previous committed version
+# (baseline: $GENAI_OVERRIDE_BASELINE, else HEAD). Intended shrinks are acknowledged in
+# data/input_shrink_acks.json. Offline; merge_and_dedupe.py enforces it again.
+guard-inputs:
+	python scripts/input_guard.py
 
 test:
 	pytest tests -q
+
+# One pre-report command (W2): control bytes + mojibake, stats/live-doc drift, slim projection,
+# declared-field delta vs origin/main, schema, doc-guard tests. Non-zero on any failure.
+# `make self-check BASE=HEAD` names another baseline; `make self-check EXPORTS=1` also verifies the export trees.
+self-check:
+	python scripts/self_check.py --base-ref $(or $(BASE),origin/main) $(if $(EXPORTS),--with-exports,)
 
 merge:
 	python scripts/parse_existing.py
@@ -35,6 +47,12 @@ validate:
 # snapshot under ingest/atlas/. Offline; part of `make build`.
 lint-atlas:
 	python scripts/lint_atlas_ids.py
+
+# WS2-T1 / invariant 8: ATLAS ground-truth benchmark. Regenerates the block in
+# docs/LABEL_QUALITY.md, then runs the CI gate (2-point F1 regression + doc drift).
+benchmark-atlas:
+	python scripts/benchmark_atlas.py --write-docs
+	python scripts/benchmark_atlas.py --check
 
 # NETWORK (not part of `make build`): pull the latest ATLAS release through
 # ingest/common.py into ingest/atlas/ (+ sha256 provenance), then re-derive the
@@ -87,7 +105,7 @@ verify-docs-data:
 # for the site's core/detail shards if you want them hashed too.
 integrity: stix taxii misp
 	python scripts/gen_data_integrity.py
-	python scripts/verify_data_integrity.py
+	python scripts/verify_data_integrity.py --require docs/data,docs/taxii2,docs/misp
 
 verify-integrity:
 	python scripts/verify_data_integrity.py

@@ -34,6 +34,31 @@ turning one undifferentiated corpus into three honestly-scoped datasets
 5. WS1-T5: rejects.jsonl per the identifiers-only rule above.
 6. WS1-T6: source_class field + datasheet share-per-class table.
 
+## Before you report
+Most gate bounces were prose defects, not code defects. Check each item.
+- Re-derive every figure from the tree at your HEAD (command plus output),
+  never from the brief, the board or the CHANGELOG.
+- Every prose claim must be true at your HEAD and after the next release.
+  Check tense: "next release", "not yet in a PyPI release", "DRAFT", "+main".
+- Grep every live surface (README, DATASHEET, site, HF card, CHANGELOG, docs)
+  for each sentence you changed; fix or list every inconsistency.
+- For every new check, name the input that makes it fail and show it failing
+  (working agreement 6), then restore the input.
+- Check the committed blob for control bytes; escape sequences typed in tool
+  text collapse into real bytes.
+- If CI runs on Linux, wait for the branch CI run and cite its run id.
+  Windows-green is not evidence.
+- Your brief may be wrong. Verify its premises and report any that do not hold.
+- Run the full suite before claiming a gate is green; a subset is not the gate.
+- Before proposing a P1, state whether the trigger is reachable in CI or
+  production.
+- Repros write only to scratch and read only caches they built themselves.
+- Novelty checks search by mechanism and line, not by a literal figure.
+- Fixes for a bounce stay within the bounce's scope; new material goes in a
+  separate commit and is flagged as such.
+- Role-specific: compare before and after per entry (ID set plus every field),
+  not by aggregate counts; a total can balance while the distribution is wrong.
+
 ## Verification before reporting
 make build && make test green; run the plan's jq acceptance assertions and
 paste command + output into your report. Report ends with a one-line
