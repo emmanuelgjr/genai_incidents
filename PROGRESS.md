@@ -499,6 +499,24 @@ The gate then re-runs only the Verification blocks plus string checks.
   - a tense phrase inside a CARD marker span is skipped;
   - "will land in" was added (same class, accepted).
   The earlier bounce-1 follow-ups also stand: count-only declarations; relationship re-derivation; ATLAS pin marker-templating; field_delta beyond incidents.json; the arXiv 0x08 regex bug; "5 doc surfaces".
+- **⛔⛔ W4 BOUNCE #2 (regate-w4 on `68497630`): ESCALATED TO THE USER** (protocol step 6). All 5 bounce-1 fixes hold where they were made; the ledger engineering, the MISP output delta and the prose re-derive correctly.
+  **Gate verdict (testimony), DEFECTS (both prose, both inside bounce-1 scope):**
+  1. `src/genai_incidents/__init__.py:6-7` (the module docstring, shown by `help()`) still says `query` gives "filtered access over every row". False: 15,999 vs 16,040. This is defect-1's claim on a second live surface, missed by gate 1 too.
+  2. `docs/VERSIONING.md:175-182`: the moved Feed-withdrawals paragraph has no trailing blank line, so "Step (a)'s `make build` … and so is (d)" now renders inside it, cut off from its (a)-(e) antecedents. The split moved rather than being removed.
+  [R] The foreman confirmed both in the tree at 68497630.
+  **Advisory, recommended in the same pass:** the delta doc does not name MISP `manifest.json` (31 timestamp fields, each == its event's +1 s timestamp, 0 mismatches). That is a file omission, not an undeclared value change.
+  **Further advisories → follow-ups:**
+  - the committed-ledger comparison first fires on the SECOND push to main after merge (inherent to introducing it; acceptable);
+  - add `-rs` to the Unit tests step;
+  - the `test_export_stix.py:304-305` docstring is stale.
+  **Evidence:**
+  - PR #124 run 46812159450 (pull_request, headSha 68497630) success, 1771p/2s/1x, ledger baseline = 7582c4b1;
+  - the push-arm fire-proof: a committed deletion with baseline = parent FAILS;
+  - with GENAI_LEDGER_BASELINE set, the only suite change is the ledger test moving from skip to pass (no leak);
+  - the all-zero, empty and unknown base SHAs fail closed;
+  - MISP diff: 33 files (31 events + README + manifest), hashes.csv identical, per-entity only +1 s and 151 tags;
+  - data/incidents.json sha256 312964f6 unchanged;
+  - 0 C0 bytes.
 - **WS2-T2 (the human validation study) stays BLOCKED** on the second annotator (WS5-T2a / RU-20 e4). C4 (the D180 assisted relabel) is its interim route.
 
 ## 🧭 2026-11-30: USER GOAL (part 3): "hard audit the whole repo. apply the carlini loop, verify opportunities for improvement."
