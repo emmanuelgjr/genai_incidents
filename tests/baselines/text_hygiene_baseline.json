@@ -1,7 +1,11 @@
 {
   "control_bytes": {
-    "docs/board-archive/PROGRESS-log-to-2026-10-04.md": 1,
-    "scripts/ingest_arxiv_oaipmh.py": 4
+    "docs/board-archive/PROGRESS-log-to-2026-10-04.md": {
+      "21": 1
+    },
+    "scripts/ingest_arxiv_oaipmh.py": {
+      "8": 4
+    }
   },
   "mojibake_fields": [
     "INC-00313:references",

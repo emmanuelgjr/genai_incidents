@@ -51,13 +51,23 @@ def test_tab_lf_cr_are_allowed(tmp_path):
 
 def test_baseline_pins_count_and_new_occurrences_fail(tmp_path):
     r = _repo(tmp_path, {"a.py": BACKSPACE * 2, "b.py": BEL})
-    base = {**EMPTY_BASE, "control_bytes": {"a.py": 2}}
+    base = {**EMPTY_BASE, "control_bytes": {"a.py": {"8": 2}}}
     errs = th.check(r, base)
     assert len(errs) == 1 and errs[0].startswith("b.py")          # new file fails
-    base = {**EMPTY_BASE, "control_bytes": {"a.py": 1, "b.py": 1}}
+    base = {**EMPTY_BASE, "control_bytes": {"a.py": {"8": 1}, "b.py": {"7": 1}}}
     assert any(e.startswith("a.py") for e in th.check(r, base))     # count rose
-    base = {**EMPTY_BASE, "control_bytes": {"a.py": 3, "b.py": 1}}
+    base = {**EMPTY_BASE, "control_bytes": {"a.py": {"8": 3}, "b.py": {"7": 1}}}
     assert any("lower" in e for e in th.check(r, base))             # baseline stale
+
+
+def test_byte_swap_with_same_count_fails(tmp_path):
+    """One 0x08 removed and one 0x0c added keeps the per-file count; it must still fail."""
+    r = _repo(tmp_path, {"a.py": BACKSPACE * 3 + bytes([12])})
+    base = {**EMPTY_BASE, "control_bytes": {"a.py": {"8": 4}}}
+    errs = th.check(r, base)
+    assert any("0x0c" in e and "allows 0" in e for e in errs)
+    assert any("0x08" in e and "baseline pins 4" in e for e in errs)
+    assert th.check(r, {**EMPTY_BASE, "control_bytes": {"a.py": {"8": 3, "12": 1}}}) == []
 
 
 def test_binary_extensions_skipped(tmp_path):

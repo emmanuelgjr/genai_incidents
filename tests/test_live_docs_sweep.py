@@ -78,3 +78,24 @@ def test_release_phrases_and_markers():
     # release notes may discuss +main and quote totals, but not promise a next release
     n = cld.findings_for_text("labels read +main; 15,999 rows; ships in the next release\n", is_notes=True)
     assert set(n) == {"phrase:next release"}
+
+
+CARD_MUTANT = "The TAXII 2.1 server ships in the next release; the LLM rewrite is not yet in a PyPI release."
+
+
+def test_hf_card_source_is_swept_for_release_tense():
+    import export_huggingface
+    assert cld.check_card(export_huggingface.CARD) == []
+    errs = cld.check_card(export_huggingface.CARD + " " + CARD_MUTANT)
+    assert len(errs) == 2 and any("next release" in e for e in errs) and any("pypi release" in e for e in errs)
+
+
+def test_hf_card_mutant_fails_the_drift_gate_end_to_end(monkeypatch):
+    import export_huggingface
+    monkeypatch.setattr(export_huggingface, "CARD", export_huggingface.CARD + " " + CARD_MUTANT)
+    assert drift.main() == 1
+
+
+def test_wider_release_tense_phrases():
+    for phrase in ("the upcoming release", "it will ship in 2.15", "will land in a later cut"):
+        assert cld.findings_for_text(phrase + " ", is_notes=True), phrase

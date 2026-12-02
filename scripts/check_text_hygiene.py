@@ -17,8 +17,7 @@ Two checks, both offline and read-only:
 Existing occurrences are NOT fixed here (data/*.json is never hand-edited; source
 files are reported as follow-ups). They are pinned in
 ``tests/baselines/text_hygiene_baseline.json`` so only NEW ones fail:
-  * control bytes: {path: count}; fails if a path's count rises or a new path
-    appears (a count that FALLS also fails, so the baseline stays tight);
+  * control bytes: {path: {byte value: count}}; fails if any (path, byte value) count rises or appears (a count that FALLS also fails, so the baseline stays tight);
   * mojibake / corpus control chars: the exact sorted list of "ROW-ID:field".
 
 This file contains no typed escape sequences on purpose: every special character
@@ -52,15 +51,20 @@ def tracked_files(root: Path) -> list[str]:
     return [p for p in out.decode("utf-8").split(chr(0)) if p]
 
 
-def control_byte_counts(root: Path) -> dict[str, int]:
-    counts: dict[str, int] = {}
+def control_byte_counts(root: Path) -> dict[str, dict[str, int]]:
+    """{path: {byte value (decimal string): count}}. Keyed by byte value so swapping one
+    forbidden byte for another (0x08 out, 0x0c in) is a change, not an invisible no-op."""
+    counts: dict[str, dict[str, int]] = {}
     for rel in tracked_files(root):
         p = root / rel
         if p.suffix.lower() in BINARY_EXT or not p.is_file():
             continue
-        n = len(BAD_BYTE_RE.findall(p.read_bytes()))
-        if n:
-            counts[rel] = n
+        per: dict[str, int] = {}
+        for m in BAD_BYTE_RE.finditer(p.read_bytes()):
+            k = str(m.group(0)[0])
+            per[k] = per.get(k, 0) + 1
+        if per:
+            counts[rel] = dict(sorted(per.items(), key=lambda kv: int(kv[0])))
     return counts
 
 
@@ -144,13 +148,15 @@ def check(root: Path = ROOT, baseline: dict | None = None) -> list[str]:
     want = base["control_bytes"]
     got = control_byte_counts(root)
     for rel in sorted(set(got) | set(want)):
-        g, w = got.get(rel, 0), want.get(rel, 0)
-        if g > w:
-            errors.append(f"{rel}: {g} control byte(s), baseline allows {w} -- a C0 byte other than "
-                          f"TAB/LF/CR (or DEL) was committed (an escape sequence collapsed?)")
-        elif g < w:
-            errors.append(f"{rel}: {g} control byte(s) but the baseline pins {w} -- violation fixed; "
-                          f"lower tests/baselines/text_hygiene_baseline.json")
+        gp, wp = got.get(rel, {}), want.get(rel, {})
+        for k in sorted(set(gp) | set(wp), key=int):
+            g, w = gp.get(k, 0), wp.get(k, 0)
+            if g > w:
+                errors.append(f"{rel}: {g} control byte(s) 0x{int(k):02x}, baseline allows {w} -- a C0 byte other "
+                              f"than TAB/LF/CR (or DEL) was committed (an escape sequence collapsed?)")
+            elif g < w:
+                errors.append(f"{rel}: {g} control byte(s) 0x{int(k):02x} but the baseline pins {w} -- violation "
+                              f"fixed; lower tests/baselines/text_hygiene_baseline.json")
     moji, ctrl = corpus_findings(root)
     for key, found, label in (("mojibake_fields", moji, "mojibake"),
                               ("corpus_control_chars", ctrl, "control character")):

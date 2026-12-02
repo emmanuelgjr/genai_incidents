@@ -18,7 +18,7 @@ Three finding kinds, outside any ``<!-- stats:KEY -->`` marker span:
   group   a thousands-grouped number literal (``15,999``)
   bare    a 5+-digit number WITHOUT separators followed by incidents/rows/entries/records
           (``16123 incidents``; ``NUMBER_LITERAL_RE`` cannot see it)
-  phrase  release-tense prose: "next release", "not yet in a PyPI release", "DRAFT", "+main"
+  phrase  release-tense prose: "next release", "upcoming release", "will ship in", "will land in", "not yet in a PyPI release", "DRAFT", "+main"
           (the latest release notes are checked for the first three only: they legitimately
           discuss version labels)
 
@@ -48,8 +48,9 @@ BASELINE = Path("tests") / "baselines" / "live_docs_baseline.json"
 TOP_LEVEL_LIVE = ["README.md", "CONTRIBUTING.md", "SECURITY.md", "INCLUSION.md", "NOTICE-DATA", ".reuse/dep5"]
 
 BARE_RE = re.compile(r"(?<![\w.,/-])(\d{5,})\+?(?=(?:\s+[A-Za-z-]+){0,2}\s+(?:incidents|rows|entries|records)\b)", re.I)
-PHRASE_RE = re.compile(r"next release|not yet in a PyPI release|\b(?-i:DRAFT)\b|\+main", re.I)
-NOTES_PHRASE_RE = re.compile(r"next release|not yet in a PyPI release|\b(?-i:DRAFT)\b", re.I)
+_TENSE = r"next release|upcoming release|not yet in a PyPI release|will ship in|will land in|\b(?-i:DRAFT)\b"
+PHRASE_RE = re.compile(_TENSE + r"|\+main", re.I)
+NOTES_PHRASE_RE = re.compile(_TENSE, re.I)
 CHANGELOG_TOP_RE = re.compile(r"^##\s+\[(\d+\.\d+\.\d+)\]\s*[—–-]+\s*\d{4}-\d{2}-\d{2}", re.M)
 
 
@@ -86,6 +87,14 @@ def findings_for_text(text: str, is_notes: bool = False) -> Counter:
         for m in phrase_re.finditer(line):
             c[f"phrase:{m.group(0) if m.group(0) == 'DRAFT' else m.group(0).lower()}"] += 1
     return c
+
+
+def check_card(card: str) -> list[str]:
+    """The HF card source (export_huggingface.CARD) ships to Hugging Face verbatim: any
+    release-tense phrase in it is an error (no baseline; the card starts clean)."""
+    c = findings_for_text(card, is_notes=True)
+    return [f"scripts/export_huggingface.py CARD: release-tense phrase {k.split(':', 1)[1]!r} x{n}"
+            for k, n in sorted(c.items()) if k.startswith("phrase:")]
 
 
 def collect(root: Path = ROOT) -> dict[str, dict[str, int]]:

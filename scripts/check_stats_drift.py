@@ -379,6 +379,7 @@ def main() -> int:
     all_errors.extend(check_hf_card_template(export_huggingface.CARD))
     import check_live_docs  # W2/R11: every live doc, not only DOC_SURFACES
     all_errors.extend(check_live_docs.check(ROOT))
+    all_errors.extend(check_live_docs.check_card(export_huggingface.CARD))
 
     if all_errors:
         print("::error::Doc surfaces have drifted from data/stats.json (invariant 6):")
