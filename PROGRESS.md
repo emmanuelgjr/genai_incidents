@@ -476,6 +476,11 @@ The gate then re-runs only the Verification blocks plus string checks.
   - split the git code out of the build-imported module;
   - the release asset was not compared;
   - CHANGELOG/Makefile conflicts with W1/WS2-T1.
+- **Re-gates in flight; each specialist is FROZEN while its gate runs** (the lesson from W4's moved tree):
+  - **W2** `regate-w2` on `7eb94792` (PR #120 run 46808570723 green, 1806p/1x);
+  - **W1** `regate-w1` on `7966f932` (CI 46808493319 green, 1839p; coverage record committed; the corrupt-`data/incidents.json` R08 swallow fixed; zero-measure snapshot fail-closed);
+  - **W4** `regate-w4` on `68497630` (CI 46810361827 green; a separate `GENAI_LEDGER_BASELINE` env step to avoid the S14 leak; **draft PR #124** opened to exercise the PR arm);
+  - **WS2-T1** `regate-ws2t1` on `ef79f29d`.
 - **WS2-T2 (the human validation study) stays BLOCKED** on the second annotator (WS5-T2a / RU-20 e4). C4 (the D180 assisted relabel) is its interim route.
 
 ## 🧭 2026-11-30: USER GOAL (part 3): "hard audit the whole repo. apply the carlini loop, verify opportunities for improvement."
