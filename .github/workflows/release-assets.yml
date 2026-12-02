@@ -48,7 +48,7 @@ jobs:
       - name: Manifest + SHA256SUMS for each tree, then verify
         run: |
           python scripts/gen_data_integrity.py
-          python scripts/verify_data_integrity.py
+          python scripts/verify_data_integrity.py --require docs/data,docs/taxii2,docs/misp
       - name: Package the release assets
         run: python scripts/package_release_assets.py
       - name: Verify the licence notices ship in the release set

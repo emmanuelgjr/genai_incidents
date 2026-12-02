@@ -82,7 +82,7 @@ verify-docs-data:
 # for the site's core/detail shards if you want them hashed too.
 integrity: stix taxii misp
 	python scripts/gen_data_integrity.py
-	python scripts/verify_data_integrity.py
+	python scripts/verify_data_integrity.py --require docs/data,docs/taxii2,docs/misp
 
 verify-integrity:
 	python scripts/verify_data_integrity.py
