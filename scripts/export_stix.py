@@ -52,7 +52,6 @@ import json
 import re
 import uuid
 from pathlib import Path
-from urllib.parse import quote, urlsplit
 
 import feed_withdrawals
 from entry_status import stands
@@ -116,21 +115,29 @@ def _content_license(i: dict) -> dict | None:
 _CVE_RE = re.compile(r"CVE-\d{4}-\d{4,}", re.IGNORECASE)
 
 
+_URI_KEEP = frozenset(
+    "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789"
+    "!#$%&'()*+,/:;=?@[]~-._"
+)
+_URI_RE = re.compile(r"^https?://[^/?#\s]+")
+
+
 def _uri(url: str) -> str | None:
     """A reference URL as an RFC 3986 URI, or None when it cannot be one.
 
     STIX 2.1 types ``external_references[].url`` as a URI. Row URLs are IRIs in
     places (173 carry raw Cyrillic/Arabic/German path characters) and 3 hold
-    whitespace (V2-N01). Percent-encode everything outside the URI character
-    set, keeping existing ``%XX`` escapes; the row itself is never edited. A URL
-    with no http(s) scheme or no host is dropped (None) rather than guessed at.
+    whitespace (V2-N01). Percent-encode (UTF-8) every character outside the URI
+    character set, keeping existing ``%XX`` escapes; the row itself is never
+    edited. A URL with no http(s) scheme or no host is dropped (None) rather
+    than guessed at. Pure string handling, no network (invariant 5).
     """
     u = (url or "").strip()
-    out = quote(u, safe="!#$%&'()*+,/:;=?@[]~-._")
-    parts = urlsplit(out)
-    if parts.scheme not in ("http", "https") or not parts.netloc:
-        return None
-    return out
+    out = "".join(
+        c if c in _URI_KEEP else "".join(f"%{b:02X}" for b in c.encode("utf-8"))
+        for c in u
+    )
+    return out if _URI_RE.match(out) else None
 
 
 def _prune(obj):
