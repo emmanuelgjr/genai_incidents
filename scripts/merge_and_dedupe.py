@@ -38,6 +38,13 @@ except ImportError:  # pragma: no cover - script path fallback
     _sys2.path.insert(0, str(Path(__file__).resolve().parent))
     import input_guard
 
+try:
+    import id_contract
+except ImportError:  # pragma: no cover - script path fallback
+    import sys as _sys3
+    _sys3.path.insert(0, str(Path(__file__).resolve().parent))
+    import id_contract
+
 
 def _load_committed_json(path, default=None, required: bool = False):
     """Parse a committed curation/mapping/snapshot input, FAIL CLOSED (R08).
@@ -2057,6 +2064,10 @@ def _load_prev_state() -> tuple[
         m = re.match(r"^INC-(\d+)$", i)
         if m:
             max_n = max(max_n, int(m.group(1)))
+    # V1-N01: mint above the committed HIGH-WATER MARK too, so the vanished current
+    # maximum id (neither live nor tombstoned) can never be re-issued. A corrupt mark
+    # aborts (id_contract.read_hwm); a missing one is a first build.
+    max_n = max(max_n, id_contract.read_hwm(DATA.parent) or 0)
     next_id = max_n + 1
     return timestamps, id_by_key, next_id
 
@@ -4045,6 +4056,19 @@ def main():
                     if f not in removed_terminal:
                         removed_terminal.add(f)
                         changed = True
+    # 8c) ID-contract guard (audit R06/R20/V1-N01/R17). Before ANY write: every id ever
+    #     published in a release tag is live or tombstoned; no duplicate ids; a newly minted
+    #     id is above the high-water mark; a newly merged PUBLISHED id is acknowledged in
+    #     data/id_merge_acks.json. Baseline = the D140/D141 one. A tree with no git
+    #     metadata (a test's tmp tree) skips the git-dependent parts with a warning.
+    _idc_root = DATA.parent
+    _idc_rev = _resolve_override_baseline() if (_idc_root / ".git").exists() else None
+    _idc = id_contract.enforce(
+        _idc_root, _idc_rev, [e.get("id") for e in deduped], deprecations_all,
+        id_contract.AUTO,
+        suffix=abort_sentence(), live_keys=id_contract.live_keys_from_rows(deduped))
+    _write_output(DATA / "id_high_water.json", id_contract.hwm_text(_idc["mark"]))
+
     if deprecations_all:
         _write_output(
             DEPRECATIONS_PATH,

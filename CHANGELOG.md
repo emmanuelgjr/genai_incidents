@@ -7,6 +7,12 @@ ingest expansions, patch bumps for routine refreshes and bug fixes.
 
 ## [Unreleased]
 
+### Added - published-ID contract guard (W1 follow-on, audit 2026-12 R06/R20/V1-N01/R17; no data change)
+
+- `scripts/id_contract.py` (offline) fails when: (a) an id that appears in ANY `v*` release tag, or was live at the baseline, is neither live nor tombstoned (checking the last tag alone misses a truncated `id_deprecations.json` that the union of all tags catches); (b) `data/incidents.json` has a duplicate or id-less row (`validate.py` passes a count-preserving duplicate); (c) the high-water mark falls, is below an id ever seen, a new id is minted at or below it, or a published id now identifies a different incident (no source/CVE id in common with any tag); (d) a NEW `merged` tombstone retires a published id without an exact `{from, into, reason}` entry in `data/id_merge_acks.json`.
+- `data/id_high_water.json` is written by the build and never hand-edited; `merge_and_dedupe.py` now mints above it (V1-N01) and runs the guard before its first write. `make build` runs `make id-contract`; `validate.yml` runs it before and after the re-merge (same named baseline) and includes the mark in the drift paths.
+- A shallow or tagless git checkout fails with a message (`fetch-depth: 0`); a tree with no git metadata warns and skips the git-dependent parts.
+
 ### Added - merge-input shrink guard and fail-closed curation/mapping loaders (W1-4.1, audit 2026-12 R08; no data change)
 
 - `scripts/input_guard.py` compares every merge input (every `ingest/*.json` snapshot, `mappings/*.json`, `data/curation_overrides.json`, `id_deprecations.json`, `issue88_remediation.json`, `source_freshness.json`, `ingest/cisa_kev.json`, `cve_rejections.json`, the attach file and the `docs/audits` ruled-append and split ledgers) with its previous committed version and refuses a well-formed SHORT file (fewer keys or rows, a renamed key, a missing file). The baseline is `$GENAI_OVERRIDE_BASELINE` when set (PR CI: `HEAD^1`), otherwise `HEAD`; an unresolvable baseline or a shallow clone that cannot show it fails closed. An intended shrink is acknowledged by an exact entry (file, collection, old count, new count, reason) in `data/input_shrink_acks.json`. It runs first in `make build` (`make guard-inputs`), at the top of `merge_and_dedupe.py`, and in the validate.yml re-merge step.

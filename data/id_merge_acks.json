@@ -1,0 +1,4 @@
+{
+  "_doc": "Reviewable acknowledgements for a NEW 'merged' tombstone whose 'from' id is published (scripts/id_contract.py, check d). An entry excuses exactly one {from, into} pair and needs a reason of at least 15 characters. Hand-maintained, like input_shrink_acks.json; inert once the tombstone is committed (the baseline then contains it).",
+  "acks": []
+}
