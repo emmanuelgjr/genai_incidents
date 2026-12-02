@@ -558,6 +558,12 @@ The gate then re-runs only the Verification blocks plus string checks.
   - a missing incidents.json is not a working first build in the repo (pre-existing);
   - the optional fix was packaged in the same commit.
   Merge after WS2-T1, with main integrated into the branch first and W2's guards run.
+- **W4 D185 apply: `a631cf34`** (fresh `w4-apply`; it found the 3 edits uncommitted in the worktree from the replaced instance, verified them, and committed them). **[R] Foreman string check (D185), all PASS:**
+  1. The module docstring now says query() applies the same default and opt-in as load_incidents; by_id/by_cve/resolve_* read every row. Measured at the tip: query()=15,999, include_retracted=True 16,040, load_incidents()=15,999.
+  2. The VERSIONING Feed-withdrawals paragraph is moved after "Run `make build` in full.", with blank lines on both sides; the diff vs 68497630 shows the original step-3 text is contiguous again.
+  3. The delta doc names `misp/manifest.json` (31 timestamps, +1 s, each = its event's; matching the gate's 0-mismatch measurement).
+  The foreman's own live-surface grep (README, docs/*.md, docs/index.html, src, the HF CARD) for query()/every-row claims finds only version-qualified hits (README:25, README:144 = the v2.14.0 notes, DATA_DICTIONARY:280).
+  **Remaining before merge:** PR #124 conflicts with main (Makefile), so it gets no PR runs. The foreman integrates main into the branch after WS2-T1 and W1 land, runs W2's guards, and needs CI green on the integrated tip.
 - **WS2-T2 (the human validation study) stays BLOCKED** on the second annotator (WS5-T2a / RU-20 e4). C4 (the D180 assisted relabel) is its interim route.
 
 ## 🧭 2026-11-30: USER GOAL (part 3): "hard audit the whole repo. apply the carlini loop, verify opportunities for improvement."
