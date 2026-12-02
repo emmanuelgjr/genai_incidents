@@ -194,8 +194,9 @@ def test_x_source_freshness_only_on_marked_sdos_with_exact_keys():
     incs = {o["x_incident_id"]: o for o in b["objects"] if o["type"] == "x-genai-incident"}
     assert incs["INC-00002"]["x_source_freshness"] == _MARK
     assert "x_source_freshness" not in incs["INC-00001"]
-    assert "stale" not in incs["INC-00002"]["labels"]          # never pushed into labels
-    assert "airi_navigator" not in incs["INC-00002"]["labels"]
+    # never pushed into labels (labels is omitted when the row has no tags, R04)
+    assert "stale" not in incs["INC-00002"].get("labels", [])
+    assert "airi_navigator" not in incs["INC-00002"].get("labels", [])
 
 
 def test_x_source_freshness_drops_null_keys_rather_than_emitting_them():

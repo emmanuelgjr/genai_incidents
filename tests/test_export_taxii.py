@@ -61,3 +61,22 @@ def test_deterministic(tmp_path, monkeypatch):
     t.build(_INCIDENTS)  # rebuild into same dir
     assert (out / "discovery.json").read_text(encoding="utf-8") == first
     assert coll.read_text(encoding="utf-8") == first_obj
+
+
+def test_readme_modified_claim_matches_content_fields(tmp_path, monkeypatch):
+    """R61: the README said tier/quality_tier/corpus/content_license reach
+    `modified` only through an exporter-version bump. They are in
+    merge_and_dedupe._CONTENT_FIELDS (D73/D81), so they move `updated`. Compare
+    the generated README with the real list."""
+    import re
+    import merge_and_dedupe as md
+    out, _ = _build(tmp_path, monkeypatch)
+    text = " ".join((out / "README.md").read_text(encoding="utf-8").split())
+    m = re.search(r"\(((?:`\w+`[, ]*(?:and )?)+) are content fields and move `updated`", text)
+    assert m, "README must list the content fields that move `updated`"
+    claimed = set(re.findall(r"`(\w+)`", m.group(1)))
+    assert claimed and claimed <= set(md._CONTENT_FIELDS)
+    # the one field the README says does NOT move `updated` must not be one
+    assert "source_freshness" not in md._CONTENT_FIELDS
+    assert "`source_freshness` alone does not" in text
+    assert "only through an exporter-version bump" not in text

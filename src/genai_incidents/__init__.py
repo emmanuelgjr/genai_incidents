@@ -4,7 +4,8 @@ The dataset is shipped as package data (``incidents.min.json``); no
 network calls are made at import time. Use :func:`load_incidents` for
 the rows that stand (it drops ``retracted`` and ``unverified`` rows unless
 called with ``include_retracted=True``), or :func:`query` for filtered access
-over every row.
+(it applies the same default and the same ``include_retracted=True`` opt-in;
+:func:`by_id`, :func:`by_cve` and the ``resolve_*`` helpers read every row).
 
 Example::
 
@@ -26,13 +27,17 @@ Example::
 
 from __future__ import annotations
 
+from copy import deepcopy
 from dataclasses import dataclass, field
 from importlib.resources import files
 from functools import lru_cache
 import re
 from typing import Any, Iterable, Iterator, Literal
 
+from ._version import __version__
+
 __all__ = [
+    "__version__",
     "VERSION",
     "load_incidents",
     "load_schema",
@@ -48,7 +53,11 @@ __all__ = [
     "IdStatus",
 ]
 
-VERSION = "2.0.0"
+#: Deprecated alias of :data:`__version__`. Until v2.15 this constant read
+#: "2.0.0" in every release (the schema's first version, never bumped), so it
+#: was wrong for every consumer that read it as the package version (R05).
+#: It now equals ``__version__``; new code should use ``__version__``.
+VERSION = __version__
 
 
 @lru_cache(maxsize=1)
@@ -130,14 +139,18 @@ def load_incidents(include_retracted: bool = False) -> list[dict[str, Any]]:
     included (the old behaviour). The parameter name is kept as ruled even
     though it governs ``unverified`` rows too.
 
-    ``query()``, ``by_id()``, ``by_cve()`` and the ``resolve_*`` helpers are
-    NOT filtered by this and read every row, so a retracted or unverified
-    row can be found by ID.
+    ``by_id()``, ``by_cve()`` and the ``resolve_*`` helpers are NOT filtered
+    by this and read every row, so a retracted or unverified row can be found
+    by ID. ``query()`` is filtered the same way as this function (since the
+    next release after v2.14.0; ``query(include_retracted=True)`` restores
+    every row).
+
+    The rows are copies: mutating one does not change what later calls return.
     """
     rows = _load_raw().get("incidents", [])
     if include_retracted:
-        return list(rows)
-    return [e for e in rows if e.get("status") not in _NOT_STANDING]
+        return deepcopy(rows)
+    return [deepcopy(e) for e in rows if e.get("status") not in _NOT_STANDING]
 
 
 def load_schema() -> dict[str, Any]:
@@ -246,6 +259,7 @@ def query(
     tier: str | None = None,
     has_cve: bool | None = None,
     text: str | None = None,
+    include_retracted: bool = False,
 ) -> Iterator[dict[str, Any]]:
     """Iterate over incidents matching all the given filters.
 
@@ -259,9 +273,13 @@ def query(
     It is a different axis from ``quality_tier`` (vetting level) — neither
     substitutes for the other.
 
-    **Returns every row, including ``retracted`` and ``unverified`` ones**
-    (unlike ``load_incidents()``, whose default excludes them). Filter on
-    ``status`` if you want only rows that stand.
+    **PUBLIC BEHAVIOUR CHANGE (R43, D184 RU-07).** By default this excludes
+    ``retracted`` and ``unverified`` rows, exactly like :func:`load_incidents`,
+    so ``len(list(query())) == len(load_incidents())`` and every count agrees
+    with the published ``incident_count``. ``disputed`` rows stay. Pass
+    ``include_retracted=True`` for the earlier behaviour (every row, 41 more
+    than ``incident_count`` at v2.14.0). ``by_id``/``by_cve``/``resolve_*``
+    stay unfiltered. Yielded rows are copies.
 
     **Carry-in caveat (WS6-T9, 2026-09-18; corrected 2026-10-01):** this
     note originally said ``tier=`` matched nothing until the dataset was
@@ -281,6 +299,8 @@ def query(
     }
     needle = text.lower().strip() if text else None
     for e in _load_raw().get("incidents", []):
+        if not include_retracted and e.get("status") in _NOT_STANDING:
+            continue
         if not _matches(e, filters):
             continue
         if has_cve is True and not e.get("cve_ids"):
@@ -298,27 +318,47 @@ def query(
             ).lower()
             if needle not in hay:
                 continue
-        yield e
+        yield deepcopy(e)
+
+
+@lru_cache(maxsize=1)
+def _index() -> dict[str, dict[str, Any]]:
+    return {e["id"]: e for e in _load_raw().get("incidents", []) if e.get("id")}
+
+
+def _norm(inc_id: str) -> str:
+    """``" inc-00001 "`` -> ``"INC-00001"`` (non-strings are returned as is)."""
+    return inc_id.strip().upper() if isinstance(inc_id, str) else inc_id
+
+
+def _row(inc_id: str) -> dict[str, Any] | None:
+    """The shared cached row (never hand this out; internal use only)."""
+    if not isinstance(inc_id, str):
+        return None
+    return _index().get(_norm(inc_id))
 
 
 def by_id(inc_id: str) -> dict[str, Any] | None:
-    """Return the incident with the given ``INC-NNNNN`` id, or ``None``.
+    """Return a copy of the incident with the given ``INC-NNNNN`` id, or ``None``.
 
+    Case- and whitespace-insensitive (``" inc-00001 "`` finds ``INC-00001``).
     Searches every row, including ``retracted`` and ``unverified`` ones.
     """
-    for e in _load_raw().get("incidents", []):
-        if e.get("id") == inc_id:
-            return e
-    return None
+    e = _row(inc_id)
+    return deepcopy(e) if e is not None else None
 
 
 def by_cve(cve: str) -> list[dict[str, Any]]:
     """Return every incident that lists ``cve`` in ``cve_ids``.
 
-    Includes ``retracted`` and ``unverified`` rows; check ``status``.
+    Includes ``retracted`` and ``unverified`` rows; check ``status``. Returns
+    copies. Raises ``TypeError`` for a non-string argument.
     """
+    if not isinstance(cve, str):
+        raise TypeError(f"cve must be a string like 'CVE-2026-0001', got {type(cve).__name__}")
     cve_u = cve.strip().upper()
-    return [e for e in _load_raw().get("incidents", []) if cve_u in (e.get("cve_ids") or [])]
+    return [deepcopy(e) for e in _load_raw().get("incidents", [])
+            if cve_u in (e.get("cve_ids") or [])]
 
 
 def resolve_id(inc_id: str) -> str | None:
@@ -354,6 +394,7 @@ def resolve_id(inc_id: str) -> str | None:
     should use :func:`resolve_id_group`, not this function. To learn WHY
     this function returned ``None`` (a split group, a release-dependent ID,
     a pre-tombstone drop, a withdrawal), use :func:`resolve_id_status`."""
+    inc_id = _norm(inc_id)
     if by_id(inc_id) is not None:
         return inc_id
     deprec = _load_deprecations()
@@ -378,6 +419,7 @@ def resolve_id_group(inc_id: str) -> list[str]:
     successor is reachable at all, and otherwise every currently-live ID
     the chain (fanning out through any list-valued hop) resolves to.
     Cycle-safe: a ``from`` visited twice on any branch is not re-walked."""
+    inc_id = _norm(inc_id)
     if by_id(inc_id) is not None:
         return [inc_id]
     deprec = _load_deprecations()
@@ -405,6 +447,8 @@ def resolve_id_group(inc_id: str) -> list[str]:
 
 IdStatusKind = Literal[
     "live",
+    "retracted",
+    "unverified",
     "successor",
     "group",
     "release-dependent",
@@ -426,7 +470,14 @@ class IdStatus:
 
     ``status`` is one of:
 
-    - ``"live"``: the ID is a current entry; ``successor`` is the ID.
+    - ``"live"``: the ID is a current entry that stands; ``successor`` is the ID.
+    - ``"retracted"`` / ``"unverified"`` (R62, new): the ID is a row of the
+      dataset but that row does not stand (outside ``incident_count`` and the
+      feeds). ``successor`` is still the ID (the row resolves, as before), and
+      ``standing`` is ``False``. Before this, these 41 IDs were reported
+      ``"live"``; code that treats ``status == "live"`` as "safe to cite" now
+      correctly gets a different answer, and code that only reads ``successor``
+      is unchanged.
     - ``"successor"``: retired, with exactly one live successor
       (``successor``). With ``release=``, also the answer for an ID whose
       meaning depended on the release, when that release is covered.
@@ -455,6 +506,14 @@ class IdStatus:
     by_release: dict[str, str] = field(default_factory=dict, hash=False)
     reason: str | None = None
     release: str | None = None
+    #: True unless the ID is a row that does not stand (``retracted`` /
+    #: ``unverified``). Defaults to True so existing constructors and
+    #: retired/unknown IDs (which are not rows) are unaffected.
+    standing: bool = True
+    #: The row's own ``status`` field (``None`` for the usual unmarked row,
+    #: ``"disputed"`` for a disputed one, which stands). Only set for IDs that
+    #: are rows.
+    row_status: str | None = None
 
 
 def _scoped_records(inc_id: str) -> list[dict[str, Any]]:
@@ -491,8 +550,18 @@ def resolve_id_status(inc_id: str, release: str | None = None) -> IdStatus:
     a live ID's meaning is not re-checked against old releases.
     Raises ``ValueError`` for a malformed ``release``."""
     rel = _canonical_release(release) if release is not None else None
-    if by_id(inc_id) is not None:
-        return IdStatus(inc_id, "live", inc_id, (inc_id,), release=rel)
+    inc_id = _norm(inc_id)
+    row = by_id(inc_id)
+    if row is not None:
+        row_status = row.get("status")
+        if row_status in _NOT_STANDING:
+            # R62: the row exists (its ID resolves, invariant 3) but does not
+            # stand: it is outside incident_count and the feeds. Calling it
+            # "live" told a consumer to cite a withdrawn incident.
+            return IdStatus(inc_id, row_status, inc_id, (inc_id,), release=rel,
+                            standing=False, row_status=row_status)
+        return IdStatus(inc_id, "live", inc_id, (inc_id,), release=rel,
+                        standing=True, row_status=row_status)
 
     scoped = _scoped_records(inc_id)
     by_release: dict[str, str] = {}

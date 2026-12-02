@@ -168,8 +168,10 @@ def test_live_withdrawn_unknown_and_bad_release():
 def test_every_published_status_is_one_of_the_documented_kinds():
     import typing
     kinds = set(typing.get_args(gi.IdStatusKind))
-    assert kinds == {"live", "successor", "group", "release-dependent",
-                     "pre-tombstone", "withdrawn", "unknown"}
+    # R62 (2026-12 audit) added "retracted" and "unverified": a row that does
+    # not stand is no longer reported "live".
+    assert kinds == {"live", "retracted", "unverified", "successor", "group",
+                     "release-dependent", "pre-tombstone", "withdrawn", "unknown"}
     froms = {d["from"] for d in _records()}
     assert {gi.resolve_id_status(i).status for i in froms} <= kinds
 

@@ -49,9 +49,11 @@ an `EXPORTER_VERSION` bump too, so those objects move. See docs/VERSIONING.md
 from __future__ import annotations
 
 import json
+import re
 import uuid
 from pathlib import Path
 
+import feed_withdrawals
 from entry_status import stands
 from taxonomy_versions import taxonomy_versions, tv_revision
 
@@ -70,8 +72,11 @@ EPOCH = "2024-01-01T00:00:00.000Z"
 #   0 -- (implicit, up to v2.12.0) modified == updated date, ms field .000;
 #        exporter changes did not move `modified`.
 #   1 -- v2.13.0 item 8: x_source_freshness added (D57); version in the ms field.
+#   2 -- W4 export wave (2026-12 audit R02/R03/R04/R44): per-technique ATLAS
+#        URLs; empty lists and nulls omitted, IRIs percent-encoded (valid STIX
+#        2.1); x_status on disputed rows; `revoked: true` tombstones.
 # Range 0..999 (it is the millisecond field of an RFC 3339 timestamp).
-EXPORTER_VERSION = 1
+EXPORTER_VERSION = 2
 
 ATLAS_URL = "https://atlas.mitre.org/techniques/"
 OWASP_LLM_URL = "https://genai.owasp.org/llmrisk/"
@@ -105,6 +110,51 @@ def _content_license(i: dict) -> dict | None:
     absent -- the row carries no known obligation.
     """
     return i.get("content_license")
+
+
+_CVE_RE = re.compile(r"CVE-\d{4}-\d{4,}", re.IGNORECASE)
+
+
+_URI_KEEP = frozenset(
+    "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789"
+    "!#$%&'()*+,/:;=?@[]~-._"
+)
+_URI_RE = re.compile(r"^https?://[^/?#\s]+")
+
+
+def _uri(url: str) -> str | None:
+    """A reference URL as an RFC 3986 URI, or None when it cannot be one.
+
+    STIX 2.1 types ``external_references[].url`` as a URI. Row URLs are IRIs in
+    places (173 carry raw Cyrillic/Arabic/German path characters) and 3 hold
+    whitespace (V2-N01). Percent-encode (UTF-8) every character outside the URI
+    character set, keeping existing ``%XX`` escapes; the row itself is never
+    edited. A URL with no http(s) scheme or no host is dropped (None) rather
+    than guessed at. Pure string handling, no network (invariant 5).
+    """
+    u = (url or "").strip()
+    out = "".join(
+        c if c in _URI_KEEP else "".join(f"%{b:02X}" for b in c.encode("utf-8"))
+        for c in u
+    )
+    return out if _URI_RE.match(out) else None
+
+
+def _prune(obj):
+    """Drop nulls and empty lists/dicts from a dict (recursively), so no STIX
+    object carries ``[]`` or ``null`` (invalid STIX 2.1, R04). Same pattern as
+    `_source_freshness`. Scalars such as ``0``, ``False`` and ``""`` survive."""
+    if isinstance(obj, dict):
+        out = {}
+        for k, v in obj.items():
+            v = _prune(v)
+            if v is None or (isinstance(v, (list, dict)) and not v):
+                continue
+            out[k] = v
+        return out
+    if isinstance(obj, list):
+        return [_prune(v) for v in obj]
+    return obj
 
 
 def _sid(prefix: str, *parts: str) -> str:
@@ -182,7 +232,48 @@ def _live_cves(i: dict) -> list[str]:
     return [c for c in (i.get("cve_ids") or []) if c not in rej]
 
 
-def build_bundle(incidents: list[dict]) -> dict:
+def load_withdrawals() -> dict:
+    """The committed withdrawal ledger (scripts/feed_withdrawals.py)."""
+    return feed_withdrawals.load(DATA / "feed_withdrawals.json")
+
+
+def _bump_ms(ts: str) -> str:
+    """ts + 1 ms (the millisecond field is the 3 digits before the Z)."""
+    ms = int(ts[-4:-1]) + 1
+    if ms > 999:
+        raise ValueError(f"cannot bump {ts}")
+    return ts[:-4] + f"{ms:03d}Z"
+
+
+def _tombstones(withdrawals: dict, live_ids: set[str]) -> list[dict]:
+    """`revoked: true` objects (R02, D184 RU-08): the SAME id as the object a
+    previous release published, `created` unchanged, `modified` strictly later
+    than the last published version (STIX 2.1 versioning), plus
+    ``x_withdrawn_in`` / ``x_withdrawn_reason``. An id that is live again in
+    this build is skipped: the live object (with a newer `modified`) wins."""
+    out = []
+    for w in withdrawals.get("withdrawals", []):
+        for e in w["objects"]:
+            if e["id"] in live_ids:
+                continue
+            mod = _ts_v(w["date"])
+            if mod <= e["modified"]:
+                mod = _bump_ms(e["modified"])
+            o = {k: v for k, v in e.items() if k != "modified"}
+            if o["type"] == "attack-pattern":
+                # the ledger keeps the last published object verbatim; its URL
+                # was the R03 bug (every technique -> .../techniques/AML)
+                o["external_references"] = [
+                    {**r, "url": ATLAS_URL + r["external_id"]}
+                    for r in o["external_references"]]
+            o.update({"spec_version": "2.1", "modified": mod, "revoked": True,
+                      "x_withdrawn_in": w["version"],
+                      "x_withdrawn_reason": w["reason"]})
+            out.append(o)
+    return out
+
+
+def build_bundle(incidents: list[dict], withdrawals: dict | None = None) -> dict:
     atlas_names = _atlas_names()
     objects: list[dict] = []
     technique_ids: dict[str, str] = {}
@@ -198,14 +289,13 @@ def build_bundle(incidents: list[dict]) -> dict:
     for t in techniques:
         oid = _sid("attack-pattern", t)
         technique_ids[t] = oid
-        base = t.split(".")[0]  # AML.T0051.000 -> AML.T0051 for the URL
         objects.append({
             "type": "attack-pattern", "spec_version": "2.1", "id": oid,
             "created": EPOCH, "modified": ap_modified,
-            "name": atlas_names.get(t) or atlas_names.get(base) or t,
+            "name": atlas_names.get(t) or t,
             "external_references": [
                 {"source_name": "mitre-atlas", "external_id": t,
-                 "url": ATLAS_URL + base.replace("AML.", "")},
+                 "url": ATLAS_URL + t},
             ],
         })
     cves = sorted({c for i in incidents for c in _live_cves(i)})
@@ -242,7 +332,8 @@ def build_bundle(incidents: list[dict]) -> dict:
                                 for i in incidents],
                               version=EXPORTER_VERSION + tv_revision() - 1),
         "name": "genai_incidents", "identity_class": "system",
-        "x_taxonomy_versions": taxonomy_versions(),
+        "x_taxonomy_versions": {k: v for k, v in taxonomy_versions().items()
+                                if v is not None},
     })
 
     # 2) Incident SDOs + relationships.
@@ -254,9 +345,23 @@ def build_bundle(incidents: list[dict]) -> dict:
         modified = _modified(created, i.get("updated") or i.get("added") or i.get("date"))
         ext = [{"source_name": "genai-incidents", "external_id": iid}]
         for r in i.get("references") or []:
-            if r.get("url"):
-                ext.append({"source_name": r.get("type") or "reference",
-                            "description": r.get("title") or "", "url": r["url"]})
+            url = _uri(r.get("url") or "")
+            if not url:
+                continue
+            ref = {"source_name": r.get("type") or "reference",
+                   "description": r.get("title") or "", "url": url}
+            if ref["source_name"].lower() == "cve":
+                # `cve` is a source_name STIX 2.1 reserves: it requires an
+                # external_id in CVE format (V2-N02). Parse it from the URL;
+                # a reference with no CVE id in its URL falls back to a
+                # non-reserved name.
+                m = _CVE_RE.search(r["url"])
+                if m:
+                    ref = {"source_name": "cve", "external_id": m.group(0).upper(),
+                           "description": ref["description"], "url": url}
+                else:
+                    ref["source_name"] = "cve-reference"
+            ext.append(ref)
         for code in i.get("owasp_llm") or []:
             ext.append({"source_name": owasp_llm_src, "external_id": code})
         for code in i.get("owasp_asi") or []:
@@ -291,6 +396,10 @@ def build_bundle(incidents: list[dict]) -> dict:
             # but get no vulnerability/relationship object below.
             "x_rejected_cve_ids": i.get("rejected_cve_ids") or [],
         }
+        # R44: a disputed row stands and is counted (D61/D64) but must say so;
+        # `status` is otherwise absent on standing rows, so emit it only when set.
+        if i.get("status"):
+            sdo["x_status"] = i["status"]
         # Landmark-tier labels are optional and unassessed-by-absence: emit
         # only when present so unlabeled entries carry no null/empty claim.
         for opt in ("reversibility_class", "discovery_method"):
@@ -307,7 +416,7 @@ def build_bundle(incidents: list[dict]) -> dict:
         sf = _source_freshness(i)
         if sf:
             sdo["x_source_freshness"] = sf
-        objects.append(sdo)
+        objects.append(_prune(sdo))
         for t in i.get("mitre_atlas") or []:
             rid = _sid("relationship", iid, "uses", t)
             objects.append({
@@ -325,6 +434,10 @@ def build_bundle(incidents: list[dict]) -> dict:
                 "source_ref": oid, "target_ref": cve_ids[c],
             })
 
+    # 3) Tombstones for objects withdrawn by an earlier release (R02).
+    if withdrawals:
+        objects.extend(_tombstones(withdrawals, {o["id"] for o in objects}))
+
     return {"type": "bundle", "id": _sid("bundle", "genai-incidents"), "objects": objects}
 
 
@@ -335,7 +448,7 @@ def main() -> None:
     # primary source) entries stay in data/incidents.json so their IDs
     # resolve, but are not published into downstream feeds.
     incidents = [e for e in incidents if stands(e)]
-    bundle = build_bundle(incidents)
+    bundle = build_bundle(incidents, load_withdrawals())
     out = json.dumps(bundle, indent=2, ensure_ascii=False) + "\n"
     (DATA / "incidents.stix.json").write_text(out, encoding="utf-8", newline="\n")
     DOCS_DATA.mkdir(parents=True, exist_ok=True)

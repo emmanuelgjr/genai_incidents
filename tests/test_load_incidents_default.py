@@ -52,7 +52,10 @@ def test_other_accessors_still_see_every_row():
     hidden = next(e for e in ALL if e.get("status") == "retracted")
     assert hidden["id"] not in {e["id"] for e in gi.load_incidents()}
     assert gi.by_id(hidden["id"]) == hidden
-    assert any(e["id"] == hidden["id"] for e in gi.query(text=hidden["id"]))
+    # R43 / D184 RU-07: query() now matches load_incidents(); the opt-in finds it
+    assert not any(e["id"] == hidden["id"] for e in gi.query(text=hidden["id"]))
+    assert any(e["id"] == hidden["id"]
+               for e in gi.query(text=hidden["id"], include_retracted=True))
 
 
 # --- gate bounce #1 additions (D4/A1/A5) ---
@@ -67,7 +70,8 @@ def test_unverified_row_hidden_by_default_but_found_elsewhere():
     row = _is("unverified")[0]
     assert row["id"] not in {e["id"] for e in gi.load_incidents()}
     assert gi.by_id(row["id"]) == row
-    assert any(e["id"] == row["id"] for e in gi.query(text=row["id"]))
+    assert not any(e["id"] == row["id"] for e in gi.query(text=row["id"]))  # R43
+    assert any(e["id"] == row["id"] for e in gi.query(text=row["id"], include_retracted=True))
 
 
 def test_by_cve_still_finds_a_retracted_row():

@@ -448,11 +448,12 @@ plus the policy wording. `resolve_id()` does not pick an answer.**
 `successor` (one live ID or `None`), `group` (every live successor, as a
 tuple), `by_release` (`{release: successor}`, only for IDs with
 release-scoped records), `reason` (the deciding record's `reason`) and
-`release` (the normalised argument). `status` is one of:
+`release` (the normalised argument), `standing` (`False` for a `retracted`/`unverified` row) and `row_status` (the row's own `status`). `status` is one of:
 
 | status | meaning | `successor` |
 |---|---|---|
-| `live` | a current entry | the ID |
+| `live` | a current entry that stands | the ID |
+| `retracted` / `unverified` | a row of the dataset that does not stand (outside `incident_count` and the feeds); added after v2.14.0, such IDs were reported `live` before. `standing` is `False` and `row_status` names the status | the ID |
 | `successor` | retired, with exactly one live successor (or, with a covered `release=`, that release's successor) | one ID |
 | `group` | retired and split, with no single successor | `None`; see `group` |
 | `release-dependent` | meant different incidents in different releases, and no `release=` was given | `None`; see `by_release` |
