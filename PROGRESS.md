@@ -320,6 +320,17 @@ The gate then re-runs only the Verification blocks plus string checks.
   - **RU-08 → (b) reopen D75.** Withdrawn STIX objects are emitted as `revoked: true` with a bumped `modified` and kept in the TAXII manifest, plus the disclosure. This shares one EXPORTER_VERSION bump with R03/R04/R44 in W4.
   - **Still open:** RU-01, 04, 05, 06 and 09-20.
 - **Security-review flag on `w1-shrink`'s in-progress `scripts/input_guard.py`:** the input enumeration globs only the working tree, so a baseline-present, tree-deleted input escapes the guard (fail-open). This is valid, and was routed to the specialist as an in-task defect: enumerate the tree ∪ baseline and add a deletion fire-test.
+- **Dispatched (4th parallel task), W4, the export/API wave:** distribution-engineer `w4-exports`; worktree gi-wt-w4; branch `ws6/w4-export-api-wave-2026-12-01` @01da1eaa. Items:
+  - R03 per-technique URLs;
+  - R04 + V2-N01 STIX validity, with stix2-validator on the full bundle in CI;
+  - R44 disputed status;
+  - R02 `revoked` (D184/RU-08);
+  - R61;
+  - R05 `_version.py`;
+  - R43 `query()` default (D184/RU-07);
+  - R62;
+  - R82 optional.
+  One EXPORTER_VERSION bump. The export delta is committed to `docs/audits/repo-audit-2026-12/W4-export-delta-2026-12-01.md`; data rows must be byte-identical. validate.py's FormatChecker is excluded (W1 holds validate.py).
 - **WS2-T2 (the human validation study) stays BLOCKED** on the second annotator (WS5-T2a / RU-20 e4). C4 (the D180 assisted relabel) is its interim route.
 
 ## 🧭 2026-11-30: USER GOAL (part 3): "hard audit the whole repo. apply the carlini loop, verify opportunities for improvement."
