@@ -7,6 +7,10 @@ ingest expansions, patch bumps for routine refreshes and bug fixes.
 
 ## [Unreleased]
 
+### Fixed - arXiv relevance regex held raw backspace bytes (audit 2026-12 V3-N01; no data change)
+
+- `scripts/ingest_arxiv_oaipmh.py`: the `cves?` and `rce` evidence alternatives of `CONCRETE_RE` were wrapped in literal 0x08 bytes instead of a regex word boundary, so they could not match ordinary text. They now use `\b`. The hygiene baseline entry for the file is removed, so a returning control byte fails CI. `make ingest-arxiv` is manual-only and was not run; how many papers the bug excluded cannot be measured offline and is not estimated.
+
 ### Added - merge-input shrink guard and fail-closed curation/mapping loaders (W1-4.1, audit 2026-12 R08; no data change)
 
 - `scripts/input_guard.py` compares every merge input (every `ingest/*.json` snapshot, `mappings/*.json`, `data/curation_overrides.json`, `id_deprecations.json`, `issue88_remediation.json`, `source_freshness.json`, `ingest/cisa_kev.json`, `cve_rejections.json`, the attach file and the `docs/audits` ruled-append and split ledgers) with its previous committed version and refuses a well-formed SHORT file (fewer keys or rows, a renamed key, a missing file). The baseline is `$GENAI_OVERRIDE_BASELINE` when set (PR CI: `HEAD^1`), otherwise `HEAD`; an unresolvable baseline or a shallow clone that cannot show it fails closed. An intended shrink is acknowledged by an exact entry (file, collection, old count, new count, reason) in `data/input_shrink_acks.json`. It runs first in `make build` (`make guard-inputs`), at the top of `merge_and_dedupe.py`, and in the validate.yml re-merge step.
