@@ -1,0 +1,82 @@
+name: Main red alert
+
+# D167 / audit R09. A red main used to be invisible: validate runs AFTER a push,
+# and nothing told anyone (48 of the last 400 validate runs failed; the weekly
+# refresh was red 13 weeks). This opens ONE issue (label `main-red`) while any
+# monitored workflow is red on main, updates it in place, and closes it when main
+# is green again. Design: docs/audits/repo-audit-2026-12/04-ci-workflows.md 6.1.
+#
+# All decisions live in scripts/main_red.py (unit-tested with JSON fixtures in
+# tests/test_main_red.py). This file only chooses WHEN to run it.
+#
+#   workflow_run  fires on `startup_failure` too, which an in-workflow
+#                 `if: failure()` step cannot catch. `workflow_run` is safe here:
+#                 the job checks out the DEFAULT branch (never the triggering
+#                 ref), runs no PR code and passes event data only through env.
+#   schedule      the watchdog: a validate run that never started, or is stuck,
+#                 produces no workflow_run event. Also escalates: once an issue
+#                 has been open > 24 h while main is red, the run goes red so
+#                 GitHub's failed-run notification fires a second time and the
+#                 issue is assigned to the repository owner.
+#
+# workflow_run workflows only fire from the default branch, so the first real
+# trigger can only be observed after this file is merged to main.
+# `dry_run` on a manual dispatch decides and prints but mutates nothing.
+
+on:
+  workflow_run:
+    workflows:
+      - "Validate dataset"
+      - "Deploy GitHub Pages"
+      - "Site accessibility + integrity (WS6-T5)"
+      - "CodeQL"
+    types: [completed]
+    branches: [main]
+  schedule:
+    - cron: "17 */6 * * *"
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Decide and print only; do not create, edit or close issues"
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+  actions: read
+  issues: write
+
+concurrency:
+  group: main-red-alert
+  cancel-in-progress: false
+
+jobs:
+  alert:
+    # A workflow_run for a PR or a branch is not main being red (the `branches`
+    # filter above already limits it; this is the second, explicit check).
+    if: >
+      github.event_name != 'workflow_run' ||
+      (github.event.workflow_run.event == 'push' && github.event.workflow_run.head_branch == 'main')
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+
+      - name: Decide and apply
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EVENT_NAME: ${{ github.event_name }}
+          DRY_RUN: ${{ github.event.inputs.dry_run }}
+        run: |
+          set -o pipefail  # keep main_red.py's exit code through the tee
+          args=(run)
+          # Only the scheduled watchdog fails the run on escalation: a workflow_run
+          # handler going red would be a second, redundant red for the same cause.
+          if [ "$EVENT_NAME" = "schedule" ]; then args+=(--fail-on-escalation); fi
+          if [ "$EVENT_NAME" = "workflow_dispatch" ] && [ "$DRY_RUN" = "true" ]; then args+=(--dry-run); fi
+          python scripts/main_red.py "${args[@]}" | tee -a "$GITHUB_STEP_SUMMARY"

@@ -25,6 +25,11 @@ on:
       - "scripts/export_integrity.py"
       - "schema/build_manifest.schema.json"
       - "scripts/check_dead_filters.py"
+      - "scripts/verify_data_integrity.py"
+      - "data/stats.json"
+      - "NOTICE-DATA"
+      - "LICENSE-DATA"
+      - "LICENSES/**"
       - "tests/a11y/**"
       - ".github/workflows/a11y.yml"
   pull_request:
@@ -36,6 +41,11 @@ on:
       - "scripts/export_integrity.py"
       - "schema/build_manifest.schema.json"
       - "scripts/check_dead_filters.py"
+      - "scripts/verify_data_integrity.py"
+      - "data/stats.json"
+      - "NOTICE-DATA"
+      - "LICENSE-DATA"
+      - "LICENSES/**"
       - "tests/a11y/**"
       - ".github/workflows/a11y.yml"
   workflow_dispatch:
@@ -43,9 +53,17 @@ on:
 permissions:
   contents: read
 
+# R77/CI-07: cancel superseded PR runs only; a push to main is never cancelled.
+# NOTE (CI-13): this workflow is path-filtered, so it must NEVER be made a required
+# status check: a required check that does not run stays pending forever.
+concurrency:
+  group: a11y-${{ github.event_name == 'pull_request' && github.ref || github.run_id }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 jobs:
   a11y:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 

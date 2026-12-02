@@ -1,0 +1,66 @@
+{
+  "workflows": {
+    "Validate dataset": [
+      {
+        "databaseId": 5,
+        "workflowName": "Validate dataset",
+        "conclusion": "failure",
+        "status": "completed",
+        "headSha": "cccccccccccccccccccccccccccccccccccccccc",
+        "headBranch": "main",
+        "event": "push",
+        "createdAt": "2026-12-02T11:51:00Z",
+        "url": "https://github.com/o/r/actions/runs/5"
+      },
+      {
+        "databaseId": 4,
+        "workflowName": "Validate dataset",
+        "conclusion": "failure",
+        "status": "completed",
+        "headSha": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "headBranch": "main",
+        "event": "push",
+        "createdAt": "2026-12-02T10:00:00Z",
+        "url": "https://github.com/o/r/actions/runs/4"
+      },
+      {
+        "databaseId": 3,
+        "workflowName": "Validate dataset",
+        "conclusion": "cancelled",
+        "status": "completed",
+        "headSha": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+        "headBranch": "main",
+        "event": "push",
+        "createdAt": "2026-12-02T09:00:00Z",
+        "url": "https://github.com/o/r/actions/runs/3"
+      },
+      {
+        "databaseId": 2,
+        "workflowName": "Validate dataset",
+        "conclusion": "success",
+        "status": "completed",
+        "headSha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "headBranch": "main",
+        "event": "push",
+        "createdAt": "2026-12-01T10:00:00Z",
+        "url": "https://github.com/o/r/actions/runs/2"
+      },
+      {
+        "databaseId": 1,
+        "workflowName": "Validate dataset",
+        "conclusion": "failure",
+        "status": "completed",
+        "headSha": "9999999999999999999999999999999999999999",
+        "headBranch": "main",
+        "event": "push",
+        "createdAt": "2026-11-30T10:00:00Z",
+        "url": "https://github.com/o/r/actions/runs/1"
+      }
+    ]
+  },
+  "open_issues": [],
+  "head_commit": {
+    "sha": "cccccccccccccccccccccccccccccccccccccccc",
+    "committed_at": "2026-12-02T11:50:00Z"
+  }
+}

@@ -18,6 +18,10 @@ on:
 permissions:
   pull-requests: write
 
+concurrency:
+  group: refresh-pr-closed-tripwire-${{ github.event.pull_request.number }}
+  cancel-in-progress: false
+
 jobs:
   notify:
     if: >
@@ -25,11 +29,15 @@ jobs:
       (github.event.pull_request.head.ref == 'auto-refresh/data' ||
        contains(github.event.pull_request.labels.*.name, 'data-refresh'))
     runs-on: ubuntu-latest
+    timeout-minutes: 5
     steps:
       - name: Comment on the closed-unmerged PR
         env:
           GH_TOKEN: ${{ github.token }}
+          # R77/CI-23: values reach the script through env, never `${{ }}` in a run: body.
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+          REPO: ${{ github.repository }}
         run: |
-          gh pr comment "${{ github.event.pull_request.number }}" \
-            --repo "${{ github.repository }}" \
+          gh pr comment "$PR_NUMBER" \
+            --repo "$REPO" \
             --body "This weekly data-refresh PR was closed without merging. Since D5, the source-health consecutive-failure counter (\`ingest/_state/source_health.json\`) is persisted independently on the \`refresh-state\` branch — machine-state-only, force-pushed every run, never merged — so closing this PR unmerged does **not** reset or strand that counter. Everything else in this PR (the refreshed source data itself) was **not** applied to \`main\`; re-run the \"Weekly auto-refresh\" workflow (Actions → Weekly auto-refresh → Run workflow) if a fresh refresh is still needed."

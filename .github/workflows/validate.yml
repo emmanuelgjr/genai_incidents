@@ -13,23 +13,38 @@ on:
 permissions:
   contents: read
 
+# R77/CI-07. Cancel superseded runs on PULL REQUEST refs only. Every other event
+# gets a group unique to its run (run_id), so a push to main is never cancelled
+# and never replaced while pending: a later push must not hide an earlier red.
+concurrency:
+  group: validate-${{ github.event_name == 'pull_request' && github.ref || github.run_id }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 jobs:
   validate:
     runs-on: ubuntu-latest
+    # Observed 17-27 min per leg (run 46951776202: 21 and 17 min). The Unit tests
+    # step has its own, smaller cap so a hung test FAILS that step and the guard
+    # steps below still run; a job-level timeout would cancel the whole job and
+    # skip even `!cancelled()` steps (auto-refresh runs 39111557156, 40178341113).
+    timeout-minutes: 70
     strategy:
+      # R13/CI-03: one leg failing must not cancel the other. With fail-fast the
+      # 3.13 leg was cancelled and the D166 negative proof ran on 3.12 only.
+      fail-fast: false
       matrix:
         python-version: ["3.12", "3.13"]
     steps:
-      # Full history + tags (v2.13.0 item 5, D52 advisory). Readers of git
-      # history in this job include, among others: pinned-blob and tag tests
-      # in the Unit tests step (e.g. test_precision_audit, test_resolve_id_status,
-      # test_release_label), which skip without full history or tags; the
-      # Re-merge step's `git rev-parse origin/main` and `git cat-file -e` on
-      # the push `before` SHA; and scripts/merge_and_dedupe.py, which reads
-      # `git show <baseline>:<file>` via GENAI_OVERRIDE_BASELINE (D140) and,
-      # on every build, `git show HEAD:<file>` and `git log --all` for the
-      # D71 refresh gate. The list is not exhaustive: grep tests/ and scripts/
-      # for git calls before making this checkout shallow.
+      # Full history + tags (v2.13.0 item 5, D52 advisory). Three things need it:
+      # the pinned-blob and tag tests in Unit tests (test_precision_audit,
+      # test_resolve_id_status, test_release_label) skip in a shallow clone, and the
+      # CI skip allowlist (tests/ci_skip_allowlist.json) fails the run if they do;
+      # the Re-merge step's `git cat-file -e` on the push `before` SHA (push events
+      # only); and scripts/merge_and_dedupe.py's `git show <baseline>:<file>` for the
+      # D140 override baseline. `git log --all` and `git rev-parse origin/main` are
+      # conditional (a missing HEAD blob in a non-shallow clone; workflow_dispatch).
+      # Do not enumerate readers here: make the clone shallow and the tests above
+      # fail instead.
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 0
@@ -73,9 +88,14 @@ jobs:
       - name: Unit tests
         env:
           REQUIRE_DATASETS: "1"  # missing datasets fails the test instead of skipping it
-        run: pytest tests -q
+          # R14: any skip not listed in tests/ci_skip_allowlist.json fails this step.
+          GENAI_CI_SKIP_ALLOWLIST: tests/ci_skip_allowlist.json
+          GENAI_CI_SKIP_CONTEXT: validate
+        timeout-minutes: 40
+        run: pytest tests -q -ra
 
       - name: Re-merge from ingest sources
+        if: ${{ !cancelled() }}
         # D140/D141: the checkout already contains any override this change adds, so
         # the baseline for the retained-row URL check must be the state BEFORE it:
         # the PR base (HEAD^1 of the pull_request merge commit), or for a push the
@@ -118,12 +138,14 @@ jobs:
           python scripts/merge_and_dedupe.py
 
       - name: Validate incidents.json against schema
+        if: ${{ !cancelled() }}
         run: python scripts/validate.py
 
       # v2.13.0 item 2: no AML.* id in the corpus or mappings/ may be absent
       # from, or deprecated in, the pinned ATLAS release; the pin must also
       # match the committed snapshot (ingest/atlas/) it is derived from.
       - name: Lint ATLAS ids against the pinned release
+        if: ${{ !cancelled() }}
         run: python scripts/lint_atlas_ids.py
 
       # WS2-T1 / plan invariant 8: scores the merge heuristics against MITRE's own
@@ -132,9 +154,11 @@ jobs:
       # or if docs/LABEL_QUALITY.md's generated block is stale. Offline; runs on
       # the re-merged tree. Fire-proofs: tests/test_benchmark_atlas.py.
       - name: ATLAS benchmark gate (invariant 8)
+        if: ${{ !cancelled() }}
         run: python scripts/benchmark_atlas.py --check
 
       - name: Re-render INCIDENTS.md + doc stats and ensure no drift
+        if: ${{ !cancelled() }}
         run: |
           python scripts/render_markdown.py
           python scripts/render_docs_stats.py
@@ -152,11 +176,13 @@ jobs:
           fi
 
       - name: Check doc surfaces for hardcoded counts (invariant 6)
+        if: ${{ !cancelled() }}
         run: python scripts/check_stats_drift.py
 
       # W2 / audit R10 + H2-E1: per-entity output guards. Aggregates (counts, ID sets,
       # schema, drift) stay green under a field swap between two rows (audit M32).
       - name: Slim incidents.min.json rows equal the projection of their full rows
+        if: ${{ !cancelled() }}
         run: python scripts/check_slim_projection.py
 
       - name: Declared-field per-entity delta vs the PR base
@@ -164,10 +190,11 @@ jobs:
         # base. Comparing against HEAD here would be vacuous (the checkout already
         # contains the change). Undeclared field changes fail; declare intended ones in
         # .github/field-delta-declarations.json (see scripts/check_field_delta.py).
-        if: github.event_name == 'pull_request'
+        if: ${{ !cancelled() && github.event_name == 'pull_request' }}
         run: python scripts/check_field_delta.py --base-ref HEAD^1
 
       - name: Scan rendered shards for raw HTML (stored-XSS guard)
+        if: ${{ !cancelled() }}
         run: |
           # Incident free-text is HTML-escaped before going into the shards
           # (scripts/render_markdown.py: md_safe_text). The only raw tags that
@@ -184,6 +211,7 @@ jobs:
           echo "shards clean: no raw HTML tags beyond the incident-anchor wrappers."
 
       - name: Validate the FULL STIX bundle with the reference validator (R04)
+        if: ${{ !cancelled() }}
         # Every object, not a sample: the 2026-12 audit's 1,457-object sample
         # missed 2,173 invalid `cve` references. Fails on any invalid object.
         run: |
@@ -191,11 +219,13 @@ jobs:
           python scripts/validate_stix_bundle.py data/incidents.stix.json
 
       - name: Build pip package (smoke)
+        if: ${{ !cancelled() }}
         run: |
           pip install --quiet --upgrade build
           python -m build --wheel
 
       - name: Clean-venv wheel install, version single-source check (R05)
+        if: ${{ !cancelled() }}
         # `genai_incidents.__version__` == `VERSION` == the wheel's own
         # distribution metadata. Run from outside the checkout so the INSTALLED
         # package is imported, not src/.
@@ -209,3 +239,64 @@ jobs:
           print('metadata', v, '__version__', g.__version__, 'VERSION', g.VERSION)
           assert g.__version__ == g.VERSION == v, 'version drift inside the wheel'
           "
+
+  # R77 / 06 S6-09: pyproject claims Python 3.10-3.13 (requires-python >=3.10) but the
+  # suite above runs 3.12 and 3.13 only. Rather than drop the 3.10/3.11 claim (a
+  # metadata change for PyPI consumers that nothing forces), back it: the SHIPPED
+  # package has no dependencies, so building the wheel and exercising its public API
+  # from a clean venv on each claimed older version is a complete check of what the
+  # classifiers promise. (The test suite and scripts/ are repo tooling, not shipped,
+  # and stay on 3.12/3.13.) Fire proof: tests/test_ci_workflows.py pins the matrix to
+  # the classifier list.
+  package-compat:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.10", "3.11"]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Build the wheel, install it in a clean venv, exercise the public API
+        run: |
+          pip install --quiet build
+          python -m build --wheel
+          python -m venv "$RUNNER_TEMP/compatvenv"
+          "$RUNNER_TEMP/compatvenv/bin/pip" install --quiet dist/*.whl
+          cd "$RUNNER_TEMP"
+          "$RUNNER_TEMP/compatvenv/bin/python" -I -c "
+          import sys, genai_incidents as g
+          rows = g.load_incidents()
+          assert len(rows) > 1000, len(rows)
+          first = rows[0]['id']
+          assert g.by_id(first)['id'] == first
+          assert g.resolve_id_status(first).status
+          assert g.query()
+          assert g.load_schema() and g.taxonomy_versions()
+          print(sys.version.split()[0], 'OK', len(rows), 'rows')
+          "
+
+  # R13 / 04 section 6.2 item 2: ONE check that is red unless every needed job
+  # succeeded. `always()` so it runs (and fails) when a needed job failed or was
+  # cancelled; the script requires result == 'success' exactly, so a SKIPPED or
+  # cancelled needed job also fails it (a skipped required check otherwise counts
+  # as passing). This is the check the R25 ruleset should require, together with
+  # the two matrix legs. Fire proofs: tests/test_ci_required_gate.py.
+  required-gate:
+    needs: [validate, package-compat]
+    if: ${{ always() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Every needed job must have succeeded
+        env:
+          NEEDS_JSON: ${{ toJSON(needs) }}
+        run: python3 scripts/ci_required_gate.py
