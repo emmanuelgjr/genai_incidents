@@ -421,6 +421,30 @@ The gate then re-runs only the Verification blocks plus string checks.
     - **the arXiv 0x08 regex bug** (`ingest_arxiv_oaipmh.py:141,147`, from e2da4ade 2026-10-03) is a real ingest defect, needing its own task with a declared acceptance delta;
     - Makefile .PHONY conflicts with W1/W4/WS2-T1.
 - **W4 ledger constraints done at `12c059af`** (CI 46803696933 green): a `feed-withdrawals` cut-time target, a missing tag exits 1, idempotent, append-only unit tests, documented in DATA_DICTIONARY + VERSIONING step 3. The baseline append-only test SKIPS until main has the ledger. **Gate `gate-w4` dispatched** (an independent per-object delta, re-derivation of the revoked set, shallow-clone hermeticity, and the skip judged for vacuity).
+- **⛔ W1 BOUNCE #1 (gate-w1 on `b0532ede`)**; redispatched to `w1-shrink`. The verdict came only after one re-prompt (agreement 3). **The guard held under all 12 of the gate's own mutations.**
+  **Gate verdict (testimony), DEFECTS:**
+  1. The acceptance-5 coverage table is not committed (agreement 1). Its NOT-covered half must state:
+     - **(a) `data/incidents.json` as the merge's prior-state input** (`merge_and_dedupe.py:1977-1983`, `:2030-2036` `except: return []`). **Gate repro:** drop the last 200 well-formed rows, and the full build is rc 0, with **200 published IDs lost and 191 new IDs minted** → RESULT §4.3, the ID-contract guard;
+     - (b) legacy/ (caught incidentally by the HIAI gate);
+     - (c) the schema swallow;
+     - (d) the D42/D114 ledgers (fail closed);
+     - (e) provenance files.
+  2. The CHANGELOG omits the refresh-fails-until-ack behaviour (one ack per N→M transition) and the no-.git skip.
+  **Evidence the gate measured:**
+  - 12 shrink mutations refused (curation 230→115, the cve_rejections key rename, 1 REJECTED dropped, cwe_capec sumlen 1212→1154, cwe_attack_vector 35→25, a deleted/moved snapshot, attach 111→110, aiid 1735→1730, KEV, ATLAS, issue88), each with wrong-count and short-reason acks refused and the exact ack accepted;
+  - R08 proven end-to-end on cwe_capec with the guard patched out (rc 1; the merge-base gives rc 0);
+  - the no-.git skip is unreachable in CI (CI log `[input-guard] 45 inputs`);
+  - the tests on base: 27F/62E;
+  - zero data delta (sha256 identical, except the new ack ledger);
+  - scratch suite 1836p/5s/1x;
+  - CI 46796739709 headSha b0532ede, 1840p.
+  **Advisories → follow-ups:**
+  - same-count replacement is not caught (REJECTED→PUBLISHED flip, key swap), so RESULT's "R16(b,c)" closes only the removal half;
+  - a NEW ingest file is FATAL in depth-1 refresh checkouts (latent);
+  - zero-measure dict snapshots (optional in the fix);
+  - `data/input_shrink_acks.json` is a **hand-maintained data/ ledger** (like curation_overrides; dep5-covered).
+- **NEXT W1 task, queued: RESULT §4.3, the ID-contract guard** (R06, R20, V1-N01, plus the gate's 200-lost/191-minted repro as its fire input).
+- **WS2-T1 bounce fix pushed at `ef79f29d`** (CI 46803448666 green). The specialist went idle without a report, so the foreman read the tree and dispatched a scoped re-gate, `regate-ws2t1`.
 - **WS2-T2 (the human validation study) stays BLOCKED** on the second annotator (WS5-T2a / RU-20 e4). C4 (the D180 assisted relabel) is its interim route.
 
 ## 🧭 2026-11-30: USER GOAL (part 3): "hard audit the whole repo. apply the carlini loop, verify opportunities for improvement."
