@@ -32,7 +32,10 @@ from functools import lru_cache
 import re
 from typing import Any, Iterable, Iterator, Literal
 
+from ._version import __version__
+
 __all__ = [
+    "__version__",
     "VERSION",
     "load_incidents",
     "load_schema",
@@ -48,7 +51,11 @@ __all__ = [
     "IdStatus",
 ]
 
-VERSION = "2.0.0"
+#: Deprecated alias of :data:`__version__`. Until v2.15 this constant read
+#: "2.0.0" in every release (the schema's first version, never bumped), so it
+#: was wrong for every consumer that read it as the package version (R05).
+#: It now equals ``__version__``; new code should use ``__version__``.
+VERSION = __version__
 
 
 @lru_cache(maxsize=1)

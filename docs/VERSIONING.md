@@ -117,6 +117,9 @@ disagrees with `stats.json`.
      line reference here would silently stop pointing at the right line by
      the next release.
    - `pyproject.toml` — the top-level `version = "..."` field.
+   - `src/genai_incidents/_version.py` — `__version__` (what `genai_incidents.__version__`
+     and the `VERSION` alias return; R05). `tests/test_version_single_source.py` and the
+     clean-venv wheel step in `validate.yml` fail if it differs from `pyproject.toml`.
    - `CITATION.cff` — **three** separate fields, all of which must move
      together: the top-level `version:`, the `preferred-citation.version:`,
      and `date-released:` (set to the actual cut date, not the notes'

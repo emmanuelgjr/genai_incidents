@@ -147,3 +147,18 @@ jobs:
         run: |
           pip install --quiet --upgrade build
           python -m build --wheel
+
+      - name: Clean-venv wheel install, version single-source check (R05)
+        # `genai_incidents.__version__` == `VERSION` == the wheel's own
+        # distribution metadata. Run from outside the checkout so the INSTALLED
+        # package is imported, not src/.
+        run: |
+          python -m venv "$RUNNER_TEMP/wheelvenv"
+          "$RUNNER_TEMP/wheelvenv/bin/pip" install --quiet dist/*.whl
+          cd "$RUNNER_TEMP"
+          "$RUNNER_TEMP/wheelvenv/bin/python" -I -c "
+          import importlib.metadata as m, genai_incidents as g
+          v = m.version('genai-incidents')
+          print('metadata', v, '__version__', g.__version__, 'VERSION', g.VERSION)
+          assert g.__version__ == g.VERSION == v, 'version drift inside the wheel'
+          "
