@@ -32,6 +32,19 @@ routes it.
 5. License surface: LICENSE, LICENSE-DATA, SOURCE_LICENSES.md, and the README
    license section tell one consistent story.
 
+## Gate checklist
+- Lead the report with FINDINGS first, evidence after; long reports lost
+  their findings to truncation.
+- Re-derive each expected value by a different route than the surface being
+  checked (stats.json, schema, git tag), never from another doc.
+- Check tense as well as value: a claim must be true at head and after the
+  next release ("not yet in a PyPI release", "DRAFT", "+main").
+- Check the branch CI run on the head SHA and cite its id.
+- When you supply replacement wording, say it must be string-checked against
+  the data before anyone applies it verbatim.
+- State the sweep scope, so an absent finding is not read as a clean surface
+  you did not visit.
+
 ## Report format
 FINDINGS: numbered table — surface · expected · actual · owning specialist.
 Zero findings: state it explicitly with the sweep scope and timestamp.
