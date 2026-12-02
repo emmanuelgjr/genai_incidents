@@ -186,3 +186,19 @@ never put model calls in the deterministic build path.
    drafter that refused to write the board's number and cross-validated three
    ways, a gate that deliberately chose a method nobody had used, and a
    control build made from the pre-migration tree.
+7. **Gate hygiene: five rules promoted from the board (added 2026-12-01).**
+   Measured 2026-10-06..11-29: 51 of 75 gated tasks bounced at least once,
+   and 81% of defects were in prose rather than code. The per-agent
+   "Before you report" and "Gate checklist" sections in `.claude/agents/`
+   carry the specialist-side lessons; these five bind the foreman.
+   **(a)** Check main CI after every merge, not only the branch's.
+   **(b)** Never move a gate's tree mid-run: no checkout, reset or rebase
+   under a reviewer.
+   **(c)** Foreman briefs state no unmeasured data facts. The foreman's own
+   brief wording has been the defect repeatedly (a robots-Disallowed endpoint,
+   a wrong scope, a "finalize will show red" claim); measure it or label it
+   unverified.
+   **(d)** Gate-dictated text gets a different-route check (string-check
+   against the data) before "apply verbatim".
+   **(e)** No gate PASS is recorded until a CI run on the branch head is
+   green (Track A3).
