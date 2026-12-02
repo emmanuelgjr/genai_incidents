@@ -361,6 +361,7 @@ The gate then re-runs only the Verification blocks plus string checks.
     3. red-reviewer cites "agreement 6b" for the different-route rule, but 6(b) is the failure form, so it should cite agreement 6;
     4. check_stats_drift covers only DOC_SURFACES, so its "clean" says nothing about CLAUDE.md/agents (W2's R11 extends the scope);
     5. the variants are intended.
+- **W1 report complete at `b0532ede`** (1836p/5s/1x; CI 46796739709 success). The deleted-file fail-open is fixed by enumerating baseline∪tree; `test_deleted_globbed_input_is_a_shrink` fails 4/5 on the pre-fix code (cisa_kev was already in the static list). **Gate `gate-w1` dispatched**, with independent mutations, a bypass hunt and a zero-delta build comparison in a scratch clone.
 - **WS2-T2 (the human validation study) stays BLOCKED** on the second annotator (WS5-T2a / RU-20 e4). C4 (the D180 assisted relabel) is its interim route.
 
 ## 🧭 2026-11-30: USER GOAL (part 3): "hard audit the whole repo. apply the carlini loop, verify opportunities for improvement."
