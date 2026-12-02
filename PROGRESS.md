@@ -447,6 +447,35 @@ The gate then re-runs only the Verification blocks plus string checks.
 - **WS2-T1 bounce fix pushed at `ef79f29d`** (CI 46803448666 green). The specialist went idle without a report, so the foreman read the tree and dispatched a scoped re-gate, `regate-ws2t1`.
 - **Foreman defect (self-reported; caught by W2's own new guard):** the foreman's W2 board entry (line 398) quoted the arXiv regexes and **its backslash-b escapes collapsed into 4 literal 0x08 bytes**: the escape-collapse failure again, this time on the board. That turned PR #120 red (`test_real_repo_is_clean_against_pinned_baseline`). The bytes were replaced numerically with the words "backslash-b"; [R] PROGRESS.md now has 0 C0 bytes. **Lesson:** board heredocs that quote regexes must spell out escapes. W2 is the first guard to catch a foreman defect pre-merge.
 - **W2 bounce-1 fix at `e2525a80`:** the HF CARD is swept (mutant → rc 1, plus a new test); the control-byte baseline is keyed {path: {byte: count}} (a 0x08→0x0c swap → rc 1); the tense list is widened to 6 phrases + `+main` (0 new hits). Local 1802p/4s/1x. PR #120 run 46806603880 is red ONLY on the foreman's board bytes above; it needs a re-run after this push.
+- **⛔ W4 BOUNCE #1 (gate-w4 on `e73fddd9`)**; redispatched to `w4-exports`. **Foreman errors recorded:**
+  - (i) the earlier "ledger constraints not visible" check was run against c4ed63e7, which predated the specialist's 12c059af commits;
+  - (ii) the specialist pushed e73fddd9 into the worktree under gate (the gate was told and re-targeted; the worktree was then frozen). Agreement 7(b) was breached by foreman omission: freeze specialists before gating.
+  **Gate verdict (testimony), DEFECTS:**
+  1. README.md:25 "query(), by_id(), by_cve() still search every row" is false at the tip (query() 15,999 vs 16,040).
+  2. The generated MISP README (`export_misp.py:321-324`) claims retracted rows get revoked tombstones. False: revoked == the 12 unverified; ∩ the 29 retracted = ∅. The MISP README diff is also **undeclared** in the delta doc (agreement 2).
+  3. R05: the build_manifest arm of the version test never runs (it skips in CI; its docstring falsely says CI runs it; build_manifest() is None in a clean venv). The metadata arm does fire (a 9.9.9 wheel → rc 1).
+  4. The ledger append-only baseline test is **vacuous on push-to-main CI**: GENAI_OVERRIDE_BASELINE is set only in the Re-merge step, so on push it compares origin/main==HEAD to itself. A committed deletion passes with HEAD and fails with HEAD^1.
+  5. VERSIONING.md:156-158: the bullet splits a sentence, plus a grammar break.
+  **Evidence the gate measured independently:**
+  - data/incidents.json sha256 identical;
+  - STIX per id: +1,983, all revoked (1,967 rel / 12 incidents / 4 attack-patterns), 0 removed; every shared-object field change matches the delta doc (modified +1 ms on all 65,556; pruned counts exact; x_status 22);
+  - references 136,198 → 136,198, 0 dropped;
+  - **revoked set re-derived from v2.13.0/v2.14.0 tag builds: equal to the ledger**; created/relationship fields 0 mismatches;
+  - the 1,734 figure re-derived;
+  - TAXII manifest == objects;
+  - MISP: only +1 s timestamps + 151 disputed tags (+ the README, defect 2);
+  - **a shallow tagless clone builds byte-identical exports**;
+  - stix2-validator on the full bundle: tip 0 invalid, base 1 (the control fires);
+  - R43: query()==load_incidents()==15,999;
+  - suite 1767p/6s/1x;
+  - CI 46806277400 headSha e73fddd9 success (1771p).
+  **Advisories → follow-ups:**
+  - IdStatus.standing=True for unknown ids;
+  - "Until v2.15" presumes a version;
+  - validate the bundle envelope too;
+  - split the git code out of the build-imported module;
+  - the release asset was not compared;
+  - CHANGELOG/Makefile conflicts with W1/WS2-T1.
 - **WS2-T2 (the human validation study) stays BLOCKED** on the second annotator (WS5-T2a / RU-20 e4). C4 (the D180 assisted relabel) is its interim route.
 
 ## 🧭 2026-11-30: USER GOAL (part 3): "hard audit the whole repo. apply the carlini loop, verify opportunities for improvement."
