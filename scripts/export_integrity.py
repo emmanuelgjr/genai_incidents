@@ -267,11 +267,94 @@ def gen_all(root: Path = ROOT, **manifest_kw) -> dict[str, int]:
     return out
 
 
-def verify_all(root: Path = ROOT) -> list[str]:
+STIX_REL = "docs/data/incidents.stix.json"
+TAXII_OBJECTS_GLOB = "docs/taxii2/api/collections/*/objects.json"
+INCIDENT_TAG_PREFIX = 'genai-incidents:incident-id="'
+
+
+def _standing_ids_and_cves(root: Path) -> tuple[set[str], set[str], int]:
+    """(standing incident ids, non-rejected CVE ids of standing rows, stats incident_count),
+    derived from the committed corpus rows -- NOT from the exports or their sums."""
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    from entry_status import stands
+    rows = json.loads((root / "data" / "incidents.json").read_text(encoding="utf-8"))["incidents"]
+    ids, cves = set(), set()
+    for e in rows:
+        if stands(e):
+            ids.add(e["id"])
+            cves |= set(e.get("cve_ids") or []) - set(e.get("rejected_cve_ids") or [])
+    stats = json.loads((root / "data" / "stats.json").read_text(encoding="utf-8"))
+    return ids, cves, stats["incident_count"]
+
+
+def _sdo_errors(label: str, objects: list[dict], ids: set[str], cves: set[str], n: int) -> list[str]:
+    inc = [o.get("x_incident_id") for o in objects if o.get("type") == "x-genai-incident"]
+    vul = {o.get("name") for o in objects if o.get("type") == "vulnerability"}
+    errs = []
+    if len(inc) != n or set(inc) != ids or len(set(inc)) != len(inc):
+        errs.append(f"{label}: {len(inc)} x-genai-incident SDO(s) ({len(set(inc))} distinct) but data/stats.json "
+                    f"incident_count is {n} and the corpus has {len(ids)} standing rows "
+                    f"(missing {sorted(ids - set(inc))[:3]}, extra {sorted(set(inc) - ids, key=str)[:3]})")
+    if vul != cves:
+        errs.append(f"{label}: vulnerability SDO set differs from the non-rejected CVE ids of standing rows "
+                    f"({len(vul)} vs {len(cves)}; missing {sorted(cves - vul)[:3]}, extra {sorted(vul - cves)[:3]})")
+    return errs
+
+
+def export_content_errors(root: Path = ROOT, require: frozenset | set = frozenset()) -> list[str]:
+    """R22 / audit M21: SHA256SUMS prove a file is the one that was generated, not that it is the
+    RIGHT file (sums regenerated over a bundle with an SDO removed still verify). Re-derive the
+    expected content from the committed corpus + stats.json and compare with what the exports hold:
+      * STIX bundle: x-genai-incident SDO ids == standing ids == stats incident_count; the
+        vulnerability SDO set == the non-rejected CVE ids of standing rows
+      * TAXII collection objects.json: the same two checks
+      * MISP feed: the set of incident-id tags over all attributes == standing ids
+    A tree that exists is always checked; a file belonging to a REQUIRED tree must exist."""
+    errors: list[str] = []
+    ids, cves, n = _standing_ids_and_cves(root)
+    stix = root / STIX_REL
+    if stix.is_file():
+        errors += _sdo_errors(STIX_REL, json.loads(stix.read_text(encoding="utf-8"))["objects"], ids, cves, n)
+    elif "docs/data" in require:
+        errors.append(f"{STIX_REL}: missing although docs/data is required -- run scripts/export_stix.py")
+    taxii = sorted(root.glob(TAXII_OBJECTS_GLOB))
+    if (root / "docs/taxii2").is_dir() or "docs/taxii2" in require:
+        if not taxii:
+            errors.append("docs/taxii2: no collection objects.json -- run scripts/export_taxii.py")
+        for t in taxii:
+            objs = json.loads(t.read_text(encoding="utf-8")).get("objects", [])
+            errors += _sdo_errors(t.relative_to(root).as_posix(), objs, ids, cves, n)
+    misp_dir = root / "docs" / "misp"
+    if misp_dir.is_dir() or "docs/misp" in require:
+        seen: set[str] = set()
+        files = ([p for p in misp_dir.glob("*.json") if p.name not in ("manifest.json", MANIFEST_NAME)]
+                 if misp_dir.is_dir() else [])
+        if not files:
+            errors.append("docs/misp: no event files -- run scripts/export_misp.py")
+        for p in files:
+            for a in json.loads(p.read_text(encoding="utf-8")).get("Event", {}).get("Attribute", []):
+                for t in a.get("Tag", []):
+                    nm = t.get("name", "")
+                    if nm.startswith(INCIDENT_TAG_PREFIX):
+                        seen.add(nm[len(INCIDENT_TAG_PREFIX):-1])
+        if files and seen != ids:
+            errors.append(f"docs/misp: incident-id set has {len(seen)} ids but the corpus has {len(ids)} standing rows "
+                          f"(missing {sorted(ids - seen)[:3]}, extra {sorted(seen - ids)[:3]})")
+    return errors
+
+
+def verify_all(root: Path = ROOT, require: tuple[str, ...] = ()) -> list[str]:
+    """``require``: trees (keys of TREES) that MUST exist. Without it the check passes on whichever
+    subset exists (a11y builds only docs/data) -- which let a missing TAXII/MISP tree ship (M20)."""
     errors = []
+    for r in require:
+        if r not in TREES:
+            errors.append(f"--require {r!r}: unknown tree (known: {', '.join(TREES)})")
+        elif not (root / r).is_dir():
+            errors.append(f"{r}: required tree is missing -- run the export steps before verifying")
     trees = existing_trees(root)
     if not trees:
-        return ["none of docs/data, docs/taxii2, docs/misp exists -- run the export steps first"]
+        return errors + ["none of docs/data, docs/taxii2, docs/misp exists -- run the export steps first"]
     for tree, pat in trees:
         errors.extend(verify_sums(tree, pat))
         errors.extend(notice_errors(tree))
@@ -282,6 +365,10 @@ def verify_all(root: Path = ROOT) -> list[str]:
             m = json.loads(mp.read_text(encoding="utf-8"))
             errors.extend(f"{tree.name}/{MANIFEST_NAME}: {e}" for e in validate_manifest(m))
             errors.extend(f"{tree.name}/{MANIFEST_NAME}: {e}" for e in manifest_vs_stats(m))
+    # Content re-derivation needs the corpus. At the real repo root a missing corpus raises (never
+    # skips); only a synthetic root (unit-test site trees) with no data/incidents.json is exempt.
+    if root == ROOT or (root / "data" / "incidents.json").is_file():
+        errors.extend(export_content_errors(root, set(require)))
     return errors
 
 
@@ -304,7 +391,8 @@ def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     sub = ap.add_subparsers(dest="cmd", required=True)
     sub.add_parser("gen")
-    sub.add_parser("verify")
+    vf = sub.add_parser("verify")
+    vf.add_argument("--require", default="", help="comma-separated trees that must exist")
     np_ = sub.add_parser("notices", help="copy the D172 licence notices into a directory (the Pages root)")
     np_.add_argument("--out", required=True, type=Path)
     np_.add_argument("--flat", action="store_true")
@@ -332,7 +420,7 @@ def main(argv: list[str] | None = None) -> int:
         m = write_manifest(args.out)
         print(f"[export-integrity] wrote {args.out}: commit {m['commit'][:12]} built_at {m['built_at']}")
         return 0
-    errors = verify_all()
+    errors = verify_all(require=tuple(x for x in args.require.split(",") if x))
     if errors:
         print("::error::export integrity check failed:")
         for e in errors:

@@ -74,7 +74,7 @@ jobs:
           pip install --quiet "jsonschema>=4.21,<5"
           python scripts/gen_data_integrity.py
       - name: Verify the checksums and manifests against what is about to be deployed
-        run: python scripts/verify_data_integrity.py
+        run: python scripts/verify_data_integrity.py --require docs/data,docs/taxii2,docs/misp
       - name: Generate Open Graph social card
         run: |
           pip install --quiet pillow

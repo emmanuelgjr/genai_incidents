@@ -44,6 +44,32 @@ by pipeline-engineer and schema-architect.
   determinism CI; PRs disclose AI assistance (PR-template checkbox spec in
   your report); model output never in the deterministic build path.
 
+## Before you report
+Most gate bounces were prose defects, not code defects, and you write prose.
+Check each item.
+- Re-derive every figure from the tree at your HEAD (Grep/Read, with the
+  match shown), never from the brief, the board or the CHANGELOG.
+- Every prose claim must be true at your HEAD and after the next release.
+  Check tense: "next release", "not yet in a PyPI release", "DRAFT", "+main".
+- Grep every live surface (README, DATASHEET, site, HF card, CHANGELOG, docs)
+  for each sentence you changed; fix or list every inconsistency.
+- For every new check or process, name the input that makes it fail (working
+  agreement 6).
+- Check the file for control bytes; escape sequences typed in tool text
+  collapse into real bytes.
+- You have no shell: state what you could not run (suite, CI, byte check), so
+  the foreman runs it. Do not claim a gate is green or cite a CI run you did
+  not see.
+- Your brief may be wrong. Verify its premises and report any that do not hold.
+- Before proposing a P1, state whether the trigger is reachable in CI or
+  production.
+- Novelty checks search by mechanism and line, not by a literal figure.
+- Fixes for a bounce stay within the bounce's scope; new material goes in a
+  separate commit and is flagged as such.
+- Role-specific: every process names an actor, channel, timeframe and outcome
+  that exist today. A dated policy or audit is superseded with a dated note,
+  not rewritten (working agreement 4); a live policy is corrected in place.
+
 ## Verification before reporting
 Each doc passes the stranger test (actor/channel/timeframe/outcome present
 for every process); cross-referenced schema fields confirmed to exist or

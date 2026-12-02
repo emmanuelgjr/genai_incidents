@@ -1,4 +1,4 @@
-.PHONY: benchmark-atlas integrity verify-integrity package-manifest release-assets build validate lint-atlas atlas-fetch atlas-pin render merge install clean test stix taxii misp huggingface ingest-cve ingest-kev ingest-cve-rejections ingest-airi ingest-aiaaic ingest-aiid ingest-oecd-aim ingest-redteam ingest-avid ingest-hackingincidents ingest-cvelistv5 ingest-arxiv ingest-all render-docs-stats check-stats-drift docs-data verify-docs-data check-dead-filters a11y
+.PHONY: benchmark-atlas self-check integrity verify-integrity package-manifest release-assets build validate lint-atlas atlas-fetch atlas-pin render merge install clean test stix taxii misp huggingface ingest-cve ingest-kev ingest-cve-rejections ingest-airi ingest-aiaaic ingest-aiid ingest-oecd-aim ingest-redteam ingest-avid ingest-hackingincidents ingest-cvelistv5 ingest-arxiv ingest-all render-docs-stats check-stats-drift docs-data verify-docs-data check-dead-filters a11y
 
 install:
 	pip install -r requirements.txt
@@ -7,6 +7,12 @@ build: merge render render-docs-stats validate lint-atlas
 
 test:
 	pytest tests -q
+
+# One pre-report command (W2): control bytes + mojibake, stats/live-doc drift, slim projection,
+# declared-field delta vs origin/main, schema, doc-guard tests. Non-zero on any failure.
+# `make self-check BASE=HEAD` names another baseline; `make self-check EXPORTS=1` also verifies the export trees.
+self-check:
+	python scripts/self_check.py --base-ref $(or $(BASE),origin/main) $(if $(EXPORTS),--with-exports,)
 
 merge:
 	python scripts/parse_existing.py
@@ -88,7 +94,7 @@ verify-docs-data:
 # for the site's core/detail shards if you want them hashed too.
 integrity: stix taxii misp
 	python scripts/gen_data_integrity.py
-	python scripts/verify_data_integrity.py
+	python scripts/verify_data_integrity.py --require docs/data,docs/taxii2,docs/misp
 
 verify-integrity:
 	python scripts/verify_data_integrity.py
