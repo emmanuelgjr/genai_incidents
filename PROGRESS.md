@@ -517,6 +517,7 @@ The gate then re-runs only the Verification blocks plus string checks.
   - MISP diff: 33 files (31 events + README + manifest), hashes.csv identical, per-entity only +1 s and 151 tags;
   - data/incidents.json sha256 312964f6 unchanged;
   - 0 C0 bytes.
+- **🧑‍⚖️ D185 USER RULING (2026-12-02, W4 bounce #2): "Apply + string check (Recommended)".** The specialist applies the 2 defects + the manifest.json delta line in one commit; the foreman string-checks each sentence against code and data, checks a live-surface grep for remaining "every row" query() claims, and requires PR #124 CI green on the new tip; then the merge. No third gate.
 - **WS2-T2 (the human validation study) stays BLOCKED** on the second annotator (WS5-T2a / RU-20 e4). C4 (the D180 assisted relabel) is its interim route.
 
 ## 🧭 2026-11-30: USER GOAL (part 3): "hard audit the whole repo. apply the carlini loop, verify opportunities for improvement."
