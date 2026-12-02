@@ -4,7 +4,8 @@ The dataset is shipped as package data (``incidents.min.json``); no
 network calls are made at import time. Use :func:`load_incidents` for
 the rows that stand (it drops ``retracted`` and ``unverified`` rows unless
 called with ``include_retracted=True``), or :func:`query` for filtered access
-over every row.
+(it applies the same default and the same ``include_retracted=True`` opt-in;
+:func:`by_id`, :func:`by_cve` and the ``resolve_*`` helpers read every row).
 
 Example::
 
