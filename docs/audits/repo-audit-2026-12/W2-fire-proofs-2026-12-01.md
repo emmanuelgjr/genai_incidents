@@ -252,3 +252,97 @@ Pinned so only NEW ones fail; each baseline file is also the follow-up list. Not
   new `scripts/check_field_delta.py`, with `corpus` as one field among all.
 - The 113-field / 53-row mojibake figure held exactly.
 - No link-hygiene script exists, so `self_check` omits it (stated in its docstring).
+
+## Addendum: gate bounce 1 fixes (CARD sweep, byte-value baseline, wider tense list)
+
+Fired in a fresh origin-less scratch clone of commit 3b9da51e; mutants: CARD sentence (exactly the gate mutant), one 0x08 swapped for 0x0c in ingest_arxiv_oaipmh.py, "upcoming release" / "will ship in" in two live docs. Release-tense phrase list now: next release, upcoming release, will ship in, will land in, not yet in a PyPI release, DRAFT (+main outside notes/CARD); no new hits in the live docs or the CARD, so the baselines did not change except that the control-byte baseline is now {path: {byte value: count}}.
+
+```
+=== card ===
+$ python scripts/check_stats_drift.py
+::error::Doc surfaces have drifted from data/stats.json (invariant 6):
+  - scripts/export_huggingface.py CARD: release-tense phrase 'next release' x1
+  - scripts/export_huggingface.py CARD: release-tense phrase 'not yet in a pypi release' x1
+rc=1
+
+$ python scripts/check_text_hygiene.py
+[text-hygiene] clean: no control bytes beyond the pinned baseline, no new mojibake
+rc=0
+
+$ python scripts/self_check.py --quick --base-ref HEAD
+      - scripts/export_huggingface.py CARD: release-tense phrase 'next release' x1
+      - scripts/export_huggingface.py CARD: release-tense phrase 'not yet in a pypi release' x1
+[self-check] ok   slim projection (1.3s)
+[self-check] ok   field delta vs HEAD (1.1s)
+[self-check] ok   schema validate (8.5s)
+[self-check] 4/5 passed; FAILED: stats drift + live-doc sweep
+rc=1
+
+--- restored ---
+$ python scripts/check_stats_drift.py
+[check-stats-drift] clean: 5 doc surfaces match data/stats.json, no unmarked hardcoded totals; Latest-release line, version metadata and HF card template consistent
+rc=0
+
+$ python scripts/check_text_hygiene.py
+[text-hygiene] clean: no control bytes beyond the pinned baseline, no new mojibake
+rc=0
+
+=== swap ===
+$ python scripts/check_stats_drift.py
+[check-stats-drift] clean: 5 doc surfaces match data/stats.json, no unmarked hardcoded totals; Latest-release line, version metadata and HF card template consistent
+rc=0
+
+$ python scripts/check_text_hygiene.py
+::error::text hygiene (control bytes / mojibake):
+  - scripts/ingest_arxiv_oaipmh.py: 3 control byte(s) 0x08 but the baseline pins 4 -- violation fixed; lower tests/baselines/text_hygiene_baseline.json
+  - scripts/ingest_arxiv_oaipmh.py: 1 control byte(s) 0x0c, baseline allows 0 -- a C0 byte other than TAB/LF/CR (or DEL) was committed (an escape sequence collapsed?)
+rc=1
+
+$ python scripts/self_check.py --quick --base-ref HEAD
+      - scripts/ingest_arxiv_oaipmh.py: 1 control byte(s) 0x0c, baseline allows 0 -- a C0 byte other than TAB/LF/CR (or DEL) was committed (an escape sequence collapsed?)
+[self-check] ok   stats drift + live-doc sweep (2.3s)
+[self-check] ok   slim projection (1.3s)
+[self-check] ok   field delta vs HEAD (1.2s)
+[self-check] ok   schema validate (8.3s)
+[self-check] 4/5 passed; FAILED: text hygiene
+rc=1
+
+--- restored ---
+$ python scripts/check_stats_drift.py
+[check-stats-drift] clean: 5 doc surfaces match data/stats.json, no unmarked hardcoded totals; Latest-release line, version metadata and HF card template consistent
+rc=0
+
+$ python scripts/check_text_hygiene.py
+[text-hygiene] clean: no control bytes beyond the pinned baseline, no new mojibake
+rc=0
+
+=== tense ===
+$ python scripts/check_stats_drift.py
+::error::Doc surfaces have drifted from data/stats.json (invariant 6):
+  - docs/DATA_DICTIONARY.md: release-tense phrase 'upcoming release' x1 (baseline allows 0) outside any <!-- stats:KEY --> marker -- derive it from data/stats.json, drop it, or re-tense it
+  - docs/SOURCE_LICENSES.md: release-tense phrase 'will ship in' x1 (baseline allows 0) outside any <!-- stats:KEY --> marker -- derive it from data/stats.json, drop it, or re-tense it
+rc=1
+
+$ python scripts/check_text_hygiene.py
+[text-hygiene] clean: no control bytes beyond the pinned baseline, no new mojibake
+rc=0
+
+$ python scripts/self_check.py --quick --base-ref HEAD
+      - docs/DATA_DICTIONARY.md: release-tense phrase 'upcoming release' x1 (baseline allows 0) outside any <!-- stats:KEY --> marker -- derive it from data/stats.json, drop it, or re-tense it
+      - docs/SOURCE_LICENSES.md: release-tense phrase 'will ship in' x1 (baseline allows 0) outside any <!-- stats:KEY --> marker -- derive it from data/stats.json, drop it, or re-tense it
+[self-check] ok   slim projection (1.3s)
+[self-check] ok   field delta vs HEAD (1.2s)
+[self-check] ok   schema validate (8.5s)
+[self-check] 4/5 passed; FAILED: stats drift + live-doc sweep
+rc=1
+
+--- restored ---
+$ python scripts/check_stats_drift.py
+[check-stats-drift] clean: 5 doc surfaces match data/stats.json, no unmarked hardcoded totals; Latest-release line, version metadata and HF card template consistent
+rc=0
+
+$ python scripts/check_text_hygiene.py
+[text-hygiene] clean: no control bytes beyond the pinned baseline, no new mojibake
+rc=0
+
+```
