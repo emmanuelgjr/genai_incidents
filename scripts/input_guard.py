@@ -244,7 +244,12 @@ def check_inputs(root: Path, rev: str | None = None, *, use_env: bool = True) ->
                 raise GuardError(f"[FATAL] input guard: {rel} is unparseable ({type(exc).__name__}: {exc}); "
                                  "refusing to build on a corrupt committed input.") from exc
         res["checked"] += 1
-        for key, kind in _measures_for(rel, mode, old_doc):
+        measures = _measures_for(rel, mode, old_doc)
+        if mode == "ingest" and not measures:
+            raise GuardError(f"[FATAL] input guard: {rel} is a snapshot at {rev} with no row collection "
+                             f"(a bare list, or a dict with one of {'/'.join(ROW_KEYS)}); it would be "
+                             "guarded by nothing. Fix its shape or add it to STATIC.")
+        for key, kind in measures:
             old_n, new_n = _count(old_doc, key, kind), _count(new_doc, key, kind)
             if new_n >= old_n:
                 continue

@@ -1974,12 +1974,8 @@ def _load_source_freshness_registry() -> dict[str, dict]:
 
 def _load_prev_incidents() -> list[dict]:
     """Read the previously-published incidents list (empty if none yet)."""
-    prev_path = DATA / "incidents.json"
-    if not prev_path.exists():
-        return []
-    try:
-        data = json.loads(prev_path.read_text(encoding="utf-8"))
-    except (ValueError, OSError):
+    data = _load_committed_json(DATA / "incidents.json", None)
+    if data is None:
         return []
     return data.get("incidents", []) if isinstance(data, dict) else []
 
@@ -2028,13 +2024,11 @@ def _load_prev_state() -> tuple[
     timestamps: dict[str, tuple[str, str, dict]] = {}
     id_by_key: dict[str, str] = {}
     next_id = 1
-    prev_path = DATA / "incidents.json"
-    if not prev_path.exists():
+    # R08: a corrupt prior-state file aborts; only a MISSING one is a first build.
+    prev_doc = _load_committed_json(DATA / "incidents.json", None)
+    if prev_doc is None:
         return timestamps, id_by_key, next_id
-    try:
-        prev = json.loads(prev_path.read_text(encoding="utf-8")).get("incidents", [])
-    except (json.JSONDecodeError, OSError):
-        return timestamps, id_by_key, next_id
+    prev = prev_doc.get("incidents", []) if isinstance(prev_doc, dict) else []
     seen_ids = set()
     for e in prev:
         added = e.get("added") or ""

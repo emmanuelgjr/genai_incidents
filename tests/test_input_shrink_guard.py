@@ -149,6 +149,18 @@ def test_deleted_globbed_input_is_a_shrink(scratch, rel):
     assert any(v.startswith(rel + " ") and "(file missing)" in v for v in g.check_inputs(scratch)["violations"])
 
 
+def test_snapshot_with_no_measurable_collection_fails_closed(scratch):
+    """Zero measures = a guard that checks nothing; refuse instead of passing silently."""
+    (scratch / "ingest/odd_shape.json").write_text('{"items": [1, 2, 3]}', encoding="utf-8")
+    _run(scratch, "add", "ingest/odd_shape.json")
+    _run(scratch, "commit", "-q", "-m", "odd")
+    try:
+        with pytest.raises(SystemExit, match="no row collection"):
+            g.check_inputs(scratch)
+    finally:
+        _run(scratch, "reset", "-q", "--hard", "HEAD^1")
+
+
 def test_growth_and_new_file_are_fine(scratch):
     p = scratch / "mappings/cwe_attack_vector.json"
     doc = json.loads(p.read_text(encoding="utf-8"))
@@ -244,6 +256,15 @@ def test_missing_file_semantics(tmp_path):
     assert m._load_committed_json(gone, {"d": 1}) == {"d": 1}
     with pytest.raises(SystemExit, match="R08"):
         m._load_committed_json(gone, required=True)
+
+
+@pytest.mark.parametrize("fn", ["_load_prev_incidents", "_load_prev_state"])
+def test_corrupt_prior_incidents_aborts_but_missing_is_a_first_build(tmp_path, monkeypatch, fn):
+    monkeypatch.setattr(m, "DATA", tmp_path)
+    assert getattr(m, fn)() is not None  # missing: first build, tolerated
+    (tmp_path / "incidents.json").write_text('{"incidents": [{"id": "INC-00001"', encoding="utf-8")
+    with pytest.raises(SystemExit, match="R08"):
+        getattr(m, fn)()
 
 
 def test_real_tree_loaders_still_load():
