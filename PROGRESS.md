@@ -481,6 +481,24 @@ The gate then re-runs only the Verification blocks plus string checks.
   - **W1** `regate-w1` on `7966f932` (CI 46808493319 green, 1839p; coverage record committed; the corrupt-`data/incidents.json` R08 swallow fixed; zero-measure snapshot fail-closed);
   - **W4** `regate-w4` on `68497630` (CI 46810361827 green; a separate `GENAI_LEDGER_BASELINE` env step to avoid the S14 leak; **draft PR #124** opened to exercise the PR arm);
   - **WS2-T1** `regate-ws2t1` on `ef79f29d`.
+- **✅ W2 DONE: regate-w2 PASS on `7eb94792`, MERGED to main (`--no-ff`, #120).** [R] The merge's second parent == 7eb94792; 0 deletions. **Gate verdict (testimony): "VERDICT: PASS. DEFECTS: none."**
+  **Evidence the gate measured with its own mutants**, run against both the new and the old (72cbee32) code:
+  - a CARD "will land in the upcoming release" mutant → rc 1;
+  - a board-archive NAK→SUB byte swap → rc 1 (the OLD code gave rc 0);
+  - "will ship in" in TAXONOMIES and in INCLUSION → rc 1 (the OLD code gave rc 0 on TAXONOMIES).
+  Further measurements:
+  - the baseline re-key adds no new entries; the guard compares per byte value (code read);
+  - the merge of main into the branch has content identical to main's;
+  - scratch suite 1802p/4s/1x;
+  - PR #120 run 46808570723 (pull_request) headSha 7eb94792 success, 1806p/1x, **field-delta step ran (baseline=HEAD^1, 0 changes)**;
+  - data/ unchanged;
+  - 0 C0 bytes in 19 changed files.
+  **Advisories → follow-up W2-F:**
+  - the check_live_docs.py:21-23 docstring is stale ("first three only");
+  - a phrase split across a line wrap is not caught (match on whitespace-collapsed text);
+  - a tense phrase inside a CARD marker span is skipped;
+  - "will land in" was added (same class, accepted).
+  The earlier bounce-1 follow-ups also stand: count-only declarations; relationship re-derivation; ATLAS pin marker-templating; field_delta beyond incidents.json; the arXiv 0x08 regex bug; "5 doc surfaces".
 - **WS2-T2 (the human validation study) stays BLOCKED** on the second annotator (WS5-T2a / RU-20 e4). C4 (the D180 assisted relabel) is its interim route.
 
 ## 🧭 2026-11-30: USER GOAL (part 3): "hard audit the whole repo. apply the carlini loop, verify opportunities for improvement."
