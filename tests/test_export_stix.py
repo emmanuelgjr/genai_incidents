@@ -303,12 +303,14 @@ def test_generated_bundle_is_valid_stix_by_the_reference_validator():
 def test_committed_ledger_is_append_only_against_the_baseline_commit():
     """Invariant 9 spirit: blocks already on origin/main are never rewritten or
     removed. Skips when origin/main has no ledger yet or git is unavailable."""
+    import os
     import subprocess
     import feed_withdrawals as fw
-    r = subprocess.run(["git", "show", "origin/main:data/feed_withdrawals.json"],
+    base = os.environ.get("GENAI_OVERRIDE_BASELINE") or "origin/main"  # D140 convention
+    r = subprocess.run(["git", "show", f"{base}:data/feed_withdrawals.json"],
                        cwd=fw.ROOT, capture_output=True)
     if r.returncode:
-        pytest.skip("origin/main has no feed_withdrawals.json (first introduction) or no git history")
+        pytest.skip(f"{base} has no feed_withdrawals.json (first introduction) or no git history")
     assert fw.check_append_only(json.loads(r.stdout.decode("utf-8")), fw.load()) == []
 
 
