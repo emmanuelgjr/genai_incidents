@@ -518,6 +518,10 @@ The gate then re-runs only the Verification blocks plus string checks.
   - data/incidents.json sha256 312964f6 unchanged;
   - 0 C0 bytes.
 - **🧑‍⚖️ D185 USER RULING (2026-12-02, W4 bounce #2): "Apply + string check (Recommended)".** The specialist applies the 2 defects + the manifest.json delta line in one commit; the foreman string-checks each sentence against code and data, checks a live-surface grep for remaining "every row" query() claims, and requires PR #124 CI green on the new tip; then the merge. No third gate.
+- **Agreement 3 (2026-12-02):**
+  - `w4-exports` went idle about 13 h without applying D185 (tree clean at 68497630). That is a late-context idle on a small, well-defined scope, so **it was REPLACED** (TaskStop) by a fresh distribution-engineer `w4-apply` with a self-sufficient D185 brief.
+  - `regate-w1` and `regate-ws2t1` went idle without verdicts; each was re-prompted once.
+  - Main CI is green on the W2 merge 960b64a7 (Validate + Pages success); agreement 7(a) is satisfied.
 - **WS2-T2 (the human validation study) stays BLOCKED** on the second annotator (WS5-T2a / RU-20 e4). C4 (the D180 assisted relabel) is its interim route.
 
 ## 🧭 2026-11-30: USER GOAL (part 3): "hard audit the whole repo. apply the carlini loop, verify opportunities for improvement."
