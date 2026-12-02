@@ -564,6 +564,12 @@ The gate then re-runs only the Verification blocks plus string checks.
   3. The delta doc names `misp/manifest.json` (31 timestamps, +1 s, each = its event's; matching the gate's 0-mismatch measurement).
   The foreman's own live-surface grep (README, docs/*.md, docs/index.html, src, the HF CARD) for query()/every-row claims finds only version-qualified hits (README:25, README:144 = the v2.14.0 notes, DATA_DICTIONARY:280).
   **Remaining before merge:** PR #124 conflicts with main (Makefile), so it gets no PR runs. The foreman integrates main into the branch after WS2-T1 and W1 land, runs W2's guards, and needs CI green on the integrated tip.
+- **✅ WS2-T1 DONE: MERGED to main (`--no-ff`, second parent `c9e05a07`).** [R] Integrated branch CI 46933550556 success on c9e05a07; 0 deletions. **INVARIANT 8 IS NOW ACTIVE:** merge-heuristic changes must not regress `scripts/benchmark_atlas.py` F1 by more than 2 points, enforced by the validate.yml step.
+- **W1 integration:** origin/main (W2 + WS2-T1) merged into the W1 branch as `be7ea7d7`. Conflicts: CHANGELOG (both [Unreleased] sections kept) and the Makefile .PHONY (union). On the integrated tree:
+  - input_guard: 45 inputs, no shrink;
+  - **benchmark_atlas --check gate OK** (the first merge-path change under invariant 8);
+  - self_check 6/6.
+  **PR #125** opened so the pull_request field-delta step checks W1's zero-data-delta claim. Merge when it is green.
 - **WS2-T2 (the human validation study) stays BLOCKED** on the second annotator (WS5-T2a / RU-20 e4). C4 (the D180 assisted relabel) is its interim route.
 
 ## 🧭 2026-11-30: USER GOAL (part 3): "hard audit the whole repo. apply the carlini loop, verify opportunities for improvement."
