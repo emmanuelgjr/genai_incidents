@@ -141,6 +141,14 @@ def test_missing_file_counts_as_shrink(scratch):
                for v in g.check_inputs(scratch)["violations"])
 
 
+@pytest.mark.parametrize("rel", ["ingest/aiid_full.json", "ingest/cisa_kev.json", "mappings/veris.json",
+                                 "mappings/owasp_llm_top10_2026.json", "ingest/wave13_hackingincidents.attach.json"])
+def test_deleted_globbed_input_is_a_shrink(scratch, rel):
+    """A file in the baseline but DELETED from the tree must be enumerated and refused."""
+    (scratch / rel).unlink()
+    assert any(v.startswith(rel + " ") and "(file missing)" in v for v in g.check_inputs(scratch)["violations"])
+
+
 def test_growth_and_new_file_are_fine(scratch):
     p = scratch / "mappings/cwe_attack_vector.json"
     doc = json.loads(p.read_text(encoding="utf-8"))

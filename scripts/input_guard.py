@@ -153,18 +153,26 @@ def _ingest_measures(doc) -> tuple[tuple[str, str], ...]:
     return ()
 
 
-def enumerate_inputs(root: Path) -> list[tuple[str, str]]:
-    """(rel path, mode) for every guarded file present in the tree OR the baseline.
+def enumerate_inputs(root: Path, rev: str | None = None) -> list[tuple[str, str]]:
+    """(rel path, mode) for every guarded file in the tree UNION the baseline, so a file
+    deleted from the tree (the ultimate shrink) is still enumerated and compared.
     mode: 'static' | 'generic' (mappings) | 'ingest' | 'attach'."""
+    names = {Path(p).relative_to(root).as_posix()
+             for pat in ("mappings", "ingest") for p in glob.glob(str(root / pat / "*.json"))}
+    if rev is not None:
+        ls = _git(root, "ls-tree", "-r", "--name-only", rev, "--", "mappings", "ingest")
+        if ls.returncode == 0:
+            names |= {n for n in ls.stdout.decode("utf-8", "replace").split() if n.endswith(".json")
+                      and n.count("/") == 1}
     out: dict[str, str] = {rel: "static" for rel in STATIC}
-    for p in sorted(glob.glob(str(root / "mappings" / "*.json"))):
-        out.setdefault(Path(p).relative_to(root).as_posix(), "generic")
-    for p in sorted(glob.glob(str(root / "ingest" / "*.json"))):
-        rel = Path(p).relative_to(root).as_posix()
-        name = Path(p).name
+    for rel in sorted(names):
+        name = rel.split("/")[-1]
         if rel in out or name.endswith(".provenance.json"):
             continue
-        out[rel] = "attach" if name.endswith(".attach.json") else "ingest"
+        if rel.startswith("mappings/"):
+            out[rel] = "generic"
+        else:
+            out[rel] = "attach" if name.endswith(".attach.json") else "ingest"
     return sorted(out.items())
 
 
@@ -214,7 +222,7 @@ def check_inputs(root: Path, rev: str | None = None, *, use_env: bool = True) ->
               f"{root}; merge-input shrink comparison SKIPPED (sdist or scratch tree).", file=sys.stderr)
         return res
     acks = _load_acks(root)
-    inputs = enumerate_inputs(root)
+    inputs = enumerate_inputs(root, rev)
     blobs = _baseline_blobs(root, rev, [r for r, _ in inputs])
     for rel, mode in inputs:
         path = root / rel
