@@ -88,6 +88,9 @@ jobs:
             fi
           fi
           export GENAI_OVERRIDE_BASELINE="$base"
+          # W1-4.1: a well-formed SHORT merge input vs the same baseline fails here, by name,
+          # before the build (merge_and_dedupe.py enforces it again). Acks: data/input_shrink_acks.json.
+          python scripts/input_guard.py
           python scripts/parse_existing.py
           python scripts/merge_and_dedupe.py
 

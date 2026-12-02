@@ -1,9 +1,15 @@
-.PHONY: benchmark-atlas self-check integrity verify-integrity package-manifest release-assets build validate lint-atlas atlas-fetch atlas-pin render merge install clean test stix taxii misp huggingface ingest-cve ingest-kev ingest-cve-rejections ingest-airi ingest-aiaaic ingest-aiid ingest-oecd-aim ingest-redteam ingest-avid ingest-hackingincidents ingest-cvelistv5 ingest-arxiv ingest-all render-docs-stats check-stats-drift docs-data verify-docs-data check-dead-filters a11y
+.PHONY: guard-inputs benchmark-atlas self-check integrity verify-integrity package-manifest release-assets build validate lint-atlas atlas-fetch atlas-pin render merge install clean test stix taxii misp huggingface ingest-cve ingest-kev ingest-cve-rejections ingest-airi ingest-aiaaic ingest-aiid ingest-oecd-aim ingest-redteam ingest-avid ingest-hackingincidents ingest-cvelistv5 ingest-arxiv ingest-all render-docs-stats check-stats-drift docs-data verify-docs-data check-dead-filters a11y
 
 install:
 	pip install -r requirements.txt
 
-build: merge render render-docs-stats validate lint-atlas
+build: guard-inputs merge render render-docs-stats validate lint-atlas
+
+# W1-4.1: refuse a well-formed SHORT merge input vs its previous committed version
+# (baseline: $GENAI_OVERRIDE_BASELINE, else HEAD). Intended shrinks are acknowledged in
+# data/input_shrink_acks.json. Offline; merge_and_dedupe.py enforces it again.
+guard-inputs:
+	python scripts/input_guard.py
 
 test:
 	pytest tests -q
