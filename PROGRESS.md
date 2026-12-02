@@ -372,6 +372,26 @@ The gate then re-runs only the Verification blocks plus string checks.
     **Every gated heuristic scores below the naive baseline.** Precision is moderate and recall tiny: the tables emit parent techniques, and nothing for recon, resource-development or staging.
   - **Brief/plan premise refuted:** ATLAS rows do NOT carry MITRE's ids (`ingest/atlas_full.json` has mitre_atlas=[] on all 57). MITRE's labels exist only in the pinned YAML, so the plan's "official technique mappings … are already ingested" is half wrong. Also: 77 case studies, 20 never ingested; two heuristic mappers (parse_existing has its own); a latent circularity if ingest_external.ingest_atlas is re-run.
   - **The LLM07→T0115.001 cell** fires on 8 and hits 2, with support 3/7. That is too small to judge the 2,571-row population; it needs WS2-T2.
+- **⛔ WS2-T1 BOUNCE #1 (gate-ws2t1 on `8866caec`)**; redispatched to `ws2t1-bench`.
+  **Gate verdict (testimony): one DEFECT.** `docs/LABEL_QUALITY.md:77-80` claims all gated systems "see no ATLAS ids at all". That is true only for `merge_text`. `merge_owasp` and `legacy_owasp` take OWASP and vector inputs from published rows built from the hand-curated `ingest/atlas_incidents.json`:
+  - 30 of the 37 overlap rows carrying OWASP codes have curated OWASP codes;
+  - those 30 hold 21 of merge_owasp's 25 and 49 of legacy_owasp's 59 exact TPs;
+  - it is not a mechanical echo: 6 of 42 curated rows match the tech→OWASP map.
+  **Evidence the gate measured by its own route:**
+  - an independent predictor and scorer: all 3 gated systems match the benchmark on all 57 cases; F1 equals the baseline exactly (merge_text exact TP/FP/FN 7/37/447);
+  - 0 technique-id-like strings in any kept field of the 57 atlas_full rows;
+  - the gate fires on a new mutation (fill_taxonomy ASI branch off: merge_owasp exact 0.0831→0.0531, rc=1);
+  - CI 46682059498 headSha 8866caec success, log 1762p;
+  - scratch suite 1758p/4s/1x;
+  - data/ sha256 identical across 10 files between 49e9ab97 and 8866caec;
+  - drift clean.
+  **Advisories → follow-ups (not in the bounce scope):**
+  - (i) no ratchet: an improvement silently widens the tolerance;
+  - (ii) the atlas-refresh PR will always fail `--check` on a re-pin, so add a re-baseline instruction to its PR body; weekly refreshes changed benchmark inputs 0 of 4 times;
+  - (iii) the F1 gate is coarse (a deleted prompt-injection hint passes after `--write-docs`); the stale-doc check is the real tripwire;
+  - (iv) `test_gold_is_never_an_input`'s merge_owasp assertion cannot fail (same-claim, so it is IN the bounce scope);
+  - (v) MASTER_IMPROVEMENT_PLAN.md:139 "official technique mappings … are already ingested" is wrong in both halves, so it needs a dated supersede note (agreement 4; foreman/governance-scribe);
+  - (vi) textual conflicts with W1 (CHANGELOG, Makefile), W2 (Makefile) and W4 (CHANGELOG); merge-tree against main is clean.
 - **WS2-T2 (the human validation study) stays BLOCKED** on the second annotator (WS5-T2a / RU-20 e4). C4 (the D180 assisted relabel) is its interim route.
 
 ## 🧭 2026-11-30: USER GOAL (part 3): "hard audit the whole repo. apply the carlini loop, verify opportunities for improvement."
