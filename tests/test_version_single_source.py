@@ -24,8 +24,12 @@ def test_version_alias_and_pyproject_agree():
 
 def test_installed_metadata_and_build_manifest_agree_with_dunder_version():
     """importlib.metadata.version == __version__ == build_manifest()["version"].
-    The metadata arm needs the package installed (CI installs the wheel and
-    runs this file); the manifest arm needs a release-stamped build."""
+    The metadata arm runs only where the package is installed, the manifest arm
+    only on a release-stamped build (build_manifest() is None in a source
+    checkout and in a clean-venv wheel from validate.yml); this test therefore
+    SKIPS in validate.yml. What CI does run: test_version_alias_and_pyproject_agree
+    here, and the clean-venv wheel step in validate.yml (metadata == __version__ ==
+    VERSION). The manifest arm is exercised only when a stamped build is tested."""
     try:
         meta = importlib.metadata.version("genai-incidents")
     except importlib.metadata.PackageNotFoundError:

@@ -320,8 +320,10 @@ source has stopped refreshing additionally carry
 and `genai-incidents:source-review-by="<date>"` (the row's own `source_freshness`
 marker; absent on every other row). Attributes of a `disputed` row carry
 `genai-incidents:status="disputed"`. A MISP feed has no withdrawal mechanism, so
-rows withdrawn from the feeds (`retracted`, `unverified`) simply stop appearing;
-the STIX bundle and TAXII collection carry `revoked: true` tombstones for them.
+rows withdrawn from the feeds (`retracted`, `unverified`) simply stop appearing.
+The STIX bundle and TAXII collection carry `revoked: true` tombstones only for
+objects a previous release published and a later one dropped (since v2.14.0: the
+`unverified` rows; the `retracted` rows are not in the withdrawal ledger).
 Each event's `timestamp` is the newest of its incidents' `updated` dates (each
 falling back to `added`; the year's Jan 1 only if none parse), in unix seconds,
 plus the exporter's `EXPORTER_VERSION` seconds plus `(taxonomy revision - 1)`

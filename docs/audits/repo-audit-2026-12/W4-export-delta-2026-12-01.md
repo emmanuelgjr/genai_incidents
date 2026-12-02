@@ -134,6 +134,8 @@ Attribute tag changes (tag predicate -> attributes): `+ genai-incidents:status`:
 
 `hashes.csv` identical: True.
 
+`misp/README.md` (a generated file, not an event or attribute; the "Changes: none" line above covers events and attributes only, and this was missing from the first version of this record): **changed**, declared. Derived from the `scripts/export_misp.py` source diff against `origin/main` (the base output tree was not kept): the paragraph on source-freshness tags gains "Attributes of a `disputed` row carry `genai-incidents:status=\"disputed\"`" and "A MISP feed has no withdrawal mechanism, so rows withdrawn from the feeds (`retracted`, `unverified`) simply stop appearing. The STIX bundle and TAXII collection carry `revoked: true` tombstones only for objects a previous release published and a later one dropped (since v2.14.0: the `unverified` rows; the `retracted` rows are not in the withdrawal ledger)." Measured: the 12 revoked incident SDOs are exactly the 12 `unverified` rows (0 retracted).
+
 
 ## Tombstones
 

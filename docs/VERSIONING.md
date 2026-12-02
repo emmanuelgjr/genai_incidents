@@ -154,7 +154,6 @@ disagrees with `stats.json`.
    counts are then the release's) and must be removed or re-tensed in the same edit (D132).
 
 3. **Build, commit, mark the release, rebuild (D132).** The order matters
-   **Feed withdrawals (cut-time, whoever runs step 3):** before the build commit, run `make feed-withdrawals PREV_TAG=<previous release tag> VERSION=<X.Y.Z being cut> DATE=<cut date> REASON="..."`. It appends to `data/feed_withdrawals.json` every STIX/TAXII object the previous release published and this one does not (so the next bundle carries it as `revoked: true`), and commit the ledger with the cut. It needs tags (`git fetch --tags`) and fails loudly without them; an empty append means nothing was withdrawn.
    because `scripts/mark_release.py` reads `data/incidents.json` from a
    **committed** revision (`git show <rev>:data/incidents.json`), **not the
    working tree**, and refuses a revision whose header `version` is not the one
@@ -172,6 +171,15 @@ disagrees with `stats.json`.
    without the tag (e.g. a hand-edited `incident_count` in the marker passes
    it); only that test catches this, and it skips where tags are not fetched
    (shallow clones). `validate.yml` uses `fetch-depth: 0`, so CI runs it.
+
+   **Feed withdrawals (cut-time; whoever runs step 3 runs this).** Before the
+   step-3 build commit, run `make feed-withdrawals PREV_TAG=<previous release tag>
+   VERSION=<X.Y.Z being cut> DATE=<cut date> REASON="..."`. It appends to
+   `data/feed_withdrawals.json` every STIX/TAXII object the previous release
+   published and this one does not (the next bundle then carries each as
+   `revoked: true`); commit the ledger with the cut. It needs tags
+   (`git fetch --tags`) and fails loudly without them; an empty append means
+   nothing was withdrawn.
    Step (a)'s `make build` is the full pipeline described next, and so is (d):
    **Rebuild with `make build` — never hand-edit `data/stats.json` or
    `data/incidents.json`, and never run only half the pipeline.** The

@@ -306,7 +306,8 @@ def test_committed_ledger_is_append_only_against_the_baseline_commit():
     import os
     import subprocess
     import feed_withdrawals as fw
-    base = os.environ.get("GENAI_OVERRIDE_BASELINE") or "origin/main"  # D140 convention
+    base = (os.environ.get("GENAI_LEDGER_BASELINE") or os.environ.get("GENAI_OVERRIDE_BASELINE")
+            or "origin/main")  # validate.yml sets GENAI_LEDGER_BASELINE per event
     r = subprocess.run(["git", "show", f"{base}:data/feed_withdrawals.json"],
                        cwd=fw.ROOT, capture_output=True)
     if r.returncode:

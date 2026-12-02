@@ -23,7 +23,11 @@ be shallow). Run it once per cut, in the release-cut checklist step that builds
 the release (docs/VERSIONING.md step 3), with the PREVIOUS release's tag and the
 version/date being cut, then commit the ledger change with the cut. It exits
 non-zero if the tag is missing. Committed ledger blocks are never rewritten
-(tests/test_export_stix.py checks append-only against origin/main).
+(tests/test_export_stix.py compares the committed ledger with the commit named by
+GENAI_LEDGER_BASELINE / GENAI_OVERRIDE_BASELINE, else origin/main; validate.yml
+sets GENAI_LEDGER_BASELINE per event: HEAD^1 on a PR, `github.event.before` on a
+push, origin/main on a dispatch. Locally, without either variable, it compares
+with origin/main; it skips when that commit has no ledger).
 
 Ledger shape::
 

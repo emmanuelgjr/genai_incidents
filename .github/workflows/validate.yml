@@ -47,6 +47,29 @@ jobs:
         # the built bundle. Not in requirements.txt: only this job needs it.
         run: pip install "datasets>=3.6,<6"
 
+      - name: Ledger baseline for the append-only test (data/feed_withdrawals.json)
+        # Same per-event baseline as the Re-merge step below (HEAD^1 on a PR, the
+        # tip of main on a dispatch, `github.event.before` on a push), exported as
+        # GENAI_LEDGER_BASELINE for tests/test_export_stix.py. Without it the test
+        # falls back to origin/main, which IS HEAD on a push to main, so it would
+        # compare the ledger with itself. Fail closed like D141.
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          PUSH_BEFORE: ${{ github.event.before }}
+        run: |
+          if [ "$EVENT_NAME" = "pull_request" ]; then
+            base="HEAD^1"
+          elif [ "$EVENT_NAME" = "workflow_dispatch" ]; then
+            base="origin/main"
+          else
+            base="$PUSH_BEFORE"
+          fi
+          sha="$(git rev-parse --verify --quiet "${base}^{commit}")" || {
+            echo "::error::ledger baseline '${base}' does not resolve to a commit (new branch, force-push or missing before SHA)"
+            exit 1
+          }
+          echo "GENAI_LEDGER_BASELINE=${sha}" >> "$GITHUB_ENV"
+
       - name: Unit tests
         env:
           REQUIRE_DATASETS: "1"  # missing datasets fails the test instead of skipping it
