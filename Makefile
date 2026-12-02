@@ -1,4 +1,4 @@
-.PHONY: integrity verify-integrity package-manifest release-assets build validate lint-atlas atlas-fetch atlas-pin render merge install clean test stix taxii misp huggingface ingest-cve ingest-kev ingest-cve-rejections ingest-airi ingest-aiaaic ingest-aiid ingest-oecd-aim ingest-redteam ingest-avid ingest-hackingincidents ingest-cvelistv5 ingest-arxiv ingest-all render-docs-stats check-stats-drift docs-data verify-docs-data check-dead-filters a11y
+.PHONY: feed-withdrawals integrity verify-integrity package-manifest release-assets build validate lint-atlas atlas-fetch atlas-pin render merge install clean test stix taxii misp huggingface ingest-cve ingest-kev ingest-cve-rejections ingest-airi ingest-aiaaic ingest-aiid ingest-oecd-aim ingest-redteam ingest-avid ingest-hackingincidents ingest-cvelistv5 ingest-arxiv ingest-all render-docs-stats check-stats-drift docs-data verify-docs-data check-dead-filters a11y
 
 install:
 	pip install -r requirements.txt
@@ -45,6 +45,11 @@ atlas-fetch:
 
 atlas-pin:
 	python scripts/atlas_pin.py build --write
+
+# CUT-TIME ONLY (not in `build`): append feed objects withdrawn since PREV_TAG to
+# data/feed_withdrawals.json. Needs git tags; fails loudly without them.
+feed-withdrawals: stix
+	python scripts/feed_withdrawals.py --previous-tag "$(PREV_TAG)" --version "$(VERSION)" --date "$(DATE)" --reason "$(REASON)"
 
 # STIX 2.1 bundle for threat-intel platforms (build artifact, not committed).
 stix:

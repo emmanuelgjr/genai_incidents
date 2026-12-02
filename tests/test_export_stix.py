@@ -298,3 +298,38 @@ def test_generated_bundle_is_valid_stix_by_the_reference_validator():
          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-0001"}])
     objs = s.build_bundle([row, _INCIDENTS[1]], _LEDGER)["objects"]
     assert v.validate_objects(objs) == []
+
+
+def test_committed_ledger_is_append_only_against_the_baseline_commit():
+    """Invariant 9 spirit: blocks already on origin/main are never rewritten or
+    removed. Skips when origin/main has no ledger yet or git is unavailable."""
+    import subprocess
+    import feed_withdrawals as fw
+    r = subprocess.run(["git", "show", "origin/main:data/feed_withdrawals.json"],
+                       cwd=fw.ROOT, capture_output=True)
+    if r.returncode:
+        pytest.skip("origin/main has no feed_withdrawals.json (first introduction) or no git history")
+    assert fw.check_append_only(json.loads(r.stdout.decode("utf-8")), fw.load()) == []
+
+
+def test_append_only_check_fires_when_an_entry_is_removed_or_changed():
+    import copy
+    import feed_withdrawals as fw
+    led = fw.load()
+    assert fw.check_append_only(led, led) == []
+    gone = copy.deepcopy(led)
+    gone["withdrawals"][0]["objects"].pop()
+    assert fw.check_append_only(led, gone)
+    edited = copy.deepcopy(led)
+    edited["withdrawals"][0]["objects"][0]["modified"] = "2099-01-01T00:00:00.000Z"
+    assert fw.check_append_only(led, edited)
+    grown = copy.deepcopy(led)
+    grown["withdrawals"].append({"version": "9", "date": "2027-01-01", "reason": "x", "objects": []})
+    assert fw.check_append_only(led, grown) == []
+
+
+def test_withdrawals_tool_fails_loudly_on_a_missing_tag():
+    import feed_withdrawals as fw
+    with pytest.raises(SystemExit) as e:
+        fw.bundle_from_tag("v0.0.0-does-not-exist")
+    assert "not found" in str(e.value)

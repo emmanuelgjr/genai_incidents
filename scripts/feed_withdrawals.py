@@ -14,8 +14,16 @@ from ``git archive <tag>`` + ``python scripts/export_stix.py``). Append-only,
 like IDs and tombstones (invariant 9): an id already in the ledger is never
 rewritten or removed.
 
-    python scripts/feed_withdrawals.py --previous prev.stix.json \
-        --current data/incidents.stix.json --version 2.14.0 --date 2026-11-30
+    make feed-withdrawals PREV_TAG=v2.14.0 VERSION=2.15.0 DATE=2026-12-15 REASON="..."
+    # or: python scripts/feed_withdrawals.py --previous-tag v2.14.0 --version ... --date ... --reason ...
+
+CUT-TIME / MAINTENANCE TOOL, never part of the deterministic build: the build
+only READS the committed ledger and needs no tags or history (CI checkouts may
+be shallow). Run it once per cut, in the release-cut checklist step that builds
+the release (docs/VERSIONING.md step 3), with the PREVIOUS release's tag and the
+version/date being cut, then commit the ledger change with the cut. It exits
+non-zero if the tag is missing. Committed ledger blocks are never rewritten
+(tests/test_export_stix.py checks append-only against origin/main).
 
 Ledger shape::
 
@@ -80,17 +88,51 @@ def derive(previous: dict, current: dict, version: str, date: str,
     return ledger
 
 
+def check_append_only(old: dict, new: dict) -> list[str]:
+    """Violations of append-only: every block and object in ``old`` must be
+    present and unchanged in ``new`` (same order, as a prefix)."""
+    errs = []
+    ob, nb = old.get("withdrawals", []), new.get("withdrawals", [])
+    if nb[:len(ob)] != ob:
+        gone = ledger_ids(old) - ledger_ids(new)
+        errs.append(f"existing ledger blocks changed or removed ({len(gone)} object ids missing)")
+    return errs
+
+
+def bundle_from_tag(tag: str) -> dict:
+    """Build the STIX bundle of release ``tag`` from ``git archive`` and that
+    tag's own exporter. CUT-TIME ONLY: the deterministic build never calls this
+    (it reads the committed ledger). Fails loudly if the tag is missing, which a
+    shallow checkout without tags would be."""
+    import subprocess, sys, tempfile, tarfile, io
+    r = subprocess.run(["git", "rev-parse", "--verify", "--quiet", f"refs/tags/{tag}^{{commit}}"],
+                       cwd=ROOT, capture_output=True, text=True)
+    if r.returncode:
+        sys.exit(f"[withdrawals] FATAL: tag {tag!r} not found. Fetch tags (git fetch --tags --unshallow) "
+                 "and rerun; refusing to guess a previous release.")
+    arc = subprocess.run(["git", "archive", tag], cwd=ROOT, capture_output=True, check=True).stdout
+    with tempfile.TemporaryDirectory() as d:
+        tarfile.open(fileobj=io.BytesIO(arc)).extractall(d, filter="data")
+        subprocess.run([sys.executable, "scripts/export_stix.py"], cwd=d, check=True,
+                       stdout=subprocess.DEVNULL)
+        return json.loads((Path(d) / "data" / "incidents.stix.json").read_text(encoding="utf-8"))
+
+
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
-    ap.add_argument("--previous", required=True, type=Path)
-    ap.add_argument("--current", required=True, type=Path)
+    ap.add_argument("--previous", type=Path, help="previous release's bundle file")
+    ap.add_argument("--previous-tag", help="or: build the previous bundle from this git tag (e.g. v2.14.0)")
+    ap.add_argument("--current", type=Path, help="default: build from this checkout (python scripts/export_stix.py first)")
     ap.add_argument("--version", required=True)
     ap.add_argument("--date", required=True, help="release date, YYYY-MM-DD")
     ap.add_argument("--reason", required=True)
     ap.add_argument("--ledger", type=Path, default=LEDGER)
     a = ap.parse_args()
-    prev = json.loads(a.previous.read_text(encoding="utf-8"))
-    cur = json.loads(a.current.read_text(encoding="utf-8"))
+    if bool(a.previous) == bool(a.previous_tag):
+        raise SystemExit("[withdrawals] give exactly one of --previous / --previous-tag")
+    prev = (json.loads(a.previous.read_text(encoding="utf-8")) if a.previous
+            else bundle_from_tag(a.previous_tag))
+    cur = json.loads((a.current or ROOT / "data" / "incidents.stix.json").read_text(encoding="utf-8"))
     ledger = load(a.ledger)
     n0 = len(ledger_ids(ledger))
     derive(prev, cur, a.version, a.date, a.reason, ledger)

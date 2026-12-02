@@ -147,6 +147,18 @@ build's live objects (0 ids differ), so nothing else is missing from the ledger.
 The MISP feed has no withdrawal mechanism; its 12 unverified rows' attributes
 simply are not there (already true at v2.14.0, documented in the MISP README).
 
+## How the next release's withdrawals get appended (foreman ruling, 2026-12-02)
+
+The build READS the committed ledger only and needs no tags or history, so shallow
+CI checkouts are fine. Appending is a cut-time step run by whoever executes
+`docs/VERSIONING.md` step 3: `make feed-withdrawals PREV_TAG=<previous tag>
+VERSION=<cut> DATE=<cut date> REASON="..."`, committed with the cut. It builds the
+previous bundle from `git archive <tag>`, fails loudly if the tag is missing, and
+is idempotent (re-running with v2.13.0 as the previous tag appended 0 objects).
+Append-only is enforced by `check_append_only` (unit-tested; fires when an entry is
+removed or edited: "1 object ids missing") and, against `origin/main`, by a test
+that skips until the ledger exists on main.
+
 ## Fire-proofs (agreement 6): each check fails when its fix is reverted
 
 Each line mutates the source, runs the named test, and restores the file with
