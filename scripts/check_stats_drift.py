@@ -103,6 +103,11 @@ def check_marked_drift(path, text: str, stats: dict) -> list[str]:
     return errors
 
 
+# 5+ digits, no separators, followed (within two words) by incidents/rows/entries/records.
+BARE_TOTAL_RE = re.compile(
+    r"(?<![\w.,/-])(\d{5,})\+?(?=(?:\s+[A-Za-z-]+){0,2}\s+(?:incidents|rows|entries|records)\b)", re.I)
+
+
 def check_unmarked_totals(path, text: str) -> list[str]:
     stripped = strip_marked_spans(text)
     errors = []
@@ -113,6 +118,12 @@ def check_unmarked_totals(path, text: str) -> list[str]:
                 f"outside any <!-- stats:KEY --> marker — wrap it in a "
                 f"marker (see scripts/stats_docs_lib.py) so it derives from "
                 f"data/stats.json instead of drifting"
+            )
+        # W2/R11: a total typed WITHOUT a thousands separator ("16123 incidents")
+        for m in BARE_TOTAL_RE.finditer(line):
+            errors.append(
+                f"{path}:{i + 1}: unseparated hardcoded total {m.group(1)!r} found "
+                f"outside any <!-- stats:KEY --> marker (derive it from data/stats.json)"
             )
     return errors
 
@@ -366,6 +377,8 @@ def main() -> int:
         stats, read("ingest/common.py"), read("INCIDENTS.md")))
     import export_huggingface
     all_errors.extend(check_hf_card_template(export_huggingface.CARD))
+    import check_live_docs  # W2/R11: every live doc, not only DOC_SURFACES
+    all_errors.extend(check_live_docs.check(ROOT))
 
     if all_errors:
         print("::error::Doc surfaces have drifted from data/stats.json (invariant 6):")

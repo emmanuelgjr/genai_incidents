@@ -1,0 +1,80 @@
+"""R11: the drift and release-tense sweeps cover every live doc (mutants M11, M13b, M34, M35)."""
+import json
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
+import check_live_docs as cld  # noqa: E402
+import check_stats_drift as drift  # noqa: E402
+
+ROOT = cld.ROOT
+BASE = json.loads((ROOT / cld.BASELINE).read_text(encoding="utf-8"))
+
+
+def _mutate(rel: str, sentence: str, is_notes=False):
+    """Findings for the live doc with `sentence` inserted before its first '## ' (as the audit mutants do)."""
+    text = (ROOT / rel).read_text(encoding="utf-8")
+    i = text.find("\n## ")
+    mut = text[:i] + "\n" + sentence + "\n" + text[i:] if i != -1 else text + "\n" + sentence + "\n"
+    found = cld.collect(ROOT)
+    found[rel] = dict(cld.findings_for_text(mut, is_notes))
+    return cld.compare(found, BASE)
+
+
+def test_real_tree_is_clean_against_baseline():
+    assert cld.check(ROOT) == []
+
+
+def test_live_file_list_covers_every_named_surface():
+    names = {r for r, _ in cld.live_files(ROOT)}
+    for want in ("README.md", "NOTICE-DATA", "INCLUSION.md", ".reuse/dep5", "docs/DATA_DICTIONARY.md",
+                 "docs/SOURCE_LICENSES.md", "docs/TAXONOMIES.md", "docs/VERSIONING.md", "docs/DATASHEET.md"):
+        assert want in names
+    assert any(n.startswith("docs/releases/v") for n in names)          # the latest release notes
+    assert not any("audits" in n or n in ("CHANGELOG.md", "PROGRESS.md", "CORRECTIONS.md") for n in names)
+
+
+def test_m11_unseparated_total_fails_in_readme_via_drift_sweep():
+    errs = drift.check_unmarked_totals("README.md", "The dataset holds 16123 incidents.\n")
+    assert errs and "16123" in errs[0]
+    assert drift.check_unmarked_totals("README.md", "INC-16123 and 2026 incidents and 1234 rows.\n") == []
+
+
+def test_m11_unseparated_total_fails_in_live_doc_sweep():
+    errs = _mutate("docs/DATA_DICTIONARY.md", "The dataset holds 16123 incidents.")
+    assert len(errs) == 1 and "16123" in errs[0]
+
+
+def test_m13b_next_release_in_data_dictionary_fails():
+    errs = _mutate("docs/DATA_DICTIONARY.md", "The TAXII 2.1 server will be added in the next release.")
+    assert len(errs) == 1 and "next release" in errs[0] and errs[0].startswith("docs/DATA_DICTIONARY.md")
+
+
+def test_m34_stale_total_in_data_dictionary_fails():
+    errs = _mutate("docs/DATA_DICTIONARY.md", "The corpus holds 15,780 incidents (stale).")
+    assert len(errs) == 1 and "15,780" in errs[0]
+
+
+def test_m35_stale_total_in_source_licenses_fails():
+    errs = _mutate("docs/SOURCE_LICENSES.md", "The corpus holds 15,780 incidents (stale).")
+    assert len(errs) == 1 and "15,780" in errs[0]
+
+
+def test_swapping_one_baselined_literal_for_another_still_fails():
+    found = cld.collect(ROOT)
+    f = dict(found["docs/DATA_DICTIONARY.md"])
+    f.pop("group:3,767")
+    f["group:3,958"] = 1
+    found["docs/DATA_DICTIONARY.md"] = f
+    errs = cld.compare(found, BASE)
+    assert any("3,958" in e for e in errs) and any("3,767" in e and "fixed" in e for e in errs)
+
+
+def test_release_phrases_and_markers():
+    c = cld.findings_for_text("a +main label, DRAFT, not yet in a PyPI release, next release\n")
+    assert set(c) == {"phrase:+main", "phrase:DRAFT", "phrase:not yet in a pypi release", "phrase:next release"}
+    # marker-wrapped totals are the sanctioned form and are not findings
+    assert not cld.findings_for_text("holds <!-- stats:incident_count -->15,999<!-- /stats:incident_count --> incidents\n")
+    # release notes may discuss +main and quote totals, but not promise a next release
+    n = cld.findings_for_text("labels read +main; 15,999 rows; ships in the next release\n", is_notes=True)
+    assert set(n) == {"phrase:next release"}
