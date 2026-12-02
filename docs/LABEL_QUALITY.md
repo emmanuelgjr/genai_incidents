@@ -33,13 +33,19 @@ is documented in full in the module docstring of `scripts/benchmark_atlas.py`.
   ingested into the corpus (`ingest/atlas_full.json`, one published row in
   `data/incidents.json`) are scored. Every other case study is listed with a
   reason at the end of the generated block.
-- **The heuristic is scored, not the label it produced.** The rows of
-  `ingest/atlas_full.json` carry no MITRE technique ids, and the gold labels
-  are never fed to any heuristic. The gated systems *call* the pipeline's own
-  functions (`merge_and_dedupe.normalize_entry`, `seed_frameworks_from_vector`,
-  `fill_taxonomy`, and `parse_existing.derive_atlas_and_nist`) on inputs with
-  every ATLAS field withheld. A change to those heuristics therefore moves
-  these numbers. Nothing is reimplemented in the benchmark.
+- **The heuristic is scored, not the label it produced.** The gated systems
+  *call* the pipeline's own functions (`merge_and_dedupe.normalize_entry`,
+  `seed_frameworks_from_vector`, `fill_taxonomy`, and
+  `parse_existing.derive_atlas_and_nist`) on inputs with every ATLAS field
+  withheld. A change to those heuristics therefore moves these numbers.
+  Nothing is reimplemented in the benchmark.
+- **Withholding ATLAS ids is not the same as independence.** The case-study
+  text rows (`ingest/atlas_full.json`) carry no technique ids. The
+  hand-curated case-study rows (`ingest/atlas_incidents.json`) do carry
+  curated ATLAS ids, which are not MITRE's verbatim. Those ids are withheld,
+  and a test checks that no gold technique id reaches any heuristic input.
+  Withholding ids still does not make every gated system independent of
+  MITRE; see the caveats.
 - **Systems.** `merge_text` uses the case-study text only, with every label
   field blanked. `merge_owasp` uses the published row's OWASP codes, NIST
   codes and attack vector, with ATLAS withheld (merge step 4c).
@@ -74,10 +80,20 @@ is documented in full in the module docstring of `scripts/benchmark_atlas.py`.
   current footprint with `python scripts/benchmark_atlas.py --corpus-impact`.
   It is not stored on this page because it changes with every data refresh
   (invariant 6).
-- **`published` is not independent of MITRE in principle.** Its labels come
-  from hand-curated ingest rows (`ingest/atlas_incidents.json`, legacy
-  trackers) plus heuristics. Their curators may have read MITRE's pages. The
-  gated rows do not have this caveat: they see no ATLAS ids at all.
+- **`published`, `merge_owasp` and `legacy_owasp` are not independent of
+  MITRE in principle.**
+  - `published`'s labels come from hand-curated ingest rows
+    (`ingest/atlas_incidents.json`, legacy trackers) plus heuristics. The
+    curators may have read MITRE's pages.
+  - `merge_owasp` and `legacy_owasp` see no ATLAS id, but they take their
+    OWASP codes and attack vector from the published row. Those inputs
+    therefore share the same curator dependency.
+  - The generated block's "Curator dependency" line gives its size: how many
+    published rows carry OWASP codes, how many of those come from a curated
+    row that itself carries OWASP codes, and how many of each system's true
+    positives fall on that subset.
+  - Only `merge_text` is free of this caveat. It sees MITRE's case-study text
+    with every label field blanked.
 - **A 2-point absolute gate is weak on low baselines.** A metric whose
   baseline is at or below 2 points cannot fail the gate even if it falls to
   zero. The generated gate table marks every such metric `armed: no`, so
@@ -133,6 +149,7 @@ is right and this section is history.
 Ground truth: MITRE ATLAS **2026.10** (`ingest/atlas/ATLAS-2026.10.yaml`, sha256 `ac41ee9f99a47084...`), 77 case studies in the release.
 Evaluated (overlap): **n = 57** case studies; 152 distinct gold techniques; gold-set size median 8, min 1, max 17.
 Excluded: 20 (listed at the end of this block).
+Curator dependency (merge_owasp, legacy_owasp, published): 41 of the 57 have a hand-curated `ingest/atlas_incidents.json` row; 37 published rows carry OWASP codes, and on 30 of those the curated row itself carries OWASP codes. Those 30 hold 21 of merge_owasp's 25 exact TPs and 49 of legacy_owasp's 59. merge_text has no such dependency.
 
 #### Headline, `exact` matching
 

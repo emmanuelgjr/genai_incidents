@@ -10,6 +10,8 @@ committed files.
 from __future__ import annotations
 
 import copy
+import json
+import re
 
 import pytest
 
@@ -33,18 +35,51 @@ def test_check_passes_at_head(capsys):
     assert "gate OK" in capsys.readouterr().out
 
 
-def test_gold_is_never_an_input(head):
-    """The vacuous build would feed MITRE's ids back in. The text rows carry none,
-    and every label field is blanked before the heuristic sees the row."""
+_TECH_ID = re.compile(r"AML\.T\d{4}(?:\.\d{3})?")
+
+
+def _leaks(gold, text_rows, pub_rows, overlap):
+    """Every (case study, system, id) where an ATLAS technique id -- gold or not --
+    appears anywhere in the object a heuristic receives. Scans the serialized
+    input, so a leak through ANY field (labels, tags, description) is caught."""
+    found = []
+    for cs in overlap:
+        for name, inp in (("merge_text", b.merge_text_input(text_rows[cs])),
+                          ("merge_as_ingested", b.merge_text_input(text_rows[cs], keep_vector=True)),
+                          ("merge_owasp/legacy_owasp", b.merge_owasp_input(pub_rows[cs]))):
+            for t in sorted(set(_TECH_ID.findall(json.dumps(inp)))):
+                found.append((cs, name, t, t in gold[cs]))
+    return found
+
+
+def test_no_gold_id_reaches_a_heuristic_input():
+    """No technique id appears in any heuristic input. This does NOT show the OWASP
+    inputs are independent of MITRE (curated codes; see LABEL_QUALITY.md), only
+    that no id is passed through."""
     gold, _ = b.load_gold()
     overlap, text_rows, pub_rows, _ = b.load_inputs(gold)
-    for cs in overlap:
-        stripped = b._strip_all_labels(text_rows[cs], keep_vector=False)
-        for f in ("mitre_atlas", "mitre_atlas_tactics", "owasp_llm", "owasp_asi", "nist_ai_rmf"):
-            assert stripped[f] == []
-        assert stripped["attack_vector"] == ""
-        withheld = b.run_merge_owasp(pub_rows[cs])
-        assert set(withheld["mitre_atlas"]) <= set(pub_rows[cs].get("mitre_atlas") or [])
+    assert _leaks(gold, text_rows, pub_rows, overlap) == []
+
+
+def test_leak_check_fires_when_atlas_is_not_withheld(monkeypatch):
+    """Fire-proof 1: undo the withholding of mitre_atlas on the published row."""
+    gold, _ = b.load_gold()
+    overlap, text_rows, pub_rows, _ = b.load_inputs(gold)
+    monkeypatch.setattr(b, "merge_owasp_input", lambda row: copy.deepcopy(row))
+    leaks = _leaks(gold, text_rows, pub_rows, overlap)
+    assert any(is_gold for *_, is_gold in leaks), leaks[:5]
+
+
+def test_leak_check_fires_on_one_injected_gold_id():
+    """Fire-proof 2: one gold id smuggled into one text row's description."""
+    gold, _ = b.load_gold()
+    overlap, text_rows, pub_rows, _ = b.load_inputs(gold)
+    cs = overlap[0]
+    tid = sorted(gold[cs])[0]
+    text_rows = dict(text_rows)
+    text_rows[cs] = dict(text_rows[cs], description=text_rows[cs]["description"] + " uses " + tid)
+    assert _leaks(gold, text_rows, pub_rows, overlap) == [
+        (cs, "merge_text", tid, True), (cs, "merge_as_ingested", tid, True)]
 
 
 def test_benchmark_call_matches_the_build(head):

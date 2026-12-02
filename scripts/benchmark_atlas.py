@@ -14,7 +14,8 @@ Evaluated case studies ("the overlap")
     ``data/incidents.json``. Case studies in the release but not ingested are
     listed as excluded, never silently dropped.
 
-Systems scored (labels are WITHHELD from every heuristic input)
+Systems scored (every ATLAS field is withheld from every heuristic input; see
+"Input independence" below for what that does and does not guarantee)
     merge_text         merge_and_dedupe heuristics from the case-study TEXT only:
                        normalize_entry() on the atlas_full.json row with every
                        label field blanked (mitre_atlas, tactics, owasp_*, nist,
@@ -39,6 +40,18 @@ Systems scored (labels are WITHHELD from every heuristic input)
     naive_top_k        context: predict the k most frequent gold techniques of
                        the overlap for every case study (k = median gold-set
                        size; in-sample, so an optimistic baseline).
+
+    Input independence. merge_text sees only MITRE's case-study title and
+    description (ingest/atlas_full.json, which carries no technique ids) with
+    every label field blanked: it is independent of the gold labels.
+    merge_owasp and legacy_owasp see no ATLAS id either, but their OWASP codes
+    and attack_vector come from the PUBLISHED row, which was built largely from
+    the hand-curated ingest/atlas_incidents.json (whose rows also carry curated
+    ATLAS ids, not MITRE's verbatim). Those curators may have read MITRE's
+    pages, so these two systems share `published`'s curator dependency. The
+    generated block quantifies it (curator-dependency line).
+    tests/test_benchmark_atlas.py::test_no_gold_id_reaches_a_heuristic_input
+    checks that no gold technique id appears in any heuristic input.
 
     Every heuristic is CALLED, never reimplemented, so a change to the merge
     heuristics moves these numbers. merge_and_dedupe's step 4b (inline in
@@ -181,8 +194,22 @@ def _strip_all_labels(raw: dict, keep_vector: bool) -> dict:
     return r
 
 
+def merge_text_input(raw: dict, keep_vector: bool = False) -> dict:
+    """The exact object merge_text hands to normalize_entry()."""
+    return _strip_all_labels(raw, keep_vector)
+
+
+def merge_owasp_input(row: dict) -> dict:
+    """The exact object merge_owasp (and legacy_owasp) start from: the published
+    row with its ATLAS fields withheld."""
+    e = copy.deepcopy(row)
+    e["mitre_atlas"] = []
+    e["mitre_atlas_tactics"] = []
+    return e
+
+
 def run_merge_text(raw: dict, keep_vector: bool = False) -> dict:
-    e = mad.normalize_entry(_strip_all_labels(raw, keep_vector))
+    e = mad.normalize_entry(merge_text_input(raw, keep_vector))
     if e is None:
         raise BenchmarkInputError(f"normalize_entry rejected {raw.get('source_id')}")
     if e.get("cwe_ids"):  # step 4b's CWE fallback would apply; not modelled here
@@ -193,18 +220,16 @@ def run_merge_text(raw: dict, keep_vector: bool = False) -> dict:
 
 
 def run_merge_owasp(row: dict) -> dict:
-    e = copy.deepcopy(row)
-    e["mitre_atlas"] = []
-    e["mitre_atlas_tactics"] = []
+    e = merge_owasp_input(row)
     mad.seed_frameworks_from_vector(e)
     mad.fill_taxonomy(e)
     return e
 
 
 def run_legacy_owasp(row: dict) -> dict:
-    atlas, _nist = pe.derive_atlas_and_nist(row.get("owasp_llm") or [], row.get("owasp_asi") or [],
-                                            row.get("attack_vector") or "")
-    e = copy.deepcopy(row)
+    e = merge_owasp_input(row)
+    atlas, _nist = pe.derive_atlas_and_nist(e.get("owasp_llm") or [], e.get("owasp_asi") or [],
+                                            e.get("attack_vector") or "")
     e["mitre_atlas"] = list(atlas)
     e["mitre_atlas_tactics"] = []
     mad.fill_taxonomy(e)
@@ -330,6 +355,32 @@ def cell_table(overlap, text_rows, pub_rows, gold) -> list[dict]:
     return rows
 
 
+# --------------------------------------------------------------------------- input provenance
+
+CURATED_PATH = ROOT / "ingest" / "atlas_incidents.json"
+
+
+def curator_dependency(overlap, pub_rows, gold, preds) -> dict:
+    """How much of merge_owasp / legacy_owasp rests on OWASP codes a curator wrote:
+    overlap rows whose published row carries OWASP codes, how many of those have a
+    hand-curated ingest/atlas_incidents.json row that itself carries OWASP codes,
+    and the exact TPs of each OWASP-input system on that curated subset."""
+    curated = {}
+    for r in _load_json(CURATED_PATH):
+        sid = r.get("source_id") or ""
+        if sid.startswith(CS_PREFIX + "AML.CS"):
+            curated[sid[len(CS_PREFIX):]] = r
+    with_pub = [cs for cs in overlap if pub_rows[cs].get("owasp_llm") or pub_rows[cs].get("owasp_asi")]
+    cur_sub = [cs for cs in with_pub
+               if cs in curated and (curated[cs].get("owasp_llm") or curated[cs].get("owasp_asi"))]
+    out = {"overlap_with_curated_row": sum(1 for cs in overlap if cs in curated),
+           "with_published_owasp": len(with_pub), "curated_owasp": len(cur_sub)}
+    for s in ("merge_owasp", "legacy_owasp"):
+        out[s] = {"tp": sum(len(preds[s][cs] & gold[cs]) for cs in overlap),
+                  "tp_on_curated": sum(len(preds[s][cs] & gold[cs]) for cs in cur_sub)}
+    return out
+
+
 # --------------------------------------------------------------------------- run
 
 def run() -> dict:
@@ -358,6 +409,7 @@ def run() -> dict:
         "results": results,
         "naive": naive,
         "cells": cell_table(overlap, text_rows, pub_rows, gold),
+        "curator": curator_dependency(overlap, pub_rows, gold, preds),
         "gold": {cs: sorted(gold[cs]) for cs in overlap},
         "preds": {s: {cs: sorted(v) for cs, v in preds[s].items()} for s in preds if preds[s]},
     }
@@ -417,6 +469,13 @@ def render_block(res: dict) -> str:
              f"gold-set size median {statistics.median(res['gold_sizes']):g}, "
              f"min {min(res['gold_sizes'])}, max {max(res['gold_sizes'])}.")
     L.append(f"Excluded: {len(res['excluded'])} (listed at the end of this block).")
+    c = res["curator"]
+    L.append(f"Curator dependency (merge_owasp, legacy_owasp, published): {c['overlap_with_curated_row']} of the "
+             f"{n} have a hand-curated `ingest/atlas_incidents.json` row; {c['with_published_owasp']} published rows "
+             f"carry OWASP codes, and on {c['curated_owasp']} of those the curated row itself carries OWASP codes. "
+             f"Those {c['curated_owasp']} hold {c['merge_owasp']['tp_on_curated']} of merge_owasp's "
+             f"{c['merge_owasp']['tp']} exact TPs and {c['legacy_owasp']['tp_on_curated']} of legacy_owasp's "
+             f"{c['legacy_owasp']['tp']}. merge_text has no such dependency.")
     L.append("")
     for level in LEVELS:
         L.append(f"#### Headline, `{level}` matching")
