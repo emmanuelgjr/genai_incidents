@@ -401,6 +401,26 @@ The gate then re-runs only the Verification blocks plus string checks.
   - **Delta record:** STIX 65,556→67,539 (+1,983 revoked tombstones, 0 ids removed); `modified` +1 ms on all objects (the EXPORTER_VERSION bump); empty-list and null counts match R04 exactly; 54 distinct technique URLs; `x_status` on the 22 disputed; MISP +151 disputed tags; `data/incidents.json` sha256 unchanged.
   - The reference validator reports 0 invalid on the full bundle, and the wheel now reports `VERSION 2.14.0`.
   - **The foreman's ledger constraints are not yet visible in the tree** (no Makefile target, no committed-ledger append-only test vs baseline), so they were re-sent before the gate.
+- **⛔ W2 BOUNCE #1 (gate-w2 on `72cbee32`)**; redispatched to `w2-guards`.
+  **Gate verdict (testimony): one DEFECT.** The HF card source (`CARD` in scripts/export_huggingface.py) is not swept for release-tense phrases. The gate planted "ships in the next release; … not yet in a PyPI release" in CARD, and drift, live-docs, 63 tests and self_check all passed. `check_hf_card_template` (check_stats_drift.py:221-235) checks only numbers and versions. That breaks brief item 2 and R11.
+  - **Same-class items folded into the fix:**
+    - (adv 1) the control-byte baseline is a per-file count, so a byte swap survives; key it by {path: {byte: count}};
+    - (adv 4) the release-tense list misses "upcoming release" and "will ship in".
+  - **Evidence the gate measured:**
+    - PR #120 run 46803946413 success on 72cbee32 (pull_request, fetch-depth 0): 1802p/1x on 3.12 and 3.13; **the field-delta step RAN** with baseline=HEAD^1 (the PR base), 0 changes, 0 errors;
+    - scratch suite 1798p/4s/1x;
+    - data/, docs/data and src data sha256 identical between 6781aa59 and 72cbee32;
+    - the 178-item live-doc baseline is keyed per (file, token): a swap of 3,767→3,768 fails;
+    - the mojibake baseline is keyed per ROW:field: a row swap fails (a second string inside a pinned field would pass).
+  - **Follow-ups (routed, not in the bounce):**
+    - count-only field-delta declarations don't pin rows (require `ids` below N);
+    - the export re-derivation doesn't cover `relationship` objects;
+    - the ATLAS pin prose is not marker-templated (an R11 item the foreman brief omitted; a foreman brief gap);
+    - field_delta covers only incidents.json;
+    - the clean message says "5 doc surfaces";
+    - **the arXiv 0x08 regex bug** (`ingest_arxiv_oaipmh.py:141,147`, from e2da4ade 2026-10-03) is a real ingest defect, needing its own task with a declared acceptance delta;
+    - Makefile .PHONY conflicts with W1/W4/WS2-T1.
+- **W4 ledger constraints done at `12c059af`** (CI 46803696933 green): a `feed-withdrawals` cut-time target, a missing tag exits 1, idempotent, append-only unit tests, documented in DATA_DICTIONARY + VERSIONING step 3. The baseline append-only test SKIPS until main has the ledger. **Gate `gate-w4` dispatched** (an independent per-object delta, re-derivation of the revoked set, shallow-clone hermeticity, and the skip judged for vacuity).
 - **WS2-T2 (the human validation study) stays BLOCKED** on the second annotator (WS5-T2a / RU-20 e4). C4 (the D180 assisted relabel) is its interim route.
 
 ## 🧭 2026-11-30: USER GOAL (part 3): "hard audit the whole repo. apply the carlini loop, verify opportunities for improvement."
