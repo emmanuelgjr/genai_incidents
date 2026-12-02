@@ -362,6 +362,16 @@ The gate then re-runs only the Verification blocks plus string checks.
     4. check_stats_drift covers only DOC_SURFACES, so its "clean" says nothing about CLAUDE.md/agents (W2's R11 extends the scope);
     5. the variants are intended.
 - **W1 report complete at `b0532ede`** (1836p/5s/1x; CI 46796739709 success). The deleted-file fail-open is fixed by enumerating baseline∪tree; `test_deleted_globbed_input_is_a_shrink` fails 4/5 on the pre-fix code (cisa_kev was already in the static list). **Gate `gate-w1` dispatched**, with independent mutations, a bypass hunt and a zero-delta build comparison in a scratch clone.
+- **WS2-T1 reported** (after one re-prompt: idle 12 h with the work pushed, agreement 3) at **`8866caec`**; CI 46682059498 success; 1758p/4s/1x. **Gate `gate-ws2t1` dispatched.**
+  - **Headline (n=57 ATLAS case studies, exact/parent micro F1):**
+    - merge_text 0.028/0.113;
+    - merge_owasp 0.083/0.197;
+    - legacy_owasp 0.143/0.222;
+    - published labels 0.178/0.297;
+    - naive top-8 baseline 0.235/0.317.
+    **Every gated heuristic scores below the naive baseline.** Precision is moderate and recall tiny: the tables emit parent techniques, and nothing for recon, resource-development or staging.
+  - **Brief/plan premise refuted:** ATLAS rows do NOT carry MITRE's ids (`ingest/atlas_full.json` has mitre_atlas=[] on all 57). MITRE's labels exist only in the pinned YAML, so the plan's "official technique mappings … are already ingested" is half wrong. Also: 77 case studies, 20 never ingested; two heuristic mappers (parse_existing has its own); a latent circularity if ingest_external.ingest_atlas is re-run.
+  - **The LLM07→T0115.001 cell** fires on 8 and hits 2, with support 3/7. That is too small to judge the 2,571-row population; it needs WS2-T2.
 - **WS2-T2 (the human validation study) stays BLOCKED** on the second annotator (WS5-T2a / RU-20 e4). C4 (the D180 assisted relabel) is its interim route.
 
 ## 🧭 2026-11-30: USER GOAL (part 3): "hard audit the whole repo. apply the carlini loop, verify opportunities for improvement."
