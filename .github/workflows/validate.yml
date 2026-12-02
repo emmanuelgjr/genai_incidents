@@ -103,6 +103,14 @@ jobs:
       - name: Lint ATLAS ids against the pinned release
         run: python scripts/lint_atlas_ids.py
 
+      # WS2-T1 / plan invariant 8: scores the merge heuristics against MITRE's own
+      # ATLAS case-study labels (pinned release under ingest/atlas/) and fails if
+      # any gated F1 is more than 2 points below docs/benchmark_atlas_baseline.json,
+      # or if docs/LABEL_QUALITY.md's generated block is stale. Offline; runs on
+      # the re-merged tree. Fire-proofs: tests/test_benchmark_atlas.py.
+      - name: ATLAS benchmark gate (invariant 8)
+        run: python scripts/benchmark_atlas.py --check
+
       - name: Re-render INCIDENTS.md + doc stats and ensure no drift
         run: |
           python scripts/render_markdown.py
@@ -122,6 +130,19 @@ jobs:
 
       - name: Check doc surfaces for hardcoded counts (invariant 6)
         run: python scripts/check_stats_drift.py
+
+      # W2 / audit R10 + H2-E1: per-entity output guards. Aggregates (counts, ID sets,
+      # schema, drift) stay green under a field swap between two rows (audit M32).
+      - name: Slim incidents.min.json rows equal the projection of their full rows
+        run: python scripts/check_slim_projection.py
+
+      - name: Declared-field per-entity delta vs the PR base
+        # Baseline is NAMED per job: HEAD^1 of the pull_request merge commit is the PR
+        # base. Comparing against HEAD here would be vacuous (the checkout already
+        # contains the change). Undeclared field changes fail; declare intended ones in
+        # .github/field-delta-declarations.json (see scripts/check_field_delta.py).
+        if: github.event_name == 'pull_request'
+        run: python scripts/check_field_delta.py --base-ref HEAD^1
 
       - name: Scan rendered shards for raw HTML (stored-XSS guard)
         run: |

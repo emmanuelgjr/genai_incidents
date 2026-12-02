@@ -14,13 +14,19 @@ Run: python scripts/verify_data_integrity.py
 
 from __future__ import annotations
 
+import argparse
 import sys
 
 import export_integrity as ei
 
 
-def main() -> int:
-    errors = ei.verify_all()
+def main(argv=None) -> int:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--require", default="",
+                    help="comma-separated trees that MUST exist (docs/data,docs/taxii2,docs/misp); "
+                         "Pages and release jobs pass all three, a data-only job passes none")
+    a = ap.parse_args(argv)
+    errors = ei.verify_all(require=tuple(x for x in a.require.split(",") if x))
     if errors:
         print("::error::export integrity check failed (SHA256SUMS / build_manifest.json out of sync):")
         for e in errors:

@@ -305,6 +305,267 @@ The gate then re-runs only the Verification blocks plus string checks.
   - **Live Pages:** STIX 65,556 objects / 15,999 incidents; TAXII 65,556; site data version 2.14.0.
   - **v2.14.0 RELEASE COMPLETE.**
 
+## 🧭 2026-12-01: USER GOAL (part 4): "hard audit the whole repository, apply carlini loop. check opportunity for improvements and build the next phase T2 etc."
+
+- **Premise check (foreman):** the hard audit (Track B, `14e105e5`) and the Carlini loop (`c6ed8b28`, #119) are already merged. RESULT §4 ranks the fixes by mechanism, so this run **builds**. It starts with the work that needs no RU ruling, while RU-01..20 go to the user.
+- **Dispatched in parallel, 2026-12-01** (disjoint file sets, one worktree each, all branched from 49e9ab97 and pushed):
+  1. **W1-§4.1, the merge-input shrink guard + R08 fail-closed loaders.** pipeline-engineer `w1-shrink`; worktree gi-wt-w1; branch `ws4/w1-input-shrink-guard-2026-12-01`. It closes R08, R79d, R15, R16(b,c), R28, H1-C2/C3/C4/C5, V6-N1/N2 per RESULT §4.1. Expected data delta: ZERO.
+  2. **WS2-T1 / Track C2, the ATLAS benchmark** (`scripts/benchmark_atlas.py`, `docs/LABEL_QUALITY.md`, a 2-pt F1 regression gate; activates invariant 8). label-scientist `ws2t1-bench`; worktree gi-wt-ws2t1; branch `ws2/t1-atlas-benchmark-2026-12-01`. The brief requires that the heuristic be scored with the source-provided ATLAS ids WITHHELD, because comparing MITRE ids copied into rows against MITRE would be form (a). No labels change (D154).
+  3. **Track A1, the "Before you report" checklist in every `.claude/agents/*.md`, the gate checklist, and CLAUDE.md working agreement 7.** governance-scribe `a1-checklists` (no Bash; the foreman commits); worktree gi-wt-a1; branch `ws5/a1-specialist-checklists-2026-12-01`. Content: plan A1 + RESULT §5.
+- Each task goes to its own red-reviewer gate on report. Per the new A3 rule in the briefs, no PASS is recorded without a green branch CI run.
+- **D184 USER RULINGS (2026-12-01), all "(Recommended)":**
+  - **RU-02 → (a) agentic-only.** "No agent, no ASI": ASI emission is gated on an agentic signal. Unblocks R39 and the ASI half of R34 in W6.
+  - **RU-03 → (a) no.** LLM04/ASI04/AML.T0010 only on a supply-chain signal; AML.T0049 for exploitable apps. Unblocks R34 in W6 (a large relabel, with a field-level delta and a gate).
+  - **RU-07 → (a).** `query(include_retracted=False)` by default; `by_id`/`resolve_*` stay unfiltered; ships as a disclosed PUBLIC BEHAVIOUR CHANGE with a one-line restore. Unblocks R43 in W4.
+  - **RU-08 → (b) reopen D75.** Withdrawn STIX objects are emitted as `revoked: true` with a bumped `modified` and kept in the TAXII manifest, plus the disclosure. This shares one EXPORTER_VERSION bump with R03/R04/R44 in W4.
+  - **Still open:** RU-01, 04, 05, 06 and 09-20.
+- **Security-review flag on `w1-shrink`'s in-progress `scripts/input_guard.py`:** the input enumeration globs only the working tree, so a baseline-present, tree-deleted input escapes the guard (fail-open). This is valid, and was routed to the specialist as an in-task defect: enumerate the tree ∪ baseline and add a deletion fire-test.
+- **Dispatched (4th parallel task), W4, the export/API wave:** distribution-engineer `w4-exports`; worktree gi-wt-w4; branch `ws6/w4-export-api-wave-2026-12-01` @01da1eaa. Items:
+  - R03 per-technique URLs;
+  - R04 + V2-N01 STIX validity, with stix2-validator on the full bundle in CI;
+  - R44 disputed status;
+  - R02 `revoked` (D184/RU-08);
+  - R61;
+  - R05 `_version.py`;
+  - R43 `query()` default (D184/RU-07);
+  - R62;
+  - R82 optional.
+  One EXPORTER_VERSION bump. The export delta is committed to `docs/audits/repo-audit-2026-12/W4-export-delta-2026-12-01.md`; data rows must be byte-identical. validate.py's FormatChecker is excluded (W1 holds validate.py).
+- **Dispatched (5th parallel task), W2, the guard/test wave (Track A2):** pipeline-engineer `w2-guards`; worktree gi-wt-w2; branch `ws4/w2-guards-2026-12-01` @6781aa59. Items:
+  - R12 control bytes + mojibake (existing occurrences baselined, not hand-fixed);
+  - R11 prose sweep on every live doc;
+  - H2-E1 (P1) slim-projection equality + R10 per-entity declared-field delta in PR CI;
+  - R22 export re-derivation + `--require`;
+  - `scripts/self_check.py`.
+  Fire-proofs go in `docs/audits/repo-audit-2026-12/W2-fire-proofs-2026-12-01.md`.
+  **W3 (CI workflows) is held** until W1/W2/W4 land, because all three add steps to validate.yml.
+- **A1 delivered; the foreman committed `9a691db8`** (11 files, +248/−0; [R] 0 C0 control bytes in every changed file). Branch CI run 46796899362 was dispatched. **Gate `gate-a1` dispatched.**
+- **W1 reported** at tip a0f8966b, with CI 46690392200 SUCCESS. Contents:
+  - 45 inputs / 56 collections guarded;
+  - a committed ack ledger `data/input_shrink_acks.json`;
+  - zero tolerance;
+  - 10 R08 swallows replaced.
+  The tip then moved to **`b0532ede`** (the baseline∪tree enumeration, which fixes the security flag; [R] `input_guard.py:158-163` uses `git ls-tree`). The truncated report sections (fire-proofs, suite, CI on b0532ede, byte identity) were requested before the gate.
+  **Consequence to watch:** the weekly refresh now FAILS on any benign upstream drop until an ack is merged. That is loud by design, but it changes refresh operations.
+- **✅ TRACK A1 DONE: gate-a1 PASS on `9a691db8`, MERGED to main (`--no-ff`).** [R] Branch CI 46796899362 success on head 9a691db8 (agreement 7(e)); the gate tree was clean.
+  **Gate verdict (testimony, agreement 5): "VERDICT: PASS. DEFECTS: none."**
+  - **Evidence the gate measured:**
+    - a pure-addition diff, +248/−0 over 11 files, base 49e9ab97, so agreement 4 holds;
+    - the tools-variant matches each file's `tools:` frontmatter (only license-auditor and governance-scribe lack Bash);
+    - the 51/75 and 81% figures trace to the plan (lines 18-20) and PROGRESS.md:360, and appear only in CLAUDE.md;
+    - no bullet contradicts existing instructions;
+    - each specialist file has 12 bullets; the gate sections have docs-warden 6 and red-reviewer 8.
+  - **Advisories, routed as follow-up A1-F (governance-scribe, small):**
+    1. the no-Bash variants say "check for control bytes" and also list the byte check as not runnable;
+    2. red-reviewer's "lost their defects five times" is overbroad: the source (`docs/board-archive/PROGRESS-log-to-2026-10-04.md:700`) is ONE verdict truncated five times;
+    3. red-reviewer cites "agreement 6b" for the different-route rule, but 6(b) is the failure form, so it should cite agreement 6;
+    4. check_stats_drift covers only DOC_SURFACES, so its "clean" says nothing about CLAUDE.md/agents (W2's R11 extends the scope);
+    5. the variants are intended.
+- **W1 report complete at `b0532ede`** (1836p/5s/1x; CI 46796739709 success). The deleted-file fail-open is fixed by enumerating baseline∪tree; `test_deleted_globbed_input_is_a_shrink` fails 4/5 on the pre-fix code (cisa_kev was already in the static list). **Gate `gate-w1` dispatched**, with independent mutations, a bypass hunt and a zero-delta build comparison in a scratch clone.
+- **WS2-T1 reported** (after one re-prompt: idle 12 h with the work pushed, agreement 3) at **`8866caec`**; CI 46682059498 success; 1758p/4s/1x. **Gate `gate-ws2t1` dispatched.**
+  - **Headline (n=57 ATLAS case studies, exact/parent micro F1):**
+    - merge_text 0.028/0.113;
+    - merge_owasp 0.083/0.197;
+    - legacy_owasp 0.143/0.222;
+    - published labels 0.178/0.297;
+    - naive top-8 baseline 0.235/0.317.
+    **Every gated heuristic scores below the naive baseline.** Precision is moderate and recall tiny: the tables emit parent techniques, and nothing for recon, resource-development or staging.
+  - **Brief/plan premise refuted:** ATLAS rows do NOT carry MITRE's ids (`ingest/atlas_full.json` has mitre_atlas=[] on all 57). MITRE's labels exist only in the pinned YAML, so the plan's "official technique mappings … are already ingested" is half wrong. Also: 77 case studies, 20 never ingested; two heuristic mappers (parse_existing has its own); a latent circularity if ingest_external.ingest_atlas is re-run.
+  - **The LLM07→T0115.001 cell** fires on 8 and hits 2, with support 3/7. That is too small to judge the 2,571-row population; it needs WS2-T2.
+- **⛔ WS2-T1 BOUNCE #1 (gate-ws2t1 on `8866caec`)**; redispatched to `ws2t1-bench`.
+  **Gate verdict (testimony): one DEFECT.** `docs/LABEL_QUALITY.md:77-80` claims all gated systems "see no ATLAS ids at all". That is true only for `merge_text`. `merge_owasp` and `legacy_owasp` take OWASP and vector inputs from published rows built from the hand-curated `ingest/atlas_incidents.json`:
+  - 30 of the 37 overlap rows carrying OWASP codes have curated OWASP codes;
+  - those 30 hold 21 of merge_owasp's 25 and 49 of legacy_owasp's 59 exact TPs;
+  - it is not a mechanical echo: 6 of 42 curated rows match the tech→OWASP map.
+  **Evidence the gate measured by its own route:**
+  - an independent predictor and scorer: all 3 gated systems match the benchmark on all 57 cases; F1 equals the baseline exactly (merge_text exact TP/FP/FN 7/37/447);
+  - 0 technique-id-like strings in any kept field of the 57 atlas_full rows;
+  - the gate fires on a new mutation (fill_taxonomy ASI branch off: merge_owasp exact 0.0831→0.0531, rc=1);
+  - CI 46682059498 headSha 8866caec success, log 1762p;
+  - scratch suite 1758p/4s/1x;
+  - data/ sha256 identical across 10 files between 49e9ab97 and 8866caec;
+  - drift clean.
+  **Advisories → follow-ups (not in the bounce scope):**
+  - (i) no ratchet: an improvement silently widens the tolerance;
+  - (ii) the atlas-refresh PR will always fail `--check` on a re-pin, so add a re-baseline instruction to its PR body; weekly refreshes changed benchmark inputs 0 of 4 times;
+  - (iii) the F1 gate is coarse (a deleted prompt-injection hint passes after `--write-docs`); the stale-doc check is the real tripwire;
+  - (iv) `test_gold_is_never_an_input`'s merge_owasp assertion cannot fail (same-claim, so it is IN the bounce scope);
+  - (v) MASTER_IMPROVEMENT_PLAN.md:139 "official technique mappings … are already ingested" is wrong in both halves, so it needs a dated supersede note (agreement 4; foreman/governance-scribe);
+  - (vi) textual conflicts with W1 (CHANGELOG, Makefile), W2 (Makefile) and W4 (CHANGELOG); merge-tree against main is clean.
+- **W2 reported** at **`72cbee32`**; dispatch CI 46801686172 green; 1798p/4s/1x.
+  - **Every guard fired on its named mutant:** M14, M11, M13b/M34/M35, the slim swap, M32 (only the new field-delta gate catches it), M20 and M21 (only the content re-derivation catches the resealed sums).
+  - **Pinned baselines, not fixed:** 113 mojibake strings in 53 rows; 178 live-doc sweep occurrences (W7 docs wave); 1 NAK in the board archive.
+  - **REAL BUG found:** 4 literal 0x08 bytes in the `scripts/ingest_arxiv_oaipmh.py` regexes (`backslash-b cves? backslash-b`, `backslash-b rce backslash-b`), so those alternations never match (= RESULT row 12, V3-N01). It needs a separate ingest fix with a declared acceptance change.
+  - The field-delta step is pull_request-only, so the foreman opened **draft PR #120** to exercise it in CI. **Gate `gate-w2` dispatched** (its own mutants, the baseline-swap evasion test, a PR-base check).
+- **W4 reported** at **`c4ed63e7`**; CI 46800913455 green; CI 1769p.
+  - **Delta record:** STIX 65,556→67,539 (+1,983 revoked tombstones, 0 ids removed); `modified` +1 ms on all objects (the EXPORTER_VERSION bump); empty-list and null counts match R04 exactly; 54 distinct technique URLs; `x_status` on the 22 disputed; MISP +151 disputed tags; `data/incidents.json` sha256 unchanged.
+  - The reference validator reports 0 invalid on the full bundle, and the wheel now reports `VERSION 2.14.0`.
+  - **The foreman's ledger constraints are not yet visible in the tree** (no Makefile target, no committed-ledger append-only test vs baseline), so they were re-sent before the gate.
+- **⛔ W2 BOUNCE #1 (gate-w2 on `72cbee32`)**; redispatched to `w2-guards`.
+  **Gate verdict (testimony): one DEFECT.** The HF card source (`CARD` in scripts/export_huggingface.py) is not swept for release-tense phrases. The gate planted "ships in the next release; … not yet in a PyPI release" in CARD, and drift, live-docs, 63 tests and self_check all passed. `check_hf_card_template` (check_stats_drift.py:221-235) checks only numbers and versions. That breaks brief item 2 and R11.
+  - **Same-class items folded into the fix:**
+    - (adv 1) the control-byte baseline is a per-file count, so a byte swap survives; key it by {path: {byte: count}};
+    - (adv 4) the release-tense list misses "upcoming release" and "will ship in".
+  - **Evidence the gate measured:**
+    - PR #120 run 46803946413 success on 72cbee32 (pull_request, fetch-depth 0): 1802p/1x on 3.12 and 3.13; **the field-delta step RAN** with baseline=HEAD^1 (the PR base), 0 changes, 0 errors;
+    - scratch suite 1798p/4s/1x;
+    - data/, docs/data and src data sha256 identical between 6781aa59 and 72cbee32;
+    - the 178-item live-doc baseline is keyed per (file, token): a swap of 3,767→3,768 fails;
+    - the mojibake baseline is keyed per ROW:field: a row swap fails (a second string inside a pinned field would pass).
+  - **Follow-ups (routed, not in the bounce):**
+    - count-only field-delta declarations don't pin rows (require `ids` below N);
+    - the export re-derivation doesn't cover `relationship` objects;
+    - the ATLAS pin prose is not marker-templated (an R11 item the foreman brief omitted; a foreman brief gap);
+    - field_delta covers only incidents.json;
+    - the clean message says "5 doc surfaces";
+    - **the arXiv 0x08 regex bug** (`ingest_arxiv_oaipmh.py:141,147`, from e2da4ade 2026-10-03) is a real ingest defect, needing its own task with a declared acceptance delta;
+    - Makefile .PHONY conflicts with W1/W4/WS2-T1.
+- **W4 ledger constraints done at `12c059af`** (CI 46803696933 green): a `feed-withdrawals` cut-time target, a missing tag exits 1, idempotent, append-only unit tests, documented in DATA_DICTIONARY + VERSIONING step 3. The baseline append-only test SKIPS until main has the ledger. **Gate `gate-w4` dispatched** (an independent per-object delta, re-derivation of the revoked set, shallow-clone hermeticity, and the skip judged for vacuity).
+- **⛔ W1 BOUNCE #1 (gate-w1 on `b0532ede`)**; redispatched to `w1-shrink`. The verdict came only after one re-prompt (agreement 3). **The guard held under all 12 of the gate's own mutations.**
+  **Gate verdict (testimony), DEFECTS:**
+  1. The acceptance-5 coverage table is not committed (agreement 1). Its NOT-covered half must state:
+     - **(a) `data/incidents.json` as the merge's prior-state input** (`merge_and_dedupe.py:1977-1983`, `:2030-2036` `except: return []`). **Gate repro:** drop the last 200 well-formed rows, and the full build is rc 0, with **200 published IDs lost and 191 new IDs minted** → RESULT §4.3, the ID-contract guard;
+     - (b) legacy/ (caught incidentally by the HIAI gate);
+     - (c) the schema swallow;
+     - (d) the D42/D114 ledgers (fail closed);
+     - (e) provenance files.
+  2. The CHANGELOG omits the refresh-fails-until-ack behaviour (one ack per N→M transition) and the no-.git skip.
+  **Evidence the gate measured:**
+  - 12 shrink mutations refused (curation 230→115, the cve_rejections key rename, 1 REJECTED dropped, cwe_capec sumlen 1212→1154, cwe_attack_vector 35→25, a deleted/moved snapshot, attach 111→110, aiid 1735→1730, KEV, ATLAS, issue88), each with wrong-count and short-reason acks refused and the exact ack accepted;
+  - R08 proven end-to-end on cwe_capec with the guard patched out (rc 1; the merge-base gives rc 0);
+  - the no-.git skip is unreachable in CI (CI log `[input-guard] 45 inputs`);
+  - the tests on base: 27F/62E;
+  - zero data delta (sha256 identical, except the new ack ledger);
+  - scratch suite 1836p/5s/1x;
+  - CI 46796739709 headSha b0532ede, 1840p.
+  **Advisories → follow-ups:**
+  - same-count replacement is not caught (REJECTED→PUBLISHED flip, key swap), so RESULT's "R16(b,c)" closes only the removal half;
+  - a NEW ingest file is FATAL in depth-1 refresh checkouts (latent);
+  - zero-measure dict snapshots (optional in the fix);
+  - `data/input_shrink_acks.json` is a **hand-maintained data/ ledger** (like curation_overrides; dep5-covered).
+- **NEXT W1 task, queued: RESULT §4.3, the ID-contract guard** (R06, R20, V1-N01, plus the gate's 200-lost/191-minted repro as its fire input).
+- **WS2-T1 bounce fix pushed at `ef79f29d`** (CI 46803448666 green). The specialist went idle without a report, so the foreman read the tree and dispatched a scoped re-gate, `regate-ws2t1`.
+- **Foreman defect (self-reported; caught by W2's own new guard):** the foreman's W2 board entry (line 398) quoted the arXiv regexes and **its backslash-b escapes collapsed into 4 literal 0x08 bytes**: the escape-collapse failure again, this time on the board. That turned PR #120 red (`test_real_repo_is_clean_against_pinned_baseline`). The bytes were replaced numerically with the words "backslash-b"; [R] PROGRESS.md now has 0 C0 bytes. **Lesson:** board heredocs that quote regexes must spell out escapes. W2 is the first guard to catch a foreman defect pre-merge.
+- **W2 bounce-1 fix at `e2525a80`:** the HF CARD is swept (mutant → rc 1, plus a new test); the control-byte baseline is keyed {path: {byte: count}} (a 0x08→0x0c swap → rc 1); the tense list is widened to 6 phrases + `+main` (0 new hits). Local 1802p/4s/1x. PR #120 run 46806603880 is red ONLY on the foreman's board bytes above; it needs a re-run after this push.
+- **⛔ W4 BOUNCE #1 (gate-w4 on `e73fddd9`)**; redispatched to `w4-exports`. **Foreman errors recorded:**
+  - (i) the earlier "ledger constraints not visible" check was run against c4ed63e7, which predated the specialist's 12c059af commits;
+  - (ii) the specialist pushed e73fddd9 into the worktree under gate (the gate was told and re-targeted; the worktree was then frozen). Agreement 7(b) was breached by foreman omission: freeze specialists before gating.
+  **Gate verdict (testimony), DEFECTS:**
+  1. README.md:25 "query(), by_id(), by_cve() still search every row" is false at the tip (query() 15,999 vs 16,040).
+  2. The generated MISP README (`export_misp.py:321-324`) claims retracted rows get revoked tombstones. False: revoked == the 12 unverified; ∩ the 29 retracted = ∅. The MISP README diff is also **undeclared** in the delta doc (agreement 2).
+  3. R05: the build_manifest arm of the version test never runs (it skips in CI; its docstring falsely says CI runs it; build_manifest() is None in a clean venv). The metadata arm does fire (a 9.9.9 wheel → rc 1).
+  4. The ledger append-only baseline test is **vacuous on push-to-main CI**: GENAI_OVERRIDE_BASELINE is set only in the Re-merge step, so on push it compares origin/main==HEAD to itself. A committed deletion passes with HEAD and fails with HEAD^1.
+  5. VERSIONING.md:156-158: the bullet splits a sentence, plus a grammar break.
+  **Evidence the gate measured independently:**
+  - data/incidents.json sha256 identical;
+  - STIX per id: +1,983, all revoked (1,967 rel / 12 incidents / 4 attack-patterns), 0 removed; every shared-object field change matches the delta doc (modified +1 ms on all 65,556; pruned counts exact; x_status 22);
+  - references 136,198 → 136,198, 0 dropped;
+  - **revoked set re-derived from v2.13.0/v2.14.0 tag builds: equal to the ledger**; created/relationship fields 0 mismatches;
+  - the 1,734 figure re-derived;
+  - TAXII manifest == objects;
+  - MISP: only +1 s timestamps + 151 disputed tags (+ the README, defect 2);
+  - **a shallow tagless clone builds byte-identical exports**;
+  - stix2-validator on the full bundle: tip 0 invalid, base 1 (the control fires);
+  - R43: query()==load_incidents()==15,999;
+  - suite 1767p/6s/1x;
+  - CI 46806277400 headSha e73fddd9 success (1771p).
+  **Advisories → follow-ups:**
+  - IdStatus.standing=True for unknown ids;
+  - "Until v2.15" presumes a version;
+  - validate the bundle envelope too;
+  - split the git code out of the build-imported module;
+  - the release asset was not compared;
+  - CHANGELOG/Makefile conflicts with W1/WS2-T1.
+- **Re-gates in flight; each specialist is FROZEN while its gate runs** (the lesson from W4's moved tree):
+  - **W2** `regate-w2` on `7eb94792` (PR #120 run 46808570723 green, 1806p/1x);
+  - **W1** `regate-w1` on `7966f932` (CI 46808493319 green, 1839p; coverage record committed; the corrupt-`data/incidents.json` R08 swallow fixed; zero-measure snapshot fail-closed);
+  - **W4** `regate-w4` on `68497630` (CI 46810361827 green; a separate `GENAI_LEDGER_BASELINE` env step to avoid the S14 leak; **draft PR #124** opened to exercise the PR arm);
+  - **WS2-T1** `regate-ws2t1` on `ef79f29d`.
+- **✅ W2 DONE: regate-w2 PASS on `7eb94792`, MERGED to main (`--no-ff`, #120).** [R] The merge's second parent == 7eb94792; 0 deletions. **Gate verdict (testimony): "VERDICT: PASS. DEFECTS: none."**
+  **Evidence the gate measured with its own mutants**, run against both the new and the old (72cbee32) code:
+  - a CARD "will land in the upcoming release" mutant → rc 1;
+  - a board-archive NAK→SUB byte swap → rc 1 (the OLD code gave rc 0);
+  - "will ship in" in TAXONOMIES and in INCLUSION → rc 1 (the OLD code gave rc 0 on TAXONOMIES).
+  Further measurements:
+  - the baseline re-key adds no new entries; the guard compares per byte value (code read);
+  - the merge of main into the branch has content identical to main's;
+  - scratch suite 1802p/4s/1x;
+  - PR #120 run 46808570723 (pull_request) headSha 7eb94792 success, 1806p/1x, **field-delta step ran (baseline=HEAD^1, 0 changes)**;
+  - data/ unchanged;
+  - 0 C0 bytes in 19 changed files.
+  **Advisories → follow-up W2-F:**
+  - the check_live_docs.py:21-23 docstring is stale ("first three only");
+  - a phrase split across a line wrap is not caught (match on whitespace-collapsed text);
+  - a tense phrase inside a CARD marker span is skipped;
+  - "will land in" was added (same class, accepted).
+  The earlier bounce-1 follow-ups also stand: count-only declarations; relationship re-derivation; ATLAS pin marker-templating; field_delta beyond incidents.json; the arXiv 0x08 regex bug; "5 doc surfaces".
+- **⛔⛔ W4 BOUNCE #2 (regate-w4 on `68497630`): ESCALATED TO THE USER** (protocol step 6). All 5 bounce-1 fixes hold where they were made; the ledger engineering, the MISP output delta and the prose re-derive correctly.
+  **Gate verdict (testimony), DEFECTS (both prose, both inside bounce-1 scope):**
+  1. `src/genai_incidents/__init__.py:6-7` (the module docstring, shown by `help()`) still says `query` gives "filtered access over every row". False: 15,999 vs 16,040. This is defect-1's claim on a second live surface, missed by gate 1 too.
+  2. `docs/VERSIONING.md:175-182`: the moved Feed-withdrawals paragraph has no trailing blank line, so "Step (a)'s `make build` … and so is (d)" now renders inside it, cut off from its (a)-(e) antecedents. The split moved rather than being removed.
+  [R] The foreman confirmed both in the tree at 68497630.
+  **Advisory, recommended in the same pass:** the delta doc does not name MISP `manifest.json` (31 timestamp fields, each == its event's +1 s timestamp, 0 mismatches). That is a file omission, not an undeclared value change.
+  **Further advisories → follow-ups:**
+  - the committed-ledger comparison first fires on the SECOND push to main after merge (inherent to introducing it; acceptable);
+  - add `-rs` to the Unit tests step;
+  - the `test_export_stix.py:304-305` docstring is stale.
+  **Evidence:**
+  - PR #124 run 46812159450 (pull_request, headSha 68497630) success, 1771p/2s/1x, ledger baseline = 7582c4b1;
+  - the push-arm fire-proof: a committed deletion with baseline = parent FAILS;
+  - with GENAI_LEDGER_BASELINE set, the only suite change is the ledger test moving from skip to pass (no leak);
+  - the all-zero, empty and unknown base SHAs fail closed;
+  - MISP diff: 33 files (31 events + README + manifest), hashes.csv identical, per-entity only +1 s and 151 tags;
+  - data/incidents.json sha256 312964f6 unchanged;
+  - 0 C0 bytes.
+- **🧑‍⚖️ D185 USER RULING (2026-12-02, W4 bounce #2): "Apply + string check (Recommended)".** The specialist applies the 2 defects + the manifest.json delta line in one commit; the foreman string-checks each sentence against code and data, checks a live-surface grep for remaining "every row" query() claims, and requires PR #124 CI green on the new tip; then the merge. No third gate.
+- **Agreement 3 (2026-12-02):**
+  - `w4-exports` went idle about 13 h without applying D185 (tree clean at 68497630). That is a late-context idle on a small, well-defined scope, so **it was REPLACED** (TaskStop) by a fresh distribution-engineer `w4-apply` with a self-sufficient D185 brief.
+  - `regate-w1` and `regate-ws2t1` went idle without verdicts; each was re-prompted once.
+  - Main CI is green on the W2 merge 960b64a7 (Validate + Pages success); agreement 7(a) is satisfied.
+- **✅ WS2-T1 re-gate PASS (regate-ws2t1 on `ef79f29d`)**, after one re-prompt. **Gate verdict (testimony): "VERDICT: PASS. DEFECTS: none."**
+  **Evidence the gate measured by its own route:**
+  - gold from the YAML; its own overlap and curated join reproduce 57 / 41 / 37 / 30 / 21-of-25 / 49-of-59 exactly as the doc states at :152; 0 of 41 curated id sets equal gold;
+  - the overclaim grep is clean (every "no ATLAS id" carries the caveat; "independent" is limited to merge_text);
+  - **the new leak test FIRES** on an injected AML.T0135 in CS0008's published owasp_llm and on an id in a CS0000 title;
+  - `--check` rc 0;
+  - scratch suite 1760p/4s/1x;
+  - CI 46803448666 headSha ef79f29d success;
+  - 0 control bytes.
+  **Advisories → follow-up WS2-T1-F:**
+  - "its size" understates the dependency: 30 is a lower bound (CS0008/0034/0040 and the LEGACY/INC/RES/CVE-sourced rows are also curated);
+  - the leak test checks the helpers, not run_*; a bypass is caught by another route (`test_check_passes_at_head` + `--check`);
+  - plus the bounce-1 follow-ups: ratchet, atlas-refresh PR-body re-baseline note, "armed: no" metrics, the plan :139 supersede note.
+  **Integration before merge (foreman):** origin/main merged into the branch as `c9e05a07` (one Makefile .PHONY conflict, resolved as the union `benchmark-atlas self-check`). On the integrated tree: **self_check 6/6 ok** (W2's guards), check_stats_drift clean, `benchmark_atlas --check` gate OK. Branch CI 46933550556 dispatched on c9e05a07. Merge to main when it is green.
+- **✅ W1 re-gate PASS (regate-w1 on `7966f932`)**, after one re-prompt. **Gate verdict (testimony): "VERDICT: PASS. DEFECTS: none."**
+  **Evidence the gate measured by its own route:**
+  - scope is 5 files with no deletions;
+  - the guard's own enumeration gives 45 inputs / 56 measures (= the doc);
+  - the 200-row prior drop gives rc 0, with 200 lost / 191 minted per-entity (correctly listed as not covered);
+  - **a corrupt prior incidents.json → `[FATAL] R08`, nothing written** (the old code exited 1 only incidentally, via the CVE-2023-29374 curation check);
+  - the 3 new tests fail on the old code;
+  - **the zero-measure refusal fires** on a committed dict snapshot (the old code passed it silently); no current snapshot trips it;
+  - a clean build leaves data/ byte-identical;
+  - the CHANGELOG is checked line by line against the code (input_guard.py:207-208, :221, :82-87);
+  - scratch suite 1839p/5s/1x;
+  - CI 46808493319 headSha 7966f932 success;
+  - 0 control bytes.
+  **Advisories → follow-up W1-F:**
+  - the legacy shrink is caught on every tested drop (5 shapes) by the HIAI attachment check, not only "for that row" (the dated doc needs a dated note, not an edit);
+  - a stale comment at merge_and_dedupe.py:2787-2789;
+  - a latent swallow in the step-7 prev_generated read (~:3808; unreachable today);
+  - **`scripts/ingest_aiid_snapshot.py:155` swallows a corrupt data/incidents.json** (an R08 candidate on the ingest side);
+  - the no-.git WARNING applies only when GENAI_OVERRIDE_BASELINE is unset;
+  - a missing incidents.json is not a working first build in the repo (pre-existing);
+  - the optional fix was packaged in the same commit.
+  Merge after WS2-T1, with main integrated into the branch first and W2's guards run.
+- **W4 D185 apply: `a631cf34`** (fresh `w4-apply`; it found the 3 edits uncommitted in the worktree from the replaced instance, verified them, and committed them). **[R] Foreman string check (D185), all PASS:**
+  1. The module docstring now says query() applies the same default and opt-in as load_incidents; by_id/by_cve/resolve_* read every row. Measured at the tip: query()=15,999, include_retracted=True 16,040, load_incidents()=15,999.
+  2. The VERSIONING Feed-withdrawals paragraph is moved after "Run `make build` in full.", with blank lines on both sides; the diff vs 68497630 shows the original step-3 text is contiguous again.
+  3. The delta doc names `misp/manifest.json` (31 timestamps, +1 s, each = its event's; matching the gate's 0-mismatch measurement).
+  The foreman's own live-surface grep (README, docs/*.md, docs/index.html, src, the HF CARD) for query()/every-row claims finds only version-qualified hits (README:25, README:144 = the v2.14.0 notes, DATA_DICTIONARY:280).
+  **Remaining before merge:** PR #124 conflicts with main (Makefile), so it gets no PR runs. The foreman integrates main into the branch after WS2-T1 and W1 land, runs W2's guards, and needs CI green on the integrated tip.
+- **WS2-T2 (the human validation study) stays BLOCKED** on the second annotator (WS5-T2a / RU-20 e4). C4 (the D180 assisted relabel) is its interim route.
+
 ## 🧭 2026-11-30: USER GOAL (part 3): "hard audit the whole repo. apply the carlini loop, verify opportunities for improvement."
 
 - **Method:** `docs/audits/repo-audit-2026-12/carlini/README.md` on `audit/carlini-2026-12` (aaddcb37, pushed, ls-remote equal). No finding counts unless it has a reproduction that runs and is proven to fire, and a fresh judge has failed to refute it by a different route. Verdicts are CONFIRMED, PARTIAL, REFUTED or UNVERIFIABLE. The loop stops on a hunt round with zero judge-confirmed new findings, or after 3 rounds.
