@@ -347,6 +347,20 @@ The gate then re-runs only the Verification blocks plus string checks.
   - 10 R08 swallows replaced.
   The tip then moved to **`b0532ede`** (the baseline∪tree enumeration, which fixes the security flag; [R] `input_guard.py:158-163` uses `git ls-tree`). The truncated report sections (fire-proofs, suite, CI on b0532ede, byte identity) were requested before the gate.
   **Consequence to watch:** the weekly refresh now FAILS on any benign upstream drop until an ack is merged. That is loud by design, but it changes refresh operations.
+- **✅ TRACK A1 DONE: gate-a1 PASS on `9a691db8`, MERGED to main (`--no-ff`).** [R] Branch CI 46796899362 success on head 9a691db8 (agreement 7(e)); the gate tree was clean.
+  **Gate verdict (testimony, agreement 5): "VERDICT: PASS. DEFECTS: none."**
+  - **Evidence the gate measured:**
+    - a pure-addition diff, +248/−0 over 11 files, base 49e9ab97, so agreement 4 holds;
+    - the tools-variant matches each file's `tools:` frontmatter (only license-auditor and governance-scribe lack Bash);
+    - the 51/75 and 81% figures trace to the plan (lines 18-20) and PROGRESS.md:360, and appear only in CLAUDE.md;
+    - no bullet contradicts existing instructions;
+    - each specialist file has 12 bullets; the gate sections have docs-warden 6 and red-reviewer 8.
+  - **Advisories, routed as follow-up A1-F (governance-scribe, small):**
+    1. the no-Bash variants say "check for control bytes" and also list the byte check as not runnable;
+    2. red-reviewer's "lost their defects five times" is overbroad: the source (`docs/board-archive/PROGRESS-log-to-2026-10-04.md:700`) is ONE verdict truncated five times;
+    3. red-reviewer cites "agreement 6b" for the different-route rule, but 6(b) is the failure form, so it should cite agreement 6;
+    4. check_stats_drift covers only DOC_SURFACES, so its "clean" says nothing about CLAUDE.md/agents (W2's R11 extends the scope);
+    5. the variants are intended.
 - **WS2-T2 (the human validation study) stays BLOCKED** on the second annotator (WS5-T2a / RU-20 e4). C4 (the D180 assisted relabel) is its interim route.
 
 ## 🧭 2026-11-30: USER GOAL (part 3): "hard audit the whole repo. apply the carlini loop, verify opportunities for improvement."
