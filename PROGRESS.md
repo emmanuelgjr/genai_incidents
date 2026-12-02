@@ -395,7 +395,7 @@ The gate then re-runs only the Verification blocks plus string checks.
 - **W2 reported** at **`72cbee32`**; dispatch CI 46801686172 green; 1798p/4s/1x.
   - **Every guard fired on its named mutant:** M14, M11, M13b/M34/M35, the slim swap, M32 (only the new field-delta gate catches it), M20 and M21 (only the content re-derivation catches the resealed sums).
   - **Pinned baselines, not fixed:** 113 mojibake strings in 53 rows; 178 live-doc sweep occurrences (W7 docs wave); 1 NAK in the board archive.
-  - **REAL BUG found:** 4 literal 0x08 bytes in the `scripts/ingest_arxiv_oaipmh.py` regexes (`cves?`, `rce`), so those alternations never match (= RESULT row 12, V3-N01). It needs a separate ingest fix with a declared acceptance change.
+  - **REAL BUG found:** 4 literal 0x08 bytes in the `scripts/ingest_arxiv_oaipmh.py` regexes (`backslash-b cves? backslash-b`, `backslash-b rce backslash-b`), so those alternations never match (= RESULT row 12, V3-N01). It needs a separate ingest fix with a declared acceptance change.
   - The field-delta step is pull_request-only, so the foreman opened **draft PR #120** to exercise it in CI. **Gate `gate-w2` dispatched** (its own mutants, the baseline-swap evasion test, a PR-base check).
 - **W4 reported** at **`c4ed63e7`**; CI 46800913455 green; CI 1769p.
   - **Delta record:** STIX 65,556→67,539 (+1,983 revoked tombstones, 0 ids removed); `modified` +1 ms on all objects (the EXPORTER_VERSION bump); empty-list and null counts match R04 exactly; 54 distinct technique URLs; `x_status` on the 22 disputed; MISP +151 disputed tags; `data/incidents.json` sha256 unchanged.
@@ -445,6 +445,8 @@ The gate then re-runs only the Verification blocks plus string checks.
   - `data/input_shrink_acks.json` is a **hand-maintained data/ ledger** (like curation_overrides; dep5-covered).
 - **NEXT W1 task, queued: RESULT §4.3, the ID-contract guard** (R06, R20, V1-N01, plus the gate's 200-lost/191-minted repro as its fire input).
 - **WS2-T1 bounce fix pushed at `ef79f29d`** (CI 46803448666 green). The specialist went idle without a report, so the foreman read the tree and dispatched a scoped re-gate, `regate-ws2t1`.
+- **Foreman defect (self-reported; caught by W2's own new guard):** the foreman's W2 board entry (line 398) quoted the arXiv regexes and **its backslash-b escapes collapsed into 4 literal 0x08 bytes**: the escape-collapse failure again, this time on the board. That turned PR #120 red (`test_real_repo_is_clean_against_pinned_baseline`). The bytes were replaced numerically with the words "backslash-b"; [R] PROGRESS.md now has 0 C0 bytes. **Lesson:** board heredocs that quote regexes must spell out escapes. W2 is the first guard to catch a foreman defect pre-merge.
+- **W2 bounce-1 fix at `e2525a80`:** the HF CARD is swept (mutant → rc 1, plus a new test); the control-byte baseline is keyed {path: {byte: count}} (a 0x08→0x0c swap → rc 1); the tense list is widened to 6 phrases + `+main` (0 new hits). Local 1802p/4s/1x. PR #120 run 46806603880 is red ONLY on the foreman's board bytes above; it needs a re-run after this push.
 - **WS2-T2 (the human validation study) stays BLOCKED** on the second annotator (WS5-T2a / RU-20 e4). C4 (the D180 assisted relabel) is its interim route.
 
 ## 🧭 2026-11-30: USER GOAL (part 3): "hard audit the whole repo. apply the carlini loop, verify opportunities for improvement."
