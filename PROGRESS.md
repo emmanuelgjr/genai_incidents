@@ -522,6 +522,20 @@ The gate then re-runs only the Verification blocks plus string checks.
   - `w4-exports` went idle about 13 h without applying D185 (tree clean at 68497630). That is a late-context idle on a small, well-defined scope, so **it was REPLACED** (TaskStop) by a fresh distribution-engineer `w4-apply` with a self-sufficient D185 brief.
   - `regate-w1` and `regate-ws2t1` went idle without verdicts; each was re-prompted once.
   - Main CI is green on the W2 merge 960b64a7 (Validate + Pages success); agreement 7(a) is satisfied.
+- **✅ WS2-T1 re-gate PASS (regate-ws2t1 on `ef79f29d`)**, after one re-prompt. **Gate verdict (testimony): "VERDICT: PASS. DEFECTS: none."**
+  **Evidence the gate measured by its own route:**
+  - gold from the YAML; its own overlap and curated join reproduce 57 / 41 / 37 / 30 / 21-of-25 / 49-of-59 exactly as the doc states at :152; 0 of 41 curated id sets equal gold;
+  - the overclaim grep is clean (every "no ATLAS id" carries the caveat; "independent" is limited to merge_text);
+  - **the new leak test FIRES** on an injected AML.T0135 in CS0008's published owasp_llm and on an id in a CS0000 title;
+  - `--check` rc 0;
+  - scratch suite 1760p/4s/1x;
+  - CI 46803448666 headSha ef79f29d success;
+  - 0 control bytes.
+  **Advisories → follow-up WS2-T1-F:**
+  - "its size" understates the dependency: 30 is a lower bound (CS0008/0034/0040 and the LEGACY/INC/RES/CVE-sourced rows are also curated);
+  - the leak test checks the helpers, not run_*; a bypass is caught by another route (`test_check_passes_at_head` + `--check`);
+  - plus the bounce-1 follow-ups: ratchet, atlas-refresh PR-body re-baseline note, "armed: no" metrics, the plan :139 supersede note.
+  **Integration before merge (foreman):** origin/main merged into the branch as `c9e05a07` (one Makefile .PHONY conflict, resolved as the union `benchmark-atlas self-check`). On the integrated tree: **self_check 6/6 ok** (W2's guards), check_stats_drift clean, `benchmark_atlas --check` gate OK. Branch CI 46933550556 dispatched on c9e05a07. Merge to main when it is green.
 - **WS2-T2 (the human validation study) stays BLOCKED** on the second annotator (WS5-T2a / RU-20 e4). C4 (the D180 assisted relabel) is its interim route.
 
 ## 🧭 2026-11-30: USER GOAL (part 3): "hard audit the whole repo. apply the carlini loop, verify opportunities for improvement."
