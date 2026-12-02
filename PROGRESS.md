@@ -571,6 +571,10 @@ The gate then re-runs only the Verification blocks plus string checks.
   - self_check 6/6.
   **PR #125** opened so the pull_request field-delta step checks W1's zero-data-delta claim. Merge when it is green.
 - **✅ W1 DONE (2026-12-02), merge ac8476cd** (second parent be7ea7d7). PR #125 CI was green on the integrated tip: validate 3.12/3.13 (run 46938634632), a11y, and CodeQL. The pull_request field-delta step printed `added=0 removed=0 fields_changed={} errors=0`, which confirms W1's zero-data-delta claim through a different route (agreement 6). The merge deletes no files. Gate record: bounce #1 (security fail-open, fixed in b0532ede), then the regate-w1 PASS (already on the board). W1-F follow-ups stay open as recorded. Next: integrate main into W4 (a631cf34), run W2's guards and the benchmark, get PR #124 green, then merge.
+- **W4 integration (2026-12-02):** I merged main 0ae01cbd into W4 as ac79aabf. The Makefile .PHONY and CHANGELOG [Unreleased] conflicts were resolved as unions. On the integrated tree: input_guard OK (45 inputs, no unacknowledged shrink); benchmark_atlas --check OK; self_check 6/6. PR #124 CI is pending; merge when it is green.
+- **DISPATCHED (2026-12-02), in parallel worktrees from 0ae01cbd:**
+  - **W1-IDC, the ID-contract guard** (RESULT §4.3: R06, R20, V1-N01, the J1 next_id=1 path, R17). pipeline-engineer `w1-idc`; branch ws4/w1-id-contract-guard-2026-12-02; worktree C:/repos/gi-wt-idc. The brief marks the audit's 886/0 figures as testimony to re-measure, and asks for a check of whether W1 already closed next_id=1.
+  - **ARXIV-RX, the arXiv relevance-regex 0x08 fix** (RESULT §3 row 12, V3-N01; W2-F). pipeline-engineer `arxiv-fix`; branch ws4/arxiv-regex-fix-2026-12-02; worktree C:/repos/gi-wt-arxiv. The foreman measured ^H bytes at scripts/ingest_arxiv_oaipmh.py:141 and :147 with `cat -A`.
 - **WS2-T2 (the human validation study) stays BLOCKED** on the second annotator (WS5-T2a / RU-20 e4). C4 (the D180 assisted relabel) is its interim route.
 
 ## 🧭 2026-11-30: USER GOAL (part 3): "hard audit the whole repo. apply the carlini loop, verify opportunities for improvement."
