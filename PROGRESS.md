@@ -339,6 +339,14 @@ The gate then re-runs only the Verification blocks plus string checks.
   - `scripts/self_check.py`.
   Fire-proofs go in `docs/audits/repo-audit-2026-12/W2-fire-proofs-2026-12-01.md`.
   **W3 (CI workflows) is held** until W1/W2/W4 land, because all three add steps to validate.yml.
+- **A1 delivered; the foreman committed `9a691db8`** (11 files, +248/−0; [R] 0 C0 control bytes in every changed file). Branch CI run 46796899362 was dispatched. **Gate `gate-a1` dispatched.**
+- **W1 reported** at tip a0f8966b, with CI 46690392200 SUCCESS. Contents:
+  - 45 inputs / 56 collections guarded;
+  - a committed ack ledger `data/input_shrink_acks.json`;
+  - zero tolerance;
+  - 10 R08 swallows replaced.
+  The tip then moved to **`b0532ede`** (the baseline∪tree enumeration, which fixes the security flag; [R] `input_guard.py:158-163` uses `git ls-tree`). The truncated report sections (fire-proofs, suite, CI on b0532ede, byte identity) were requested before the gate.
+  **Consequence to watch:** the weekly refresh now FAILS on any benign upstream drop until an ack is merged. That is loud by design, but it changes refresh operations.
 - **WS2-T2 (the human validation study) stays BLOCKED** on the second annotator (WS5-T2a / RU-20 e4). C4 (the D180 assisted relabel) is its interim route.
 
 ## 🧭 2026-11-30: USER GOAL (part 3): "hard audit the whole repo. apply the carlini loop, verify opportunities for improvement."
