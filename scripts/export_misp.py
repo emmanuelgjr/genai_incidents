@@ -77,8 +77,9 @@ except (OSError, json.JSONDecodeError):
 # (a new machinetag, a changed comment). Added, in seconds, to every event
 # timestamp so a subscribed MISP re-pulls. History: 0 = implicit up to v2.12.0
 # (fixed Jan-1-of-year stamps); 1 = v2.13.0 item 8 (source-freshness machinetags;
-# stamps derived from `updated`).
-EXPORTER_VERSION = 1
+# stamps derived from `updated`); 2 = W4 export wave (2026-12 audit R44:
+# `genai-incidents:status="disputed"` machinetag on disputed rows).
+EXPORTER_VERSION = 2
 
 # Fixed namespace (shared scheme with the STIX export) so ids are stable.
 NS = uuid.UUID("6f1a9c4e-9b2d-5e7a-8c3f-0a1b2c3d4e5f")
@@ -133,6 +134,13 @@ def _freshness_tags(e: dict) -> list[dict]:
     return tags
 
 
+def _status_tags(e: dict) -> list[dict]:
+    """R44: a `disputed` row stands and is counted (D61/D64) but says so, on
+    every attribute of the row (like the freshness tags). Absent otherwise."""
+    st = e.get("status")
+    return [_tag(f'genai-incidents:status="{st}"')] if st else []
+
+
 def _tag(name: str) -> dict:
     return {"name": name}
 
@@ -156,7 +164,7 @@ def _incident_tags(e: dict) -> list[dict]:
     for mt in _VERIS_MAP.get(e.get("attack_vector") or "", []):
         pred, _, val = mt.partition("=")
         tags.append(_tag(f'veris:{pred}="{val}"'))
-    return tags + _freshness_tags(e)
+    return tags + _status_tags(e) + _freshness_tags(e)
 
 
 def _attr(e: dict, atype: str, category: str, value: str,
@@ -187,7 +195,7 @@ def _incident_attributes(e: dict) -> list[dict]:
             continue
         attrs.append(_attr(e, "vulnerability", "External analysis", c, False,
                            [_tag(f'genai-incidents:incident-id="{e["id"]}"')]
-                           + _freshness_tags(e)))
+                           + _status_tags(e) + _freshness_tags(e)))
     seen_urls: set[str] = set()
     for r in e.get("references") or []:
         url = (r.get("url") or "").strip()
@@ -195,7 +203,7 @@ def _incident_attributes(e: dict) -> list[dict]:
             seen_urls.add(url)
             attrs.append(_attr(e, "link", "External analysis", url, False,
                                [_tag(f'genai-incidents:incident-id="{e["id"]}"')]
-                               + _freshness_tags(e),
+                               + _status_tags(e) + _freshness_tags(e),
                                seq=f"link{len(seen_urls)}"))
     return attrs
 
@@ -310,7 +318,11 @@ pinned taxonomy releases the tags refer to. Attributes of rows whose upstream
 source has stopped refreshing additionally carry
 `genai-incidents:source-freshness="stale"`, `genai-incidents:source-as-of="<date>"`
 and `genai-incidents:source-review-by="<date>"` (the row's own `source_freshness`
-marker; absent on every other row). Each event's `timestamp` is the newest of its incidents' `updated` dates (each
+marker; absent on every other row). Attributes of a `disputed` row carry
+`genai-incidents:status="disputed"`. A MISP feed has no withdrawal mechanism, so
+rows withdrawn from the feeds (`retracted`, `unverified`) simply stop appearing;
+the STIX bundle and TAXII collection carry `revoked: true` tombstones for them.
+Each event's `timestamp` is the newest of its incidents' `updated` dates (each
 falling back to `added`; the year's Jan 1 only if none parse), in unix seconds,
 plus the exporter's `EXPORTER_VERSION` seconds plus `(taxonomy revision - 1)`
 seconds. MISP therefore re-pulls an event when an incident's content fields
