@@ -392,6 +392,15 @@ The gate then re-runs only the Verification blocks plus string checks.
   - (iv) `test_gold_is_never_an_input`'s merge_owasp assertion cannot fail (same-claim, so it is IN the bounce scope);
   - (v) MASTER_IMPROVEMENT_PLAN.md:139 "official technique mappings … are already ingested" is wrong in both halves, so it needs a dated supersede note (agreement 4; foreman/governance-scribe);
   - (vi) textual conflicts with W1 (CHANGELOG, Makefile), W2 (Makefile) and W4 (CHANGELOG); merge-tree against main is clean.
+- **W2 reported** at **`72cbee32`**; dispatch CI 46801686172 green; 1798p/4s/1x.
+  - **Every guard fired on its named mutant:** M14, M11, M13b/M34/M35, the slim swap, M32 (only the new field-delta gate catches it), M20 and M21 (only the content re-derivation catches the resealed sums).
+  - **Pinned baselines, not fixed:** 113 mojibake strings in 53 rows; 178 live-doc sweep occurrences (W7 docs wave); 1 NAK in the board archive.
+  - **REAL BUG found:** 4 literal 0x08 bytes in the `scripts/ingest_arxiv_oaipmh.py` regexes (`cves?`, `rce`), so those alternations never match (= RESULT row 12, V3-N01). It needs a separate ingest fix with a declared acceptance change.
+  - The field-delta step is pull_request-only, so the foreman opened **draft PR #120** to exercise it in CI. **Gate `gate-w2` dispatched** (its own mutants, the baseline-swap evasion test, a PR-base check).
+- **W4 reported** at **`c4ed63e7`**; CI 46800913455 green; CI 1769p.
+  - **Delta record:** STIX 65,556→67,539 (+1,983 revoked tombstones, 0 ids removed); `modified` +1 ms on all objects (the EXPORTER_VERSION bump); empty-list and null counts match R04 exactly; 54 distinct technique URLs; `x_status` on the 22 disputed; MISP +151 disputed tags; `data/incidents.json` sha256 unchanged.
+  - The reference validator reports 0 invalid on the full bundle, and the wheel now reports `VERSION 2.14.0`.
+  - **The foreman's ledger constraints are not yet visible in the tree** (no Makefile target, no committed-ledger append-only test vs baseline), so they were re-sent before the gate.
 - **WS2-T2 (the human validation study) stays BLOCKED** on the second annotator (WS5-T2a / RU-20 e4). C4 (the D180 assisted relabel) is its interim route.
 
 ## 🧭 2026-11-30: USER GOAL (part 3): "hard audit the whole repo. apply the carlini loop, verify opportunities for improvement."
