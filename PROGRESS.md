@@ -331,6 +331,14 @@ The gate then re-runs only the Verification blocks plus string checks.
   - R62;
   - R82 optional.
   One EXPORTER_VERSION bump. The export delta is committed to `docs/audits/repo-audit-2026-12/W4-export-delta-2026-12-01.md`; data rows must be byte-identical. validate.py's FormatChecker is excluded (W1 holds validate.py).
+- **Dispatched (5th parallel task), W2, the guard/test wave (Track A2):** pipeline-engineer `w2-guards`; worktree gi-wt-w2; branch `ws4/w2-guards-2026-12-01` @6781aa59. Items:
+  - R12 control bytes + mojibake (existing occurrences baselined, not hand-fixed);
+  - R11 prose sweep on every live doc;
+  - H2-E1 (P1) slim-projection equality + R10 per-entity declared-field delta in PR CI;
+  - R22 export re-derivation + `--require`;
+  - `scripts/self_check.py`.
+  Fire-proofs go in `docs/audits/repo-audit-2026-12/W2-fire-proofs-2026-12-01.md`.
+  **W3 (CI workflows) is held** until W1/W2/W4 land, because all three add steps to validate.yml.
 - **WS2-T2 (the human validation study) stays BLOCKED** on the second annotator (WS5-T2a / RU-20 e4). C4 (the D180 assisted relabel) is its interim route.
 
 ## 🧭 2026-11-30: USER GOAL (part 3): "hard audit the whole repo. apply the carlini loop, verify opportunities for improvement."
