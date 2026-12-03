@@ -22,8 +22,8 @@ THE SIX METHODS (schema/incident.schema.json `$defs.label_method_value`; DATA_DI
   mapping-table    looked up in a crosswalk from ANOTHER label or upstream category value:
                    OWASP->ATLAS/NIST, attack_vector->OWASP, CWE->attack_vector, ATLAS
                    technique->tactic, AIAAIC ethical issue->OWASP, AIRI subdomain->OWASP, ...
-  default          the value used because no rule, table or source value applied: a fallback
-                   branch ("Medium", "other", corpus "security" when no keyword fired) or an
+  default          the pipeline cannot show that any source, rule or table chose the value:
+                   a fallback branch ("Medium", "other", corpus "security" when no keyword fired) or an
                    unconditional placeholder that fires on every row regardless of content
                    (the CVE ingest's LLM04/ASI04, a per-source constant severity).
   override         set by data/curation_overrides.json (a durable human decision).
@@ -44,8 +44,10 @@ ASSIGNMENT SEMANTICS.
   * When two input rows merge (merge_into), a value carried by both keeps the STRONGER method
     (STRENGTH below): the value is supported by that path on at least one member row.
   * Where a committed input cannot tell two paths apart (the deciding text is not committed,
-    e.g. OECD/AIAAIC narrative), the WEAKER method is recorded. label_method never
-    over-claims; it can under-claim. Every such case is listed in the C1 delta doc.
+    e.g. OECD/AIAAIC narrative), the WEAKER method is recorded, so it can under-claim.
+    One exception: an NVD severity on a row with a CVSS score is source-provided even
+    when the ingest derived it from the score's band (NVD gave no baseSeverity). Every
+    case is listed in the C1 delta doc section 4.
 
 Pure, deterministic, offline. No network, no model call. The CVE-family and AIAAIC
 ethical tables are read live from the ingest modules; the few rules re-stated here (the

@@ -18,7 +18,7 @@ Every incident in [`data/incidents.json`](../data/incidents.json) follows
 | `status_reason` | object | Present exactly when `status` is: `{code: "cve-rejected" | "cve-disputed" | "no-confirmed-source", as_of: YYYY-MM-DD}`, where `as_of` is the date the verdict was **last re-checked** (user ruling D62): for `cve-rejected` the earliest `checked` date among the entry's rejected CVEs, for `cve-disputed` the earliest `checked` date among its disputed CVEs, for `no-confirmed-source` (D130) the date the sourcing effort concluded, copied from the curation override. Because it means "last re-checked", it moves when an unchanged verdict is re-confirmed by the weekly sweep; it is deliberately not a content field, so that move does not bump `updated`. `code` is a controlled, additive vocabulary — today `cve-rejected` (with `status: retracted`), `cve-disputed` (with `status: disputed`) and `no-confirmed-source` (with `status: unverified`); a new code lands together with its schema enum value, this row and a `scripts/validate.py` rule. Treat an unrecognised code as opaque. Carried on `data/incidents.json` only; the slim `incidents.min.json` (and its mirrors) carries `status` and `rejected_cve_ids` on affected rows but not `status_reason`. The file envelope of both `data/incidents.json` and `incidents.min.json` carries `retracted_count` and `unverified_count` (always present, 0 included; user ruling D135); `incident_count + retracted_count + unverified_count` equals the number of entries in the file (enforced by `scripts/validate.py`, which also requires the key). `data/stats.json` and `build_manifest.json` carry `unverified_count` too. |
 | `rejected_cve_ids` | string[] | Present on any entry carrying at least one REJECTED CVE: the rejected subset of `cve_ids`. On a retracted entry it equals `cve_ids`. On an entry that stands on other sources (an advisory aggregate, say) the rejected ids stay in `cve_ids` for traceability but are flagged here; do not treat them as valid identifiers of the incident. |
 | `corpus` | enum | `security` (exploit/vuln/misuse) or `ai-harm` (societal harm without a security primitive). |
-| `label_method` | object | How each label on the row was assigned: `source-provided`, `rule`, `mapping-table`, `default`, `override` or `assisted` (reserved; no row carries it yet). One method for each scalar label (`severity`, `attack_vector`, `category`, `corpus`, `quality_tier`), and one method **per value** for each list label, as an array aligned with the field's own array (`label_method.owasp_llm[i]` describes `owasp_llm[i]`). `default` means nothing assessed the value: a `severity` of `Medium` with `label_method.severity == "default"` is the pipeline's fallback, not a rating. Not a content field: it never bumps `updated`. Absent only on `retained` rows carried from a pre-C1 build. Full definition, per-source attribution and limits: [Label provenance](#label-provenance-label_method) below. |
+| `label_method` | object | How each label on the row was assigned: `source-provided`, `rule`, `mapping-table`, `default`, `override` or `assisted` (reserved; no row carries it yet). One method for each scalar label (`severity`, `attack_vector`, `category`, `corpus`, `quality_tier`), and one method **per value** for each list label, as an array aligned with the field's own array (`label_method.owasp_llm[i]` describes `owasp_llm[i]`). `default` means the pipeline could not show that any source, rule or table chose the value: usually its fallback, but on AIAAIC and AIRI rows a `Medium` recorded `default` may be a real rating that the committed inputs cannot tell apart from the fallback. Not a content field: it never bumps `updated`. Absent only on `retained` rows carried from a pre-C1 build. Full definition, per-source attribution and limits: [Label provenance](#label-provenance-label_method) below. |
 | `added` / `updated` | date | First-added / last-content-change dates (content-gated, so unchanged entries don't churn). |
 | `first_seen` / `last_seen` | date | Provenance aliases of `added` / `updated`. |
 
@@ -210,7 +210,7 @@ committed `ingest/*.json` file to the ingest code that produced them.
 | `source-provided` | Copied from the row's input record; no pipeline rule, table or default chose it. Includes a 1:1 rename of the same attribute into this vocabulary. | NVD `baseSeverity`; GHSA's rating (`MODERATE` is renamed `Medium`); AIRI's 0-3 severity; MITRE's own case-study techniques and tactics; codes in a hand-curated input file |
 | `rule` | A deterministic rule over the row's own content: a keyword, regex or name pattern, a condition on other fields, or a per-source constant that is an assessment. | the attack-vector regexes; OECD/AIID keyword tables; `quality_tier` and `corpus` classifiers; every NVD row is `vulnerability-disclosure` |
 | `mapping-table` | A crosswalk from another label or an upstream category value. | OWASP to ATLAS/NIST (`fill_taxonomy`); attack_vector to OWASP; CWE to attack_vector; ATLAS technique to tactic (pinned release); AIAAIC ethical issue or AIRI subdomain to OWASP |
-| `default` | The value used because nothing else applied: a fallback branch, or an unconditional placeholder that fires on every row regardless of content. | `severity: Medium` when no severity was found; `attack_vector: other`; `corpus: security` when no keyword fired; the CVE ingest's `LLM04` and `ASI04` |
+| `default` | The pipeline could not show that any source, rule or table chose the value: a fallback branch, an unconditional placeholder that fires on every row regardless of content, or a value the committed inputs cannot tell apart from one (see the ambiguity rule below). | `severity: Medium` when no severity was found; `attack_vector: other`; `corpus: security` when no keyword fired; the CVE ingest's `LLM04` and `ASI04` |
 | `override` | Set by [`data/curation_overrides.json`](../data/curation_overrides.json). | a maintainer's severity or `quality_tier` decision |
 | `assisted` | Reserved for model-proposed labels applied through the override path (plan C4). | none yet |
 
@@ -228,16 +228,21 @@ struct with one column per distinct code in Arrow, Hugging Face or SQL.
 - When two input rows merge into one entry, a value both carry keeps the stronger method, in
   the order `default` < `mapping-table` < `rule` < `assisted` < `source-provided` < `override`.
   `severity` follows the value merge keeps (the higher one); on a tie the stronger method wins.
-- Where the committed inputs cannot tell two paths apart, the weaker method is recorded.
-  The field can under-claim; it does not over-claim. The cases are: AIRI and AIAAIC
+  So a member's own lower rating (for example an AIAAIC `Low`) can lose to another member's
+  defaulted `Medium`, and the row then reads `default`.
+- Where the committed inputs cannot tell two paths apart, the weaker method is recorded,
+  with one exception: an NVD severity on a row with a CVSS score reads `source-provided`
+  even when NVD gave no `baseSeverity` and the ingest derived it from the score's CVSS band
+  (`scripts/ingest_cve_nvd_expanded.py`, the threshold fallback in `nvd_to_record`); the
+  committed row cannot say which happened. The weaker-method cases are: AIRI and AIAAIC
   `severity: Medium` (a table cell or the fallback; the deciding cell is not committed),
   OECD `corpus: security` without a security keyword in the committed title or tags (keyword
   hit or fall-through; the narrative is not committed), AIAAIC OWASP codes produced by both
   the ethical-issue table and the headline keywords, and legacy-tracker LLM codes whose
   condition includes an ASI-column test.
 
-**What a consumer can learn.** Whether a value was assessed at all (`default` is not an
-assessment), whether a human decided it (`override`), and whether it came from the upstream
+**What a consumer can learn.** Whether the pipeline can show that anything assessed a
+value (`default` says it cannot), whether a human decided it (`override`), and whether it came from the upstream
 record or from this project's heuristics (`rule`, `mapping-table`).
 
 **What a consumer cannot learn.**
@@ -250,11 +255,23 @@ record or from this project's heuristics (`rule`, `mapping-table`).
   (`ingest/aiaaic_incidents.json`, `aiid_incidents.json`, `arxiv_incidents.json`,
   `atlas_incidents.json`, `avid_owasp_incidents.json`, `cve_incidents.json`,
   `research_incidents.json`, `threat_reports_incidents.json`) and `legacy/incidents.json`,
-  `source-provided` means "as written in that committed file".
+  `source-provided` means "as written in that committed file". See the next paragraph.
 - Which upstream source supplied a value on a merged row. `source_ids` lists the members.
 - Out of scope: `tier` and `confidence` (each is computed by one documented rule, after
   every override, so the method would always be `rule`); `tags`, `impact` and `mitigations`
   (free text or an uncontrolled vocabulary).
+
+**Hand-curated seed files (user ruling D186).** The eight files listed above were
+hand-curated when the dataset was seeded (first committed 2026-05-12, and
+`aiaaic_incidents.json` on 2026-05-13), possibly with model help; how each label in them
+was chosen is not recorded. For these files `source-provided` describes the code path,
+a value taken as written from a committed file. It does **not** mean the value was copied
+from an upstream authority, and it can disagree with one. Measured 2026-12-03: of the 134
+rows in `ingest/cve_incidents.json`, 116 have an NVD record in
+`ingest/cve_nvd_expanded.json`; of those 116, 61 carry a different CVSS score and 31 a
+different severity. For example, `CVE-2024-31462` is curated `High` 7.5 where NVD has
+`Medium` 6.3. Merge keeps the higher severity, so the curated value ships, as `INC-04223`,
+labelled `source-provided`.
 
 **Retained rows.** A row carried verbatim from an earlier build after all its sources
 dropped it (`source_status: retained`) keeps the `label_method` it was published with. The

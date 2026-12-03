@@ -125,10 +125,10 @@ At this commit (line numbers of `scripts/merge_and_dedupe.py` unless named):
 | `merge_into` :4283 | union of two rows' values; severity follows the kept value | stronger method |
 | `scripts/label_provenance.py::INGEST_ATTRIBUTION` | values that arrive already labelled in `ingest/*.json` | per file: DATA_DICTIONARY "Per-source attribution" |
 
-## 4. Ambiguity: where the weaker method was recorded
+## 4. Ambiguity: where the committed inputs cannot separate two paths
 
-The committed inputs cannot separate two paths in these cases, so the weaker method is
-recorded (counts are of ingest rows, before merge):
+In every case but the last row the weaker method is recorded (counts are of ingest rows,
+before merge). The last row is the one exception, added at gate bounce 1 (advisory A3):
 
 | Case | Paths it could be | Recorded | Ingest rows |
 |---|---|---|---|
@@ -137,6 +137,22 @@ recorded (counts are of ingest rows, before merge):
 | OECD `corpus: security`, no security keyword in the committed title or tags | keyword hit in the (uncommitted) narrative, or the fall-through | `default` | 3,247 of 4,012 |
 | AIAAIC OWASP code produced by both the ethical-issue table and a headline keyword | table or rule | `mapping-table` | 33 values |
 | legacy-tracker LLM code whose condition includes an ASI-column test | table or keyword | `mapping-table` | (per row, computed at the line) |
+| NVD severity on a row with a CVSS score | NVD's `baseSeverity`, or (when NVD gave none) the ingest's own CVSS band, `ingest_cve_nvd_expanded.py:493-502` | `source-provided` (the stronger: the exception) | 3,205 NVD rows with a score; 18 differ from the v3 band, so they are NVD's own rating; the other 3,187 could be either |
+
+**What `default` on a Medium severity covers (measured at bounce 1).** Of the 3,451 rows
+whose `severity` is `Medium` and recorded `default`, 1,320 have an AIAAIC source id and
+340 have an AIRI member whose own severity is `Medium`, so on those rows the value may be
+a real rating. 7 hold a member whose own severity is `Low`, which merge's
+take-the-higher-severity rule lost to another member's defaulted `Medium`: `INC-04528`,
+`INC-04258`, `INC-07256` (AIAAIC slug rows), `INC-05180`, `INC-03631`, `INC-05036`
+(`aiid_incidents.json`) and `INC-03148` (a GHSA record in `cve_nvd_expanded.json`).
+
+**Hand-curated seed files (user ruling D186).** `source-provided` on the eight
+hand-curated files describes the code path, not an upstream authority. Of the 134 rows of
+`ingest/cve_incidents.json`, 116 have an NVD record in `ingest/cve_nvd_expanded.json`; 61
+of those carry a different CVSS score and 31 a different severity. `CVE-2024-31462` is
+curated `High` 7.5, NVD `Medium` 6.3; merge keeps the higher, so `INC-04223` ships `High`,
+`source-provided`.
 
 ## 5. Findings and premises checked
 
