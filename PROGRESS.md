@@ -635,6 +635,7 @@ The gate then re-runs only the Verification blocks plus string checks.
   - 10 own mutations fire (a)/(b)/(c)/(d); 4 controls pass.
   - field-delta 0; benchmark OK; self-check 6/6; 33 id_contract tests pass.
   **The original specialist was stopped**, so this goes to a fresh specialist, `w1-idc2`: D2, D3 and the !cancelled() steps for W3a. D1 is resolved by the W3a integration; the specialist must also confirm no other merge-running job is shallow. Order: W3a merges → foreman integrates main into W1-IDC → re-gate.
+- **✅ MAIN GREEN AGAIN (agreement 7(a)), 2026-12-03:** every workflow passed on de159b98, the PGFIX merge plus its board commit: Validate 47152093564, Deploy GitHub Pages 47152093632, a11y 47152093538, CodeQL 47152092307. Main's Pages deploy was red from bbfd73d3 to de159b98, about 21 h, and the live site served the 0ae01cbd deploy during that window.
 - **WS2-T2 (the human validation study) stays BLOCKED** on the second annotator (WS5-T2a / RU-20 e4). C4 (the D180 assisted relabel) is its interim route.
 
 ## 🧭 2026-11-30: USER GOAL (part 3): "hard audit the whole repo. apply the carlini loop, verify opportunities for improvement."
