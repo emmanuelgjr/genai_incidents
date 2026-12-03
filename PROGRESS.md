@@ -594,6 +594,19 @@ The gate then re-runs only the Verification blocks plus string checks.
   - **A PR-time Pages-integrity step** in validate. In scratch, main's code fails it with 16011 vs 15999. With PGFIX's checker overlaid, the clean build passes, and stripping the tombstones makes it fail.
   - Unproven until merged: main-red-alert live, required-gate and package-compat on a runner, CI-24.
   - **Merge order:** PGFIX → integrate main into W3a → PR → gate. W1-IDC's validate steps will need `!cancelled()` once W3a lands.
+- **✅ PGFIX DONE (2026-12-03), merge 167d5200** (second parent 9cf08bd5). The CHANGELOG [Unreleased] conflict was resolved as a union (ARXIV-RX entry, then PGFIX entry); 0 C0 and 0 CR bytes; the merge deletes nothing; the targeted tests on the merged tree pass (15). **gate-pgfix2: PASS, 0 defects.** PR #127 CI is green on 9cf08bd5 (Validate 46965784493, a11y 46965784422, CodeQL). The gate's evidence, all built in scratch:
+  - Exports from 9cf08bd5: 67,539 STIX/TAXII objects, 31 MISP events, 0 errors. Revoked objects: 1,983 (1,967 relationships, 12 incidents, 4 attack-patterns), derived as len(ledger − live), not hard-coded.
+  - The pre-fix checker on the same exports gives an error byte-identical to Pages run 46957244862.
+  - The gate's own corruptions: C1 (12 tombstones removed), C3 (un-revoked), C4 (revoked and standing, keyed on x_incident_id), C5, C6 (duplicate), C7 (empty ledger) and C8 (stray revoked vulnerability) all FAIL.
+  - The 5 new tests run against the pre-fix module: 5/5 fail.
+  **Foreman brief premises refuted (7(c) misses):**
+  - P1: the base is a35bfbee, not 0ae01cbd. This is the second wrong-base brief in a row (ARXIV-RX was the first). From now on the foreman measures `git merge-base` before writing a brief.
+  - P2: the theory that 9 of the 12 tombstones were standing is wrong. All 12 INC ids are distinct and none is standing; the error message truncates its list with `[:3]`.
+  **Advisories:**
+  - **A1, follow-up PGFIX-F1.** Stripping `revoked` from all 1,971 relationship and attack-pattern tombstones (republishing the withdrawn mappings live) passes silently. The cause is `want = ledger − live_stix`, which mirrors the producer's skip-if-live rule (agreement 6 form (b)). This is not a regression. Proposed fix: a live ledger relationship or attack-pattern must be re-derivable from the current corpus.
+  - A2: the code implements 'ledger minus live-again', where criterion 1's text says 'equal'. This is consistent with the design and stated in the CHANGELOG.
+  - A4: confirmed that validate never verified the built exports; W3a's step closes this.
+  Next: main Pages CI on this merge must go green (agreement 7(a)).
 - **WS2-T2 (the human validation study) stays BLOCKED** on the second annotator (WS5-T2a / RU-20 e4). C4 (the D180 assisted relabel) is its interim route.
 
 ## 🧭 2026-11-30: USER GOAL (part 3): "hard audit the whole repo. apply the carlini loop, verify opportunities for improvement."
