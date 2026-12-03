@@ -457,7 +457,8 @@ def full_tree(tmp_path_factory):
     assert r.returncode == 0, r.stderr[-500:]
     for args in (("init", "-q"), ("add", "-A"),
                  ("-c", "user.email=t@e.x", "-c", "user.name=t", "-c", "commit.gpgsign=false",
-                  "commit", "-q", "-m", "baseline")):
+                  "commit", "-q", "-m", "baseline"),
+                 ("-c", "tag.gpgsign=false", "tag", "v0.0.0")):  # id_contract fails closed on a git repo with no v* tag
         subprocess.run(["git", *args], cwd=root, check=True, capture_output=True)
     (root / "data" / "incidents.min.json").unlink()
     (root / "data" / "incidents.min.json").mkdir()

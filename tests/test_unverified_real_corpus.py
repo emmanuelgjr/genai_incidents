@@ -110,7 +110,8 @@ def marked(tmp_path_factory):
     # tree a real repo whose HEAD is the committed tree.
     for args in (("init", "-q"), ("add", "-A"),
                  ("-c", "user.email=t@e.x", "-c", "user.name=t", "-c", "commit.gpgsign=false",
-                  "commit", "-q", "-m", "baseline")):
+                  "commit", "-q", "-m", "baseline"),
+                 ("-c", "tag.gpgsign=false", "tag", "v0.0.0")):  # id_contract fails closed on a tagless repo
         subprocess.run(["git", *args], cwd=root, check=True, capture_output=True)
     control = _rows(root)  # the committed build (byte-reproducible; D130-1 evidence)
     picks = pick_rows(control)

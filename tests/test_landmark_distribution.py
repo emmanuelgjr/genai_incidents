@@ -445,6 +445,7 @@ REGISTERED_PRODUCERS = {
     ),
     # -- read the corpus, distribute nothing derived from it --
     "validate.py": "INTERNAL (schema + landmark-label gate)",
+    "id_contract.py": "INTERNAL (published-ID contract guard; reads ids and identity keys, writes only the high-water mark via merge_and_dedupe)",
     "release_label.py": "INTERNAL (D132 release-vs-main version label; hashes rows, distributes only the label)",
     "mark_release.py": "INTERNAL (D132 cut-time writer of data/last_release.json)",
     "check_dead_filters.py": "INTERNAL (CI gate over the served payload)",
