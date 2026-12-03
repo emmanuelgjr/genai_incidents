@@ -623,6 +623,18 @@ The gate then re-runs only the Verification blocks plus string checks.
   - CHANGELOG union: nothing lost.
   - CI on afb8ab49: package-compat 3.10/3.11, a11y and CodeQL green; validate 47152549399 still in progress.
   Redispatched to `w3a-ci` (same instance; it is responsive) with both defects and the cheap advisories.
+- **W1-IDC BOUNCE #1 (gate-idc on a78dc32c, 2026-12-03).**
+  **DEFECTS:**
+  - (1) id_contract.enforce at merge step 8c is FATAL in the depth-1 checkouts of auto-refresh (refresh job), atlas-refresh and cve-enrich, so the next scheduled refresh would go red (proven in a `--depth 1` clone). The foreman measured that W3a's R14 sets fetch-depth 0 on exactly these three (auto-refresh.yml:266, atlas-refresh.yml:55, cve-enrich.yml:32), which resolves it once W1-IDC is integrated after W3a.
+  - (2) The J1 next_id=1 path is still open for a MISSING incidents.json: `_load_prev_state` returns before the high-water floor, and `make clean && make build` reaches it.
+  - (3) R20 is claimed closed but is neither fixed nor explained. The probe's keyless ids went 17590→17592→17593 with rc 0 and the guard 'ok'; the guard catches it only after commit, without naming the cause. The root cause is normalize_entry accepting keyless rows.
+  **Advisories:** the mark is written before the final writes (harmless; it only rises); (d) treats any byte change as a new tombstone (safe-side); **data/id_merge_acks.json is a hand-maintained data/*.json (the input_shrink_acks precedent), which needs a user ruling (RU-W1-ACKS)**; PR #128 shows CodeQL only, so the validate pull_request path has not run; the audit's 886 vs the gate's 876 on truncation is explained by method.
+  **Passed (gate's own route):**
+  - An independent derivation over 16 v* tags: union 16,946, live 16,040, 1,084 tombstone records (1,065 distinct `from`); missing = 0; max = 17589 = the mark.
+  - The mark is build-reproduced byte-identically (blob dc36f4e1) and the build is deterministic, so the hand-edit question is closed.
+  - 10 own mutations fire (a)/(b)/(c)/(d); 4 controls pass.
+  - field-delta 0; benchmark OK; self-check 6/6; 33 id_contract tests pass.
+  **The original specialist was stopped**, so this goes to a fresh specialist, `w1-idc2`: D2, D3 and the !cancelled() steps for W3a. D1 is resolved by the W3a integration; the specialist must also confirm no other merge-running job is shallow. Order: W3a merges → foreman integrates main into W1-IDC → re-gate.
 - **WS2-T2 (the human validation study) stays BLOCKED** on the second annotator (WS5-T2a / RU-20 e4). C4 (the D180 assisted relabel) is its interim route.
 
 ## 🧭 2026-11-30: USER GOAL (part 3): "hard audit the whole repo. apply the carlini loop, verify opportunities for improvement."
