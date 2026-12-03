@@ -150,10 +150,17 @@ def load_existing_aiid_ids() -> set[int]:
     path = DATA / "incidents.json"
     if not path.exists():
         return ids
+    # A MISSING file is the legitimate first-build case (empty set). A file that EXISTS but cannot
+    # be read/parsed must fail closed: returning an empty set would silently disable the
+    # never-drop guard below (invariant 3).
     try:
         data = json.loads(path.read_text(encoding="utf-8"))
-    except (json.JSONDecodeError, OSError):
-        return ids
+    except (ValueError, OSError) as e:  # JSONDecodeError and UnicodeDecodeError are ValueErrors
+        raise SystemExit(
+            f"[aiid] FATAL: {path} exists but is unreadable/unparseable ({type(e).__name__}: {e}); "
+            "refusing to run -- an empty 'existing AIID ids' set would silently disable the "
+            "never-drop-an-AIID-incident guard (invariant 3). Restore it: git checkout -- data/incidents.json"
+        )
     entries = data.get("incidents", []) if isinstance(data, dict) else data
     for e in entries:
         aid = e.get("aiid_id")

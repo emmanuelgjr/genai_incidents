@@ -7,6 +7,10 @@ ingest expansions, patch bumps for routine refreshes and bug fixes.
 
 ## [Unreleased]
 
+### Fixed - ingest scripts swallowed a corrupt committed JSON and disabled their own guards (W1-F; no data change)
+
+- `scripts/ingest_aiid_snapshot.py` (`load_existing_aiid_ids`), `scripts/ingest_aiaaic_sheet.py` (new `committed_count`) and `scripts/ingest_oecd_aim.py` (new `load_accumulated`) returned an empty result when `data/incidents.json` / the committed ingest output existed but could not be parsed, silently disabling the never-drop-an-AIID-incident guard (invariant 3), the AIAAIC yield floor, and the accumulate-don't-overwrite union. They now exit with a restore instruction. A missing file still means a first run. Tests: `tests/test_ingest_fail_closed.py`.
+
 ### Fixed - arXiv relevance regex held raw backspace bytes (audit 2026-12 V3-N01; no data change)
 
 - `scripts/ingest_arxiv_oaipmh.py`: the `cves?` and `rce` evidence alternatives of `CONCRETE_RE` were wrapped in literal 0x08 bytes instead of a regex word boundary, so they could not match ordinary text. They now use `\b`. The hygiene baseline entry for the file is removed, so a returning control byte fails CI. `make ingest-arxiv` is manual-only and was not run; how many papers the bug excluded cannot be measured offline and is not estimated.

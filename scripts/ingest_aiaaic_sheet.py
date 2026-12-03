@@ -672,6 +672,21 @@ def check_headline_system_sanity(data_rows: list[list[str]], col: dict[str, int]
         )
 
 
+def committed_count(path: Path) -> int:
+    """Row count of the committed output. Missing -> 0 (first run). Exists-but-unreadable FAILS
+    CLOSED: 0 would silently disable the yield-collapse floor in check_yield."""
+    if not path.exists():
+        return 0
+    try:
+        return len(json.loads(path.read_text(encoding="utf-8")))
+    except (ValueError, OSError) as e:
+        raise SystemExit(
+            f"[aiaaic] FATAL: {path} exists but is unreadable/unparseable "
+            f"({type(e).__name__}: {e}); refusing to run -- the yield floor needs the committed "
+            f"count. Restore it: git checkout -- {path.name}"
+        )
+
+
 def run() -> int:
     body, _ = download_csv()
     rows = list(csv.reader(io.StringIO(body)))
@@ -700,12 +715,7 @@ def run() -> int:
         else:
             skipped += 1
 
-    committed = 0
-    if OUT_PATH.exists():
-        try:
-            committed = len(json.loads(OUT_PATH.read_text(encoding="utf-8")))
-        except (ValueError, OSError):
-            committed = 0
+    committed = committed_count(OUT_PATH)
     check_yield(len(out), committed)
 
     OUT_PATH.write_text(json.dumps(out, indent=2, ensure_ascii=False), encoding="utf-8")

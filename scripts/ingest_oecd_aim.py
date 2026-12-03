@@ -383,6 +383,25 @@ def select_recent_biased_sample(
     return out
 
 
+def load_accumulated(out_path: Path) -> list[dict]:
+    """Previously committed accumulated entries. Missing file -> [] (first run). A file that exists
+    but is unreadable/unparseable/not a list FAILS CLOSED: [] would let the caller overwrite the
+    accumulated file with this run's (possibly partial) output -- silent loss."""
+    if not out_path.exists():
+        return []
+    try:
+        existing = json.loads(out_path.read_text(encoding="utf-8"))
+        if not isinstance(existing, list):
+            raise ValueError(f"top-level JSON is {type(existing).__name__}, not a list")
+    except (ValueError, OSError) as e:
+        raise SystemExit(
+            f"[aim] FATAL: {out_path} exists but is unreadable/unparseable "
+            f"({type(e).__name__}: {e}); refusing to overwrite accumulated entries. "
+            f"Restore it: git checkout -- {out_path.name}"
+        )
+    return existing
+
+
 def _load_probe_state(path: Path) -> dict:
     if not path.exists():
         return {}
@@ -1116,14 +1135,7 @@ def main():
     )
 
     out_path = INGEST / "oecd_aim_full_incidents.json"
-    existing: list[dict] = []
-    if out_path.exists():
-        try:
-            existing = json.loads(out_path.read_text(encoding="utf-8"))
-            if not isinstance(existing, list):
-                existing = []
-        except (ValueError, OSError):
-            existing = []
+    existing = load_accumulated(out_path)
     merged = union_with_existing(out, existing)
     print(
         f"[aim] union: {len(out)} kept + {len(existing)} existing "
