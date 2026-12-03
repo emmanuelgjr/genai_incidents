@@ -727,6 +727,15 @@ The gate then re-runs only the Verification blocks plus string checks.
   - HF null for retained rows is OK; 86 targeted tests passed.
   **Redispatched to `c1-labelmethod`:** D1 (qualify the three sentences; re-measure the figures), the **D186 disclosure** for the 8 curated files including the A2 fact, and A3.
 - **C1 bounce-1 fixes:** faf02856 (D1 qualified in 3 surfaces, the D186 'Hand-curated seed files' disclosure, the A3 band row), then 9de86a0a (the CVE/NVD figure restated). **Figure dispute, resolved by a different route.** The specialist's and gate's 116/61/31 counted only `nvd`-tagged records. The foreman's key match gave 126/68/38. The final text says 126 (116 NVD-created + 10 GHSA-created) / 68 CVSS / 35 severity, with Moderate read as Medium. The foreman reproduced all of these figures. **Foreman process miss (7(b) and agreement 3 corollary):** I sent a reconcile request, then a stand-down, and they crossed. The specialist pushed 9de86a0a after the re-gate had started on faf02856. The gate was redirected to 9de86a0a, and since the extra commit is 2 doc files the faf02856 measurements carry over. **Rule: never send a specialist a change request after its re-gate has been dispatched; route through the gate instead.**
+- **✅ FU-DOCS DONE (2026-12-03), merge of 5d60c315.** **gate-fudocs:** BOUNCE #1, then PASS on 5d60c315 with 0 defects.
+  - **Re-gate evidence:** the W2 section was compared sentence by sentence at both SHAs; only the intended fixes changed, and the rest of the CHANGELOG is identical.
+  - **D1:** 495a2549 is the two-parent W2 merge.
+  - **D3:** matches check_live_docs.py:82 and check_card. The foreman's brief was wrong about the card, and the scribe followed the code.
+  - **D4:** four drop points, at :980, :991, :998 and :1012.
+  - **Guards:** rc 0.
+  - **PR #131 CI** 47183597883 on 5d60c315: validate 3.12/3.13, package-compat and required-gate all success; `ok: 2 skip(s)`; 2088 passed; field-delta 0; Pages-integrity clean.
+  - **Advisories (FU-DOCS-F):** red-reviewer.md:105 is 117 characters long; optionally note in the CHANGELOG the existing CARD totals check (check_stats_drift:224-234).
+  - **Closes:** warden finding #2 (the W2 CHANGELOG entry), A1-F (a)-(c), WS2-T1-F (lower bound, plan :139), the W1-F dated note, and the 04 §6.1 CodeQL note.
 - **WS2-T2 (the human validation study) stays BLOCKED** on the second annotator (WS5-T2a / RU-20 e4). C4 (the D180 assisted relabel) is its interim route.
 
 ## 🧭 2026-11-30: USER GOAL (part 3): "hard audit the whole repo. apply the carlini loop, verify opportunities for improvement."
