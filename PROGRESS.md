@@ -652,6 +652,12 @@ The gate then re-runs only the Verification blocks plus string checks.
     - the next weekly auto-refresh should log `ok: 6 skip(s)` from a full-depth checkout.
   - **W1-IDC must now integrate this merge**: its depth-1 defect is resolved by fetch-depth 0, and its validate steps need !cancelled().
 - **DISPATCHED (2026-12-03): C1, per-label provenance `label_method`** (Track C; prerequisite of W6 per REGISTER:183-188). schema-architect `c1-labelmethod`; branch ws3/c1-label-method-2026-12-03; worktree C:/repos/gi-wt-c1; base 1b6ff806 (measured). Scope: the schema field with the enum source-provided/rule/mapping-table/default/override/assisted, set at each assigning code path. The only data delta allowed is the new field: all other fields byte-identical per entity, and updated/last_seen not restamped. Deliverables include a per-field method-count delta doc and fire tests. **The merge waits for W1-IDC** (cross-wave rule: R06 before any data-changing wave; both touch merge_and_dedupe.py). W1-IDC's specialist `w1-idc2` is told to integrate main (with W3a) itself, because it is working in the tree.
+- **W1-IDC bounce-1 fixes** (`w1-idc2`, fcabd88b). Per defect:
+  - **D1:** no workflow edit; the fix comes from W3a's fetch-depth 0, and the specialist verified every merge-running checkout. The FATAL message now names the fix.
+  - **D2:** the build fails closed when the mark exists but incidents.json is missing.
+  - **D3, the R20 root cause:** normalize_entry accepted keyless rows, so step 6 minted a fresh id on every build. A new `_require_identity_key` refuses the row and names it. 0 of 16,040 committed rows are keyless.
+  - **Mark write order:** the mark is now written after incidents.json.
+  The full suite passes (1950). **Foreman integration d23a51c5:** main 2e962085 merged in, with Makefile .PHONY and CHANGELOG unions. Then: yaml ok; input_guard ok; id_contract ok (16946/16/16040/1065/17589); benchmark OK; 113 targeted tests; self_check 6/6. PR #128 is marked ready, so validate runs (the earlier 'CodeQL only' was likely the conflict blocking pull_request CI). The re-gate went to `gate-idc`, with the bounce-1 probes to re-run.
 - **WS2-T2 (the human validation study) stays BLOCKED** on the second annotator (WS5-T2a / RU-20 e4). C4 (the D180 assisted relabel) is its interim route.
 
 ## 🧭 2026-11-30: USER GOAL (part 3): "hard audit the whole repo. apply the carlini loop, verify opportunities for improvement."
