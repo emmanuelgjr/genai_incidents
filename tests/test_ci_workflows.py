@@ -142,3 +142,28 @@ def test_main_red_alert_is_not_given_pull_request_code():
     for _, st in steps(wf):
         if "actions/checkout" in st.get("uses", ""):
             assert "ref" not in (st.get("with") or {}), "main-red-alert must check out the default branch"
+
+
+def _script_commands(run: str) -> list[str]:
+    return [ln.strip() for ln in run.splitlines() if ln.strip().startswith("python scripts/")]
+
+
+def test_validate_builds_the_pages_trees_and_runs_the_verifier_like_pages():
+    """R30: a PR must exercise pages.yml's integrity gate. The command list is derived from
+    pages.yml's build job, so the two cannot drift silently."""
+    pages = load("pages.yml")["jobs"]["build"]["steps"]
+    wanted = ["export_integrity.py notices", "gen_docs_core_data.py", "check_dead_filters.py",
+              "export_stix.py", "export_taxii.py", "export_misp.py", "gen_data_integrity.py",
+              "verify_data_integrity.py --require docs/data,docs/taxii2,docs/misp"]
+    page_cmds = [c for st in pages for c in _script_commands(st.get("run") or "")]
+    for w in wanted:
+        assert any(c.startswith("python scripts/" + w) for c in page_cmds), f"pages.yml lost: {w}"
+    vsteps = load("validate.yml")["jobs"]["validate"]["steps"]
+    step = next(s for s in vsteps if s.get("name", "").startswith("Pages export trees"))
+    assert "!cancelled()" in step["if"]
+    got = _script_commands(step["run"])
+    order = [next(i for i, c in enumerate(got) if c.startswith("python scripts/" + w)) for w in wanted]
+    assert order == sorted(order), "validate runs the pages steps in a different order than pages.yml"
+    assert "cp data/incidents.min.json docs/data/incidents.min.json" in step["run"]
+    names = [s.get("name", "") for s in vsteps]
+    assert names.index(step["name"]) > names.index("Validate the FULL STIX bundle with the reference validator (R04)")

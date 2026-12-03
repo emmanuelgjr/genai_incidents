@@ -218,6 +218,27 @@ jobs:
           python scripts/export_stix.py
           python scripts/validate_stix_bundle.py data/incidents.stix.json
 
+      - name: Pages export trees + integrity verifier, as pages.yml builds them (no deploy)
+        # Audit R30 / main run 46957244862: pages.yml's build is not run on a PR, so a
+        # change that breaks its integrity gate (SHA256SUMS / build_manifest.json vs
+        # stats.json) only showed after the merge. Same commands, same order as
+        # pages.yml (mirror, notices, core split, STIX, TAXII, MISP, manifests, verify
+        # with --require); nothing is uploaded or deployed. Builds under docs/, after
+        # the drift step above, so it cannot pollute it. Keep in step with pages.yml:
+        # tests/test_ci_workflows.py pins the command list.
+        if: ${{ !cancelled() }}
+        run: |
+          mkdir -p docs/data
+          cp data/incidents.min.json docs/data/incidents.min.json
+          python scripts/export_integrity.py notices --out docs
+          python scripts/gen_docs_core_data.py
+          python scripts/check_dead_filters.py
+          python scripts/export_stix.py
+          python scripts/export_taxii.py
+          python scripts/export_misp.py
+          python scripts/gen_data_integrity.py
+          python scripts/verify_data_integrity.py --require docs/data,docs/taxii2,docs/misp
+
       - name: Build pip package (smoke)
         if: ${{ !cancelled() }}
         run: |
