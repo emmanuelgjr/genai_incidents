@@ -7,6 +7,10 @@ ingest expansions, patch bumps for routine refreshes and bug fixes.
 
 ## [Unreleased]
 
+### Fixed - `make clean && make build` was always refused (W1-IDC-F; no data change)
+
+- `Makefile` `clean:` no longer deletes `data/incidents.json`, the committed source of record for stable INC-ids that `merge_and_dedupe.py` has refused to build without since W1-IDC. It still removes the regenerated `data/incidents.min.json` and `INCIDENTS.md` and the untracked `data/legacy_consolidated.json`.
+
 ### Fixed - ingest scripts swallowed a corrupt committed JSON and disabled their own guards (W1-F; no data change)
 
 - `scripts/ingest_aiid_snapshot.py` (`load_existing_aiid_ids`), `scripts/ingest_aiaaic_sheet.py` (new `committed_count`) and `scripts/ingest_oecd_aim.py` (new `load_accumulated`) returned an empty result when `data/incidents.json` / the committed ingest output existed but could not be parsed, silently disabling the never-drop-an-AIID-incident guard (invariant 3), the AIAAIC yield floor, and the accumulate-don't-overwrite union. They now exit with a restore instruction. A missing file still means a first run. Tests: `tests/test_ingest_fail_closed.py`.
