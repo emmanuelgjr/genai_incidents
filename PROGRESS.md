@@ -687,6 +687,19 @@ The gate then re-runs only the Verification blocks plus string checks.
     - A1-F (a)-(c);
     - WS2-T1-F (the lower-bound wording, the plan :139 note);
     - the W1-F dated note.
+- **C1 REPORTED** (`c1-labelmethod`, head 78d4a259; it integrated main 63e43278 itself and fixed the landmark registry).
+  - **Shape:** 5 scalar fields carry one method each; 7 list fields carry a per-value aligned array.
+  - **Rules:** where methods merge, the stronger wins; where the path is ambiguous, the weaker is recorded.
+  - **Counts:** 16,031 rows (the 9 retained GHSA rows carry none). Severity: source-provided 9,480 / rule 2,975 / mapping-table 85 / default 3,466 / override 25. R41 reconciles (4,002 = 3,451 default + 550 source-provided + 1 rule).
+  - **Field delta:** only label_method is added; updated/last_seen unchanged on 0 rows.
+  - **Fire proofs:** removing one assignment gives FATAL with nothing written; the independent derivation shows 0 mismatches.
+  - **Checks:** self_check --with-exports 7/7; full suite on 63e43278: 1 failure (fixed), 2102 passed; the rerun on 78d4a259 is pending.
+  - **Foreman-measured:** incidents.json grows 50,062,076 → 59,165,734 bytes; the min.json copies grow +5 bytes (label_method is not in the slim rows).
+  **Gate `gate-c1` dispatched** on 78d4a259.
+- **D186 USER RULINGS (2026-12-03):**
+  - **RU-C1-SIZE → ship as-is (Recommended).** Keep the readable per-value arrays; accept the 59.2 MB incidents.json (GitHub warns above 50 MB, hard limit 100 MB).
+  - **RU-C1-CURATED → keep source-provided** for the 8 hand-curated seed files (aiaaic_incidents, aiid_incidents, arxiv_incidents, atlas_incidents, avid_owasp_incidents, cve_incidents, research_incidents, threat_reports_incidents). **Condition attached to the option:** DATA_DICTIONARY must disclose that these 8 files were hand-curated at seed time (2026-05-12), possibly with model help. That disclosure is a C1 requirement, applied with any bounce or as a post-gate apply.
+  - **Follow-up for label work:** scripts/benchmark_atlas.py:~473 still generates the 'Curator dependency' line as a size, not a lower bound. Fix it in the script and regenerate with --write-docs (found by fu-docs).
 - **WS2-T2 (the human validation study) stays BLOCKED** on the second annotator (WS5-T2a / RU-20 e4). C4 (the D180 assisted relabel) is its interim route.
 
 ## 🧭 2026-11-30: USER GOAL (part 3): "hard audit the whole repo. apply the carlini loop, verify opportunities for improvement."
