@@ -700,6 +700,14 @@ The gate then re-runs only the Verification blocks plus string checks.
   - **RU-C1-SIZE → ship as-is (Recommended).** Keep the readable per-value arrays; accept the 59.2 MB incidents.json (GitHub warns above 50 MB, hard limit 100 MB).
   - **RU-C1-CURATED → keep source-provided** for the 8 hand-curated seed files (aiaaic_incidents, aiid_incidents, arxiv_incidents, atlas_incidents, avid_owasp_incidents, cve_incidents, research_incidents, threat_reports_incidents). **Condition attached to the option:** DATA_DICTIONARY must disclose that these 8 files were hand-curated at seed time (2026-05-12), possibly with model help. That disclosure is a C1 requirement, applied with any bounce or as a post-gate apply.
   - **Follow-up for label work:** scripts/benchmark_atlas.py:~473 still generates the 'Curator dependency' line as a size, not a lower bound. Fix it in the script and regenerate with --write-docs (found by fu-docs).
+- **FU-DOCS** was committed by the foreman as 18b505da, PR #131, after a string check and 4 corrections. **BOUNCE #1 (gate-fudocs).**
+  **DEFECTS:**
+  - (1) The W2 heading cites `960b64a7`, but that is the board commit; the W2 merge is **495a2549**. **Foreman miss 7(c):** the wrong SHA was in my brief, my third wrong-SHA premise this session. The rule now covers merge SHAs as well as bases: measure with `git log -1 --format='%h %p'`.
+  - (2) The bullet says 'the Pages fix below', but the Pages entry sits above.
+  - (3) The live-doc bullet overstates: release notes and the HF card (`is_notes=True`) are NOT checked for grouped numbers (check_live_docs.py:82). The foreman confirmed this.
+  - (4) The ingest/README drop list omits the description-under-20-characters-after-padding case.
+  **Advisories:** red-reviewer.md:99 inverts the source ('last to survive' should say 'first lost'); '6b' was arguably a deliberate pointer to form (b), so it is re-cited precisely; the CHANGELOG ordering moves W2 below W4; the MASTER note wording is loose but clarified; the CS0008/0034/0040 lower-bound claim was confirmed (their published rows carry OWASP codes from elsewhere).
+  **Passed:** the 04, W1 and MASTER hunks are insertion-only (originals byte-unchanged; markers present); the W2 slim, field-delta, export, self_check and hygiene claims match the code; extra_source_ids is confirmed accepted; the guards pass. Fixes for all four defects and three advisories went back to `fu-docs`.
 - **WS2-T2 (the human validation study) stays BLOCKED** on the second annotator (WS5-T2a / RU-20 e4). C4 (the D180 assisted relabel) is its interim route.
 
 ## 🧭 2026-11-30: USER GOAL (part 3): "hard audit the whole repo. apply the carlini loop, verify opportunities for improvement."
