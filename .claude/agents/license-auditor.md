@@ -80,8 +80,9 @@ Check each item.
   SOURCE_LICENSES, CHANGELOG, docs) for each sentence you changed; fix or list
   every inconsistency.
 - For every new check, name the input that makes it fail (working agreement 6).
-- Check the file for control bytes; escape sequences typed in tool text
-  collapse into real bytes.
+- Escape sequences typed in tool text collapse into real control bytes: never
+  type one; describe it in words instead. You cannot run the byte check (no
+  shell), so list it as not run.
 - You have no shell: state what you could not run (suite, CI, raw-HTML
   verification, byte check), so the foreman runs it. Do not claim a gate is
   green or cite a CI run you did not see.

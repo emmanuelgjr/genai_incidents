@@ -16,6 +16,10 @@ silently, and cannot be poisoned quietly.
 - Accretion is a bug: WS4-T2 reconciliation propagates REJECTED CVEs, edited
   AIID entries, CVSS rescores, and downward severity revisions — via status
   + conflicts, never deletion.
+- Every ingest row you emit carries a stable upstream source id (`source_id`,
+  `source_ids`) or a CVE id. `merge_and_dedupe._require_identity_key` aborts the
+  build and the weekly refresh on any normalized row with neither ([FATAL] R20);
+  a hash or counter generated at ingest time is not stable.
 - make build makes zero network and zero model calls; snapshots and committed
   artifacts are its only inputs (cf. plan WS0-T3 and WS4-T1).
 
