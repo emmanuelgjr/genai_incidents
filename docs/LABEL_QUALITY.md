@@ -88,10 +88,15 @@ is documented in full in the module docstring of `scripts/benchmark_atlas.py`.
   - `merge_owasp` and `legacy_owasp` see no ATLAS id, but they take their
     OWASP codes and attack vector from the published row. Those inputs
     therefore share the same curator dependency.
-  - The generated block's "Curator dependency" line gives its size: how many
-    published rows carry OWASP codes, how many of those come from a curated
-    row that itself carries OWASP codes, and how many of each system's true
-    positives fall on that subset.
+  - The generated block's "Curator dependency" line gives a LOWER BOUND on
+    that dependency, not its size: how many published rows carry OWASP codes,
+    how many of those have a row in `ingest/atlas_incidents.json` that itself
+    carries OWASP codes, and how many of each system's true positives fall on
+    that subset. The count looks only at OWASP codes in that one file, so
+    it leaves out other curated input: for example the curated rows for
+    AML.CS0008, AML.CS0034 and AML.CS0040, which carry no OWASP codes there.
+    The true dependency is at least the generated figure and has not been
+    measured beyond it.
   - Only `merge_text` is free of this caveat. It sees MITRE's case-study text
     with every label field blanked.
 - **A 2-point absolute gate is weak on low baselines.** A metric whose

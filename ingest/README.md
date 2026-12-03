@@ -19,6 +19,8 @@ Each `*.json` file here is a per-source aggregator output — a top-level JSON a
 
    All other fields (taxonomies, severity, etc.) are optional but encouraged.
 
+   **Every row needs a stable upstream identity.** After normalization a row must carry at least one source id (`source_id`, or a `source_ids` / `extra_source_ids` list of strings) or at least one well-formed CVE id (`cve_id`, `cve_ids`). Without one, the INC-id would be keyed to nothing and re-minted on every build, so `merge_and_dedupe.py` stops with a `[FATAL] R20` error naming the ingest file, the row's title and its first reference URL (`_require_identity_key`). This is checked per row as the merger reads each file, so one keyless row from a new or changed ingest script fails `make build` and the weekly refresh; it does not skip the row. The id must be the upstream's own, and must not change between runs (a hash of today's text or a counter is not stable). Rows the normalizer already drops (no `http` reference URL, a title under 5 characters, no year) are never checked.
+
 2. Run `python scripts/merge_and_dedupe.py` — the normalizer will:
    - Coerce to the canonical schema
    - Backfill MITRE ATLAS / NIST AI RMF from OWASP codes if you didn't provide them
