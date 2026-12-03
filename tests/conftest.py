@@ -9,6 +9,15 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / "scripts"))
 
+# R14: in CI an unlisted skip fails the run (inactive unless GENAI_CI_SKIP_ALLOWLIST is
+# set; see scripts/ci_skip_gate.py). Hooks are registered by importing them here.
+from ci_skip_gate import (  # noqa: E402,F401
+    pytest_collectreport,
+    pytest_runtest_logreport,
+    pytest_sessionfinish,
+    pytest_terminal_summary,
+)
+
 
 def pytest_configure(config):
     config.addinivalue_line(

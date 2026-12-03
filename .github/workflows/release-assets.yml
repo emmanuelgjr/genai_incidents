@@ -24,9 +24,14 @@ on:
 permissions:
   contents: write   # gh release upload
 
+concurrency:
+  group: release-assets-${{ github.event.release.tag_name || inputs.tag }}
+  cancel-in-progress: false
+
 jobs:
   assets:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     env:
       TAG: ${{ github.event.release.tag_name || inputs.tag }}
       GH_TOKEN: ${{ github.token }}

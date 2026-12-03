@@ -49,6 +49,10 @@ jobs:
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          # R14: full history + tags. A shallow clone made 5 history-dependent tests
+          # skip silently in this hard gate (run 46264449111: 1734 passed, 6 skipped).
+          fetch-depth: 0
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: "3.12"
@@ -135,7 +139,11 @@ jobs:
         if: steps.changed.outputs.changed == 'true'
         id: tests
         continue-on-error: true
-        run: pytest tests -q
+        env:
+          # R14: any skip not listed in tests/ci_skip_allowlist.json fails this step.
+          GENAI_CI_SKIP_ALLOWLIST: tests/ci_skip_allowlist.json
+          GENAI_CI_SKIP_CONTEXT: refresh
+        run: pytest tests -q -ra
 
       - name: Assemble PR body
         if: steps.changed.outputs.changed == 'true'

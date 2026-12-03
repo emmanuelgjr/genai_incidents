@@ -31,8 +31,34 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  build:
+  # R30 / CI-08: never deploy a commit whose validate run is not green. Pages stays
+  # push-triggered (so its path filter keeps working; a workflow_run trigger cannot
+  # filter paths and would redeploy on every push); this job waits for the
+  # `Validate dataset` run on the SAME SHA and fails the deploy if it is red or does
+  # not finish. Cost: the site trails the push by one validate run (about 20 min,
+  # measured 17-21 min on run 46951776202). The integrity gates further down are
+  # unchanged and still run after this one. a11y is not required here (it is
+  # path-filtered and a red a11y should not block a data deploy).
+  validate-gate:
     runs-on: ubuntu-latest
+    timeout-minutes: 50
+    permissions:
+      contents: read
+      actions: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Wait for the Validate dataset run on this commit to succeed
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SHA: ${{ github.sha }}
+        run: python3 scripts/ci_status.py "$SHA" --required-only --wait 2700 -R "$GITHUB_REPOSITORY"
+
+  build:
+    needs: validate-gate
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
@@ -123,6 +149,7 @@ jobs:
   deploy:
     needs: build
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}

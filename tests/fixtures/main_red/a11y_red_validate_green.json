@@ -1,0 +1,35 @@
+{
+  "workflows": {
+    "Validate dataset": [
+      {
+        "databaseId": 5,
+        "workflowName": "Validate dataset",
+        "conclusion": "success",
+        "status": "completed",
+        "headSha": "cccccccccccccccccccccccccccccccccccccccc",
+        "headBranch": "main",
+        "event": "push",
+        "createdAt": "2026-12-02T11:51:00Z",
+        "url": "https://github.com/o/r/actions/runs/5"
+      }
+    ],
+    "Site accessibility + integrity (WS6-T5)": [
+      {
+        "databaseId": 8,
+        "workflowName": "Site accessibility + integrity (WS6-T5)",
+        "conclusion": "timed_out",
+        "status": "completed",
+        "headSha": "cccccccccccccccccccccccccccccccccccccccc",
+        "headBranch": "main",
+        "event": "push",
+        "createdAt": "2026-12-02T11:55:00Z",
+        "url": "https://github.com/o/r/actions/runs/8"
+      }
+    ]
+  },
+  "open_issues": [],
+  "head_commit": {
+    "sha": "cccccccccccccccccccccccccccccccccccccccc",
+    "committed_at": "2026-12-02T11:50:00Z"
+  }
+}

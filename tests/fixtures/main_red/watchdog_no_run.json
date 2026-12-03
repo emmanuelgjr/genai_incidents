@@ -1,0 +1,22 @@
+{
+  "workflows": {
+    "Validate dataset": [
+      {
+        "databaseId": 2,
+        "workflowName": "Validate dataset",
+        "conclusion": "success",
+        "status": "completed",
+        "headSha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "headBranch": "main",
+        "event": "push",
+        "createdAt": "2026-12-02T08:00:00Z",
+        "url": "https://github.com/o/r/actions/runs/2"
+      }
+    ]
+  },
+  "open_issues": [],
+  "head_commit": {
+    "sha": "cccccccccccccccccccccccccccccccccccccccc",
+    "committed_at": "2026-12-02T10:00:00Z"
+  }
+}
