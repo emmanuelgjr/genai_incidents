@@ -111,3 +111,18 @@ def test_deterministic(tmp_path, monkeypatch):
     before = (out / "manifest.json").read_text(encoding="utf-8")
     m.build(_INCIDENTS)
     assert (out / "manifest.json").read_text(encoding="utf-8") == before
+
+
+def test_disputed_row_attributes_carry_status_tag_and_standing_rows_do_not(tmp_path, monkeypatch):
+    """R44: genai-incidents:status="disputed" on every attribute of a disputed row."""
+    monkeypatch.setattr(m, "OUT", tmp_path)
+    rows = [dict(_INCIDENTS[0], status="disputed"), _INCIDENTS[1]]
+    m.build(rows)
+    attrs = [a for f in tmp_path.glob("*-*-*.json") for a in
+             json.loads(f.read_text(encoding="utf-8"))["Event"]["Attribute"]]
+    want = 'genai-incidents:status="disputed"'
+    disputed = [a for a in attrs if a["comment"].startswith("INC-00001")]
+    other = [a for a in attrs if a["comment"].startswith("INC-00002")]
+    assert len(disputed) >= 3 and other
+    assert all(want in [t["name"] for t in a["Tag"]] for a in disputed)
+    assert not any(t["name"].startswith("genai-incidents:status") for a in other for t in a["Tag"])

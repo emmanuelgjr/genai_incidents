@@ -329,7 +329,10 @@ def test_stix_bundle_carries_x_taxonomy_versions():
     import export_stix
     b = export_stix.build_bundle([])
     ids = [o for o in b["objects"] if o["type"] == "identity"]
-    assert len(ids) == 1 and ids[0]["x_taxonomy_versions"] == tvmod.taxonomy_versions()
+    # R04: STIX 2.1 forbids null, so an unversioned taxonomy (capec) is omitted
+    # from the identity, as the MISP tags already omit it.
+    assert len(ids) == 1 and ids[0]["x_taxonomy_versions"] == {
+        k: v for k, v in tvmod.taxonomy_versions().items() if v is not None}
     assert ids[0]["spec_version"] == "2.1" and ids[0]["identity_class"] == "system"
 
 

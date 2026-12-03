@@ -108,8 +108,9 @@ def check_refresh_budget(text: str) -> list[str]:
     tests = by.get("Unit tests", {})
     if tests.get("timeout-minutes", 0) < TESTS_MEASURED_MIN * 2:
         problems.append("Unit tests step timeout is under 2x its measured duration")
-    if (tests.get("run") or "").strip() != "pytest tests -q":
-        problems.append("the refresh path must run exactly `pytest tests -q` (no -k / --deselect / -m / --ignore / path selectors)")
+    # `-ra` (R14) prints every skip reason; the skip allowlist is enforced by env, not flags.
+    if (tests.get("run") or "").strip() != "pytest tests -q -ra":
+        problems.append("the refresh path must run exactly `pytest tests -q -ra` (no -k / --deselect / -m / --ignore / path selectors)")
     # A1/A2 (D142 gate advisory): the step cap that dominates the job plus the
     # measured remainder must fit inside the job cap, so bumping one step cap
     # later cannot silently invert the budget.

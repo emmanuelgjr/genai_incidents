@@ -138,13 +138,13 @@ _NAMED_SYSTEMS = [
     r"windsurf", r"grok",
 ]
 _CONCRETE_ABSTRACT = (
-    r"responsibly disclos|coordinated disclosure|cves?|in the wild|bug bounty|"
+    r"responsibly disclos|coordinated disclosure|\bcves?\b|in the wild|bug bounty|"
     r"vendors? (?:confirmed|acknowledged|patched|fixed|responded)|"
     r"real-world (?:systems|deployments?|applications?|products?|agents?|attacks?)|"
     r"commercial (?:llm|model|system|product|agent)s?|"
     r"production (?:llm|system|agent|deploy)\w*|deployed (?:llm|system|agent)s?|"
     r"zero-day|0-day|proof[- ]of[- ]concept|end-to-end (?:attack|exploit)|"
-    r"remote code execution|rce"
+    r"remote code execution|\brce\b"
 )
 _EXCLUDE_ABSTRACT = r"^(?:this paper has been )?withdrawn"
 

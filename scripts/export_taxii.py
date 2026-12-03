@@ -35,7 +35,7 @@ import uuid
 from pathlib import Path
 
 from entry_status import stands
-from export_stix import build_bundle, NS, _owasp_llm_source_name
+from export_stix import build_bundle, load_withdrawals, NS, _owasp_llm_source_name
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data"
@@ -59,8 +59,8 @@ def _write(path: Path, obj: dict) -> None:
     )
 
 
-def build(incidents: list[dict]) -> int:
-    bundle = build_bundle(incidents)
+def build(incidents: list[dict], withdrawals: dict | None = None) -> int:
+    bundle = build_bundle(incidents, withdrawals)
     objects = bundle["objects"]
 
     api_root = f"{BASE_URL}/taxii2/api/"
@@ -163,14 +163,27 @@ object once, so an ordinary re-import picks the label up.
 
 From v2.13.0 an object's `modified` is derived, not fixed: an incident SDO (and
 its relationships) carries the entry's `updated` date with the exporter version
-in the millisecond field, e.g. `2026-01-04T00:00:00.001Z`. `updated` moves
-when the entry's content fields change (not when `tier`, `quality_tier`, `corpus`,
-`content_license` or `source_freshness` change: those reach `modified` only through
-an exporter-version bump), so an entry with no content change keeps a
+in the millisecond field, e.g. `2026-01-04T00:00:00.002Z`. `updated` moves
+when the entry's content fields change (`tier`, `quality_tier`, `corpus` and
+`content_license` are content fields and move `updated`, and so `modified`; only
+a change to `source_freshness` alone does not, and surfaces only via an
+exporter-version bump), so an entry with no content change keeps a
 byte-identical object and one with a content change gets a later `modified`; a change to the
 exporter itself moves every object by one millisecond. `manifest.json`'s
 `version` is that `modified`, so a client can detect changed objects from the
 manifest alone. Rule and bump policy: `docs/VERSIONING.md`.
+
+## Withdrawn objects (`revoked`)
+
+An object a previous release published and a later release stopped publishing is
+re-published with the **same `id`**, `revoked: true`, the original `created`, a
+later `modified`, and `x_withdrawn_in` / `x_withdrawn_reason`, and it stays in
+`manifest.json`. v2.14.0 dropped 12 incident SDOs (the `unverified` rows, D130),
+1,967 relationships and 4 attack-patterns without such a marker; they are
+tombstoned here from the first release after v2.14.0 (the ledger is `data/feed_withdrawals.json`, derived
+by `scripts/feed_withdrawals.py`; see `CORRECTIONS.md`). A consumer should treat
+a `revoked: true` object as withdrawn. `disputed` rows are not withdrawn: they
+carry `x_status: "disputed"`.
 
 ## Integrity
 
@@ -209,7 +222,7 @@ def main() -> None:
     # primary source) entries stay in data/incidents.json so their IDs
     # resolve, but are not published into downstream feeds.
     incidents = [e for e in incidents if stands(e)]
-    n = build(incidents)
+    n = build(incidents, load_withdrawals())
     print(f"[taxii] wrote static TAXII-compatible discovery document ({n} objects, 1 collection) "
           f"-> docs/taxii2/  [collection {COLLECTION_ID}]")
 
