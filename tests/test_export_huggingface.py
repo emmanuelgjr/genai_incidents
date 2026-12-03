@@ -19,7 +19,7 @@ def test_build_emits_jsonl_and_card(tmp_path):
     card = (tmp_path / "README.md").read_text(encoding="utf-8")
     assert card.startswith("---")
     assert "license: cc-by-4.0" in card
-    assert "configs:" in card and "incidents.jsonl" in card
+    assert "configs:" in card and "data_files: incidents.parquet" in card
 
 
 def test_card_defines_source_freshness_because_the_jsonl_ships_it(tmp_path):

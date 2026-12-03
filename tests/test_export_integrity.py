@@ -265,7 +265,7 @@ def test_huggingface_build_ships_manifest_and_sums(tmp_path):
     m = json.loads((tmp_path / ei.MANIFEST_NAME).read_text(encoding="utf-8"))
     assert ei.validate_manifest(m) == [] and m["incident_count"] == n == STATS["incident_count"]
     listed = ei.parse_sums((tmp_path / "SHA256SUMS").read_text(encoding="utf-8"))
-    assert set(listed) == {"incidents.jsonl", "README.md", "build_manifest.json",
+    assert set(listed) == {"incidents.jsonl", "incidents.parquet", "README.md", "build_manifest.json",
                            "NOTICE-DATA", "LICENSE-DATA", "LICENSES/Apache-2.0.txt"}  # D172
 
 
@@ -367,3 +367,103 @@ def test_taxii_manifest_version_is_the_objects_modified(tmp_path, monkeypatch):
         assert rec["version"] == objs[rec["id"]]["modified"]
         assert rec["date_added"] == objs[rec["id"]]["created"]
         assert rec["version"] >= rec["date_added"]
+
+
+# --- FU-CODE PGFIX-F1: a withdrawn relationship / attack-pattern may not be live again ------------
+# The old check (`ledger ids - live ids`) mirrored the exporter's skip-if-live rule; gate-pgfix2
+# stripped `revoked` from all 1,971 real tombstones and it returned 0 errors. These tests derive the
+# expectation from the corpus rows only (the `held` dict), never from export_stix.
+
+_INC1, _INC2 = "x-genai-incident--11111111-1111-5111-8111-111111111111", "x-genai-incident--22222222-2222-5222-8222-222222222222"
+_AP_OK, _AP_GONE = "attack-pattern--aaaaaaaa-aaaa-5aaa-8aaa-aaaaaaaaaaaa", "attack-pattern--bbbbbbbb-bbbb-5bbb-8bbb-bbbbbbbbbbbb"
+_VULN = "vulnerability--cccccccc-cccc-5ccc-8ccc-cccccccccccc"
+_HELD = {"INC-00001": ({"AML.T0050"}, {"CVE-2026-0001"})}  # INC-00002 is not standing / holds nothing
+
+
+def _live(**drop):
+    objs = [
+        {"type": "x-genai-incident", "id": _INC1, "x_incident_id": "INC-00001"},
+        {"type": "x-genai-incident", "id": _INC2, "x_incident_id": "INC-00002"},
+        {"type": "attack-pattern", "id": _AP_OK, "external_references": [{"source_name": "mitre-atlas", "external_id": "AML.T0050"}]},
+        {"type": "vulnerability", "id": _VULN, "name": "CVE-2026-0001"},
+        {"type": "relationship", "id": "relationship--1", "relationship_type": "uses", "source_ref": _INC1, "target_ref": _AP_OK},
+        {"type": "relationship", "id": "relationship--2", "relationship_type": "exploits", "source_ref": _INC1, "target_ref": _VULN},
+    ]
+    return [o for o in objs if o["id"] not in drop]
+
+
+def _map(live, held=_HELD):
+    return ei._mapping_errors("L", live, held, set().union(*(t for t, _ in held.values())))
+
+
+def test_pgfix_f1_consistent_mappings_pass():
+    assert _map(_live()) == []
+
+
+def test_pgfix_f1_fires_on_relationship_from_a_non_standing_incident():
+    live = _live()
+    live.append({"type": "relationship", "id": "relationship--3", "relationship_type": "uses",
+                 "source_ref": _INC2, "target_ref": _AP_OK})
+    errs = _map(live)
+    assert len(errs) == 1 and "relationship--3" in errs[0] and "not a live SDO of a standing incident" in errs[0]
+
+
+def test_pgfix_f1_fires_on_source_that_is_revoked_or_absent():
+    live = [o for o in _live() if o["id"] != _INC1]          # the incident SDO is revoked/absent
+    errs = _map(live)
+    assert errs and "relationship--1" in errs[0]
+
+
+def test_pgfix_f1_fires_on_technique_the_standing_row_no_longer_holds():
+    held = {"INC-00001": ({"AML.T0099"}, {"CVE-2026-0001"})}  # ATLAS mapping changed
+    errs = _map(_live(), held)
+    assert any("does not hold technique 'AML.T0050'" in e for e in errs)
+
+
+def test_pgfix_f1_fires_on_cve_the_standing_row_no_longer_holds():
+    held = {"INC-00001": ({"AML.T0050"}, set())}              # CVE rejected / removed
+    errs = _map(_live(), held)
+    assert any("does not hold CVE 'CVE-2026-0001'" in e for e in errs)
+
+
+def test_pgfix_f1_fires_on_live_attack_pattern_nobody_carries():
+    live = _live()
+    live.append({"type": "attack-pattern", "id": _AP_GONE,
+                 "external_references": [{"source_name": "mitre-atlas", "external_id": "AML.T0024.001"}]})
+    errs = _map(live)
+    assert len(errs) == 1 and "AML.T0024.001" in errs[0] and "attack-pattern" in errs[0]
+
+
+def test_pgfix_f1_dangling_target_and_unknown_type_fire():
+    live = _live(**{_AP_OK: 1})
+    assert any("relationship--1" in e for e in _map(live))
+    live = _live()
+    live[4]["relationship_type"] = "mitigates"
+    assert any("unknown relationship_type" in e for e in _map(live))
+
+
+def test_pgfix_f1_stripped_revoked_flag_is_caught_end_to_end_through_sdo_errors():
+    """The gate-pgfix2 attack on a real exporter output: build, tombstone via the ledger, then strip
+    `revoked`. The ledger-vs-live check alone cannot see it; the mapping check must."""
+    rows = copy.deepcopy(ROWS)
+    clean = stix.build_bundle(rows)["objects"]
+    rel = next(o for o in clean if o["type"] == "relationship" and o["relationship_type"] == "uses")
+    # withdraw it: the corpus row no longer holds the technique (a changed mapping)
+    for r in rows:
+        r["mitre_atlas"] = [t for t in (r.get("mitre_atlas") or []) if t != "AML.T0050"]
+    ledger_entry = {k: v for k, v in rel.items() if k not in ("spec_version", "revoked")}
+    obj = stix.build_bundle(rows, {"withdrawals": [{"version": "9.9.9", "date": "2026-12-01", "reason": "r",
+                                                     "objects": [ledger_entry]}]})["objects"]
+    tomb = next(o for o in obj if o["id"] == rel["id"])
+    assert tomb.get("revoked") is True
+    ids = {r["id"] for r in rows}
+    held = {r["id"]: (set(r.get("mitre_atlas") or []), set(r.get("cve_ids") or [])) for r in rows}
+    cves = set().union(*(c for _, c in held.values()))
+    ledger = [ledger_entry]
+    args = dict(ids=ids, cves=cves, n=len(ids), ledger=ledger, holdings=(held, set().union(*(t for t, _ in held.values()))))
+    assert ei._sdo_errors("B", obj, **args) == []                       # honest tombstone passes
+    tomb.pop("revoked")                                                 # the attack
+    errs = ei._sdo_errors("B", obj, **args)
+    assert any("re-derive" in e for e in errs), errs
+    # ... and the old ledger-only logic would not have fired:
+    assert ei._sdo_errors("B", obj, ids, cves, len(ids), ledger) == []

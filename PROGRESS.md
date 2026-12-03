@@ -672,6 +672,118 @@ The gate then re-runs only the Verification blocks plus string checks.
   - Specialist's full suite on d23a51c5: 2084 passed, 6 skipped (Windows).
   - **Foreman process miss:** I told `w1-idc2` to integrate main, then integrated it myself while it was still working, so two merges raced in one worktree. The result is my d23a51c5, with no MERGE_HEAD and a clean tree. **Rule: when I take back a step I delegated, I tell the agent to stand down first.**
 - **✅ W1-IDC DONE (2026-12-03), merge 06f991fd** (second parent d23a51c5). The gate-idc HOLD condition is met. Measured by the foreman on PR run 47160965344 (head d23a51c5): conclusion success; validate 3.12/3.13, package-compat 3.10/3.11 and required-gate all success; both legs `ok: 2 skip(s), every one on the allowlist`, 2088 passed; the `[id-contract] ok: 16946 ids across 16 tags, 16040 live, 1065 tombstoned, high-water 17589, baseline HEAD^1` line appears 3× per leg; field-delta `added=0 removed=0 fields_changed={} errors=0`; Pages-integrity clean. **→ PASS.** The merge deletes nothing. id_contract on main is ok. **R06, R20, V1-N01, J1 and R17 are closed.** Open user ruling: **RU-W1-ACKS**. data/id_merge_acks.json and data/input_shrink_acks.json are hand-maintained ack ledgers under data/, against the 'never hand-edit data/*.json' rule; ratify the exception, or move them out of data/. **Unblocked:** C1 can now integrate (the cross-wave rule R06 → data-changing waves is satisfied).
+- **Main CI on the W1-IDC merge (1daa6812): green** (Validate 47166678367, CodeQL 47166675358, Main red alert 47169573556 and 47170981830). Pages and a11y did not run because their path filters don't match these changes; that is by design.
+- **C1 progress:** `c1-labelmethod` pushed bc5945e1 and integrated main itself as 63e43278. Interim figures: field delta 0 outside label_method across 16,040 rows; updated/last_seen unchanged; self_check --with-exports 7/7. Draft PR #130 is open for CI; the full report is pending.
+- **DISPATCHED (2026-12-03), follow-up bundles in parallel. Neither touches merge_and_dedupe.py or schema/, so neither conflicts with C1:**
+  - **FU-CODE** (pipeline-engineer `fu-code`; branch ws4/followups-code-2026-12-03; worktree C:/repos/gi-wt-fcode):
+    - PGFIX-F1: live ledger relationships and attack-patterns must re-derive from the corpus;
+    - W1-F: ingest_aiid_snapshot.py:155 swallows a corrupt corpus, plus a sweep for the same pattern;
+    - W1-IDC-F: `make clean` deletes committed incidents.json;
+    - W2-F: the check_live_docs docstring, wrapped phrases and the CARD span.
+  - **FU-DOCS** (governance-scribe `fu-docs`; branch ws5/followups-docs-2026-12-03; worktree C:/repos/gi-wt-fdocs; the foreman commits):
+    - the W2 CHANGELOG entry (warden finding #2);
+    - the 04-ci-workflows §6.1 CodeQL supersede note;
+    - the ingest stable-id requirement;
+    - A1-F (a)-(c);
+    - WS2-T1-F (the lower-bound wording, the plan :139 note);
+    - the W1-F dated note.
+- **C1 REPORTED** (`c1-labelmethod`, head 78d4a259; it integrated main 63e43278 itself and fixed the landmark registry).
+  - **Shape:** 5 scalar fields carry one method each; 7 list fields carry a per-value aligned array.
+  - **Rules:** where methods merge, the stronger wins; where the path is ambiguous, the weaker is recorded.
+  - **Counts:** 16,031 rows (the 9 retained GHSA rows carry none). Severity: source-provided 9,480 / rule 2,975 / mapping-table 85 / default 3,466 / override 25. R41 reconciles (4,002 = 3,451 default + 550 source-provided + 1 rule).
+  - **Field delta:** only label_method is added; updated/last_seen unchanged on 0 rows.
+  - **Fire proofs:** removing one assignment gives FATAL with nothing written; the independent derivation shows 0 mismatches.
+  - **Checks:** self_check --with-exports 7/7; full suite on 63e43278: 1 failure (fixed), 2102 passed; the rerun on 78d4a259 is pending.
+  - **Foreman-measured:** incidents.json grows 50,062,076 → 59,165,734 bytes; the min.json copies grow +5 bytes (label_method is not in the slim rows).
+  **Gate `gate-c1` dispatched** on 78d4a259.
+- **D186 USER RULINGS (2026-12-03):**
+  - **RU-C1-SIZE → ship as-is (Recommended).** Keep the readable per-value arrays; accept the 59.2 MB incidents.json (GitHub warns above 50 MB, hard limit 100 MB).
+  - **RU-C1-CURATED → keep source-provided** for the 8 hand-curated seed files (aiaaic_incidents, aiid_incidents, arxiv_incidents, atlas_incidents, avid_owasp_incidents, cve_incidents, research_incidents, threat_reports_incidents). **Condition attached to the option:** DATA_DICTIONARY must disclose that these 8 files were hand-curated at seed time (2026-05-12), possibly with model help. That disclosure is a C1 requirement, applied with any bounce or as a post-gate apply.
+  - **Follow-up for label work:** scripts/benchmark_atlas.py:~473 still generates the 'Curator dependency' line as a size, not a lower bound. Fix it in the script and regenerate with --write-docs (found by fu-docs).
+- **FU-DOCS** was committed by the foreman as 18b505da, PR #131, after a string check and 4 corrections. **BOUNCE #1 (gate-fudocs).**
+  **DEFECTS:**
+  - (1) The W2 heading cites `960b64a7`, but that is the board commit; the W2 merge is **495a2549**. **Foreman miss 7(c):** the wrong SHA was in my brief, my third wrong-SHA premise this session. The rule now covers merge SHAs as well as bases: measure with `git log -1 --format='%h %p'`.
+  - (2) The bullet says 'the Pages fix below', but the Pages entry sits above.
+  - (3) The live-doc bullet overstates: release notes and the HF card (`is_notes=True`) are NOT checked for grouped numbers (check_live_docs.py:82). The foreman confirmed this.
+  - (4) The ingest/README drop list omits the description-under-20-characters-after-padding case.
+  **Advisories:** red-reviewer.md:99 inverts the source ('last to survive' should say 'first lost'); '6b' was arguably a deliberate pointer to form (b), so it is re-cited precisely; the CHANGELOG ordering moves W2 below W4; the MASTER note wording is loose but clarified; the CS0008/0034/0040 lower-bound claim was confirmed (their published rows carry OWASP codes from elsewhere).
+  **Passed:** the 04, W1 and MASTER hunks are insertion-only (originals byte-unchanged; markers present); the W2 slim, field-delta, export, self_check and hygiene claims match the code; extra_source_ids is confirmed accepted; the guards pass. Fixes for all four defects and three advisories went back to `fu-docs`.
+- **C1 BOUNCE #1 (gate-c1 on 78d4a259), one prose defect.**
+  **D1:** CHANGELOG:12, the HF card (export_huggingface.py:121) and DATA_DICTIONARY:21 say Medium+default 'is the pipeline's fallback, not a rating'. The branch's own ambiguity rule records AIAAIC and AIRI Medium as default. Gate-measured Medium+default rows: 1,320 with AIAAIC members, 340 with AIRI Medium, and 7 where a member's own Low was raised to a defaulted Medium by the take-higher rule (INC-04528, INC-05180, INC-03148). The claim is wrong for up to ~1,660 rows.
+  **Advisories:**
+  - A1: the independent-derivation test is truly independent but narrow (7 properties). Follow-up C1-F1: extend it to AIAAIC owasp, OECD corpus, AIRI, GHSA, the ATLAS vector and the curated files.
+  - **A2, evidence bearing on D186:** of the 134 rows in cve_incidents.json, 116 match NVD; 61 of those differ in CVSS score and 31 in severity (e.g. CVE-2024-31462 is curated High 7.5 where NVD says Medium 6.3). Max-severity makes the curated value win, and it is labelled source-provided.
+  - A3: the NVD CVSS-band-derived severity is labelled source-provided but is not in the §4 ambiguity table.
+  - A4: no hard size limit in the tooling; 100 MB is a few features away.
+  - A5: empty field-delta-declarations after merge (foreman).
+  - A6, follow-up C1-F2: max-severity lets a defaulted Medium outrank a source's Low.
+  **Passed (the gate's own route):**
+  - Determinism: the double rebuild is byte-identical to the committed blob 9ef110ed.
+  - Per-entity delta vs 1daa6812: only label_method changed; 9 retained rows lack it.
+  - Counts independently match: severity 3,466/9,480/2,975/85/25; owasp_llm default 7,878; 0 assisted.
+  - GHSA/NVD raw join is consistent; 10 random rows were hand-checked.
+  - All 211 override values trace to curation keys, so merge cannot invent `override`.
+  - The validator fires on 4 corruptions and runs in CI (validate.yml:148).
+  - HF null for retained rows is OK; 86 targeted tests passed.
+  **Redispatched to `c1-labelmethod`:** D1 (qualify the three sentences; re-measure the figures), the **D186 disclosure** for the 8 curated files including the A2 fact, and A3.
+- **C1 bounce-1 fixes:** faf02856 (D1 qualified in 3 surfaces, the D186 'Hand-curated seed files' disclosure, the A3 band row), then 9de86a0a (the CVE/NVD figure restated). **Figure dispute, resolved by a different route.** The specialist's and gate's 116/61/31 counted only `nvd`-tagged records. The foreman's key match gave 126/68/38. The final text says 126 (116 NVD-created + 10 GHSA-created) / 68 CVSS / 35 severity, with Moderate read as Medium. The foreman reproduced all of these figures. **Foreman process miss (7(b) and agreement 3 corollary):** I sent a reconcile request, then a stand-down, and they crossed. The specialist pushed 9de86a0a after the re-gate had started on faf02856. The gate was redirected to 9de86a0a, and since the extra commit is 2 doc files the faf02856 measurements carry over. **Rule: never send a specialist a change request after its re-gate has been dispatched; route through the gate instead.**
+- **✅ FU-DOCS DONE (2026-12-03), merge of 5d60c315.** **gate-fudocs:** BOUNCE #1, then PASS on 5d60c315 with 0 defects.
+  - **Re-gate evidence:** the W2 section was compared sentence by sentence at both SHAs; only the intended fixes changed, and the rest of the CHANGELOG is identical.
+  - **D1:** 495a2549 is the two-parent W2 merge.
+  - **D3:** matches check_live_docs.py:82 and check_card. The foreman's brief was wrong about the card, and the scribe followed the code.
+  - **D4:** four drop points, at :980, :991, :998 and :1012.
+  - **Guards:** rc 0.
+  - **PR #131 CI** 47183597883 on 5d60c315: validate 3.12/3.13, package-compat and required-gate all success; `ok: 2 skip(s)`; 2088 passed; field-delta 0; Pages-integrity clean.
+  - **Advisories (FU-DOCS-F):** red-reviewer.md:105 is 117 characters long; optionally note in the CHANGELOG the existing CARD totals check (check_stats_drift:224-234).
+  - **Closes:** warden finding #2 (the W2 CHANGELOG entry), A1-F (a)-(c), WS2-T1-F (lower bound, plan :139), the W1-F dated note, and the 04 §6.1 CodeQL note.
+- **FU-CODE** reported at 38845463; the foreman integrated main as 412c9086 (no conflicts), PR #132. **BOUNCE #1 (gate-fucode).**
+  - **D1:** the aiaaic (~:686) and oecd (~:399) fail-closed messages print `git checkout -- <basename>` for files in ingest/, so the pathspec matches nothing from the repo root.
+  - **Passed (the gate's own route):**
+    - Item 1 re-derives the mapping set independently, from incidents.json through the live SDOs, not export_stix's _sid; the shared piece is entry_status.stands.
+    - The gate's own tamperings (a fabricated relationship, a retargeted technique, a retargeted CVE, un-revoke) all fail on the new code and pass silently on the old.
+    - The real 67,539-object build has 0 false positives (export_stix emits only uses→technique and exploits→CVE).
+    - W1-F is behavioural: the OLD AIAAIC run() overwrote a corrupt committed file with rc 0; the new one refuses.
+    - **A real `make clean && make build` was run in WSL GNU make:** it built 16040/16040, with tracked blobs unchanged. The old Makefile fails with the id-contract FATAL.
+    - W2-F adds no new live-surface findings; data diff empty; 0 C0/CR bytes; 71 targeted tests pass.
+  - **Advisories:** A1 (shared stands()) named; A2 completeness (FU-CODE-F1); A3 the collapse crosses paragraph breaks and fails safe (routed now); A4 the W1-IDC CHANGELOG entry contradicts the new clean (routed now; merge_and_dedupe.py:2051 comment → FU-CODE-F2 after C1); A5 the oecd probe-state swallow disables a gate (FU-CODE-F3); A6 the verifier header wording (FU-CODE-F4).
+  - Redispatched to `fu-code` with D1, A3 and A4.
+- **Main CI on the FU-DOCS merge (66c2fd10): green.** Validate 47188022251, Pages 47188022198, a11y 47188022363, CodeQL 47188020348 and Main red alert all passed.
+- **✅ FU-CODE DONE (2026-12-03), merge 83ab86e6** (second parent a53cda94). **gate-fucode:** BOUNCE #1 (restore-hint paths), then PASS on a53cda94 with 0 defects.
+  - **Re-gate evidence:** the gate ran each printed `git checkout -- ingest/...` command in scratch; rc 0 and the bytes were restored. The new tests fail on the 412c9086 scripts. The paragraph-break probe is now negative while line wraps still match. CHANGELOG:49 is consistent with the Makefile.
+  - **Specialist ran its fire proof in the real worktree** (a process advisory). The gate verified both files byte-equal HEAD. **Rule:** fire proofs use scratch clones only.
+  - **PR #132 CI** 47190142480 on a53cda94: validate 3.12/3.13, package-compat and required-gate all success; `ok: 2 skip(s)`; 2109 passed; field-delta 0; Pages-integrity clean. The merge deletes nothing.
+  - **Closes:**
+    - PGFIX-F1: live relationships and attack-patterns must re-derive from incidents.json.
+    - W1-F: aiid, aiaaic and oecd fail closed on a corrupt committed file; the old AIAAIC code overwrote one with rc 0.
+    - W1-IDC-F: `make clean && make build` works again, verified with real GNU make in WSL.
+    - W2-F (a)-(c), plus the paragraph-break fix.
+  - **Open follow-ups:** FU-CODE-F1 (completeness of held mappings), F2 (merge_and_dedupe.py:2051 comment, after C1), F3 (the oecd probe-state swallow disables a gate), F4 (verifier header wording), F5 (CRLF raw-text paragraph split).
+- **⛔ C1 CI RED on 9de86a0a (run 47184715102), which counts as bounce #2 and was ESCALATED TO THE USER.** test_hf_load_dataset fails on both legs: `3136 loaded rows differ from their JSONL line`. Foreman-measured cause: `datasets` loads label_method as a struct with all 12 keys, while 15,993 rows carry only some keys. Local gates could not see it because `datasets` is not installed.
+- **D187 USER RULING (2026-12-03): pad in the HF export only (Recommended).** export_huggingface writes all 12 label_method keys per row, with null where the field is empty. data/incidents.json stays sparse; its size and validator rule are unchanged. Routed to `c1-labelmethod`, with a requirement to run the HF test in a scratch venv with `datasets` installed, failing before the fix and passing after.
+- **Main CI on the FU-CODE merge (6eb2ea65): green.** Validate 47207696786, Pages 47207697066, a11y 47207697284, CodeQL 47207694402, Main red alert ×2.
+- **⚠ D187 WAS BASED ON A FOREMAN MISDIAGNOSIS (7(c)).** I told the user the C1 HF failure came from partial label_method keys. I had measured that the keys were partial, but not WHERE the loaded rows differ. `c1-labelmethod` refused to implement D187 and measured the real cause:
+  - all 3,136 mismatches are in `date` (JSONL rows 9627-12762, all full YYYY-MM-DD);
+  - `datasets`' JSON builder reads ~10 MB chunks with no schema and infers `timestamp[s]` for an all-full-date chunk, which the cast back renders as 'YYYY-MM-DD 00:00:00';
+  - label_method is ALREADY padded to 12 keys by `_unify`; 15,955 rows carry null keys;
+  - the bug is latent and predates C1: main's build of 45,953,200 bytes gives 0 differing rows, C1's of 52,426,337 bytes gives 3,136.
+  **The foreman verified independently:** in the HF JSONL every row has exactly 12 label_method keys; a raw `load_dataset` without features fails with `Couldn't cast array of type timestamp[s] to null`.
+  The 9 retained rows ARE in HF, with label_method null. **D187 is void.**
+- **D188 USER RULING (2026-12-03): fix the date bug first (Recommended).** It is a separate gated task, HF-DATE, that makes the HF export immune to timestamp inference regardless of chunk boundaries. C1 then merges unchanged, with label_method in HF. **Dispatched:** distribution-engineer `hf-date`; branch ws6/hf-date-inference-2026-12-03; worktree C:/repos/gi-wt-hfdate; base 6eb2ea65. C1's failing build is the fire-proof fixture. C1 stays frozen at 9de86a0a.
+  **Lesson:** before putting a cause to the user, measure the failing assertion's actual diff, not a plausible mechanism. The specialist's refusal to apply a ruling built on a wrong premise was the right behaviour, and it is worth recording.
+- **HF-DATE** (`hf-date`, 16d191d1, PR #133): the HF export also writes `incidents.parquet` with an explicit Arrow schema, and the card config reads it. incidents.jsonl is byte-identical; `pyarrow>=15,<27` is added to requirements. The card's broken raw-JSONL recipe was replaced. **BOUNCE #1 (gate-hfdate):**
+  - **D1 (prose):** the card's 'The file itself holds plain strings' is now false for the configured Parquet, where 6 date fields are date32.
+  - **Passed (the gate's own route, datasets 5.2.0 / pyarrow 26.0.1):**
+    - Its own per-field fire via the card config: old/main 0, old/C1 3,136 (all `date`), new/main 0, new/C1 0.
+    - The old card recipe on C1 data also gives 3,136.
+    - Parquet↔JSONL with pyarrow only, every row and field typed: 0 mismatches on main and on C1.
+    - The regression test fails on the old code (6,279 of 12,000).
+    - JSONL byte-identical old vs new; two builds byte-identical; `sha256sum -c` 7/7; no data diff; 0 C0/CR bytes.
+  - **Advisories:** A1 the control test's bare except; A2 a new importorskip; A3 no card↔parquet feature-equality test (the gate measured them equal) — these three are routed now. A4 created_by is pyarrow-version-specific (nothing compares across environments today). A5 the pyarrow<27 cap will clash with datasets 6. A6 the Hub viewer and LFS behaviour are unproven until the first publish. A7 self_check 7/7 was not re-derived in a fresh clone (CI covers it).
+- **✅ HF-DATE DONE (2026-12-03), merge of e3f7be22. gate-hfdate:** BOUNCE #1 (card Dates prose), then PASS on e3f7be22 with 0 defects.
+  - **Re-gate evidence (gate's own route):** the set of all-full-ISO-date paths equals the set of Parquet date32 paths, on both main and C1 data, including nested fields and kev_date_added. The narrowed control test fails on a malformed JSON line, a missing file and an unrelated cast error; it accepts any exception whose cause chain mentions 'timestamp', not only DatasetGenerationError. The schema-equality test fails on three of the gate's own perturbations. 133 passed on both datasets.
+  - **PR #133 CI** 47221033154: validate 3.12/3.13, package-compat and required-gate all success; `ok: 2 skip(s)`; 2114 passed; field-delta 0; Pages-integrity clean.
+  - **Follow-ups (HF-DATE-F):** the pyarrow<27 cap will clash with datasets 6; Parquet bytes vary with the pyarrow version (created_by); **the Hub viewer and Parquet config are unproven until the next HF publish** (check at the next release); the card's Dates examples could list the nested fields (optional).
+  - **Unblocks C1:** the foreman integrates main into C1 and re-runs CI.
 - **WS2-T2 (the human validation study) stays BLOCKED** on the second annotator (WS5-T2a / RU-20 e4). C4 (the D180 assisted relabel) is its interim route.
 
 ## 🧭 2026-11-30: USER GOAL (part 3): "hard audit the whole repo. apply the carlini loop, verify opportunities for improvement."

@@ -19,8 +19,12 @@ Three finding kinds, outside any ``<!-- stats:KEY -->`` marker span:
   bare    a 5+-digit number WITHOUT separators followed by incidents/rows/entries/records
           (``16123 incidents``; ``NUMBER_LITERAL_RE`` cannot see it)
   phrase  release-tense prose: "next release", "upcoming release", "will ship in", "will land in", "not yet in a PyPI release", "DRAFT", "+main"
-          (the latest release notes are checked for the first three only: they legitimately
-          discuss version labels)
+          (the latest release notes are checked for all of these EXCEPT "+main": they legitimately
+          discuss version labels). Matching runs on whitespace-collapsed text (a phrase split by a
+          line wrap, indentation or a blockquote ``>`` is still found) and on the text INCLUDING
+          stats-marker spans: a span's value is a generated number, never legitimate prose, so a
+          tense phrase typed between the markers must not hide there. Only number kinds
+          (group/bare) ignore marker spans.
 
 Existing occurrences are pinned in ``tests/baselines/live_docs_baseline.json`` as
 {file: {kind:token: count}}. The check fails when any (file, kind, token) count RISES or appears
@@ -84,9 +88,21 @@ def findings_for_text(text: str, is_notes: bool = False) -> Counter:
                 c[f"group:{m.group(0)}"] += 1
         for m in BARE_RE.finditer(line):
             c[f"bare:{m.group(1)}"] += 1
-        for m in phrase_re.finditer(line):
-            c[f"phrase:{m.group(0) if m.group(0) == 'DRAFT' else m.group(0).lower()}"] += 1
+    for m in phrase_re.finditer(_collapse(text)):
+        c[f"phrase:{m.group(0) if m.group(0) == 'DRAFT' else m.group(0).lower()}"] += 1
     return c
+
+
+NL_SENTINEL = chr(10)
+
+
+def _collapse(text: str) -> str:
+    """Whitespace-collapsed text for phrase matching: drop leading blockquote markers, then fold
+    every whitespace run (including single line breaks) to one space, so a wrapped phrase still
+    matches. A blank line is a paragraph boundary and is kept as a newline: a phrase never spans it."""
+    text = re.sub(r"^[ \t]*(?:>[ \t]*)+", "", text, flags=re.M)
+    paras = re.split(r"\n[ \t]*\n\s*", text)
+    return NL_SENTINEL.join(re.sub(r"\s+", " ", p) for p in paras)
 
 
 def check_card(card: str) -> list[str]:
