@@ -1,4 +1,10 @@
 {
   "schema": 1,
-  "declarations": []
+  "declarations": [
+    {
+      "field": "label_method",
+      "count": 16031,
+      "reason": "C1 (plan Track C1, WS3): new per-label provenance field added to every row except the 9 source_status=retained rows carried verbatim from a pre-C1 build; no other field changes. Delta: docs/audits/repo-audit-2026-12/C1-label-method-delta-2026-12-03.md. Delete this declaration once the branch has merged."
+    }
+  ]
 }

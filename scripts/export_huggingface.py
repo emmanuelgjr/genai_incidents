@@ -115,6 +115,12 @@ Key fields per record (full reference in the data dictionary):
   says nothing about vetting level. Cite the landmark count, not the corpus total,
   when you mean "headline incidents"
 - `corpus` — `security` or `ai-harm`
+- `label_method` — how each label was assigned: `source-provided`, `rule`, `mapping-table`,
+  `default`, `override` (or `assisted`, reserved). One method per scalar label and one per value
+  of each list label, aligned with that list (`label_method.owasp_llm[i]` is about `owasp_llm[i]`).
+  A `severity` of `Medium` whose method is `default` is the pipeline's fallback, not a rating.
+  A key is null when its label is empty, and the whole field is null on the few rows retained
+  from a build that predates it
 - `source_freshness` — null unless the row's upstream source has stopped refreshing (see below)
 - `status` — null on a row that stands as published (absent from the full JSON).
   {disputed} of the rows above carry `status: disputed`: every CVE record they rest on is

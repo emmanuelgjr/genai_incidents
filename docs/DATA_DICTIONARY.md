@@ -18,6 +18,7 @@ Every incident in [`data/incidents.json`](../data/incidents.json) follows
 | `status_reason` | object | Present exactly when `status` is: `{code: "cve-rejected" | "cve-disputed" | "no-confirmed-source", as_of: YYYY-MM-DD}`, where `as_of` is the date the verdict was **last re-checked** (user ruling D62): for `cve-rejected` the earliest `checked` date among the entry's rejected CVEs, for `cve-disputed` the earliest `checked` date among its disputed CVEs, for `no-confirmed-source` (D130) the date the sourcing effort concluded, copied from the curation override. Because it means "last re-checked", it moves when an unchanged verdict is re-confirmed by the weekly sweep; it is deliberately not a content field, so that move does not bump `updated`. `code` is a controlled, additive vocabulary — today `cve-rejected` (with `status: retracted`), `cve-disputed` (with `status: disputed`) and `no-confirmed-source` (with `status: unverified`); a new code lands together with its schema enum value, this row and a `scripts/validate.py` rule. Treat an unrecognised code as opaque. Carried on `data/incidents.json` only; the slim `incidents.min.json` (and its mirrors) carries `status` and `rejected_cve_ids` on affected rows but not `status_reason`. The file envelope of both `data/incidents.json` and `incidents.min.json` carries `retracted_count` and `unverified_count` (always present, 0 included; user ruling D135); `incident_count + retracted_count + unverified_count` equals the number of entries in the file (enforced by `scripts/validate.py`, which also requires the key). `data/stats.json` and `build_manifest.json` carry `unverified_count` too. |
 | `rejected_cve_ids` | string[] | Present on any entry carrying at least one REJECTED CVE: the rejected subset of `cve_ids`. On a retracted entry it equals `cve_ids`. On an entry that stands on other sources (an advisory aggregate, say) the rejected ids stay in `cve_ids` for traceability but are flagged here; do not treat them as valid identifiers of the incident. |
 | `corpus` | enum | `security` (exploit/vuln/misuse) or `ai-harm` (societal harm without a security primitive). |
+| `label_method` | object | How each label on the row was assigned: `source-provided`, `rule`, `mapping-table`, `default`, `override` or `assisted` (reserved; no row carries it yet). One method for each scalar label (`severity`, `attack_vector`, `category`, `corpus`, `quality_tier`), and one method **per value** for each list label, as an array aligned with the field's own array (`label_method.owasp_llm[i]` describes `owasp_llm[i]`). `default` means nothing assessed the value: a `severity` of `Medium` with `label_method.severity == "default"` is the pipeline's fallback, not a rating. Not a content field: it never bumps `updated`. Absent only on `retained` rows carried from a pre-C1 build. Full definition, per-source attribution and limits: [Label provenance](#label-provenance-label_method) below. |
 | `added` / `updated` | date | First-added / last-content-change dates (content-gated, so unchanged entries don't churn). |
 | `first_seen` / `last_seen` | date | Provenance aliases of `added` / `updated`. |
 
@@ -192,6 +193,112 @@ The never-empty rule applies to retained rows too, and active rows keep the stri
 be cleared: demote through the `quality_tier` override, use `references_remove`
 for references. `maestro_layers` is not clearable because it is not a content
 field (a change would not bump `updated`).
+
+## Label provenance (`label_method`)
+
+Added by C1 (2026-12, the audit/accuracy/labels plan; audit register R41). Each row's
+`label_method` records, for every labelled value, which kind of code path assigned it. It is
+written by the build: `scripts/merge_and_dedupe.py` records the method at each line that
+assigns a label, `scripts/parse_existing.py` does the same for the legacy trackers, and
+`scripts/label_provenance.py` attributes the values that arrive already labelled in a
+committed `ingest/*.json` file to the ingest code that produced them.
+
+**Methods.**
+
+| Method | Meaning | Examples |
+|---|---|---|
+| `source-provided` | Copied from the row's input record; no pipeline rule, table or default chose it. Includes a 1:1 rename of the same attribute into this vocabulary. | NVD `baseSeverity`; GHSA's rating (`MODERATE` is renamed `Medium`); AIRI's 0-3 severity; MITRE's own case-study techniques and tactics; codes in a hand-curated input file |
+| `rule` | A deterministic rule over the row's own content: a keyword, regex or name pattern, a condition on other fields, or a per-source constant that is an assessment. | the attack-vector regexes; OECD/AIID keyword tables; `quality_tier` and `corpus` classifiers; every NVD row is `vulnerability-disclosure` |
+| `mapping-table` | A crosswalk from another label or an upstream category value. | OWASP to ATLAS/NIST (`fill_taxonomy`); attack_vector to OWASP; CWE to attack_vector; ATLAS technique to tactic (pinned release); AIAAIC ethical issue or AIRI subdomain to OWASP |
+| `default` | The value used because nothing else applied: a fallback branch, or an unconditional placeholder that fires on every row regardless of content. | `severity: Medium` when no severity was found; `attack_vector: other`; `corpus: security` when no keyword fired; the CVE ingest's `LLM04` and `ASI04` |
+| `override` | Set by [`data/curation_overrides.json`](../data/curation_overrides.json). | a maintainer's severity or `quality_tier` decision |
+| `assisted` | Reserved for model-proposed labels applied through the override path (plan C4). | none yet |
+
+**Granularity.** Scalars carry one method. List labels carry one method per value, as an
+array index-aligned with the field: read them together with
+`zip(row["owasp_llm"], row["label_method"]["owasp_llm"])`. A key is present exactly when
+its field is non-empty, and the array has exactly as many items as the field
+(`scripts/validate.py::check_label_method`). Per value, because rows mix paths inside one
+list. An aligned array rather than a `{code: method}` map, because a map keyed by code is a
+struct with one column per distinct code in Arrow, Hugging Face or SQL.
+
+**Rules for combining paths.**
+- Within one row's build, the first code path that assigns a value fixes its method. A later
+  additive path that re-asserts the value does not change it. An override replaces.
+- When two input rows merge into one entry, a value both carry keeps the stronger method, in
+  the order `default` < `mapping-table` < `rule` < `assisted` < `source-provided` < `override`.
+  `severity` follows the value merge keeps (the higher one); on a tie the stronger method wins.
+- Where the committed inputs cannot tell two paths apart, the weaker method is recorded.
+  The field can under-claim; it does not over-claim. The cases are: AIRI and AIAAIC
+  `severity: Medium` (a table cell or the fallback; the deciding cell is not committed),
+  OECD `corpus: security` without a security keyword in the committed title or tags (keyword
+  hit or fall-through; the narrative is not committed), AIAAIC OWASP codes produced by both
+  the ethical-issue table and the headline keywords, and legacy-tracker LLM codes whose
+  condition includes an ASI-column test.
+
+**What a consumer can learn.** Whether a value was assessed at all (`default` is not an
+assessment), whether a human decided it (`override`), and whether it came from the upstream
+record or from this project's heuristics (`rule`, `mapping-table`).
+
+**What a consumer cannot learn.**
+- Whether a heuristic label is *correct*. `rule` and `mapping-table` name the route, not
+  its accuracy; measured error rates are in [`LABEL_QUALITY.md`](LABEL_QUALITY.md).
+- The chain behind a `mapping-table` value. A value mapped from a defaulted label reads
+  `mapping-table`, not `default`: `AML.T0010` mapped from the CVE ingest's default `LLM04`
+  is `mapping-table`, so read the source label's own method too.
+- How a hand-curated input file's author chose a value. For the eight hand-curated files
+  (`ingest/aiaaic_incidents.json`, `aiid_incidents.json`, `arxiv_incidents.json`,
+  `atlas_incidents.json`, `avid_owasp_incidents.json`, `cve_incidents.json`,
+  `research_incidents.json`, `threat_reports_incidents.json`) and `legacy/incidents.json`,
+  `source-provided` means "as written in that committed file".
+- Which upstream source supplied a value on a merged row. `source_ids` lists the members.
+- Out of scope: `tier` and `confidence` (each is computed by one documented rule, after
+  every override, so the method would always be `rule`); `tags`, `impact` and `mitigations`
+  (free text or an uncontrolled vocabulary).
+
+**Retained rows.** A row carried verbatim from an earlier build after all its sources
+dropped it (`source_status: retained`) keeps the `label_method` it was published with. The
+rows retained before C1 have none, because their inputs are no longer committed and their
+provenance cannot be re-derived. `validate.py` allows the field to be absent only on those
+rows.
+
+**Not a content field.** `label_method` is outside the `updated` snapshot, like
+`source_freshness`: adding it, or a change to the attribution with no label change, does not
+bump `updated`/`last_seen`. A label change still bumps them through the label itself.
+
+**Where it ships.** The full JSON and the Hugging Face export. Not `incidents.min.json`,
+STIX, MISP or TAXII.
+
+**Per-source attribution** (`scripts/label_provenance.py::INGEST_ATTRIBUTION`; a committed
+ingest file missing from this table fails `tests/test_label_method.py`):
+
+| Input file | Producing code | Attribution |
+|---|---|---|
+| `cve_nvd_expanded.json`, `wave12_cvelistv5.json`, `wave12_avid.json` | `ingest_cve_nvd_expanded.py::map_owasp_and_atlas` (reused by `ingest_cvelistv5.py`, `ingest_avid.py`) | OWASP/ATLAS codes split by calling the ingest function itself: the unconditional `LLM04`/`ASI04` are `default`, the attack_vector cells `mapping-table`, the description keywords `rule`. `severity`: the record's CVSS rating `source-provided` (NVD with a score, GHSA's own rating, cvelistV5/AVID `baseSeverity`); NVD without a score and every OSV-created row are `default`. `attack_vector`, `category`, `quality_tier`: `rule`. |
+| `oecd_aim_full_incidents.json` | `ingest_oecd_aim.py` keyword table and severity lists | codes, vector, category `rule`; `severity` High/Critical `rule`, Medium `default`; `corpus` see the ambiguity rule above |
+| `aiid_full.json` | `scrape_aiid.py` `TAXONOMY_RULES` / `severity_for` | codes, vector, category `rule`; `severity` Medium `default`, else `rule` |
+| `aiid_oecd_relationships.json` | `ingest_external.py` bridge placeholders | `severity` `default`; `category` `rule` |
+| `airi_navigator_incidents.json` | `ingest_airi_navigator.py` `SUBDOMAIN_MAP` / `SEVERITY_MAP` | codes and vector `mapping-table`; `severity` `source-provided`, Medium `default` |
+| `aiaaic_sheet_incidents.json` | `ingest_aiaaic_sheet.py` ethical-issue tables, headline keywords, consequence table | codes `mapping-table` or `rule` per value; `severity` Critical/High `mapping-table`, Medium `default`; vector, category `rule` |
+| `wave13_hackingincidents.json` | `ingest_hackingincidents.py` `ROLE_VECTOR` | vector `mapping-table`; corpus, `quality_tier`, category `rule` |
+| `garak_probes.json`, `promptfoo_plugins.json` | `ingest_external.py` probe/plugin name rules | codes, vector, category `rule`; `severity` `default` |
+| `atlas_full.json` | `ingest_external.py::ingest_atlas` | techniques, tactics, category `source-provided`; OWASP `mapping-table`; `severity` High `default`, Critical `rule`; vector `mapping-table` from the techniques, else `default` |
+| `redteam_benchmarks.json` | `ingest_redteam_benchmarks.py` hand table | codes and vector `source-provided`; `severity` `default`; category `rule` |
+| `wave12_arxiv.json` | `ingest_arxiv_oaipmh.py` | category, `quality_tier` `rule` |
+| the eight hand-curated files above | none | `source-provided` |
+
+Values the merge itself adds or replaces are recorded where it does so: `normalize_entry`
+(the severity and category fallbacks, the attack-vector classifier), step 4b (classifier
+`rule`, CWE table `mapping-table`, `other` `default`), `seed_frameworks_from_vector` and
+`fill_taxonomy` (`mapping-table`), `apply_curation_overrides` (`override`), step 5 (the
+`quality_tier` and `corpus` classifiers), `merge_into` (the combining rules) and the
+retained-row ATLAS refresh.
+
+**Verify.** `python scripts/validate.py` checks shape and coverage.
+`python -m pytest tests/test_label_method.py` checks each code path on a tmp build, proves
+the build stops when one assignment is removed, and re-derives expected methods from the
+raw inputs by a separate route, row by row over the committed corpus. Per-field counts at
+introduction: [`docs/audits/repo-audit-2026-12/C1-label-method-delta-2026-12-03.md`](audits/repo-audit-2026-12/C1-label-method-delta-2026-12-03.md).
 
 ## Reproducing the landmark count
 
