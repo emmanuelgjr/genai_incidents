@@ -955,6 +955,19 @@ def refresh_atlas_codes(entry: dict) -> bool:
     return (list(entry.get("mitre_atlas") or []), list(entry.get("mitre_atlas_tactics") or [])) != before
 
 
+def _require_identity_key(norm: dict, src_name: str) -> None:
+    """R20/W1-IDC: a row with no source_id and no CVE id has no stable identity. Step 6 keys an id
+    to those, so such a row got a FRESH id on every build (the previous one orphaned with no
+    tombstone, the high-water mark rising each time, rc 0). Refuse it at the row, by name."""
+    if norm.get("source_ids") or norm.get("cve_ids"):
+        return
+    raise SystemExit(
+        f"[FATAL] R20: ingest/{src_name} has a row with no source_id/source_ids and no CVE id "
+        f"(title {norm.get('title')!r}, reference {(norm.get('references') or [{}])[0].get('url')!r}); "
+        "an INC-id is keyed to those, so it would be re-minted on every build. Give the row a stable "
+        "upstream id in the ingest script (or drop it). " + abort_sentence())
+
+
 def normalize_entry(raw: dict) -> dict | None:
     """Coerce a raw ingest entry into the unified schema."""
     if not raw:
@@ -2034,6 +2047,14 @@ def _load_prev_state() -> tuple[
     # R08: a corrupt prior-state file aborts; only a MISSING one is a first build.
     prev_doc = _load_committed_json(DATA / "incidents.json", None)
     if prev_doc is None:
+        # J1/W1-IDC: a MISSING corpus beside an existing high-water mark is not a first build
+        # (`make clean` deletes data/incidents.json). Minting from 1 -- or from the mark with every
+        # id-by-key link gone -- would re-key the whole corpus; refuse and say how to restore it.
+        if id_contract.read_hwm(DATA.parent):
+            raise SystemExit(
+                f"[FATAL] id contract: {DATA / 'incidents.json'} is missing but {id_contract.HWM_REL} exists, "
+                "so this is not a first build: stable INC-ids are recovered only from the previous corpus. "
+                "Restore it (git checkout -- data/incidents.json) and rebuild. " + abort_sentence())
         return timestamps, id_by_key, next_id
     prev = prev_doc.get("incidents", []) if isinstance(prev_doc, dict) else []
     seen_ids = set()
@@ -3345,6 +3366,7 @@ def main():
             for r in raw:
                 norm = normalize_entry(r)
                 if norm is not None:
+                    _require_identity_key(norm, src.name)
                     kept.append(norm)
             all_entries.extend(kept)
             print(f"[{src.name:40s}] {len(raw):4d} raw -> {len(kept):4d} normalized")
@@ -4067,7 +4089,6 @@ def main():
         _idc_root, _idc_rev, [e.get("id") for e in deduped], deprecations_all,
         id_contract.AUTO,
         suffix=abort_sentence(), live_keys=id_contract.live_keys_from_rows(deduped))
-    _write_output(DATA / "id_high_water.json", id_contract.hwm_text(_idc["mark"]))
 
     if deprecations_all:
         _write_output(
@@ -4106,6 +4127,10 @@ def main():
         "incidents": deduped,
     }
     _write_output(DATA / "incidents.json", json.dumps(out, indent=2, ensure_ascii=False))
+    # The mark is written AFTER the corpus and tombstones it describes (W1-IDC advisory): a stop
+    # between 8c and here leaves the old mark with the old corpus, never a raised mark over a corpus
+    # that did not ship. Raising it is idempotent, so a re-run converges.
+    _write_output(DATA / "id_high_water.json", id_contract.hwm_text(_idc["mark"]))
     print(f"[output] wrote data/incidents.json")
 
     # Slim variant — used by the static site for filtering and inline

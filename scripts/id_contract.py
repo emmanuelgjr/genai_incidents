@@ -145,7 +145,8 @@ def tag_ids(root: Path) -> tuple[dict[str, set[str]] | None, str | None]:
         return None, "no git metadata; tag continuity cannot be checked"
     if not _is_full_history(root):
         raise ContractError("[FATAL] id contract: shallow (or unreadable) git history; release-tag ids "
-                            "cannot be resolved. Fetch full history and tags (fetch-depth: 0).")
+                            "cannot be resolved. Fix: actions/checkout with `fetch-depth: 0` (full history AND tags), "
+                            "or locally `git fetch --unshallow --tags`.")
     tags = _git(root, "tag", "-l", "v*").stdout.decode().split()
     if not tags:
         raise ContractError("[FATAL] id contract: this git repository has no v* release tags, so published "

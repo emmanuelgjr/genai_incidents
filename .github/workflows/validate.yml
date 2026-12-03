@@ -53,6 +53,7 @@ jobs:
         run: pytest tests -q
 
       - name: Re-merge from ingest sources
+        if: ${{ !cancelled() }}
         # D140/D141: the checkout already contains any override this change adds, so
         # the baseline for the retained-row URL check must be the state BEFORE it:
         # the PR base (HEAD^1 of the pull_request merge commit), or for a push the

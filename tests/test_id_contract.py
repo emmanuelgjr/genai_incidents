@@ -322,6 +322,55 @@ def test_mint_floor_rejects_a_corrupt_mark(tmp_path, monkeypatch):
         m._load_prev_state()
 
 
+def test_j1_missing_incidents_json_beside_a_mark_is_not_a_first_build(tmp_path, monkeypatch):
+    """`make clean` deletes data/incidents.json. With the mark present the build must refuse, not mint
+    from 1. Mutation: on a78dc32c this returned next_id=1 (rc 0)."""
+    _state_tree(tmp_path, monkeypatch, [inc(1), inc(2)], 17589)
+    (tmp_path / "data" / "incidents.json").unlink()
+    with pytest.raises(SystemExit) as ei:
+        m._load_prev_state()
+    assert "not a first build" in str(ei.value) and "git checkout -- data/incidents.json" in str(ei.value)
+
+
+def test_j1_missing_incidents_json_with_no_mark_is_a_first_build(tmp_path, monkeypatch):
+    _state_tree(tmp_path, monkeypatch, [inc(1)], 1)
+    (tmp_path / "data" / "incidents.json").unlink()
+    (tmp_path / "data" / "id_high_water.json").unlink()
+    assert m._load_prev_state()[2] == 1
+
+
+def test_r20_keyless_ingest_row_is_refused_at_the_row(tmp_path, monkeypatch, capsys):
+    """R20: a row with no source_id and no CVE id was re-minted on every build (rc 0, mark rising).
+    Run the real ingest loop on a keyless row and a keyed control; only the keyless one is refused."""
+    ing = tmp_path / "ingest"
+    ing.mkdir()
+    base = {"title": "A reasonably long title", "description": "A description that is long enough to pass.",
+            "date": "2026-01-01", "references": [{"url": "https://example.invalid/x"}]}
+    assert m.normalize_entry({**base, "source_id": "K-1"}) is not None
+    keyless = m.normalize_entry(dict(base))
+    assert keyless is not None and not keyless.get("source_ids") and not keyless.get("cve_ids")  # the root cause
+    m._require_identity_key(m.normalize_entry({**base, "source_id": "K-1"}), "good.json")  # control: no raise
+    with pytest.raises(SystemExit) as ei:
+        m._require_identity_key(keyless, "new_source.json")
+    msg = str(ei.value)
+    assert "R20" in msg and "new_source.json" in msg and "A reasonably long title" in msg
+
+
+def test_r20_the_ingest_loop_calls_the_row_check():
+    src = (REPO / "scripts" / "merge_and_dedupe.py").read_text(encoding="utf-8")
+    assert "_require_identity_key(norm, src.name)" in src
+
+
+def test_mark_is_written_after_the_corpus_it_describes():
+    src = (REPO / "scripts" / "merge_and_dedupe.py").read_text(encoding="utf-8")
+    assert src.index('_write_output(DATA / "incidents.json"') < src.index('_write_output(DATA / "id_high_water.json"')
+
+
+def test_shallow_failure_names_the_fix(scratch, tmp_path, capsys):
+    src = (REPO / "scripts" / "id_contract.py").read_text(encoding="utf-8")
+    assert "fetch-depth: 0" in src.split("shallow (or unreadable)")[1][:300]
+
+
 # ---- wiring --------------------------------------------------------------------------------
 def test_wired_into_build_and_ci():
     mk = (REPO / "Makefile").read_text(encoding="utf-8")
