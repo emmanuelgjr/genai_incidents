@@ -747,6 +747,19 @@ The gate then re-runs only the Verification blocks plus string checks.
     - W2-F adds no new live-surface findings; data diff empty; 0 C0/CR bytes; 71 targeted tests pass.
   - **Advisories:** A1 (shared stands()) named; A2 completeness (FU-CODE-F1); A3 the collapse crosses paragraph breaks and fails safe (routed now); A4 the W1-IDC CHANGELOG entry contradicts the new clean (routed now; merge_and_dedupe.py:2051 comment → FU-CODE-F2 after C1); A5 the oecd probe-state swallow disables a gate (FU-CODE-F3); A6 the verifier header wording (FU-CODE-F4).
   - Redispatched to `fu-code` with D1, A3 and A4.
+- **Main CI on the FU-DOCS merge (66c2fd10): green.** Validate 47188022251, Pages 47188022198, a11y 47188022363, CodeQL 47188020348 and Main red alert all passed.
+- **✅ FU-CODE DONE (2026-12-03), merge 83ab86e6** (second parent a53cda94). **gate-fucode:** BOUNCE #1 (restore-hint paths), then PASS on a53cda94 with 0 defects.
+  - **Re-gate evidence:** the gate ran each printed `git checkout -- ingest/...` command in scratch; rc 0 and the bytes were restored. The new tests fail on the 412c9086 scripts. The paragraph-break probe is now negative while line wraps still match. CHANGELOG:49 is consistent with the Makefile.
+  - **Specialist ran its fire proof in the real worktree** (a process advisory). The gate verified both files byte-equal HEAD. **Rule:** fire proofs use scratch clones only.
+  - **PR #132 CI** 47190142480 on a53cda94: validate 3.12/3.13, package-compat and required-gate all success; `ok: 2 skip(s)`; 2109 passed; field-delta 0; Pages-integrity clean. The merge deletes nothing.
+  - **Closes:**
+    - PGFIX-F1: live relationships and attack-patterns must re-derive from incidents.json.
+    - W1-F: aiid, aiaaic and oecd fail closed on a corrupt committed file; the old AIAAIC code overwrote one with rc 0.
+    - W1-IDC-F: `make clean && make build` works again, verified with real GNU make in WSL.
+    - W2-F (a)-(c), plus the paragraph-break fix.
+  - **Open follow-ups:** FU-CODE-F1 (completeness of held mappings), F2 (merge_and_dedupe.py:2051 comment, after C1), F3 (the oecd probe-state swallow disables a gate), F4 (verifier header wording), F5 (CRLF raw-text paragraph split).
+- **⛔ C1 CI RED on 9de86a0a (run 47184715102), which counts as bounce #2 and was ESCALATED TO THE USER.** test_hf_load_dataset fails on both legs: `3136 loaded rows differ from their JSONL line`. Foreman-measured cause: `datasets` loads label_method as a struct with all 12 keys, while 15,993 rows carry only some keys. Local gates could not see it because `datasets` is not installed.
+- **D187 USER RULING (2026-12-03): pad in the HF export only (Recommended).** export_huggingface writes all 12 label_method keys per row, with null where the field is empty. data/incidents.json stays sparse; its size and validator rule are unchanged. Routed to `c1-labelmethod`, with a requirement to run the HF test in a scratch venv with `datasets` installed, failing before the fix and passing after.
 - **WS2-T2 (the human validation study) stays BLOCKED** on the second annotator (WS5-T2a / RU-20 e4). C4 (the D180 assisted relabel) is its interim route.
 
 ## 🧭 2026-11-30: USER GOAL (part 3): "hard audit the whole repo. apply the carlini loop, verify opportunities for improvement."
