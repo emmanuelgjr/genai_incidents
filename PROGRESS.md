@@ -651,6 +651,7 @@ The gate then re-runs only the Verification blocks plus string checks.
     - `gh workflow run main-red-alert.yml -f dry_run=true` once, then read its summary (a read-only dry run);
     - the next weekly auto-refresh should log `ok: 6 skip(s)` from a full-depth checkout.
   - **W1-IDC must now integrate this merge**: its depth-1 defect is resolved by fetch-depth 0, and its validate steps need !cancelled().
+- **DISPATCHED (2026-12-03): C1, per-label provenance `label_method`** (Track C; prerequisite of W6 per REGISTER:183-188). schema-architect `c1-labelmethod`; branch ws3/c1-label-method-2026-12-03; worktree C:/repos/gi-wt-c1; base 1b6ff806 (measured). Scope: the schema field with the enum source-provided/rule/mapping-table/default/override/assisted, set at each assigning code path. The only data delta allowed is the new field: all other fields byte-identical per entity, and updated/last_seen not restamped. Deliverables include a per-field method-count delta doc and fire tests. **The merge waits for W1-IDC** (cross-wave rule: R06 before any data-changing wave; both touch merge_and_dedupe.py). W1-IDC's specialist `w1-idc2` is told to integrate main (with W3a) itself, because it is working in the tree.
 - **WS2-T2 (the human validation study) stays BLOCKED** on the second annotator (WS5-T2a / RU-20 e4). C4 (the D180 assisted relabel) is its interim route.
 
 ## 🧭 2026-11-30: USER GOAL (part 3): "hard audit the whole repo. apply the carlini loop, verify opportunities for improvement."
