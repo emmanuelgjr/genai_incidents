@@ -287,6 +287,66 @@ def _standing_ids_and_cves(root: Path) -> tuple[set[str], set[str], int]:
     return ids, cves, stats["incident_count"]
 
 
+def _standing_holdings(root: Path) -> tuple[dict[str, tuple[set[str], set[str]]], set[str]]:
+    """({standing incident id: (ATLAS techniques it holds, non-rejected CVE ids it holds)}, union of
+    the techniques), read straight from data/incidents.json. FU-CODE PGFIX-F1: this is the
+    independent route for the relationship / attack-pattern check -- it uses none of export_stix's
+    id scheme or emission logic."""
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    from entry_status import stands
+    rows = json.loads((root / "data" / "incidents.json").read_text(encoding="utf-8"))["incidents"]
+    held: dict[str, tuple[set[str], set[str]]] = {}
+    for e in rows:
+        if stands(e):
+            held[e["id"]] = (set(e.get("mitre_atlas") or []),
+                             set(e.get("cve_ids") or []) - set(e.get("rejected_cve_ids") or []))
+    return held, set().union(*(t for t, _ in held.values())) if held else set()
+
+
+def _mapping_errors(label: str, live: list[dict], held: dict[str, tuple[set[str], set[str]]],
+                    techniques: set[str]) -> list[str]:
+    """Every LIVE relationship / attack-pattern must be re-derivable from the CURRENT corpus.
+
+    Checking only ``ledger ids - live ids`` mirrors the exporter's own skip-if-live rule, so a
+    withdrawn mapping whose ``revoked`` marker was stripped (live again, same id) passed (gate-pgfix2:
+    1,971 tombstones stripped, 0 errors). Here:
+      * a live attack-pattern's ATLAS technique must be carried by some standing row;
+      * a live relationship's source_ref must be a live x-genai-incident SDO of a STANDING row, and its
+        target must be a live attack-pattern (type "uses") / vulnerability (type "exploits") whose
+        technique / CVE that standing row actually holds in data/incidents.json."""
+    errs: list[str] = []
+    inc_of = {o["id"]: o.get("x_incident_id") for o in live if o.get("type") == "x-genai-incident"}
+    tech_of = {}
+    for o in live:
+        if o.get("type") == "attack-pattern":
+            ext = [r.get("external_id") for r in o.get("external_references") or []
+                   if r.get("source_name") == "mitre-atlas"]
+            tech_of[o["id"]] = ext[0] if ext else None
+    cve_of = {o["id"]: o.get("name") for o in live if o.get("type") == "vulnerability"}
+    bad_ap = sorted(str(t) for t in tech_of.values() if t not in techniques)
+    if bad_ap:
+        errs.append(f"{label}: {len(bad_ap)} live attack-pattern(s) for technique(s) no standing row carries "
+                    f"(withdrawn mapping live again?): {bad_ap[:3]}")
+    bad: list[str] = []
+    for o in live:
+        if o.get("type") != "relationship":
+            continue
+        rtype, src, tgt = o.get("relationship_type"), o.get("source_ref"), o.get("target_ref")
+        iid = inc_of.get(src)
+        if iid not in held:
+            bad.append(f"{o.get('id')}: source {src} is not a live SDO of a standing incident")
+        elif rtype == "uses" and tech_of.get(tgt) not in held[iid][0]:
+            bad.append(f"{o.get('id')}: {iid} does not hold technique {tech_of.get(tgt)!r} ({tgt})")
+        elif rtype == "exploits" and cve_of.get(tgt) not in held[iid][1]:
+            bad.append(f"{o.get('id')}: {iid} does not hold CVE {cve_of.get(tgt)!r} ({tgt})")
+        elif rtype not in ("uses", "exploits"):
+            bad.append(f"{o.get('id')}: unknown relationship_type {rtype!r}")
+    if bad:
+        errs.append(f"{label}: {len(bad)} live relationship(s) the current corpus does not re-derive "
+                    f"(withdrawn mapping live again?): {bad[:3]}")
+    return errs
+
+
 def _ledger(root: Path) -> list[dict]:
     """Every object the committed withdrawal ledger tombstones (data/feed_withdrawals.json).
     A synthetic root without the file has an empty ledger."""
@@ -297,7 +357,8 @@ def _ledger(root: Path) -> list[dict]:
 
 
 def _sdo_errors(label: str, objects: list[dict], ids: set[str], cves: set[str], n: int,
-                ledger: list[dict] | None = None) -> list[str]:
+                ledger: list[dict] | None = None,
+                holdings: tuple[dict, set[str]] | None = None) -> list[str]:
     """Live (non-revoked) objects are checked against the corpus; ``revoked: true`` tombstones
     (R02/D184 RU-08, scripts/export_stix.py _tombstones) are checked separately against the ledger:
     the revoked ids must be exactly the ledger's ids minus any that are live again, and no
@@ -323,6 +384,8 @@ def _sdo_errors(label: str, objects: list[dict], ids: set[str], cves: set[str], 
         errs.append(f"{label}: {len(got)} revoked object(s) ({len(set(got))} distinct) but the withdrawal ledger "
                     f"expects {len(want)} (missing {sorted(want - set(got))[:3]}, "
                     f"not in ledger {sorted(set(got) - want, key=str)[:3]})")
+    if holdings is not None:
+        errs += _mapping_errors(label, live, *holdings)
     rev_inc = {o.get("x_incident_id") for o in dead if o.get("type") == "x-genai-incident"}
     both = sorted(rev_inc & ids, key=str)
     if both:
@@ -338,15 +401,18 @@ def export_content_errors(root: Path = ROOT, require: frozenset | set = frozense
         vulnerability SDO set == the non-rejected CVE ids of standing rows
       * TAXII collection objects.json: the same two checks
       * MISP feed: the set of incident-id tags over all attributes == standing ids
+      * every live relationship / attack-pattern re-derives from the corpus's standing rows (a withdrawn
+        mapping whose `revoked` was stripped does not)
       * revoked tombstones (STIX/TAXII only; MISP has none): revoked ids == the ledger's ids, and no
         incident is both revoked and standing
     A tree that exists is always checked; a file belonging to a REQUIRED tree must exist."""
     errors: list[str] = []
     ids, cves, n = _standing_ids_and_cves(root)
     ledger = _ledger(root)
+    holdings = _standing_holdings(root)
     stix = root / STIX_REL
     if stix.is_file():
-        errors += _sdo_errors(STIX_REL, json.loads(stix.read_text(encoding="utf-8"))["objects"], ids, cves, n, ledger)
+        errors += _sdo_errors(STIX_REL, json.loads(stix.read_text(encoding="utf-8"))["objects"], ids, cves, n, ledger, holdings)
     elif "docs/data" in require:
         errors.append(f"{STIX_REL}: missing although docs/data is required -- run scripts/export_stix.py")
     taxii = sorted(root.glob(TAXII_OBJECTS_GLOB))
@@ -355,7 +421,7 @@ def export_content_errors(root: Path = ROOT, require: frozenset | set = frozense
             errors.append("docs/taxii2: no collection objects.json -- run scripts/export_taxii.py")
         for t in taxii:
             objs = json.loads(t.read_text(encoding="utf-8")).get("objects", [])
-            errors += _sdo_errors(t.relative_to(root).as_posix(), objs, ids, cves, n, ledger)
+            errors += _sdo_errors(t.relative_to(root).as_posix(), objs, ids, cves, n, ledger, holdings)
     misp_dir = root / "docs" / "misp"
     if misp_dir.is_dir() or "docs/misp" in require:
         seen: set[str] = set()

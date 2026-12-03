@@ -7,6 +7,10 @@ ingest expansions, patch bumps for routine refreshes and bug fixes.
 
 ## [Unreleased]
 
+### Fixed - export-integrity check could not see a withdrawn mapping going live again (PGFIX-F1; no data change)
+
+- `scripts/export_integrity.py` compared tombstones with `ledger ids - live ids`, which mirrors the exporter's own skip-if-live rule, so stripping `revoked` from the 1,971 relationship and attack-pattern tombstones in the built STIX bundle and TAXII collection returned 0 errors. A live relationship must now have a live incident SDO of a standing row as its source and a target (technique / CVE) that row holds in `data/incidents.json`; a live attack-pattern must be a technique some standing row carries. Derived from the corpus rows, not from `export_stix.py`. Tests: `tests/test_export_integrity.py` (`test_pgfix_f1_*`).
+
 ### Fixed - live-doc sweep missed wrapped and marker-hidden release-tense phrases (W2-F; no doc change)
 
 - `scripts/check_live_docs.py` matched tense phrases line by line, so "next" + line break + "release" passed, and it matched on text with stats-marker spans blanked, so a phrase typed between the markers was skipped (the HF card source included). Phrases are now matched on whitespace-collapsed text (blockquote markers dropped) including marker spans; number kinds still ignore spans. The docstring wrongly said the release notes are checked for "the first three only"; it now says all except "+main", as the code does. The sweep of the current tree found nothing new; the baseline is unchanged.
