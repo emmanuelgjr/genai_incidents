@@ -779,6 +779,11 @@ The gate then re-runs only the Verification blocks plus string checks.
     - The regression test fails on the old code (6,279 of 12,000).
     - JSONL byte-identical old vs new; two builds byte-identical; `sha256sum -c` 7/7; no data diff; 0 C0/CR bytes.
   - **Advisories:** A1 the control test's bare except; A2 a new importorskip; A3 no card↔parquet feature-equality test (the gate measured them equal) — these three are routed now. A4 created_by is pyarrow-version-specific (nothing compares across environments today). A5 the pyarrow<27 cap will clash with datasets 6. A6 the Hub viewer and LFS behaviour are unproven until the first publish. A7 self_check 7/7 was not re-derived in a fresh clone (CI covers it).
+- **✅ HF-DATE DONE (2026-12-03), merge of e3f7be22. gate-hfdate:** BOUNCE #1 (card Dates prose), then PASS on e3f7be22 with 0 defects.
+  - **Re-gate evidence (gate's own route):** the set of all-full-ISO-date paths equals the set of Parquet date32 paths, on both main and C1 data, including nested fields and kev_date_added. The narrowed control test fails on a malformed JSON line, a missing file and an unrelated cast error; it accepts any exception whose cause chain mentions 'timestamp', not only DatasetGenerationError. The schema-equality test fails on three of the gate's own perturbations. 133 passed on both datasets.
+  - **PR #133 CI** 47221033154: validate 3.12/3.13, package-compat and required-gate all success; `ok: 2 skip(s)`; 2114 passed; field-delta 0; Pages-integrity clean.
+  - **Follow-ups (HF-DATE-F):** the pyarrow<27 cap will clash with datasets 6; Parquet bytes vary with the pyarrow version (created_by); **the Hub viewer and Parquet config are unproven until the next HF publish** (check at the next release); the card's Dates examples could list the nested fields (optional).
+  - **Unblocks C1:** the foreman integrates main into C1 and re-runs CI.
 - **WS2-T2 (the human validation study) stays BLOCKED** on the second annotator (WS5-T2a / RU-20 e4). C4 (the D180 assisted relabel) is its interim route.
 
 ## 🧭 2026-11-30: USER GOAL (part 3): "hard audit the whole repo. apply the carlini loop, verify opportunities for improvement."
