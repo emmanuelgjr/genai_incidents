@@ -66,7 +66,8 @@ def test_validate_matrix_is_not_fail_fast_and_guards_survive_a_failed_step():
     job = load("validate.yml")["jobs"]["validate"]
     assert job["strategy"]["fail-fast"] is False
     names = [st.get("name", "") for st in job["steps"]]
-    first_guard = names.index("Re-merge from ingest sources")
+    first_guard = names.index("Unit tests") + 1  # every step after the tests, whatever it is named
+    assert first_guard < len(names)
     for st in job["steps"][first_guard:]:
         assert "!cancelled()" in str(st.get("if", "")), (
             f"step after Unit tests would be skipped by an earlier failure: {st.get('name')}")
@@ -83,7 +84,9 @@ def test_pytest_runs_show_skip_reasons_and_use_the_allowlist():
         for job_id, job in wf["jobs"].items():
             for st in job.get("steps", []):
                 run = st.get("run") or ""
-                if not re.search(r"(?m)^\s*(python -m )?pytest\b", run):
+                if re.search(r"(?m)^\s*make\s+test\b", run):
+                    raise AssertionError(f"{name}:{job_id}: `make test` bypasses -ra and the skip gate; call pytest directly")
+                if not re.search(r"(?m)^\s*(python3? -m )?pytest\b", run):
                     continue
                 seen += 1
                 where = f"{name}:{job_id}:{st.get('name')}"

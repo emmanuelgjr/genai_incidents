@@ -180,3 +180,12 @@ def test_workflow_wiring():
     assert "schedule" in on and "workflow_dispatch" in on
     assert wf["permissions"] == {"contents": "read", "actions": "read", "issues": "write"}
     assert "scripts/main_red.py" in path.read_text(encoding="utf-8")
+
+
+def test_codeql_is_not_monitored_because_it_cannot_alert():
+    """Default-setup CodeQL runs have event "dynamic"; the push-only filters could never see it."""
+    assert "CodeQL" not in main_red.MONITORED
+    wf = (ROOT / ".github/workflows/main-red-alert.yml").read_text(encoding="utf-8")
+    import yaml
+    on = yaml.safe_load(wf).get("on") or yaml.safe_load(wf)[True]
+    assert "CodeQL" not in on["workflow_run"]["workflows"]

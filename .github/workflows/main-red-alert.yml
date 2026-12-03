@@ -29,7 +29,6 @@ on:
       - "Validate dataset"
       - "Deploy GitHub Pages"
       - "Site accessibility + integrity (WS6-T5)"
-      - "CodeQL"
     types: [completed]
     branches: [main]
   schedule:

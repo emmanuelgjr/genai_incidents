@@ -38,7 +38,12 @@ from datetime import datetime, timezone
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from ci_status import OPTIONAL, REQUIRED, RED  # noqa: E402  (shared workflow-name constants)
 
-MONITORED = REQUIRED + OPTIONAL
+# CodeQL (GitHub default setup) is deliberately NOT monitored: its runs have event
+# "dynamic", not "push" (`gh run list --workflow CodeQL --branch main --event push`
+# returns []), and whether a default-setup run emits `workflow_run` could not be
+# measured before this workflow is on the default branch. scripts/ci_status.py still
+# checks CodeQL per commit (it queries by SHA, not by event).
+MONITORED = tuple(n for n in REQUIRED + OPTIONAL if n != "CodeQL")
 VALIDATE = REQUIRED[0]
 LABEL = "main-red"
 TITLE = "main is red (CI)"

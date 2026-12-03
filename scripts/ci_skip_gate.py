@@ -13,10 +13,15 @@ skip is green. A skip is a test that did not check anything. In CI every skip mu
 therefore be EXPECTED, by exact test id and a reason substring, with the context
 it is expected in and a `why`. An unlisted skip (a new one, a changed reason, or
 the same test skipping in a context it is not allowed in) makes the session exit
-non-zero after printing each offender.
+non-zero after printing each offender. Module-level skips (`pytest.skip(...,
+allow_module_level=True)`, a top-level `pytest.importorskip`) arrive as skipped
+COLLECT reports, not test reports, and are recorded too; their id is the module
+path (e.g. `tests/test_x.py`). A missing or malformed allowlist file fails the run
+with an `::error::` line, never a traceback.
 
-Allowlisted skips that did NOT occur are not errors: several are conditional on the
-event (first-introduction of a ledger file) or the platform.
+Allowlisted skips that did NOT occur are not errors (several are conditional on the
+event or the platform); entries for the active context that were never seen are
+listed in the summary as a warning so stale ones get pruned.
 
 File format: {"skips": [{"test": "<nodeid>", "reason": "<substring>",
 "contexts": ["validate", ...], "why": "<one line>"}]}. `contexts` omitted = any.
@@ -67,10 +72,19 @@ def _reason(report) -> str:
     return text[len("Skipped: "):] if text.startswith("Skipped: ") else text
 
 
-def pytest_runtest_logreport(report):
+def _record(report):
     # wasxfail marks an xfail outcome (reported as skipped); it is not a skip.
     if report.skipped and not hasattr(report, "wasxfail"):
         _skips.append((report.nodeid, _reason(report)))
+
+
+def pytest_runtest_logreport(report):
+    _record(report)
+
+
+def pytest_collectreport(report):
+    # Module-level skips never produce a test report: they skip the whole module at collection.
+    _record(report)
 
 
 def pytest_sessionfinish(session, exitstatus):
@@ -78,17 +92,37 @@ def pytest_sessionfinish(session, exitstatus):
     if not path:
         return
     context = os.environ.get(ENV_CONTEXT)
-    bad = unlisted(_skips, load_allowlist(path), context)
+    try:
+        allowlist = load_allowlist(path)
+    except (OSError, ValueError) as exc:  # missing file, bad JSON (a ValueError), bad shape
+        session.config._ci_skip_gate_error = f"cannot read skip allowlist {path!r}: {exc}"
+        session.exitstatus = 1
+        return
+    bad = unlisted(_skips, allowlist, context)
     session.config._ci_skip_gate_bad = bad
-    if bad and session.exitstatus == 0:
+    session.config._ci_skip_gate_stale = stale(_skips, allowlist, context)
+    # 5 = nothing collected: a session whose only content was a module-level skip.
+    if bad and session.exitstatus in (0, 5):
         session.exitstatus = 1
 
 
+def stale(skips: list[tuple[str, str]], allowlist: list[dict], context: str | None) -> list[str]:
+    """Entries applicable to this context that matched no skip in this run."""
+    seen = {(n, r) for n, r in skips}
+    return [e["test"] for e in allowlist
+            if (not e.get("contexts") or context in e["contexts"])
+            and not any(n == e["test"] and e["reason"] in r for n, r in seen)]
+
+
 def pytest_terminal_summary(terminalreporter, exitstatus, config):
-    bad = getattr(config, "_ci_skip_gate_bad", None)
     if os.environ.get(ENV_ALLOWLIST) is None:
         return
     terminalreporter.section("CI skip allowlist")
+    err = getattr(config, "_ci_skip_gate_error", None)
+    if err:
+        terminalreporter.write_line(f"::error::{err}", red=True)
+        return
+    bad = getattr(config, "_ci_skip_gate_bad", None)
     if bad:
         terminalreporter.write_line(
             f"FAIL: {len(bad)} skip(s) not on the allowlist "
@@ -99,3 +133,5 @@ def pytest_terminal_summary(terminalreporter, exitstatus, config):
             terminalreporter.write_line(f"  UNLISTED SKIP {line}", red=True)
     else:
         terminalreporter.write_line(f"ok: {len(_skips)} skip(s), every one on the allowlist")
+    for t in getattr(config, "_ci_skip_gate_stale", None) or []:
+        terminalreporter.write_line(f"::warning::allowlist entry never seen in this run (stale?): {t}")

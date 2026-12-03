@@ -52,6 +52,7 @@ def _run(tmp_path: Path, test_body: str, allowlist: list[dict], context="validat
     t = tmp_path / "test_scratch.py"
     t.write_text(textwrap.dedent(test_body), encoding="utf-8")
     (tmp_path / "pytest.ini").write_text("[pytest]" + chr(10), encoding="utf-8")
+    (tmp_path / "test_other.py").write_text("def test_other():" + chr(10) + "    pass" + chr(10), encoding="utf-8")
     al = tmp_path / "allow.json"
     al.write_text(json.dumps({"skips": allowlist}), encoding="utf-8")
     env = dict(os.environ, GENAI_CI_SKIP_ALLOWLIST=str(al), GENAI_CI_SKIP_CONTEXT=context,
@@ -59,7 +60,7 @@ def _run(tmp_path: Path, test_body: str, allowlist: list[dict], context="validat
     env.pop("PYTEST_ADDOPTS", None)
     return subprocess.run(
         [sys.executable, "-m", "pytest", "-q", "-ra", "-p", "ci_skip_gate", "-p", "no:cacheprovider",
-         "-c", str(tmp_path / "pytest.ini"), str(t)],
+         "-c", str(tmp_path / "pytest.ini"), str(t), str(tmp_path / "test_other.py")],
         capture_output=True, text=True, env=env, cwd=tmp_path)
 
 
@@ -109,3 +110,63 @@ def test_gate_is_inert_without_the_env_var(tmp_path):
                         "-c", str(tmp_path / "pytest.ini"), str(t)],
                        capture_output=True, text=True, env=env, cwd=tmp_path)
     assert p.returncode == 0 and "CI skip allowlist" not in p.stdout
+
+
+MODULE_SKIP = """
+    import pytest
+    pytest.skip("module needs a dependency", allow_module_level=True)
+    def test_never_collected():
+        pass
+"""
+IMPORTORSKIP = """
+    import pytest
+    pytest.importorskip("a_module_that_does_not_exist_w3a")
+    def test_never_collected():
+        pass
+"""
+
+
+def test_module_level_skip_is_seen_and_fails_when_unlisted(tmp_path):
+    """A skipped COLLECT report (not a test report) used to be invisible to the gate."""
+    p = _run(tmp_path, MODULE_SKIP, [])
+    assert p.returncode == 1, p.stdout
+    assert "UNLISTED SKIP test_scratch.py: 'module needs a dependency'" in p.stdout
+
+
+def test_top_level_importorskip_is_seen_and_fails_when_unlisted(tmp_path):
+    p = _run(tmp_path, IMPORTORSKIP, [])
+    assert p.returncode == 1, p.stdout
+    assert "UNLISTED SKIP test_scratch.py: " in p.stdout and "a_module_that_does_not_exist_w3a" in p.stdout
+
+
+def test_listed_module_level_skips_pass_and_are_counted(tmp_path):
+    p = _run(tmp_path, MODULE_SKIP, [entry("test_scratch.py", "module needs a dependency")])
+    assert p.returncode == 0, p.stdout
+    assert "ok: 1 skip(s), every one on the allowlist" in p.stdout
+    p = _run(tmp_path, IMPORTORSKIP, [entry("test_scratch.py", "a_module_that_does_not_exist_w3a")])
+    assert p.returncode == 0, p.stdout
+    assert "ok: 1 skip(s)" in p.stdout
+
+
+def test_missing_allowlist_file_is_a_clear_error_not_a_traceback(tmp_path):
+    t = tmp_path / "test_scratch.py"
+    t.write_text(textwrap.dedent(SKIPPING), encoding="utf-8")
+    (tmp_path / "pytest.ini").write_text("[pytest]" + chr(10), encoding="utf-8")
+    env = dict(os.environ, GENAI_CI_SKIP_ALLOWLIST=str(tmp_path / "nope.json"),
+               GENAI_CI_SKIP_CONTEXT="validate", PYTHONPATH=str(ROOT / "scripts"))
+    p = subprocess.run([sys.executable, "-m", "pytest", "-q", "-p", "ci_skip_gate", "-p", "no:cacheprovider",
+                        "-c", str(tmp_path / "pytest.ini"), str(t)],
+                       capture_output=True, text=True, env=env, cwd=tmp_path)
+    assert p.returncode == 1
+    assert "::error::cannot read skip allowlist" in p.stdout and "Traceback" not in p.stdout + p.stderr
+
+
+def test_stale_entry_is_a_warning_not_a_failure(tmp_path):
+    p = _run(tmp_path, SKIPPING, [entry("test_scratch.py::test_skips", "shallow clone"),
+                                  entry("test_scratch.py::test_gone", "x")])
+    assert p.returncode == 0, p.stdout
+    assert "::warning::allowlist entry never seen in this run (stale?): test_scratch.py::test_gone" in p.stdout
+    # an entry for another context is not reported as stale here
+    p = _run(tmp_path, SKIPPING, [entry("test_scratch.py::test_skips", "shallow clone"),
+                                  entry("test_scratch.py::other", "x", ["refresh"])])
+    assert "stale?" not in p.stdout
