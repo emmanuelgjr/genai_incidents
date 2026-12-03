@@ -770,6 +770,15 @@ The gate then re-runs only the Verification blocks plus string checks.
   The 9 retained rows ARE in HF, with label_method null. **D187 is void.**
 - **D188 USER RULING (2026-12-03): fix the date bug first (Recommended).** It is a separate gated task, HF-DATE, that makes the HF export immune to timestamp inference regardless of chunk boundaries. C1 then merges unchanged, with label_method in HF. **Dispatched:** distribution-engineer `hf-date`; branch ws6/hf-date-inference-2026-12-03; worktree C:/repos/gi-wt-hfdate; base 6eb2ea65. C1's failing build is the fire-proof fixture. C1 stays frozen at 9de86a0a.
   **Lesson:** before putting a cause to the user, measure the failing assertion's actual diff, not a plausible mechanism. The specialist's refusal to apply a ruling built on a wrong premise was the right behaviour, and it is worth recording.
+- **HF-DATE** (`hf-date`, 16d191d1, PR #133): the HF export also writes `incidents.parquet` with an explicit Arrow schema, and the card config reads it. incidents.jsonl is byte-identical; `pyarrow>=15,<27` is added to requirements. The card's broken raw-JSONL recipe was replaced. **BOUNCE #1 (gate-hfdate):**
+  - **D1 (prose):** the card's 'The file itself holds plain strings' is now false for the configured Parquet, where 6 date fields are date32.
+  - **Passed (the gate's own route, datasets 5.2.0 / pyarrow 26.0.1):**
+    - Its own per-field fire via the card config: old/main 0, old/C1 3,136 (all `date`), new/main 0, new/C1 0.
+    - The old card recipe on C1 data also gives 3,136.
+    - Parquet↔JSONL with pyarrow only, every row and field typed: 0 mismatches on main and on C1.
+    - The regression test fails on the old code (6,279 of 12,000).
+    - JSONL byte-identical old vs new; two builds byte-identical; `sha256sum -c` 7/7; no data diff; 0 C0/CR bytes.
+  - **Advisories:** A1 the control test's bare except; A2 a new importorskip; A3 no card↔parquet feature-equality test (the gate measured them equal) — these three are routed now. A4 created_by is pyarrow-version-specific (nothing compares across environments today). A5 the pyarrow<27 cap will clash with datasets 6. A6 the Hub viewer and LFS behaviour are unproven until the first publish. A7 self_check 7/7 was not re-derived in a fresh clone (CI covers it).
 - **WS2-T2 (the human validation study) stays BLOCKED** on the second annotator (WS5-T2a / RU-20 e4). C4 (the D180 assisted relabel) is its interim route.
 
 ## 🧭 2026-11-30: USER GOAL (part 3): "hard audit the whole repo. apply the carlini loop, verify opportunities for improvement."
