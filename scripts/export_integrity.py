@@ -315,14 +315,14 @@ def _mapping_errors(label: str, live: list[dict], held: dict[str, tuple[set[str]
         target must be a live attack-pattern (type "uses") / vulnerability (type "exploits") whose
         technique / CVE that standing row actually holds in data/incidents.json."""
     errs: list[str] = []
-    inc_of = {o["id"]: o.get("x_incident_id") for o in live if o.get("type") == "x-genai-incident"}
+    inc_of = {o["id"]: o.get("x_incident_id") for o in live if o.get("type") == "x-genai-incident" and o.get("id")}
     tech_of = {}
     for o in live:
-        if o.get("type") == "attack-pattern":
+        if o.get("type") == "attack-pattern" and o.get("id"):
             ext = [r.get("external_id") for r in o.get("external_references") or []
                    if r.get("source_name") == "mitre-atlas"]
             tech_of[o["id"]] = ext[0] if ext else None
-    cve_of = {o["id"]: o.get("name") for o in live if o.get("type") == "vulnerability"}
+    cve_of = {o["id"]: o.get("name") for o in live if o.get("type") == "vulnerability" and o.get("id")}
     bad_ap = sorted(str(t) for t in tech_of.values() if t not in techniques)
     if bad_ap:
         errs.append(f"{label}: {len(bad_ap)} live attack-pattern(s) for technique(s) no standing row carries "
