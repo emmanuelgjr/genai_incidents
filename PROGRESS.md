@@ -636,6 +636,21 @@ The gate then re-runs only the Verification blocks plus string checks.
   - field-delta 0; benchmark OK; self-check 6/6; 33 id_contract tests pass.
   **The original specialist was stopped**, so this goes to a fresh specialist, `w1-idc2`: D2, D3 and the !cancelled() steps for W3a. D1 is resolved by the W3a integration; the specialist must also confirm no other merge-running job is shallow. Order: W3a merges → foreman integrates main into W1-IDC → re-gate.
 - **✅ MAIN GREEN AGAIN (agreement 7(a)), 2026-12-03:** every workflow passed on de159b98, the PGFIX merge plus its board commit: Validate 47152093564, Deploy GitHub Pages 47152093632, a11y 47152093538, CodeQL 47152092307. Main's Pages deploy was red from bbfd73d3 to de159b98, about 21 h, and the live site served the 0ae01cbd deploy during that window.
+- **✅ W3a DONE (2026-12-03), merge 1de4e168** (second parent 8328632d). **gate-w3a: BOUNCE #1, then HOLD on 8328632d with 0 open defects.**
+  - **Re-gate evidence:** the gate's own bounce-1 probe (a module-level skip plus importorskip) now exits 1 with UNLISTED SKIP lines; it exited 0 before. Making pytest_collectreport a no-op fails 3 tests. CodeQL is removed from MONITORED and the triggers, and the CHANGELOG matches; the foreman string-checked this against main_red.py:46 and main-red-alert.yml (7(d)). The exit-5→1 mapping applies only with an unlisted skip. Stale-entry warnings are scoped by context.
+  - **The HOLD's three PASS conditions, measured by the foreman on run 47154670644 (head 8328632d):** (1) conclusion success, with validate 3.12/3.13, package-compat 3.10/3.11 and required-gate all success; (2) both legs log `ok: 2 skip(s), every one on the allowlist` with no UNLISTED and 0 stale warnings, at 2049 passed, 2 skipped, 1 xfailed; (3) both legs print `[verify-data-integrity] clean: docs/data (38 files), docs/taxii2 (11 files), docs/misp (38 files)`. **→ PASS.**
+  - **Live proof of the required-gate:** the superseded run 47152549399 was cancelled, and its required-gate concluded FAILURE.
+  - **Advisories / follow-ups (W3a-F):**
+    - 04-ci-workflows.md:113 §6.1 still lists CodeQL; it needs a dated supersede note (agreement 4).
+    - The allowlist format test requires '::', so a module-level skip can never be allowlisted.
+    - ci_status does not filter by event.
+    - A manually cancelled main validate makes Pages wait 45 min, then fail closed.
+    - CI-24 is unresolved.
+  - **Post-merge checks owed (agreement 7(a)):**
+    - main CI on this merge, including the new pages validate-gate;
+    - `gh workflow run main-red-alert.yml -f dry_run=true` once, then read its summary (a read-only dry run);
+    - the next weekly auto-refresh should log `ok: 6 skip(s)` from a full-depth checkout.
+  - **W1-IDC must now integrate this merge**: its depth-1 defect is resolved by fetch-depth 0, and its validate steps need !cancelled().
 - **WS2-T2 (the human validation study) stays BLOCKED** on the second annotator (WS5-T2a / RU-20 e4). C4 (the D180 assisted relabel) is its interim route.
 
 ## 🧭 2026-11-30: USER GOAL (part 3): "hard audit the whole repo. apply the carlini loop, verify opportunities for improvement."
