@@ -267,9 +267,9 @@ hand-curated when the dataset was seeded (first committed 2026-05-12, and
 was chosen is not recorded. For these files `source-provided` describes the code path,
 a value taken as written from a committed file. It does **not** mean the value was copied
 from an upstream authority, and it can disagree with one. Measured 2026-12-03: of the 134
-rows in `ingest/cve_incidents.json`, 116 have an NVD record in
-`ingest/cve_nvd_expanded.json`; of those 116, 61 carry a different CVSS score and 31 a
-different severity. For example, `CVE-2024-31462` is curated `High` 7.5 where NVD has
+rows in `ingest/cve_incidents.json`, 126 have their CVE id as a record in
+`ingest/cve_nvd_expanded.json` (116 created from NVD, 10 from GHSA); of those 126, 68 carry
+a different CVSS score and 35 a different severity, reading GHSA's `Moderate` as `Medium`. For example, `CVE-2024-31462` is curated `High` 7.5 where NVD has
 `Medium` 6.3. Merge keeps the higher severity, so the curated value ships, as `INC-04223`,
 labelled `source-provided`.
 

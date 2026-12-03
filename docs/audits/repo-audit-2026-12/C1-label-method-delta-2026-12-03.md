@@ -149,8 +149,11 @@ take-the-higher-severity rule lost to another member's defaulted `Medium`: `INC-
 
 **Hand-curated seed files (user ruling D186).** `source-provided` on the eight
 hand-curated files describes the code path, not an upstream authority. Of the 134 rows of
-`ingest/cve_incidents.json`, 116 have an NVD record in `ingest/cve_nvd_expanded.json`; 61
-of those carry a different CVSS score and 31 a different severity. `CVE-2024-31462` is
+`ingest/cve_incidents.json`, 126 have their CVE id as a record in
+`ingest/cve_nvd_expanded.json` (116 created from NVD, 10 from GHSA); of those 126, 68 carry a
+different CVSS score and 35 a different severity, reading GHSA's `Moderate` as `Medium`
+(38 if it is not). Correction at foreman string-check: the figures first written here,
+116/61/31, counted only the NVD-created records and left out the 10 GHSA-created ones. `CVE-2024-31462` is
 curated `High` 7.5, NVD `Medium` 6.3; merge keeps the higher, so `INC-04223` ships `High`,
 `source-provided`.
 
