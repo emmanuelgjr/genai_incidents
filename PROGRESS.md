@@ -607,6 +607,22 @@ The gate then re-runs only the Verification blocks plus string checks.
   - A2: the code implements 'ledger minus live-again', where criterion 1's text says 'equal'. This is consistent with the design and stated in the CHANGELOG.
   - A4: confirmed that validate never verified the built exports; W3a's step closes this.
   Next: main Pages CI on this merge must go green (agreement 7(a)).
+- **W3a BOUNCE #1 (gate-w3a on afb8ab49, 2026-12-03).** Base de159b98 (measured); the task diff is 34 files and touches no data/*.json.
+  **DEFECTS:**
+  - (1) R14: scripts/ci_skip_gate.py hooks only pytest_runtest_logreport, so module-level `pytest.skip(allow_module_level=True)` and top-level importorskip (CollectReport) bypass it and print a false 'ok: 0 skip(s)'. Scratch probe: exit 0 with 2 skipped. Latent today, but the check cannot fire on that input.
+  - (2) R09: CodeQL is listed as monitored but can never alert. Its runs on main have event 'dynamic' (default setup); collect(), _is_main_push and the workflow `if` all require 'push'. The CHANGELOG claims CodeQL is monitored.
+  **Advisories:** anchor the !cancelled test after Unit tests, not Re-merge; the pytest regex misses `python3 -m pytest` and `make test`; a missing allowlist file gives a traceback rather than ::error::; stale allowlist entries are not flagged; ci_status counts any Validate run on the SHA (minor; env policy covers it); a manually cancelled validate makes pages wait 45 min, then fail closed; actionlint did not finish in 120 s.
+  **Passed (gate's own mutations):**
+  - _is_main_push forced to True: a test fails. SHA filter removed: a test fails. always() in place of !cancelled(): a test fails.
+  - required-gate needs equal every job (tested).
+  - Allowlist: 6 exact nodeid+reason entries.
+  - No Pages deadlock: validate has no push path filter, and main runs are never cancelled.
+  - main-red-alert ignores fork and PR events.
+  - Pages-integrity step run in scratch: clean, then fails with 1971 vs 1983 after the 12 tombstones are stripped.
+  - Pins verified against tags (checkout v7.0.1, setup-python v7.1.0).
+  - CHANGELOG union: nothing lost.
+  - CI on afb8ab49: package-compat 3.10/3.11, a11y and CodeQL green; validate 47152549399 still in progress.
+  Redispatched to `w3a-ci` (same instance; it is responsive) with both defects and the cheap advisories.
 - **WS2-T2 (the human validation study) stays BLOCKED** on the second annotator (WS5-T2a / RU-20 e4). C4 (the D180 assisted relabel) is its interim route.
 
 ## 🧭 2026-11-30: USER GOAL (part 3): "hard audit the whole repo. apply the carlini loop, verify opportunities for improvement."
