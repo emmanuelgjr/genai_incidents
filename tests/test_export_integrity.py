@@ -265,7 +265,7 @@ def test_huggingface_build_ships_manifest_and_sums(tmp_path):
     m = json.loads((tmp_path / ei.MANIFEST_NAME).read_text(encoding="utf-8"))
     assert ei.validate_manifest(m) == [] and m["incident_count"] == n == STATS["incident_count"]
     listed = ei.parse_sums((tmp_path / "SHA256SUMS").read_text(encoding="utf-8"))
-    assert set(listed) == {"incidents.jsonl", "README.md", "build_manifest.json",
+    assert set(listed) == {"incidents.jsonl", "incidents.parquet", "README.md", "build_manifest.json",
                            "NOTICE-DATA", "LICENSE-DATA", "LICENSES/Apache-2.0.txt"}  # D172
 
 

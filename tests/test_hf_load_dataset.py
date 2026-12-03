@@ -144,16 +144,16 @@ def test_the_load_test_fires_on_the_v2_14_0_shape(built, tmp_path):
         ds_mod.load_dataset(str(old), split="train", cache_dir=str(tmp_path / "c"))
 
 
-def test_documented_raw_jsonl_recipe_runs_verbatim(built, tmp_path, monkeypatch):
-    """Executes the card's own "Loading the raw JSONL file" snippet, unedited,
-    in the built folder, and checks the row count."""
+def test_documented_direct_file_recipe_runs_verbatim(built, tmp_path, monkeypatch):
+    """Executes the card's own "Loading the files directly" snippet, unedited,
+    in the built folder, and checks every row against the JSONL."""
     _datasets()
     import re
     out, n, _ = built
     card = (out / "README.md").read_text(encoding="utf-8")
-    sec = card.split("### Loading the raw JSONL file", 1)[1].split("### ", 1)[0]
+    sec = card.split("### Loading the files directly", 1)[1].split("### ", 1)[0]
     code = re.search("```python" + chr(10) + "(.*?)```", sec, re.S).group(1)
-    assert "features=features" in code
+    assert "incidents.parquet" in code
     monkeypatch.chdir(out)
     monkeypatch.setenv("HF_DATASETS_CACHE", str(tmp_path / "cache"))
     ns: dict = {}
@@ -161,6 +161,93 @@ def test_documented_raw_jsonl_recipe_runs_verbatim(built, tmp_path, monkeypatch)
     assert len(ns["ds"]) == n
     assert_loaded_equals_file(ns["ds"], out / "incidents.jsonl")
     assert n == json.loads((DATA / "stats.json").read_text(encoding="utf-8"))["incident_count"]
+
+
+def test_card_features_equal_the_parquet_schema(built):
+    """The card's declared schema and the file's own schema must be one schema."""
+    import pyarrow.parquet as pq
+    import yaml
+    from datasets import Features
+    out, _, _ = built
+    card = (out / "README.md").read_text(encoding="utf-8").split("---")[1]
+    declared = Features._from_yaml_list(yaml.safe_load(card)["dataset_info"]["features"])
+    assert declared.arrow_schema.equals(pq.read_schema(out / "incidents.parquet"))
+
+
+def test_the_card_reads_the_parquet_and_the_jsonl_is_not_the_config(built):
+    out, _, _ = built
+    card = (out / "README.md").read_text(encoding="utf-8")
+    assert "data_files: incidents.parquet" in card
+    assert "data_files: incidents.jsonl" not in card
+    assert (out / "incidents.parquet").exists()
+
+
+def test_parquet_rows_equal_the_jsonl_rows_without_the_loader(built):
+    """Independent of `datasets`: read the Parquet with pyarrow only."""
+    import pyarrow.parquet as pq   # a requirement now: a missing import is a failure
+    import datetime
+    out, n, jsonl = built
+    t = pq.read_table(out / "incidents.parquet")
+    assert t.num_rows == n
+    got = t.to_pylist()
+    assert all(isinstance(r["added"], datetime.date) for r in got)
+    assert all(isinstance(r["date"], str) for r in got)
+    for g, w in zip(got, _rows(jsonl)):
+        assert _same(_norm(g), w), w["id"]
+
+
+def _synthetic_corpus(tmp_path, monkeypatch, rows=12_000, pad=1_500):
+    """A corpus whose first ~10 MB read-block holds ONLY full-ISO `date`s and
+    whose last row has a partial one (so `date` is declared string). The
+    default `datasets` JSON chunk is 10 MB: a chunk that is all full dates is
+    inferred as timestamp. This does not depend on where today's data puts its
+    boundaries: it is larger than one chunk by construction."""
+    src = tmp_path / "data"
+    src.mkdir()
+    base = {"title": "t", "severity": "low", "quality_tier": "auto", "tier": "feed",
+            "corpus": "security", "description": "x" * pad, "year": 2024}
+    inc = []
+    for i in range(rows):
+        d = "2024-%02d-%02d" % (1 + i % 12, 1 + i % 28)
+        inc.append({**base, "id": f"INC-{i:05d}", "date": d})
+    inc[-1]["date"] = "2024-05"
+    (src / "incidents.json").write_text(json.dumps({"incidents": inc}), encoding="utf-8")
+    monkeypatch.setattr(hf, "DATA", src)
+    out = tmp_path / "hf"
+    n, jsonl = hf.build(out)
+    assert jsonl.stat().st_size > (11 << 20)   # more than one 10 MiB chunk
+    return out, n, jsonl
+
+
+def test_date_survives_a_chunk_of_only_full_dates(tmp_path, monkeypatch):
+    """HF-DATE regression: on the pre-fix export this returns
+    '2024-01-01 00:00:00' for the first thousands of rows."""
+    ds_mod = _datasets()
+    out, n, jsonl = _synthetic_corpus(tmp_path, monkeypatch)
+    ds = ds_mod.load_dataset(str(out), split="train", cache_dir=str(tmp_path / "c"))
+    assert len(ds) == n
+    assert_loaded_equals_file(ds, jsonl)
+    assert ds[0]["date"] == "2024-01-01" and ds[n - 1]["date"] == "2024-05"
+
+
+def test_the_json_loader_really_does_corrupt_dates_on_that_corpus(tmp_path, monkeypatch):
+    """Control: loading the same JSONL through the loader the card warns about
+    must differ, else the test above could pass without the fix."""
+    ds_mod = _datasets()
+    out, n, jsonl = _synthetic_corpus(tmp_path, monkeypatch)
+    try:
+        ds = ds_mod.load_dataset("json", data_files=str(jsonl), split="train",
+                                 cache_dir=str(tmp_path / "c2"))
+    except Exception as e:
+        # failing outright is the other documented symptom, and only that one
+        chain, cur = [], e
+        while cur is not None:
+            chain.append(str(cur))
+            cur = cur.__cause__
+        assert "timestamp" in " | ".join(chain), chain   # the date-inference failure, not any error
+        return
+    assert ds[0]["date"] != "2024-01-01"
+    assert ds[0]["date"] == "2024-01-01 00:00:00"
 
 
 def test_all_iso_date_fields_are_typed_date32_and_partial_ones_are_not(built):
