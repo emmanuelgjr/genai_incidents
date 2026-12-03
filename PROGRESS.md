@@ -784,6 +784,13 @@ The gate then re-runs only the Verification blocks plus string checks.
   - **PR #133 CI** 47221033154: validate 3.12/3.13, package-compat and required-gate all success; `ok: 2 skip(s)`; 2114 passed; field-delta 0; Pages-integrity clean.
   - **Follow-ups (HF-DATE-F):** the pyarrow<27 cap will clash with datasets 6; Parquet bytes vary with the pyarrow version (created_by); **the Hub viewer and Parquet config are unproven until the next HF publish** (check at the next release); the card's Dates examples could list the nested fields (optional).
   - **Unblocks C1:** the foreman integrates main into C1 and re-runs CI.
+- **C1 integration (foreman), ef3f219a:** main c0a6158e merged into C1 at 9de86a0a.
+  - **Merge:** the CHANGELOG conflict was resolved as a union. export_huggingface.py and DATA_DICTIONARY auto-merged; 0 C0/CR bytes.
+  - **Measured on the integrated tree:**
+    - **HF load tests with `datasets` 5.2.0 (REQUIRE_DATASETS=1): 16 passed**, the case that was red.
+    - field-delta `fields_changed={'label_method': 16031} errors=0` (declared);
+    - id_contract ok; benchmark OK; hygiene clean.
+  - **Next:** PR #130 marked ready; validate run 47226290659 on ef3f219a is pending. The content gate (gate-c1) passed on 9de86a0a, and the integration adds only main's merged work plus the CHANGELOG union, following the W4/W1-IDC integration precedent. **Recordable PASS when this run is green.**
 - **WS2-T2 (the human validation study) stays BLOCKED** on the second annotator (WS5-T2a / RU-20 e4). C4 (the D180 assisted relabel) is its interim route.
 
 ## 🧭 2026-11-30: USER GOAL (part 3): "hard audit the whole repo. apply the carlini loop, verify opportunities for improvement."
