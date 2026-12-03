@@ -26,6 +26,8 @@ The guard is `scripts/input_guard.py`. It compares each input with its previous 
 | (e) `ingest/*.provenance.json` | Run metadata (hashes, stats, window), not merge rows. | By design. |
 | Also | `ingest/atlas/`, `ingest/snapshots/` (directories; ATLAS pin vs snapshot sha is checked by `lint_atlas_ids.py`), `ingest/_state/source_health.json` (state), `data/legacy_consolidated.json` (regenerated, gitignored) | Not row inputs of the merge, or checked elsewhere. |
 
+> **Update 2026-12-03 (corrects the coverage claim of row (b) above only; the rest of the table stands; do not regenerate or edit the row (b) text).** Row (b) says the `legacy/incidents.json` shrink was caught by the HIAI attachment gate "incidentally and for that row only", which reads as one lucky 10-row drop. The W1-4.1 gate re-ran it and recorded that the legacy shrink is caught on every tested drop, 5 drop shapes in all, by the HIAI attachment check, not only for that one row (the "5 drop shapes" figure is gate testimony recorded on `PROGRESS.md` at the W1-4.1 re-gate entry, line 553 at this date; not re-run for this note). The original warning still holds: the catch is incidental, not a designed check on `legacy/`, and `legacy/` remains outside `scripts/input_guard.py`'s file set.
+
 ## Known limits (follow-ups, not built here)
 
 - A same-count replacement is not caught (for example a REJECTED to PUBLISHED flip in `cve_rejections`). The guard compares counts.
