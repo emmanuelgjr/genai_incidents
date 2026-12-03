@@ -760,6 +760,16 @@ The gate then re-runs only the Verification blocks plus string checks.
   - **Open follow-ups:** FU-CODE-F1 (completeness of held mappings), F2 (merge_and_dedupe.py:2051 comment, after C1), F3 (the oecd probe-state swallow disables a gate), F4 (verifier header wording), F5 (CRLF raw-text paragraph split).
 - **⛔ C1 CI RED on 9de86a0a (run 47184715102), which counts as bounce #2 and was ESCALATED TO THE USER.** test_hf_load_dataset fails on both legs: `3136 loaded rows differ from their JSONL line`. Foreman-measured cause: `datasets` loads label_method as a struct with all 12 keys, while 15,993 rows carry only some keys. Local gates could not see it because `datasets` is not installed.
 - **D187 USER RULING (2026-12-03): pad in the HF export only (Recommended).** export_huggingface writes all 12 label_method keys per row, with null where the field is empty. data/incidents.json stays sparse; its size and validator rule are unchanged. Routed to `c1-labelmethod`, with a requirement to run the HF test in a scratch venv with `datasets` installed, failing before the fix and passing after.
+- **Main CI on the FU-CODE merge (6eb2ea65): green.** Validate 47207696786, Pages 47207697066, a11y 47207697284, CodeQL 47207694402, Main red alert ×2.
+- **⚠ D187 WAS BASED ON A FOREMAN MISDIAGNOSIS (7(c)).** I told the user the C1 HF failure came from partial label_method keys. I had measured that the keys were partial, but not WHERE the loaded rows differ. `c1-labelmethod` refused to implement D187 and measured the real cause:
+  - all 3,136 mismatches are in `date` (JSONL rows 9627-12762, all full YYYY-MM-DD);
+  - `datasets`' JSON builder reads ~10 MB chunks with no schema and infers `timestamp[s]` for an all-full-date chunk, which the cast back renders as 'YYYY-MM-DD 00:00:00';
+  - label_method is ALREADY padded to 12 keys by `_unify`; 15,955 rows carry null keys;
+  - the bug is latent and predates C1: main's build of 45,953,200 bytes gives 0 differing rows, C1's of 52,426,337 bytes gives 3,136.
+  **The foreman verified independently:** in the HF JSONL every row has exactly 12 label_method keys; a raw `load_dataset` without features fails with `Couldn't cast array of type timestamp[s] to null`.
+  The 9 retained rows ARE in HF, with label_method null. **D187 is void.**
+- **D188 USER RULING (2026-12-03): fix the date bug first (Recommended).** It is a separate gated task, HF-DATE, that makes the HF export immune to timestamp inference regardless of chunk boundaries. C1 then merges unchanged, with label_method in HF. **Dispatched:** distribution-engineer `hf-date`; branch ws6/hf-date-inference-2026-12-03; worktree C:/repos/gi-wt-hfdate; base 6eb2ea65. C1's failing build is the fire-proof fixture. C1 stays frozen at 9de86a0a.
+  **Lesson:** before putting a cause to the user, measure the failing assertion's actual diff, not a plausible mechanism. The specialist's refusal to apply a ruling built on a wrong premise was the right behaviour, and it is worth recording.
 - **WS2-T2 (the human validation study) stays BLOCKED** on the second annotator (WS5-T2a / RU-20 e4). C4 (the D180 assisted relabel) is its interim route.
 
 ## 🧭 2026-11-30: USER GOAL (part 3): "hard audit the whole repo. apply the carlini loop, verify opportunities for improvement."
