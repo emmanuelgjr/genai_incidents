@@ -791,6 +791,12 @@ The gate then re-runs only the Verification blocks plus string checks.
     - field-delta `fields_changed={'label_method': 16031} errors=0` (declared);
     - id_contract ok; benchmark OK; hygiene clean.
   - **Next:** PR #130 marked ready; validate run 47226290659 on ef3f219a is pending. The content gate (gate-c1) passed on 9de86a0a, and the integration adds only main's merged work plus the CHANGELOG union, following the W4/W1-IDC integration precedent. **Recordable PASS when this run is green.**
+- **⚠ C1 CI RED on ef3f219a (run 47226290659): an INTEGRATION REGRESSION from FU-CODE, not a C1 defect.** 5 tests in test_live_docs_sweep fail.
+  - **Cause (the foreman reproduced it):** FU-CODE W2-F (c) (merged 83ab86e6) matches tense phrases inside stats-marker spans, on the premise that a span is 'a generated number, never prose'. That premise is false: `stats:version` renders `2.14.0+main` under D132 whenever the data differs from the release. C1's README:52 is flagged '+main ... outside any marker', and the message is also wrong.
+  - **Impact:** latent on main today because the data equals the release. **The next weekly refresh PR would go red the same way.**
+  - **Misses:** the FU-CODE gate accepted the specialist's 'spans hold numbers' premise without checking the version span; a 7(c)-style premise miss carried through the gate.
+  - **C1's count:** this is an external regression, so it is NOT counted as a C1 bounce. C1 content passed and CI is otherwise green (field-delta, integrity).
+  - **DISPATCHED LDS-FIX:** pipeline-engineer `lds-fix`; branch ws4/livedocs-main-span-fix-2026-12-04; worktree C:/repos/gi-wt-lds. The fix must keep W2-F (c)'s intent: hand-typed phrases in spans are still caught. **Order:** LDS-FIX merges → re-integrate main into C1 → C1 CI → merge.
 - **WS2-T2 (the human validation study) stays BLOCKED** on the second annotator (WS5-T2a / RU-20 e4). C4 (the D180 assisted relabel) is its interim route.
 
 ## 🧭 2026-11-30: USER GOAL (part 3): "hard audit the whole repo. apply the carlini loop, verify opportunities for improvement."
