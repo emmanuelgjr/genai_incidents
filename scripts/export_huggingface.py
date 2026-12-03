@@ -1,7 +1,8 @@
 """
 Build a Hugging Face Datasets package for the incident corpus:
 
-  dist/hf/incidents.jsonl   one incident per line (load_dataset-friendly)
+  dist/hf/incidents.parquet the rows with an explicit schema (what load_dataset reads)
+  dist/hf/incidents.jsonl   the same rows, one incident per line (for line-oriented tools)
   dist/hf/README.md         dataset card (YAML front matter + usage)
   dist/hf/build_manifest.json, dist/hf/SHA256SUMS   provenance + integrity
 
@@ -10,8 +11,9 @@ Then optionally push to the Hub:
   HF_TOKEN=...  python scripts/export_huggingface.py --push --repo <user>/genai-incidents
 
 `dist/` is a build artifact (gitignored). The JSONL is a flat projection of
-data/incidents.json["incidents"], so `datasets.load_dataset("json", ...)`
-and `load_dataset("<repo>")` both work.
+data/incidents.json["incidents"]; the Parquet file holds the same rows with an
+explicit schema, and `load_dataset("<repo>")` reads it. Do not load the JSONL
+through `load_dataset("json", ...)` (HF-DATE: it infers dates as timestamps).
 """
 
 from __future__ import annotations
@@ -55,7 +57,7 @@ size_categories:
   - {size_cat}
 configs:
   - config_name: default
-    data_files: incidents.jsonl
+    data_files: incidents.parquet
 {features_yaml}---
 
 # GenAI & Agentic AI Security Incidents
@@ -134,21 +136,22 @@ date values; `.isoformat()` gives the string in the file. A field with any other
 `date` (which has partial values like `2023-04`), stays a string. The file itself holds plain strings.
 Every row carries every key; a key that does not apply to a row is null (absent from the full JSON).
 
-### Loading the raw JSONL file
+### Loading the files directly
 
-`load_dataset("{repo}")` and loading a downloaded copy of this folder work as shown above. If
-you load `incidents.jsonl` on its own with `load_dataset("json", data_files=...)`, pass the
-schema this card declares; otherwise the loader infers types from the first block and fails on
-keys that are null there. Run this in the folder holding `README.md` and `incidents.jsonl`
-(`Features._from_yaml_list` is a `datasets` internal, tested with one release each of `datasets` 3.6 and 5.2):
+`load_dataset("{repo}")` and loading a downloaded copy of this folder read `incidents.parquet`, which
+carries this card's schema inside the file, so nothing is inferred and every `date` comes back exactly
+as it is in the JSONL. To load a downloaded file on its own, load the Parquet file:
 
 ```python
-import yaml
-from datasets import Features, load_dataset
-card = open("README.md", encoding="utf-8").read().split("---")[1]
-features = Features._from_yaml_list(yaml.safe_load(card)["dataset_info"]["features"])
-ds = load_dataset("json", data_files="incidents.jsonl", features=features, split="train")
+from datasets import load_dataset
+ds = load_dataset("parquet", data_files="incidents.parquet", split="train")
 ```
+
+`incidents.jsonl` holds the same rows and is meant for line-oriented tools (`json.loads` on each
+line returns the plain strings). Do not pass it to `load_dataset("json", ...)`: that loader infers
+column types chunk by chunk, reads a block of all-full-date `date` values as timestamps, and returns
+`"2020-03-09 00:00:00"` for `"2020-03-09"`, or fails to load, depending on where the chunk boundaries
+fall. Passing `features=` does not prevent this, because the cast happens after the inference.
 
 ### Source freshness
 
@@ -391,6 +394,49 @@ def features_yaml(feats, n):
     return chr(10).join(lines) + chr(10)
 
 
+# --- HF-DATE: Parquet with an explicit schema ------------------------------
+# `datasets` reads JSONL in ~10 MB chunks through pyarrow.json.read_json with
+# NO schema, and casts to the card's features only afterwards. A chunk whose
+# `date` values are all full YYYY-MM-DD is inferred as timestamp[s] and comes
+# back as "YYYY-MM-DD 00:00:00"; the raw-file load fails outright. Which chunk
+# is affected depends on where byte boundaries fall, so no JSONL-side change
+# can be made safe. Parquet carries its schema, so nothing is inferred: the
+# card's `configs.data_files` points here, and incidents.jsonl ships unchanged
+# for line-oriented tools.
+
+def _arrow_type(t):
+    import pyarrow as pa
+    if isinstance(t, dict):
+        return pa.struct([pa.field(k, _arrow_type(t[k])) for k in sorted(t)])
+    if isinstance(t, list):
+        return pa.list_(_arrow_type(t[0]))
+    return {"string": pa.string(), "int64": pa.int64(), "float64": pa.float64(),
+            "bool": pa.bool_(), "date32": pa.date32()}[t]
+
+
+def _py_value(v, t):
+    """JSON value -> the Python value pyarrow expects for descriptor t."""
+    if v is None:
+        return None
+    if isinstance(t, dict):
+        return {k: _py_value(v.get(k), t[k]) for k in sorted(t)}
+    if isinstance(t, list):
+        return [_py_value(x, t[0]) for x in v]
+    if t == "date32":
+        import datetime
+        return datetime.date.fromisoformat(v)
+    return v
+
+
+def write_parquet(rows, feats, path):
+    import pyarrow as pa
+    import pyarrow.parquet as pq
+    schema = pa.schema([pa.field(k, _arrow_type(feats[k])) for k in sorted(feats)])
+    cols = {k: [_py_value(r.get(k), feats[k]) for r in rows] for k in feats}
+    table = pa.Table.from_pydict(cols, schema=schema)
+    pq.write_table(table, path, compression="zstd", row_group_size=2000)
+
+
 def build(out_dir: Path) -> tuple[int, Path]:
     # NOTE FOR WS3-T6 (invariant 7, `description_safe`) -- read before you
     # change the line that writes each row.
@@ -420,6 +466,7 @@ def build(out_dir: Path) -> tuple[int, Path]:
     with jsonl.open("w", encoding="utf-8", newline="\n") as fh:
         for inc in incidents:
             fh.write(json.dumps(inc, ensure_ascii=False, sort_keys=True) + "\n")
+    write_parquet(incidents, feats, out_dir / "incidents.parquet")
     n = len(incidents)
     disputed = sum(1 for e in incidents if e.get("status") == "disputed")
     # Invariant 6: the card's counts come from data/stats.json; the rows just

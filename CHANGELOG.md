@@ -7,6 +7,10 @@ ingest expansions, patch bumps for routine refreshes and bug fixes.
 
 ## [Unreleased]
 
+### Fixed - Hugging Face export let `datasets` read `date` as a timestamp (HF-DATE; no data change)
+
+- `datasets` reads `incidents.jsonl` in ~10 MB chunks with no schema and casts to the card's features only afterwards. A chunk whose `date` values are all full `YYYY-MM-DD` is inferred as `timestamp[s]` and comes back as `"2020-03-09 00:00:00"`; loading the file without features fails outright. Measured on the data in this tree (15,999 rows, 45,953,200 JSONL bytes) 0 rows were affected, by where the chunk boundaries fall; on a build with the C1 `label_method` field (52,426,337 bytes) 3,136 rows were. The card's documented raw-JSONL recipe (`features=`) is also affected, because the cast happens after the inference. The build now also writes `incidents.parquet` with an explicit schema (the card's `date32` / string / struct types), and the card's `configs.data_files` points at it; `incidents.jsonl` still ships, unchanged. `load_dataset("<repo>")` and a downloaded copy of the folder read the Parquet file; the card's "Loading the raw JSONL file" section is replaced by "Loading the files directly". `requirements.txt` gains `pyarrow`. Tests: `tests/test_hf_load_dataset.py` (`test_date_survives_a_chunk_of_only_full_dates`, which fails on the previous export with 6,279 of 12,000 synthetic rows differing).
+
 ### Fixed - export-integrity check could not see a withdrawn mapping going live again (PGFIX-F1; no data change)
 
 - `scripts/export_integrity.py` compared tombstones with `ledger ids - live ids`, which mirrors the exporter's own skip-if-live rule, so stripping `revoked` from the 1,971 relationship and attack-pattern tombstones in the built STIX bundle and TAXII collection returned 0 errors. A live relationship must now have a live incident SDO of a standing row as its source and a target (technique / CVE) that row holds in `data/incidents.json`; a live attack-pattern must be a technique some standing row carries. Derived from the corpus rows, not from `export_stix.py`. Tests: `tests/test_export_integrity.py` (`test_pgfix_f1_*`).
