@@ -7,6 +7,10 @@ ingest expansions, patch bumps for routine refreshes and bug fixes.
 
 ## [Unreleased]
 
+### Fixed - live-doc sweep missed wrapped and marker-hidden release-tense phrases (W2-F; no doc change)
+
+- `scripts/check_live_docs.py` matched tense phrases line by line, so "next" + line break + "release" passed, and it matched on text with stats-marker spans blanked, so a phrase typed between the markers was skipped (the HF card source included). Phrases are now matched on whitespace-collapsed text (blockquote markers dropped) including marker spans; number kinds still ignore spans. The docstring wrongly said the release notes are checked for "the first three only"; it now says all except "+main", as the code does. The sweep of the current tree found nothing new; the baseline is unchanged.
+
 ### Fixed - `make clean && make build` was always refused (W1-IDC-F; no data change)
 
 - `Makefile` `clean:` no longer deletes `data/incidents.json`, the committed source of record for stable INC-ids that `merge_and_dedupe.py` has refused to build without since W1-IDC. It still removes the regenerated `data/incidents.min.json` and `INCIDENTS.md` and the untracked `data/legacy_consolidated.json`.

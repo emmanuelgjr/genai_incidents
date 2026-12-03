@@ -99,3 +99,43 @@ def test_hf_card_mutant_fails_the_drift_gate_end_to_end(monkeypatch):
 def test_wider_release_tense_phrases():
     for phrase in ("the upcoming release", "it will ship in 2.15", "will land in a later cut"):
         assert cld.findings_for_text(phrase + " ", is_notes=True), phrase
+
+
+# --- FU-CODE W2-F: wrapped phrases and phrases inside stats-marker spans -------------------------
+NL = chr(10)
+
+
+def _phrases(text, is_notes=False):
+    return {k for k in cld.findings_for_text(text, is_notes) if k.startswith("phrase:")}
+
+
+def test_w2f_phrase_split_across_a_line_wrap_is_found():
+    assert _phrases("This ships in the next" + NL + "release of the dataset.") == {"phrase:next release"}
+    assert _phrases("This ships in the next" + NL + "   release of the dataset.") == {"phrase:next release"}
+    assert _phrases("> quoted: the next" + NL + "> release will add it.") == {"phrase:next release"}
+    assert _phrases("will" + NL + "ship" + NL + "in v9", is_notes=True) == {"phrase:will ship in"}
+
+
+def test_w2f_wrapped_phrase_counts_like_the_unwrapped_one():
+    assert cld.findings_for_text("next release") == cld.findings_for_text("next" + NL + "release")
+
+
+def test_w2f_phrase_inside_a_stats_marker_span_is_found():
+    t = "Count <!-- stats:incident_count -->coming in the next release<!-- /stats:incident_count --> total."
+    assert _phrases(t) == {"phrase:next release"}
+    assert _phrases(t, is_notes=True) == {"phrase:next release"}
+    assert cld.check_card(t) and "next release" in cld.check_card(t)[0]
+
+
+def test_w2f_marker_span_numbers_are_still_ignored_and_clean_prose_is_clean():
+    t = "Holds <!-- stats:incident_count -->15,999<!-- /stats:incident_count --> incidents."
+    assert cld.findings_for_text(t) == cld.Counter()
+    assert _phrases("The release is next" + NL + "to the other one.") == set()
+
+
+def test_w2f_docstring_matches_code():
+    doc = cld.__doc__
+    assert "first three only" not in doc
+    # the notes regex omits exactly "+main"
+    assert "+main" not in cld.NOTES_PHRASE_RE.pattern and "next release" in cld.NOTES_PHRASE_RE.pattern
+    assert "EXCEPT" in doc and "+main" in doc
