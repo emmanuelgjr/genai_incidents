@@ -7,6 +7,14 @@ ingest expansions, patch bumps for routine refreshes and bug fixes.
 
 ## [Unreleased]
 
+### Fixed - arXiv relevance regex held raw backspace bytes (audit 2026-12 V3-N01; no data change)
+
+- `scripts/ingest_arxiv_oaipmh.py`: the `cves?` and `rce` evidence alternatives of `CONCRETE_RE` were wrapped in literal 0x08 bytes instead of a regex word boundary, so they could not match ordinary text. They now use `\b`. The hygiene baseline entry for the file is removed, so a returning control byte fails CI. `make ingest-arxiv` is manual-only and was not run; how many papers the bug excluded cannot be measured offline and is not estimated.
+
+### Fixed - Pages export-integrity check counted STIX tombstones as live incidents (main Pages deploy red after W4)
+
+- `scripts/export_integrity.py` now counts only non-revoked `x-genai-incident` and `vulnerability` SDOs against the standing rows and `incident_count`, and checks the `revoked: true` tombstones separately: the revoked object ids (every type) must equal the ids in `data/feed_withdrawals.json` (less any live again), with none duplicated, and no incident id may be both revoked and standing. MISP has no tombstones and is unchanged. No data change.
+
 ### Added - CI wave, first slice (W3a; 2026-12 audit R09, R13, R14, R30, R77; no data change)
 
 - **Main-red alert (R09, D167).** New `.github/workflows/main-red-alert.yml` runs on `workflow_run` (Validate, Pages, a11y, CodeQL on main) and a 6-hourly watchdog cron. All logic is in `scripts/main_red.py`: one open issue labelled `main-red` per red streak, updated in place, closed when every monitored workflow is green again, escalated (assignee, and the scheduled run goes red) after 24 h. The watchdog also flags a head commit with no validate run 45 min after the commit, or a run stuck for 40 min. `scripts/ci_status.py <sha>` exits non-zero unless validate succeeded on that exact commit (the gate-on-CI rule, 04 section 6.3). Tests (`tests/test_main_red.py`, `tests/test_ci_status.py`) use committed JSON fixtures and show a forced-red fixture opening the issue, a duplicate red leaving it alone and a green closing it. The workflow only fires from the default branch, so the first live run is after merge.

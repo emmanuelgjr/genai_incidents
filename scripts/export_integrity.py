@@ -287,17 +287,46 @@ def _standing_ids_and_cves(root: Path) -> tuple[set[str], set[str], int]:
     return ids, cves, stats["incident_count"]
 
 
-def _sdo_errors(label: str, objects: list[dict], ids: set[str], cves: set[str], n: int) -> list[str]:
-    inc = [o.get("x_incident_id") for o in objects if o.get("type") == "x-genai-incident"]
-    vul = {o.get("name") for o in objects if o.get("type") == "vulnerability"}
+def _ledger(root: Path) -> list[dict]:
+    """Every object the committed withdrawal ledger tombstones (data/feed_withdrawals.json).
+    A synthetic root without the file has an empty ledger."""
+    p = root / "data" / "feed_withdrawals.json"
+    if not p.is_file():
+        return []
+    return [o for w in json.loads(p.read_text(encoding="utf-8")).get("withdrawals", []) for o in w["objects"]]
+
+
+def _sdo_errors(label: str, objects: list[dict], ids: set[str], cves: set[str], n: int,
+                ledger: list[dict] | None = None) -> list[str]:
+    """Live (non-revoked) objects are checked against the corpus; ``revoked: true`` tombstones
+    (R02/D184 RU-08, scripts/export_stix.py _tombstones) are checked separately against the ledger:
+    the revoked ids must be exactly the ledger's ids minus any that are live again, and no
+    incident may be both revoked and standing."""
+    ledger = ledger or []
+    live = [o for o in objects if not o.get("revoked")]
+    dead = [o for o in objects if o.get("revoked")]
+    inc = [o.get("x_incident_id") for o in live if o.get("type") == "x-genai-incident"]
+    vul = {o.get("name") for o in live if o.get("type") == "vulnerability"}
     errs = []
     if len(inc) != n or set(inc) != ids or len(set(inc)) != len(inc):
-        errs.append(f"{label}: {len(inc)} x-genai-incident SDO(s) ({len(set(inc))} distinct) but data/stats.json "
-                    f"incident_count is {n} and the corpus has {len(ids)} standing rows "
+        errs.append(f"{label}: {len(inc)} x-genai-incident SDO(s) ({len(set(inc))} distinct, non-revoked) but "
+                    f"data/stats.json incident_count is {n} and the corpus has {len(ids)} standing rows "
                     f"(missing {sorted(ids - set(inc))[:3]}, extra {sorted(set(inc) - ids, key=str)[:3]})")
     if vul != cves:
         errs.append(f"{label}: vulnerability SDO set differs from the non-rejected CVE ids of standing rows "
                     f"({len(vul)} vs {len(cves)}; missing {sorted(cves - vul)[:3]}, extra {sorted(vul - cves)[:3]})")
+    # tombstones vs the ledger (STIX ids, every type: incident, relationship, attack-pattern, ...)
+    live_stix = {o.get("id") for o in live}
+    want = {o["id"] for o in ledger} - live_stix
+    got = [o.get("id") for o in dead]
+    if set(got) != want or len(set(got)) != len(got):
+        errs.append(f"{label}: {len(got)} revoked object(s) ({len(set(got))} distinct) but the withdrawal ledger "
+                    f"expects {len(want)} (missing {sorted(want - set(got))[:3]}, "
+                    f"not in ledger {sorted(set(got) - want, key=str)[:3]})")
+    rev_inc = {o.get("x_incident_id") for o in dead if o.get("type") == "x-genai-incident"}
+    both = sorted(rev_inc & ids, key=str)
+    if both:
+        errs.append(f"{label}: incident id(s) both revoked and standing: {both[:3]}")
     return errs
 
 
@@ -305,16 +334,19 @@ def export_content_errors(root: Path = ROOT, require: frozenset | set = frozense
     """R22 / audit M21: SHA256SUMS prove a file is the one that was generated, not that it is the
     RIGHT file (sums regenerated over a bundle with an SDO removed still verify). Re-derive the
     expected content from the committed corpus + stats.json and compare with what the exports hold:
-      * STIX bundle: x-genai-incident SDO ids == standing ids == stats incident_count; the
+      * STIX bundle: non-revoked x-genai-incident SDO ids == standing ids == stats incident_count; the
         vulnerability SDO set == the non-rejected CVE ids of standing rows
       * TAXII collection objects.json: the same two checks
       * MISP feed: the set of incident-id tags over all attributes == standing ids
+      * revoked tombstones (STIX/TAXII only; MISP has none): revoked ids == the ledger's ids, and no
+        incident is both revoked and standing
     A tree that exists is always checked; a file belonging to a REQUIRED tree must exist."""
     errors: list[str] = []
     ids, cves, n = _standing_ids_and_cves(root)
+    ledger = _ledger(root)
     stix = root / STIX_REL
     if stix.is_file():
-        errors += _sdo_errors(STIX_REL, json.loads(stix.read_text(encoding="utf-8"))["objects"], ids, cves, n)
+        errors += _sdo_errors(STIX_REL, json.loads(stix.read_text(encoding="utf-8"))["objects"], ids, cves, n, ledger)
     elif "docs/data" in require:
         errors.append(f"{STIX_REL}: missing although docs/data is required -- run scripts/export_stix.py")
     taxii = sorted(root.glob(TAXII_OBJECTS_GLOB))
@@ -323,7 +355,7 @@ def export_content_errors(root: Path = ROOT, require: frozenset | set = frozense
             errors.append("docs/taxii2: no collection objects.json -- run scripts/export_taxii.py")
         for t in taxii:
             objs = json.loads(t.read_text(encoding="utf-8")).get("objects", [])
-            errors += _sdo_errors(t.relative_to(root).as_posix(), objs, ids, cves, n)
+            errors += _sdo_errors(t.relative_to(root).as_posix(), objs, ids, cves, n, ledger)
     misp_dir = root / "docs" / "misp"
     if misp_dir.is_dir() or "docs/misp" in require:
         seen: set[str] = set()
