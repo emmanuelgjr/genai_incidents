@@ -59,3 +59,15 @@ def test_aim_load_accumulated(tmp_path):
     p.write_text(json.dumps({"not": "a list"}), encoding="utf-8")
     with pytest.raises(SystemExit):
         aim.load_accumulated(p)
+
+
+def test_restore_hint_is_a_repo_relative_path_that_git_can_resolve(tmp_path, monkeypatch, capsys):
+    """The hint was the bare basename; from the repo root `git checkout -- <name>` matches nothing."""
+    for mod, call in ((aiaaic, aiaaic.committed_count), (aim, aim.load_accumulated)):
+        monkeypatch.setattr(mod, "ROOT", tmp_path)
+        p = tmp_path / "ingest" / "x_incidents.json"
+        p.parent.mkdir(exist_ok=True)
+        p.write_text("garbage", encoding="utf-8")
+        with pytest.raises(SystemExit) as ei:
+            call(p)
+        assert "git checkout -- ingest/x_incidents.json" in str(ei.value)

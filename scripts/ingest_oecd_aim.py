@@ -383,6 +383,14 @@ def select_recent_biased_sample(
     return out
 
 
+def _rel(path: Path) -> str:
+    """Repo-relative POSIX path (what `git checkout --` needs from the repo root)."""
+    try:
+        return path.relative_to(ROOT).as_posix()
+    except ValueError:
+        return str(path)
+
+
 def load_accumulated(out_path: Path) -> list[dict]:
     """Previously committed accumulated entries. Missing file -> [] (first run). A file that exists
     but is unreadable/unparseable/not a list FAILS CLOSED: [] would let the caller overwrite the
@@ -397,7 +405,7 @@ def load_accumulated(out_path: Path) -> list[dict]:
         raise SystemExit(
             f"[aim] FATAL: {out_path} exists but is unreadable/unparseable "
             f"({type(e).__name__}: {e}); refusing to overwrite accumulated entries. "
-            f"Restore it: git checkout -- {out_path.name}"
+            f"Restore it: git checkout -- {_rel(out_path)}"
         )
     return existing
 

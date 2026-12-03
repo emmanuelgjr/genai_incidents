@@ -93,11 +93,16 @@ def findings_for_text(text: str, is_notes: bool = False) -> Counter:
     return c
 
 
+NL_SENTINEL = chr(10)
+
+
 def _collapse(text: str) -> str:
     """Whitespace-collapsed text for phrase matching: drop leading blockquote markers, then fold
-    every whitespace run (including line breaks) to one space, so a wrapped phrase still matches."""
+    every whitespace run (including single line breaks) to one space, so a wrapped phrase still
+    matches. A blank line is a paragraph boundary and is kept as a newline: a phrase never spans it."""
     text = re.sub(r"^[ \t]*(?:>[ \t]*)+", "", text, flags=re.M)
-    return re.sub(r"\s+", " ", text)
+    paras = re.split(r"\n[ \t]*\n\s*", text)
+    return NL_SENTINEL.join(re.sub(r"\s+", " ", p) for p in paras)
 
 
 def check_card(card: str) -> list[str]:

@@ -139,3 +139,9 @@ def test_w2f_docstring_matches_code():
     # the notes regex omits exactly "+main"
     assert "+main" not in cld.NOTES_PHRASE_RE.pattern and "next release" in cld.NOTES_PHRASE_RE.pattern
     assert "EXCEPT" in doc and "+main" in doc
+
+
+def test_w2f_phrase_does_not_span_a_paragraph_break():
+    assert _phrases("The release is next" + NL + NL + "release: see notes.") == set()
+    assert _phrases("is next" + NL + "   " + NL + "release") == set()
+    assert _phrases("is next" + NL + "release") == {"phrase:next release"}      # a single wrap still matches

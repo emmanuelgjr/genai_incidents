@@ -672,6 +672,14 @@ def check_headline_system_sanity(data_rows: list[list[str]], col: dict[str, int]
         )
 
 
+def _rel(path: Path) -> str:
+    """Repo-relative POSIX path (what `git checkout --` needs from the repo root)."""
+    try:
+        return path.relative_to(ROOT).as_posix()
+    except ValueError:
+        return str(path)
+
+
 def committed_count(path: Path) -> int:
     """Row count of the committed output. Missing -> 0 (first run). Exists-but-unreadable FAILS
     CLOSED: 0 would silently disable the yield-collapse floor in check_yield."""
@@ -683,7 +691,7 @@ def committed_count(path: Path) -> int:
         raise SystemExit(
             f"[aiaaic] FATAL: {path} exists but is unreadable/unparseable "
             f"({type(e).__name__}: {e}); refusing to run -- the yield floor needs the committed "
-            f"count. Restore it: git checkout -- {path.name}"
+            f"count. Restore it: git checkout -- {_rel(path)}"
         )
 
 
