@@ -134,8 +134,14 @@ jobs:
           # W1-4.1: a well-formed SHORT merge input vs the same baseline fails here, by name,
           # before the build (merge_and_dedupe.py enforces it again). Acks: data/input_shrink_acks.json.
           python scripts/input_guard.py
+          # Audit R06/R20/V1-N01/R17: the PR's committed corpus honours the published-ID contract
+          # (every id in every v* tag live or tombstoned, no duplicates, high-water mark, merges of
+          # published ids acknowledged in data/id_merge_acks.json). Needs the fetch-depth: 0 +
+          # tags checkout above; a shallow or tagless clone FAILS here with a message, never passes.
+          python scripts/id_contract.py
           python scripts/parse_existing.py
           python scripts/merge_and_dedupe.py
+          python scripts/id_contract.py  # the rebuilt tree, same named baseline
 
       - name: Validate incidents.json against schema
         if: ${{ !cancelled() }}
@@ -162,7 +168,7 @@ jobs:
         run: |
           python scripts/render_markdown.py
           python scripts/render_docs_stats.py
-          paths="INCIDENTS.md data/incidents.json data/incidents.min.json data/id_deprecations.json data/stats.json docs/incidents docs/data docs/charts src/genai_incidents/data src/genai_incidents/schema README.md docs/DATASHEET.md docs/index.html docs/_config.yml CITATION.cff"
+          paths="INCIDENTS.md data/incidents.json data/incidents.min.json data/id_deprecations.json data/id_high_water.json data/stats.json docs/incidents docs/data docs/charts src/genai_incidents/data src/genai_incidents/schema README.md docs/DATASHEET.md docs/index.html docs/_config.yml CITATION.cff"
           if [ -n "$(git status --porcelain $paths)" ]; then
             echo "::error::Generated files are out of date. Run 'make build' locally and commit the result."
             git status --porcelain $paths

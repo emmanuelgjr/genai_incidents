@@ -211,6 +211,14 @@ def _drop_upstream(data, ingest):
     return _by_cve(data)
 
 
+@pytest.fixture(autouse=True)
+def _no_release_tags(monkeypatch):
+    """These scratch git repos are not release repositories (no v* tags with a corpus): the
+    ID-contract guard would, correctly, fail closed on them. It has its own tests
+    (tests/test_id_contract.py); here its tag lookup takes the 'no tag history' branch."""
+    monkeypatch.setattr(m.id_contract, "tag_ids", lambda root: (None, "scratch repo without release tags"))
+
+
 def _git_commit(root, *paths, init=True):
     import subprocess
     run = lambda *a: subprocess.run(["git", "-c", "user.email=t@t", "-c", "user.name=t", *a],

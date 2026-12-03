@@ -314,7 +314,8 @@ def scratch(tmp_path_factory):
     # from git HEAD, so the scratch repo is a real one with the committed tree.
     for args in (("init", "-q"), ("add", "-A"),
                  ("-c", "user.email=t@e.x", "-c", "user.name=t", "-c", "commit.gpgsign=false",
-                  "commit", "-q", "-m", "baseline")):
+                  "commit", "-q", "-m", "baseline"),
+                 ("-c", "tag.gpgsign=false", "tag", "v0.0.0")):  # id_contract fails closed on a tagless repo
         subprocess.run(["git", *args], cwd=root, check=True, capture_output=True)
     control = _run_merge(root)
     assert control.returncode == 0, control.stdout[-800:] + control.stderr[-800:]

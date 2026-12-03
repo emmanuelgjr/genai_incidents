@@ -1,15 +1,22 @@
-.PHONY: feed-withdrawals guard-inputs benchmark-atlas self-check integrity verify-integrity package-manifest release-assets build validate lint-atlas atlas-fetch atlas-pin render merge install clean test stix taxii misp huggingface ingest-cve ingest-kev ingest-cve-rejections ingest-airi ingest-aiaaic ingest-aiid ingest-oecd-aim ingest-redteam ingest-avid ingest-hackingincidents ingest-cvelistv5 ingest-arxiv ingest-all render-docs-stats check-stats-drift docs-data verify-docs-data check-dead-filters a11y
+.PHONY: feed-withdrawals guard-inputs benchmark-atlas self-check integrity verify-integrity package-manifest release-assets build validate lint-atlas atlas-fetch atlas-pin render merge install clean test stix taxii misp huggingface ingest-cve ingest-kev ingest-cve-rejections ingest-airi ingest-aiaaic ingest-aiid ingest-oecd-aim ingest-redteam ingest-avid ingest-hackingincidents ingest-cvelistv5 ingest-arxiv ingest-all render-docs-stats check-stats-drift docs-data verify-docs-data check-dead-filters a11y id-contract
 
 install:
 	pip install -r requirements.txt
 
-build: guard-inputs merge render render-docs-stats validate lint-atlas
+build: guard-inputs merge id-contract render render-docs-stats validate lint-atlas
 
 # W1-4.1: refuse a well-formed SHORT merge input vs its previous committed version
 # (baseline: $GENAI_OVERRIDE_BASELINE, else HEAD). Intended shrinks are acknowledged in
 # data/input_shrink_acks.json. Offline; merge_and_dedupe.py enforces it again.
 guard-inputs:
 	python scripts/input_guard.py
+
+# Published-ID contract (audit R06/R20/V1-N01/R17): every id in every v* tag is live or
+# tombstoned, no duplicate ids, the high-water mark holds, a newly merged published id is
+# acknowledged in data/id_merge_acks.json. Offline; needs full git history + tags.
+# merge_and_dedupe.py enforces it again before its first write.
+id-contract:
+	python scripts/id_contract.py
 
 test:
 	pytest tests -q

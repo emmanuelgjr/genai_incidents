@@ -38,6 +38,13 @@ except ImportError:  # pragma: no cover - script path fallback
     _sys2.path.insert(0, str(Path(__file__).resolve().parent))
     import input_guard
 
+try:
+    import id_contract
+except ImportError:  # pragma: no cover - script path fallback
+    import sys as _sys3
+    _sys3.path.insert(0, str(Path(__file__).resolve().parent))
+    import id_contract
+
 # C1: per-label provenance (`label_method`); see scripts/label_provenance.py.
 import label_provenance as lp  # noqa: E402  (scripts/ is on sys.path by now)
 
@@ -977,6 +984,19 @@ def refresh_atlas_codes(entry: dict) -> bool:
         entry["mitre_atlas_tactics"] = sorted(tactics)
         lp.note_values(entry, "mitre_atlas_tactics", "mapping-table")  # C1
     return (list(entry.get("mitre_atlas") or []), list(entry.get("mitre_atlas_tactics") or [])) != before
+
+
+def _require_identity_key(norm: dict, src_name: str) -> None:
+    """R20/W1-IDC: a row with no source_id and no CVE id has no stable identity. Step 6 keys an id
+    to those, so such a row got a FRESH id on every build (the previous one orphaned with no
+    tombstone, the high-water mark rising each time, rc 0). Refuse it at the row, by name."""
+    if norm.get("source_ids") or norm.get("cve_ids"):
+        return
+    raise SystemExit(
+        f"[FATAL] R20: ingest/{src_name} has a row with no source_id/source_ids and no CVE id "
+        f"(title {norm.get('title')!r}, reference {(norm.get('references') or [{}])[0].get('url')!r}); "
+        "an INC-id is keyed to those, so it would be re-minted on every build. Give the row a stable "
+        "upstream id in the ingest script (or drop it). " + abort_sentence())
 
 
 def normalize_entry(raw: dict, source_file: str | None = None) -> dict | None:
@@ -2078,6 +2098,14 @@ def _load_prev_state() -> tuple[
     # R08: a corrupt prior-state file aborts; only a MISSING one is a first build.
     prev_doc = _load_committed_json(DATA / "incidents.json", None)
     if prev_doc is None:
+        # J1/W1-IDC: a MISSING corpus beside an existing high-water mark is not a first build
+        # (`make clean` deletes data/incidents.json). Minting from 1 -- or from the mark with every
+        # id-by-key link gone -- would re-key the whole corpus; refuse and say how to restore it.
+        if id_contract.read_hwm(DATA.parent):
+            raise SystemExit(
+                f"[FATAL] id contract: {DATA / 'incidents.json'} is missing but {id_contract.HWM_REL} exists, "
+                "so this is not a first build: stable INC-ids are recovered only from the previous corpus. "
+                "Restore it (git checkout -- data/incidents.json) and rebuild. " + abort_sentence())
         return timestamps, id_by_key, next_id
     prev = prev_doc.get("incidents", []) if isinstance(prev_doc, dict) else []
     seen_ids = set()
@@ -2108,6 +2136,10 @@ def _load_prev_state() -> tuple[
         m = re.match(r"^INC-(\d+)$", i)
         if m:
             max_n = max(max_n, int(m.group(1)))
+    # V1-N01: mint above the committed HIGH-WATER MARK too, so the vanished current
+    # maximum id (neither live nor tombstoned) can never be re-issued. A corrupt mark
+    # aborts (id_contract.read_hwm); a missing one is a first build.
+    max_n = max(max_n, id_contract.read_hwm(DATA.parent) or 0)
     next_id = max_n + 1
     return timestamps, id_by_key, next_id
 
@@ -3386,6 +3418,7 @@ def main():
             for r in raw:
                 norm = normalize_entry(r, source_file=src.name)
                 if norm is not None:
+                    _require_identity_key(norm, src.name)
                     kept.append(norm)
             all_entries.extend(kept)
             print(f"[{src.name:40s}] {len(raw):4d} raw -> {len(kept):4d} normalized")
@@ -4109,6 +4142,18 @@ def main():
                     if f not in removed_terminal:
                         removed_terminal.add(f)
                         changed = True
+    # 8c) ID-contract guard (audit R06/R20/V1-N01/R17). Before ANY write: every id ever
+    #     published in a release tag is live or tombstoned; no duplicate ids; a newly minted
+    #     id is above the high-water mark; a newly merged PUBLISHED id is acknowledged in
+    #     data/id_merge_acks.json. Baseline = the D140/D141 one. A tree with no git
+    #     metadata (a test's tmp tree) skips the git-dependent parts with a warning.
+    _idc_root = DATA.parent
+    _idc_rev = _resolve_override_baseline() if (_idc_root / ".git").exists() else None
+    _idc = id_contract.enforce(
+        _idc_root, _idc_rev, [e.get("id") for e in deduped], deprecations_all,
+        id_contract.AUTO,
+        suffix=abort_sentence(), live_keys=id_contract.live_keys_from_rows(deduped))
+
     if deprecations_all:
         _write_output(
             DEPRECATIONS_PATH,
@@ -4146,6 +4191,10 @@ def main():
         "incidents": deduped,
     }
     _write_output(DATA / "incidents.json", json.dumps(out, indent=2, ensure_ascii=False))
+    # The mark is written AFTER the corpus and tombstones it describes (W1-IDC advisory): a stop
+    # between 8c and here leaves the old mark with the old corpus, never a raised mark over a corpus
+    # that did not ship. Raising it is idempotent, so a re-run converges.
+    _write_output(DATA / "id_high_water.json", id_contract.hwm_text(_idc["mark"]))
     print(f"[output] wrote data/incidents.json")
 
     # Slim variant — used by the static site for filtering and inline
