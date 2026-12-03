@@ -736,6 +736,17 @@ The gate then re-runs only the Verification blocks plus string checks.
   - **PR #131 CI** 47183597883 on 5d60c315: validate 3.12/3.13, package-compat and required-gate all success; `ok: 2 skip(s)`; 2088 passed; field-delta 0; Pages-integrity clean.
   - **Advisories (FU-DOCS-F):** red-reviewer.md:105 is 117 characters long; optionally note in the CHANGELOG the existing CARD totals check (check_stats_drift:224-234).
   - **Closes:** warden finding #2 (the W2 CHANGELOG entry), A1-F (a)-(c), WS2-T1-F (lower bound, plan :139), the W1-F dated note, and the 04 §6.1 CodeQL note.
+- **FU-CODE** reported at 38845463; the foreman integrated main as 412c9086 (no conflicts), PR #132. **BOUNCE #1 (gate-fucode).**
+  - **D1:** the aiaaic (~:686) and oecd (~:399) fail-closed messages print `git checkout -- <basename>` for files in ingest/, so the pathspec matches nothing from the repo root.
+  - **Passed (the gate's own route):**
+    - Item 1 re-derives the mapping set independently, from incidents.json through the live SDOs, not export_stix's _sid; the shared piece is entry_status.stands.
+    - The gate's own tamperings (a fabricated relationship, a retargeted technique, a retargeted CVE, un-revoke) all fail on the new code and pass silently on the old.
+    - The real 67,539-object build has 0 false positives (export_stix emits only uses→technique and exploits→CVE).
+    - W1-F is behavioural: the OLD AIAAIC run() overwrote a corrupt committed file with rc 0; the new one refuses.
+    - **A real `make clean && make build` was run in WSL GNU make:** it built 16040/16040, with tracked blobs unchanged. The old Makefile fails with the id-contract FATAL.
+    - W2-F adds no new live-surface findings; data diff empty; 0 C0/CR bytes; 71 targeted tests pass.
+  - **Advisories:** A1 (shared stands()) named; A2 completeness (FU-CODE-F1); A3 the collapse crosses paragraph breaks and fails safe (routed now); A4 the W1-IDC CHANGELOG entry contradicts the new clean (routed now; merge_and_dedupe.py:2051 comment → FU-CODE-F2 after C1); A5 the oecd probe-state swallow disables a gate (FU-CODE-F3); A6 the verifier header wording (FU-CODE-F4).
+  - Redispatched to `fu-code` with D1, A3 and A4.
 - **WS2-T2 (the human validation study) stays BLOCKED** on the second annotator (WS5-T2a / RU-20 e4). C4 (the D180 assisted relabel) is its interim route.
 
 ## 🧭 2026-11-30: USER GOAL (part 3): "hard audit the whole repo. apply the carlini loop, verify opportunities for improvement."
