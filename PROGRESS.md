@@ -672,6 +672,21 @@ The gate then re-runs only the Verification blocks plus string checks.
   - Specialist's full suite on d23a51c5: 2084 passed, 6 skipped (Windows).
   - **Foreman process miss:** I told `w1-idc2` to integrate main, then integrated it myself while it was still working, so two merges raced in one worktree. The result is my d23a51c5, with no MERGE_HEAD and a clean tree. **Rule: when I take back a step I delegated, I tell the agent to stand down first.**
 - **✅ W1-IDC DONE (2026-12-03), merge 06f991fd** (second parent d23a51c5). The gate-idc HOLD condition is met. Measured by the foreman on PR run 47160965344 (head d23a51c5): conclusion success; validate 3.12/3.13, package-compat 3.10/3.11 and required-gate all success; both legs `ok: 2 skip(s), every one on the allowlist`, 2088 passed; the `[id-contract] ok: 16946 ids across 16 tags, 16040 live, 1065 tombstoned, high-water 17589, baseline HEAD^1` line appears 3× per leg; field-delta `added=0 removed=0 fields_changed={} errors=0`; Pages-integrity clean. **→ PASS.** The merge deletes nothing. id_contract on main is ok. **R06, R20, V1-N01, J1 and R17 are closed.** Open user ruling: **RU-W1-ACKS**. data/id_merge_acks.json and data/input_shrink_acks.json are hand-maintained ack ledgers under data/, against the 'never hand-edit data/*.json' rule; ratify the exception, or move them out of data/. **Unblocked:** C1 can now integrate (the cross-wave rule R06 → data-changing waves is satisfied).
+- **Main CI on the W1-IDC merge (1daa6812): green** (Validate 47166678367, CodeQL 47166675358, Main red alert 47169573556 and 47170981830). Pages and a11y did not run because their path filters don't match these changes; that is by design.
+- **C1 progress:** `c1-labelmethod` pushed bc5945e1 and integrated main itself as 63e43278. Interim figures: field delta 0 outside label_method across 16,040 rows; updated/last_seen unchanged; self_check --with-exports 7/7. Draft PR #130 is open for CI; the full report is pending.
+- **DISPATCHED (2026-12-03), follow-up bundles in parallel. Neither touches merge_and_dedupe.py or schema/, so neither conflicts with C1:**
+  - **FU-CODE** (pipeline-engineer `fu-code`; branch ws4/followups-code-2026-12-03; worktree C:/repos/gi-wt-fcode):
+    - PGFIX-F1: live ledger relationships and attack-patterns must re-derive from the corpus;
+    - W1-F: ingest_aiid_snapshot.py:155 swallows a corrupt corpus, plus a sweep for the same pattern;
+    - W1-IDC-F: `make clean` deletes committed incidents.json;
+    - W2-F: the check_live_docs docstring, wrapped phrases and the CARD span.
+  - **FU-DOCS** (governance-scribe `fu-docs`; branch ws5/followups-docs-2026-12-03; worktree C:/repos/gi-wt-fdocs; the foreman commits):
+    - the W2 CHANGELOG entry (warden finding #2);
+    - the 04-ci-workflows §6.1 CodeQL supersede note;
+    - the ingest stable-id requirement;
+    - A1-F (a)-(c);
+    - WS2-T1-F (the lower-bound wording, the plan :139 note);
+    - the W1-F dated note.
 - **WS2-T2 (the human validation study) stays BLOCKED** on the second annotator (WS5-T2a / RU-20 e4). C4 (the D180 assisted relabel) is its interim route.
 
 ## 🧭 2026-11-30: USER GOAL (part 3): "hard audit the whole repo. apply the carlini loop, verify opportunities for improvement."
