@@ -7,6 +7,22 @@ ingest expansions, patch bumps for routine refreshes and bug fixes.
 
 ## [Unreleased]
 
+### Fixed - export-integrity check could not see a withdrawn mapping going live again (PGFIX-F1; no data change)
+
+- `scripts/export_integrity.py` compared tombstones with `ledger ids - live ids`, which mirrors the exporter's own skip-if-live rule, so stripping `revoked` from the 1,971 relationship and attack-pattern tombstones in the built STIX bundle and TAXII collection returned 0 errors. A live relationship must now have a live incident SDO of a standing row as its source and a target (technique / CVE) that row holds in `data/incidents.json`; a live attack-pattern must be a technique some standing row carries. Derived from the corpus rows, not from `export_stix.py`. Tests: `tests/test_export_integrity.py` (`test_pgfix_f1_*`).
+
+### Fixed - live-doc sweep missed wrapped and marker-hidden release-tense phrases (W2-F; no doc change)
+
+- `scripts/check_live_docs.py` matched tense phrases line by line, so "next" + line break + "release" passed, and it matched on text with stats-marker spans blanked, so a phrase typed between the markers was skipped (the HF card source included). Phrases are now matched on whitespace-collapsed text (blockquote markers dropped) including marker spans; number kinds still ignore spans. The docstring wrongly said the release notes are checked for "the first three only"; it now says all except "+main", as the code does. The sweep of the current tree found nothing new; the baseline is unchanged.
+
+### Fixed - `make clean && make build` was always refused (W1-IDC-F; no data change)
+
+- `Makefile` `clean:` no longer deletes `data/incidents.json`, the committed source of record for stable INC-ids that `merge_and_dedupe.py` has refused to build without since W1-IDC. It still removes the regenerated `data/incidents.min.json` and `INCIDENTS.md` and the untracked `data/legacy_consolidated.json`.
+
+### Fixed - ingest scripts swallowed a corrupt committed JSON and disabled their own guards (W1-F; no data change)
+
+- `scripts/ingest_aiid_snapshot.py` (`load_existing_aiid_ids`), `scripts/ingest_aiaaic_sheet.py` (new `committed_count`) and `scripts/ingest_oecd_aim.py` (new `load_accumulated`) returned an empty result when `data/incidents.json` / the committed ingest output existed but could not be parsed, silently disabling the never-drop-an-AIID-incident guard (invariant 3), the AIAAIC yield floor, and the accumulate-don't-overwrite union. They now exit with a restore instruction. A missing file still means a first run. Tests: `tests/test_ingest_fail_closed.py`.
+
 ### Fixed - arXiv relevance regex held raw backspace bytes (audit 2026-12 V3-N01; no data change)
 
 - `scripts/ingest_arxiv_oaipmh.py`: the `cves?` and `rce` evidence alternatives of `CONCRETE_RE` were wrapped in literal 0x08 bytes instead of a regex word boundary, so they could not match ordinary text. They now use `\b`. The hygiene baseline entry for the file is removed, so a returning control byte fails CI. `make ingest-arxiv` is manual-only and was not run; how many papers the bug excluded cannot be measured offline and is not estimated.
@@ -30,7 +46,7 @@ ingest expansions, patch bumps for routine refreshes and bug fixes.
 - `data/id_high_water.json` is written by the build and never hand-edited; `merge_and_dedupe.py` now mints above it (V1-N01) and runs the guard before its first write. `make build` runs `make id-contract`; `validate.yml` runs it before and after the re-merge (same named baseline) and includes the mark in the drift paths.
 - A shallow or tagless git checkout fails with a message (`fetch-depth: 0`); a tree with no git metadata warns and skips the git-dependent parts.
 - R20 root cause closed at the row: `normalize_entry` accepted a row with no `source_id` and no CVE id, and merge step 6 keys an INC-id to those, so such a row was re-minted a fresh id on every build (the old id orphaned, the mark rising, rc 0). `merge_and_dedupe.py` now refuses it at the ingest loop (`_require_identity_key`), naming the ingest file, the title and the first reference URL. 0 committed rows are keyless, so the committed corpus rebuilds with no data change.
-- J1 closed for a missing corpus: `_load_prev_state` refuses (rather than minting from 1) when `data/incidents.json` is missing but `data/id_high_water.json` exists (`make clean` deletes the former); a first build has neither. The mark is now written after the corpus and tombstones it describes, so a stop after the guard cannot leave a raised mark over an unshipped corpus.
+- J1 closed for a missing corpus: `_load_prev_state` refuses (rather than minting from 1) when `data/incidents.json` is missing but `data/id_high_water.json` exists (`make clean` used to delete the former; it no longer does, see W1-IDC-F above); a first build has neither. The mark is now written after the corpus and tombstones it describes, so a stop after the guard cannot leave a raised mark over an unshipped corpus.
 
 ### Added - merge-input shrink guard and fail-closed curation/mapping loaders (W1-4.1, audit 2026-12 R08; no data change)
 
