@@ -708,6 +708,24 @@ The gate then re-runs only the Verification blocks plus string checks.
   - (4) The ingest/README drop list omits the description-under-20-characters-after-padding case.
   **Advisories:** red-reviewer.md:99 inverts the source ('last to survive' should say 'first lost'); '6b' was arguably a deliberate pointer to form (b), so it is re-cited precisely; the CHANGELOG ordering moves W2 below W4; the MASTER note wording is loose but clarified; the CS0008/0034/0040 lower-bound claim was confirmed (their published rows carry OWASP codes from elsewhere).
   **Passed:** the 04, W1 and MASTER hunks are insertion-only (originals byte-unchanged; markers present); the W2 slim, field-delta, export, self_check and hygiene claims match the code; extra_source_ids is confirmed accepted; the guards pass. Fixes for all four defects and three advisories went back to `fu-docs`.
+- **C1 BOUNCE #1 (gate-c1 on 78d4a259), one prose defect.**
+  **D1:** CHANGELOG:12, the HF card (export_huggingface.py:121) and DATA_DICTIONARY:21 say Medium+default 'is the pipeline's fallback, not a rating'. The branch's own ambiguity rule records AIAAIC and AIRI Medium as default. Gate-measured Medium+default rows: 1,320 with AIAAIC members, 340 with AIRI Medium, and 7 where a member's own Low was raised to a defaulted Medium by the take-higher rule (INC-04528, INC-05180, INC-03148). The claim is wrong for up to ~1,660 rows.
+  **Advisories:**
+  - A1: the independent-derivation test is truly independent but narrow (7 properties). Follow-up C1-F1: extend it to AIAAIC owasp, OECD corpus, AIRI, GHSA, the ATLAS vector and the curated files.
+  - **A2, evidence bearing on D186:** of the 134 rows in cve_incidents.json, 116 match NVD; 61 of those differ in CVSS score and 31 in severity (e.g. CVE-2024-31462 is curated High 7.5 where NVD says Medium 6.3). Max-severity makes the curated value win, and it is labelled source-provided.
+  - A3: the NVD CVSS-band-derived severity is labelled source-provided but is not in the §4 ambiguity table.
+  - A4: no hard size limit in the tooling; 100 MB is a few features away.
+  - A5: empty field-delta-declarations after merge (foreman).
+  - A6, follow-up C1-F2: max-severity lets a defaulted Medium outrank a source's Low.
+  **Passed (the gate's own route):**
+  - Determinism: the double rebuild is byte-identical to the committed blob 9ef110ed.
+  - Per-entity delta vs 1daa6812: only label_method changed; 9 retained rows lack it.
+  - Counts independently match: severity 3,466/9,480/2,975/85/25; owasp_llm default 7,878; 0 assisted.
+  - GHSA/NVD raw join is consistent; 10 random rows were hand-checked.
+  - All 211 override values trace to curation keys, so merge cannot invent `override`.
+  - The validator fires on 4 corruptions and runs in CI (validate.yml:148).
+  - HF null for retained rows is OK; 86 targeted tests passed.
+  **Redispatched to `c1-labelmethod`:** D1 (qualify the three sentences; re-measure the figures), the **D186 disclosure** for the 8 curated files including the A2 fact, and A3.
 - **WS2-T2 (the human validation study) stays BLOCKED** on the second annotator (WS5-T2a / RU-20 e4). C4 (the D180 assisted relabel) is its interim route.
 
 ## 🧭 2026-11-30: USER GOAL (part 3): "hard audit the whole repo. apply the carlini loop, verify opportunities for improvement."
