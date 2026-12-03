@@ -163,6 +163,17 @@ def test_documented_direct_file_recipe_runs_verbatim(built, tmp_path, monkeypatc
     assert n == json.loads((DATA / "stats.json").read_text(encoding="utf-8"))["incident_count"]
 
 
+def test_card_features_equal_the_parquet_schema(built):
+    """The card's declared schema and the file's own schema must be one schema."""
+    import pyarrow.parquet as pq
+    import yaml
+    from datasets import Features
+    out, _, _ = built
+    card = (out / "README.md").read_text(encoding="utf-8").split("---")[1]
+    declared = Features._from_yaml_list(yaml.safe_load(card)["dataset_info"]["features"])
+    assert declared.arrow_schema.equals(pq.read_schema(out / "incidents.parquet"))
+
+
 def test_the_card_reads_the_parquet_and_the_jsonl_is_not_the_config(built):
     out, _, _ = built
     card = (out / "README.md").read_text(encoding="utf-8")
@@ -173,7 +184,7 @@ def test_the_card_reads_the_parquet_and_the_jsonl_is_not_the_config(built):
 
 def test_parquet_rows_equal_the_jsonl_rows_without_the_loader(built):
     """Independent of `datasets`: read the Parquet with pyarrow only."""
-    pq = pytest.importorskip("pyarrow.parquet")
+    import pyarrow.parquet as pq   # a requirement now: a missing import is a failure
     import datetime
     out, n, jsonl = built
     t = pq.read_table(out / "incidents.parquet")
@@ -227,9 +238,16 @@ def test_the_json_loader_really_does_corrupt_dates_on_that_corpus(tmp_path, monk
     try:
         ds = ds_mod.load_dataset("json", data_files=str(jsonl), split="train",
                                  cache_dir=str(tmp_path / "c2"))
-    except Exception:
-        return      # failing outright is the other documented symptom
+    except Exception as e:
+        # failing outright is the other documented symptom, and only that one
+        chain, cur = [], e
+        while cur is not None:
+            chain.append(str(cur))
+            cur = cur.__cause__
+        assert "timestamp" in " | ".join(chain), chain   # the date-inference failure, not any error
+        return
     assert ds[0]["date"] != "2024-01-01"
+    assert ds[0]["date"] == "2024-01-01 00:00:00"
 
 
 def test_all_iso_date_fields_are_typed_date32_and_partial_ones_are_not(built):

@@ -131,9 +131,10 @@ Key fields per record (full reference in the data dictionary):
 ### Dates
 
 Every date field whose values are all full ISO dates (`YYYY-MM-DD`; for example `added`, `updated`,
-`first_seen`, `last_seen`, `disclosure_date`) is declared `date32`, so `load_dataset` returns them as
-date values; `.isoformat()` gives the string in the file. A field with any other value shape, such as
-`date` (which has partial values like `2023-04`), stays a string. The file itself holds plain strings.
+`first_seen`, `last_seen`, `disclosure_date`) is declared `date32`. In `incidents.parquet`, which
+`load_dataset` reads, those fields are stored as dates, so `load_dataset` returns date values and
+`.isoformat()` gives the `YYYY-MM-DD` string. In `incidents.jsonl` they are plain strings. A field with
+any other value shape, such as `date` (which has partial values like `2023-04`), is a string in both files.
 Every row carries every key; a key that does not apply to a row is null (absent from the full JSON).
 
 ### Loading the files directly
