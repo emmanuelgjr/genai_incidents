@@ -1,16 +1,16 @@
 {
   "source": "https://github.com/mitre-atlas/atlas-data",
   "license": "Apache-2.0 (see docs/SOURCE_LICENSES.md section 3.1)",
-  "file": "ATLAS-2026.10.yaml",
-  "url": "https://raw.githubusercontent.com/mitre-atlas/atlas-data/main/dist/v6/ATLAS-2026.10.yaml",
-  "sha256": "ac41ee9f99a47084ba5fdfc77ae83a28687e12390240fffeb37df7914ffe142d",
-  "bytes": 1154660,
-  "collection_version": "2026.10",
-  "collection_modified_date": "2026-10-28",
-  "format_version": "6.1.0",
+  "file": "ATLAS-2026.11.yaml",
+  "url": "https://raw.githubusercontent.com/mitre-atlas/atlas-data/main/dist/v6/ATLAS-2026.11.yaml",
+  "sha256": "e35c866d6a8758643a81c0bb78b83516d96d60eb4f0a7044379ea9e4d500d3ce",
+  "bytes": 1277908,
+  "collection_version": "2026.11",
+  "collection_modified_date": "2026-11-27",
+  "format_version": "6.2.0",
   "pointer_chain": [
     "ATLAS-latest.yaml -> v6/ATLAS-latest.yaml",
-    "v6/ATLAS-latest.yaml -> ATLAS-2026.10.yaml"
+    "v6/ATLAS-latest.yaml -> ATLAS-2026.11.yaml"
   ],
-  "fetched": "2026-10-29"
+  "fetched": "2026-12-04"
 }

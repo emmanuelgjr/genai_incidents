@@ -1,7 +1,7 @@
 {
   "framework": "MITRE ATLAS (Adversarial Threat Landscape for AI Systems)",
-  "version": "2026.10",
-  "release_date": "2026-10-28",
+  "version": "2026.11",
+  "release_date": "2026-11-27",
   "url": "https://atlas.mitre.org/",
   "tactics": {
     "AML.TA0000": {
@@ -265,7 +265,7 @@
       "name": "Exploits"
     },
     "AML.T0016.004": {
-      "name": "AI Agent Tools"
+      "name": "Agentic AI"
     },
     "AML.T0017": {
       "name": "Develop Capabilities",
@@ -285,24 +285,31 @@
     "AML.T0017.003": {
       "name": "Malware"
     },
+    "AML.T0017.004": {
+      "name": "Hardware Trojans"
+    },
     "AML.T0018": {
-      "name": "Manipulate AI Model",
+      "name": "Manipulate AI Model Artifact",
       "tactics": [
         "AML.TA0001",
         "AML.TA0006"
       ]
     },
     "AML.T0018.000": {
-      "name": "Poison AI Model"
+      "name": "Modify AI Model Weights"
     },
     "AML.T0018.001": {
       "name": "Modify AI Model Architecture"
     },
     "AML.T0018.002": {
-      "name": "Embed Malware"
+      "name": "Embed Malware",
+      "deprecated": {
+        "since": "2026.11",
+        "note": "absent from ATLAS 2026.11; retained so entries that still reference it resolve, until translated (mappings/atlas_id_translations.json)"
+      }
     },
     "AML.T0018.003": {
-      "name": "Modify Prompt Construction Logic"
+      "name": "Modify AI Model Input/Output Processing"
     },
     "AML.T0019": {
       "name": "Publish Poisoned Datasets",
@@ -643,13 +650,22 @@
       ]
     },
     "AML.T0067": {
-      "name": "LLM Trusted Output Components Manipulation",
+      "name": "LLM Response Components Manipulation",
       "tactics": [
         "AML.TA0007"
       ]
     },
     "AML.T0067.000": {
-      "name": "Citations"
+      "name": "Source Attribution"
+    },
+    "AML.T0067.001": {
+      "name": "Links"
+    },
+    "AML.T0067.002": {
+      "name": "Action Summaries"
+    },
+    "AML.T0067.003": {
+      "name": "Recommended Actions"
     },
     "AML.T0068": {
       "name": "LLM Prompt Obfuscation",
@@ -709,7 +725,7 @@
       ]
     },
     "AML.T0076": {
-      "name": "Corrupt AI Model",
+      "name": "Corrupt AI Model Files to Impair Scanning",
       "tactics": [
         "AML.TA0007"
       ]
@@ -1215,10 +1231,72 @@
       "tactics": [
         "AML.TA0006"
       ]
+    },
+    "AML.T0146": {
+      "name": "Transform AI Model for Attack Development",
+      "tactics": [
+        "AML.TA0001"
+      ]
+    },
+    "AML.T0147": {
+      "name": "Poison AI Model",
+      "tactics": [
+        "AML.TA0001",
+        "AML.TA0006"
+      ]
+    },
+    "AML.T0147.000": {
+      "name": "Training on Poisoned Data"
+    },
+    "AML.T0147.001": {
+      "name": "Training Process Tampering"
+    },
+    "AML.T0147.002": {
+      "name": "Model Update Poisoning"
+    },
+    "AML.T0148": {
+      "name": "Embed Malicious Code in AI Artifacts",
+      "tactics": [
+        "AML.TA0001",
+        "AML.TA0006"
+      ]
+    },
+    "AML.T0149": {
+      "name": "Manipulate AI Model at Runtime",
+      "tactics": [
+        "AML.TA0001",
+        "AML.TA0006"
+      ]
+    },
+    "AML.T0150": {
+      "name": "Analyze AI Side Channels",
+      "tactics": [
+        "AML.TA0008",
+        "AML.TA0009"
+      ]
+    },
+    "AML.T0151": {
+      "name": "Induce Hardware Faults",
+      "tactics": [
+        "AML.TA0011",
+        "AML.TA0012"
+      ]
+    },
+    "AML.T0152": {
+      "name": "Activate Hardware Trojan",
+      "tactics": [
+        "AML.TA0005"
+      ]
+    },
+    "AML.T0153": {
+      "name": "Collect Data from Accelerator Memory",
+      "tactics": [
+        "AML.TA0009"
+      ]
     }
   },
   "case_studies_url": "https://atlas.mitre.org/studies",
-  "note": "Technique list is current as of MITRE ATLAS v2026.10 (mitre-atlas/atlas-data dist/v6/ATLAS-2026.10.yaml, committed verbatim under ingest/atlas/ with a sha256 in ingest/atlas/ATLAS.provenance.json); subtechniques use the .NNN suffix. Derived by scripts/atlas_pin.py -- do not hand-edit. Ids absent from the release are RETAINED with a `deprecated` marker (never deleted); scripts/lint_atlas_ids.py fails on any corpus/mapping id that is absent from or deprecated in this pin. Mechanical id translations for superseded ids live in mappings/atlas_id_translations.json.",
+  "note": "Technique list is current as of MITRE ATLAS v2026.11 (mitre-atlas/atlas-data dist/v6/ATLAS-2026.11.yaml, committed verbatim under ingest/atlas/ with a sha256 in ingest/atlas/ATLAS.provenance.json); subtechniques use the .NNN suffix. Derived by scripts/atlas_pin.py -- do not hand-edit. Ids absent from the release are RETAINED with a `deprecated` marker (never deleted); scripts/lint_atlas_ids.py fails on any corpus/mapping id that is absent from or deprecated in this pin. Mechanical id translations for superseded ids live in mappings/atlas_id_translations.json.",
   "technique_tactics_note": "Each top-level technique entry carries its ATLAS tactic id(s) under `tactics` (the release's `achieves` relationships); subtechniques inherit the parent's.",
-  "atlas_data_version": "2026.10"
+  "atlas_data_version": "2026.11"
 }
