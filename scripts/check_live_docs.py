@@ -22,9 +22,10 @@ Three finding kinds, outside any ``<!-- stats:KEY -->`` marker span:
           (the latest release notes are checked for all of these EXCEPT "+main": they legitimately
           discuss version labels). Matching runs on whitespace-collapsed text (a phrase split by a
           line wrap, indentation or a blockquote ``>`` is still found) and on the text INCLUDING
-          stats-marker spans: a span's value is a generated number, never legitimate prose, so a
-          tense phrase typed between the markers must not hide there. Only number kinds
-          (group/bare) ignore marker spans.
+          stats-marker spans, EXCEPT a span whose value equals what render_docs_stats renders from
+          data/stats.json (``stats:version`` is ``2.14.0+main`` between cuts, D132): a phrase
+          hand-typed or stale inside a span is still found. Only number kinds (group/bare) ignore
+          marker spans.
 
 Existing occurrences are pinned in ``tests/baselines/live_docs_baseline.json`` as
 {file: {kind:token: count}}. The check fails when any (file, kind, token) count RISES or appears
@@ -44,7 +45,7 @@ from collections import Counter
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from stats_docs_lib import NUMBER_LITERAL_RE, strip_marked_spans  # noqa: E402
+from stats_docs_lib import FORMATTERS, MARKER_RE, NUMBER_LITERAL_RE, strip_marked_spans  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
 BASELINE = Path("tests") / "baselines" / "live_docs_baseline.json"
@@ -77,8 +78,28 @@ def live_files(root: Path = ROOT) -> list[tuple[str, bool]]:
     return out
 
 
-def findings_for_text(text: str, is_notes: bool = False) -> Counter:
-    """Counter of 'kind:token' over the text outside stats markers."""
+def _blank_rendered_spans(text: str, stats: dict | None) -> str:
+    """Blank the value of every marker span whose value EQUALS what render_docs_stats would write
+    from ``stats`` (D132: ``stats:version`` is legitimately ``2.14.0+main`` between cuts). A span
+    holding anything else -- a hand-typed phrase, a stale value -- keeps its text and is scanned.
+    With ``stats`` None nothing is exempt (strict)."""
+    if stats is None:
+        return text
+
+    def _sub(m):
+        fmt = FORMATTERS.get(m.group("key"))
+        try:
+            rendered = fmt(stats) if fmt else None
+        except (KeyError, TypeError):
+            rendered = None
+        return "" if rendered is not None and rendered == m.group("value") else m.group(0)
+
+    return MARKER_RE.sub(_sub, text)
+
+
+def findings_for_text(text: str, is_notes: bool = False, stats: dict | None = None) -> Counter:
+    """Counter of 'kind:token' over the text outside stats markers. ``stats`` (data/stats.json)
+    exempts spans holding exactly their rendered value from the phrase scan."""
     stripped = strip_marked_spans(text)
     c: Counter = Counter()
     phrase_re = NOTES_PHRASE_RE if is_notes else PHRASE_RE
@@ -88,7 +109,7 @@ def findings_for_text(text: str, is_notes: bool = False) -> Counter:
                 c[f"group:{m.group(0)}"] += 1
         for m in BARE_RE.finditer(line):
             c[f"bare:{m.group(1)}"] += 1
-    for m in phrase_re.finditer(_collapse(text)):
+    for m in phrase_re.finditer(_collapse(_blank_rendered_spans(text, stats))):
         c[f"phrase:{m.group(0) if m.group(0) == 'DRAFT' else m.group(0).lower()}"] += 1
     return c
 
@@ -115,8 +136,10 @@ def check_card(card: str) -> list[str]:
 
 def collect(root: Path = ROOT) -> dict[str, dict[str, int]]:
     out = {}
+    sp = root / "data" / "stats.json"
+    stats = json.loads(sp.read_text(encoding="utf-8")) if sp.is_file() else None
     for rel, is_notes in live_files(root):
-        c = findings_for_text((root / rel).read_text(encoding="utf-8"), is_notes)
+        c = findings_for_text((root / rel).read_text(encoding="utf-8"), is_notes, stats)
         if c:
             out[rel] = dict(sorted(c.items()))
     return out
@@ -130,6 +153,11 @@ def compare(found: dict[str, dict[str, int]], baseline: dict[str, dict[str, int]
             n, w = f.get(tok, 0), b.get(tok, 0)
             kind, _, val = tok.partition(":")
             if n > w:
+                if kind == "phrase":
+                    errors.append(f"{rel}: release-tense phrase {val!r} x{n} (baseline allows {w}) in prose or in "
+                                  f"a stats span whose value is not the generated one -- re-tense it, or "
+                                  f"re-render the span with render_docs_stats.py")
+                    continue
                 what = {"group": "hardcoded total", "bare": "unseparated total",
                         "phrase": "release-tense phrase"}[kind]
                 errors.append(f"{rel}: {what} {val!r} x{n} (baseline allows {w}) outside any "
