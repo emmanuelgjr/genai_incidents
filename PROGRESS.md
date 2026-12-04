@@ -806,6 +806,16 @@ The gate then re-runs only the Verification blocks plus string checks.
   **CI anomaly:** PR #134 got NO pull_request validate or a11y run, only CodeQL, though validate.yml has no path filter. The foreman dispatched validate on the branch head: run 47238120346.
 - **Local environment issue (the user is told; foreman did not change it):** a subagent installed pyarrow 26.0.1 into the user's global Python 3.12, which has numpy 1.26.4. HF/parquet tests now ImportError locally. CI is unaffected. Options were given to the user.
 - **✅ LDS-FIX DONE (2026-12-04), merge of 35716160.** The gate-lds HOLD condition is met: validate run 47238120346 (workflow_dispatch on the branch head, because the PR event never fired) concluded **success**. Logs: both legs `ok: 2 skip(s)`, 2119 passed, Pages-integrity clean. The jobs API returned 502, so the required-gate result is inferred from the run conclusion. Follow-ups: LDS-F1 (a phrase straddling a rendered span); LDS-F2 (dead `what` entry). Next: re-integrate main into C1.
+- **✅ C1 DONE (2026-12-04), merge a8ca4ed6** (second parent 76b91b33). **gate-c1:**
+  - BOUNCE #1 (the Medium+default prose);
+  - PASS on content at 9de86a0a;
+  - CI red on the HF date bug, escalated as bounce #2. That produced D187 (void: a foreman misdiagnosis), then D188, which led to HF-DATE being fixed and merged first;
+  - CI red on the FU-CODE live-doc regression, which was external; LDS-FIX was merged first.
+  **Final evidence:** integrated tip 76b91b33 (main 0825b33f merged in; CHANGELOG unions only). Dispatched validate 47240803328 is **success**: both legs `ok: 2 skip(s)`, 2138 passed (HF load tests included in CI), Pages-integrity clean. Foreman-measured on the integrated tree: field-delta `{'label_method': 16031}` declared; live-docs clean; HF load tests 16 passed with datasets 5.2.0. The merge deletes nothing.
+  **Post-merge (gate advisory A5):** .github/field-delta-declarations.json emptied in the board commit. It is byte-equal to pre-C1 main.
+  **D186:** size accepted as-is (incidents.json 59.2 MB); the 8 hand-curated seed files are source-provided, with the DATA_DICTIONARY disclosure (126 CVE ids matched, 68 CVSS and 35 severity differences).
+  **Follow-ups:** C1-F1 widen the independent-derivation coverage; C1-F2 whether max-severity should prefer a sourced value over a default; C1-F3 retone the delta-doc correction note.
+  **Unblocks W6** (C1 before W6; R06 already merged).
 - **WS2-T2 (the human validation study) stays BLOCKED** on the second annotator (WS5-T2a / RU-20 e4). C4 (the D180 assisted relabel) is its interim route.
 
 ## 🧭 2026-11-30: USER GOAL (part 3): "hard audit the whole repo. apply the carlini loop, verify opportunities for improvement."
