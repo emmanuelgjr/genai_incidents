@@ -9,7 +9,7 @@
   "year_min": 1983,
   "year_max": 2026,
   "taxonomy_versions": {
-    "atlas": "2026.10",
+    "atlas": "2026.11",
     "owasp_llm": "2026",
     "owasp_asi": "2026",
     "capec": null,
