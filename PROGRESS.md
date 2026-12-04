@@ -797,6 +797,14 @@ The gate then re-runs only the Verification blocks plus string checks.
   - **Misses:** the FU-CODE gate accepted the specialist's 'spans hold numbers' premise without checking the version span; a 7(c)-style premise miss carried through the gate.
   - **C1's count:** this is an external regression, so it is NOT counted as a C1 bounce. C1 content passed and CI is otherwise green (field-delta, integrity).
   - **DISPATCHED LDS-FIX:** pipeline-engineer `lds-fix`; branch ws4/livedocs-main-span-fix-2026-12-04; worktree C:/repos/gi-wt-lds. The fix must keep W2-F (c)'s intent: hand-typed phrases in spans are still caught. **Order:** LDS-FIX merges → re-integrate main into C1 → C1 CI → merge.
+- **LDS-FIX** (`lds-fix`, 35716160, PR #134). A rendered stats span is exempt from the phrase scan only when its value equals `FORMATTERS[key](stats)` from data/stats.json, which is shared code rather than a copy. The message is now accurate. **gate-lds: no code defects; HOLD for CI only, a procedural bounce not counted toward escalation.** Evidence from the gate's own fire matrix, old → new:
+  - C1 README:52 with stats +main: FAIL → CLEAN; stale span: FAIL → FAIL; hand-typed phrases in spans still FAIL.
+  - Fails CLOSED: with no stats.json, a missing key, or malformed JSON, nothing is exempt.
+  - A refresh simulation (re-render to 2.14.0+main and 2.15.0+main) stays clean; the old script gives rc 1.
+  - The m-tests assert len==1 over collect(ROOT), so C1's README finding made them 2, which matches CI 47226290659. 23 pass with the fix.
+  Advisories: A1, a phrase straddling a rendered span can false-positive (fails closed; follow-up LDS-F1: blank the value but keep the markers); A2, dead 'phrase' entry in `what`.
+  **CI anomaly:** PR #134 got NO pull_request validate or a11y run, only CodeQL, though validate.yml has no path filter. The foreman dispatched validate on the branch head: run 47238120346.
+- **Local environment issue (the user is told; foreman did not change it):** a subagent installed pyarrow 26.0.1 into the user's global Python 3.12, which has numpy 1.26.4. HF/parquet tests now ImportError locally. CI is unaffected. Options were given to the user.
 - **WS2-T2 (the human validation study) stays BLOCKED** on the second annotator (WS5-T2a / RU-20 e4). C4 (the D180 assisted relabel) is its interim route.
 
 ## 🧭 2026-11-30: USER GOAL (part 3): "hard audit the whole repo. apply the carlini loop, verify opportunities for improvement."
