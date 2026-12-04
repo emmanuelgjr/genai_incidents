@@ -805,6 +805,7 @@ The gate then re-runs only the Verification blocks plus string checks.
   Advisories: A1, a phrase straddling a rendered span can false-positive (fails closed; follow-up LDS-F1: blank the value but keep the markers); A2, dead 'phrase' entry in `what`.
   **CI anomaly:** PR #134 got NO pull_request validate or a11y run, only CodeQL, though validate.yml has no path filter. The foreman dispatched validate on the branch head: run 47238120346.
 - **Local environment issue (the user is told; foreman did not change it):** a subagent installed pyarrow 26.0.1 into the user's global Python 3.12, which has numpy 1.26.4. HF/parquet tests now ImportError locally. CI is unaffected. Options were given to the user.
+- **✅ LDS-FIX DONE (2026-12-04), merge of 35716160.** The gate-lds HOLD condition is met: validate run 47238120346 (workflow_dispatch on the branch head, because the PR event never fired) concluded **success**. Logs: both legs `ok: 2 skip(s)`, 2119 passed, Pages-integrity clean. The jobs API returned 502, so the required-gate result is inferred from the run conclusion. Follow-ups: LDS-F1 (a phrase straddling a rendered span); LDS-F2 (dead `what` entry). Next: re-integrate main into C1.
 - **WS2-T2 (the human validation study) stays BLOCKED** on the second annotator (WS5-T2a / RU-20 e4). C4 (the D180 assisted relabel) is its interim route.
 
 ## 🧭 2026-11-30: USER GOAL (part 3): "hard audit the whole repo. apply the carlini loop, verify opportunities for improvement."
