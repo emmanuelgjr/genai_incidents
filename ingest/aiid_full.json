@@ -12145,9 +12145,7 @@
       "LLM07"
     ],
     "owasp_asi": [],
-    "mitre_atlas": [
-      "AML.T0058"
-    ],
+    "mitre_atlas": [],
     "references": [
       {
         "title": "AIID incident #464",
@@ -12503,9 +12501,7 @@
       "LLM07"
     ],
     "owasp_asi": [],
-    "mitre_atlas": [
-      "AML.T0058"
-    ],
+    "mitre_atlas": [],
     "references": [
       {
         "title": "AIID incident #477",
@@ -14278,9 +14274,7 @@
       "LLM07"
     ],
     "owasp_asi": [],
-    "mitre_atlas": [
-      "AML.T0058"
-    ],
+    "mitre_atlas": [],
     "references": [
       {
         "title": "AIID incident #541",
@@ -16298,9 +16292,7 @@
       "LLM07"
     ],
     "owasp_asi": [],
-    "mitre_atlas": [
-      "AML.T0058"
-    ],
+    "mitre_atlas": [],
     "references": [
       {
         "title": "AIID incident #615",
@@ -18891,9 +18883,7 @@
       "LLM07"
     ],
     "owasp_asi": [],
-    "mitre_atlas": [
-      "AML.T0058"
-    ],
+    "mitre_atlas": [],
     "references": [
       {
         "title": "AIID incident #704",
@@ -19117,9 +19107,7 @@
       "LLM07"
     ],
     "owasp_asi": [],
-    "mitre_atlas": [
-      "AML.T0058"
-    ],
+    "mitre_atlas": [],
     "references": [
       {
         "title": "AIID incident #712",
@@ -19595,9 +19583,7 @@
       "LLM07"
     ],
     "owasp_asi": [],
-    "mitre_atlas": [
-      "AML.T0058"
-    ],
+    "mitre_atlas": [],
     "references": [
       {
         "title": "AIID incident #729",
@@ -19661,8 +19647,7 @@
       "ASI04"
     ],
     "mitre_atlas": [
-      "AML.T0010",
-      "AML.T0058"
+      "AML.T0010"
     ],
     "references": [
       {
@@ -19691,9 +19676,7 @@
       "LLM07"
     ],
     "owasp_asi": [],
-    "mitre_atlas": [
-      "AML.T0058"
-    ],
+    "mitre_atlas": [],
     "references": [
       {
         "title": "AIID incident #732",
@@ -22454,9 +22437,7 @@
       "LLM07"
     ],
     "owasp_asi": [],
-    "mitre_atlas": [
-      "AML.T0058"
-    ],
+    "mitre_atlas": [],
     "references": [
       {
         "title": "AIID incident #827",
@@ -26394,9 +26375,7 @@
       "LLM07"
     ],
     "owasp_asi": [],
-    "mitre_atlas": [
-      "AML.T0058"
-    ],
+    "mitre_atlas": [],
     "references": [
       {
         "title": "AIID incident #960",
@@ -28417,9 +28396,7 @@
       "LLM07"
     ],
     "owasp_asi": [],
-    "mitre_atlas": [
-      "AML.T0058"
-    ],
+    "mitre_atlas": [],
     "references": [
       {
         "title": "AIID incident #1027",
@@ -28759,9 +28736,7 @@
       "LLM07"
     ],
     "owasp_asi": [],
-    "mitre_atlas": [
-      "AML.T0058"
-    ],
+    "mitre_atlas": [],
     "references": [
       {
         "title": "AIID incident #1039",
@@ -30595,9 +30570,7 @@
       "LLM07"
     ],
     "owasp_asi": [],
-    "mitre_atlas": [
-      "AML.T0058"
-    ],
+    "mitre_atlas": [],
     "references": [
       {
         "title": "AIID incident #1103",
@@ -34869,9 +34842,7 @@
       "LLM07"
     ],
     "owasp_asi": [],
-    "mitre_atlas": [
-      "AML.T0058"
-    ],
+    "mitre_atlas": [],
     "references": [
       {
         "title": "AIID incident #1248",
@@ -36346,9 +36317,7 @@
       "LLM07"
     ],
     "owasp_asi": [],
-    "mitre_atlas": [
-      "AML.T0058"
-    ],
+    "mitre_atlas": [],
     "references": [
       {
         "title": "AIID incident #1298",
@@ -36624,9 +36593,7 @@
       "LLM07"
     ],
     "owasp_asi": [],
-    "mitre_atlas": [
-      "AML.T0058"
-    ],
+    "mitre_atlas": [],
     "references": [
       {
         "title": "AIID incident #1308",
@@ -36654,9 +36621,7 @@
       "LLM07"
     ],
     "owasp_asi": [],
-    "mitre_atlas": [
-      "AML.T0058"
-    ],
+    "mitre_atlas": [],
     "references": [
       {
         "title": "AIID incident #1309",
@@ -37080,9 +37045,7 @@
       "LLM07"
     ],
     "owasp_asi": [],
-    "mitre_atlas": [
-      "AML.T0058"
-    ],
+    "mitre_atlas": [],
     "references": [
       {
         "title": "AIID incident #1324",
@@ -40637,9 +40600,7 @@
       "LLM07"
     ],
     "owasp_asi": [],
-    "mitre_atlas": [
-      "AML.T0058"
-    ],
+    "mitre_atlas": [],
     "references": [
       {
         "title": "AIID incident #1447",
@@ -41209,9 +41170,7 @@
       "LLM07"
     ],
     "owasp_asi": [],
-    "mitre_atlas": [
-      "AML.T0058"
-    ],
+    "mitre_atlas": [],
     "references": [
       {
         "title": "AIID incident #1467",
@@ -42915,9 +42874,7 @@
       "LLM07"
     ],
     "owasp_asi": [],
-    "mitre_atlas": [
-      "AML.T0058"
-    ],
+    "mitre_atlas": [],
     "references": [
       {
         "title": "AIID incident #1533",
@@ -43414,9 +43371,7 @@
       "LLM07"
     ],
     "owasp_asi": [],
-    "mitre_atlas": [
-      "AML.T0058"
-    ],
+    "mitre_atlas": [],
     "references": [
       {
         "title": "AIID incident #1558",
@@ -43497,9 +43452,7 @@
       "LLM07"
     ],
     "owasp_asi": [],
-    "mitre_atlas": [
-      "AML.T0058"
-    ],
+    "mitre_atlas": [],
     "references": [
       {
         "title": "AIID incident #1563",
@@ -43694,9 +43647,7 @@
       "LLM07"
     ],
     "owasp_asi": [],
-    "mitre_atlas": [
-      "AML.T0058"
-    ],
+    "mitre_atlas": [],
     "references": [
       {
         "title": "AIID incident #1571",
@@ -43723,9 +43674,7 @@
       "LLM07"
     ],
     "owasp_asi": [],
-    "mitre_atlas": [
-      "AML.T0058"
-    ],
+    "mitre_atlas": [],
     "references": [
       {
         "title": "AIID incident #1573",
@@ -47389,9 +47338,7 @@
       "LLM07"
     ],
     "owasp_asi": [],
-    "mitre_atlas": [
-      "AML.T0058"
-    ],
+    "mitre_atlas": [],
     "references": [
       {
         "title": "AIID incident #1773",

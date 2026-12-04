@@ -301,7 +301,13 @@ CANONICAL_HOSTS = {
 LLM_TO_ATLAS = {
     "LLM01": ["AML.T0051"], "LLM02": ["AML.T0057"], "LLM03": ["AML.T0053"],
     "LLM04": ["AML.T0010"], "LLM05": ["AML.T0020"], "LLM06": ["AML.T0029"],
-    "LLM07": ["AML.T0058"], "LLM08": ["AML.T0056"], "LLM09": ["AML.T0066"],
+    # LLM07 (2026: Misinformation) deliberately emits NO ATLAS id (W6/R32, 2026-12-04).
+    # It used to emit AML.T0058 "Publish Poisoned Models" (now AML.T0115.001), a
+    # supply-chain technique that was wrong on 30 of 30 judged rows (deepfake,
+    # misinformation, hallucination); AML.T0048.002 "Societal Harm" was right on
+    # only 7 of 30. docs/audits/repo-audit-2026-12/W6-R32-sample-2026-12-04.md;
+    # tests/test_w6_r32_llm07_atlas.py fails if any emitter maps it back.
+    "LLM07": [], "LLM08": ["AML.T0056"], "LLM09": ["AML.T0066"],
     "LLM10": ["AML.T0050"],
 }
 ASI_TO_ATLAS = {

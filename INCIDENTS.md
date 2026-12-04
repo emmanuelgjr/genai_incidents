@@ -4,7 +4,7 @@ A consolidated, machine-readable index of GenAI and agentic AI security incident
 Every applicable entry is mapped to four core taxonomies — **OWASP LLM Top 10 (2026)**, **OWASP Top 10 for Agentic Applications**, **NIST AI RMF**, and **MITRE ATLAS** — plus a companion **MAESTRO** mapping where the source provides it and an experimental **VERIS 1.4.1** crosswalk computed at export time. See docs/TAXONOMIES.md for the full picture.
 
 - **Version:** 2.14.0+main
-- **Generated:** 2026-11-29
+- **Generated:** 2026-12-04
 - **Total incidents:** **15,999**
   - of which CVE-disputed (counted; confidence lowered): 22
   - retracted (NOT counted; every CVE REJECTED): 29
@@ -112,7 +112,6 @@ Auto-generated from the current dataset. SVGs live under [`docs/charts/`](docs/c
 | `AML.T0010` | 8,331 |
 | `AML.T0050` | 6,850 |
 | `AML.T0048.003` | 2,756 |
-| `AML.T0115.001` | 2,571 |
 | `AML.T0012` | 2,406 |
 | `AML.T0048` | 1,949 |
 | `AML.T0053` | 1,400 |
@@ -124,6 +123,7 @@ Auto-generated from the current dataset. SVGs live under [`docs/charts/`](docs/c
 | `AML.T0010.001` | 320 |
 | `AML.T0020` | 198 |
 | `AML.T0066` | 149 |
+| `AML.T0018` | 100 |
 
 ## Incidents
 
