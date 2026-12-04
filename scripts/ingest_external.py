@@ -48,7 +48,9 @@ ATLAS_TECH_TO_LLM = {
     "AML.T0010.003": ["LLM04"], "AML.T0018": ["LLM05"], "AML.T0019": ["LLM05"],
     "AML.T0020": ["LLM05"], "AML.T0050": ["LLM10"], "AML.T0060": ["LLM10"],
     "AML.T0053": ["LLM03"], "AML.T0048": ["LLM03"], "AML.T0066": ["LLM09"],
-    "AML.T0070": ["LLM09"], "AML.T0058": ["LLM07"], "AML.T0029": ["LLM06"],
+    "AML.T0070": ["LLM09"], "AML.T0029": ["LLM06"],
+    # W6/R32: AML.T0058 "Publish Poisoned Models" (2026.07+: AML.T0115.001) no longer maps to
+    # LLM07 (2026: Misinformation); publishing a poisoned model is not misinformation.
     "AML.T0034": ["LLM06"], "AML.T0046": ["LLM06"],
 }
 

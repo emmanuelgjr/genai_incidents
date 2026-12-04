@@ -165,10 +165,11 @@ def test_translations_target_live_ids_and_sources_are_not_live():
 
 
 def test_fill_taxonomy_translates_superseded_heuristic_output():
-    """LLM07 -> AML.T0058 is emitted by the (unchanged) heuristic table; the
-    merge must deliver the pinned-release id instead, with its tactic."""
+    """A superseded id reaching fill_taxonomy (from a source row or a heuristic) must
+    leave as the pinned-release id, with its tactic. (Until W6/R32 the LLM07 table cell
+    supplied AML.T0058 here; that cell no longer emits it, so the old id is fed directly.)"""
     import merge_and_dedupe as md
-    e = md.fill_taxonomy({"owasp_llm": ["LLM07"], "owasp_asi": [], "mitre_atlas": ["AML.T0019"]})
+    e = md.fill_taxonomy({"owasp_llm": [], "owasp_asi": [], "mitre_atlas": ["AML.T0058", "AML.T0019"]})
     assert "AML.T0058" not in e["mitre_atlas"] and "AML.T0019" not in e["mitre_atlas"]
     assert {"AML.T0115.001", "AML.T0115.000"} <= set(e["mitre_atlas"])
     assert "AML.TA0003" in e["mitre_atlas_tactics"]

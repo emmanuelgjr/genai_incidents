@@ -44,7 +44,7 @@ LLM_TO_ATLAS = {
     "LLM04": ["AML.T0010", "AML.T0010.001", "AML.T0010.003"],
     "LLM05": ["AML.T0018", "AML.T0019", "AML.T0020", "AML.T0059"],
     "LLM06": ["AML.T0029", "AML.T0034", "AML.T0046"],
-    "LLM07": ["AML.T0058", "AML.T0048.001"],
+    "LLM07": ["AML.T0048.001"],  # W6/R32: AML.T0058 (Publish Poisoned Models) removed; see merge_and_dedupe.LLM_TO_ATLAS
     "LLM08": ["AML.T0056", "AML.T0067"],
     "LLM09": ["AML.T0066", "AML.T0070"],
     "LLM10": ["AML.T0050", "AML.T0060"],
