@@ -820,6 +820,7 @@ The gate then re-runs only the Verification blocks plus string checks.
   - **Emitters (foreman-measured):** merge_and_dedupe.py:304, scrape_aiid.py:163, and the ingest_external.py reverse map.
   - **Requires:** a seeded, judged sample of 20 or more rows; the benchmark under invariant 8; a field-level delta doc with declarations; a fire test.
   - **The audit's figures** (2,571 rows; 1,197 of 1,295 deepfakes) are testimony, to be re-measured.
+- **C1 main CI (agreement 7a), 2026-12-03:** main CI is green on the C1 board merge 8baac707 (which includes merge a8ca4ed6). Runs: Validate 47245481430 success; Deploy GitHub Pages 47245481250 success (it publishes label_method and the HF-DATE parquet); Site accessibility + integrity 47245481426 success; CodeQL 47245479865 success. W6/R32 status: the specialist's tree holds an uncommitted build, plus delta/sample artifacts last written 20:54. It went idle without a report, so the foreman re-prompted it once at 22:3x (agreement 3: replace on the next idle).
 - **WS2-T2 (the human validation study) stays BLOCKED** on the second annotator (WS5-T2a / RU-20 e4). C4 (the D180 assisted relabel) is its interim route.
 
 ## 🧭 2026-11-30: USER GOAL (part 3): "hard audit the whole repo. apply the carlini loop, verify opportunities for improvement."
