@@ -816,6 +816,10 @@ The gate then re-runs only the Verification blocks plus string checks.
   **D186:** size accepted as-is (incidents.json 59.2 MB); the 8 hand-curated seed files are source-provided, with the DATA_DICTIONARY disclosure (126 CVE ids matched, 68 CVSS and 35 severity differences).
   **Follow-ups:** C1-F1 widen the independent-derivation coverage; C1-F2 whether max-severity should prefer a sourced value over a default; C1-F3 retone the delta-doc correction note.
   **Unblocks W6** (C1 before W6; R06 already merged).
+- **DISPATCHED (2026-12-04): W6 / R32**, the first label-rule fix: the LLM07→AML.T0058→T0115.001 'Publish Poisoned Models' cell on misinformation and deepfake rows. label-scientist `w6-r32`; branch ws2/w6-r32-llm07-atlas-2026-12-04; worktree C:/repos/gi-wt-r32; base 8baac707.
+  - **Emitters (foreman-measured):** merge_and_dedupe.py:304, scrape_aiid.py:163, and the ingest_external.py reverse map.
+  - **Requires:** a seeded, judged sample of 20 or more rows; the benchmark under invariant 8; a field-level delta doc with declarations; a fire test.
+  - **The audit's figures** (2,571 rows; 1,197 of 1,295 deepfakes) are testimony, to be re-measured.
 - **WS2-T2 (the human validation study) stays BLOCKED** on the second annotator (WS5-T2a / RU-20 e4). C4 (the D180 assisted relabel) is its interim route.
 
 ## 🧭 2026-11-30: USER GOAL (part 3): "hard audit the whole repo. apply the carlini loop, verify opportunities for improvement."
