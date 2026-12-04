@@ -80,6 +80,43 @@ def _schema_allows_disputed(schema: dict) -> bool:
         return False
 
 
+# C1 (2026-12): label_method coverage. The schema checks the shape (keys, method enum);
+# these are the cross-field rules a schema cannot express. Field lists are read from the
+# module that writes label_method, so the two cannot disagree about what is labelled.
+def check_label_method(data: dict) -> list[str]:
+    """Every non-retained row carries label_method; a key is present exactly when its field
+    is non-empty; a list field's method array is exactly as long as the field."""
+    from label_provenance import LIST_FIELDS, SCALAR_FIELDS
+    problems: list[str] = []
+    for e in data.get("incidents", []):
+        iid = e.get("id", "?")
+        lm = e.get("label_method")
+        if lm is None:
+            if e.get("source_status") != "retained":
+                problems.append(f"{iid}: label_method missing (only a retained prior carried "
+                                "verbatim from a pre-C1 build may omit it)")
+            continue
+        if not isinstance(lm, dict):
+            problems.append(f"{iid}: label_method is not an object")
+            continue
+        for f in SCALAR_FIELDS:
+            has_value = e.get(f) not in (None, "")
+            if has_value != (f in lm):
+                problems.append(f"{iid}: label_method.{f} " + (
+                    "missing for a set value" if has_value else "present for an unset field"))
+        for f in LIST_FIELDS:
+            vals = e.get(f) or []
+            ms = lm.get(f)
+            if not vals:
+                if ms is not None:
+                    problems.append(f"{iid}: label_method.{f} present for an empty field")
+            elif not isinstance(ms, list) or len(ms) != len(vals):
+                problems.append(f"{iid}: label_method.{f} has "
+                                f"{len(ms) if isinstance(ms, list) else 'no'} method(s) "
+                                f"for {len(vals)} value(s)")
+    return problems
+
+
 def check_status(data: dict, rejected: set[str] | None = None,
                  disputed: set[str] | None = None) -> list[str]:
     """WS4-T2 status/retraction invariants (never-delete: a retracted entry
@@ -1009,6 +1046,7 @@ def main():
               "carries status_reason code 'cve-disputed' (schema-architect); dispute checks skipped")
         disputed = None
     problems += check_status(data, rejected, disputed)
+    problems += check_label_method(data)
     from taxonomy_versions import taxonomy_versions as _derive_tv
     problems += check_taxonomy_versions(
         json.loads((ROOT / "data" / "stats.json").read_text(encoding="utf-8")), _derive_tv()

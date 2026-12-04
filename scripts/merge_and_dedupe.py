@@ -45,6 +45,9 @@ except ImportError:  # pragma: no cover - script path fallback
     _sys3.path.insert(0, str(Path(__file__).resolve().parent))
     import id_contract
 
+# C1: per-label provenance (`label_method`); see scripts/label_provenance.py.
+import label_provenance as lp  # noqa: E402  (scripts/ is on sys.path by now)
+
 
 def _load_committed_json(path, default=None, required: bool = False):
     """Parse a committed curation/mapping/snapshot input, FAIL CLOSED (R08).
@@ -364,12 +367,15 @@ def seed_frameworks_from_vector(entry: dict) -> None:
     llm = _VECTOR_TO_OWASP_LLM.get(av)
     if llm:
         entry["owasp_llm"] = list(llm)
+        lp.note_values(entry, "owasp_llm", "mapping-table")  # C1: vector -> OWASP table
     nist = _VECTOR_TO_NIST_SEED.get(av)
     if nist:
         entry["nist_ai_rmf"] = sorted(set((entry.get("nist_ai_rmf") or []) + list(nist)))
+        lp.note_values(entry, "nist_ai_rmf", "mapping-table")
     atlas = _VECTOR_TO_ATLAS_SEED.get(av)
     if atlas:
         entry["mitre_atlas"] = sorted(set((entry.get("mitre_atlas") or []) + list(atlas)))
+        lp.note_values(entry, "mitre_atlas", "mapping-table")
 
 
 # WS4-T10: params that carry no identifying information — campaign/referrer
@@ -792,8 +798,14 @@ def _aiaaic_seed_text(entry: dict) -> str | None:
 def _classify_corpus(entry: dict) -> str:
     """`security` or `ai-harm`. Security wins ties — a deepfake scam is
     a security incident even if it also has a fairness angle."""
+    return _classify_corpus_with_method(entry)[0]
+
+
+def _classify_corpus_with_method(entry: dict) -> tuple[str, str]:
+    """_classify_corpus plus its label_method: "rule" when a branch decided, "default"
+    for the final fall-through to `security`."""
     if entry.get("cve_ids"):
-        return "security"
+        return "security", "rule"
     seed_text = _aiaaic_seed_text(entry)
     desc_text = seed_text if seed_text is not None else (entry.get("description") or "")
     text = (
@@ -805,22 +817,35 @@ def _classify_corpus(entry: dict) -> str:
     ).lower()
     has_security = any(kw in text for kw in _SECURITY_KEYWORDS_FOR_CORPUS)
     if has_security:
-        return "security"
+        return "security", "rule"
     has_harm = any(kw in text for kw in _AI_HARM_KEYWORDS)
     if has_harm:
-        return "ai-harm"
-    return "security"
+        return "ai-harm", "rule"
+    return "security", "default"
+
+
+# C1: GHSA's scale is LOW/MODERATE/HIGH/CRITICAL. "Moderate" used to reach "Medium" only
+# through the invalid-value fallback below, which made GHSA's own rating indistinguishable
+# from "no severity at all". Renaming it explicitly yields the SAME value ("Medium") and lets
+# label_method record it as source-provided.
+_SEVERITY_ALIASES = {"Moderate": "Medium"}
+
+
+def _severity_and_origin(value: object) -> tuple[str, str]:
+    """-> (schema-valid severity, "raw" | "default"). "default" = the Medium fallback."""
+    if value is None:
+        return "Medium", "default"
+    s = str(value).strip().capitalize()
+    s = _SEVERITY_ALIASES.get(s, s)
+    if s in _VALID_SEVERITIES:
+        return s, "raw"
+    return "Medium", "default"
 
 
 def _normalise_severity(value: object) -> str:
     """Coerce assorted severity inputs (None, 'None', '', invalid strings)
     into a schema-valid value. Defaults to Medium."""
-    if value is None:
-        return "Medium"
-    s = str(value).strip().capitalize()
-    if s in _VALID_SEVERITIES:
-        return s
-    return "Medium"
+    return _severity_and_origin(value)[0]
 
 
 def classify_attack_vector(text: str) -> str | None:
@@ -914,8 +939,11 @@ def fill_taxonomy(entry: dict) -> dict:
     # Pinned-release id translation (see _load_atlas_translations). Applied to
     # the final technique set, before tactics are derived from it.
     atlas = {_ATLAS_TRANSLATIONS.get(t, t) for t in atlas}
+    lp.rename_values(entry, "mitre_atlas", _ATLAS_TRANSLATIONS)  # C1: a rename keeps its method
     entry["mitre_atlas"] = sorted(atlas)
     entry["nist_ai_rmf"] = sorted(nist)
+    lp.note_values(entry, "mitre_atlas", "mapping-table")  # C1: values the tables added
+    lp.note_values(entry, "nist_ai_rmf", "mapping-table")
     # Derive ATLAS tactics from the (final) technique set — subtechniques
     # (AML.Txxxx.yyy) inherit their parent technique's tactics.
     tactics = set(entry.get("mitre_atlas_tactics") or [])
@@ -927,6 +955,7 @@ def fill_taxonomy(entry: dict) -> dict:
             tactics.update(tac)
     if tactics:
         entry["mitre_atlas_tactics"] = sorted(tactics)
+        lp.note_values(entry, "mitre_atlas_tactics", "mapping-table")  # C1: pinned technique->tactic
     return entry
 
 
@@ -949,9 +978,11 @@ def refresh_atlas_codes(entry: dict) -> bool:
         if tac:
             tactics.update(tac)
     if before[0]:
+        lp.rename_values(entry, "mitre_atlas", _ATLAS_TRANSLATIONS)  # C1
         entry["mitre_atlas"] = sorted(atlas)
     if tactics:
         entry["mitre_atlas_tactics"] = sorted(tactics)
+        lp.note_values(entry, "mitre_atlas_tactics", "mapping-table")  # C1
     return (list(entry.get("mitre_atlas") or []), list(entry.get("mitre_atlas_tactics") or [])) != before
 
 
@@ -968,8 +999,11 @@ def _require_identity_key(norm: dict, src_name: str) -> None:
         "upstream id in the ingest script (or drop it). " + abort_sentence())
 
 
-def normalize_entry(raw: dict) -> dict | None:
-    """Coerce a raw ingest entry into the unified schema."""
+def normalize_entry(raw: dict, source_file: str | None = None) -> dict | None:
+    """Coerce a raw ingest entry into the unified schema.
+
+    C1: with `source_file` (main() passes the ingest file name) the entry also gets its
+    label-provenance tracker; see scripts/label_provenance.py."""
     if not raw:
         return None
 
@@ -1037,6 +1071,7 @@ def normalize_entry(raw: dict) -> dict | None:
 
     raw_vec = (raw.get("attack_vector") or "").lower().strip()
     raw_vec = _ATTACK_VECTOR_NORMALIZE.get(raw_vec, raw_vec)
+    vec_origin = "raw"  # C1
     if not raw_vec or raw_vec == "other":
         # WS0-T3 label-seed decoupling (spec Sec 2(a)): AIAAIC-origin entries
         # classify from the structured `aiaaic_ethical_tags` seed, never the
@@ -1046,8 +1081,11 @@ def normalize_entry(raw: dict) -> dict | None:
         classified = classify_attack_vector(classify_text)
         if classified:
             raw_vec = classified
+            vec_origin = "rule"
         else:
             raw_vec = "other"
+            vec_origin = "default"
+    severity, sev_origin = _severity_and_origin(raw.get("severity"))  # C1
 
     entry = {
         "id": "",  # assigned later
@@ -1059,7 +1097,7 @@ def normalize_entry(raw: dict) -> dict | None:
         "description": desc,
         "attack_vector": raw_vec,
         "affected": (raw.get("affected") or "").strip(),
-        "severity": _normalise_severity(raw.get("severity")),
+        "severity": severity,
         "owasp_llm": llm,
         "owasp_asi": asi,
         "nist_ai_rmf": sorted(set(raw.get("nist_ai_rmf") or [])),
@@ -1175,6 +1213,13 @@ def normalize_entry(raw: dict) -> dict | None:
     if raw.get("aiaaic_seed_facts"):
         entry["aiaaic_seed_facts"] = raw["aiaaic_seed_facts"]
 
+    if source_file is not None:  # C1: record how each label value was assigned so far
+        lp.init_from_ingest(
+            entry, source_file, raw,
+            {"severity": sev_origin, "attack_vector": vec_origin,
+             "category": "raw" if raw.get("category") else "default"},
+            {"security_keywords": _SECURITY_KEYWORDS_FOR_CORPUS},
+        )
     fill_taxonomy(entry)
     maybe_rewrite_cve_title(entry)
     return entry
@@ -1834,6 +1879,10 @@ def apply_curation_overrides(surviving: list[dict], curation: dict[str, dict]) -
                 if k in ("description_provenance", "description_source") and key_sid not in (e.get("description") or ""):
                     continue
                 e[k] = v
+                if k in lp.LIST_FIELDS:  # C1: an override replaces the field's provenance
+                    lp.replace_values(e, k, "override")
+                elif k in lp.SCALAR_FIELDS:
+                    lp.set_scalar(e, k, "override")
                 if k == "mitre_atlas" and isinstance(v, list):
                     # A curated code list is written against the release current
                     # when it was curated; carry it through the same pinned-release
@@ -1846,8 +1895,10 @@ def apply_curation_overrides(surviving: list[dict], curation: dict[str, dict]) -
                         # an override with no translated id keeps them as pinned).
                         ov_tactics_rederive = True
                     e[k] = translated
+                    lp.replace_values(e, k, "override")  # C1: translated override ids
             if ov_tactics_rederive and "mitre_atlas_tactics" in ov:
                 e["mitre_atlas_tactics"] = sorted(_atlas_tactics_of(e["mitre_atlas"]))
+                lp.replace_values(e, "mitre_atlas_tactics", "mapping-table")  # C1: re-derived
             # After the set-keys, so removal sees the row as every source
             # and any `references` set has assembled it.
             _apply_delete_overrides(e, key_sid, ov)
@@ -3350,6 +3401,7 @@ def main():
         # synthetic source_id on entries that never had one (table-parsed
         # rows from the original markdown trackers).
         for e in legacy:
+            lp.init_from_legacy(e)  # C1: parse_existing.py's per-line methods
             fill_taxonomy(e)
             if not e.get("source_ids"):
                 slug = e.get("id") or e.get("title", "legacy")
@@ -3364,7 +3416,7 @@ def main():
             raw = load_source(src)
             kept = []
             for r in raw:
-                norm = normalize_entry(r)
+                norm = normalize_entry(r, source_file=src.name)
                 if norm is not None:
                     _require_identity_key(norm, src.name)
                     kept.append(norm)
@@ -3410,6 +3462,7 @@ def main():
             )
             classified = classify_attack_vector(classify_text)
             vec = classified or "other"
+            lp.set_scalar(e, "attack_vector", "rule" if classified else "default")  # C1
         if vec == "other":
             # Text gave nothing — fall back to unanimous CWE evidence
             # (mappings/cwe_attack_vector.json; mixed signals stay "other").
@@ -3417,6 +3470,7 @@ def main():
             if from_cwe:
                 vec = from_cwe
                 cwe_reclassified += 1
+                lp.set_scalar(e, "attack_vector", "mapping-table")  # C1: CWE -> vector table
         e["attack_vector"] = vec
     if cwe_reclassified:
         print(f"[cwe-vector] reclassified {cwe_reclassified} 'other' entries "
@@ -3503,8 +3557,10 @@ def main():
         # row bumps `updated`. Respect any explicit value the source carried.
         if not e.get("quality_tier"):
             e["quality_tier"] = _classify_quality_tier(e)
+            lp.set_scalar(e, "quality_tier", "rule")  # C1
         if not e.get("corpus"):
-            e["corpus"] = _classify_corpus(e)
+            e["corpus"], corpus_method = _classify_corpus_with_method(e)
+            lp.set_scalar(e, "corpus", corpus_method)  # C1
         e["tier"] = _derive_tier(e)
         _apply_history(e, prev_ts)
 
@@ -3626,6 +3682,7 @@ def main():
         if (keys & covered_keys) or pid in used_ids:
             continue
         prior["source_status"] = "retained"  # carried after all sources dropped it
+        lp.adopt_published(prior)  # C1: keep its published label_method aligned below
         # Carried verbatim, so it would bypass the pinned-ATLAS translation and
         # tactic links applied to fresh rows; apply that (and only that) here.
         before = json.dumps(prior, sort_keys=True)
@@ -3747,6 +3804,13 @@ def main():
     for e in deduped:
         e.pop("aiaaic_ethical_tags", None)
         e.pop("aiaaic_seed_facts", None)
+        # C1: publish label_method from the tracker (every labelled field is final here;
+        # nothing below writes one). Not a _CONTENT_FIELDS member: adding or re-deriving
+        # provenance never bumps `updated`/`last_seen`. Fails closed on a value with no method.
+        methods = lp.finalize(e)
+        e.pop("label_method", None)
+        if methods is not None:
+            e["label_method"] = methods
 
     # 6g) Provenance fields (INCLUSION.md trust layer). Pure, deterministic
     #     derivations of already-finalised fields — set AFTER history stamping
@@ -4261,8 +4325,11 @@ def merge_into(target: dict, src: dict):
         src_sev = "Medium"
     if tgt_sev not in order:
         tgt_sev = "Medium"
-    if order.index(src_sev) > order.index(tgt_sev):
+    sev_from_src = order.index(src_sev) > order.index(tgt_sev)
+    if sev_from_src:
         target["severity"] = src_sev
+    # C1: list values union with the stronger method; severity's method follows its value.
+    lp.merge_tracks(target, src, sev_from_src, src_sev == tgt_sev)
     # Prefer the more specific / more plausible date.
     # Specificity: YYYY-MM-DD > YYYY-MM > YYYY. A future-year date should be
     # overridden by a same-or-earlier date from any other source.

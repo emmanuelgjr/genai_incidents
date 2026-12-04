@@ -106,6 +106,13 @@ ATTACK_VECTOR_HINTS = {
 }
 
 
+# C1: per-entry label provenance key, consumed and stripped by merge_and_dedupe.py
+# (scripts/label_provenance.py LEGACY_KEY).
+LABEL_METHOD_KEY = "_label_method"
+# MD-table LLM codes whose condition includes an ASI mapping-column test.
+_MD_ASI_DRIVEN = {"LLM01": "ASI01", "LLM04": "ASI04", "LLM05": "ASI06", "LLM10": "ASI05"}
+
+
 def slug_to_id(n: int) -> str:
     return f"INC-{n:05d}"
 
@@ -200,6 +207,21 @@ def parse_json_source(path: Path, start_id: int) -> tuple[list[dict], int]:
             if m:
                 new_entry["year"] = int(m.group(1))
 
+        # C1 label provenance, recorded at the lines above (scripts/label_provenance.py
+        # reads it; merge_and_dedupe.py strips it). The curator's own values are
+        # source-provided; the "Medium"/"real-world" fallbacks are defaults; the
+        # attack_vector is a hint/first-word rule over the curator's free text.
+        new_entry[LABEL_METHOD_KEY] = {
+            "severity": "source-provided" if "severity" in entry else "default",
+            "category": "source-provided" if "category" in entry else "default",
+            "attack_vector": "default" if new_entry["attack_vector"] == "other" else "rule",
+            "owasp_llm": {c: "source-provided" for c in llm},
+            "owasp_asi": {c: "source-provided" for c in asi},
+            "owasp_dsgai": {c: "source-provided" for c in dsgai},
+            "maestro_layers": "source-provided",  # objects; one method for the field
+            "mitre_atlas": {c: "mapping-table" for c in atlas},
+            "nist_ai_rmf": {c: "mapping-table" for c in nist},
+        }
         out.append(new_entry)
         next_id += 1
     return out, next_id
@@ -321,12 +343,16 @@ def parse_md_table(path: Path, start_id: int) -> tuple[list[dict], int]:
 
         # Severity heuristic
         sev = "Medium"
+        sev_method = "default"  # C1
         if "cvss 9" in impact_lower or "cvss 10" in impact_lower or "critical" in impact_lower:
             sev = "Critical"
+            sev_method = "rule"
         elif "cvss 8" in impact_lower or "cvss 7" in impact_lower or "high" in impact_lower:
             sev = "High"
+            sev_method = "rule"
         elif "cvss 4" in impact_lower or "cvss 5" in impact_lower or "cvss 6" in impact_lower:
             sev = "Medium"
+            sev_method = "rule"
 
         # References
         refs = []
@@ -366,6 +392,21 @@ def parse_md_table(path: Path, start_id: int) -> tuple[list[dict], int]:
             "tags": [],
             "added": str(utc_today()),
             "updated": str(utc_today()),
+        }
+        # C1 label provenance for the table rows: ASI codes are the tracker's own mapping
+        # column; an LLM code is mapping-table when its ASI-column condition held
+        # (ASI01->LLM01, ASI04->LLM04, ASI06->LLM05, ASI05->LLM10), else an impact keyword rule.
+        entry[LABEL_METHOD_KEY] = {
+            "severity": sev_method,
+            "category": "rule",
+            "attack_vector": "default" if av == "other" else "rule",
+            "owasp_asi": {c: "source-provided" for c in asi_codes},
+            "owasp_llm": {
+                c: ("mapping-table" if _MD_ASI_DRIVEN.get(c, "-") in mapping_cell else "rule")
+                for c in llm_codes
+            },
+            "mitre_atlas": {c: "mapping-table" for c in atlas},
+            "nist_ai_rmf": {c: "mapping-table" for c in nist},
         }
         out.append(entry)
         next_id += 1
