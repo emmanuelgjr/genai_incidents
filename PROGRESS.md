@@ -784,6 +784,28 @@ The gate then re-runs only the Verification blocks plus string checks.
   - **PR #133 CI** 47221033154: validate 3.12/3.13, package-compat and required-gate all success; `ok: 2 skip(s)`; 2114 passed; field-delta 0; Pages-integrity clean.
   - **Follow-ups (HF-DATE-F):** the pyarrow<27 cap will clash with datasets 6; Parquet bytes vary with the pyarrow version (created_by); **the Hub viewer and Parquet config are unproven until the next HF publish** (check at the next release); the card's Dates examples could list the nested fields (optional).
   - **Unblocks C1:** the foreman integrates main into C1 and re-runs CI.
+- **C1 integration (foreman), ef3f219a:** main c0a6158e merged into C1 at 9de86a0a.
+  - **Merge:** the CHANGELOG conflict was resolved as a union. export_huggingface.py and DATA_DICTIONARY auto-merged; 0 C0/CR bytes.
+  - **Measured on the integrated tree:**
+    - **HF load tests with `datasets` 5.2.0 (REQUIRE_DATASETS=1): 16 passed**, the case that was red.
+    - field-delta `fields_changed={'label_method': 16031} errors=0` (declared);
+    - id_contract ok; benchmark OK; hygiene clean.
+  - **Next:** PR #130 marked ready; validate run 47226290659 on ef3f219a is pending. The content gate (gate-c1) passed on 9de86a0a, and the integration adds only main's merged work plus the CHANGELOG union, following the W4/W1-IDC integration precedent. **Recordable PASS when this run is green.**
+- **⚠ C1 CI RED on ef3f219a (run 47226290659): an INTEGRATION REGRESSION from FU-CODE, not a C1 defect.** 5 tests in test_live_docs_sweep fail.
+  - **Cause (the foreman reproduced it):** FU-CODE W2-F (c) (merged 83ab86e6) matches tense phrases inside stats-marker spans, on the premise that a span is 'a generated number, never prose'. That premise is false: `stats:version` renders `2.14.0+main` under D132 whenever the data differs from the release. C1's README:52 is flagged '+main ... outside any marker', and the message is also wrong.
+  - **Impact:** latent on main today because the data equals the release. **The next weekly refresh PR would go red the same way.**
+  - **Misses:** the FU-CODE gate accepted the specialist's 'spans hold numbers' premise without checking the version span; a 7(c)-style premise miss carried through the gate.
+  - **C1's count:** this is an external regression, so it is NOT counted as a C1 bounce. C1 content passed and CI is otherwise green (field-delta, integrity).
+  - **DISPATCHED LDS-FIX:** pipeline-engineer `lds-fix`; branch ws4/livedocs-main-span-fix-2026-12-04; worktree C:/repos/gi-wt-lds. The fix must keep W2-F (c)'s intent: hand-typed phrases in spans are still caught. **Order:** LDS-FIX merges → re-integrate main into C1 → C1 CI → merge.
+- **LDS-FIX** (`lds-fix`, 35716160, PR #134). A rendered stats span is exempt from the phrase scan only when its value equals `FORMATTERS[key](stats)` from data/stats.json, which is shared code rather than a copy. The message is now accurate. **gate-lds: no code defects; HOLD for CI only, a procedural bounce not counted toward escalation.** Evidence from the gate's own fire matrix, old → new:
+  - C1 README:52 with stats +main: FAIL → CLEAN; stale span: FAIL → FAIL; hand-typed phrases in spans still FAIL.
+  - Fails CLOSED: with no stats.json, a missing key, or malformed JSON, nothing is exempt.
+  - A refresh simulation (re-render to 2.14.0+main and 2.15.0+main) stays clean; the old script gives rc 1.
+  - The m-tests assert len==1 over collect(ROOT), so C1's README finding made them 2, which matches CI 47226290659. 23 pass with the fix.
+  Advisories: A1, a phrase straddling a rendered span can false-positive (fails closed; follow-up LDS-F1: blank the value but keep the markers); A2, dead 'phrase' entry in `what`.
+  **CI anomaly:** PR #134 got NO pull_request validate or a11y run, only CodeQL, though validate.yml has no path filter. The foreman dispatched validate on the branch head: run 47238120346.
+- **Local environment issue (the user is told; foreman did not change it):** a subagent installed pyarrow 26.0.1 into the user's global Python 3.12, which has numpy 1.26.4. HF/parquet tests now ImportError locally. CI is unaffected. Options were given to the user.
+- **✅ LDS-FIX DONE (2026-12-04), merge of 35716160.** The gate-lds HOLD condition is met: validate run 47238120346 (workflow_dispatch on the branch head, because the PR event never fired) concluded **success**. Logs: both legs `ok: 2 skip(s)`, 2119 passed, Pages-integrity clean. The jobs API returned 502, so the required-gate result is inferred from the run conclusion. Follow-ups: LDS-F1 (a phrase straddling a rendered span); LDS-F2 (dead `what` entry). Next: re-integrate main into C1.
 - **WS2-T2 (the human validation study) stays BLOCKED** on the second annotator (WS5-T2a / RU-20 e4). C4 (the D180 assisted relabel) is its interim route.
 
 ## 🧭 2026-11-30: USER GOAL (part 3): "hard audit the whole repo. apply the carlini loop, verify opportunities for improvement."
