@@ -105,8 +105,8 @@ def test_wider_release_tense_phrases():
 NL = chr(10)
 
 
-def _phrases(text, is_notes=False):
-    return {k for k in cld.findings_for_text(text, is_notes) if k.startswith("phrase:")}
+def _phrases(text, is_notes=False, stats=None):
+    return {k for k in cld.findings_for_text(text, is_notes, stats) if k.startswith("phrase:")}
 
 
 def test_w2f_phrase_split_across_a_line_wrap_is_found():
@@ -145,3 +145,46 @@ def test_w2f_phrase_does_not_span_a_paragraph_break():
     assert _phrases("The release is next" + NL + NL + "release: see notes.") == set()
     assert _phrases("is next" + NL + "   " + NL + "release") == set()
     assert _phrases("is next" + NL + "release") == {"phrase:next release"}      # a single wrap still matches
+
+
+# --- LDS-FIX: a generated `stats:version` span may hold "+main" (D132) ----------------------------
+def _tmp_root(tmp_path, readme, version="2.14.0+main"):
+    (tmp_path / "data").mkdir()
+    (tmp_path / "data" / "stats.json").write_text(json.dumps({"version": version}), encoding="utf-8")
+    (tmp_path / "CHANGELOG.md").write_text("# Changelog\n", encoding="utf-8")
+    (tmp_path / "README.md").write_text(readme, encoding="utf-8")
+    return tmp_path
+
+
+def _readme_errors(tmp_path, readme, version="2.14.0+main"):
+    return cld.compare(cld.collect(_tmp_root(tmp_path, readme, version)), {})
+
+
+def test_lds_rendered_version_span_with_plus_main_passes(tmp_path):
+    r = "Version <!-- stats:version -->2.14.0+main<!-- /stats:version --> here.\n"
+    assert _readme_errors(tmp_path, r) == []
+
+
+def test_lds_plus_main_outside_a_span_still_fails(tmp_path):
+    r = "Version <!-- stats:version -->2.14.0+main<!-- /stats:version --> and 2.14.0+main here.\n"
+    errs = _readme_errors(tmp_path, r)
+    assert len(errs) == 1 and "+main" in errs[0] and "x1" in errs[0]
+    assert "outside any" not in errs[0]
+
+
+def test_lds_hand_typed_phrase_inside_a_span_still_fails(tmp_path):
+    r = "Version <!-- stats:version -->coming in the next release<!-- /stats:version -->.\n"
+    errs = _readme_errors(tmp_path, r)
+    assert len(errs) == 1 and "next release" in errs[0]
+
+
+def test_lds_stale_plus_main_span_that_is_not_the_rendered_value_fails(tmp_path):
+    r = "Version <!-- stats:version -->2.14.0+main<!-- /stats:version -->.\n"
+    errs = _readme_errors(tmp_path, r, version="2.14.0")
+    assert len(errs) == 1 and "+main" in errs[0]
+
+
+def test_lds_without_stats_nothing_is_exempt():
+    t = "<!-- stats:version -->2.14.0+main<!-- /stats:version -->"
+    assert _phrases(t) == {"phrase:+main"}
+    assert _phrases(t, stats={"version": "2.14.0+main"}) == set()
