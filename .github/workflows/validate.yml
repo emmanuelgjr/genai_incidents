@@ -2,7 +2,7 @@ name: Validate dataset
 
 on:
   push:
-    branches: [main]
+    branches: [main, ws4/w3b-ci-wave-2026-12-14]  # MEASUREMENT-ONLY (W3b), removed before the final commit
   pull_request:
   # Independent CI for the weekly refresh PR. A PR opened with GITHUB_TOKEN
   # (peter-evans/create-pull-request) does not trigger `pull_request` workflows
