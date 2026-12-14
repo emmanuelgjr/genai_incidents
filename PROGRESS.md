@@ -583,6 +583,13 @@ The gate then re-runs only the Verification blocks plus string checks.
   - 4 existing tests were adjusted, plus a corpus-flips test fix (found by the full suite).
   - **GATE DISPATCHED:** red-reviewer `gate-w3b` on 880386d5 (security of the new workflow, status attachment, R21 coverage, R29 measured by the gate, a weakened-test check, CI 7e).
 
+- **Main CI (7a), 2026-12-14:** green on the R32 merge 95e54472 (Validate, Deploy GitHub Pages, a11y, CodeQL all success) and on ca78088b; green on the RU-10 merge fc58d2ff (Validate, Pages, a11y) and on every later board commit through 44616fba.
+- **W3b resend received:**
+  - R29 windows.yml runs on PR, push to main, nightly 17 3 * * * and dispatch; 22.3 min (run 49377843252), in parallel with Linux.
+  - Windows allowlist context: the udp sendmsg entry is Windows-only; fire: run 49384292513 UNLISTED SKIP when it is removed.
+  - R21 CI fire: 49384292328 red, 49390572588 green.
+  - **Declared extra scope:** "Windows tests" watched by main-red-alert/ci_status (ba3b3133). Forwarded to gate-w3b for an in-scope judgement.
+
 - **W6/R32 (#135):** pushed 84e45abb with its report in the PR body ("Gate pending"). The board never recorded the report; the next step is red-reviewer. It conflicts in `data/` with the coming refresh PR and #136, so the merge order goes to the user.
 
 ## 🧭 2026-12-01: USER GOAL (part 4): "hard audit the whole repository, apply carlini loop. check opportunity for improvements and build the next phase T2 etc."
