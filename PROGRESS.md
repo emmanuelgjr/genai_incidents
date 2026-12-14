@@ -636,6 +636,8 @@ The gate then re-runs only the Verification blocks plus string checks.
     - defect 3: the allowlist comment.
   - **NOT applied (agreement 3, foreman read the tree):** FD-4b (ci_status.py:36 still adds Windows), DATA_DICTIONARY:188, the CHANGELOG entry; the fire-proofs record cites the superseded FD-4. The specialist acted on the first message only. **Re-prompted once** with A–D; replace on the next miss.
 
+- **W3b correction APPLIED at 4edb4759** (re-prompt worked; no replacement needed). Foreman-verified [R]: ci_status.py identical to origin/main (FD-4b revert); a new ALERT_ONLY keeps Windows in main_red's MONITORED; DATA_DICTIONARY names atlas-refresh/monthly; the CHANGELOG W3b entry is present; the fire-proofs record has FD-4b ×2; merge-tree clean; Validate 49415219070 success on 4edb4759. **RE-GATE (gate 2)** sent to `gate-w3b`; a second bounce goes to the user.
+
 - **W6/R32 (#135):** pushed 84e45abb with its report in the PR body ("Gate pending"). The board never recorded the report; the next step is red-reviewer. It conflicts in `data/` with the coming refresh PR and #136, so the merge order goes to the user.
 
 ## 🧭 2026-12-01: USER GOAL (part 4): "hard audit the whole repository, apply carlini loop. check opportunity for improvements and build the next phase T2 etc."
