@@ -413,3 +413,17 @@ def test_windows_check_fires():
             e["contexts"] = ["windows", "validate"]
     fires(t, "must RUN", json.dumps(d))
 
+
+def test_no_measurement_only_trigger_or_temp_workflow_is_left_in_the_tree():
+    """W3b used branch-push triggers and a probe workflow to measure and prove the new jobs
+    live. They must not ship: a `push` trigger on a feature branch re-runs the suite on every commit."""
+    leftovers = []
+    for p in sorted(WF_DIR.glob("*.yml")):
+        text = p.read_text(encoding="utf-8")
+        if p.name.startswith("tmp-") or "MEASUREMENT-ONLY" in text:
+            leftovers.append(p.name)
+        push = on(yaml.safe_load(text)).get("push") or {}
+        extra = [b for b in push.get("branches", []) if b != "main"]
+        if extra:
+            leftovers.append(f"{p.name}: push branches {extra}")
+    assert not leftovers, leftovers

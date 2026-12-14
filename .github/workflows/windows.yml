@@ -21,7 +21,7 @@ name: Windows tests
 
 on:
   push:
-    branches: [main, ws4/w3b-ci-wave-2026-12-14]  # MEASUREMENT-ONLY branch entry (W3b), removed before the final commit
+    branches: [main]
   pull_request:
   schedule:
     - cron: "17 3 * * *"
