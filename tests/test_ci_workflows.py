@@ -431,15 +431,18 @@ def test_no_measurement_only_trigger_or_temp_workflow_is_left_in_the_tree():
 
 def test_main_red_alert_watches_every_workflow_ci_status_gates_on():
     """W3b/R29: the name lists only. This compares the alert's workflow_run list with
-    ci_status's gated names; it cannot show that a red nightly run alerts. That is proved
-    behaviourally in tests/test_main_red.py (scheduled-run cases and the `if:` evaluation)."""
+    ci_status's gated names plus main_red.ALERT_ONLY; it cannot show that a red nightly run
+    alerts. That is proved behaviourally in tests/test_main_red.py (scheduled-run cases and the
+    `if:` evaluation). "Windows tests" is deliberately NOT in ci_status (FD-4b, pending RU-15)."""
     import sys
 
     sys.path.insert(0, str(ROOT / "scripts"))
     import ci_status
+    import main_red
 
     watched = set(on(load("main-red-alert.yml"))["workflow_run"]["workflows"])
     gated = set(ci_status.REQUIRED) | set(ci_status.OPTIONAL)
-    assert watched == gated - {"CodeQL"}, (watched, gated)  # CodeQL is GitHub's own default setup, not a repo workflow file
+    assert "Windows tests" not in gated, "making Windows a PASS-gate input is the user's RU-15 ruling"
+    assert watched == (gated - {"CodeQL"}) | set(main_red.ALERT_ONLY), (watched, gated)  # CodeQL is GitHub's own default setup, not a repo workflow file
     names = {load(p)["name"] for p in WORKFLOWS}
     assert watched <= names, watched - names  # every watched name is a real workflow's `name:`

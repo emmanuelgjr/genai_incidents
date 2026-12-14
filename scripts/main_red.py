@@ -43,7 +43,11 @@ from ci_status import OPTIONAL, REQUIRED, RED  # noqa: E402  (shared workflow-na
 # returns []), and whether a default-setup run emits `workflow_run` could not be
 # measured before this workflow is on the default branch. scripts/ci_status.py still
 # checks CodeQL per commit (it queries by SHA, not by event).
-MONITORED = tuple(n for n in REQUIRED + OPTIONAL if n != "CodeQL")
+# Workflows that ALERT here but are not part of ci_status.py's PASS gate. "Windows tests" (R29):
+# a red run on main must be seen, but making it a PASS precondition is a separate ruling (RU-15),
+# and ci_status would treat its 18-28 min in-progress run as pending for every gate (FD-4b).
+ALERT_ONLY = ("Windows tests",)
+MONITORED = tuple(n for n in REQUIRED + OPTIONAL if n != "CodeQL") + ALERT_ONLY
 VALIDATE = REQUIRED[0]
 LABEL = "main-red"
 TITLE = "main is red (CI)"

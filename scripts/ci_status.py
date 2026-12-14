@@ -33,7 +33,6 @@ OPTIONAL = (
     "Site accessibility + integrity (WS6-T5)",
     "Deploy GitHub Pages",
     "CodeQL",
-    "Windows tests",  # R29: red push or scheduled main runs alert via scripts/main_red.py EVENTS
 )
 RED = frozenset({"failure", "timed_out", "startup_failure"})
 # Conclusions that are neither red nor a pass: they do not satisfy a REQUIRED

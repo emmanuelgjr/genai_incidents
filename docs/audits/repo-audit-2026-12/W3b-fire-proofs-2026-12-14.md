@@ -98,11 +98,13 @@ New: `.github/workflows/windows.yml` (`windows-latest`, Python 3.12, `datasets` 
 
 FD-4: the foreman ruled commit `ba3b3133` (main-red-alert and `ci_status` watching "Windows tests") IN scope for R29, extending agreement 7(e) to the new platform.
 
+**FD-4b (foreman, supersedes FD-4 for the `ci_status.py` half):** the alert half of `ba3b3133` (`main-red-alert.yml`, `scripts/main_red.py`) is ruled into R29; the `scripts/ci_status.py` half ("Windows tests" in OPTIONAL) was reverted to `origin/main` behaviour pending the user's RU-15, because an in-progress Windows run would make every gate wait 18-28 min and a later red nightly would flip an already-green SHA red. `main_red.ALERT_ONLY` carries the name instead, and a test fails if Windows is added to `ci_status`.
+
 **Bounce 1 (red-reviewer, on `880386d5`):** the first version only added the name to the watch lists. The alert path was push-only in three places (the alert job's `if:`, `main_red._is_main_push`, `collect()`'s `--event push`), so a red NIGHTLY Windows run raised nothing, although this section claimed it would. Fixed: `scripts/main_red.py` now has an `EVENTS` table (`"Windows tests": {push, schedule}`; every other workflow stays push-only), `streak()` and `collect()` use it (collect issues one query per workflow and event), and the alert job's `if:` admits `schedule` runs only when `workflow_run.name == 'Windows tests'` on `main`. Scheduled runs of other workflows are deliberately not alerts: none of them is scheduled today, and adding one is an edit of `EVENTS`.
 
 Fire-proofs (`tests/test_main_red.py`): a red scheduled Windows run on main opens an issue (`decide` and `collect` through a fake `gh` that returns the run only for `--event schedule`); a green one does not, and a later green push ends a red nightly streak; a red scheduled `Validate dataset` run and a red scheduled Windows run on another branch do not alert; the `if:` expression is evaluated for five (event, workflow, branch) cases. `test_main_red_alert_watches_every_workflow_ci_status_gates_on` only compares name lists; these behavioural tests are what prove the nightly path.
 
-This changes what `ci_status.py` treats as OPTIONAL: a red Windows run on a SHA blocks a PASS.
+This does NOT change `ci_status.py` (see FD-4b).
 
 ### Bounce-1 plants (real files, restored with `git checkout`)
 
