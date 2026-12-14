@@ -590,6 +590,14 @@ The gate then re-runs only the Verification blocks plus string checks.
   - R21 CI fire: 49384292328 red, 49390572588 green.
   - **Declared extra scope:** "Windows tests" watched by main-red-alert/ci_status (ba3b3133). Forwarded to gate-w3b for an in-scope judgement.
 
+- **⛔ W3b BOUNCE #1 (gate-w3b on 880386d5), 4 defects:**
+  1. **A red NIGHTLY Windows run raises no alert**, though ba3b3133 and its prose claim it does. The alert path is push-only (the main-red-alert.yml alert `if:`, main_red.py:63 `_is_main_push`, main_red.py:166 `--event push`). The test that guards it compares name lists only (form a/d).
+  2. **tests/test_dispatch_pr_ci.py:115 cannot fail** (`"statuses" in p` is always true; the fake gh returns the head SHA for every GET). Gate fire-proof: retargeting `git/ref/heads/$BRANCH` → `main` left 135 tests passing. The live probe proves current behaviour, but nothing guards against a regression.
+  3. The allowlist `_comment` says the Windows context is "nightly", but the workflow runs on PR, push and nightly.
+  4. ba3b3133's scope needed a recorded ruling.
+- **FD-4 (foreman decision, 2026-12-14): ba3b3133 is IN scope for R29** (it extends 7(e) to the new platform). Hence defect 1 is sent back as a real FIX (scheduled Windows runs must reach the alert, with a behavioural fire test), not a rewording.
+  - **Redispatched** to the same `w3b-ci` with all 4 defects. The rest of the gate's evidence was requested (its report was truncated).
+
 - **W6/R32 (#135):** pushed 84e45abb with its report in the PR body ("Gate pending"). The board never recorded the report; the next step is red-reviewer. It conflicts in `data/` with the coming refresh PR and #136, so the merge order goes to the user.
 
 ## 🧭 2026-12-01: USER GOAL (part 4): "hard audit the whole repository, apply carlini loop. check opportunity for improvements and build the next phase T2 etc."
