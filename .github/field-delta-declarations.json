@@ -2574,9 +2574,13 @@
         "INC-17580",
         "INC-17581",
         "INC-17586",
-        "INC-17588"
+        "INC-17588",
+        "INC-17601",
+        "INC-17606",
+        "INC-17609",
+        "INC-17611"
       ],
-      "reason": "W6/R32: AML.T0115.001 (Publish Poisoned Models) removed from every row that carried it; it came only from the LLM07 mapping cell (merge_and_dedupe/parse_existing) and the scrape_aiid hallucinat rule, all removed. No id added. Delta: docs/audits/repo-audit-2026-12/W6-R32-delta-2026-12-04.md. Delete once merged."
+      "reason": "W6/R32: AML.T0115.001 (Publish Poisoned Models) removed from every row that carried it; it came only from the LLM07 mapping cell (merge_and_dedupe/parse_existing) and the scrape_aiid hallucinat rule, all removed. No id added. 2,575 rows on the 2026-12-14 integrated tree (2,571 at 8baac707 plus 4 AIID rows added by refresh PR #141). Delta: docs/audits/repo-audit-2026-12/W6-R32-delta-2026-12-04.md (update 2026-12-14). Delete once merged."
     },
     {
       "field": "mitre_atlas_tactics",
@@ -5139,24 +5143,28 @@
         "INC-17580",
         "INC-17581",
         "INC-17586",
-        "INC-17588"
+        "INC-17588",
+        "INC-17601",
+        "INC-17606",
+        "INC-17609",
+        "INC-17611"
       ],
-      "reason": "W6/R32: AML.TA0003 (Resource Development) leaves the rows where AML.T0115.001 was its only source technique (tactics are derived from techniques); 406 of these rows lose the key because they now have no technique. Delta: docs/audits/repo-audit-2026-12/W6-R32-delta-2026-12-04.md. Delete once merged."
+      "reason": "W6/R32: AML.TA0003 (Resource Development) leaves the rows where AML.T0115.001 was its only source technique (tactics are derived from techniques); 406 of these rows lose the key because they now have no technique; 12 changed rows keep AML.TA0003 through another technique. Delta: docs/audits/repo-audit-2026-12/W6-R32-delta-2026-12-04.md (update 2026-12-14). Delete once merged."
     },
     {
       "field": "label_method",
-      "count": 2571,
-      "reason": "W6/R32: C1 per-value methods stay aligned with mitre_atlas / mitre_atlas_tactics, so the entry for each removed value goes too; same id set as mitre_atlas, no other label_method key moves. Delta: docs/audits/repo-audit-2026-12/W6-R32-delta-2026-12-04.md. Delete once merged."
+      "count": 2575,
+      "reason": "W6/R32: C1 per-value methods stay aligned with mitre_atlas / mitre_atlas_tactics, so the entry for each removed value goes too; same id set as mitre_atlas, no other label_method key moves. Delta: docs/audits/repo-audit-2026-12/W6-R32-delta-2026-12-04.md (update 2026-12-14). Delete once merged."
     },
     {
       "field": "updated",
-      "count": 2571,
-      "reason": "W6/R32: merge_and_dedupe._apply_history restamps updated to the UTC build date on any row whose content snapshot changed; same id set as mitre_atlas. Delta: docs/audits/repo-audit-2026-12/W6-R32-delta-2026-12-04.md. Delete once merged."
+      "count": 2347,
+      "reason": "W6/R32: merge_and_dedupe._apply_history restamps updated to the UTC build date (2026-12-14) on any row whose content snapshot changed. A subset of the mitre_atlas id set: the other 228 changed rows already carried updated 2026-12-14 from refresh PR #141, so their value does not move. Delta: docs/audits/repo-audit-2026-12/W6-R32-delta-2026-12-04.md (update 2026-12-14). Delete once merged."
     },
     {
       "field": "last_seen",
-      "count": 2571,
-      "reason": "W6/R32: last_seen mirrors updated (merge_and_dedupe step after 6c); same id set as mitre_atlas. Delta: docs/audits/repo-audit-2026-12/W6-R32-delta-2026-12-04.md. Delete once merged."
+      "count": 2347,
+      "reason": "W6/R32: last_seen mirrors updated (merge_and_dedupe step after 6c); same id set as updated. Delta: docs/audits/repo-audit-2026-12/W6-R32-delta-2026-12-04.md (update 2026-12-14). Delete once merged."
     }
   ]
 }

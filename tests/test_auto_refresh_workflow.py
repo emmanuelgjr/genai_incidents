@@ -59,10 +59,10 @@ def test_check_fires_when_step_missing_or_misplaced_or_blocking():
 # fetch into its own `oecd-fetch` job. These checks pin the budget arithmetic of
 # BOTH jobs and the "a hang fails at its own step" rule.
 
-REFRESH_MEASURED_NEED_MIN = 15   # tests 10.8 (CI-measured) + other ~4.5
+REFRESH_MEASURED_NEED_MIN = 28.2  # tests 23.7 (CI-measured, with datasets) + other ~4.5 (RCF 2026-12-14; was 15)
 OECD_MEASURED_MIN = 51           # 2026-10-18 / 10-25
 OECD_JOB_OTHER_MIN = 3           # install + restore + probe + stash + uploads
-TESTS_MEASURED_MIN = 10.8        # CI-measured: Validate on main, run 40921156247, py3.12 (was 7.6 on 10-25)
+TESTS_MEASURED_MIN = 23.7        # RCF 2026-12-14: worst of the last 10 green Validate runs on main (py3.13), which installs datasets like the refresh job now does; the refresh job itself measured 15.7 min WITHOUT datasets (run 49148641592). Was 10.8 (run 40921156247), 7.6 on 10-25
 HEADROOM = 1.5
 OTHER_MEASURED_MIN = 4.5         # refresh job total minus tests (63 - 50.8 OECD - 7.6 tests on 10-25, rounded up)
 OECD_STEP = "Refresh OECD AI Incidents Monitor"
@@ -139,7 +139,7 @@ def test_refresh_job_budget_and_step_timeouts():
 def test_refresh_budget_check_fires():
     good = WORKFLOW.read_text(encoding="utf-8")
     nl = "\n"
-    refresh_cap = "    timeout-minutes: 40" + nl + "    needs: cve-sweep" + nl
+    refresh_cap = "    timeout-minutes: 60" + nl + "    needs: cve-sweep" + nl
     assert refresh_cap in good
 
     def with_refresh_cap(n):
@@ -147,7 +147,7 @@ def test_refresh_budget_check_fires():
 
     # a refresh cap under 1.5x the measured need
     assert check_refresh_budget(with_refresh_cap(15))
-    # tests cap + other no longer fits: 40 -> 29
+    # tests cap + other no longer fits: 60 -> 29
     assert any("below the refresh job cap" in x for x in check_refresh_budget(with_refresh_cap(29)))
     # a step with its cap stripped (the PR step, where the 10-25 run was killed)
     marker = "      - name: Open / update refresh PR" + nl + "        timeout-minutes: 10" + nl

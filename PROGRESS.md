@@ -305,6 +305,91 @@ The gate then re-runs only the Verification blocks plus string checks.
   - **Live Pages:** STIX 65,556 objects / 15,999 incidents; TAXII 65,556; site data version 2.14.0.
   - **v2.14.0 RELEASE COMPLETE.**
 
+## 🧭 2026-12-14: USER GOAL: "check and verify why is stale the incident count number, fix everything is broken, advance build"
+
+- **Finding (foreman-measured):** `data/stats.json` showed 15,999 (generated 2026-11-29) because the Weekly auto-refresh failed at **Unit tests** on 2026-12-06 (run 47651359955) and 2026-12-13 (run 49148641592), so no data PR opened. The ATLAS refresh run 47275761450 (PR #136) also failed pytest; that step is continue-on-error, so the PR opened anyway. PR CI runs only the `validate` context, so none of this showed up at merge time.
+- **Three refresh-context-only defects:**
+  1. `test_card_features_equal_the_parquet_schema` (from the HF-DATE bounce, #133) bypassed the `_datasets()` guard.
+  2. HF-DATE's three new datasets tests skipped in the refresh jobs and were never added to the R14 allowlist.
+  3. `test_report_step_success_path…` ran the real report step against ROOT, which the refresh dirties on purpose, so it failed whenever that week's data earned needs-ruling.
+- **RCF, PR #140, MERGED e523370f.** Foreman-implemented: this was an out-of-plan CI repair, and the user asked for the fix directly.
+  - b18f6e1a fixes the three defects:
+    - The guard is used.
+    - The refresh, ATLAS-refresh and CVE-enrich jobs install `datasets` with REQUIRE_DATASETS=1, and the three allowlist entries were removed.
+    - The test runs in a clean detached worktree of HEAD.
+  - f8acd6a1 acts on gate advisory 1. Tests cap 25→50; refresh job 40→60; atlas job 30→50; TESTS_MEASURED_MIN 10.8→23.7 (worst of the last 10 green Validate-on-main runs). The stale 10.8 meant the 2x rule could not fail on real data (agreement 6, form (a)).
+- **Fire evidence (foreman):**
+  - One-row corpus flip: the old test FAILS (`needs_ruling 'true'`), the new one passes.
+  - Mutant step that always emits needs_ruling=true: the new test FAILS.
+  - HF file without datasets: old = 1 error; new = 6 skip, or 6 FAIL under REQUIRE_DATASETS=1.
+  - Budget check: the old 25 cap → "under 2x"; the old 40 job → "under 1.5x" plus "tests cap + other".
+- **GATE: red-reviewer PASS, 0 bounces, DEFECTS none.** Verdict text as returned (agreement 5):
+  - Scope is 6 files at b18f6e1a, plus 3 files +12/-7 at f8acd6a1, with nothing outside the claimed fixes.
+  - Different route: real ingest (AIAAIC, AIID, KEV) + hold + re-merge/render/validate/lint/drift in throwaway clones gave 16,024 published entries (equal to the 12-13 CI log's `built`). Full suite in the refresh context with REQUIRE_DATASETS=1:
+    - **fix clone: 2136 passed, 4 skipped, 1 xfailed, 0 F/E**;
+    - **pre-fix control: 1 failed** (`test_report_step_success_path…`, the 12-13 failure reproduced on real data).
+  - The only skip-gate complaint in either run is `test_network_guard.py::test_udp_sendmsg_to_remote_raises` ("socket.sendmsg is not available"). It is Windows-only and appears in no CI log.
+  - HF datasets tests add about 68 s.
+  - Budget arithmetic:
+    - 50 ≥ 2×23.7 = 47.4;
+    - 60 ≥ 1.5×28.2;
+    - 50 + 4.5 < 60;
+    - OTHER_MEASURED_MIN cross-checked as at most 2.8 min (runs 46264449111, 45020991492, 43710191802);
+    - the boundary test fails at cap 47 and passes at 48.
+  - Worktree in CI: fetch-depth 0 in all three workflows; the report scripts read only tracked files; cleanup was verified.
+  - Correction to the foreman's premise: #136 had **61 failed + 18 errors**, almost all `taxonomy_versions … not in REVISIONS` and benchmark re-baseline asserts. Only 1 failure + 3 skips were RCF's.
+- **CI (agreement 7e):** Validate 49322366858 (b18f6e1a) and 49331972274 (f8acd6a1) both success; required-gate pass.
+- **Dispatched:** Weekly auto-refresh, workflow_dispatch run 49337521474 on e523370f (default inputs). This is the end-to-end check PR CI cannot give.
+- **Follow-ups:**
+  - **RCF-F1:** check the first real refresh's Unit tests duration (gate expects ~17 min).
+  - **RCF-F2:** #136 needs its own fix (ATLAS 2026.11 REVISIONS entry + benchmark re-baseline), then a re-run. Its reviewer checklist is human.
+  - **RCF-F3:** cve-enrich.yml has no step caps and runs no render_docs_stats/check_stats_drift (pre-existing).
+  - **RCF-F4:** the Windows-only sendmsg skip is not on the allowlist (matters only for a Windows skip-gate run).
+- **REFRESH RESULT (run 49337521474 on e523370f): SUCCESS end to end.**
+  - Jobs: cve-sweep, oecd-fetch, refresh, dispatch-pr-ci and finalize all success.
+  - **Unit tests 20.2 min** (RCF-F1). That is under the new 50 cap, would have been 4.8 min from the old 25 cap, and is above the gate's estimate of about 17.
+  - Main CI on e523370f and 96e69c66: Validate success, CodeQL success, Main red alert success.
+- **Refresh PR #141** (7419b97b, labels data-refresh, automated, **needs-ruling**):
+  - **incident_count 15,999 → 16,024**, generated 2026-12-14; 16,040 → 16,065 rows; 25 new (all AIID), 0 removed.
+  - Newly retracted: none.
+  - AIID snapshot backup-20261123100712 → backup-20261207100658.
+  - Existing AIID rows changed: 462 (tags 460, corpus 57, label_method 57, affected 7, description 7).
+  - Dispatched a11y: success. Dispatched Validate: in progress at the time of writing.
+- **needs-ruling cause, foreman-measured: 57 corpus flips** (D158; all 57 are declared, 0 UNDECLARED). 36 go security→ai-harm and 21 go ai-harm→security; 9 carry OECD ids.
+  - **Method:** per-entity diff of `data/incidents.json` main vs auto-refresh/data, plus `classifications_MIT.csv` read read-only from the cached backup-20261207100658 tarball (gate clone A's ingest cache).
+  - **Every one of the 57 flips is a `mit-risk-domain:*` tag swap**, and no other content field changed on them.
+  - **Hypothesis "last-row-wins over duplicate MIT rows" (ingest_aiid_snapshot.py:250) REFUTED.** There are 1,865 MIT rows for 1,865 incidents, with no duplicates.
+  - **Actual cause: AIID re-ran its automated MIT classifier upstream.** The 460 tag-changed rows split 339 aiid.v2, 101 aiid.v2.1 and 20 aiid.v2.2 by Prompt Version, against 1,188 v2 and 6 v2.1 among unchanged rows. Revisions 1–4. **459 of 460 are `Human Corrected: False`.** Of the 460, 235 gained a first domain and 225 changed domain.
+  - **Cascade mechanism:** `merge_and_dedupe._classify_corpus` keyword-matches title + description + **tags**, so tag slugs such as `privacy-security`, `malicious-actors-misuse` and `discrimination-and-toxicity` decide corpus. This is a tag→classifier coupling (the same shape as the WS0-T3 description→classifier cascade). An unreviewed upstream LLM label now moves our `corpus` field.
+  - **Sample (foreman eyeball, not a judged sample):** some flips look right, e.g. INC-07265 "All Image Captions Produced are Violent" → ai-harm and INC-05631 Facebook hate-speech moderation → ai-harm. Others look doubtful, e.g. INC-07736 Luda offensive remarks → security and INC-06861 bar-exam proctoring flags → security.
+  - D158's rationale assumed "a handful per week"; this week is 57.
+- **ESCALATED to the user:** rule on #141's 57 flips. The user said "merge" before this was known, and D158 makes each flip a ruling.
+
+- **⚖ USER RULING D189 (2026-12-14): accept #141's 57 corpus flips and merge; then fix the coupling.**
+  - Basis: the flips are a faithful reproduction of the upstream AIID snapshot under the D114 standing class.
+  - Chosen from: merge + follow-up (Recommended) / merge only / hold and fix first / judged sample first.
+  - **MERGED: refresh PR #141 → 3698b289.**
+    - Dispatched Validate and a11y on 7419b97b: both success.
+    - `main` stats: **incident_count 16,024**, generated 2026-12-14. The stale-count goal is closed once main CI and Pages are green (next entry).
+  - **D189-F1 (OPEN, WS2 label-scientist; not dispatched): decouple `corpus` from upstream MIT tag text.**
+    - `_classify_corpus` must not let an upstream `mit-risk-domain:*` tag swap flip corpus.
+    - The scope choice (drop tags from the classifier text, or use the domain as an explicit, documented rule) and the field-level delta across all affected rows are the specialist's to measure.
+    - It needs a gate and agreement 2's full delta. It may change corpus on many existing rows, so the delta goes to the user before merge.
+
+- **Main CI (agreement 7a), 2026-12-14:** green on merge 3698b289 and board commit 9dd7780b.
+  - Runs: Validate success; Deploy GitHub Pages success (49353300398); a11y success; CodeQL success; Main red alert success.
+  - **Live check, a different route than CI:** fetched the served `docs/data/incidents.min.json` with a cache-buster: incident_count **16,024**, generated 2026-12-14, 16,065 rows. The served index.html shows "16,024" three times and no 15,999.
+  - **The stale-count goal is CLOSED.**
+
+- **"let's keep building" (user, 2026-12-14) → DISPATCHED W6/R32 integration:** a FRESH label-scientist `w6-r32-int` (agreement 3: the previous instance went idle late in its context), worktree C:/repos/gi-wt-r32 @84e45abb.
+  - **Foreman-measured conflict surface vs origin/main:** content conflicts in 7 generated outputs (INCIDENTS.md, README.md, data/incidents.json, data/incidents.min.json, data/stats.json, the two other incidents.min.json copies). **`ingest/aiid_full.json` auto-merges textually.** That merges R32's 27-row re-derive of the 11-23 snapshot with #141's rewrite from the 12-07 snapshot, which is not a derivation, so the brief requires re-applying the re-derive script to main's copy.
+  - `ingest_aiid_snapshot.py` reuses `scrape_aiid.map_taxonomy`, so once R32 merges, weekly refreshes keep the fix (the specialist must verify by running it).
+  - **The brief requires:** rebuild instead of hand-resolving; re-measure the delta, declarations, benchmark, fire test and sample applicability; dated supersede notes.
+  - **Invariants:** ACTIVE 3/4/5/6/8/9/10; advisory and unverified 1/2/7 (no board evidence that WS1-T3, WS2-T3 or WS3-T6 are done).
+  - **Next:** red-reviewer on the integrated tip, then merge, then D189-F1.
+
+- **W6/R32 (#135):** pushed 84e45abb with its report in the PR body ("Gate pending"). The board never recorded the report; the next step is red-reviewer. It conflicts in `data/` with the coming refresh PR and #136, so the merge order goes to the user.
+
 ## 🧭 2026-12-01: USER GOAL (part 4): "hard audit the whole repository, apply carlini loop. check opportunity for improvements and build the next phase T2 etc."
 
 - **Premise check (foreman):** the hard audit (Track B, `14e105e5`) and the Carlini loop (`c6ed8b28`, #119) are already merged. RESULT §4 ranks the fixes by mechanism, so this run **builds**. It starts with the work that needs no RU ruling, while RU-01..20 go to the user.
@@ -816,6 +901,11 @@ The gate then re-runs only the Verification blocks plus string checks.
   **D186:** size accepted as-is (incidents.json 59.2 MB); the 8 hand-curated seed files are source-provided, with the DATA_DICTIONARY disclosure (126 CVE ids matched, 68 CVSS and 35 severity differences).
   **Follow-ups:** C1-F1 widen the independent-derivation coverage; C1-F2 whether max-severity should prefer a sourced value over a default; C1-F3 retone the delta-doc correction note.
   **Unblocks W6** (C1 before W6; R06 already merged).
+- **DISPATCHED (2026-12-04): W6 / R32**, the first label-rule fix: the LLM07→AML.T0058→T0115.001 'Publish Poisoned Models' cell on misinformation and deepfake rows. label-scientist `w6-r32`; branch ws2/w6-r32-llm07-atlas-2026-12-04; worktree C:/repos/gi-wt-r32; base 8baac707.
+  - **Emitters (foreman-measured):** merge_and_dedupe.py:304, scrape_aiid.py:163, and the ingest_external.py reverse map.
+  - **Requires:** a seeded, judged sample of 20 or more rows; the benchmark under invariant 8; a field-level delta doc with declarations; a fire test.
+  - **The audit's figures** (2,571 rows; 1,197 of 1,295 deepfakes) are testimony, to be re-measured.
+- **C1 main CI (agreement 7a), 2026-12-03:** main CI is green on the C1 board merge 8baac707 (which includes merge a8ca4ed6). Runs: Validate 47245481430 success; Deploy GitHub Pages 47245481250 success (it publishes label_method and the HF-DATE parquet); Site accessibility + integrity 47245481426 success; CodeQL 47245479865 success. W6/R32 status: the specialist's tree holds an uncommitted build, plus delta/sample artifacts last written 20:54. It went idle without a report, so the foreman re-prompted it once at 22:3x (agreement 3: replace on the next idle).
 - **WS2-T2 (the human validation study) stays BLOCKED** on the second annotator (WS5-T2a / RU-20 e4). C4 (the D180 assisted relabel) is its interim route.
 
 ## 🧭 2026-11-30: USER GOAL (part 3): "hard audit the whole repo. apply the carlini loop, verify opportunities for improvement."
