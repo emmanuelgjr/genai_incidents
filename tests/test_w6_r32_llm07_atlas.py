@@ -4,7 +4,8 @@ AML.T0058 "Publish Poisoned Models" or its 2026.07+ successor AML.T0115.001, in 
 The cell was wrong on 30 of 30 judged rows
 (docs/audits/repo-audit-2026-12/W6-R32-sample-2026-12-04.md). Emitters covered:
 merge_and_dedupe.LLM_TO_ATLAS (+ fill_taxonomy end to end, translation included),
-parse_existing.LLM_TO_ATLAS, scrape_aiid.TAXONOMY_RULES (and map_taxonomy end to end),
+parse_existing.LLM_TO_ATLAS, scrape_aiid.TAXONOMY_RULES (and map_taxonomy end to end, and the weekly refresh's
+ingest_aiid_snapshot.build_entry that imports it),
 ingest_external.ATLAS_TECH_TO_LLM (the reverse direction), the committed AIID ingest
 file, and the built corpus.
 """
@@ -76,3 +77,19 @@ def test_corpus_carries_it_only_where_a_source_said_so():
             if t in BANNED and (not isinstance(methods, list) or methods[i] != "source-provided"):
                 bad.append((e["id"], t, methods[i] if isinstance(methods, list) else None))
     assert not bad, bad[:10]
+
+
+def test_aiid_snapshot_ingest_path_does_not_emit_it():
+    """The weekly refresh's AIID path (ingest_aiid_snapshot.build_entry, which imports
+    scrape_aiid's rules) must regenerate ingest/aiid_full.json without the id, so the one-off
+    re-derivation (scripts/audit/w6_r32_aiid_rule_rederive.py) is never needed again."""
+    sys.path.insert(0, str(ROOT))
+    import ingest_aiid_snapshot as ias
+
+    row = {"incident_id": "999999", "date": "2026-12-01",
+           "title": "Chatbot hallucinated legal citations in a court filing",
+           "description": "A model hallucinated case law."}
+    # kept through the continuity branch (an id already in the corpus), as on a real re-ingest
+    entry, _relevant, _kept = ias.build_entry(row, {}, {}, {999999})
+    assert entry is not None
+    assert "LLM07" in entry["owasp_llm"] and not BANNED & set(entry["mitre_atlas"]), entry["mitre_atlas"]
