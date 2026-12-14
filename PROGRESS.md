@@ -416,6 +416,19 @@ The gate then re-runs only the Verification blocks plus string checks.
   - **The decisions it asks for:** Q-SA (the share-alike posture until counsel); user-held facts (authorship of the 114 crosswalk descriptions, terms of the OWASP-org move, who wrote additional-exploits, RU-09 spelling); R01+N02 as one ruling (11-row overlap); K3-C1 under D173 (20 or 61 rows); R71 timing, R54 status and the D116(d) follow-up.
   - **GATE DISPATCHED:** red-reviewer `gate-ru10` on 256e429b; the package's §8 checks run by a different route.
 
+- **⚖ USER RULING D190 (2026-12-14), on the RU-10 package.** The user's words: "CC BY-SA is the license, 2 it was me feel free to improve and replace, 3,4 and 5 feel free to revamp as need to it make the repo top of class something its recognized and referable as best practice worldwide".
+  - **(1) Q-SA:** the upstream licence is recorded as CC BY-SA 4.0. **Foreman reading:** the DATASET licence is unchanged (MIT AND CC-BY-4.0); relicensing the dataset was NOT ruled. The user was told this reading and asked to say if they meant otherwise.
+  - **(2) User-held facts:** the user is the author of the upstream text (the crosswalk descriptions and the legacy files) and authorizes improving and replacing it. **Foreman reading:** this authorizes the rewrite route. It does NOT by itself state that the user wrote OWASP's ASI tracker file (21 exact rows). That file stays third-party CC BY-SA unless the user says otherwise; rewriting those rows makes the question moot.
+  - **(3–5) Foreman discretion granted ("revamp ... best practice"). Routes chosen:**
+    - **R01+N02 → rewrite from primary sources (D97) for every affected row.** That is the union of R01 (J5 floor ≥ 92 plus edit-tolerant partials) and N02 (87), less the 11-row overlap; the exact set is measured by the spec.
+    - Past-tense NOTICE-DATA disclosure for the releases that carried the text, a SOURCE_LICENSES row, and a CORRECTIONS entry.
+    - `legacy/ASI_Agentic_Exploits_Incidents.md` is KEPT with a correct CC BY-SA attribution and dep5 stanza, so `reuse lint` passes.
+    - **N01:** fix the DATA_DICTIONARY/DATASHEET wording on the curated tier.
+    - **K3-C1:** rewrite at ≥ 0.50 (61 rows), closing D173.
+    - **R71:** paraphrase the OWASP mapping descriptions now and narrow the carve-out to codes and names.
+    - **R54/RU-12:** replace OECD verbatim LLM titles (3,935 rows) with the linked AIID title where one exists, else a factual templated title. **Its full field-level delta goes to the user before merge.**
+  - **Sequencing:** every data change is serial after W6/R32 merges (shared data/). The spec phase starts now (no data). Rewrites go into source/curation files and the build regenerates data/*.json (no hand-edit). Authoring is model-assisted, so it is disclosed per the AI-assisted change policy, and no model call enters the build path.
+
 - **W6/R32 (#135):** pushed 84e45abb with its report in the PR body ("Gate pending"). The board never recorded the report; the next step is red-reviewer. It conflicts in `data/` with the coming refresh PR and #136, so the merge order goes to the user.
 
 ## 🧭 2026-12-01: USER GOAL (part 4): "hard audit the whole repository, apply carlini loop. check opportunity for improvements and build the next phase T2 etc."
