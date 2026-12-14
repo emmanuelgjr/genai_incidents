@@ -549,6 +549,11 @@ The gate then re-runs only the Verification blocks plus string checks.
     (d) R65 TAXONOMIES technique counts move.
   - **Unblocks:** D189-F1 and RCF-F2 (#136 ATLAS 2026.11), both serial on data/.
 
+- **DISPATCHED (post-R32):**
+  - **D189-F1:** label-scientist `d189-f1`; worktree C:/repos/gi-wt-d189; branch ws2/d189-f1-corpus-tag-decouple-2026-12-14 @ca78088b. The brief binds it to the D154 hold / unruled RU-05: no silent R1/R2 adoption. It measures options a–d (exclude MIT tags / all source tags / sticky corpus on tag-only change / other) with deltas, plus a ≥ 20-row sample judged under both R1 and R2. **The delta goes to the user before merge.**
+  - **docs-warden** `warden-r32`: the step-7 sweep for ATLAS technique counts (R65), 16,024, and corpus splits on live surfaces.
+  - Main CI on 95e54472/ca78088b is being watched (7a).
+
 - **W6/R32 (#135):** pushed 84e45abb with its report in the PR body ("Gate pending"). The board never recorded the report; the next step is red-reviewer. It conflicts in `data/` with the coming refresh PR and #136, so the merge order goes to the user.
 
 ## 🧭 2026-12-01: USER GOAL (part 4): "hard audit the whole repository, apply carlini loop. check opportunity for improvements and build the next phase T2 etc."
