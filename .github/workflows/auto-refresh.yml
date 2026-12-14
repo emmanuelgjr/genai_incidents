@@ -246,9 +246,14 @@ jobs:
     # minus the OECD step, about 12 min then; with the CI-measured tests time of
     # 10.8 min (Validate on main, run 40921156247) about 15 min (tests 10.8 + about
     # 4.5 other). 40 min = more than 2.5x that, and above the tests cap (25) + other.
+    # RCF (2026-12-14): the suite now runs the `datasets` HF load tests here too,
+    # and it had already grown to 15.7 min without them (run 49148641592).
+    # Re-measured with datasets: Validate on main, worst of the last 10 green
+    # runs = 23.7 min. Tests cap 25 -> 50 (2x), job 40 -> 60 (> 50 + 4.5 other,
+    # and > 1.5x the 28.2 min need).
     # Every step that can hang has its own timeout-minutes below, so a hang
     # fails fast at the step instead of consuming this budget.
-    timeout-minutes: 40
+    timeout-minutes: 60
     needs: cve-sweep
     # run even when the sweep job failed or was skipped: it is not a gate
     if: ${{ !cancelled() }}
@@ -440,7 +445,7 @@ jobs:
         run: pip install "datasets>=3.6,<6"
 
       - name: Unit tests
-        timeout-minutes: 25
+        timeout-minutes: 50
         env:
           REQUIRE_DATASETS: "1"  # missing datasets fails the test instead of skipping it
           # R14: any skip not listed in tests/ci_skip_allowlist.json fails this step.

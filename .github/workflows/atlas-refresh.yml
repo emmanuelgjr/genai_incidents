@@ -46,7 +46,7 @@ concurrency:
 jobs:
   refresh:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 50  # RCF 2026-12-14: 30 -> 50; the suite now runs the datasets tests (Validate with datasets: up to 23.7 min; this job took 19.6 min on 12-04 without them)
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
