@@ -365,6 +365,17 @@ The gate then re-runs only the Verification blocks plus string checks.
   - D158's rationale assumed "a handful per week"; this week is 57.
 - **ESCALATED to the user:** rule on #141's 57 flips. The user said "merge" before this was known, and D158 makes each flip a ruling.
 
+- **⚖ USER RULING D189 (2026-12-14): accept #141's 57 corpus flips and merge; then fix the coupling.**
+  - Basis: the flips are a faithful reproduction of the upstream AIID snapshot under the D114 standing class.
+  - Chosen from: merge + follow-up (Recommended) / merge only / hold and fix first / judged sample first.
+  - **MERGED: refresh PR #141 → 3698b289.**
+    - Dispatched Validate and a11y on 7419b97b: both success.
+    - `main` stats: **incident_count 16,024**, generated 2026-12-14. The stale-count goal is closed once main CI and Pages are green (next entry).
+  - **D189-F1 (OPEN, WS2 label-scientist; not dispatched): decouple `corpus` from upstream MIT tag text.**
+    - `_classify_corpus` must not let an upstream `mit-risk-domain:*` tag swap flip corpus.
+    - The scope choice (drop tags from the classifier text, or use the domain as an explicit, documented rule) and the field-level delta across all affected rows are the specialist's to measure.
+    - It needs a gate and agreement 2's full delta. It may change corpus on many existing rows, so the delta goes to the user before merge.
+
 - **W6/R32 (#135):** pushed 84e45abb with its report in the PR body ("Gate pending"). The board never recorded the report; the next step is red-reviewer. It conflicts in `data/` with the coming refresh PR and #136, so the merge order goes to the user.
 
 ## 🧭 2026-12-01: USER GOAL (part 4): "hard audit the whole repository, apply carlini loop. check opportunity for improvements and build the next phase T2 etc."
