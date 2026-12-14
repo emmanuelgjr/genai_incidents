@@ -388,6 +388,26 @@ The gate then re-runs only the Verification blocks plus string checks.
   - **Invariants:** ACTIVE 3/4/5/6/8/9/10; advisory and unverified 1/2/7 (no board evidence that WS1-T3, WS2-T3 or WS3-T6 are done).
   - **Next:** red-reviewer on the integrated tip, then merge, then D189-F1.
 
+- **"keep going, what other areas to work, look for the improvement plan" (user, 2026-12-14). REMAINING-WORK MAP (foreman, from REGISTER.md waves + board DONE entries):**
+  - **Done:** W0 (D182); W1 (W1-§4.1: R08/R15/R16bc/R28/R79d; W1-IDC: R06/R20/R17); W2 (R12/R11/R10/R22 + self_check); W3a (R09/R13/R14/R30/R77); W4 (R02/R03/R04/R44/R61/R05/R43/R62/R82); C1; C2/WS2-T1 (R42); ARXIV-RX; PGFIX; FU-CODE/FU-DOCS; HF-DATE; LDS-FIX; RCF.
+  - **In flight:** W6/R32 (`w6-r32-int`).
+  - **Open, no ruling needed:**
+    - W1 tail (R07, R18, R19, R21, R80; touches merge_and_dedupe.py, so it runs serially with W6);
+    - W3b (R24, R21, R29 now; R75 code half, R76 later);
+    - W6 remainder (R33+R34 [RU-02/03 ruled], R37, R38, R66, R67, R41, R69);
+    - W7 docs truth (after W6);
+    - W8 ingest (R26, R78, R79 rest, R52 registry);
+    - follow-ups: D189-F1, RCF-F2 (#136: ATLAS 2026.11 REVISIONS + benchmark re-baseline; serial after R32 because both touch data), C1-F1..3, HF-DATE-F, LDS-F1.
+  - **Ruling-gated:**
+    - R01 (P0) + V5-N01/N02 + K3-C1 + R71 + R54 → RU-10/RU-12 package (dispatched below);
+    - R23 → RU-16; R25 → RU-15; R36 → RU-04; R40 → RU-05; R45 → RU-18; W9 R70 (D130-3b batch 2, paused);
+    - Phase 2 structural tasks (WS1-T1..T4, WS3-T1/T2/T6, WS2-T3, WS6-T8) not started.
+  - **Unruled:** RU-01, 04, 05, 06, 09–20.
+- **R01 re-measured (foreman, carlini V5 repros on main a3276272, python -I):** exact=154, md 67 + json 87, all active; licence surfaces 0 (SOURCE_LICENSES/dep5/NOTICE-DATA). N01: 68 of 109 curated rows are verbatim tracker text. N02: 87 rows, upstream verbatim 114/114, upstream CC BY-SA 4.0, upstream commit authors to 2026-05-12 = the owner's account only (8 commits). The 92-row carlini figure is superseded upward.
+- **DISPATCHED (parallel, separate worktrees, no file overlap with R32):**
+  - **W3b** (pipeline-engineer `w3b-ci`; C:/repos/gi-wt-w3b; branch ws4/w3b-ci-wave-2026-12-14 @a3276272): R24 using the RU-19 (a) commit-status route (no PAT), plus RCF-F3 cve-enrich step caps and drift; R21 AST exec/eval ban; R29 windows-latest pytest. Expected data delta ZERO; fire-proofs go to W3b-fire-proofs-2026-12-14.md.
+  - **RU-10 package** (license-auditor `ru10-pkg`, no Bash, the foreman commits; C:/repos/gi-wt-ru10; branch ws0/ru10-licence-package-2026-12-14): one file, docs/audits/RU-10-licence-ruling-package-2026-12-14.md. Factual inputs only; the user rules.
+
 - **W6/R32 (#135):** pushed 84e45abb with its report in the PR body ("Gate pending"). The board never recorded the report; the next step is red-reviewer. It conflicts in `data/` with the coming refresh PR and #136, so the merge order goes to the user.
 
 ## 🧭 2026-12-01: USER GOAL (part 4): "hard audit the whole repository, apply carlini loop. check opportunity for improvements and build the next phase T2 etc."
