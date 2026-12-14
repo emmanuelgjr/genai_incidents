@@ -527,6 +527,11 @@ The gate then re-runs only the Verification blocks plus string checks.
     - (A) CITATION.cff preferred-citation.type `dataset` is invalid CFF 1.2.0 (pre-existing);
     - (D) the HF card still calls the AIAAIC BY-SA rows an exception.
 
+- **W6/R32 bounce-1 fixes REPORTED** (`w6-r32-int`, **d725dfd1**, pushed). Foreman-verified: 4 files +27/-3 on top of 57cbd5ea; Validate 49386664773 success on d725dfd1.
+  - The gate wording was string-checked by the specialist (7d) against load_gold and the pin: CS0019/0027/0031/0064/0065 are T0115.001 gold; only INC-04803 and INC-08183 lose it; INC-04792 (CS0027) never had it.
+  - Delta :187 is now 2,157 + 406; the declarations reason text was also corrected (ids and counts untouched).
+  - **RE-GATE (gate 2)** sent to the same `gate-r32`.
+
 - **W6/R32 (#135):** pushed 84e45abb with its report in the PR body ("Gate pending"). The board never recorded the report; the next step is red-reviewer. It conflicts in `data/` with the coming refresh PR and #136, so the merge order goes to the user.
 
 ## 🧭 2026-12-01: USER GOAL (part 4): "hard audit the whole repository, apply carlini loop. check opportunity for improvements and build the next phase T2 etc."
