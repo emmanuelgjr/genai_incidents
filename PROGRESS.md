@@ -495,6 +495,22 @@ The gate then re-runs only the Verification blocks plus string checks.
   - **Gate follow-ups:** source-level T0115.001 for PoisonGPT/CS0031; INC-08183 merges 3 case studies under one title; 406 rows now have no ATLAS technique; R65 TAXONOMIES lists move.
   - **Redispatched** to the same `w6-r32-int` with the 7(d) string-check requirement on the gate-suggested wording.
 
+- **⛔⛔ RU-10 BOUNCE #2 (gate-ru10 on 431e964d): ESCALATED TO THE USER (protocol step 6).** All 7 bounce-1 defects are fixed where they were made (the gate executed the new §8.1 fire test: baseline 0, fires on probe lines; the login is gone; blob clean). Verdict text:
+  1. **The "rulings received" section misstates D190/D191:**
+     (a) it presents the rewrite route as the user's words, though it was the foreman's reading;
+     (b) it calls Q1/Q3 open, though D190(2) answers them subject to the ASI-file caveat; Q2 remains open;
+     (c) it gives K3-C1 as 20 rows, though D190 says ≥ 0.50, 61 rows;
+     (d) it omits Q4 (keep legacy ASI file + attribution), N01, R71, R54 (3,935 titles; delta to the user before merge) and D190(1) on Q5;
+     (e) it omits D191's "Effect on D190", so the 157-row rewrite overstates the current scope.
+     **Root cause (a foreman defect):** the drafter's worktree predates D190/D191, and the foreman relayed a summary instead of the board text (7c again).
+  2. **CI:** Validate 49382785370 on 431e964d was still in progress at verdict time; a11y, CodeQL and package-compat green.
+  - **Gate's escalation suggestion:** apply the board's D190/D191 text verbatim, plus a foreman string check.
+  - **Gate advisories:**
+    - The board's D190/D191 figures are stale: the 11 overlap / 21 exact are now 22 overlap / 157 union / 24 exact / 27 by the character route. **A dated correction note follows here:** "Update 2026-12-14 (foreman, after gate-ru10): the D190 and D191 entries above quote '11-row overlap' and '21 exact rows'. Measured since by gate-ru10 on a3276272: overlap 22, union 157, ASI 24 exact / 27 by character route. The entries are left as written (agreement 4)."
+    - [R-gate] is undefined in the §0 marks.
+    - Fold in the run results: R01c done on the PyPI wheel; byte check done; MISP feed confirmed to have no description key.
+    - The §8.1 check misses prose, e.g. "Agent(ic)? Security Initiative|Exploits (&|and) Incidents"; also run it on the D191 branch.
+
 - **W6/R32 (#135):** pushed 84e45abb with its report in the PR body ("Gate pending"). The board never recorded the report; the next step is red-reviewer. It conflicts in `data/` with the coming refresh PR and #136, so the merge order goes to the user.
 
 ## 🧭 2026-12-01: USER GOAL (part 4): "hard audit the whole repository, apply carlini loop. check opportunity for improvements and build the next phase T2 etc."
