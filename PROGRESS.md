@@ -511,6 +511,10 @@ The gate then re-runs only the Verification blocks plus string checks.
     - Fold in the run results: R01c done on the PyPI wheel; byte check done; MISP feed confirmed to have no description key.
     - The §8.1 check misses prose, e.g. "Agent(ic)? Security Initiative|Exploits (&|and) Incidents"; also run it on the D191 branch.
 
+- **⚖ USER RULING D192 (2026-12-14), RU-10 bounce #2: "Verbatim + check (Recommended)".**
+  - The drafter replaces the rulings-received section with a verbatim blockquote of the board's D190 / licence-question / D191 text (extracted by the foreman from main 6875b6dc), plus one sentence citing the corrected figures, and folds in the gate's 3 advisories.
+  - **The foreman string-checks the quote against PROGRESS.md before merge.** No third gate. CI on the final head must be green (7e).
+
 - **W6/R32 (#135):** pushed 84e45abb with its report in the PR body ("Gate pending"). The board never recorded the report; the next step is red-reviewer. It conflicts in `data/` with the coming refresh PR and #136, so the merge order goes to the user.
 
 ## 🧭 2026-12-01: USER GOAL (part 4): "hard audit the whole repository, apply carlini loop. check opportunity for improvements and build the next phase T2 etc."
