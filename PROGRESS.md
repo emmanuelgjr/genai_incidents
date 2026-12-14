@@ -345,6 +345,26 @@ The gate then re-runs only the Verification blocks plus string checks.
   - **RCF-F2:** #136 needs its own fix (ATLAS 2026.11 REVISIONS entry + benchmark re-baseline), then a re-run. Its reviewer checklist is human.
   - **RCF-F3:** cve-enrich.yml has no step caps and runs no render_docs_stats/check_stats_drift (pre-existing).
   - **RCF-F4:** the Windows-only sendmsg skip is not on the allowlist (matters only for a Windows skip-gate run).
+- **REFRESH RESULT (run 49337521474 on e523370f): SUCCESS end to end.**
+  - Jobs: cve-sweep, oecd-fetch, refresh, dispatch-pr-ci and finalize all success.
+  - **Unit tests 20.2 min** (RCF-F1). That is under the new 50 cap, would have been 4.8 min from the old 25 cap, and is above the gate's estimate of about 17.
+  - Main CI on e523370f and 96e69c66: Validate success, CodeQL success, Main red alert success.
+- **Refresh PR #141** (7419b97b, labels data-refresh, automated, **needs-ruling**):
+  - **incident_count 15,999 → 16,024**, generated 2026-12-14; 16,040 → 16,065 rows; 25 new (all AIID), 0 removed.
+  - Newly retracted: none.
+  - AIID snapshot backup-20261123100712 → backup-20261207100658.
+  - Existing AIID rows changed: 462 (tags 460, corpus 57, label_method 57, affected 7, description 7).
+  - Dispatched a11y: success. Dispatched Validate: in progress at the time of writing.
+- **needs-ruling cause, foreman-measured: 57 corpus flips** (D158; all 57 are declared, 0 UNDECLARED). 36 go security→ai-harm and 21 go ai-harm→security; 9 carry OECD ids.
+  - **Method:** per-entity diff of `data/incidents.json` main vs auto-refresh/data, plus `classifications_MIT.csv` read read-only from the cached backup-20261207100658 tarball (gate clone A's ingest cache).
+  - **Every one of the 57 flips is a `mit-risk-domain:*` tag swap**, and no other content field changed on them.
+  - **Hypothesis "last-row-wins over duplicate MIT rows" (ingest_aiid_snapshot.py:250) REFUTED.** There are 1,865 MIT rows for 1,865 incidents, with no duplicates.
+  - **Actual cause: AIID re-ran its automated MIT classifier upstream.** The 460 tag-changed rows split 339 aiid.v2, 101 aiid.v2.1 and 20 aiid.v2.2 by Prompt Version, against 1,188 v2 and 6 v2.1 among unchanged rows. Revisions 1–4. **459 of 460 are `Human Corrected: False`.** Of the 460, 235 gained a first domain and 225 changed domain.
+  - **Cascade mechanism:** `merge_and_dedupe._classify_corpus` keyword-matches title + description + **tags**, so tag slugs such as `privacy-security`, `malicious-actors-misuse` and `discrimination-and-toxicity` decide corpus. This is a tag→classifier coupling (the same shape as the WS0-T3 description→classifier cascade). An unreviewed upstream LLM label now moves our `corpus` field.
+  - **Sample (foreman eyeball, not a judged sample):** some flips look right, e.g. INC-07265 "All Image Captions Produced are Violent" → ai-harm and INC-05631 Facebook hate-speech moderation → ai-harm. Others look doubtful, e.g. INC-07736 Luda offensive remarks → security and INC-06861 bar-exam proctoring flags → security.
+  - D158's rationale assumed "a handful per week"; this week is 57.
+- **ESCALATED to the user:** rule on #141's 57 flips. The user said "merge" before this was known, and D158 makes each flip a ruling.
+
 - **W6/R32 (#135):** pushed 84e45abb with its report in the PR body ("Gate pending"). The board never recorded the report; the next step is red-reviewer. It conflicts in `data/` with the coming refresh PR and #136, so the merge order goes to the user.
 
 ## 🧭 2026-12-01: USER GOAL (part 4): "hard audit the whole repository, apply carlini loop. check opportunity for improvements and build the next phase T2 etc."
