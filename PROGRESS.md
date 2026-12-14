@@ -638,6 +638,10 @@ The gate then re-runs only the Verification blocks plus string checks.
 
 - **W3b correction APPLIED at 4edb4759** (re-prompt worked; no replacement needed). Foreman-verified [R]: ci_status.py identical to origin/main (FD-4b revert); a new ALERT_ONLY keeps Windows in main_red's MONITORED; DATA_DICTIONARY names atlas-refresh/monthly; the CHANGELOG W3b entry is present; the fire-proofs record has FD-4b ×2; merge-tree clean; Validate 49415219070 success on 4edb4759. **RE-GATE (gate 2)** sent to `gate-w3b`; a second bounce goes to the user.
 
+- **W3b head moved mid-gate:** the specialist pushed **dcd27d0b** after the re-gate was sent on 4edb4759. Foreman-measured: `git diff 4edb4759 dcd27d0b` is 1 file (W3b-fire-proofs, +3/-3, text only).
+  - Specialist FROZEN (7b). The gate was re-pointed at dcd27d0b as the final head.
+  - PR #144 pull_request runs on dcd27d0b are in progress: Validate, **Windows tests**, a11y, CodeQL. These are the 7e evidence.
+
 - **W6/R32 (#135):** pushed 84e45abb with its report in the PR body ("Gate pending"). The board never recorded the report; the next step is red-reviewer. It conflicts in `data/` with the coming refresh PR and #136, so the merge order goes to the user.
 
 ## 🧭 2026-12-01: USER GOAL (part 4): "hard audit the whole repository, apply carlini loop. check opportunity for improvements and build the next phase T2 etc."
