@@ -5149,7 +5149,7 @@
         "INC-17609",
         "INC-17611"
       ],
-      "reason": "W6/R32: AML.TA0003 (Resource Development) leaves the rows where AML.T0115.001 was its only source technique (tactics are derived from techniques); 406 of these rows lose the key because they now have no technique; 12 changed rows keep AML.TA0003 through another technique. Delta: docs/audits/repo-audit-2026-12/W6-R32-delta-2026-12-04.md (update 2026-12-14). Delete once merged."
+      "reason": "W6/R32: AML.TA0003 (Resource Development) leaves the rows where AML.T0115.001 was its only source technique (tactics are derived from techniques); 406 of these rows lose the key because they now have no technique; 12 other mitre_atlas-changed rows keep AML.TA0003 through another technique, so their tactics do not change and they are not in this id set. Delta: docs/audits/repo-audit-2026-12/W6-R32-delta-2026-12-04.md (update 2026-12-14). Delete once merged."
     },
     {
       "field": "label_method",
