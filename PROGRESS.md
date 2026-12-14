@@ -381,6 +381,13 @@ The gate then re-runs only the Verification blocks plus string checks.
   - **Live check, a different route than CI:** fetched the served `docs/data/incidents.min.json` with a cache-buster: incident_count **16,024**, generated 2026-12-14, 16,065 rows. The served index.html shows "16,024" three times and no 15,999.
   - **The stale-count goal is CLOSED.**
 
+- **"let's keep building" (user, 2026-12-14) → DISPATCHED W6/R32 integration:** a FRESH label-scientist `w6-r32-int` (agreement 3: the previous instance went idle late in its context), worktree C:/repos/gi-wt-r32 @84e45abb.
+  - **Foreman-measured conflict surface vs origin/main:** content conflicts in 7 generated outputs (INCIDENTS.md, README.md, data/incidents.json, data/incidents.min.json, data/stats.json, the two other incidents.min.json copies). **`ingest/aiid_full.json` auto-merges textually.** That merges R32's 27-row re-derive of the 11-23 snapshot with #141's rewrite from the 12-07 snapshot, which is not a derivation, so the brief requires re-applying the re-derive script to main's copy.
+  - `ingest_aiid_snapshot.py` reuses `scrape_aiid.map_taxonomy`, so once R32 merges, weekly refreshes keep the fix (the specialist must verify by running it).
+  - **The brief requires:** rebuild instead of hand-resolving; re-measure the delta, declarations, benchmark, fire test and sample applicability; dated supersede notes.
+  - **Invariants:** ACTIVE 3/4/5/6/8/9/10; advisory and unverified 1/2/7 (no board evidence that WS1-T3, WS2-T3 or WS3-T6 are done).
+  - **Next:** red-reviewer on the integrated tip, then merge, then D189-F1.
+
 - **W6/R32 (#135):** pushed 84e45abb with its report in the PR body ("Gate pending"). The board never recorded the report; the next step is red-reviewer. It conflicts in `data/` with the coming refresh PR and #136, so the merge order goes to the user.
 
 ## 🧭 2026-12-01: USER GOAL (part 4): "hard audit the whole repository, apply carlini loop. check opportunity for improvements and build the next phase T2 etc."
