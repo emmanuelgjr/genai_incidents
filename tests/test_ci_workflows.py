@@ -37,7 +37,9 @@ def steps(wf: dict):
 @pytest.mark.parametrize("name", WORKFLOWS)
 def test_every_job_has_a_timeout(name):
     wf = load(name)
-    missing = [j for j, job in wf["jobs"].items() if "timeout-minutes" not in job]
+    # a job that calls a reusable workflow (`uses:`) cannot carry timeout-minutes (GitHub rejects
+    # the key there); the callee's own jobs are checked as a workflow of their own below
+    missing = [j for j, job in wf["jobs"].items() if "timeout-minutes" not in job and "uses" not in job]
     assert not missing, f"{name}: jobs without timeout-minutes: {missing} (R77/CI-07)"
 
 
@@ -93,10 +95,10 @@ def test_pytest_runs_show_skip_reasons_and_use_the_allowlist():
                 assert re.search(r"pytest tests .*-ra\b", run), f"{where}: no -ra"
                 env = st.get("env") or {}
                 assert env.get("GENAI_CI_SKIP_ALLOWLIST") == "tests/ci_skip_allowlist.json", where
-                assert env.get("GENAI_CI_SKIP_CONTEXT") in {"validate", "refresh"}, where
+                assert env.get("GENAI_CI_SKIP_CONTEXT") in {"validate", "refresh", "windows"}, where
                 checkout = next(s for s in job["steps"] if "actions/checkout" in s.get("uses", ""))
                 assert (checkout.get("with") or {}).get("fetch-depth") == 0, f"{where}: shallow checkout"
-    assert seen == 4, f"expected 4 pytest invocations (validate, auto-refresh, atlas, cve-enrich), saw {seen}"
+    assert seen == 5, f"expected 5 pytest invocations (validate, auto-refresh, atlas, cve-enrich, windows), saw {seen}"
 
 
 def _paths(wf: dict, event: str) -> set[str]:
@@ -170,3 +172,164 @@ def test_validate_builds_the_pages_trees_and_runs_the_verifier_like_pages():
     assert "cp data/incidents.min.json docs/data/incidents.min.json" in step["run"]
     names = [s.get("name", "") for s in vsteps]
     assert names.index(step["name"]) > names.index("Validate the FULL STIX bundle with the reference validator (R04)")
+
+
+# ---- W3b (audit R24, RCF-F3): the refresh workflows run the same build as `make build` ----
+
+MAKEFILE = ROOT / "Makefile"
+# merge_and_dedupe.py runs both itself (input_guard.enforce / id_contract.enforce), so a
+# workflow that runs the merge has run them; asserted below so the exception stays honest.
+ENFORCED_INSIDE_MERGE = {"input_guard.py", "id_contract.py"}
+# workflow -> (job holding the build, scripts of `make build` it deliberately runs elsewhere)
+REFRESH_BUILDERS = {
+    "auto-refresh.yml": ("refresh", {}),
+    "atlas-refresh.yml": ("refresh", {
+        "lint_atlas_ids.py": "its own recorded-not-fatal step: an id removed upstream needs a human decision "
+                             "and must not stop the PR opening"}),
+    "cve-enrich.yml": ("enrich", {}),
+}
+
+
+def make_build_scripts(makefile_text: str) -> list[str]:
+    """The python scripts `make build` runs, in order, from the Makefile itself."""
+    lines = makefile_text.splitlines()
+    rules: dict[str, list[str]] = {}
+    prereqs: dict[str, list[str]] = {}
+    cur = None
+    for ln in lines:
+        m = re.match(r"^([A-Za-z0-9_.-]+):\s*(.*)$", ln)
+        if m and not ln.startswith(("\t", " ", "#", ".")):
+            cur = m.group(1)
+            prereqs[cur] = m.group(2).split()
+            rules[cur] = []
+        elif ln.startswith("\t") and cur:
+            rules[cur].append(ln.strip())
+        elif ln.strip() and not ln.startswith("#"):
+            cur = None
+    out = []
+    for t in prereqs["build"]:
+        out += re.findall(r"python scripts/(\w+\.py)", " ".join(rules.get(t, [])))
+    return out
+
+
+def refresh_build_problems(wf_text: str, job: str, makefile_text: str, exempt: dict) -> list[str]:
+    doc = yaml.safe_load(wf_text)
+    run = "\n".join(s.get("run", "") for s in doc["jobs"][job]["steps"])
+    cmds = [ln.strip() for ln in run.splitlines() if not ln.strip().startswith("#")]
+    problems = []
+    uses_make_build = any(re.fullmatch(r"make build", c) for c in cmds)
+    for script in make_build_scripts(makefile_text):
+        if uses_make_build or script in exempt:
+            continue
+        if script in ENFORCED_INSIDE_MERGE and any("python scripts/merge_and_dedupe.py" in c for c in cmds):
+            continue
+        if not any(f"python scripts/{script}" in c for c in cmds):
+            problems.append(f"{job}: `make build` runs {script} but this workflow never does")
+    if not (uses_make_build or any("python scripts/render_docs_stats.py" in c for c in cmds)):
+        problems.append(f"{job}: render_docs_stats.py never runs")
+    drift = [c for c in cmds if c in ("make check-stats-drift",) or "python scripts/check_stats_drift.py" in c]
+    if not drift:
+        problems.append(f"{job}: check_stats_drift.py (make check-stats-drift) never runs")
+    else:
+        step = next(s for s in doc["jobs"][job]["steps"] if "check_stats_drift" in s.get("run", "") or "check-stats-drift" in s.get("run", ""))
+        if step.get("continue-on-error") or str(step.get("if", "success()")).strip() not in (
+                "success()", "${{ success() }}", "always()", "steps.changed.outputs.changed == 'true'"):  # atlas: no-op when upstream is unchanged
+            problems.append(f"{job}: the drift check must be a hard gate (no continue-on-error, no disabling if:)")
+        steps = doc["jobs"][job]["steps"]
+        cpr = next((i for i, s in enumerate(steps) if str(s.get("uses", "")).startswith("peter-evans/create-pull-request")), None)
+        if cpr is None or steps.index(step) > cpr:
+            problems.append(f"{job}: the drift check must precede create-pull-request")
+    return problems
+
+
+@pytest.mark.parametrize("name", sorted(REFRESH_BUILDERS))
+def test_refresh_workflow_runs_every_make_build_step_and_the_drift_gate(name):
+    job, exempt = REFRESH_BUILDERS[name]
+    wf_text = (WF_DIR / name).read_text(encoding="utf-8")
+    mk = MAKEFILE.read_text(encoding="utf-8")
+    assert refresh_build_problems(wf_text, job, mk, exempt) == []
+    # every documented exemption is a real step of the same workflow
+    if "lint_atlas_ids.py" in exempt:
+        step = next(s for s in yaml.safe_load(wf_text)["jobs"][job]["steps"] if "lint_atlas_ids.py" in s.get("run", ""))
+        assert step.get("continue-on-error") is True
+
+
+def test_the_scripts_exempted_as_enforced_inside_the_merge_really_are():
+    src = (ROOT / "scripts" / "merge_and_dedupe.py").read_text(encoding="utf-8")
+    assert "input_guard.enforce(" in src and "id_contract.enforce(" in src
+
+
+def test_make_build_script_list_is_read_from_the_makefile():
+    got = make_build_scripts(MAKEFILE.read_text(encoding="utf-8"))
+    assert got[0] == "input_guard.py" and "merge_and_dedupe.py" in got and got[-1] == "lint_atlas_ids.py", got
+
+
+def test_refresh_build_parity_check_fires():
+    """Each mutation names the edit that must make the check fail (agreement 6)."""
+    mk = MAKEFILE.read_text(encoding="utf-8")
+    cve = (WF_DIR / "cve-enrich.yml").read_text(encoding="utf-8")
+    atlas = (WF_DIR / "atlas-refresh.yml").read_text(encoding="utf-8")
+    auto = (WF_DIR / "auto-refresh.yml").read_text(encoding="utf-8")
+    ex_atlas = REFRESH_BUILDERS["atlas-refresh.yml"][1]
+
+    def fires(text, job, exempt, needle):
+        assert any(needle in p for p in refresh_build_problems(text, job, mk, exempt)), needle
+
+    # cve-enrich as it was before R24: the hand-copied subset
+    old = cve.replace("        run: make build", "        run: |\n          python scripts/parse_existing.py\n          python scripts/merge_and_dedupe.py\n          python scripts/render_markdown.py\n          python scripts/validate.py")
+    assert old != cve
+    fires(old, "enrich", {}, "render_docs_stats.py never runs")
+    fires(old, "enrich", {}, "lint_atlas_ids.py but this workflow never does")
+    # the drift gate removed, neutered, or moved after the PR step
+    fires(cve.replace("        run: make check-stats-drift", "        run: echo skipped"), "enrich", {}, "never runs")
+    fires(cve.replace("        run: make check-stats-drift", "        continue-on-error: true\n        run: make check-stats-drift"), "enrich", {}, "hard gate")
+    fires(atlas.replace("          python scripts/check_stats_drift.py\n", ""), "refresh", ex_atlas, "never runs")
+    fires(atlas.replace("python scripts/render_docs_stats.py", "python scripts/render_markdown.py", 1), "refresh", ex_atlas, "render_docs_stats.py")
+    # the exempted lint script removed from its own step, and a build step switched off
+    fires(atlas.replace("python scripts/lint_atlas_ids.py 2>&1 | tee", "echo | tee"), "refresh", {}, "lint_atlas_ids.py")
+    fires(atlas.replace("        if: steps.changed.outputs.changed == 'true'\n        id: build", "        if: false\n        id: build"), "refresh", ex_atlas, "hard gate")
+    fires(auto.replace("          python scripts/validate.py\n          python scripts/lint_atlas_ids.py\n", "          python scripts/lint_atlas_ids.py\n"), "refresh", {}, "validate.py")
+    # control: the unmutated files are clean
+    assert refresh_build_problems(cve, "enrich", mk, {}) == []
+
+
+# RCF-F3: cve-enrich had no step-level timeout-minutes anywhere, so one hung request ate the
+# whole job cap and cancelled the job instead of failing a step.
+CVE_ENRICH_MEASURED_MIN = {  # step name -> minutes (source in the comment)
+    "Re-pull AI/ML CVEs (NVD + GHSA + OSV)": 35,        # run 28566729095 (2026-07-02), public NVD rate
+    "Refresh CVE rejection snapshot": 45,                # ESTIMATE: 2,500 req x 1.07 s floor; not measured in this workflow
+    "Unit tests": 24,                                    # validate.yml: up to 23.7 min with datasets
+}
+CVE_ENRICH_HEADROOM = 1.3
+
+
+def cve_enrich_budget_problems(text: str) -> list[str]:
+    job = yaml.safe_load(text)["jobs"]["enrich"]
+    cap = job["timeout-minutes"]
+    problems = [f"step {s.get('name') or s.get('uses')!r} has no step-level timeout-minutes"
+                for s in job["steps"] if "timeout-minutes" not in s]
+    by_name = {s.get("name"): s for s in job["steps"]}
+    for name, measured in CVE_ENRICH_MEASURED_MIN.items():
+        step = by_name.get(name)
+        if step is None:
+            problems.append(f"step {name!r} not found")
+        elif step.get("timeout-minutes", 0) < measured * CVE_ENRICH_HEADROOM:
+            problems.append(f"step {name!r} cap {step.get('timeout-minutes')} is under {CVE_ENRICH_HEADROOM}x its {measured} min")
+    for s in job["steps"]:
+        if s.get("timeout-minutes", 0) >= cap:
+            problems.append(f"step {s.get('name') or s.get('uses')!r} cap is not below the job cap {cap}")
+    if cap < sum(CVE_ENRICH_MEASURED_MIN.values()) * CVE_ENRICH_HEADROOM:
+        problems.append(f"job cap {cap} is under {CVE_ENRICH_HEADROOM}x the sum of the long steps")
+    return problems
+
+
+def test_cve_enrich_every_step_has_a_cap_and_the_job_cap_fits_the_measured_path():
+    assert cve_enrich_budget_problems((WF_DIR / "cve-enrich.yml").read_text(encoding="utf-8")) == []
+
+
+def test_cve_enrich_budget_check_fires():
+    t = (WF_DIR / "cve-enrich.yml").read_text(encoding="utf-8")
+    assert any("no step-level" in p for p in cve_enrich_budget_problems(t.replace("        timeout-minutes: 5\n        run: |\n          echo \"::group::Diff stats\"", "        run: |\n          echo \"::group::Diff stats\"", 1)))
+    assert any("job cap" in p for p in cve_enrich_budget_problems(t.replace("timeout-minutes: 150", "timeout-minutes: 120")))
+    assert any("under 1.3x" in p for p in cve_enrich_budget_problems(t.replace("timeout-minutes: 60  # measured 35", "timeout-minutes: 40  # measured 35")))
+    assert any("not below the job cap" in p for p in cve_enrich_budget_problems(t.replace("timeout-minutes: 60  # measured 35", "timeout-minutes: 150  # measured 35")))

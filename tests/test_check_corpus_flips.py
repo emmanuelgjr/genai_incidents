@@ -243,7 +243,7 @@ def _step_script(mutate=None) -> str:
     if mutate:
         text = mutate(text)
     w = yaml.safe_load(text)
-    steps = [st for j in w["jobs"].values() for st in j["steps"] if "check_corpus_flips" in st.get("run", "")]
+    steps = [st for j in w["jobs"].values() for st in j.get("steps", []) if "check_corpus_flips" in st.get("run", "")]
     assert len(steps) == 1
     return steps[0]["run"]
 

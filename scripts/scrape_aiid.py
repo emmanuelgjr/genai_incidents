@@ -9,6 +9,7 @@ don't need the GraphQL API.
 
 from __future__ import annotations
 
+import datetime
 import json
 import re
 import urllib.request
@@ -101,7 +102,7 @@ def fetch_one(url: str, timeout: int = 12) -> dict | None:
     inc_date = date_m.group(1) if date_m else ""
     year = int(inc_date[:4]) if inc_date else None
     # Cap year at current year — AIID can't have published an incident from the future.
-    current_year = __import__("datetime").date.today().year
+    current_year = datetime.date.today().year
     if not year:
         # Pick the earliest plausible year mentioned, ignoring future dates (e.g. "2027 election").
         years_found = [

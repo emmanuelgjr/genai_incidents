@@ -1,0 +1,65 @@
+name: Windows tests
+
+# Audit R29. Every other job is ubuntu-latest, so a test that behaves differently on
+# Windows was validated on one side only (the D166 red streak was a Linux-only failure of
+# a test that had been vacuous on Windows). This runs the SAME `pytest tests -q -ra` on
+# windows-latest, with the R14 skip allowlist in its own context ("windows"): a skip that
+# is not listed in tests/ci_skip_allowlist.json for that context fails the run.
+#
+# Not a required check and not part of required-gate in validate.yml (a nightly job
+# cannot be one: it does not run on a PR head). It runs nightly on main, on demand, and on
+# any PR that touches what makes a test platform-dependent (paths below); everything else
+# is covered by the Linux job on the same PR.
+#
+# Python 3.12 only: the Linux matrix already covers 3.13, and the platform is the variable
+# under test here. `datasets` is installed and REQUIRE_DATASETS=1, as in validate.yml.
+
+on:
+  schedule:
+    - cron: "17 3 * * *"
+  workflow_dispatch:
+  # MEASUREMENT-ONLY trigger, removed before merge: lets the branch run this job once
+  # without a PR (a workflow_dispatch needs the file on the default branch first).
+  push:
+    branches: [ws4/w3b-ci-wave-2026-12-14]
+
+permissions:
+  contents: read
+
+# Never cancel a nightly or a run on main; a run per ref otherwise.
+concurrency:
+  group: windows-${{ github.run_id }}
+  cancel-in-progress: false
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 75
+    steps:
+      # Full history + tags, as validate.yml: the pinned-blob and tag tests skip in a
+      # shallow clone and the skip allowlist fails the run if they do.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install dependencies
+        timeout-minutes: 10
+        run: pip install -r requirements.txt
+
+      - name: Install datasets (D182 HF load test)
+        timeout-minutes: 10
+        run: pip install "datasets>=3.6,<6"
+
+      - name: Unit tests
+        env:
+          REQUIRE_DATASETS: "1"  # missing datasets fails the test instead of skipping it
+          # R14: any skip not listed in tests/ci_skip_allowlist.json for context "windows" fails this step.
+          GENAI_CI_SKIP_ALLOWLIST: tests/ci_skip_allowlist.json
+          GENAI_CI_SKIP_CONTEXT: windows
+        timeout-minutes: 60
+        run: pytest tests -q -ra

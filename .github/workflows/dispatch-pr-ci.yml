@@ -1,0 +1,155 @@
+name: Dispatch PR CI (reusable)
+
+# Audit R24 / RU-19 option (a). A refresh PR is opened with GITHUB_TOKEN, and GitHub's
+# recursion guard means that token's PRs never start `pull_request` workflows (they sit at
+# `action_required`, or run with zero jobs). GITHUB_TOKEN MAY start `workflow_dispatch`
+# runs, so this workflow dispatches validate.yml and a11y.yml on the refresh branch, then
+# WATCHES those runs and posts their outcome as COMMIT STATUSES on the branch head. A
+# dispatched run is not a PR check; a commit status on the head SHA is, so the PR shows
+# `dispatched-ci / validate` and `dispatched-ci / a11y` (pending, then success or failure)
+# next to the Merge button instead of nothing.
+#
+# No PAT and no GitHub App (RU-19 option b is not taken): the token is the run's own
+# GITHUB_TOKEN with `actions: write` (dispatch) and `statuses: write` (post the status).
+#
+# Security shape, unchanged from the inline job it replaces (D148): NO checkout, NO `uses:`
+# steps, NO contents access. This job never touches the branch's code; it only calls the
+# GitHub API. A failure here only warns: nothing may `needs` the calling job, so it can
+# never block or flip the refresh. The caller must grant exactly
+# `actions: write` and `statuses: write` (tests/test_auto_refresh_workflow.py pins both).
+#
+# Statuses posted (context -> meaning):
+#   pending  dispatched, or the run is queued / in progress (target_url = the run)
+#   success  the dispatched run concluded `success`
+#   failure  it concluded failure or timed_out
+#   error    the dispatch failed, no run appeared, the run was cancelled/skipped, or the
+#            wait ran out: in every case there is NO green independent CI for this head
+# Unverified until a live refresh: every status post in this file (see the W3b report).
+
+on:
+  workflow_call:
+    inputs:
+      branch:
+        description: "Refresh branch to dispatch CI on (e.g. auto-refresh/data)"
+        required: true
+        type: string
+      workflows:
+        description: "Space-separated workflow files to dispatch"
+        required: false
+        type: string
+        default: "validate.yml a11y.yml"
+
+permissions: {}
+
+concurrency:
+  group: dispatch-pr-ci-${{ inputs.branch }}
+  cancel-in-progress: false
+
+jobs:
+  dispatch:
+    runs-on: ubuntu-latest
+    # validate.yml's own cap is 70 min; the wait below stops at 90 and the step at 95.
+    timeout-minutes: 100
+    permissions:
+      actions: write
+      statuses: write
+    steps:
+      - name: Dispatch CI on the refresh branch and mirror it as commit statuses
+        timeout-minutes: 95
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BRANCH: ${{ inputs.branch }}
+          WORKFLOWS: ${{ inputs.workflows }}
+          # overridable so tests/test_auto_refresh_workflow.py can run this script in seconds
+          POLL_SECONDS: "30"
+          START_WAIT_SECONDS: "300"
+          MAX_WAIT_SECONDS: "5400"
+        run: |
+          set -u
+          repo="$GITHUB_REPOSITORY"
+          sha="$(gh api "repos/$repo/git/ref/heads/$BRANCH" --jq .object.sha)" || sha=""
+          if [ -z "$sha" ]; then
+            echo "::warning::could not resolve the head of $BRANCH; CI is still dispatched but no commit statuses will be posted"
+          fi
+
+          post() {  # post <context> <state> <description> [target_url]
+            [ -n "$sha" ] || return 0
+            local args=(-f "state=$2" -f "context=$1" -f "description=$3")
+            [ -n "${4:-}" ] && args+=(-f "target_url=$4")
+            gh api -X POST "repos/$repo/statuses/$sha" "${args[@]}" > /dev/null \
+              || echo "::warning::could not post commit status $1=$2"
+          }
+
+          t0="$(date -u +%Y-%m-%dT%H:%M:%SZ)"
+          declare -A state announced
+          for wf in $WORKFLOWS; do
+            ctx="dispatched-ci / ${wf%.yml}"
+            gh workflow run "$wf" --ref "$BRANCH" -R "$repo" || {
+              echo "::warning::could not dispatch $wf on $BRANCH; the PR has no independent CI for it"
+              post "$ctx" error "dispatch failed: no independent CI for this head"
+              state[$wf]=done
+              continue
+            }
+            post "$ctx" pending "dispatched; waiting for the run to start"
+            state[$wf]=waiting
+          done
+
+          # newest-first list of this workflow's dispatched runs; pick the EARLIEST one created
+          # after t0 on this head (our dispatch), print "<id> <url> <status> <conclusion>".
+          find_run() {
+            gh run list --workflow "$1" --branch "$BRANCH" --event workflow_dispatch -R "$repo" --limit 20 \
+              --json databaseId,headSha,createdAt,url,status,conclusion 2> /dev/null \
+              | T0="$t0" SHA="$sha" python3 -c '
+          import json, os, sys
+          rows = [r for r in json.load(sys.stdin)
+                  if r["createdAt"] >= os.environ["T0"] and (not os.environ["SHA"] or r["headSha"] == os.environ["SHA"])]
+          rows.sort(key=lambda r: r["createdAt"])
+          if rows:
+              r = rows[0]
+              print(r["databaseId"], r["url"], r["status"], r["conclusion"] or "-")
+          '
+          }
+
+          start=$SECONDS
+          while :; do
+            open=0
+            for wf in $WORKFLOWS; do
+              [ "${state[$wf]:-done}" = done ] && continue
+              open=1
+              ctx="dispatched-ci / ${wf%.yml}"
+              row="$(find_run "$wf")" || row=""
+              elapsed=$((SECONDS - start))
+              if [ -z "$row" ]; then
+                if [ "$elapsed" -ge "$START_WAIT_SECONDS" ]; then
+                  post "$ctx" error "no dispatched run appeared: no independent CI for this head"
+                  state[$wf]=done
+                fi
+                continue
+              fi
+              read -r _id url rstatus conclusion <<< "$row"
+              if [ "$rstatus" != "completed" ]; then
+                if [ -z "${announced[$wf]:-}" ]; then
+                  post "$ctx" pending "run $rstatus" "$url"
+                  announced[$wf]=1
+                fi
+                continue
+              fi
+              case "$conclusion" in
+                success) post "$ctx" success "dispatched run succeeded" "$url" ;;
+                failure | timed_out) post "$ctx" failure "dispatched run $conclusion" "$url" ;;
+                *) post "$ctx" error "dispatched run ended $conclusion: no green independent CI" "$url" ;;
+              esac
+              state[$wf]=done
+            done
+            [ "$open" -eq 0 ] && break
+            if [ $((SECONDS - start)) -ge "$MAX_WAIT_SECONDS" ]; then
+              for wf in $WORKFLOWS; do
+                [ "${state[$wf]:-done}" = done ] && continue
+                post "dispatched-ci / ${wf%.yml}" error "gave up waiting for the run after $((MAX_WAIT_SECONDS / 60)) min"
+              done
+              break
+            fi
+            sleep "$POLL_SECONDS"
+          done
+          exit 0
