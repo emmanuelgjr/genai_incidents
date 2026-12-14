@@ -484,6 +484,17 @@ The gate then re-runs only the Verification blocks plus string checks.
   - Foreman grep: 157 ×4, R-gate ×21, DO-NOT-REGENERATE ×2, "another account" ×1, "himself" ×0.
   - **RE-GATE (gate 2)** sent to the same `gate-ru10`; it must verify the removed login, the drafter's new §8.1 fire test, and the rulings-received section.
 
+- **⛔ W6/R32 BOUNCE #1 (gate-r32 on 57cbd5ea): 2 PROSE defects; data, code and build clean.** Verdict (agreement 5):
+  1. CHANGELOG:13 names one correct label lost (INC-04803 PoisonGPT). There are TWO: INC-08183 (merged, carries ATLAS-AML.CS0031, gold includes T0115.001, mapping-table only). The sample doc :102 and delta §3 need dated updates.
+  2. Delta doc :187 mixes bases (2,169 + 406 ≠ 2,563): it should be 2,157.
+  - **Gate evidence [R]:** its own per-entity diff, origin/main 3230933 vs 57cbd5ea: 16,065 rows, same order; 2,575 changed, all base T0115.001 carriers; removals only, order kept; label_method aligned (0 misaligned); `updated` moves only on content change (invariant 4; the 228 already carried the build date); no `added` moved.
+  - aiid_full.json: 27 rows lose only T0058; byte format preserved.
+  - **Control build from the pre-change state equals origin/main on every content field.** Emitter sweep: 0 data carriers left.
+  - Build run twice: byte-reproducible. Benchmark OK (gated drops ≤ 0.6 pt). Per-input revert fire test OK. Gate judged 8 sample rows (T0115.001 wrong on all 8) and agrees with removal over T0048.002.
+  - Suite 2145p/3s/1x; self_check 6/6; drift and live-docs clean; CI 49372989275/49372989453 green.
+  - **Gate follow-ups:** source-level T0115.001 for PoisonGPT/CS0031; INC-08183 merges 3 case studies under one title; 406 rows now have no ATLAS technique; R65 TAXONOMIES lists move.
+  - **Redispatched** to the same `w6-r32-int` with the 7(d) string-check requirement on the gate-suggested wording.
+
 - **W6/R32 (#135):** pushed 84e45abb with its report in the PR body ("Gate pending"). The board never recorded the report; the next step is red-reviewer. It conflicts in `data/` with the coming refresh PR and #136, so the merge order goes to the user.
 
 ## 🧭 2026-12-01: USER GOAL (part 4): "hard audit the whole repository, apply carlini loop. check opportunity for improvements and build the next phase T2 etc."
