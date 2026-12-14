@@ -564,6 +564,12 @@ The gate then re-runs only the Verification blocks plus string checks.
   - **(B) diagnosed on a scratch branch, since deleted:** GitHub reports NOASSERTION whenever a root *licen[sc]e* file holds CC BY-SA text (LICENSE-DATA). Renaming it gives Apache-2.0; the canonical-layout LICENSE alone does not.
 - **⚖ USER RULING D193 (2026-12-14): KEEP the LICENSE-DATA filename ("Keep LICENSE-DATA (Recommended)")** and accept that GitHub's API shows "Other". The README gets a dated sentence explaining the detector result and pointing at the pyproject SPDX expression. The gate on #143 follows.
 
+- **docs-warden `warden-r32` (step 7), on ca78088b: 0 high / 1 medium / 2 low.** No live surface states T0115.001/TA0003 counts. 16,024 is consistent (README:48, DATASHEET:20, index.html 37/45/116, INCIDENTS.md); check_stats_drift clean; landmark 2,114 matches the data; corpus is now security 15,501 / ai-harm 564, and no live surface states the split.
+  - **F1 (medium) → W7 / R65 (governance-scribe):** TAXONOMIES.md:114-129 "Key LLM-era techniques used heavily" lists T0070 20 / T0054 75 / T0018 102 / T0066 152 / T0020 201 and omits T0050 6,872, T0048.003 2,762, T0012 2,416, T0085.002 1,091. Pre-existing; not caused by R32.
+  - **F2 (low) → a docs follow-up note (FU-DOCS-2, governance-scribe):** CHANGELOG [Unreleased] has no entry for refresh #141 (3698b289: 15,999 → 16,024, +25 AIID rows, 57 corpus flips under D189).
+  - **F3 (process):** main CI was still queued on 95e54472/ca78088b/ae16b9b8 at sweep time; the foreman's watcher holds 7a.
+  - **Premise note:** check_stats_drift needs PYTHONPATH=scripts when run bare (ModuleNotFoundError: release_label); the warden flags this as a usability defect.
+
 - **W6/R32 (#135):** pushed 84e45abb with its report in the PR body ("Gate pending"). The board never recorded the report; the next step is red-reviewer. It conflicts in `data/` with the coming refresh PR and #136, so the merge order goes to the user.
 
 ## 🧭 2026-12-01: USER GOAL (part 4): "hard audit the whole repository, apply carlini loop. check opportunity for improvements and build the next phase T2 etc."
