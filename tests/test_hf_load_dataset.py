@@ -167,7 +167,7 @@ def test_card_features_equal_the_parquet_schema(built):
     """The card's declared schema and the file's own schema must be one schema."""
     import pyarrow.parquet as pq
     import yaml
-    from datasets import Features
+    Features = _datasets().Features  # the module's guard: skip locally, FAIL under REQUIRE_DATASETS=1
     out, _, _ = built
     card = (out / "README.md").read_text(encoding="utf-8").split("---")[1]
     declared = Features._from_yaml_list(yaml.safe_load(card)["dataset_info"]["features"])
