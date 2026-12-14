@@ -305,6 +305,48 @@ The gate then re-runs only the Verification blocks plus string checks.
   - **Live Pages:** STIX 65,556 objects / 15,999 incidents; TAXII 65,556; site data version 2.14.0.
   - **v2.14.0 RELEASE COMPLETE.**
 
+## 🧭 2026-12-14: USER GOAL: "check and verify why is stale the incident count number, fix everything is broken, advance build"
+
+- **Finding (foreman-measured):** `data/stats.json` showed 15,999 (generated 2026-11-29) because the Weekly auto-refresh failed at **Unit tests** on 2026-12-06 (run 47651359955) and 2026-12-13 (run 49148641592), so no data PR opened. The ATLAS refresh run 47275761450 (PR #136) also failed pytest; that step is continue-on-error, so the PR opened anyway. PR CI runs only the `validate` context, so none of this showed up at merge time.
+- **Three refresh-context-only defects:**
+  1. `test_card_features_equal_the_parquet_schema` (from the HF-DATE bounce, #133) bypassed the `_datasets()` guard.
+  2. HF-DATE's three new datasets tests skipped in the refresh jobs and were never added to the R14 allowlist.
+  3. `test_report_step_success_path…` ran the real report step against ROOT, which the refresh dirties on purpose, so it failed whenever that week's data earned needs-ruling.
+- **RCF, PR #140, MERGED e523370f.** Foreman-implemented: this was an out-of-plan CI repair, and the user asked for the fix directly.
+  - b18f6e1a fixes the three defects:
+    - The guard is used.
+    - The refresh, ATLAS-refresh and CVE-enrich jobs install `datasets` with REQUIRE_DATASETS=1, and the three allowlist entries were removed.
+    - The test runs in a clean detached worktree of HEAD.
+  - f8acd6a1 acts on gate advisory 1. Tests cap 25→50; refresh job 40→60; atlas job 30→50; TESTS_MEASURED_MIN 10.8→23.7 (worst of the last 10 green Validate-on-main runs). The stale 10.8 meant the 2x rule could not fail on real data (agreement 6, form (a)).
+- **Fire evidence (foreman):**
+  - One-row corpus flip: the old test FAILS (`needs_ruling 'true'`), the new one passes.
+  - Mutant step that always emits needs_ruling=true: the new test FAILS.
+  - HF file without datasets: old = 1 error; new = 6 skip, or 6 FAIL under REQUIRE_DATASETS=1.
+  - Budget check: the old 25 cap → "under 2x"; the old 40 job → "under 1.5x" plus "tests cap + other".
+- **GATE: red-reviewer PASS, 0 bounces, DEFECTS none.** Verdict text as returned (agreement 5):
+  - Scope is 6 files at b18f6e1a, plus 3 files +12/-7 at f8acd6a1, with nothing outside the claimed fixes.
+  - Different route: real ingest (AIAAIC, AIID, KEV) + hold + re-merge/render/validate/lint/drift in throwaway clones gave 16,024 published entries (equal to the 12-13 CI log's `built`). Full suite in the refresh context with REQUIRE_DATASETS=1:
+    - **fix clone: 2136 passed, 4 skipped, 1 xfailed, 0 F/E**;
+    - **pre-fix control: 1 failed** (`test_report_step_success_path…`, the 12-13 failure reproduced on real data).
+  - The only skip-gate complaint in either run is `test_network_guard.py::test_udp_sendmsg_to_remote_raises` ("socket.sendmsg is not available"). It is Windows-only and appears in no CI log.
+  - HF datasets tests add about 68 s.
+  - Budget arithmetic:
+    - 50 ≥ 2×23.7 = 47.4;
+    - 60 ≥ 1.5×28.2;
+    - 50 + 4.5 < 60;
+    - OTHER_MEASURED_MIN cross-checked as at most 2.8 min (runs 46264449111, 45020991492, 43710191802);
+    - the boundary test fails at cap 47 and passes at 48.
+  - Worktree in CI: fetch-depth 0 in all three workflows; the report scripts read only tracked files; cleanup was verified.
+  - Correction to the foreman's premise: #136 had **61 failed + 18 errors**, almost all `taxonomy_versions … not in REVISIONS` and benchmark re-baseline asserts. Only 1 failure + 3 skips were RCF's.
+- **CI (agreement 7e):** Validate 49322366858 (b18f6e1a) and 49331972274 (f8acd6a1) both success; required-gate pass.
+- **Dispatched:** Weekly auto-refresh, workflow_dispatch run 49337521474 on e523370f (default inputs). This is the end-to-end check PR CI cannot give.
+- **Follow-ups:**
+  - **RCF-F1:** check the first real refresh's Unit tests duration (gate expects ~17 min).
+  - **RCF-F2:** #136 needs its own fix (ATLAS 2026.11 REVISIONS entry + benchmark re-baseline), then a re-run. Its reviewer checklist is human.
+  - **RCF-F3:** cve-enrich.yml has no step caps and runs no render_docs_stats/check_stats_drift (pre-existing).
+  - **RCF-F4:** the Windows-only sendmsg skip is not on the allowlist (matters only for a Windows skip-gate run).
+- **W6/R32 (#135):** pushed 84e45abb with its report in the PR body ("Gate pending"). The board never recorded the report; the next step is red-reviewer. It conflicts in `data/` with the coming refresh PR and #136, so the merge order goes to the user.
+
 ## 🧭 2026-12-01: USER GOAL (part 4): "hard audit the whole repository, apply carlini loop. check opportunity for improvements and build the next phase T2 etc."
 
 - **Premise check (foreman):** the hard audit (Track B, `14e105e5`) and the Carlini loop (`c6ed8b28`, #119) are already merged. RESULT §4 ranks the fixes by mechanism, so this run **builds**. It starts with the work that needs no RU ruling, while RU-01..20 go to the user.
