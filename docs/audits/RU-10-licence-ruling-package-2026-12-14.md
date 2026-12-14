@@ -11,6 +11,7 @@
 **Evidence marks (agreement 5).**
 - **[R-me]** I read it myself in this task (file read, ripgrep on the local tree, or a WebFetch of the named URL). The route is stated.
 - **[R-fm]** The foreman measured it today by running the carlini repro on main `a3276272` and passed me the printed line. I re-read the script to confirm what it counts, but I did not re-run it. It is the *same route* the V5 verifier used, so it confirms the figure and is **not an independent derivation** (agreement 6, form b).
+- **[R-gate]** Measured by red-reviewer gate-ru10 on 2026-12-14, route named at the figure.
 - **[A]** Attested. It sits in an audit record or verdict that I did not re-derive. Where a different route exists (J5's character-level count), the line says so.
 - No criterion here claims a measurable property of the repo on [A] alone. Where a figure is [A], the options table says "to be re-measured before it is acted on".
 
@@ -33,11 +34,11 @@ Route for all rows below: ripgrep and file reads on the worktree tree, plus the 
 |---|---|---|
 | `data/incidents.json` | yes, in full | INC-01370 at lines 17911-17922 (the Marimo sentence set) |
 | `data/incidents.min.json`, `docs/data/incidents.min.json`, `src/genai_incidents/data/incidents.min.json` | yes | the INC-01370 text is present in `data/` and `src/` min files (`Marimo Python reactive notebook` found once in each). Whether min.json caps the length: the R01c script says wheel descriptions are length-capped with a trailing ellipsis; I did not confirm the cap in the build code. |
-| The published wheel (v2.14.0) | yes (min.json only; `legacy/` is not packaged) | `pyproject.toml` lines 46-60: wheel packages `src/genai_incidents` only, so `legacy/*` is not in it. That the *published* wheel carries the rows is **[A]**: R01c needs the wheel path and was not run. V5 reported 70 of 70 md-copied rows carried (35 whole, 35 truncated prefix) on its own run; J5 confirmed the wheel sha256 against PyPI's digest. Re-run `R01c_wheel_carries_copy.py` on the wheel to make it [R-fm]. |
+| The published wheel (v2.14.0) | yes (min.json only; `legacy/` is not packaged) | `pyproject.toml` lines 46-60: wheel packages `src/genai_incidents` only, so `legacy/*` is not in it. That the *published* wheel carries the rows is **[R-gate 2026-12-14]**: the gate ran `R01c_wheel_carries_copy.py` on the PyPI v2.14.0 wheel (sha256 equals the PyPI digest): 70/70 carried (35 whole, 35 truncated), and all 157 union rows are in the wheel's min.json. (My earlier "[A], not run" is superseded.) |
 | `INCIDENTS.md` | yes | `scripts/render_markdown.py:422` writes the description into the page |
 | STIX bundle | yes, as `description` | `scripts/export_stix.py:373` |
 | Hugging Face dataset | yes, `description` column | `scripts/export_huggingface.py:106` lists it in the card's field list |
-| MISP export | **no**, the grep for `description` in `scripts/export_misp.py` found nothing; the comment is `"<INC-id> - <title>"` (line 173) | [R-me], **absence finding by ripgrep over the local script**, not a fetch; not subject to the HTML-truncation failure, but a `description` read through a variable name I did not grep would be missed. red-reviewer to confirm against a built MISP file. |
+| MISP export | **no**, the grep for `description` in `scripts/export_misp.py` found nothing; the comment is `"<INC-id> - <title>"` (line 173) | [R-me], absence finding by ripgrep over the local script (a `description` read through a variable name I did not grep would be missed). **Confirmed [R-gate 2026-12-14]: the published v2.14.0 `misp-feed.zip` has no `description` key anywhere (0 of 157).** |
 | Site (`docs/`) | yes via `docs/data/incidents.min.json` | file present; the site's use of the field not read |
 | Repo tree `legacy/*` and the Zenodo and GitHub source archives | yes, the whole source files | `README.md:295` calls `legacy/` "original source files (preserved verbatim)". These are separate from the dataset rows and are a second distribution of the tracker text. |
 
@@ -94,7 +95,7 @@ Shipped `description` strings are equal to, or edited copies of, the "Impact Sum
 | **Edited-copy-tolerant count** | **at least 92 rows** at character-level coverage >= 0.80 (91 + INC-02191); 8 more partial; 87 of the 91 are `curated`, 3 `auto`, 1 `reviewed`; all 91 lack `content_license` | [A], by a **different route** (difflib blocks of 20+ chars, tracker cell -> description; J5) | JUDGE-round1.md J5 section. **Now also re-derived by the gate on a3276272 [R-gate 2026-12-14]: 92 = 70 + 22 (above), and the split is 27 ASI + 65 `additional-`.** It is the independent route. |
 | `source_status` of the 154 | all `active` | [R-fm] | Note this is a different field from `status` (`retracted/disputed/unverified`), which is where N02's "77 active + 10 unverified" comes from. Not a contradiction. |
 | Probe and control | INC-01370 containment 1.00; INC-02646 (rewritten under D97) 0.00 | [R-fm] | R01 probes |
-| The wheel carries them | 70/70 per V5; 18 further tracker-derived rows outside the exact set also carried (R01c's own control printed 18, "must be 0") | [A] | R01c not run today |
+| The wheel carries them | 70/70 per V5; 18 further tracker-derived rows outside the exact set also carried (R01c's own control printed 18, "must be 0") | [R-gate 2026-12-14] | gate ran R01c on the PyPI v2.14.0 wheel (sha256 = PyPI digest): 70/70 (35 whole, 35 truncated); all 157 union rows are in the wheel's min.json. The 18 further rows are V5's figure ([A]). |
 
 **Two things the headline "92 tracker rows; upstream CC BY-SA 4.0" does not say.**
 1. **Only one of the two tracker files is shown to be OWASP's.** `legacy/ASI_Agentic_Exploits_Incidents.md` has git blob `f59c55e5`, equal to the blob the OWASP contents API reports (J5, [A]); its upstream repo's LICENSE.md reads CC BY-SA 4.0 (read by me above). `legacy/additional-exploits-incidents.md` has **no upstream match**: V5 found 0 of its 79 cells in the current GASI tracker, J5 found no such file in the GASI tree, and GitHub code search finds only this repository ([A]). Its own first lines call its contents *"proposed additions to the Exploits & Incidents Table, sourced from publicly disclosed vulnerabilities, CVEs, and researcher write-ups not already covered in the tracker"* ([R-me], file read). By the exact-equality route **46 shipped rows come from that second file and 24 from the ASI file** (21 if descriptions under 8 tokens are excluded; the 3 short rows are all ASI). By the character route the 92 split **27 ASI and 65 `additional-`** [R-gate 2026-12-14]. Whether the second file is anyone's licensed text, and whose, is a question only the user can answer (Q3).
@@ -249,7 +250,7 @@ J5 puts the change in the organisation copy at 2026-08-28 [A]. My own read of th
 ## 8. Checks for red-reviewer (and the foreman), by route
 
 Absence findings in this package, each **method-suspect until re-checked on raw bytes**:
-1. `.reuse/dep5` has no `Files:` line matching `legacy`; NOTICE-DATA, LICENSE-DATA, SOURCE_LICENSES, CITATION.cff and `.zenodo.json` carry no tracker or crosswalk mention (R01b, plain local substring counts). **The absence claim itself was confirmed by the gate [R-gate 2026-12-14]: R01b tracker terms 0 on every licence surface except DATASHEET (1); "legacy" and "tracker" 0 on NOTICE-DATA, SOURCE_LICENSES, dep5 and LICENSE-DATA.** My first suggested check was defective: the bare word "crosswalk" also matches the D99 OWASP LLM mapping and the VERIS sense (on today's correct tree it returns NOTICE-DATA 3, SOURCE_LICENSES 3, dep5 1, CITATION.cff 1, `.zenodo.json` 1, every hit one of those two senses), so it could not distinguish present from absent. Replacement, specific terms only: `grep -c -i -E "GenAI-Security-Crosswalk|GenAI-Security-Project/crosswalk|Security Crosswalk|legacy/|ASI_Agentic|additional-exploits|agent_security_initiative|Exploits & Incidents" NOTICE-DATA LICENSE-DATA docs/SOURCE_LICENSES.md .reuse/dep5 CITATION.cff .zenodo.json`. It prints a non-zero count for any surface that names the tracker or the crosswalk seed; it must print 0 on every surface today and a non-zero count after an attribution paragraph naming either is added (the fire test: add the line, expect the count to rise).
+1. `.reuse/dep5` has no `Files:` line matching `legacy`; NOTICE-DATA, LICENSE-DATA, SOURCE_LICENSES, CITATION.cff and `.zenodo.json` carry no tracker or crosswalk mention (R01b, plain local substring counts). **The absence claim itself was confirmed by the gate [R-gate 2026-12-14]: R01b tracker terms 0 on every licence surface except DATASHEET (1); "legacy" and "tracker" 0 on NOTICE-DATA, SOURCE_LICENSES, dep5 and LICENSE-DATA.** My first suggested check was defective: the bare word "crosswalk" also matches the D99 OWASP LLM mapping and the VERIS sense (on today's correct tree it returns NOTICE-DATA 3, SOURCE_LICENSES 3, dep5 1, CITATION.cff 1, `.zenodo.json` 1, every hit one of those two senses), so it could not distinguish present from absent. The pattern also needed the prose alternatives `Agent(ic)? Security Initiative|Exploits (&|and) Incidents`: the gate's probe sentence "The OWASP Agentic Security Initiative exploits and incidents tracker." counted 0 under the earlier specific-terms pattern. Replacement, specific terms plus those prose alternatives: `grep -c -i -E "GenAI-Security-Crosswalk|GenAI-Security-Project/crosswalk|Security Crosswalk|legacy/|ASI_Agentic|additional-exploits|agent_security_initiative|Exploits & Incidents|Agent(ic)? Security Initiative|Exploits (&|and) Incidents" NOTICE-DATA LICENSE-DATA docs/SOURCE_LICENSES.md .reuse/dep5 CITATION.cff .zenodo.json`. It prints a non-zero count for any surface that names the tracker or the crosswalk seed; it must print 0 on every surface today and a non-zero count after an attribution paragraph naming either is added (the fire test: add the line, expect the count to rise).
 2. MISP export carries no `description`: build `export_misp.py` output and `grep -c INC-01370` for the Marimo sentence text. Fails if the sentence appears.
 3. `reuse lint` lists the legacy md files as lacking licence: re-run and show the lines.
 4. OECD general terms page unreadable (HTTP 403): `curl -s -o /dev/null -w "%{http_code}" -A "<generic UA>" https://www.oecd.org/en/about/terms-conditions.html` and, if 200, grep the raw bytes for the quoted grant sentence.
@@ -259,11 +260,11 @@ Absence findings in this package, each **method-suspect until re-checked on raw 
 Figures that need a different-route re-derivation before any option is acted on (agreement 6):
 7. **Union of rows touched by R01 and N02**: done by the gate [R-gate 2026-12-14]: 157; the split of the 92 is 27 ASI and 65 `additional-`. (Earlier "154 to 157, not measured" superseded.)
 8. **J5's character-level route**: re-run by the gate on a3276272, 92 = 70 + 22 [R-gate 2026-12-14]. The 8-gram script still cannot see edited copies (control: INC-02186 must be found).
-9. **Run `R01c_wheel_carries_copy.py`** on the published v2.14.0 wheel; its own control printed 18 against a "must be 0" docstring, which is a defect in the script's control, not in the wheel.
+9. **`R01c_wheel_carries_copy.py`** was run by the gate on the published v2.14.0 wheel [R-gate 2026-12-14]: 70/70 carried, all 157 union rows in the wheel's min.json. Its own control printed 18 against a "must be 0" docstring, a defect in the script's control, not in the wheel.
 10. **K3-C1 on main**: the K3 comparison used the hunter's fetch cache; refetch the 20 records. (R71 was rerun by the gate, same values.)
 11. **AIID-title availability for R54-B**: measured by the gate, 0 of 3,935 [R-gate 2026-12-14].
 
-Byte check (escape-sequence control bytes) on this file: **not run** (no shell).
+Byte check (escape-sequence control bytes) on this file: run by the gate, 0 CR and 0 control bytes [R-gate 2026-12-14]. (I could not run it; no shell.)
 
 ---
 
@@ -292,15 +293,31 @@ Byte check (escape-sequence control bytes) on this file: **not run** (no shell).
 
 ## Update 2026-12-14: rulings received
 
-Appended under agreement 4; nothing above is rewritten. Source: the foreman's message relaying the user's rulings. I have not read the board entries for them, so the wording below is the relay's, and the foreman's board record governs.
+Quoted verbatim from PROGRESS.md on main 6875b6dc (the D190 ruling, the licence question and the D191 ruling); where this package's sections differ, the board governs.
 
-- **D190:** the user ruled the **rewrite route** (D97 shape) for the items in this package, with **foreman discretion on items 3 to 5** as numbered in the ruling message. I did not see that numbering and do not map it onto section 9 here.
-- **D191:** from the releases after v2.14.0, the **data licence is CC BY-SA 4.0 and the code licence is Apache-2.0**; a `TRADEMARK.md` is to be added; the rights-holder spelling is **"Emmanuel G. Jr."**.
+> - **⚖ USER RULING D190 (2026-12-14), on the RU-10 package.** The user's words: "CC BY-SA is the license, 2 it was me feel free to improve and replace, 3,4 and 5 feel free to revamp as need to it make the repo top of class something its recognized and referable as best practice worldwide".
+>   - **(1) Q-SA:** the upstream licence is recorded as CC BY-SA 4.0. **Foreman reading:** the DATASET licence is unchanged (MIT AND CC-BY-4.0); relicensing the dataset was NOT ruled. The user was told this reading and asked to say if they meant otherwise.
+>   - **(2) User-held facts:** the user is the author of the upstream text (the crosswalk descriptions and the legacy files) and authorizes improving and replacing it. **Foreman reading:** this authorizes the rewrite route. It does NOT by itself state that the user wrote OWASP's ASI tracker file (21 exact rows). That file stays third-party CC BY-SA unless the user says otherwise; rewriting those rows makes the question moot.
+>   - **(3–5) Foreman discretion granted ("revamp ... best practice"). Routes chosen:**
+>     - **R01+N02 → rewrite from primary sources (D97) for every affected row.** That is the union of R01 (J5 floor ≥ 92 plus edit-tolerant partials) and N02 (87), less the 11-row overlap; the exact set is measured by the spec.
+>     - Past-tense NOTICE-DATA disclosure for the releases that carried the text, a SOURCE_LICENSES row, and a CORRECTIONS entry.
+>     - `legacy/ASI_Agentic_Exploits_Incidents.md` is KEPT with a correct CC BY-SA attribution and dep5 stanza, so `reuse lint` passes.
+>     - **N01:** fix the DATA_DICTIONARY/DATASHEET wording on the curated tier.
+>     - **K3-C1:** rewrite at ≥ 0.50 (61 rows), closing D173.
+>     - **R71:** paraphrase the OWASP mapping descriptions now and narrow the carve-out to codes and names.
+>     - **R54/RU-12:** replace OECD verbatim LLM titles (3,935 rows) with the linked AIID title where one exists, else a factual templated title. **Its full field-level delta goes to the user before merge.**
+>   - **Sequencing:** every data change is serial after W6/R32 merges (shared data/). The spec phase starts now (no data). Rewrites go into source/curation files and the build regenerates data/*.json (no hand-edit). Authoring is model-assisted, so it is disclosed per the AI-assisted change policy, and no model call enters the build path.
+> - **User question (2026-12-14): "what would be the best license to share with the world but to protect what I built".** Foreman options memo (not legal advice) committed BEFORE it was shown: `docs/specs/licence-options-2026-12-14.md`, bf6048ab on ws0/d190-spec-2026-12-14 (pushed, ls-remote equal). The D190 spec dispatch was HELD pending the answer.
+> - **⚖ USER RULING D191 (2026-12-14), all "(Recommended)" except the name:**
+>   - **(1) From the next release: data CC BY-SA 4.0, code Apache-2.0.** Published releases (v2.14.0 and earlier) stay MIT / CC BY 4.0 (irrevocable).
+>   - **(2) Add a trademark/naming policy** (TRADEMARK.md).
+>   - **(3) RU-09: the rights-holder is "Emmanuel G. Jr."** (as in LICENSE); the GitHub handle stays an alias.
+>   - **Foreman-measured inputs:**
+>     - `git log` over *.py/src/scripts: 482 commits by the owner, 7 github-actions[bot], 1 schema-architect (agent), 1 Mayur Agnihotri (069d11e3, a one-value data edit in incidents.min.json, not code). So the code relicense needs no third-party consent.
+>     - The licence strings sit in root/doc files, scripts/export_huggingface.py, export_misp.py, make_og_image.py, ingest_cve_nvd_expanded.py, tests/test_export_huggingface.py and test_notice_distribution.py. data/incidents.json carries no licence field, so no data rebuild.
+>     - Dated records (docs/releases/*, outreach, specs, audits, the board) are NOT rewritten (agreement 4).
+>   - **Effect on D190:** the R01/N02 rewrite of the owner's own text is no longer needed for licence compatibility. It becomes quality work, re-scoped after D191 lands. The 21 OWASP ASI rows become compatible as attributed CC BY-SA content. R54 (OECD terms unknown) and K3-C1 (AVID) keep their licensing relevance.
 
-**What these rulings overtake in the sections above (a note, not an edit of them):**
-- Section 7 Q5 (who answers Q-SA, and whether to operate on recorded positions) and Q6 (rights-holder spelling, RU-09): Q6 is answered by D191. Whether D191's data licence of CC BY-SA 4.0 changes the share-alike question for the rewritten rows, and for the releases up to v2.14.0 that carried the text under CC BY 4.0, is not addressed by this package and is for the user.
-- The options tables: D190 selects the rewrite option (R01-A, N02-B, and by extension K3-C and the R71-B shape) in principle. The row counts to rewrite are those above: **157 rows** for R01 plus N02 together, 20 for K3-C1, and the mapping-file strings for R71. Each rewrite still needs a field-level delta under agreement 2 and a character-level overlap proof.
-- Questions Q1 to Q3 (authorship of the crosswalk and `additional-` text) are not answered by D190 or D191 and remain open as facts; they would change which rows need rewriting rather than whether the route is chosen.
-- Licence surfaces named in section 1.3 (NOTICE-DATA, SOURCE_LICENSES, dep5, README:201, LICENSE-DATA, pyproject licence expression, CITATION) will need updating for D191; that is outside this package and is not specified here.
+A later board note (same date) corrects the figures quoted there: overlap 22, union 157, ASI 24 exact / 27 by the character route (gate-ru10 on a3276272).
 
 **DO-NOT-REGENERATE.** This file is a dated record of the inputs as they stood; do not regenerate it as a source.
