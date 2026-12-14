@@ -574,6 +574,15 @@ The gate then re-runs only the Verification blocks plus string checks.
   - **Foreman integration 929162ca:** origin/main merged in, after merge-tree showed a CHANGELOG conflict post R32/RU-10. Resolved as a union (licence-change entry + R32 entry; precedent C1/W4/W1); blob 0 CR; pushed, ls-remote equal.
   - **GATE DISPATCHED:** red-reviewer `gate-d191` on 929162ca (gate 1). Covers: legal-text integrity vs the canonical upstreams; every live surface, including the built HF card and MISP README; a per-attribution diff of third-party obligations; no legal overreach; dated records untouched; test fire-proofs; data delta zero; the integration merge; CI on 929162ca.
 
+- **W3b REPORTED** (`w3b-ci`, **880386d5**, pushed, ls-remote equal; 17 files; 0 data). **PR #144** opened by the foreman (merges clean).
+  - Validate dispatched on 880386d5: run 49397672357 success. Windows green on 6253ffbe (run 49390572586).
+  - **R24:** a reusable dispatch-pr-ci.yml posts commit statuses (RU-19 (a), no PAT). Live probe fire-proof: run 49384308835 failure on planted 010aa385, green on 6253ffbe. 8 mutations plus real-file plants. cve-enrich runs make build + drift with every step capped (job 120 → 150; the sweep cap is an estimate). atlas-refresh got the drift check (its lint is non-fatal by design, so no full make build).
+  - **R21:** an AST ban over scripts/src/ingest/root with a 3-entry count-capped allowlist; scrape_aiid.py:104 fixed.
+  - **R29:** a Windows pytest job (details pending a resend).
+  - **Brief premises that failed (foreman 7c):** "R21 currently clean" was false (4 hits); the M02b hook text is recorded nowhere; the dead pull_request a11y runs are GitHub behaviour for token-opened PRs.
+  - 4 existing tests were adjusted, plus a corpus-flips test fix (found by the full suite).
+  - **GATE DISPATCHED:** red-reviewer `gate-w3b` on 880386d5 (security of the new workflow, status attachment, R21 coverage, R29 measured by the gate, a weakened-test check, CI 7e).
+
 - **W6/R32 (#135):** pushed 84e45abb with its report in the PR body ("Gate pending"). The board never recorded the report; the next step is red-reviewer. It conflicts in `data/` with the coming refresh PR and #136, so the merge order goes to the user.
 
 ## 🧭 2026-12-01: USER GOAL (part 4): "hard audit the whole repository, apply carlini loop. check opportunity for improvements and build the next phase T2 etc."
