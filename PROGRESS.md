@@ -554,6 +554,16 @@ The gate then re-runs only the Verification blocks plus string checks.
   - **docs-warden** `warden-r32`: the step-7 sweep for ATLAS technique counts (R65), 16,024, and corpus splits on live surfaces.
   - Main CI on 95e54472/ca78088b is being watched (7a).
 
+- **✅ RU-10 package DONE (2026-12-14), merge fc58d2ff** (PR #142).
+  - **Gate record:** gate-ru10 BOUNCE #1 (7 defects) → BOUNCE #2 (rulings section misstated D190/D191; a foreman relay defect) → escalated → D192 (verbatim + string check).
+  - **Foreman string check [R] on 1c549745:** the rulings blockquote equals the board extract from main 6875b6dc (22 lines, normalised line-by-line); every block is present in origin/main PROGRESS.md; 0 CR / 0 control; the advisories are present.
+  - **CI (7e):** Validate 49387342334 success on 1c549745 (all PR checks pass). Step-6 strays: none.
+- **D191 part B fixes REPORTED** (`d191-code`, 17a3704e):
+  - (A) CITATION preferred-citation.type `dataset` → `data`; cffconvert valid; a new test that skips without cffconvert.
+  - (D) the HF card now reads AIAAIC rows as same-licence with the attribution obligation; a new test ties it to NOTICE-DATA.
+  - **(B) diagnosed on a scratch branch, since deleted:** GitHub reports NOASSERTION whenever a root *licen[sc]e* file holds CC BY-SA text (LICENSE-DATA). Renaming it gives Apache-2.0; the canonical-layout LICENSE alone does not.
+- **⚖ USER RULING D193 (2026-12-14): KEEP the LICENSE-DATA filename ("Keep LICENSE-DATA (Recommended)")** and accept that GitHub's API shows "Other". The README gets a dated sentence explaining the detector result and pointing at the pyproject SPDX expression. The gate on #143 follows.
+
 - **W6/R32 (#135):** pushed 84e45abb with its report in the PR body ("Gate pending"). The board never recorded the report; the next step is red-reviewer. It conflicts in `data/` with the coming refresh PR and #136, so the merge order goes to the user.
 
 ## 🧭 2026-12-01: USER GOAL (part 4): "hard audit the whole repository, apply carlini loop. check opportunity for improvements and build the next phase T2 etc."
