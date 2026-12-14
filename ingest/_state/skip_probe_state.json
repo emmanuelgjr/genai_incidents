@@ -1,112 +1,12 @@
 {
   "coverage_ledger": {
-    "coverage_fraction": 0.3566666666666667,
-    "current_population_size": 300,
+    "coverage_fraction": 0.3890909090909091,
+    "current_population_size": 275,
     "observed_of_current_population": 107
   },
-  "cursor": 160,
+  "cursor": 833,
   "last_fetch_failed": [],
   "last_findings": [
-    {
-      "reason": "no_incident_body_shape",
-      "url": "https://oecd.ai/en/incidents/4"
-    },
-    {
-      "reason": "no_incident_body_shape",
-      "url": "https://oecd.ai/en/incidents/7"
-    },
-    {
-      "reason": "no_incident_body_shape",
-      "url": "https://oecd.ai/en/incidents/10"
-    },
-    {
-      "reason": "no_incident_body_shape",
-      "url": "https://oecd.ai/en/incidents/18"
-    },
-    {
-      "reason": "no_incident_body_shape",
-      "url": "https://oecd.ai/en/incidents/24"
-    },
-    {
-      "reason": "no_incident_body_shape",
-      "url": "https://oecd.ai/en/incidents/29"
-    },
-    {
-      "reason": "no_incident_body_shape",
-      "url": "https://oecd.ai/en/incidents/33"
-    },
-    {
-      "reason": "no_incident_body_shape",
-      "url": "https://oecd.ai/en/incidents/38"
-    },
-    {
-      "reason": "no_incident_body_shape",
-      "url": "https://oecd.ai/en/incidents/45"
-    },
-    {
-      "reason": "no_incident_body_shape",
-      "url": "https://oecd.ai/en/incidents/50"
-    },
-    {
-      "reason": "no_incident_body_shape",
-      "url": "https://oecd.ai/en/incidents/65"
-    },
-    {
-      "reason": "no_incident_body_shape",
-      "url": "https://oecd.ai/en/incidents/70"
-    },
-    {
-      "reason": "no_incident_body_shape",
-      "url": "https://oecd.ai/en/incidents/74"
-    },
-    {
-      "reason": "no_incident_body_shape",
-      "url": "https://oecd.ai/en/incidents/77"
-    },
-    {
-      "reason": "no_incident_body_shape",
-      "url": "https://oecd.ai/en/incidents/81"
-    },
-    {
-      "reason": "no_incident_body_shape",
-      "url": "https://oecd.ai/en/incidents/83"
-    },
-    {
-      "reason": "no_incident_body_shape",
-      "url": "https://oecd.ai/en/incidents/87"
-    },
-    {
-      "reason": "no_incident_body_shape",
-      "url": "https://oecd.ai/en/incidents/94"
-    },
-    {
-      "reason": "no_incident_body_shape",
-      "url": "https://oecd.ai/en/incidents/96"
-    },
-    {
-      "reason": "no_incident_body_shape",
-      "url": "https://oecd.ai/en/incidents/100"
-    },
-    {
-      "reason": "no_incident_body_shape",
-      "url": "https://oecd.ai/en/incidents/103"
-    },
-    {
-      "reason": "no_incident_body_shape",
-      "url": "https://oecd.ai/en/incidents/106"
-    },
-    {
-      "reason": "no_incident_body_shape",
-      "url": "https://oecd.ai/en/incidents/109"
-    },
-    {
-      "reason": "no_incident_body_shape",
-      "url": "https://oecd.ai/en/incidents/122"
-    },
-    {
-      "reason": "no_incident_body_shape",
-      "url": "https://oecd.ai/en/incidents/160"
-    },
     {
       "reason": "no_incident_body_shape",
       "url": "https://oecd.ai/en/incidents/171"
@@ -206,37 +106,112 @@
     {
       "reason": "no_incident_body_shape",
       "url": "https://oecd.ai/en/incidents/833"
+    },
+    {
+      "reason": "no_incident_body_shape",
+      "url": "https://oecd.ai/en/incidents/4"
+    },
+    {
+      "reason": "no_incident_body_shape",
+      "url": "https://oecd.ai/en/incidents/7"
+    },
+    {
+      "reason": "no_incident_body_shape",
+      "url": "https://oecd.ai/en/incidents/10"
+    },
+    {
+      "reason": "no_incident_body_shape",
+      "url": "https://oecd.ai/en/incidents/18"
+    },
+    {
+      "reason": "no_incident_body_shape",
+      "url": "https://oecd.ai/en/incidents/24"
+    },
+    {
+      "reason": "no_incident_body_shape",
+      "url": "https://oecd.ai/en/incidents/29"
+    },
+    {
+      "reason": "no_incident_body_shape",
+      "url": "https://oecd.ai/en/incidents/33"
+    },
+    {
+      "reason": "no_incident_body_shape",
+      "url": "https://oecd.ai/en/incidents/38"
+    },
+    {
+      "reason": "no_incident_body_shape",
+      "url": "https://oecd.ai/en/incidents/45"
+    },
+    {
+      "reason": "no_incident_body_shape",
+      "url": "https://oecd.ai/en/incidents/50"
+    },
+    {
+      "reason": "no_incident_body_shape",
+      "url": "https://oecd.ai/en/incidents/65"
+    },
+    {
+      "reason": "no_incident_body_shape",
+      "url": "https://oecd.ai/en/incidents/70"
+    },
+    {
+      "reason": "no_incident_body_shape",
+      "url": "https://oecd.ai/en/incidents/74"
+    },
+    {
+      "reason": "no_incident_body_shape",
+      "url": "https://oecd.ai/en/incidents/77"
+    },
+    {
+      "reason": "no_incident_body_shape",
+      "url": "https://oecd.ai/en/incidents/81"
+    },
+    {
+      "reason": "no_incident_body_shape",
+      "url": "https://oecd.ai/en/incidents/83"
+    },
+    {
+      "reason": "no_incident_body_shape",
+      "url": "https://oecd.ai/en/incidents/87"
+    },
+    {
+      "reason": "no_incident_body_shape",
+      "url": "https://oecd.ai/en/incidents/94"
+    },
+    {
+      "reason": "no_incident_body_shape",
+      "url": "https://oecd.ai/en/incidents/96"
+    },
+    {
+      "reason": "no_incident_body_shape",
+      "url": "https://oecd.ai/en/incidents/100"
+    },
+    {
+      "reason": "no_incident_body_shape",
+      "url": "https://oecd.ai/en/incidents/103"
+    },
+    {
+      "reason": "no_incident_body_shape",
+      "url": "https://oecd.ai/en/incidents/106"
+    },
+    {
+      "reason": "no_incident_body_shape",
+      "url": "https://oecd.ai/en/incidents/109"
+    },
+    {
+      "reason": "no_incident_body_shape",
+      "url": "https://oecd.ai/en/incidents/122"
+    },
+    {
+      "reason": "no_incident_body_shape",
+      "url": "https://oecd.ai/en/incidents/160"
     }
   ],
   "last_observed_count": 50,
-  "last_run_id": "49148641592",
-  "last_run_utc": "2026-12-13T19:33:08.335497+00:00",
+  "last_run_id": "49337521474",
+  "last_run_utc": "2026-12-14T17:29:14.923976+00:00",
   "last_sample": [
-    "https://oecd.ai/en/incidents/4",
-    "https://oecd.ai/en/incidents/7",
-    "https://oecd.ai/en/incidents/10",
-    "https://oecd.ai/en/incidents/18",
-    "https://oecd.ai/en/incidents/24",
-    "https://oecd.ai/en/incidents/29",
-    "https://oecd.ai/en/incidents/33",
-    "https://oecd.ai/en/incidents/38",
-    "https://oecd.ai/en/incidents/45",
-    "https://oecd.ai/en/incidents/50",
-    "https://oecd.ai/en/incidents/65",
-    "https://oecd.ai/en/incidents/70",
-    "https://oecd.ai/en/incidents/74",
-    "https://oecd.ai/en/incidents/77",
-    "https://oecd.ai/en/incidents/81",
-    "https://oecd.ai/en/incidents/83",
-    "https://oecd.ai/en/incidents/87",
-    "https://oecd.ai/en/incidents/94",
-    "https://oecd.ai/en/incidents/96",
-    "https://oecd.ai/en/incidents/100",
-    "https://oecd.ai/en/incidents/103",
-    "https://oecd.ai/en/incidents/106",
-    "https://oecd.ai/en/incidents/109",
-    "https://oecd.ai/en/incidents/122",
-    "https://oecd.ai/en/incidents/160",
     "https://oecd.ai/en/incidents/171",
     "https://oecd.ai/en/incidents/172",
     "https://oecd.ai/en/incidents/190",
@@ -261,7 +236,32 @@
     "https://oecd.ai/en/incidents/598",
     "https://oecd.ai/en/incidents/619",
     "https://oecd.ai/en/incidents/822",
-    "https://oecd.ai/en/incidents/833"
+    "https://oecd.ai/en/incidents/833",
+    "https://oecd.ai/en/incidents/4",
+    "https://oecd.ai/en/incidents/7",
+    "https://oecd.ai/en/incidents/10",
+    "https://oecd.ai/en/incidents/18",
+    "https://oecd.ai/en/incidents/24",
+    "https://oecd.ai/en/incidents/29",
+    "https://oecd.ai/en/incidents/33",
+    "https://oecd.ai/en/incidents/38",
+    "https://oecd.ai/en/incidents/45",
+    "https://oecd.ai/en/incidents/50",
+    "https://oecd.ai/en/incidents/65",
+    "https://oecd.ai/en/incidents/70",
+    "https://oecd.ai/en/incidents/74",
+    "https://oecd.ai/en/incidents/77",
+    "https://oecd.ai/en/incidents/81",
+    "https://oecd.ai/en/incidents/83",
+    "https://oecd.ai/en/incidents/87",
+    "https://oecd.ai/en/incidents/94",
+    "https://oecd.ai/en/incidents/96",
+    "https://oecd.ai/en/incidents/100",
+    "https://oecd.ai/en/incidents/103",
+    "https://oecd.ai/en/incidents/106",
+    "https://oecd.ai/en/incidents/109",
+    "https://oecd.ai/en/incidents/122",
+    "https://oecd.ai/en/incidents/160"
   ],
   "last_soft_anomalies": [],
   "last_violations": [],
@@ -524,7 +524,7 @@
     63779,
     63782
   ],
-  "population_size_last_run": 300,
-  "total_observed_lifetime": 500,
-  "total_sampled_lifetime": 500
+  "population_size_last_run": 275,
+  "total_observed_lifetime": 550,
+  "total_sampled_lifetime": 550
 }
