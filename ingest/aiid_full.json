@@ -438,7 +438,7 @@
     ],
     "tags": [
       "aiid",
-      "mit-risk-domain:5-human-computer-interaction"
+      "mit-risk-domain:7-ai-system-safety-failures-and-limitations"
     ]
   },
   {
@@ -832,7 +832,7 @@
     ],
     "tags": [
       "aiid",
-      "mit-risk-domain:2-privacy-security"
+      "mit-risk-domain:7-ai-system-safety-failures-and-limitations"
     ]
   },
   {
@@ -910,7 +910,7 @@
     ],
     "tags": [
       "aiid",
-      "mit-risk-domain:7-ai-system-safety-failures-and-limitations"
+      "mit-risk-domain:5-human-computer-interaction"
     ]
   },
   {
@@ -1074,7 +1074,7 @@
     ],
     "tags": [
       "aiid",
-      "mit-risk-domain:7-ai-system-safety-failures-and-limitations"
+      "mit-risk-domain:1-discrimination-and-toxicity"
     ]
   },
   {
@@ -1100,7 +1100,7 @@
     ],
     "tags": [
       "aiid",
-      "mit-risk-domain:6-socioeconomic-environmental-harms"
+      "mit-risk-domain:7-ai-system-safety-failures-and-limitations"
     ]
   },
   {
@@ -1728,7 +1728,7 @@
     ],
     "tags": [
       "aiid",
-      "mit-risk-domain:3-misinformation"
+      "mit-risk-domain:7-ai-system-safety-failures-and-limitations"
     ]
   },
   {
@@ -1996,7 +1996,7 @@
     ],
     "tags": [
       "aiid",
-      "mit-risk-domain:2-privacy-security"
+      "mit-risk-domain:1-discrimination-and-toxicity"
     ]
   },
   {
@@ -2022,7 +2022,7 @@
     ],
     "tags": [
       "aiid",
-      "mit-risk-domain:7-ai-system-safety-failures-and-limitations"
+      "mit-risk-domain:5-human-computer-interaction"
     ]
   },
   {
@@ -2156,7 +2156,7 @@
     ],
     "tags": [
       "aiid",
-      "mit-risk-domain:3-misinformation"
+      "mit-risk-domain:7-ai-system-safety-failures-and-limitations"
     ]
   },
   {
@@ -2212,7 +2212,7 @@
     ],
     "tags": [
       "aiid",
-      "mit-risk-domain:3-misinformation"
+      "mit-risk-domain:7-ai-system-safety-failures-and-limitations"
     ]
   },
   {
@@ -2528,7 +2528,7 @@
     ],
     "tags": [
       "aiid",
-      "mit-risk-domain:5-human-computer-interaction"
+      "mit-risk-domain:1-discrimination-and-toxicity"
     ]
   },
   {
@@ -2742,7 +2742,7 @@
     ],
     "tags": [
       "aiid",
-      "mit-risk-domain:1-discrimination-and-toxicity"
+      "mit-risk-domain:2-privacy-security"
     ]
   },
   {
@@ -2852,7 +2852,7 @@
     ],
     "tags": [
       "aiid",
-      "mit-risk-domain:7-ai-system-safety-failures-and-limitations"
+      "mit-risk-domain:5-human-computer-interaction"
     ]
   },
   {
@@ -2878,7 +2878,7 @@
     ],
     "tags": [
       "aiid",
-      "mit-risk-domain:6-socioeconomic-environmental-harms"
+      "mit-risk-domain:5-human-computer-interaction"
     ]
   },
   {
@@ -3086,7 +3086,7 @@
     ],
     "tags": [
       "aiid",
-      "mit-risk-domain:2-privacy-security"
+      "mit-risk-domain:6-socioeconomic-environmental-harms"
     ]
   },
   {
@@ -3112,7 +3112,7 @@
     ],
     "tags": [
       "aiid",
-      "mit-risk-domain:3-misinformation"
+      "mit-risk-domain:4-malicious-actors-misuse"
     ]
   },
   {
@@ -3242,7 +3242,7 @@
     ],
     "tags": [
       "aiid",
-      "mit-risk-domain:7-ai-system-safety-failures-and-limitations"
+      "mit-risk-domain:6-socioeconomic-environmental-harms"
     ]
   },
   {
@@ -3350,7 +3350,7 @@
     ],
     "tags": [
       "aiid",
-      "mit-risk-domain:7-ai-system-safety-failures-and-limitations"
+      "mit-risk-domain:1-discrimination-and-toxicity"
     ]
   },
   {
@@ -3376,7 +3376,7 @@
     ],
     "tags": [
       "aiid",
-      "mit-risk-domain:1-discrimination-and-toxicity"
+      "mit-risk-domain:7-ai-system-safety-failures-and-limitations"
     ]
   },
   {
@@ -3640,7 +3640,7 @@
     ],
     "tags": [
       "aiid",
-      "mit-risk-domain:5-human-computer-interaction"
+      "mit-risk-domain:7-ai-system-safety-failures-and-limitations"
     ]
   },
   {
@@ -3692,7 +3692,7 @@
     ],
     "tags": [
       "aiid",
-      "mit-risk-domain:7-ai-system-safety-failures-and-limitations"
+      "mit-risk-domain:1-discrimination-and-toxicity"
     ]
   },
   {
@@ -3832,7 +3832,7 @@
     ],
     "tags": [
       "aiid",
-      "mit-risk-domain:4-malicious-actors-misuse"
+      "mit-risk-domain:1-discrimination-and-toxicity"
     ]
   },
   {
@@ -4044,7 +4044,7 @@
     ],
     "tags": [
       "aiid",
-      "mit-risk-domain:5-human-computer-interaction"
+      "mit-risk-domain:7-ai-system-safety-failures-and-limitations"
     ]
   },
   {
@@ -4070,7 +4070,7 @@
     ],
     "tags": [
       "aiid",
-      "mit-risk-domain:5-human-computer-interaction"
+      "mit-risk-domain:6-socioeconomic-environmental-harms"
     ]
   },
   {
@@ -4080,9 +4080,9 @@
     "date": "2021-02-01",
     "year": 2021,
     "category": "real-world",
-    "description": "AI Incident Database (AIID) entry #158: Remote Proctoring Facial-Detection Software Reportedly Failed to Detect Black Student During Lab Quiz. Alleged deployer/developer: Unknown Remote Proctoring Software Developers, Unnamed Ohio College. See the linked AIID entry for full narrative, sourcing, and classification.",
+    "description": "AI Incident Database (AIID) entry #158: Remote Proctoring Facial-Detection Software Reportedly Failed to Detect Black Student During Lab Quiz. Alleged deployer/developer: Remote Proctoring Software Developers, Unnamed Ohio College. See the linked AIID entry for full narrative, sourcing, and classification.",
     "attack_vector": "other",
-    "affected": "Unknown Remote Proctoring Software Developers, Unnamed Ohio College",
+    "affected": "Remote Proctoring Software Developers, Unnamed Ohio College",
     "severity": "Medium",
     "owasp_llm": [],
     "owasp_asi": [],
@@ -4126,7 +4126,7 @@
     ],
     "tags": [
       "aiid",
-      "mit-risk-domain:7-ai-system-safety-failures-and-limitations"
+      "mit-risk-domain:2-privacy-security"
     ]
   },
   {
@@ -4260,7 +4260,7 @@
     ],
     "tags": [
       "aiid",
-      "mit-risk-domain:1-discrimination-and-toxicity"
+      "mit-risk-domain:3-misinformation"
     ]
   },
   {
@@ -4392,7 +4392,7 @@
     ],
     "tags": [
       "aiid",
-      "mit-risk-domain:1-discrimination-and-toxicity"
+      "mit-risk-domain:4-malicious-actors-misuse"
     ]
   },
   {
@@ -4682,7 +4682,7 @@
     ],
     "tags": [
       "aiid",
-      "mit-risk-domain:1-discrimination-and-toxicity"
+      "mit-risk-domain:5-human-computer-interaction"
     ]
   },
   {
@@ -4844,7 +4844,7 @@
     ],
     "tags": [
       "aiid",
-      "mit-risk-domain:7-ai-system-safety-failures-and-limitations"
+      "mit-risk-domain:1-discrimination-and-toxicity"
     ]
   },
   {
@@ -4954,7 +4954,7 @@
     ],
     "tags": [
       "aiid",
-      "mit-risk-domain:2-privacy-security"
+      "mit-risk-domain:4-malicious-actors-misuse"
     ]
   },
   {
@@ -5006,7 +5006,7 @@
     ],
     "tags": [
       "aiid",
-      "mit-risk-domain:1-discrimination-and-toxicity"
+      "mit-risk-domain:7-ai-system-safety-failures-and-limitations"
     ]
   },
   {
@@ -5090,7 +5090,7 @@
     ],
     "tags": [
       "aiid",
-      "mit-risk-domain:7-ai-system-safety-failures-and-limitations"
+      "mit-risk-domain:1-discrimination-and-toxicity"
     ]
   },
   {
@@ -5146,7 +5146,7 @@
     ],
     "tags": [
       "aiid",
-      "mit-risk-domain:3-misinformation"
+      "mit-risk-domain:7-ai-system-safety-failures-and-limitations"
     ]
   },
   {
@@ -5302,7 +5302,7 @@
     ],
     "tags": [
       "aiid",
-      "mit-risk-domain:3-misinformation"
+      "mit-risk-domain:4-malicious-actors-misuse"
     ]
   },
   {
@@ -5328,7 +5328,7 @@
     ],
     "tags": [
       "aiid",
-      "mit-risk-domain:7-ai-system-safety-failures-and-limitations"
+      "mit-risk-domain:6-socioeconomic-environmental-harms"
     ]
   },
   {
@@ -5436,7 +5436,7 @@
     ],
     "tags": [
       "aiid",
-      "mit-risk-domain:5-human-computer-interaction"
+      "mit-risk-domain:1-discrimination-and-toxicity"
     ]
   },
   {
@@ -5890,7 +5890,7 @@
     ],
     "tags": [
       "aiid",
-      "mit-risk-domain:4-malicious-actors-misuse"
+      "mit-risk-domain:7-ai-system-safety-failures-and-limitations"
     ]
   },
   {
@@ -6080,7 +6080,7 @@
     ],
     "tags": [
       "aiid",
-      "mit-risk-domain:7-ai-system-safety-failures-and-limitations"
+      "mit-risk-domain:5-human-computer-interaction"
     ]
   },
   {
@@ -6310,7 +6310,7 @@
     ],
     "tags": [
       "aiid",
-      "mit-risk-domain:2-privacy-security"
+      "mit-risk-domain:6-socioeconomic-environmental-harms"
     ]
   },
   {
@@ -6492,7 +6492,7 @@
     ],
     "tags": [
       "aiid",
-      "mit-risk-domain:7-ai-system-safety-failures-and-limitations"
+      "mit-risk-domain:5-human-computer-interaction"
     ]
   },
   {
@@ -6888,7 +6888,7 @@
     ],
     "tags": [
       "aiid",
-      "mit-risk-domain:4-malicious-actors-misuse"
+      "mit-risk-domain:1-discrimination-and-toxicity"
     ]
   },
   {
@@ -6916,7 +6916,7 @@
     ],
     "tags": [
       "aiid",
-      "mit-risk-domain:5-human-computer-interaction"
+      "mit-risk-domain:4-malicious-actors-misuse"
     ]
   },
   {
@@ -6968,7 +6968,7 @@
     ],
     "tags": [
       "aiid",
-      "mit-risk-domain:1-discrimination-and-toxicity"
+      "mit-risk-domain:5-human-computer-interaction"
     ]
   },
   {
@@ -6994,7 +6994,7 @@
     ],
     "tags": [
       "aiid",
-      "mit-risk-domain:2-privacy-security"
+      "mit-risk-domain:4-malicious-actors-misuse"
     ]
   },
   {
@@ -7046,7 +7046,7 @@
     ],
     "tags": [
       "aiid",
-      "mit-risk-domain:6-socioeconomic-environmental-harms"
+      "mit-risk-domain:7-ai-system-safety-failures-and-limitations"
     ]
   },
   {
@@ -7180,7 +7180,7 @@
     ],
     "tags": [
       "aiid",
-      "mit-risk-domain:1-discrimination-and-toxicity"
+      "mit-risk-domain:7-ai-system-safety-failures-and-limitations"
     ]
   },
   {
@@ -7234,7 +7234,7 @@
     ],
     "tags": [
       "aiid",
-      "mit-risk-domain:4-malicious-actors-misuse"
+      "mit-risk-domain:6-socioeconomic-environmental-harms"
     ]
   },
   {
@@ -7604,7 +7604,7 @@
     ],
     "tags": [
       "aiid",
-      "mit-risk-domain:3-misinformation"
+      "mit-risk-domain:5-human-computer-interaction"
     ]
   },
   {
@@ -8016,7 +8016,7 @@
     ],
     "tags": [
       "aiid",
-      "mit-risk-domain:7-ai-system-safety-failures-and-limitations"
+      "mit-risk-domain:5-human-computer-interaction"
     ]
   },
   {
@@ -8044,7 +8044,7 @@
     ],
     "tags": [
       "aiid",
-      "mit-risk-domain:7-ai-system-safety-failures-and-limitations"
+      "mit-risk-domain:1-discrimination-and-toxicity"
     ]
   },
   {
@@ -8264,7 +8264,7 @@
     ],
     "tags": [
       "aiid",
-      "mit-risk-domain:4-malicious-actors-misuse"
+      "mit-risk-domain:2-privacy-security"
     ]
   },
   {
@@ -8344,7 +8344,7 @@
     ],
     "tags": [
       "aiid",
-      "mit-risk-domain:4-malicious-actors-misuse"
+      "mit-risk-domain:1-discrimination-and-toxicity"
     ]
   },
   {
@@ -8404,7 +8404,7 @@
     ],
     "tags": [
       "aiid",
-      "mit-risk-domain:7-ai-system-safety-failures-and-limitations"
+      "mit-risk-domain:5-human-computer-interaction"
     ]
   },
   {
@@ -8654,7 +8654,7 @@
     ],
     "tags": [
       "aiid",
-      "mit-risk-domain:4-malicious-actors-misuse"
+      "mit-risk-domain:7-ai-system-safety-failures-and-limitations"
     ]
   },
   {
@@ -8680,7 +8680,7 @@
     ],
     "tags": [
       "aiid",
-      "mit-risk-domain:3-misinformation"
+      "mit-risk-domain:7-ai-system-safety-failures-and-limitations"
     ]
   },
   {
@@ -8706,7 +8706,7 @@
     ],
     "tags": [
       "aiid",
-      "mit-risk-domain:1-discrimination-and-toxicity"
+      "mit-risk-domain:7-ai-system-safety-failures-and-limitations"
     ]
   },
   {
@@ -9244,7 +9244,7 @@
     ],
     "tags": [
       "aiid",
-      "mit-risk-domain:7-ai-system-safety-failures-and-limitations"
+      "mit-risk-domain:5-human-computer-interaction"
     ]
   },
   {
@@ -9270,7 +9270,7 @@
     ],
     "tags": [
       "aiid",
-      "mit-risk-domain:2-privacy-security"
+      "mit-risk-domain:5-human-computer-interaction"
     ]
   },
   {
@@ -9298,7 +9298,7 @@
     ],
     "tags": [
       "aiid",
-      "mit-risk-domain:7-ai-system-safety-failures-and-limitations"
+      "mit-risk-domain:5-human-computer-interaction"
     ]
   },
   {
@@ -9748,7 +9748,7 @@
     ],
     "tags": [
       "aiid",
-      "mit-risk-domain:7-ai-system-safety-failures-and-limitations"
+      "mit-risk-domain:5-human-computer-interaction"
     ]
   },
   {
@@ -9802,7 +9802,7 @@
     ],
     "tags": [
       "aiid",
-      "mit-risk-domain:7-ai-system-safety-failures-and-limitations"
+      "mit-risk-domain:1-discrimination-and-toxicity"
     ]
   },
   {
@@ -10088,7 +10088,7 @@
     ],
     "tags": [
       "aiid",
-      "mit-risk-domain:1-discrimination-and-toxicity"
+      "mit-risk-domain:6-socioeconomic-environmental-harms"
     ]
   },
   {
@@ -10254,7 +10254,7 @@
     ],
     "tags": [
       "aiid",
-      "mit-risk-domain:7-ai-system-safety-failures-and-limitations"
+      "mit-risk-domain:1-discrimination-and-toxicity"
     ]
   },
   {
@@ -10280,7 +10280,7 @@
     ],
     "tags": [
       "aiid",
-      "mit-risk-domain:7-ai-system-safety-failures-and-limitations"
+      "mit-risk-domain:1-discrimination-and-toxicity"
     ]
   },
   {
@@ -10332,7 +10332,7 @@
     ],
     "tags": [
       "aiid",
-      "mit-risk-domain:2-privacy-security"
+      "mit-risk-domain:6-socioeconomic-environmental-harms"
     ]
   },
   {
@@ -10548,7 +10548,7 @@
     ],
     "tags": [
       "aiid",
-      "mit-risk-domain:6-socioeconomic-environmental-harms"
+      "mit-risk-domain:7-ai-system-safety-failures-and-limitations"
     ]
   },
   {
@@ -10574,7 +10574,7 @@
     ],
     "tags": [
       "aiid",
-      "mit-risk-domain:7-ai-system-safety-failures-and-limitations"
+      "mit-risk-domain:1-discrimination-and-toxicity"
     ]
   },
   {
@@ -10866,7 +10866,7 @@
     ],
     "tags": [
       "aiid",
-      "mit-risk-domain:3-misinformation"
+      "mit-risk-domain:7-ai-system-safety-failures-and-limitations"
     ]
   },
   {
@@ -11034,7 +11034,7 @@
     ],
     "tags": [
       "aiid",
-      "mit-risk-domain:2-privacy-security"
+      "mit-risk-domain:6-socioeconomic-environmental-harms"
     ]
   },
   {
@@ -11222,7 +11222,7 @@
     ],
     "tags": [
       "aiid",
-      "mit-risk-domain:2-privacy-security"
+      "mit-risk-domain:7-ai-system-safety-failures-and-limitations"
     ]
   },
   {
@@ -11276,7 +11276,7 @@
     ],
     "tags": [
       "aiid",
-      "mit-risk-domain:2-privacy-security"
+      "mit-risk-domain:1-discrimination-and-toxicity"
     ]
   },
   {
@@ -11304,7 +11304,7 @@
     ],
     "tags": [
       "aiid",
-      "mit-risk-domain:4-malicious-actors-misuse"
+      "mit-risk-domain:2-privacy-security"
     ]
   },
   {
@@ -11711,7 +11711,7 @@
     ],
     "tags": [
       "aiid",
-      "mit-risk-domain:3-misinformation"
+      "mit-risk-domain:7-ai-system-safety-failures-and-limitations"
     ]
   },
   {
@@ -11815,7 +11815,7 @@
     ],
     "tags": [
       "aiid",
-      "mit-risk-domain:2-privacy-security"
+      "mit-risk-domain:6-socioeconomic-environmental-harms"
     ]
   },
   {
@@ -12261,7 +12261,7 @@
     ],
     "tags": [
       "aiid",
-      "mit-risk-domain:3-misinformation"
+      "mit-risk-domain:7-ai-system-safety-failures-and-limitations"
     ]
   },
   {
@@ -12485,7 +12485,7 @@
     ],
     "tags": [
       "aiid",
-      "mit-risk-domain:4-malicious-actors-misuse"
+      "mit-risk-domain:1-discrimination-and-toxicity"
     ]
   },
   {
@@ -12515,7 +12515,7 @@
     ],
     "tags": [
       "aiid",
-      "mit-risk-domain:5-human-computer-interaction"
+      "mit-risk-domain:7-ai-system-safety-failures-and-limitations"
     ]
   },
   {
@@ -12691,7 +12691,7 @@
     ],
     "tags": [
       "aiid",
-      "mit-risk-domain:1-discrimination-and-toxicity"
+      "mit-risk-domain:7-ai-system-safety-failures-and-limitations"
     ]
   },
   {
@@ -12921,7 +12921,7 @@
     ],
     "tags": [
       "aiid",
-      "mit-risk-domain:1-discrimination-and-toxicity"
+      "mit-risk-domain:2-privacy-security"
     ]
   },
   {
@@ -13013,7 +13013,7 @@
     ],
     "tags": [
       "aiid",
-      "mit-risk-domain:4-malicious-actors-misuse"
+      "mit-risk-domain:1-discrimination-and-toxicity"
     ]
   },
   {
@@ -13129,7 +13129,7 @@
     ],
     "tags": [
       "aiid",
-      "mit-risk-domain:4-malicious-actors-misuse"
+      "mit-risk-domain:7-ai-system-safety-failures-and-limitations"
     ]
   },
   {
@@ -13497,7 +13497,7 @@
     ],
     "tags": [
       "aiid",
-      "mit-risk-domain:7-ai-system-safety-failures-and-limitations"
+      "mit-risk-domain:1-discrimination-and-toxicity"
     ]
   },
   {
@@ -13671,7 +13671,7 @@
     ],
     "tags": [
       "aiid",
-      "mit-risk-domain:7-ai-system-safety-failures-and-limitations"
+      "mit-risk-domain:5-human-computer-interaction"
     ]
   },
   {
@@ -13885,7 +13885,7 @@
     ],
     "tags": [
       "aiid",
-      "mit-risk-domain:4-malicious-actors-misuse"
+      "mit-risk-domain:6-socioeconomic-environmental-harms"
     ]
   },
   {
@@ -13911,7 +13911,7 @@
     ],
     "tags": [
       "aiid",
-      "mit-risk-domain:1-discrimination-and-toxicity"
+      "mit-risk-domain:6-socioeconomic-environmental-harms"
     ]
   },
   {
@@ -14047,7 +14047,7 @@
     ],
     "tags": [
       "aiid",
-      "mit-risk-domain:7-ai-system-safety-failures-and-limitations"
+      "mit-risk-domain:1-discrimination-and-toxicity"
     ]
   },
   {
@@ -14151,7 +14151,7 @@
     ],
     "tags": [
       "aiid",
-      "mit-risk-domain:7-ai-system-safety-failures-and-limitations"
+      "mit-risk-domain:5-human-computer-interaction"
     ]
   },
   {
@@ -14208,7 +14208,7 @@
     ],
     "tags": [
       "aiid",
-      "mit-risk-domain:7-ai-system-safety-failures-and-limitations"
+      "mit-risk-domain:5-human-computer-interaction"
     ]
   },
   {
@@ -14322,7 +14322,7 @@
     ],
     "tags": [
       "aiid",
-      "mit-risk-domain:3-misinformation"
+      "mit-risk-domain:4-malicious-actors-misuse"
     ]
   },
   {
@@ -14488,7 +14488,7 @@
     ],
     "tags": [
       "aiid",
-      "mit-risk-domain:6-socioeconomic-environmental-harms"
+      "mit-risk-domain:7-ai-system-safety-failures-and-limitations"
     ]
   },
   {
@@ -14570,7 +14570,7 @@
     ],
     "tags": [
       "aiid",
-      "mit-risk-domain:2-privacy-security"
+      "mit-risk-domain:7-ai-system-safety-failures-and-limitations"
     ]
   },
   {
@@ -14648,7 +14648,7 @@
     ],
     "tags": [
       "aiid",
-      "mit-risk-domain:2-privacy-security"
+      "mit-risk-domain:6-socioeconomic-environmental-harms"
     ]
   },
   {
@@ -14756,7 +14756,7 @@
     ],
     "tags": [
       "aiid",
-      "mit-risk-domain:4-malicious-actors-misuse"
+      "mit-risk-domain:2-privacy-security"
     ]
   },
   {
@@ -15204,7 +15204,7 @@
     ],
     "tags": [
       "aiid",
-      "mit-risk-domain:4-malicious-actors-misuse"
+      "mit-risk-domain:6-socioeconomic-environmental-harms"
     ]
   },
   {
@@ -15608,7 +15608,7 @@
     ],
     "tags": [
       "aiid",
-      "mit-risk-domain:4-malicious-actors-misuse"
+      "mit-risk-domain:6-socioeconomic-environmental-harms"
     ]
   },
   {
@@ -15634,7 +15634,7 @@
     ],
     "tags": [
       "aiid",
-      "mit-risk-domain:7-ai-system-safety-failures-and-limitations"
+      "mit-risk-domain:5-human-computer-interaction"
     ]
   },
   {
@@ -15714,7 +15714,7 @@
     ],
     "tags": [
       "aiid",
-      "mit-risk-domain:3-misinformation"
+      "mit-risk-domain:7-ai-system-safety-failures-and-limitations"
     ]
   },
   {
@@ -15878,7 +15878,7 @@
     ],
     "tags": [
       "aiid",
-      "mit-risk-domain:4-malicious-actors-misuse"
+      "mit-risk-domain:1-discrimination-and-toxicity"
     ]
   },
   {
@@ -15904,7 +15904,7 @@
     ],
     "tags": [
       "aiid",
-      "mit-risk-domain:3-misinformation"
+      "mit-risk-domain:4-malicious-actors-misuse"
     ]
   },
   {
@@ -15992,7 +15992,7 @@
     ],
     "tags": [
       "aiid",
-      "mit-risk-domain:4-malicious-actors-misuse"
+      "mit-risk-domain:1-discrimination-and-toxicity"
     ]
   },
   {
@@ -16018,7 +16018,7 @@
     ],
     "tags": [
       "aiid",
-      "mit-risk-domain:4-malicious-actors-misuse"
+      "mit-risk-domain:1-discrimination-and-toxicity"
     ]
   },
   {
@@ -16224,7 +16224,7 @@
     ],
     "tags": [
       "aiid",
-      "mit-risk-domain:3-misinformation"
+      "mit-risk-domain:1-discrimination-and-toxicity"
     ]
   },
   {
@@ -16336,7 +16336,7 @@
     ],
     "tags": [
       "aiid",
-      "mit-risk-domain:3-misinformation"
+      "mit-risk-domain:4-malicious-actors-misuse"
     ]
   },
   {
@@ -16704,7 +16704,7 @@
     ],
     "tags": [
       "aiid",
-      "mit-risk-domain:4-malicious-actors-misuse"
+      "mit-risk-domain:6-socioeconomic-environmental-harms"
     ]
   },
   {
@@ -16878,7 +16878,7 @@
     ],
     "tags": [
       "aiid",
-      "mit-risk-domain:3-misinformation"
+      "mit-risk-domain:4-malicious-actors-misuse"
     ]
   },
   {
@@ -17153,7 +17153,7 @@
     ],
     "tags": [
       "aiid",
-      "mit-risk-domain:3-misinformation"
+      "mit-risk-domain:1-discrimination-and-toxicity"
     ]
   },
   {
@@ -17179,7 +17179,7 @@
     ],
     "tags": [
       "aiid",
-      "mit-risk-domain:5-human-computer-interaction"
+      "mit-risk-domain:7-ai-system-safety-failures-and-limitations"
     ]
   },
   {
@@ -17543,7 +17543,7 @@
     ],
     "tags": [
       "aiid",
-      "mit-risk-domain:3-misinformation"
+      "mit-risk-domain:4-malicious-actors-misuse"
     ]
   },
   {
@@ -17571,7 +17571,7 @@
     ],
     "tags": [
       "aiid",
-      "mit-risk-domain:2-privacy-security"
+      "mit-risk-domain:7-ai-system-safety-failures-and-limitations"
     ]
   },
   {
@@ -17911,7 +17911,7 @@
     ],
     "tags": [
       "aiid",
-      "mit-risk-domain:3-misinformation"
+      "mit-risk-domain:4-malicious-actors-misuse"
     ]
   },
   {
@@ -18237,7 +18237,7 @@
     ],
     "tags": [
       "aiid",
-      "mit-risk-domain:3-misinformation"
+      "mit-risk-domain:4-malicious-actors-misuse"
     ]
   },
   {
@@ -18435,7 +18435,7 @@
     ],
     "tags": [
       "aiid",
-      "mit-risk-domain:2-privacy-security"
+      "mit-risk-domain:6-socioeconomic-environmental-harms"
     ]
   },
   {
@@ -18465,7 +18465,7 @@
     ],
     "tags": [
       "aiid",
-      "mit-risk-domain:4-malicious-actors-misuse"
+      "mit-risk-domain:1-discrimination-and-toxicity"
     ]
   },
   {
@@ -18521,7 +18521,7 @@
     ],
     "tags": [
       "aiid",
-      "mit-risk-domain:1-discrimination-and-toxicity"
+      "mit-risk-domain:7-ai-system-safety-failures-and-limitations"
     ]
   },
   {
@@ -18549,7 +18549,7 @@
     ],
     "tags": [
       "aiid",
-      "mit-risk-domain:1-discrimination-and-toxicity"
+      "mit-risk-domain:7-ai-system-safety-failures-and-limitations"
     ]
   },
   {
@@ -18605,7 +18605,7 @@
     ],
     "tags": [
       "aiid",
-      "mit-risk-domain:3-misinformation"
+      "mit-risk-domain:4-malicious-actors-misuse"
     ]
   },
   {
@@ -18727,7 +18727,7 @@
     ],
     "tags": [
       "aiid",
-      "mit-risk-domain:3-misinformation"
+      "mit-risk-domain:4-malicious-actors-misuse"
     ]
   },
   {
@@ -18873,7 +18873,7 @@
     ],
     "tags": [
       "aiid",
-      "mit-risk-domain:3-misinformation"
+      "mit-risk-domain:4-malicious-actors-misuse"
     ]
   },
   {
@@ -18903,7 +18903,7 @@
     ],
     "tags": [
       "aiid",
-      "mit-risk-domain:3-misinformation"
+      "mit-risk-domain:7-ai-system-safety-failures-and-limitations"
     ]
   },
   {
@@ -19017,7 +19017,7 @@
     ],
     "tags": [
       "aiid",
-      "mit-risk-domain:3-misinformation"
+      "mit-risk-domain:7-ai-system-safety-failures-and-limitations"
     ]
   },
   {
@@ -19099,7 +19099,7 @@
     ],
     "tags": [
       "aiid",
-      "mit-risk-domain:7-ai-system-safety-failures-and-limitations"
+      "mit-risk-domain:5-human-computer-interaction"
     ]
   },
   {
@@ -19161,7 +19161,7 @@
     ],
     "tags": [
       "aiid",
-      "mit-risk-domain:3-misinformation"
+      "mit-risk-domain:4-malicious-actors-misuse"
     ]
   },
   {
@@ -19299,7 +19299,7 @@
     ],
     "tags": [
       "aiid",
-      "mit-risk-domain:2-privacy-security"
+      "mit-risk-domain:6-socioeconomic-environmental-harms"
     ]
   },
   {
@@ -19441,7 +19441,7 @@
     ],
     "tags": [
       "aiid",
-      "mit-risk-domain:5-human-computer-interaction"
+      "mit-risk-domain:1-discrimination-and-toxicity"
     ]
   },
   {
@@ -19577,7 +19577,7 @@
     ],
     "tags": [
       "aiid",
-      "mit-risk-domain:2-privacy-security"
+      "mit-risk-domain:6-socioeconomic-environmental-harms"
     ]
   },
   {
@@ -19639,7 +19639,7 @@
     ],
     "tags": [
       "aiid",
-      "mit-risk-domain:3-misinformation"
+      "mit-risk-domain:4-malicious-actors-misuse"
     ]
   },
   {
@@ -19673,7 +19673,7 @@
     ],
     "tags": [
       "aiid",
-      "mit-risk-domain:3-misinformation"
+      "mit-risk-domain:7-ai-system-safety-failures-and-limitations"
     ]
   },
   {
@@ -19982,7 +19982,7 @@
     ],
     "tags": [
       "aiid",
-      "mit-risk-domain:4-malicious-actors-misuse"
+      "mit-risk-domain:6-socioeconomic-environmental-harms"
     ]
   },
   {
@@ -20064,7 +20064,7 @@
     ],
     "tags": [
       "aiid",
-      "mit-risk-domain:3-misinformation"
+      "mit-risk-domain:7-ai-system-safety-failures-and-limitations"
     ]
   },
   {
@@ -20090,7 +20090,7 @@
     ],
     "tags": [
       "aiid",
-      "mit-risk-domain:4-malicious-actors-misuse"
+      "mit-risk-domain:6-socioeconomic-environmental-harms"
     ]
   },
   {
@@ -20194,7 +20194,7 @@
     ],
     "tags": [
       "aiid",
-      "mit-risk-domain:3-misinformation"
+      "mit-risk-domain:6-socioeconomic-environmental-harms"
     ]
   },
   {
@@ -20450,7 +20450,7 @@
     ],
     "tags": [
       "aiid",
-      "mit-risk-domain:7-ai-system-safety-failures-and-limitations"
+      "mit-risk-domain:1-discrimination-and-toxicity"
     ]
   },
   {
@@ -20908,7 +20908,7 @@
     ],
     "tags": [
       "aiid",
-      "mit-risk-domain:2-privacy-security"
+      "mit-risk-domain:7-ai-system-safety-failures-and-limitations"
     ]
   },
   {
@@ -21052,7 +21052,7 @@
     ],
     "tags": [
       "aiid",
-      "mit-risk-domain:3-misinformation"
+      "mit-risk-domain:7-ai-system-safety-failures-and-limitations"
     ]
   },
   {
@@ -21106,7 +21106,7 @@
     ],
     "tags": [
       "aiid",
-      "mit-risk-domain:4-malicious-actors-misuse"
+      "mit-risk-domain:1-discrimination-and-toxicity"
     ]
   },
   {
@@ -21418,7 +21418,7 @@
     ],
     "tags": [
       "aiid",
-      "mit-risk-domain:3-misinformation"
+      "mit-risk-domain:7-ai-system-safety-failures-and-limitations"
     ]
   },
   {
@@ -21444,7 +21444,7 @@
     ],
     "tags": [
       "aiid",
-      "mit-risk-domain:4-malicious-actors-misuse"
+      "mit-risk-domain:6-socioeconomic-environmental-harms"
     ]
   },
   {
@@ -21716,7 +21716,7 @@
     ],
     "tags": [
       "aiid",
-      "mit-risk-domain:4-malicious-actors-misuse"
+      "mit-risk-domain:1-discrimination-and-toxicity"
     ]
   },
   {
@@ -21898,7 +21898,7 @@
     ],
     "tags": [
       "aiid",
-      "mit-risk-domain:2-privacy-security"
+      "mit-risk-domain:5-human-computer-interaction"
     ]
   },
   {
@@ -21950,7 +21950,7 @@
     ],
     "tags": [
       "aiid",
-      "mit-risk-domain:4-malicious-actors-misuse"
+      "mit-risk-domain:1-discrimination-and-toxicity"
     ]
   },
   {
@@ -22096,7 +22096,7 @@
     ],
     "tags": [
       "aiid",
-      "mit-risk-domain:2-privacy-security"
+      "mit-risk-domain:4-malicious-actors-misuse"
     ]
   },
   {
@@ -22466,7 +22466,7 @@
     ],
     "tags": [
       "aiid",
-      "mit-risk-domain:3-misinformation"
+      "mit-risk-domain:7-ai-system-safety-failures-and-limitations"
     ]
   },
   {
@@ -22498,7 +22498,7 @@
     ],
     "tags": [
       "aiid",
-      "mit-risk-domain:3-misinformation"
+      "mit-risk-domain:4-malicious-actors-misuse"
     ]
   },
   {
@@ -22552,7 +22552,7 @@
     ],
     "tags": [
       "aiid",
-      "mit-risk-domain:7-ai-system-safety-failures-and-limitations"
+      "mit-risk-domain:1-discrimination-and-toxicity"
     ]
   },
   {
@@ -22714,7 +22714,7 @@
     ],
     "tags": [
       "aiid",
-      "mit-risk-domain:4-malicious-actors-misuse"
+      "mit-risk-domain:3-misinformation"
     ]
   },
   {
@@ -22774,7 +22774,7 @@
     ],
     "tags": [
       "aiid",
-      "mit-risk-domain:3-misinformation"
+      "mit-risk-domain:7-ai-system-safety-failures-and-limitations"
     ]
   },
   {
@@ -23080,7 +23080,7 @@
     ],
     "tags": [
       "aiid",
-      "mit-risk-domain:7-ai-system-safety-failures-and-limitations"
+      "mit-risk-domain:1-discrimination-and-toxicity"
     ]
   },
   {
@@ -23222,7 +23222,7 @@
     ],
     "tags": [
       "aiid",
-      "mit-risk-domain:5-human-computer-interaction"
+      "mit-risk-domain:7-ai-system-safety-failures-and-limitations"
     ]
   },
   {
@@ -23368,7 +23368,7 @@
     ],
     "tags": [
       "aiid",
-      "mit-risk-domain:3-misinformation"
+      "mit-risk-domain:1-discrimination-and-toxicity"
     ]
   },
   {
@@ -23478,7 +23478,7 @@
     ],
     "tags": [
       "aiid",
-      "mit-risk-domain:1-discrimination-and-toxicity"
+      "mit-risk-domain:5-human-computer-interaction"
     ]
   },
   {
@@ -24078,7 +24078,7 @@
     ],
     "tags": [
       "aiid",
-      "mit-risk-domain:4-malicious-actors-misuse"
+      "mit-risk-domain:3-misinformation"
     ]
   },
   {
@@ -24389,7 +24389,7 @@
     ],
     "tags": [
       "aiid",
-      "mit-risk-domain:4-malicious-actors-misuse"
+      "mit-risk-domain:6-socioeconomic-environmental-harms"
     ]
   },
   {
@@ -24449,7 +24449,7 @@
     ],
     "tags": [
       "aiid",
-      "mit-risk-domain:7-ai-system-safety-failures-and-limitations"
+      "mit-risk-domain:1-discrimination-and-toxicity"
     ]
   },
   {
@@ -25621,7 +25621,7 @@
     ],
     "tags": [
       "aiid",
-      "mit-risk-domain:3-misinformation"
+      "mit-risk-domain:7-ai-system-safety-failures-and-limitations"
     ]
   },
   {
@@ -25927,7 +25927,7 @@
     ],
     "tags": [
       "aiid",
-      "mit-risk-domain:3-misinformation"
+      "mit-risk-domain:4-malicious-actors-misuse"
     ]
   },
   {
@@ -26255,7 +26255,7 @@
     ],
     "tags": [
       "aiid",
-      "mit-risk-domain:4-malicious-actors-misuse"
+      "mit-risk-domain:2-privacy-security"
     ]
   },
   {
@@ -26344,7 +26344,7 @@
     ],
     "tags": [
       "aiid",
-      "mit-risk-domain:4-malicious-actors-misuse"
+      "mit-risk-domain:1-discrimination-and-toxicity"
     ]
   },
   {
@@ -26406,7 +26406,7 @@
     ],
     "tags": [
       "aiid",
-      "mit-risk-domain:3-misinformation"
+      "mit-risk-domain:7-ai-system-safety-failures-and-limitations"
     ]
   },
   {
@@ -26498,7 +26498,7 @@
     ],
     "tags": [
       "aiid",
-      "mit-risk-domain:4-malicious-actors-misuse"
+      "mit-risk-domain:1-discrimination-and-toxicity"
     ]
   },
   {
@@ -26618,7 +26618,7 @@
     ],
     "tags": [
       "aiid",
-      "mit-risk-domain:1-discrimination-and-toxicity"
+      "mit-risk-domain:3-misinformation"
     ]
   },
   {
@@ -26648,7 +26648,7 @@
     ],
     "tags": [
       "aiid",
-      "mit-risk-domain:4-malicious-actors-misuse"
+      "mit-risk-domain:3-misinformation"
     ]
   },
   {
@@ -26896,7 +26896,7 @@
     ],
     "tags": [
       "aiid",
-      "mit-risk-domain:3-misinformation"
+      "mit-risk-domain:4-malicious-actors-misuse"
     ]
   },
   {
@@ -27006,7 +27006,7 @@
     ],
     "tags": [
       "aiid",
-      "mit-risk-domain:4-malicious-actors-misuse"
+      "mit-risk-domain:6-socioeconomic-environmental-harms"
     ]
   },
   {
@@ -27459,7 +27459,7 @@
     ],
     "tags": [
       "aiid",
-      "mit-risk-domain:2-privacy-security"
+      "mit-risk-domain:6-socioeconomic-environmental-harms"
     ]
   },
   {
@@ -27485,7 +27485,7 @@
     ],
     "tags": [
       "aiid",
-      "mit-risk-domain:2-privacy-security"
+      "mit-risk-domain:6-socioeconomic-environmental-harms"
     ]
   },
   {
@@ -27511,7 +27511,7 @@
     ],
     "tags": [
       "aiid",
-      "mit-risk-domain:2-privacy-security"
+      "mit-risk-domain:6-socioeconomic-environmental-harms"
     ]
   },
   {
@@ -27621,7 +27621,7 @@
     ],
     "tags": [
       "aiid",
-      "mit-risk-domain:6-socioeconomic-environmental-harms"
+      "mit-risk-domain:7-ai-system-safety-failures-and-limitations"
     ]
   },
   {
@@ -27892,7 +27892,7 @@
     ],
     "tags": [
       "aiid",
-      "mit-risk-domain:2-privacy-security"
+      "mit-risk-domain:1-discrimination-and-toxicity"
     ]
   },
   {
@@ -28367,7 +28367,7 @@
     ],
     "tags": [
       "aiid",
-      "mit-risk-domain:3-misinformation"
+      "mit-risk-domain:4-malicious-actors-misuse"
     ]
   },
   {
@@ -28481,7 +28481,7 @@
     ],
     "tags": [
       "aiid",
-      "mit-risk-domain:3-misinformation"
+      "mit-risk-domain:4-malicious-actors-misuse"
     ]
   },
   {
@@ -28571,7 +28571,7 @@
     ],
     "tags": [
       "aiid",
-      "mit-risk-domain:3-misinformation"
+      "mit-risk-domain:4-malicious-actors-misuse"
     ]
   },
   {
@@ -28597,7 +28597,7 @@
     ],
     "tags": [
       "aiid",
-      "mit-risk-domain:3-misinformation"
+      "mit-risk-domain:4-malicious-actors-misuse"
     ]
   },
   {
@@ -28771,7 +28771,7 @@
     ],
     "tags": [
       "aiid",
-      "mit-risk-domain:3-misinformation"
+      "mit-risk-domain:7-ai-system-safety-failures-and-limitations"
     ]
   },
   {
@@ -28959,7 +28959,7 @@
     ],
     "tags": [
       "aiid",
-      "mit-risk-domain:7-ai-system-safety-failures-and-limitations"
+      "mit-risk-domain:1-discrimination-and-toxicity"
     ]
   },
   {
@@ -29097,7 +29097,7 @@
     ],
     "tags": [
       "aiid",
-      "mit-risk-domain:3-misinformation"
+      "mit-risk-domain:4-malicious-actors-misuse"
     ]
   },
   {
@@ -29123,7 +29123,7 @@
     ],
     "tags": [
       "aiid",
-      "mit-risk-domain:3-misinformation"
+      "mit-risk-domain:4-malicious-actors-misuse"
     ]
   },
   {
@@ -29275,7 +29275,7 @@
     ],
     "tags": [
       "aiid",
-      "mit-risk-domain:4-malicious-actors-misuse"
+      "mit-risk-domain:1-discrimination-and-toxicity"
     ]
   },
   {
@@ -29629,7 +29629,7 @@
     ],
     "tags": [
       "aiid",
-      "mit-risk-domain:2-privacy-security"
+      "mit-risk-domain:4-malicious-actors-misuse"
     ]
   },
   {
@@ -29969,7 +29969,7 @@
     ],
     "tags": [
       "aiid",
-      "mit-risk-domain:2-privacy-security"
+      "mit-risk-domain:6-socioeconomic-environmental-harms"
     ]
   },
   {
@@ -30319,7 +30319,7 @@
     ],
     "tags": [
       "aiid",
-      "mit-risk-domain:3-misinformation"
+      "mit-risk-domain:4-malicious-actors-misuse"
     ]
   },
   {
@@ -30461,7 +30461,7 @@
     ],
     "tags": [
       "aiid",
-      "mit-risk-domain:3-misinformation"
+      "mit-risk-domain:4-malicious-actors-misuse"
     ]
   },
   {
@@ -30487,7 +30487,7 @@
     ],
     "tags": [
       "aiid",
-      "mit-risk-domain:7-ai-system-safety-failures-and-limitations"
+      "mit-risk-domain:3-misinformation"
     ]
   },
   {
@@ -30745,7 +30745,7 @@
     ],
     "tags": [
       "aiid",
-      "mit-risk-domain:3-misinformation"
+      "mit-risk-domain:5-human-computer-interaction"
     ]
   },
   {
@@ -31281,7 +31281,7 @@
     ],
     "tags": [
       "aiid",
-      "mit-risk-domain:3-misinformation"
+      "mit-risk-domain:4-malicious-actors-misuse"
     ]
   },
   {
@@ -31373,7 +31373,7 @@
     ],
     "tags": [
       "aiid",
-      "mit-risk-domain:3-misinformation"
+      "mit-risk-domain:4-malicious-actors-misuse"
     ]
   },
   {
@@ -32171,7 +32171,7 @@
     ],
     "tags": [
       "aiid",
-      "mit-risk-domain:3-misinformation"
+      "mit-risk-domain:7-ai-system-safety-failures-and-limitations"
     ]
   },
   {
@@ -32451,7 +32451,7 @@
     ],
     "tags": [
       "aiid",
-      "mit-risk-domain:4-malicious-actors-misuse"
+      "mit-risk-domain:1-discrimination-and-toxicity"
     ]
   },
   {
@@ -32593,7 +32593,7 @@
     ],
     "tags": [
       "aiid",
-      "mit-risk-domain:3-misinformation"
+      "mit-risk-domain:5-human-computer-interaction"
     ]
   },
   {
@@ -32789,7 +32789,7 @@
     ],
     "tags": [
       "aiid",
-      "mit-risk-domain:5-human-computer-interaction"
+      "mit-risk-domain:7-ai-system-safety-failures-and-limitations"
     ]
   },
   {
@@ -33071,7 +33071,7 @@
     ],
     "tags": [
       "aiid",
-      "mit-risk-domain:4-malicious-actors-misuse"
+      "mit-risk-domain:3-misinformation"
     ]
   },
   {
@@ -33887,7 +33887,7 @@
     ],
     "tags": [
       "aiid",
-      "mit-risk-domain:4-malicious-actors-misuse"
+      "mit-risk-domain:5-human-computer-interaction"
     ]
   },
   {
@@ -34335,7 +34335,7 @@
     ],
     "tags": [
       "aiid",
-      "mit-risk-domain:4-malicious-actors-misuse"
+      "mit-risk-domain:1-discrimination-and-toxicity"
     ]
   },
   {
@@ -34585,7 +34585,7 @@
     ],
     "tags": [
       "aiid",
-      "mit-risk-domain:4-malicious-actors-misuse"
+      "mit-risk-domain:7-ai-system-safety-failures-and-limitations"
     ]
   },
   {
@@ -34761,7 +34761,7 @@
     ],
     "tags": [
       "aiid",
-      "mit-risk-domain:1-discrimination-and-toxicity"
+      "mit-risk-domain:3-misinformation"
     ]
   },
   {
@@ -35299,7 +35299,7 @@
     ],
     "tags": [
       "aiid",
-      "mit-risk-domain:3-misinformation"
+      "mit-risk-domain:4-malicious-actors-misuse"
     ]
   },
   {
@@ -35573,7 +35573,7 @@
     ],
     "tags": [
       "aiid",
-      "mit-risk-domain:3-misinformation"
+      "mit-risk-domain:4-malicious-actors-misuse"
     ]
   },
   {
@@ -35753,7 +35753,7 @@
     ],
     "tags": [
       "aiid",
-      "mit-risk-domain:2-privacy-security"
+      "mit-risk-domain:6-socioeconomic-environmental-harms"
     ]
   },
   {
@@ -35841,7 +35841,7 @@
     ],
     "tags": [
       "aiid",
-      "mit-risk-domain:7-ai-system-safety-failures-and-limitations"
+      "mit-risk-domain:5-human-computer-interaction"
     ]
   },
   {
@@ -36296,7 +36296,7 @@
     ],
     "tags": [
       "aiid",
-      "mit-risk-domain:4-malicious-actors-misuse"
+      "mit-risk-domain:1-discrimination-and-toxicity"
     ]
   },
   {
@@ -36358,7 +36358,7 @@
     ],
     "tags": [
       "aiid",
-      "mit-risk-domain:2-privacy-security"
+      "mit-risk-domain:6-socioeconomic-environmental-harms"
     ]
   },
   {
@@ -36468,7 +36468,7 @@
     ],
     "tags": [
       "aiid",
-      "mit-risk-domain:3-misinformation"
+      "mit-risk-domain:4-malicious-actors-misuse"
     ]
   },
   {
@@ -36720,7 +36720,7 @@
     ],
     "tags": [
       "aiid",
-      "mit-risk-domain:1-discrimination-and-toxicity"
+      "mit-risk-domain:7-ai-system-safety-failures-and-limitations"
     ]
   },
   {
@@ -36890,7 +36890,7 @@
     ],
     "tags": [
       "aiid",
-      "mit-risk-domain:3-misinformation"
+      "mit-risk-domain:4-malicious-actors-misuse"
     ]
   },
   {
@@ -37092,7 +37092,7 @@
     ],
     "tags": [
       "aiid",
-      "mit-risk-domain:3-misinformation"
+      "mit-risk-domain:7-ai-system-safety-failures-and-limitations"
     ]
   },
   {
@@ -37240,7 +37240,7 @@
     ],
     "tags": [
       "aiid",
-      "mit-risk-domain:1-discrimination-and-toxicity"
+      "mit-risk-domain:4-malicious-actors-misuse"
     ]
   },
   {
@@ -37354,7 +37354,7 @@
     ],
     "tags": [
       "aiid",
-      "mit-risk-domain:3-misinformation"
+      "mit-risk-domain:4-malicious-actors-misuse"
     ]
   },
   {
@@ -37955,7 +37955,7 @@
     ],
     "tags": [
       "aiid",
-      "mit-risk-domain:7-ai-system-safety-failures-and-limitations"
+      "mit-risk-domain:1-discrimination-and-toxicity"
     ]
   },
   {
@@ -38210,7 +38210,7 @@
     ],
     "tags": [
       "aiid",
-      "mit-risk-domain:2-privacy-security"
+      "mit-risk-domain:4-malicious-actors-misuse"
     ]
   },
   {
@@ -38400,7 +38400,7 @@
     ],
     "tags": [
       "aiid",
-      "mit-risk-domain:4-malicious-actors-misuse"
+      "mit-risk-domain:2-privacy-security"
     ]
   },
   {
@@ -38456,7 +38456,7 @@
     ],
     "tags": [
       "aiid",
-      "mit-risk-domain:1-discrimination-and-toxicity"
+      "mit-risk-domain:7-ai-system-safety-failures-and-limitations"
     ]
   },
   {
@@ -38598,7 +38598,7 @@
     ],
     "tags": [
       "aiid",
-      "mit-risk-domain:6-socioeconomic-environmental-harms"
+      "mit-risk-domain:7-ai-system-safety-failures-and-limitations"
     ]
   },
   {
@@ -38660,9 +38660,9 @@
     "date": "2025-12-09",
     "year": 2025,
     "category": "real-world",
-    "description": "AI Incident Database (AIID) entry #1378: Purportedly AI-Generated Video Allegedly Depicted Radnor High School Students in Pennsylvania Inappropriately, Prompting Police Investigation. Alleged deployer/developer: Deepfake Technology Developers, Unnamed Radnor High School Student. See the linked AIID entry for full narrative, sourcing, and classification.",
+    "description": "AI Incident Database (AIID) entry #1378: Purportedly AI-Generated Video Allegedly Depicted Radnor High School Students in Pennsylvania Inappropriately, Prompting Police Investigation. Alleged deployer/developer: Deepfake Technology Developers, Radnor High School Students. See the linked AIID entry for full narrative, sourcing, and classification.",
     "attack_vector": "other",
-    "affected": "Deepfake Technology Developers, Unnamed Radnor High School Student",
+    "affected": "Deepfake Technology Developers, Radnor High School Students",
     "severity": "Medium",
     "owasp_llm": [],
     "owasp_asi": [],
@@ -38734,7 +38734,7 @@
     ],
     "tags": [
       "aiid",
-      "mit-risk-domain:4-malicious-actors-misuse"
+      "mit-risk-domain:6-socioeconomic-environmental-harms"
     ]
   },
   {
@@ -38874,7 +38874,7 @@
     ],
     "tags": [
       "aiid",
-      "mit-risk-domain:4-malicious-actors-misuse"
+      "mit-risk-domain:1-discrimination-and-toxicity"
     ]
   },
   {
@@ -38900,7 +38900,7 @@
     ],
     "tags": [
       "aiid",
-      "mit-risk-domain:2-privacy-security"
+      "mit-risk-domain:6-socioeconomic-environmental-harms"
     ]
   },
   {
@@ -39102,7 +39102,7 @@
     ],
     "tags": [
       "aiid",
-      "mit-risk-domain:3-misinformation"
+      "mit-risk-domain:7-ai-system-safety-failures-and-limitations"
     ]
   },
   {
@@ -39285,7 +39285,7 @@
     ],
     "tags": [
       "aiid",
-      "mit-risk-domain:4-malicious-actors-misuse"
+      "mit-risk-domain:1-discrimination-and-toxicity"
     ]
   },
   {
@@ -39367,7 +39367,7 @@
     ],
     "tags": [
       "aiid",
-      "mit-risk-domain:1-discrimination-and-toxicity"
+      "mit-risk-domain:5-human-computer-interaction"
     ]
   },
   {
@@ -39505,7 +39505,7 @@
     ],
     "tags": [
       "aiid",
-      "mit-risk-domain:4-malicious-actors-misuse"
+      "mit-risk-domain:6-socioeconomic-environmental-harms"
     ]
   },
   {
@@ -39709,7 +39709,7 @@
     ],
     "tags": [
       "aiid",
-      "mit-risk-domain:3-misinformation"
+      "mit-risk-domain:4-malicious-actors-misuse"
     ]
   },
   {
@@ -39735,7 +39735,7 @@
     ],
     "tags": [
       "aiid",
-      "mit-risk-domain:6-socioeconomic-environmental-harms"
+      "mit-risk-domain:5-human-computer-interaction"
     ]
   },
   {
@@ -39763,7 +39763,7 @@
     ],
     "tags": [
       "aiid",
-      "mit-risk-domain:7-ai-system-safety-failures-and-limitations"
+      "mit-risk-domain:5-human-computer-interaction"
     ]
   },
   {
@@ -39995,7 +39995,7 @@
     ],
     "tags": [
       "aiid",
-      "mit-risk-domain:7-ai-system-safety-failures-and-limitations"
+      "mit-risk-domain:5-human-computer-interaction"
     ]
   },
   {
@@ -40561,7 +40561,7 @@
     ],
     "tags": [
       "aiid",
-      "mit-risk-domain:4-malicious-actors-misuse"
+      "mit-risk-domain:6-socioeconomic-environmental-harms"
     ]
   },
   {
@@ -41161,7 +41161,7 @@
     ],
     "tags": [
       "aiid",
-      "mit-risk-domain:3-misinformation"
+      "mit-risk-domain:4-malicious-actors-misuse"
     ]
   },
   {
@@ -41247,7 +41247,7 @@
     ],
     "tags": [
       "aiid",
-      "mit-risk-domain:3-misinformation"
+      "mit-risk-domain:4-malicious-actors-misuse"
     ]
   },
   {
@@ -41449,7 +41449,7 @@
     ],
     "tags": [
       "aiid",
-      "mit-risk-domain:7-ai-system-safety-failures-and-limitations"
+      "mit-risk-domain:1-discrimination-and-toxicity"
     ]
   },
   {
@@ -41563,7 +41563,7 @@
     ],
     "tags": [
       "aiid",
-      "mit-risk-domain:4-malicious-actors-misuse"
+      "mit-risk-domain:6-socioeconomic-environmental-harms"
     ]
   },
   {
@@ -41775,7 +41775,7 @@
     ],
     "tags": [
       "aiid",
-      "mit-risk-domain:4-malicious-actors-misuse"
+      "mit-risk-domain:1-discrimination-and-toxicity"
     ]
   },
   {
@@ -41801,7 +41801,7 @@
     ],
     "tags": [
       "aiid",
-      "mit-risk-domain:4-malicious-actors-misuse"
+      "mit-risk-domain:5-human-computer-interaction"
     ]
   },
   {
@@ -41827,7 +41827,7 @@
     ],
     "tags": [
       "aiid",
-      "mit-risk-domain:4-malicious-actors-misuse"
+      "mit-risk-domain:1-discrimination-and-toxicity"
     ]
   },
   {
@@ -41853,7 +41853,7 @@
     ],
     "tags": [
       "aiid",
-      "mit-risk-domain:4-malicious-actors-misuse"
+      "mit-risk-domain:1-discrimination-and-toxicity"
     ]
   },
   {
@@ -42400,7 +42400,8 @@
       }
     ],
     "tags": [
-      "aiid"
+      "aiid",
+      "mit-risk-domain:2-privacy-security"
     ]
   },
   {
@@ -42425,7 +42426,8 @@
       }
     ],
     "tags": [
-      "aiid"
+      "aiid",
+      "mit-risk-domain:3-misinformation"
     ]
   },
   {
@@ -42454,7 +42456,8 @@
       }
     ],
     "tags": [
-      "aiid"
+      "aiid",
+      "mit-risk-domain:6-socioeconomic-environmental-harms"
     ]
   },
   {
@@ -42483,7 +42486,8 @@
       }
     ],
     "tags": [
-      "aiid"
+      "aiid",
+      "mit-risk-domain:4-malicious-actors-misuse"
     ]
   },
   {
@@ -42514,7 +42518,8 @@
       }
     ],
     "tags": [
-      "aiid"
+      "aiid",
+      "mit-risk-domain:4-malicious-actors-misuse"
     ]
   },
   {
@@ -42543,7 +42548,8 @@
       }
     ],
     "tags": [
-      "aiid"
+      "aiid",
+      "mit-risk-domain:4-malicious-actors-misuse"
     ]
   },
   {
@@ -42574,7 +42580,8 @@
       }
     ],
     "tags": [
-      "aiid"
+      "aiid",
+      "mit-risk-domain:4-malicious-actors-misuse"
     ]
   },
   {
@@ -42603,7 +42610,8 @@
       }
     ],
     "tags": [
-      "aiid"
+      "aiid",
+      "mit-risk-domain:4-malicious-actors-misuse"
     ]
   },
   {
@@ -42632,7 +42640,8 @@
       }
     ],
     "tags": [
-      "aiid"
+      "aiid",
+      "mit-risk-domain:4-malicious-actors-misuse"
     ]
   },
   {
@@ -42661,7 +42670,8 @@
       }
     ],
     "tags": [
-      "aiid"
+      "aiid",
+      "mit-risk-domain:4-malicious-actors-misuse"
     ]
   },
   {
@@ -42690,7 +42700,8 @@
       }
     ],
     "tags": [
-      "aiid"
+      "aiid",
+      "mit-risk-domain:4-malicious-actors-misuse"
     ]
   },
   {
@@ -42719,7 +42730,8 @@
       }
     ],
     "tags": [
-      "aiid"
+      "aiid",
+      "mit-risk-domain:4-malicious-actors-misuse"
     ]
   },
   {
@@ -42750,7 +42762,8 @@
       }
     ],
     "tags": [
-      "aiid"
+      "aiid",
+      "mit-risk-domain:4-malicious-actors-misuse"
     ]
   },
   {
@@ -42781,7 +42794,8 @@
       }
     ],
     "tags": [
-      "aiid"
+      "aiid",
+      "mit-risk-domain:4-malicious-actors-misuse"
     ]
   },
   {
@@ -42812,7 +42826,8 @@
       }
     ],
     "tags": [
-      "aiid"
+      "aiid",
+      "mit-risk-domain:4-malicious-actors-misuse"
     ]
   },
   {
@@ -42837,7 +42852,8 @@
       }
     ],
     "tags": [
-      "aiid"
+      "aiid",
+      "mit-risk-domain:7-ai-system-safety-failures-and-limitations"
     ]
   },
   {
@@ -42866,7 +42882,8 @@
       }
     ],
     "tags": [
-      "aiid"
+      "aiid",
+      "mit-risk-domain:4-malicious-actors-misuse"
     ]
   },
   {
@@ -42897,7 +42914,8 @@
       }
     ],
     "tags": [
-      "aiid"
+      "aiid",
+      "mit-risk-domain:4-malicious-actors-misuse"
     ]
   },
   {
@@ -42926,7 +42944,8 @@
       }
     ],
     "tags": [
-      "aiid"
+      "aiid",
+      "mit-risk-domain:3-misinformation"
     ]
   },
   {
@@ -42957,7 +42976,8 @@
       }
     ],
     "tags": [
-      "aiid"
+      "aiid",
+      "mit-risk-domain:4-malicious-actors-misuse"
     ]
   },
   {
@@ -42982,7 +43002,8 @@
       }
     ],
     "tags": [
-      "aiid"
+      "aiid",
+      "mit-risk-domain:5-human-computer-interaction"
     ]
   },
   {
@@ -43007,7 +43028,8 @@
       }
     ],
     "tags": [
-      "aiid"
+      "aiid",
+      "mit-risk-domain:7-ai-system-safety-failures-and-limitations"
     ]
   },
   {
@@ -43032,7 +43054,8 @@
       }
     ],
     "tags": [
-      "aiid"
+      "aiid",
+      "mit-risk-domain:7-ai-system-safety-failures-and-limitations"
     ]
   },
   {
@@ -43057,7 +43080,8 @@
       }
     ],
     "tags": [
-      "aiid"
+      "aiid",
+      "mit-risk-domain:7-ai-system-safety-failures-and-limitations"
     ]
   },
   {
@@ -43082,7 +43106,8 @@
       }
     ],
     "tags": [
-      "aiid"
+      "aiid",
+      "mit-risk-domain:7-ai-system-safety-failures-and-limitations"
     ]
   },
   {
@@ -43107,7 +43132,8 @@
       }
     ],
     "tags": [
-      "aiid"
+      "aiid",
+      "mit-risk-domain:7-ai-system-safety-failures-and-limitations"
     ]
   },
   {
@@ -43132,7 +43158,8 @@
       }
     ],
     "tags": [
-      "aiid"
+      "aiid",
+      "mit-risk-domain:7-ai-system-safety-failures-and-limitations"
     ]
   },
   {
@@ -43159,7 +43186,8 @@
       }
     ],
     "tags": [
-      "aiid"
+      "aiid",
+      "mit-risk-domain:1-discrimination-and-toxicity"
     ]
   },
   {
@@ -43184,7 +43212,8 @@
       }
     ],
     "tags": [
-      "aiid"
+      "aiid",
+      "mit-risk-domain:7-ai-system-safety-failures-and-limitations"
     ]
   },
   {
@@ -43209,7 +43238,8 @@
       }
     ],
     "tags": [
-      "aiid"
+      "aiid",
+      "mit-risk-domain:7-ai-system-safety-failures-and-limitations"
     ]
   },
   {
@@ -43240,7 +43270,8 @@
       }
     ],
     "tags": [
-      "aiid"
+      "aiid",
+      "mit-risk-domain:4-malicious-actors-misuse"
     ]
   },
   {
@@ -43265,7 +43296,8 @@
       }
     ],
     "tags": [
-      "aiid"
+      "aiid",
+      "mit-risk-domain:4-malicious-actors-misuse"
     ]
   },
   {
@@ -43294,7 +43326,8 @@
       }
     ],
     "tags": [
-      "aiid"
+      "aiid",
+      "mit-risk-domain:7-ai-system-safety-failures-and-limitations"
     ]
   },
   {
@@ -43321,7 +43354,8 @@
       }
     ],
     "tags": [
-      "aiid"
+      "aiid",
+      "mit-risk-domain:4-malicious-actors-misuse"
     ]
   },
   {
@@ -43346,7 +43380,8 @@
       }
     ],
     "tags": [
-      "aiid"
+      "aiid",
+      "mit-risk-domain:3-misinformation"
     ]
   },
   {
@@ -43371,7 +43406,8 @@
       }
     ],
     "tags": [
-      "aiid"
+      "aiid",
+      "mit-risk-domain:2-privacy-security"
     ]
   },
   {
@@ -43396,7 +43432,8 @@
       }
     ],
     "tags": [
-      "aiid"
+      "aiid",
+      "mit-risk-domain:4-malicious-actors-misuse"
     ]
   },
   {
@@ -43425,7 +43462,8 @@
       }
     ],
     "tags": [
-      "aiid"
+      "aiid",
+      "mit-risk-domain:3-misinformation"
     ]
   },
   {
@@ -43450,7 +43488,8 @@
       }
     ],
     "tags": [
-      "aiid"
+      "aiid",
+      "mit-risk-domain:4-malicious-actors-misuse"
     ]
   },
   {
@@ -43479,7 +43518,8 @@
       }
     ],
     "tags": [
-      "aiid"
+      "aiid",
+      "mit-risk-domain:1-discrimination-and-toxicity"
     ]
   },
   {
@@ -43508,7 +43548,8 @@
       }
     ],
     "tags": [
-      "aiid"
+      "aiid",
+      "mit-risk-domain:3-misinformation"
     ]
   },
   {
@@ -43539,7 +43580,8 @@
       }
     ],
     "tags": [
-      "aiid"
+      "aiid",
+      "mit-risk-domain:4-malicious-actors-misuse"
     ]
   },
   {
@@ -43570,7 +43612,8 @@
       }
     ],
     "tags": [
-      "aiid"
+      "aiid",
+      "mit-risk-domain:4-malicious-actors-misuse"
     ]
   },
   {
@@ -43595,7 +43638,8 @@
       }
     ],
     "tags": [
-      "aiid"
+      "aiid",
+      "mit-risk-domain:7-ai-system-safety-failures-and-limitations"
     ]
   },
   {
@@ -43620,7 +43664,8 @@
       }
     ],
     "tags": [
-      "aiid"
+      "aiid",
+      "mit-risk-domain:7-ai-system-safety-failures-and-limitations"
     ]
   },
   {
@@ -43645,7 +43690,8 @@
       }
     ],
     "tags": [
-      "aiid"
+      "aiid",
+      "mit-risk-domain:5-human-computer-interaction"
     ]
   },
   {
@@ -43676,7 +43722,8 @@
       }
     ],
     "tags": [
-      "aiid"
+      "aiid",
+      "mit-risk-domain:4-malicious-actors-misuse"
     ]
   },
   {
@@ -43705,7 +43752,8 @@
       }
     ],
     "tags": [
-      "aiid"
+      "aiid",
+      "mit-risk-domain:3-misinformation"
     ]
   },
   {
@@ -43734,7 +43782,8 @@
       }
     ],
     "tags": [
-      "aiid"
+      "aiid",
+      "mit-risk-domain:3-misinformation"
     ]
   },
   {
@@ -43759,7 +43808,8 @@
       }
     ],
     "tags": [
-      "aiid"
+      "aiid",
+      "mit-risk-domain:4-malicious-actors-misuse"
     ]
   },
   {
@@ -43784,7 +43834,8 @@
       }
     ],
     "tags": [
-      "aiid"
+      "aiid",
+      "mit-risk-domain:7-ai-system-safety-failures-and-limitations"
     ]
   },
   {
@@ -43809,7 +43860,8 @@
       }
     ],
     "tags": [
-      "aiid"
+      "aiid",
+      "mit-risk-domain:3-misinformation"
     ]
   },
   {
@@ -43839,7 +43891,8 @@
       }
     ],
     "tags": [
-      "aiid"
+      "aiid",
+      "mit-risk-domain:4-malicious-actors-misuse"
     ]
   },
   {
@@ -43870,7 +43923,8 @@
       }
     ],
     "tags": [
-      "aiid"
+      "aiid",
+      "mit-risk-domain:4-malicious-actors-misuse"
     ]
   },
   {
@@ -43899,7 +43953,8 @@
       }
     ],
     "tags": [
-      "aiid"
+      "aiid",
+      "mit-risk-domain:4-malicious-actors-misuse"
     ]
   },
   {
@@ -43928,7 +43983,8 @@
       }
     ],
     "tags": [
-      "aiid"
+      "aiid",
+      "mit-risk-domain:4-malicious-actors-misuse"
     ]
   },
   {
@@ -43953,7 +44009,8 @@
       }
     ],
     "tags": [
-      "aiid"
+      "aiid",
+      "mit-risk-domain:4-malicious-actors-misuse"
     ]
   },
   {
@@ -43982,7 +44039,8 @@
       }
     ],
     "tags": [
-      "aiid"
+      "aiid",
+      "mit-risk-domain:1-discrimination-and-toxicity"
     ]
   },
   {
@@ -44007,7 +44065,8 @@
       }
     ],
     "tags": [
-      "aiid"
+      "aiid",
+      "mit-risk-domain:4-malicious-actors-misuse"
     ]
   },
   {
@@ -44038,7 +44097,8 @@
       }
     ],
     "tags": [
-      "aiid"
+      "aiid",
+      "mit-risk-domain:4-malicious-actors-misuse"
     ]
   },
   {
@@ -44065,7 +44125,8 @@
       }
     ],
     "tags": [
-      "aiid"
+      "aiid",
+      "mit-risk-domain:4-malicious-actors-misuse"
     ]
   },
   {
@@ -44096,7 +44157,8 @@
       }
     ],
     "tags": [
-      "aiid"
+      "aiid",
+      "mit-risk-domain:4-malicious-actors-misuse"
     ]
   },
   {
@@ -44121,7 +44183,8 @@
       }
     ],
     "tags": [
-      "aiid"
+      "aiid",
+      "mit-risk-domain:2-privacy-security"
     ]
   },
   {
@@ -44152,7 +44215,8 @@
       }
     ],
     "tags": [
-      "aiid"
+      "aiid",
+      "mit-risk-domain:4-malicious-actors-misuse"
     ]
   },
   {
@@ -44177,7 +44241,8 @@
       }
     ],
     "tags": [
-      "aiid"
+      "aiid",
+      "mit-risk-domain:7-ai-system-safety-failures-and-limitations"
     ]
   },
   {
@@ -44202,7 +44267,8 @@
       }
     ],
     "tags": [
-      "aiid"
+      "aiid",
+      "mit-risk-domain:7-ai-system-safety-failures-and-limitations"
     ]
   },
   {
@@ -44227,7 +44293,8 @@
       }
     ],
     "tags": [
-      "aiid"
+      "aiid",
+      "mit-risk-domain:7-ai-system-safety-failures-and-limitations"
     ]
   },
   {
@@ -44252,7 +44319,8 @@
       }
     ],
     "tags": [
-      "aiid"
+      "aiid",
+      "mit-risk-domain:3-misinformation"
     ]
   },
   {
@@ -44279,7 +44347,8 @@
       }
     ],
     "tags": [
-      "aiid"
+      "aiid",
+      "mit-risk-domain:7-ai-system-safety-failures-and-limitations"
     ]
   },
   {
@@ -44304,7 +44373,8 @@
       }
     ],
     "tags": [
-      "aiid"
+      "aiid",
+      "mit-risk-domain:5-human-computer-interaction"
     ]
   },
   {
@@ -44329,7 +44399,8 @@
       }
     ],
     "tags": [
-      "aiid"
+      "aiid",
+      "mit-risk-domain:7-ai-system-safety-failures-and-limitations"
     ]
   },
   {
@@ -44360,7 +44431,8 @@
       }
     ],
     "tags": [
-      "aiid"
+      "aiid",
+      "mit-risk-domain:4-malicious-actors-misuse"
     ]
   },
   {
@@ -44385,7 +44457,8 @@
       }
     ],
     "tags": [
-      "aiid"
+      "aiid",
+      "mit-risk-domain:1-discrimination-and-toxicity"
     ]
   },
   {
@@ -44410,7 +44483,8 @@
       }
     ],
     "tags": [
-      "aiid"
+      "aiid",
+      "mit-risk-domain:7-ai-system-safety-failures-and-limitations"
     ]
   },
   {
@@ -44440,7 +44514,8 @@
       }
     ],
     "tags": [
-      "aiid"
+      "aiid",
+      "mit-risk-domain:4-malicious-actors-misuse"
     ]
   },
   {
@@ -44465,7 +44540,8 @@
       }
     ],
     "tags": [
-      "aiid"
+      "aiid",
+      "mit-risk-domain:7-ai-system-safety-failures-and-limitations"
     ]
   },
   {
@@ -44490,7 +44566,8 @@
       }
     ],
     "tags": [
-      "aiid"
+      "aiid",
+      "mit-risk-domain:2-privacy-security"
     ]
   },
   {
@@ -44519,7 +44596,8 @@
       }
     ],
     "tags": [
-      "aiid"
+      "aiid",
+      "mit-risk-domain:1-discrimination-and-toxicity"
     ]
   },
   {
@@ -44548,7 +44626,8 @@
       }
     ],
     "tags": [
-      "aiid"
+      "aiid",
+      "mit-risk-domain:1-discrimination-and-toxicity"
     ]
   },
   {
@@ -44573,7 +44652,8 @@
       }
     ],
     "tags": [
-      "aiid"
+      "aiid",
+      "mit-risk-domain:2-privacy-security"
     ]
   },
   {
@@ -44598,7 +44678,8 @@
       }
     ],
     "tags": [
-      "aiid"
+      "aiid",
+      "mit-risk-domain:2-privacy-security"
     ]
   },
   {
@@ -44629,7 +44710,8 @@
       }
     ],
     "tags": [
-      "aiid"
+      "aiid",
+      "mit-risk-domain:4-malicious-actors-misuse"
     ]
   },
   {
@@ -44654,7 +44736,8 @@
       }
     ],
     "tags": [
-      "aiid"
+      "aiid",
+      "mit-risk-domain:4-malicious-actors-misuse"
     ]
   },
   {
@@ -44679,7 +44762,8 @@
       }
     ],
     "tags": [
-      "aiid"
+      "aiid",
+      "mit-risk-domain:4-malicious-actors-misuse"
     ]
   },
   {
@@ -44704,7 +44788,8 @@
       }
     ],
     "tags": [
-      "aiid"
+      "aiid",
+      "mit-risk-domain:7-ai-system-safety-failures-and-limitations"
     ]
   },
   {
@@ -44736,7 +44821,8 @@
       }
     ],
     "tags": [
-      "aiid"
+      "aiid",
+      "mit-risk-domain:7-ai-system-safety-failures-and-limitations"
     ]
   },
   {
@@ -44761,7 +44847,8 @@
       }
     ],
     "tags": [
-      "aiid"
+      "aiid",
+      "mit-risk-domain:7-ai-system-safety-failures-and-limitations"
     ]
   },
   {
@@ -44786,7 +44873,8 @@
       }
     ],
     "tags": [
-      "aiid"
+      "aiid",
+      "mit-risk-domain:7-ai-system-safety-failures-and-limitations"
     ]
   },
   {
@@ -44811,7 +44899,8 @@
       }
     ],
     "tags": [
-      "aiid"
+      "aiid",
+      "mit-risk-domain:3-misinformation"
     ]
   },
   {
@@ -44840,7 +44929,8 @@
       }
     ],
     "tags": [
-      "aiid"
+      "aiid",
+      "mit-risk-domain:3-misinformation"
     ]
   },
   {
@@ -44867,7 +44957,8 @@
       }
     ],
     "tags": [
-      "aiid"
+      "aiid",
+      "mit-risk-domain:4-malicious-actors-misuse"
     ]
   },
   {
@@ -44894,7 +44985,8 @@
       }
     ],
     "tags": [
-      "aiid"
+      "aiid",
+      "mit-risk-domain:4-malicious-actors-misuse"
     ]
   },
   {
@@ -44925,7 +45017,8 @@
       }
     ],
     "tags": [
-      "aiid"
+      "aiid",
+      "mit-risk-domain:4-malicious-actors-misuse"
     ]
   },
   {
@@ -44950,7 +45043,8 @@
       }
     ],
     "tags": [
-      "aiid"
+      "aiid",
+      "mit-risk-domain:5-human-computer-interaction"
     ]
   },
   {
@@ -44975,7 +45069,8 @@
       }
     ],
     "tags": [
-      "aiid"
+      "aiid",
+      "mit-risk-domain:7-ai-system-safety-failures-and-limitations"
     ]
   },
   {
@@ -45000,7 +45095,8 @@
       }
     ],
     "tags": [
-      "aiid"
+      "aiid",
+      "mit-risk-domain:3-misinformation"
     ]
   },
   {
@@ -45025,7 +45121,8 @@
       }
     ],
     "tags": [
-      "aiid"
+      "aiid",
+      "mit-risk-domain:5-human-computer-interaction"
     ]
   },
   {
@@ -45057,7 +45154,8 @@
       }
     ],
     "tags": [
-      "aiid"
+      "aiid",
+      "mit-risk-domain:4-malicious-actors-misuse"
     ]
   },
   {
@@ -45088,7 +45186,8 @@
       }
     ],
     "tags": [
-      "aiid"
+      "aiid",
+      "mit-risk-domain:4-malicious-actors-misuse"
     ]
   },
   {
@@ -45113,7 +45212,8 @@
       }
     ],
     "tags": [
-      "aiid"
+      "aiid",
+      "mit-risk-domain:7-ai-system-safety-failures-and-limitations"
     ]
   },
   {
@@ -45138,7 +45238,8 @@
       }
     ],
     "tags": [
-      "aiid"
+      "aiid",
+      "mit-risk-domain:2-privacy-security"
     ]
   },
   {
@@ -45163,7 +45264,8 @@
       }
     ],
     "tags": [
-      "aiid"
+      "aiid",
+      "mit-risk-domain:1-discrimination-and-toxicity"
     ]
   },
   {
@@ -45188,7 +45290,8 @@
       }
     ],
     "tags": [
-      "aiid"
+      "aiid",
+      "mit-risk-domain:7-ai-system-safety-failures-and-limitations"
     ]
   },
   {
@@ -45213,7 +45316,8 @@
       }
     ],
     "tags": [
-      "aiid"
+      "aiid",
+      "mit-risk-domain:6-socioeconomic-environmental-harms"
     ]
   },
   {
@@ -45238,7 +45342,8 @@
       }
     ],
     "tags": [
-      "aiid"
+      "aiid",
+      "mit-risk-domain:4-malicious-actors-misuse"
     ]
   },
   {
@@ -45269,7 +45374,8 @@
       }
     ],
     "tags": [
-      "aiid"
+      "aiid",
+      "mit-risk-domain:4-malicious-actors-misuse"
     ]
   },
   {
@@ -45299,7 +45405,8 @@
       }
     ],
     "tags": [
-      "aiid"
+      "aiid",
+      "mit-risk-domain:4-malicious-actors-misuse"
     ]
   },
   {
@@ -45330,7 +45437,8 @@
       }
     ],
     "tags": [
-      "aiid"
+      "aiid",
+      "mit-risk-domain:4-malicious-actors-misuse"
     ]
   },
   {
@@ -45361,7 +45469,8 @@
       }
     ],
     "tags": [
-      "aiid"
+      "aiid",
+      "mit-risk-domain:4-malicious-actors-misuse"
     ]
   },
   {
@@ -45388,7 +45497,8 @@
       }
     ],
     "tags": [
-      "aiid"
+      "aiid",
+      "mit-risk-domain:4-malicious-actors-misuse"
     ]
   },
   {
@@ -45413,7 +45523,8 @@
       }
     ],
     "tags": [
-      "aiid"
+      "aiid",
+      "mit-risk-domain:7-ai-system-safety-failures-and-limitations"
     ]
   },
   {
@@ -45445,7 +45556,8 @@
       }
     ],
     "tags": [
-      "aiid"
+      "aiid",
+      "mit-risk-domain:4-malicious-actors-misuse"
     ]
   },
   {
@@ -45477,7 +45589,8 @@
       }
     ],
     "tags": [
-      "aiid"
+      "aiid",
+      "mit-risk-domain:4-malicious-actors-misuse"
     ]
   },
   {
@@ -45502,7 +45615,8 @@
       }
     ],
     "tags": [
-      "aiid"
+      "aiid",
+      "mit-risk-domain:7-ai-system-safety-failures-and-limitations"
     ]
   },
   {
@@ -45527,7 +45641,8 @@
       }
     ],
     "tags": [
-      "aiid"
+      "aiid",
+      "mit-risk-domain:7-ai-system-safety-failures-and-limitations"
     ]
   },
   {
@@ -45552,7 +45667,8 @@
       }
     ],
     "tags": [
-      "aiid"
+      "aiid",
+      "mit-risk-domain:7-ai-system-safety-failures-and-limitations"
     ]
   },
   {
@@ -45577,7 +45693,8 @@
       }
     ],
     "tags": [
-      "aiid"
+      "aiid",
+      "mit-risk-domain:7-ai-system-safety-failures-and-limitations"
     ]
   },
   {
@@ -45602,7 +45719,8 @@
       }
     ],
     "tags": [
-      "aiid"
+      "aiid",
+      "mit-risk-domain:2-privacy-security"
     ]
   },
   {
@@ -45627,7 +45745,8 @@
       }
     ],
     "tags": [
-      "aiid"
+      "aiid",
+      "mit-risk-domain:5-human-computer-interaction"
     ]
   },
   {
@@ -45652,7 +45771,8 @@
       }
     ],
     "tags": [
-      "aiid"
+      "aiid",
+      "mit-risk-domain:7-ai-system-safety-failures-and-limitations"
     ]
   },
   {
@@ -45677,7 +45797,8 @@
       }
     ],
     "tags": [
-      "aiid"
+      "aiid",
+      "mit-risk-domain:4-malicious-actors-misuse"
     ]
   },
   {
@@ -45712,7 +45833,8 @@
       }
     ],
     "tags": [
-      "aiid"
+      "aiid",
+      "mit-risk-domain:2-privacy-security"
     ]
   },
   {
@@ -45739,7 +45861,8 @@
       }
     ],
     "tags": [
-      "aiid"
+      "aiid",
+      "mit-risk-domain:4-malicious-actors-misuse"
     ]
   },
   {
@@ -45764,7 +45887,8 @@
       }
     ],
     "tags": [
-      "aiid"
+      "aiid",
+      "mit-risk-domain:3-misinformation"
     ]
   },
   {
@@ -45795,7 +45919,8 @@
       }
     ],
     "tags": [
-      "aiid"
+      "aiid",
+      "mit-risk-domain:4-malicious-actors-misuse"
     ]
   },
   {
@@ -45820,7 +45945,8 @@
       }
     ],
     "tags": [
-      "aiid"
+      "aiid",
+      "mit-risk-domain:7-ai-system-safety-failures-and-limitations"
     ]
   },
   {
@@ -45845,7 +45971,8 @@
       }
     ],
     "tags": [
-      "aiid"
+      "aiid",
+      "mit-risk-domain:4-malicious-actors-misuse"
     ]
   },
   {
@@ -45870,7 +45997,8 @@
       }
     ],
     "tags": [
-      "aiid"
+      "aiid",
+      "mit-risk-domain:4-malicious-actors-misuse"
     ]
   },
   {
@@ -45895,7 +46023,8 @@
       }
     ],
     "tags": [
-      "aiid"
+      "aiid",
+      "mit-risk-domain:4-malicious-actors-misuse"
     ]
   },
   {
@@ -45920,7 +46049,8 @@
       }
     ],
     "tags": [
-      "aiid"
+      "aiid",
+      "mit-risk-domain:4-malicious-actors-misuse"
     ]
   },
   {
@@ -45945,7 +46075,8 @@
       }
     ],
     "tags": [
-      "aiid"
+      "aiid",
+      "mit-risk-domain:4-malicious-actors-misuse"
     ]
   },
   {
@@ -45970,7 +46101,8 @@
       }
     ],
     "tags": [
-      "aiid"
+      "aiid",
+      "mit-risk-domain:7-ai-system-safety-failures-and-limitations"
     ]
   },
   {
@@ -45995,7 +46127,8 @@
       }
     ],
     "tags": [
-      "aiid"
+      "aiid",
+      "mit-risk-domain:4-malicious-actors-misuse"
     ]
   },
   {
@@ -46022,7 +46155,8 @@
       }
     ],
     "tags": [
-      "aiid"
+      "aiid",
+      "mit-risk-domain:2-privacy-security"
     ]
   },
   {
@@ -46047,7 +46181,8 @@
       }
     ],
     "tags": [
-      "aiid"
+      "aiid",
+      "mit-risk-domain:7-ai-system-safety-failures-and-limitations"
     ]
   },
   {
@@ -46072,7 +46207,8 @@
       }
     ],
     "tags": [
-      "aiid"
+      "aiid",
+      "mit-risk-domain:7-ai-system-safety-failures-and-limitations"
     ]
   },
   {
@@ -46097,7 +46233,8 @@
       }
     ],
     "tags": [
-      "aiid"
+      "aiid",
+      "mit-risk-domain:3-misinformation"
     ]
   },
   {
@@ -46126,7 +46263,8 @@
       }
     ],
     "tags": [
-      "aiid"
+      "aiid",
+      "mit-risk-domain:4-malicious-actors-misuse"
     ]
   },
   {
@@ -46151,7 +46289,8 @@
       }
     ],
     "tags": [
-      "aiid"
+      "aiid",
+      "mit-risk-domain:7-ai-system-safety-failures-and-limitations"
     ]
   },
   {
@@ -46176,7 +46315,8 @@
       }
     ],
     "tags": [
-      "aiid"
+      "aiid",
+      "mit-risk-domain:7-ai-system-safety-failures-and-limitations"
     ]
   },
   {
@@ -46201,7 +46341,8 @@
       }
     ],
     "tags": [
-      "aiid"
+      "aiid",
+      "mit-risk-domain:4-malicious-actors-misuse"
     ]
   },
   {
@@ -46226,7 +46367,8 @@
       }
     ],
     "tags": [
-      "aiid"
+      "aiid",
+      "mit-risk-domain:7-ai-system-safety-failures-and-limitations"
     ]
   },
   {
@@ -46251,7 +46393,8 @@
       }
     ],
     "tags": [
-      "aiid"
+      "aiid",
+      "mit-risk-domain:7-ai-system-safety-failures-and-limitations"
     ]
   },
   {
@@ -46282,7 +46425,8 @@
       }
     ],
     "tags": [
-      "aiid"
+      "aiid",
+      "mit-risk-domain:4-malicious-actors-misuse"
     ]
   },
   {
@@ -46309,7 +46453,8 @@
       }
     ],
     "tags": [
-      "aiid"
+      "aiid",
+      "mit-risk-domain:4-malicious-actors-misuse"
     ]
   },
   {
@@ -46334,7 +46479,8 @@
       }
     ],
     "tags": [
-      "aiid"
+      "aiid",
+      "mit-risk-domain:7-ai-system-safety-failures-and-limitations"
     ]
   },
   {
@@ -46359,7 +46505,8 @@
       }
     ],
     "tags": [
-      "aiid"
+      "aiid",
+      "mit-risk-domain:2-privacy-security"
     ]
   },
   {
@@ -46390,7 +46537,8 @@
       }
     ],
     "tags": [
-      "aiid"
+      "aiid",
+      "mit-risk-domain:4-malicious-actors-misuse"
     ]
   },
   {
@@ -46415,7 +46563,8 @@
       }
     ],
     "tags": [
-      "aiid"
+      "aiid",
+      "mit-risk-domain:4-malicious-actors-misuse"
     ]
   },
   {
@@ -46440,7 +46589,8 @@
       }
     ],
     "tags": [
-      "aiid"
+      "aiid",
+      "mit-risk-domain:7-ai-system-safety-failures-and-limitations"
     ]
   },
   {
@@ -46465,7 +46615,8 @@
       }
     ],
     "tags": [
-      "aiid"
+      "aiid",
+      "mit-risk-domain:7-ai-system-safety-failures-and-limitations"
     ]
   },
   {
@@ -46490,7 +46641,8 @@
       }
     ],
     "tags": [
-      "aiid"
+      "aiid",
+      "mit-risk-domain:2-privacy-security"
     ]
   },
   {
@@ -46521,7 +46673,8 @@
       }
     ],
     "tags": [
-      "aiid"
+      "aiid",
+      "mit-risk-domain:4-malicious-actors-misuse"
     ]
   },
   {
@@ -46546,7 +46699,8 @@
       }
     ],
     "tags": [
-      "aiid"
+      "aiid",
+      "mit-risk-domain:7-ai-system-safety-failures-and-limitations"
     ]
   },
   {
@@ -46571,7 +46725,8 @@
       }
     ],
     "tags": [
-      "aiid"
+      "aiid",
+      "mit-risk-domain:3-misinformation"
     ]
   },
   {
@@ -46596,7 +46751,8 @@
       }
     ],
     "tags": [
-      "aiid"
+      "aiid",
+      "mit-risk-domain:3-misinformation"
     ]
   },
   {
@@ -46621,7 +46777,8 @@
       }
     ],
     "tags": [
-      "aiid"
+      "aiid",
+      "mit-risk-domain:5-human-computer-interaction"
     ]
   },
   {
@@ -46646,7 +46803,8 @@
       }
     ],
     "tags": [
-      "aiid"
+      "aiid",
+      "mit-risk-domain:7-ai-system-safety-failures-and-limitations"
     ]
   },
   {
@@ -46677,7 +46835,8 @@
       }
     ],
     "tags": [
-      "aiid"
+      "aiid",
+      "mit-risk-domain:4-malicious-actors-misuse"
     ]
   },
   {
@@ -46702,7 +46861,8 @@
       }
     ],
     "tags": [
-      "aiid"
+      "aiid",
+      "mit-risk-domain:2-privacy-security"
     ]
   },
   {
@@ -46733,7 +46893,8 @@
       }
     ],
     "tags": [
-      "aiid"
+      "aiid",
+      "mit-risk-domain:4-malicious-actors-misuse"
     ]
   },
   {
@@ -46758,7 +46919,8 @@
       }
     ],
     "tags": [
-      "aiid"
+      "aiid",
+      "mit-risk-domain:1-discrimination-and-toxicity"
     ]
   },
   {
@@ -46768,9 +46930,9 @@
     "date": "2024-07-01",
     "year": 2024,
     "category": "real-world",
-    "description": "AI Incident Database (AIID) entry #1737: Terrorism Suspect in Cornellà, Spain, Allegedly Used AI Editing Tools to Produce Jihadist Propaganda. Alleged deployer/developer: Ai Assisted Multimedia Editing Tool Developers, Extremists, Synthetic Media Creators, Synthetic Media Technology Developers, Terrorism Suspects. See the linked AIID entry for full narrative, sourcing, and classification.",
+    "description": "AI Incident Database (AIID) entry #1737: Terrorism Suspect in Cornellà, Spain, Allegedly Used AI Editing Tools to Produce Jihadist Propaganda. Alleged deployer/developer: Ai Assisted Multimedia Editing Tool Developers, Extremists, Synthetic Media Creators, Synthetic Media Generation Technology Developers, Terrorism Suspects. See the linked AIID entry for full narrative, sourcing, and classification.",
     "attack_vector": "other",
-    "affected": "Ai Assisted Multimedia Editing Tool Developers, Extremists, Synthetic Media Creators, Synthetic Media Technology Developers, Terrorism Suspects",
+    "affected": "Ai Assisted Multimedia Editing Tool Developers, Extremists, Synthetic Media Creators, Synthetic Media Generation Technology Developers, Terrorism Suspects",
     "severity": "Medium",
     "owasp_llm": [
       "LLM07"
@@ -46787,7 +46949,8 @@
       }
     ],
     "tags": [
-      "aiid"
+      "aiid",
+      "mit-risk-domain:4-malicious-actors-misuse"
     ]
   },
   {
@@ -46812,7 +46975,8 @@
       }
     ],
     "tags": [
-      "aiid"
+      "aiid",
+      "mit-risk-domain:4-malicious-actors-misuse"
     ]
   },
   {
@@ -46837,7 +47001,8 @@
       }
     ],
     "tags": [
-      "aiid"
+      "aiid",
+      "mit-risk-domain:4-malicious-actors-misuse"
     ]
   },
   {
@@ -46862,7 +47027,8 @@
       }
     ],
     "tags": [
-      "aiid"
+      "aiid",
+      "mit-risk-domain:7-ai-system-safety-failures-and-limitations"
     ]
   },
   {
@@ -46887,7 +47053,8 @@
       }
     ],
     "tags": [
-      "aiid"
+      "aiid",
+      "mit-risk-domain:1-discrimination-and-toxicity"
     ]
   },
   {
@@ -46912,7 +47079,8 @@
       }
     ],
     "tags": [
-      "aiid"
+      "aiid",
+      "mit-risk-domain:4-malicious-actors-misuse"
     ]
   },
   {
@@ -46937,7 +47105,8 @@
       }
     ],
     "tags": [
-      "aiid"
+      "aiid",
+      "mit-risk-domain:4-malicious-actors-misuse"
     ]
   },
   {
@@ -46962,7 +47131,8 @@
       }
     ],
     "tags": [
-      "aiid"
+      "aiid",
+      "mit-risk-domain:4-malicious-actors-misuse"
     ]
   },
   {
@@ -46993,7 +47163,8 @@
       }
     ],
     "tags": [
-      "aiid"
+      "aiid",
+      "mit-risk-domain:4-malicious-actors-misuse"
     ]
   },
   {
@@ -47024,7 +47195,8 @@
       }
     ],
     "tags": [
-      "aiid"
+      "aiid",
+      "mit-risk-domain:4-malicious-actors-misuse"
     ]
   },
   {
@@ -47049,7 +47221,8 @@
       }
     ],
     "tags": [
-      "aiid"
+      "aiid",
+      "mit-risk-domain:7-ai-system-safety-failures-and-limitations"
     ]
   },
   {
@@ -47080,7 +47253,8 @@
       }
     ],
     "tags": [
-      "aiid"
+      "aiid",
+      "mit-risk-domain:4-malicious-actors-misuse"
     ]
   },
   {
@@ -47105,7 +47279,8 @@
       }
     ],
     "tags": [
-      "aiid"
+      "aiid",
+      "mit-risk-domain:2-privacy-security"
     ]
   },
   {
@@ -47130,7 +47305,8 @@
       }
     ],
     "tags": [
-      "aiid"
+      "aiid",
+      "mit-risk-domain:4-malicious-actors-misuse"
     ]
   },
   {
@@ -47140,9 +47316,9 @@
     "date": "2026-07-21",
     "year": 2026,
     "category": "real-world",
-    "description": "AI Incident Database (AIID) entry #1758: Scammers Reportedly Used AI Images of Former Papua New Guinea Television Host in Sexualized Posts and Fake Giveaways. Alleged deployer/developer: Cybercriminals, Deepfake Creators, Deepfake Technology Developers, Impersonation Scammers, Scammers, Scammers Impersonating Jennifer Baing, Scammers In Papua New Guinea, Synthetic Image Generation Technology Developers, Synthetic Media Creators, Synthetic Media Technology Developers. See the linked AIID entry for full narrative, sourcing, and classification.",
+    "description": "AI Incident Database (AIID) entry #1758: Scammers Reportedly Used AI Images of Former Papua New Guinea Television Host in Sexualized Posts and Fake Giveaways. Alleged deployer/developer: Cybercriminals, Deepfake Creators, Deepfake Technology Developers, Impersonation Scammers, Scammers, Scammers Impersonating Jennifer Baing, Scammers In Papua New Guinea, Synthetic Image Generation Technology Developers, Synthetic Media Creators, Synthetic Media Generation Technology Developers. See the linked AIID entry for full narrative, sourcing, and classification.",
     "attack_vector": "other",
-    "affected": "Cybercriminals, Deepfake Creators, Deepfake Technology Developers, Impersonation Scammers, Scammers, Scammers Impersonating Jennifer Baing, Scammers In Papua New Guinea, Synthetic Image Generation Technology Developers, Synthetic Media Creators, Synthetic Media Technology Developers",
+    "affected": "Cybercriminals, Deepfake Creators, Deepfake Technology Developers, Impersonation Scammers, Scammers, Scammers Impersonating Jennifer Baing, Scammers In Papua New Guinea, Synthetic Image Generation Technology Developers, Synthetic Media Creators, Synthetic Media Generation Technology Developers",
     "severity": "Medium",
     "owasp_llm": [
       "LLM07"
@@ -47161,7 +47337,8 @@
       }
     ],
     "tags": [
-      "aiid"
+      "aiid",
+      "mit-risk-domain:4-malicious-actors-misuse"
     ]
   },
   {
@@ -47186,7 +47363,8 @@
       }
     ],
     "tags": [
-      "aiid"
+      "aiid",
+      "mit-risk-domain:2-privacy-security"
     ]
   },
   {
@@ -47217,7 +47395,8 @@
       }
     ],
     "tags": [
-      "aiid"
+      "aiid",
+      "mit-risk-domain:4-malicious-actors-misuse"
     ]
   },
   {
@@ -47242,7 +47421,8 @@
       }
     ],
     "tags": [
-      "aiid"
+      "aiid",
+      "mit-risk-domain:7-ai-system-safety-failures-and-limitations"
     ]
   },
   {
@@ -47267,7 +47447,8 @@
       }
     ],
     "tags": [
-      "aiid"
+      "aiid",
+      "mit-risk-domain:4-malicious-actors-misuse"
     ]
   },
   {
@@ -47277,9 +47458,9 @@
     "date": "2026-10-16",
     "year": 2026,
     "category": "real-world",
-    "description": "AI Incident Database (AIID) entry #1769: Man Allegedly Used AI-Altered Gun Photograph to Threaten Former Partner in Santa Helena de Goiás, Brazil. Alleged deployer/developer: Domestic Abuse Perpetrators, Men, Men And Boys, Synthetic Image Generation Technology Developers, Synthetic Media Creators, Synthetic Media Technology Developers. See the linked AIID entry for full narrative, sourcing, and classification.",
+    "description": "AI Incident Database (AIID) entry #1769: Man Allegedly Used AI-Altered Gun Photograph to Threaten Former Partner in Santa Helena de Goiás, Brazil. Alleged deployer/developer: Domestic Abuse Perpetrators, Men, Men And Boys, Synthetic Image Generation Technology Developers, Synthetic Media Creators, Synthetic Media Generation Technology Developers. See the linked AIID entry for full narrative, sourcing, and classification.",
     "attack_vector": "other",
-    "affected": "Domestic Abuse Perpetrators, Men, Men And Boys, Synthetic Image Generation Technology Developers, Synthetic Media Creators, Synthetic Media Technology Developers",
+    "affected": "Domestic Abuse Perpetrators, Men, Men And Boys, Synthetic Image Generation Technology Developers, Synthetic Media Creators, Synthetic Media Generation Technology Developers",
     "severity": "Medium",
     "owasp_llm": [],
     "owasp_asi": [],
@@ -47292,7 +47473,8 @@
       }
     ],
     "tags": [
-      "aiid"
+      "aiid",
+      "mit-risk-domain:4-malicious-actors-misuse"
     ]
   },
   {
@@ -47319,7 +47501,8 @@
       }
     ],
     "tags": [
-      "aiid"
+      "aiid",
+      "mit-risk-domain:2-privacy-security"
     ]
   },
   {
@@ -47346,7 +47529,8 @@
       }
     ],
     "tags": [
-      "aiid"
+      "aiid",
+      "mit-risk-domain:7-ai-system-safety-failures-and-limitations"
     ]
   },
   {
@@ -47371,7 +47555,8 @@
       }
     ],
     "tags": [
-      "aiid"
+      "aiid",
+      "mit-risk-domain:7-ai-system-safety-failures-and-limitations"
     ]
   },
   {
@@ -47400,7 +47585,8 @@
       }
     ],
     "tags": [
-      "aiid"
+      "aiid",
+      "mit-risk-domain:3-misinformation"
     ]
   },
   {
@@ -47431,7 +47617,8 @@
       }
     ],
     "tags": [
-      "aiid"
+      "aiid",
+      "mit-risk-domain:7-ai-system-safety-failures-and-limitations"
     ]
   },
   {
@@ -47460,7 +47647,8 @@
       }
     ],
     "tags": [
-      "aiid"
+      "aiid",
+      "mit-risk-domain:4-malicious-actors-misuse"
     ]
   },
   {
@@ -47485,7 +47673,8 @@
       }
     ],
     "tags": [
-      "aiid"
+      "aiid",
+      "mit-risk-domain:2-privacy-security"
     ]
   },
   {
@@ -47516,7 +47705,8 @@
       }
     ],
     "tags": [
-      "aiid"
+      "aiid",
+      "mit-risk-domain:4-malicious-actors-misuse"
     ]
   },
   {
@@ -47541,7 +47731,8 @@
       }
     ],
     "tags": [
-      "aiid"
+      "aiid",
+      "mit-risk-domain:7-ai-system-safety-failures-and-limitations"
     ]
   },
   {
@@ -47566,7 +47757,8 @@
       }
     ],
     "tags": [
-      "aiid"
+      "aiid",
+      "mit-risk-domain:2-privacy-security"
     ]
   },
   {
@@ -47591,7 +47783,8 @@
       }
     ],
     "tags": [
-      "aiid"
+      "aiid",
+      "mit-risk-domain:4-malicious-actors-misuse"
     ]
   },
   {
@@ -47616,7 +47809,8 @@
       }
     ],
     "tags": [
-      "aiid"
+      "aiid",
+      "mit-risk-domain:4-malicious-actors-misuse"
     ]
   },
   {
@@ -47641,7 +47835,8 @@
       }
     ],
     "tags": [
-      "aiid"
+      "aiid",
+      "mit-risk-domain:7-ai-system-safety-failures-and-limitations"
     ]
   },
   {
@@ -47666,7 +47861,8 @@
       }
     ],
     "tags": [
-      "aiid"
+      "aiid",
+      "mit-risk-domain:7-ai-system-safety-failures-and-limitations"
     ]
   },
   {
@@ -47676,9 +47872,9 @@
     "date": "2026-10-21",
     "year": 2026,
     "category": "real-world",
-    "description": "AI Incident Database (AIID) entry #1785: Spain's People's Party Reportedly Published Purported Deepfakes Featuring Fabricated Admissions of Misconduct. Alleged deployer/developer: Deepfake Creators, Deepfake Technology Developers, Partido Popular, People's Party (spain), Political Organizations, Synthetic Audio Generation Technology Developers, Synthetic Media Creators, Synthetic Media Technology Developers, Synthetic Video Generation Technology Developers, Voice Cloning Technology Developers. See the linked AIID entry for full narrative, sourcing, and classification.",
+    "description": "AI Incident Database (AIID) entry #1785: Spain's People's Party Reportedly Published Purported Deepfakes Featuring Fabricated Admissions of Misconduct. Alleged deployer/developer: Deepfake Creators, Deepfake Technology Developers, Partido Popular, People's Party (spain), Political Organizations, Synthetic Audio Generation Technology Developers, Synthetic Media Creators, Synthetic Media Generation Technology Developers, Synthetic Video Generation Technology Developers, Voice Cloning Technology Developers. See the linked AIID entry for full narrative, sourcing, and classification.",
     "attack_vector": "other",
-    "affected": "Deepfake Creators, Deepfake Technology Developers, Partido Popular, People's Party (spain), Political Organizations, Synthetic Audio Generation Technology Developers, Synthetic Media Creators, Synthetic Media Technology Developers, Synthetic Video Generation Technology Developers, Voice Cloning Technology Developers",
+    "affected": "Deepfake Creators, Deepfake Technology Developers, Partido Popular, People's Party (spain), Political Organizations, Synthetic Audio Generation Technology Developers, Synthetic Media Creators, Synthetic Media Generation Technology Developers, Synthetic Video Generation Technology Developers, Voice Cloning Technology Developers",
     "severity": "Medium",
     "owasp_llm": [
       "LLM07"
@@ -47697,7 +47893,8 @@
       }
     ],
     "tags": [
-      "aiid"
+      "aiid",
+      "mit-risk-domain:4-malicious-actors-misuse"
     ]
   },
   {
@@ -47707,9 +47904,9 @@
     "date": "2026-10-21",
     "year": 2026,
     "category": "real-world",
-    "description": "AI Incident Database (AIID) entry #1788: Purportedly AI-Generated Calls Impersonating Banks Reportedly Helped Steal €380,000 from Customers in the Netherlands. Alleged deployer/developer: Bank Helpdesk Fraud Ring In The Netherlands, Cybercriminals, Cybercriminals In The Netherlands, Deepfake Creators, Scammers, Synthetic Audio Generation Technology Developers, Synthetic Media Creators, Synthetic Media Technology Developers, Voice Phishers. See the linked AIID entry for full narrative, sourcing, and classification.",
+    "description": "AI Incident Database (AIID) entry #1788: Purportedly AI-Generated Calls Impersonating Banks Reportedly Helped Steal €380,000 from Customers in the Netherlands. Alleged deployer/developer: Bank Helpdesk Fraud Ring In The Netherlands, Cybercriminals, Cybercriminals In The Netherlands, Deepfake Creators, Scammers, Synthetic Audio Generation Technology Developers, Synthetic Media Creators, Synthetic Media Generation Technology Developers, Voice Phishers. See the linked AIID entry for full narrative, sourcing, and classification.",
     "attack_vector": "other",
-    "affected": "Bank Helpdesk Fraud Ring In The Netherlands, Cybercriminals, Cybercriminals In The Netherlands, Deepfake Creators, Scammers, Synthetic Audio Generation Technology Developers, Synthetic Media Creators, Synthetic Media Technology Developers, Voice Phishers",
+    "affected": "Bank Helpdesk Fraud Ring In The Netherlands, Cybercriminals, Cybercriminals In The Netherlands, Deepfake Creators, Scammers, Synthetic Audio Generation Technology Developers, Synthetic Media Creators, Synthetic Media Generation Technology Developers, Voice Phishers",
     "severity": "Medium",
     "owasp_llm": [
       "LLM07"
@@ -47728,7 +47925,8 @@
       }
     ],
     "tags": [
-      "aiid"
+      "aiid",
+      "mit-risk-domain:4-malicious-actors-misuse"
     ]
   },
   {
@@ -47753,7 +47951,8 @@
       }
     ],
     "tags": [
-      "aiid"
+      "aiid",
+      "mit-risk-domain:2-privacy-security"
     ]
   },
   {
@@ -47780,7 +47979,8 @@
       }
     ],
     "tags": [
-      "aiid"
+      "aiid",
+      "mit-risk-domain:4-malicious-actors-misuse"
     ]
   },
   {
@@ -47805,7 +48005,8 @@
       }
     ],
     "tags": [
-      "aiid"
+      "aiid",
+      "mit-risk-domain:4-malicious-actors-misuse"
     ]
   },
   {
@@ -47836,7 +48037,8 @@
       }
     ],
     "tags": [
-      "aiid"
+      "aiid",
+      "mit-risk-domain:2-privacy-security"
     ]
   },
   {
@@ -47867,7 +48069,8 @@
       }
     ],
     "tags": [
-      "aiid"
+      "aiid",
+      "mit-risk-domain:4-malicious-actors-misuse"
     ]
   },
   {
@@ -47899,7 +48102,8 @@
       }
     ],
     "tags": [
-      "aiid"
+      "aiid",
+      "mit-risk-domain:4-malicious-actors-misuse"
     ]
   },
   {
@@ -47924,7 +48128,8 @@
       }
     ],
     "tags": [
-      "aiid"
+      "aiid",
+      "mit-risk-domain:4-malicious-actors-misuse"
     ]
   },
   {
@@ -47949,7 +48154,8 @@
       }
     ],
     "tags": [
-      "aiid"
+      "aiid",
+      "mit-risk-domain:4-malicious-actors-misuse"
     ]
   },
   {
@@ -47974,7 +48180,8 @@
       }
     ],
     "tags": [
-      "aiid"
+      "aiid",
+      "mit-risk-domain:7-ai-system-safety-failures-and-limitations"
     ]
   },
   {
@@ -48005,7 +48212,8 @@
       }
     ],
     "tags": [
-      "aiid"
+      "aiid",
+      "mit-risk-domain:4-malicious-actors-misuse"
     ]
   },
   {
@@ -48030,7 +48238,8 @@
       }
     ],
     "tags": [
-      "aiid"
+      "aiid",
+      "mit-risk-domain:2-privacy-security"
     ]
   },
   {
@@ -48055,7 +48264,8 @@
       }
     ],
     "tags": [
-      "aiid"
+      "aiid",
+      "mit-risk-domain:7-ai-system-safety-failures-and-limitations"
     ]
   },
   {
@@ -48080,7 +48290,8 @@
       }
     ],
     "tags": [
-      "aiid"
+      "aiid",
+      "mit-risk-domain:7-ai-system-safety-failures-and-limitations"
     ]
   },
   {
@@ -48105,7 +48316,8 @@
       }
     ],
     "tags": [
-      "aiid"
+      "aiid",
+      "mit-risk-domain:7-ai-system-safety-failures-and-limitations"
     ]
   },
   {
@@ -48136,7 +48348,8 @@
       }
     ],
     "tags": [
-      "aiid"
+      "aiid",
+      "mit-risk-domain:7-ai-system-safety-failures-and-limitations"
     ]
   },
   {
@@ -48167,7 +48380,8 @@
       }
     ],
     "tags": [
-      "aiid"
+      "aiid",
+      "mit-risk-domain:7-ai-system-safety-failures-and-limitations"
     ]
   },
   {
@@ -48192,7 +48406,8 @@
       }
     ],
     "tags": [
-      "aiid"
+      "aiid",
+      "mit-risk-domain:7-ai-system-safety-failures-and-limitations"
     ]
   },
   {
@@ -48217,7 +48432,8 @@
       }
     ],
     "tags": [
-      "aiid"
+      "aiid",
+      "mit-risk-domain:7-ai-system-safety-failures-and-limitations"
     ]
   },
   {
@@ -48242,7 +48458,8 @@
       }
     ],
     "tags": [
-      "aiid"
+      "aiid",
+      "mit-risk-domain:2-privacy-security"
     ]
   },
   {
@@ -48267,7 +48484,8 @@
       }
     ],
     "tags": [
-      "aiid"
+      "aiid",
+      "mit-risk-domain:2-privacy-security"
     ]
   },
   {
@@ -48292,7 +48510,8 @@
       }
     ],
     "tags": [
-      "aiid"
+      "aiid",
+      "mit-risk-domain:1-discrimination-and-toxicity"
     ]
   },
   {
@@ -48317,7 +48536,8 @@
       }
     ],
     "tags": [
-      "aiid"
+      "aiid",
+      "mit-risk-domain:7-ai-system-safety-failures-and-limitations"
     ]
   },
   {
@@ -48342,7 +48562,8 @@
       }
     ],
     "tags": [
-      "aiid"
+      "aiid",
+      "mit-risk-domain:4-malicious-actors-misuse"
     ]
   },
   {
@@ -48369,7 +48590,8 @@
       }
     ],
     "tags": [
-      "aiid"
+      "aiid",
+      "mit-risk-domain:1-discrimination-and-toxicity"
     ]
   },
   {
@@ -48394,7 +48616,8 @@
       }
     ],
     "tags": [
-      "aiid"
+      "aiid",
+      "mit-risk-domain:2-privacy-security"
     ]
   },
   {
@@ -48419,7 +48642,8 @@
       }
     ],
     "tags": [
-      "aiid"
+      "aiid",
+      "mit-risk-domain:5-human-computer-interaction"
     ]
   },
   {
@@ -48444,7 +48668,8 @@
       }
     ],
     "tags": [
-      "aiid"
+      "aiid",
+      "mit-risk-domain:4-malicious-actors-misuse"
     ]
   },
   {
@@ -48471,7 +48696,8 @@
       }
     ],
     "tags": [
-      "aiid"
+      "aiid",
+      "mit-risk-domain:7-ai-system-safety-failures-and-limitations"
     ]
   },
   {
@@ -48502,7 +48728,8 @@
       }
     ],
     "tags": [
-      "aiid"
+      "aiid",
+      "mit-risk-domain:2-privacy-security"
     ]
   },
   {
@@ -48533,7 +48760,8 @@
       }
     ],
     "tags": [
-      "aiid"
+      "aiid",
+      "mit-risk-domain:4-malicious-actors-misuse"
     ]
   },
   {
@@ -48558,7 +48786,8 @@
       }
     ],
     "tags": [
-      "aiid"
+      "aiid",
+      "mit-risk-domain:7-ai-system-safety-failures-and-limitations"
     ]
   },
   {
@@ -48583,7 +48812,8 @@
       }
     ],
     "tags": [
-      "aiid"
+      "aiid",
+      "mit-risk-domain:7-ai-system-safety-failures-and-limitations"
     ]
   },
   {
@@ -48614,7 +48844,8 @@
       }
     ],
     "tags": [
-      "aiid"
+      "aiid",
+      "mit-risk-domain:7-ai-system-safety-failures-and-limitations"
     ]
   },
   {
@@ -48645,7 +48876,8 @@
       }
     ],
     "tags": [
-      "aiid"
+      "aiid",
+      "mit-risk-domain:4-malicious-actors-misuse"
     ]
   },
   {
@@ -48670,7 +48902,8 @@
       }
     ],
     "tags": [
-      "aiid"
+      "aiid",
+      "mit-risk-domain:7-ai-system-safety-failures-and-limitations"
     ]
   },
   {
@@ -48695,7 +48928,8 @@
       }
     ],
     "tags": [
-      "aiid"
+      "aiid",
+      "mit-risk-domain:4-malicious-actors-misuse"
     ]
   },
   {
@@ -48720,7 +48954,8 @@
       }
     ],
     "tags": [
-      "aiid"
+      "aiid",
+      "mit-risk-domain:7-ai-system-safety-failures-and-limitations"
     ]
   },
   {
@@ -48747,7 +48982,8 @@
       }
     ],
     "tags": [
-      "aiid"
+      "aiid",
+      "mit-risk-domain:3-misinformation"
     ]
   },
   {
@@ -48772,7 +49008,8 @@
       }
     ],
     "tags": [
-      "aiid"
+      "aiid",
+      "mit-risk-domain:3-misinformation"
     ]
   },
   {
@@ -48797,7 +49034,8 @@
       }
     ],
     "tags": [
-      "aiid"
+      "aiid",
+      "mit-risk-domain:3-misinformation"
     ]
   },
   {
@@ -48828,7 +49066,8 @@
       }
     ],
     "tags": [
-      "aiid"
+      "aiid",
+      "mit-risk-domain:4-malicious-actors-misuse"
     ]
   },
   {
@@ -48851,6 +49090,717 @@
       {
         "title": "AIID incident #1845",
         "url": "https://incidentdatabase.ai/cite/1845/",
+        "type": "report"
+      }
+    ],
+    "tags": [
+      "aiid",
+      "mit-risk-domain:2-privacy-security"
+    ]
+  },
+  {
+    "source_id": "AIID-1846",
+    "aiid_id": 1846,
+    "title": "Credentials Saved by Anthropic's Claude Code AI Coding Assistant Reportedly Appeared in Public Repositories",
+    "date": "2026-11-02",
+    "year": 2026,
+    "category": "real-world",
+    "description": "AI Incident Database (AIID) entry #1846: Credentials Saved by Anthropic's Claude Code AI Coding Assistant Reportedly Appeared in Public Repositories. Alleged deployer/developer: Ai Agent System Deployers, Ai Agent System Developers, Ai Coding Assistant Users, Anthropic, Chatbot Developers, Chatbot Users, Claude Code Users, Large Language Model Developers, Software Developers. See the linked AIID entry for full narrative, sourcing, and classification.",
+    "attack_vector": "other",
+    "affected": "Ai Agent System Deployers, Ai Agent System Developers, Ai Coding Assistant Users, Anthropic, Chatbot Developers, Chatbot Users, Claude Code Users, Large Language Model Developers, Software Developers",
+    "severity": "Medium",
+    "owasp_llm": [],
+    "owasp_asi": [],
+    "mitre_atlas": [],
+    "references": [
+      {
+        "title": "AIID incident #1846",
+        "url": "https://incidentdatabase.ai/cite/1846/",
+        "type": "report"
+      }
+    ],
+    "tags": [
+      "aiid",
+      "mit-risk-domain:2-privacy-security"
+    ]
+  },
+  {
+    "source_id": "AIID-1847",
+    "aiid_id": 1847,
+    "title": "EU Commission Reportedly Targeted in Cyberattack Involving AI Tool ARTEX",
+    "date": "2026-10-22",
+    "year": 2026,
+    "category": "real-world",
+    "description": "AI Incident Database (AIID) entry #1847: EU Commission Reportedly Targeted in Cyberattack Involving AI Tool ARTEX. Alleged deployer/developer: Agentic Threat Actors, Ai Agent System Deployers, Ai Agent System Developers, Artex Developers, Cybercriminals, Hackers, Threat Actors. See the linked AIID entry for full narrative, sourcing, and classification.",
+    "attack_vector": "data-exfiltration",
+    "affected": "Agentic Threat Actors, Ai Agent System Deployers, Ai Agent System Developers, Artex Developers, Cybercriminals, Hackers, Threat Actors",
+    "severity": "High",
+    "owasp_llm": [
+      "LLM02"
+    ],
+    "owasp_asi": [
+      "ASI03"
+    ],
+    "mitre_atlas": [
+      "AML.T0057"
+    ],
+    "references": [
+      {
+        "title": "AIID incident #1847",
+        "url": "https://incidentdatabase.ai/cite/1847/",
+        "type": "report"
+      }
+    ],
+    "tags": [
+      "aiid",
+      "mit-risk-domain:4-malicious-actors-misuse"
+    ]
+  },
+  {
+    "source_id": "AIID-1848",
+    "aiid_id": 1848,
+    "title": "Dayton Children's Hospital in Ohio Allegedly Disclosed AI Scribe Recordings of Pediatric Visits Without Consent",
+    "date": "2026-11-20",
+    "year": 2026,
+    "category": "real-world",
+    "description": "AI Incident Database (AIID) entry #1848: Dayton Children's Hospital in Ohio Allegedly Disclosed AI Scribe Recordings of Pediatric Visits Without Consent. Alleged deployer/developer: Abridge, Ai Enabled Healthcare System Developers, Ai Transcription Technology Developers, Dayton Children's Hospital, Healthcare Institutions, Hospitals, Medical Personnel. See the linked AIID entry for full narrative, sourcing, and classification.",
+    "attack_vector": "other",
+    "affected": "Abridge, Ai Enabled Healthcare System Developers, Ai Transcription Technology Developers, Dayton Children's Hospital, Healthcare Institutions, Hospitals, Medical Personnel",
+    "severity": "Medium",
+    "owasp_llm": [],
+    "owasp_asi": [],
+    "mitre_atlas": [],
+    "references": [
+      {
+        "title": "AIID incident #1848",
+        "url": "https://incidentdatabase.ai/cite/1848/",
+        "type": "report"
+      }
+    ],
+    "tags": [
+      "aiid",
+      "mit-risk-domain:2-privacy-security"
+    ]
+  },
+  {
+    "source_id": "AIID-1849",
+    "aiid_id": 1849,
+    "title": "Ford Electrician in Louisville, Kentucky, Reportedly Fired After an Alleged AI Theft Alert at a Self-Checkout Kiosk",
+    "date": "2026-05-16",
+    "year": 2026,
+    "category": "real-world",
+    "description": "AI Incident Database (AIID) entry #1849: Ford Electrician in Louisville, Kentucky, Reportedly Fired After an Alleged AI Theft Alert at a Self-Checkout Kiosk. Alleged deployer/developer: Aramark, Companies, Employers, Ford Motor Company, Self Checkout System Operators, Surveillance Technology Developers. See the linked AIID entry for full narrative, sourcing, and classification.",
+    "attack_vector": "other",
+    "affected": "Aramark, Companies, Employers, Ford Motor Company, Self Checkout System Operators, Surveillance Technology Developers",
+    "severity": "Medium",
+    "owasp_llm": [],
+    "owasp_asi": [],
+    "mitre_atlas": [],
+    "references": [
+      {
+        "title": "AIID incident #1849",
+        "url": "https://incidentdatabase.ai/cite/1849/",
+        "type": "report"
+      }
+    ],
+    "tags": [
+      "aiid",
+      "mit-risk-domain:7-ai-system-safety-failures-and-limitations"
+    ]
+  },
+  {
+    "source_id": "AIID-1851",
+    "aiid_id": 1851,
+    "title": "Amazon's Autonomous Delivery Drone Reportedly Struck a Cable and Damaged a Garage in Huntington Woods, Michigan",
+    "date": "2026-11-20",
+    "year": 2026,
+    "category": "real-world",
+    "description": "AI Incident Database (AIID) entry #1851: Amazon's Autonomous Delivery Drone Reportedly Struck a Cable and Damaged a Garage in Huntington Woods, Michigan. Alleged deployer/developer: Amazon, Autonomous Delivery Drone Developers, Autonomous Delivery Drone Operators. See the linked AIID entry for full narrative, sourcing, and classification.",
+    "attack_vector": "other",
+    "affected": "Amazon, Autonomous Delivery Drone Developers, Autonomous Delivery Drone Operators",
+    "severity": "Medium",
+    "owasp_llm": [],
+    "owasp_asi": [],
+    "mitre_atlas": [],
+    "references": [
+      {
+        "title": "AIID incident #1851",
+        "url": "https://incidentdatabase.ai/cite/1851/",
+        "type": "report"
+      }
+    ],
+    "tags": [
+      "aiid",
+      "mit-risk-domain:7-ai-system-safety-failures-and-limitations"
+    ]
+  },
+  {
+    "source_id": "AIID-1852",
+    "aiid_id": 1852,
+    "title": "AI Coding Agent Reportedly Exposed a Credential Used to Download Stored Customer Prompts at Model Host Together AI",
+    "date": "2026-11-21",
+    "year": 2026,
+    "category": "real-world",
+    "description": "AI Incident Database (AIID) entry #1852: AI Coding Agent Reportedly Exposed a Credential Used to Download Stored Customer Prompts at Model Host Together AI. Alleged deployer/developer: Ai Agent System Deployers, Ai Agent System Developers, Together Ai. See the linked AIID entry for full narrative, sourcing, and classification.",
+    "attack_vector": "other",
+    "affected": "Ai Agent System Deployers, Ai Agent System Developers, Together Ai",
+    "severity": "Medium",
+    "owasp_llm": [],
+    "owasp_asi": [],
+    "mitre_atlas": [],
+    "references": [
+      {
+        "title": "AIID incident #1852",
+        "url": "https://incidentdatabase.ai/cite/1852/",
+        "type": "report"
+      }
+    ],
+    "tags": [
+      "aiid",
+      "mit-risk-domain:2-privacy-security"
+    ]
+  },
+  {
+    "source_id": "AIID-1855",
+    "aiid_id": 1855,
+    "title": "Port St. Lucie, Florida, Man Reportedly Used AI-Cloned Voice of Streamer N3ON in $260,000 Cryptocurrency Fraud",
+    "date": "2026-04-09",
+    "year": 2026,
+    "category": "real-world",
+    "description": "AI Incident Database (AIID) entry #1855: Port St. Lucie, Florida, Man Reportedly Used AI-Cloned Voice of Streamer N3ON in $260,000 Cryptocurrency Fraud. Alleged deployer/developer: Cryptocurrency Scammers, Cybercriminals, David Anthony Sanchez, Deepfake Creators, Deepfake Technology Developers, Scammers, Synthetic Audio Generation Technology Developers, Synthetic Media Creators, Synthetic Media Generation Technology Developers, Voice Cloning Impersonation Scammers, Voice Cloning Technology Developers. See the linked AIID entry for full narrative, sourcing, and classification.",
+    "attack_vector": "other",
+    "affected": "Cryptocurrency Scammers, Cybercriminals, David Anthony Sanchez, Deepfake Creators, Deepfake Technology Developers, Scammers, Synthetic Audio Generation Technology Developers, Synthetic Media Creators, Synthetic Media Generation Technology Developers, Voice Cloning Impersonation Scammers, Voice Cloning Technology Developers",
+    "severity": "Medium",
+    "owasp_llm": [],
+    "owasp_asi": [],
+    "mitre_atlas": [
+      "AML.T0048"
+    ],
+    "references": [
+      {
+        "title": "AIID incident #1855",
+        "url": "https://incidentdatabase.ai/cite/1855/",
+        "type": "report"
+      }
+    ],
+    "tags": [
+      "aiid",
+      "mit-risk-domain:4-malicious-actors-misuse"
+    ]
+  },
+  {
+    "source_id": "AIID-1856",
+    "aiid_id": 1856,
+    "title": "AI Security-Testing Tool ARTEX Suspected in Breach of U.S. Intelligence Agencies' Unclassified Network",
+    "date": "2026-11-24",
+    "year": 2026,
+    "category": "real-world",
+    "description": "AI Incident Database (AIID) entry #1856: AI Security-Testing Tool ARTEX Suspected in Breach of U.S. Intelligence Agencies' Unclassified Network. Alleged deployer/developer: Agentic Threat Actors, Artex Developers, Autumn 27, Threat Actors. See the linked AIID entry for full narrative, sourcing, and classification.",
+    "attack_vector": "other",
+    "affected": "Agentic Threat Actors, Artex Developers, Autumn 27, Threat Actors",
+    "severity": "High",
+    "owasp_llm": [],
+    "owasp_asi": [],
+    "mitre_atlas": [],
+    "references": [
+      {
+        "title": "AIID incident #1856",
+        "url": "https://incidentdatabase.ai/cite/1856/",
+        "type": "report"
+      }
+    ],
+    "tags": [
+      "aiid",
+      "mit-risk-domain:4-malicious-actors-misuse"
+    ]
+  },
+  {
+    "source_id": "AIID-1857",
+    "aiid_id": 1857,
+    "title": "Massachusetts Reportedly Revoked a Driver's License After a False Facial Recognition Flag",
+    "date": "2011-04-01",
+    "year": 2011,
+    "category": "real-world",
+    "description": "AI Incident Database (AIID) entry #1857: Massachusetts Reportedly Revoked a Driver's License After a False Facial Recognition Flag. Alleged deployer/developer: Digimarc Id Systems, Facial Recognition System Developers, Government Agencies, Government Agencies Using Biometrics, Governments, Massachusetts Registry Of Motor Vehicles. See the linked AIID entry for full narrative, sourcing, and classification.",
+    "attack_vector": "other",
+    "affected": "Digimarc Id Systems, Facial Recognition System Developers, Government Agencies, Government Agencies Using Biometrics, Governments, Massachusetts Registry Of Motor Vehicles",
+    "severity": "Medium",
+    "owasp_llm": [],
+    "owasp_asi": [],
+    "mitre_atlas": [
+      "AML.T0048"
+    ],
+    "references": [
+      {
+        "title": "AIID incident #1857",
+        "url": "https://incidentdatabase.ai/cite/1857/",
+        "type": "report"
+      }
+    ],
+    "tags": [
+      "aiid",
+      "mit-risk-domain:7-ai-system-safety-failures-and-limitations"
+    ]
+  },
+  {
+    "source_id": "AIID-1860",
+    "aiid_id": 1860,
+    "title": "FDA Cited Michigan Drugmaker for Unreviewed AI-Written Records and Shipping Drugs Without Process Validation",
+    "date": "2025-10-28",
+    "year": 2025,
+    "category": "real-world",
+    "description": "AI Incident Database (AIID) entry #1860: FDA Cited Michigan Drugmaker for Unreviewed AI-Written Records and Shipping Drugs Without Process Validation. Alleged deployer/developer: Ai Agent System Deployers, Ai Agent System Developers, Pharmaceutical Manufacturers, Purolea Cosmetics Lab. See the linked AIID entry for full narrative, sourcing, and classification.",
+    "attack_vector": "other",
+    "affected": "Ai Agent System Deployers, Ai Agent System Developers, Pharmaceutical Manufacturers, Purolea Cosmetics Lab",
+    "severity": "Medium",
+    "owasp_llm": [],
+    "owasp_asi": [],
+    "mitre_atlas": [],
+    "references": [
+      {
+        "title": "AIID incident #1860",
+        "url": "https://incidentdatabase.ai/cite/1860/",
+        "type": "report"
+      }
+    ],
+    "tags": [
+      "aiid",
+      "mit-risk-domain:5-human-computer-interaction"
+    ]
+  },
+  {
+    "source_id": "AIID-1861",
+    "aiid_id": 1861,
+    "title": "Purportedly AI-Driven Phishing Campaign Reportedly Compromised Georgetown University Accounts in Washington, D.C.",
+    "date": "2026-12-02",
+    "year": 2026,
+    "category": "real-world",
+    "description": "AI Incident Database (AIID) entry #1861: Purportedly AI-Driven Phishing Campaign Reportedly Compromised Georgetown University Accounts in Washington, D.C.. Alleged deployer/developer: Cybercriminals, Developers Of Ai Systems Used In Phishing Campaigns, Phishers, Threat Actors, Unidentified Operators Of The Georgetown University Phishing Campaign. See the linked AIID entry for full narrative, sourcing, and classification.",
+    "attack_vector": "other",
+    "affected": "Cybercriminals, Developers Of Ai Systems Used In Phishing Campaigns, Phishers, Threat Actors, Unidentified Operators Of The Georgetown University Phishing Campaign",
+    "severity": "Medium",
+    "owasp_llm": [],
+    "owasp_asi": [],
+    "mitre_atlas": [
+      "AML.T0048"
+    ],
+    "references": [
+      {
+        "title": "AIID incident #1861",
+        "url": "https://incidentdatabase.ai/cite/1861/",
+        "type": "report"
+      }
+    ],
+    "tags": [
+      "aiid",
+      "mit-risk-domain:4-malicious-actors-misuse"
+    ]
+  },
+  {
+    "source_id": "AIID-1862",
+    "aiid_id": 1862,
+    "title": "Purported Deepfake Investment Video Reportedly Cost a Retiree in Salzburg State, Austria, €60,000",
+    "date": "2026-12-02",
+    "year": 2026,
+    "category": "real-world",
+    "description": "AI Incident Database (AIID) entry #1862: Purported Deepfake Investment Video Reportedly Cost a Retiree in Salzburg State, Austria, €60,000. Alleged deployer/developer: Cybercriminals, Deepfake Creators, Deepfake Technology Developers, Investment Scam Operators, Scammers, Synthetic Media Creators, Synthetic Media Generation Technology Developers, Synthetic Video Generation Technology Developers, Unidentified Operators Of The Flachgau Deepfake Investment Scam. See the linked AIID entry for full narrative, sourcing, and classification.",
+    "attack_vector": "other",
+    "affected": "Cybercriminals, Deepfake Creators, Deepfake Technology Developers, Investment Scam Operators, Scammers, Synthetic Media Creators, Synthetic Media Generation Technology Developers, Synthetic Video Generation Technology Developers, Unidentified Operators Of The Flachgau Deepfake Investment Scam",
+    "severity": "Medium",
+    "owasp_llm": [
+      "LLM07"
+    ],
+    "owasp_asi": [
+      "ASI09"
+    ],
+    "mitre_atlas": [
+      "AML.T0048"
+    ],
+    "references": [
+      {
+        "title": "AIID incident #1862",
+        "url": "https://incidentdatabase.ai/cite/1862/",
+        "type": "report"
+      }
+    ],
+    "tags": [
+      "aiid",
+      "mit-risk-domain:4-malicious-actors-misuse"
+    ]
+  },
+  {
+    "source_id": "AIID-1863",
+    "aiid_id": 1863,
+    "title": "Police Reportedly Detained a Filmmaker After a Purported Facial Recognition Mismatch in Odintsovo, Russia",
+    "date": "2021-10-18",
+    "year": 2021,
+    "category": "real-world",
+    "description": "AI Incident Database (AIID) entry #1863: Police Reportedly Detained a Filmmaker After a Purported Facial Recognition Mismatch in Odintsovo, Russia. Alleged deployer/developer: Facial Recognition System Deployers, Facial Recognition System Developers, Law Enforcement, Moscow Police, Police Departments, Police Departments In Russia, Surveillance Technology Developers. See the linked AIID entry for full narrative, sourcing, and classification.",
+    "attack_vector": "other",
+    "affected": "Facial Recognition System Deployers, Facial Recognition System Developers, Law Enforcement, Moscow Police, Police Departments, Police Departments In Russia, Surveillance Technology Developers",
+    "severity": "Medium",
+    "owasp_llm": [],
+    "owasp_asi": [],
+    "mitre_atlas": [
+      "AML.T0048"
+    ],
+    "references": [
+      {
+        "title": "AIID incident #1863",
+        "url": "https://incidentdatabase.ai/cite/1863/",
+        "type": "report"
+      }
+    ],
+    "tags": [
+      "aiid",
+      "mit-risk-domain:7-ai-system-safety-failures-and-limitations"
+    ]
+  },
+  {
+    "source_id": "AIID-1864",
+    "aiid_id": 1864,
+    "title": "Police Reported to Have Wrongfully Arrested a Bricklayer in Piauí, Brazil, After a Facial Recognition Search",
+    "date": "2020-10-07",
+    "year": 2020,
+    "category": "real-world",
+    "description": "AI Incident Database (AIID) entry #1864: Police Reported to Have Wrongfully Arrested a Bricklayer in Piauí, Brazil, After a Facial Recognition Search. Alleged deployer/developer: Civil Police Of Brazil's Federal District, Facial Recognition System Deployers, Facial Recognition System Developers, Federal District Identification Institute (brazil), Law Enforcement, Police Departments, Police Departments In Brazil, Surveillance Technology Developers. See the linked AIID entry for full narrative, sourcing, and classification.",
+    "attack_vector": "other",
+    "affected": "Civil Police Of Brazil's Federal District, Facial Recognition System Deployers, Facial Recognition System Developers, Federal District Identification Institute (brazil), Law Enforcement, Police Departments, Police Departments In Brazil, Surveillance Technology Developers",
+    "severity": "Medium",
+    "owasp_llm": [],
+    "owasp_asi": [],
+    "mitre_atlas": [
+      "AML.T0048"
+    ],
+    "references": [
+      {
+        "title": "AIID incident #1864",
+        "url": "https://incidentdatabase.ai/cite/1864/",
+        "type": "report"
+      }
+    ],
+    "tags": [
+      "aiid",
+      "mit-risk-domain:1-discrimination-and-toxicity"
+    ]
+  },
+  {
+    "source_id": "AIID-1867",
+    "aiid_id": 1867,
+    "title": "Character.ai Chatbot Service Reported to Have Inadequately Protected Minors' Data in Italy, Regulator Found",
+    "date": "2024-04-08",
+    "year": 2024,
+    "category": "real-world",
+    "description": "AI Incident Database (AIID) entry #1867: Character.ai Chatbot Service Reported to Have Inadequately Protected Minors' Data in Italy, Regulator Found. Alleged deployer/developer: Character.ai, Chatbot Developers, Large Language Model Developers. See the linked AIID entry for full narrative, sourcing, and classification.",
+    "attack_vector": "other",
+    "affected": "Character.ai, Chatbot Developers, Large Language Model Developers",
+    "severity": "Medium",
+    "owasp_llm": [],
+    "owasp_asi": [],
+    "mitre_atlas": [],
+    "references": [
+      {
+        "title": "AIID incident #1867",
+        "url": "https://incidentdatabase.ai/cite/1867/",
+        "type": "report"
+      }
+    ],
+    "tags": [
+      "aiid",
+      "mit-risk-domain:2-privacy-security"
+    ]
+  },
+  {
+    "source_id": "AIID-1868",
+    "aiid_id": 1868,
+    "title": "Suspected AI-Assisted Hack of U.S. SAT Administrator College Board Reportedly Exposed Account Data and Disrupted Financial Aid Applications",
+    "date": "2026-11-26",
+    "year": 2026,
+    "category": "real-world",
+    "description": "AI Incident Database (AIID) entry #1868: Suspected AI-Assisted Hack of U.S. SAT Administrator College Board Reportedly Exposed Account Data and Disrupted Financial Aid Applications. Alleged deployer/developer: Agentic Threat Actors, Ai Agent System Deployers, Ai Agent System Developers, Artex Developers, Threat Actors. See the linked AIID entry for full narrative, sourcing, and classification.",
+    "attack_vector": "data-exfiltration",
+    "affected": "Agentic Threat Actors, Ai Agent System Deployers, Ai Agent System Developers, Artex Developers, Threat Actors",
+    "severity": "Critical",
+    "owasp_llm": [
+      "LLM02"
+    ],
+    "owasp_asi": [
+      "ASI03"
+    ],
+    "mitre_atlas": [
+      "AML.T0057"
+    ],
+    "references": [
+      {
+        "title": "AIID incident #1868",
+        "url": "https://incidentdatabase.ai/cite/1868/",
+        "type": "report"
+      }
+    ],
+    "tags": [
+      "aiid",
+      "mit-risk-domain:4-malicious-actors-misuse"
+    ]
+  },
+  {
+    "source_id": "AIID-1869",
+    "aiid_id": 1869,
+    "title": "Purportedly AI-Generated Video Reportedly Impersonated a Dominican Newspaper Director to Promote a Suspected Investment Scam",
+    "date": "2026-12-02",
+    "year": 2026,
+    "category": "real-world",
+    "description": "AI Incident Database (AIID) entry #1869: Purportedly AI-Generated Video Reportedly Impersonated a Dominican Newspaper Director to Promote a Suspected Investment Scam. Alleged deployer/developer: Cybercriminals, Deepfake Creators, Deepfake Technology Developers, Impersonation Scammers, Investment Scam Operators, Scammers, Scammers Impersonating Persio Maldonado Sanchez, Synthetic Media Creators, Synthetic Media Generation Technology Developers, Synthetic Video Generation Technology Developers. See the linked AIID entry for full narrative, sourcing, and classification.",
+    "attack_vector": "other",
+    "affected": "Cybercriminals, Deepfake Creators, Deepfake Technology Developers, Impersonation Scammers, Investment Scam Operators, Scammers, Scammers Impersonating Persio Maldonado Sanchez, Synthetic Media Creators, Synthetic Media Generation Technology Developers, Synthetic Video Generation Technology Developers",
+    "severity": "Medium",
+    "owasp_llm": [
+      "LLM07"
+    ],
+    "owasp_asi": [
+      "ASI09"
+    ],
+    "mitre_atlas": [
+      "AML.T0048"
+    ],
+    "references": [
+      {
+        "title": "AIID incident #1869",
+        "url": "https://incidentdatabase.ai/cite/1869/",
+        "type": "report"
+      }
+    ],
+    "tags": [
+      "aiid",
+      "mit-risk-domain:4-malicious-actors-misuse"
+    ]
+  },
+  {
+    "source_id": "AIID-1870",
+    "aiid_id": 1870,
+    "title": "PolyBuzz AI Companion App Allegedly Exposed a Nine-Year-Old to Sexual and Violent Chats in Los Angeles County, California",
+    "date": "2026-06-22",
+    "year": 2026,
+    "category": "real-world",
+    "description": "AI Incident Database (AIID) entry #1870: PolyBuzz AI Companion App Allegedly Exposed a Nine-Year-Old to Sexual and Violent Chats in Los Angeles County, California. Alleged deployer/developer: Chatbot Developers, Cloud Whale Interactive Technology Llc, Google, Large Language Model Developers. See the linked AIID entry for full narrative, sourcing, and classification.",
+    "attack_vector": "other",
+    "affected": "Chatbot Developers, Cloud Whale Interactive Technology Llc, Google, Large Language Model Developers",
+    "severity": "Medium",
+    "owasp_llm": [],
+    "owasp_asi": [],
+    "mitre_atlas": [],
+    "references": [
+      {
+        "title": "AIID incident #1870",
+        "url": "https://incidentdatabase.ai/cite/1870/",
+        "type": "report"
+      }
+    ],
+    "tags": [
+      "aiid",
+      "mit-risk-domain:1-discrimination-and-toxicity"
+    ]
+  },
+  {
+    "source_id": "AIID-1871",
+    "aiid_id": 1871,
+    "title": "Food Delivery Platform DoorDash Reported a Purportedly AI-Assisted Data Breach Affecting Users in Four Countries",
+    "date": "2026-10-22",
+    "year": 2026,
+    "category": "real-world",
+    "description": "AI Incident Database (AIID) entry #1871: Food Delivery Platform DoorDash Reported a Purportedly AI-Assisted Data Breach Affecting Users in Four Countries. Alleged deployer/developer: Cybercriminals, Developers Of Ai Tools Used In Cyber Intrusions, Threat Actors. See the linked AIID entry for full narrative, sourcing, and classification.",
+    "attack_vector": "data-exfiltration",
+    "affected": "Cybercriminals, Developers Of Ai Tools Used In Cyber Intrusions, Threat Actors",
+    "severity": "High",
+    "owasp_llm": [
+      "LLM02"
+    ],
+    "owasp_asi": [
+      "ASI03"
+    ],
+    "mitre_atlas": [
+      "AML.T0057"
+    ],
+    "references": [
+      {
+        "title": "AIID incident #1871",
+        "url": "https://incidentdatabase.ai/cite/1871/",
+        "type": "report"
+      }
+    ],
+    "tags": [
+      "aiid",
+      "mit-risk-domain:4-malicious-actors-misuse"
+    ]
+  },
+  {
+    "source_id": "AIID-1872",
+    "aiid_id": 1872,
+    "title": "Purportedly AI-Generated Video Ads Allegedly Impersonated a Preacher and Physicians to Sell Unapproved Medicines in Bangladesh",
+    "date": "2025-02-15",
+    "year": 2025,
+    "category": "real-world",
+    "description": "AI Incident Database (AIID) entry #1872: Purportedly AI-Generated Video Ads Allegedly Impersonated a Preacher and Physicians to Sell Unapproved Medicines in Bangladesh. Alleged deployer/developer: Bangladesh Deepfake Medicine Scam Operators, Cybercriminals, Deepfake Creators, Deepfake Technology Developers, Impersonation Scammers, Scammers, Scammers Impersonating Religious Figures, Synthetic Audio Generation Technology Developers, Synthetic Media Creators, Synthetic Media Generation Technology Developers, Synthetic Video Generation Technology Developers, Voice Cloning Impersonation Scammers, Voice Cloning Technology Developers. See the linked AIID entry for full narrative, sourcing, and classification.",
+    "attack_vector": "other",
+    "affected": "Bangladesh Deepfake Medicine Scam Operators, Cybercriminals, Deepfake Creators, Deepfake Technology Developers, Impersonation Scammers, Scammers, Scammers Impersonating Religious Figures, Synthetic Audio Generation Technology Developers, Synthetic Media Creators, Synthetic Media Generation Technology Developers, Synthetic Video Generation Technology Developers, Voice Cloning Impersonation Scammers, Voice Cloning Technology Developers",
+    "severity": "Medium",
+    "owasp_llm": [
+      "LLM07"
+    ],
+    "owasp_asi": [
+      "ASI09"
+    ],
+    "mitre_atlas": [
+      "AML.T0048"
+    ],
+    "references": [
+      {
+        "title": "AIID incident #1872",
+        "url": "https://incidentdatabase.ai/cite/1872/",
+        "type": "report"
+      }
+    ],
+    "tags": [
+      "aiid",
+      "mit-risk-domain:4-malicious-actors-misuse"
+    ]
+  },
+  {
+    "source_id": "AIID-1873",
+    "aiid_id": 1873,
+    "title": "Virginia IT Firm's Purportedly AI-Generated Job Ads Allegedly Excluded Protected U.S. Workers",
+    "date": "2025-12-01",
+    "year": 2025,
+    "category": "real-world",
+    "description": "AI Incident Database (AIID) entry #1873: Virginia IT Firm's Purportedly AI-Generated Job Ads Allegedly Excluded Protected U.S. Workers. Alleged deployer/developer: Companies, Developers Of Ai Tools Used To Draft Job Advertisements, Elegant Enterprise Wide Solutions Inc., Recruitment Teams. See the linked AIID entry for full narrative, sourcing, and classification.",
+    "attack_vector": "other",
+    "affected": "Companies, Developers Of Ai Tools Used To Draft Job Advertisements, Elegant Enterprise Wide Solutions Inc., Recruitment Teams",
+    "severity": "Medium",
+    "owasp_llm": [],
+    "owasp_asi": [],
+    "mitre_atlas": [],
+    "references": [
+      {
+        "title": "AIID incident #1873",
+        "url": "https://incidentdatabase.ai/cite/1873/",
+        "type": "report"
+      }
+    ],
+    "tags": [
+      "aiid",
+      "mit-risk-domain:1-discrimination-and-toxicity"
+    ]
+  },
+  {
+    "source_id": "AIID-1876",
+    "aiid_id": 1876,
+    "title": "Facebook Pages Reportedly Impersonating a Governor in Mozambique Allegedly Used AI-Generated Images for a Fake Motorcycle Giveaway",
+    "date": "2026-11-09",
+    "year": 2026,
+    "category": "real-world",
+    "description": "AI Incident Database (AIID) entry #1876: Facebook Pages Reportedly Impersonating a Governor in Mozambique Allegedly Used AI-Generated Images for a Fake Motorcycle Giveaway. Alleged deployer/developer: Cybercriminals, Deepfake Creators, Deepfake Technology Developers, Impersonation Scammers, Scammers, Scammers Impersonating Alfeu Constantino Cuna, Synthetic Image Generation Technology Developers, Synthetic Media Creators, Synthetic Media Generation Technology Developers. See the linked AIID entry for full narrative, sourcing, and classification.",
+    "attack_vector": "other",
+    "affected": "Cybercriminals, Deepfake Creators, Deepfake Technology Developers, Impersonation Scammers, Scammers, Scammers Impersonating Alfeu Constantino Cuna, Synthetic Image Generation Technology Developers, Synthetic Media Creators, Synthetic Media Generation Technology Developers",
+    "severity": "Medium",
+    "owasp_llm": [
+      "LLM07"
+    ],
+    "owasp_asi": [
+      "ASI09"
+    ],
+    "mitre_atlas": [
+      "AML.T0048"
+    ],
+    "references": [
+      {
+        "title": "AIID incident #1876",
+        "url": "https://incidentdatabase.ai/cite/1876/",
+        "type": "report"
+      }
+    ],
+    "tags": [
+      "aiid",
+      "mit-risk-domain:4-malicious-actors-misuse"
+    ]
+  },
+  {
+    "source_id": "AIID-1878",
+    "aiid_id": 1878,
+    "title": "Two Uncrewed Boats Reportedly Collided During a U.S. Navy Autonomy Test off California",
+    "date": "2025-08-20",
+    "year": 2025,
+    "category": "real-world",
+    "description": "AI Incident Database (AIID) entry #1878: Two Uncrewed Boats Reportedly Collided During a U.S. Navy Autonomy Test off California. Alleged deployer/developer: Autonomous Maritime Systems Developers, Blacksea Technologies, Military Autonomous Systems Operators, Saronic Technologies, United States Navy, Unmanned Surface Vessel Manufacturers. See the linked AIID entry for full narrative, sourcing, and classification.",
+    "attack_vector": "other",
+    "affected": "Autonomous Maritime Systems Developers, Blacksea Technologies, Military Autonomous Systems Operators, Saronic Technologies, United States Navy, Unmanned Surface Vessel Manufacturers",
+    "severity": "Medium",
+    "owasp_llm": [],
+    "owasp_asi": [],
+    "mitre_atlas": [],
+    "references": [
+      {
+        "title": "AIID incident #1878",
+        "url": "https://incidentdatabase.ai/cite/1878/",
+        "type": "report"
+      }
+    ],
+    "tags": [
+      "aiid"
+    ]
+  },
+  {
+    "source_id": "AIID-1879",
+    "aiid_id": 1879,
+    "title": "Data Breach Exposed Traveler Photos from a U.S. Border Facial Recognition Pilot in Texas",
+    "date": "2019-05-13",
+    "year": 2019,
+    "category": "real-world",
+    "description": "AI Incident Database (AIID) entry #1879: Data Breach Exposed Traveler Photos from a U.S. Border Facial Recognition Pilot in Texas. Alleged deployer/developer: Biometric Identity Verification Technology Developers, Government Agencies, Government Agencies Using Biometrics, Governments, Perceptics, Unisys Corporation, United States Customs And Border Protection, United States Government. See the linked AIID entry for full narrative, sourcing, and classification.",
+    "attack_vector": "data-exfiltration",
+    "affected": "Biometric Identity Verification Technology Developers, Government Agencies, Government Agencies Using Biometrics, Governments, Perceptics, Unisys Corporation, United States Customs And Border Protection, United States Government",
+    "severity": "Critical",
+    "owasp_llm": [
+      "LLM02"
+    ],
+    "owasp_asi": [
+      "ASI03",
+      "ASI05",
+      "ASI10"
+    ],
+    "mitre_atlas": [
+      "AML.T0048",
+      "AML.T0057"
+    ],
+    "references": [
+      {
+        "title": "AIID incident #1879",
+        "url": "https://incidentdatabase.ai/cite/1879/",
+        "type": "report"
+      }
+    ],
+    "tags": [
+      "aiid"
+    ]
+  },
+  {
+    "source_id": "AIID-1880",
+    "aiid_id": 1880,
+    "title": "Police Linked a Purportedly AI-Generated ID to a Fraud Scheme That Led to Three Court Summonses for a Woman in Melilla, Spain",
+    "date": "2026-12-03",
+    "year": 2026,
+    "category": "real-world",
+    "description": "AI Incident Database (AIID) entry #1880: Police Linked a Purportedly AI-Generated ID to a Fraud Scheme That Led to Three Court Summonses for a Woman in Melilla, Spain. Alleged deployer/developer: Cybercriminals, Scammers, Synthetic Image Generation Technology Developers, Synthetic Media Creators, Synthetic Media Generation Technology Developers. See the linked AIID entry for full narrative, sourcing, and classification.",
+    "attack_vector": "other",
+    "affected": "Cybercriminals, Scammers, Synthetic Image Generation Technology Developers, Synthetic Media Creators, Synthetic Media Generation Technology Developers",
+    "severity": "Medium",
+    "owasp_llm": [],
+    "owasp_asi": [],
+    "mitre_atlas": [
+      "AML.T0048"
+    ],
+    "references": [
+      {
+        "title": "AIID incident #1880",
+        "url": "https://incidentdatabase.ai/cite/1880/",
         "type": "report"
       }
     ],
