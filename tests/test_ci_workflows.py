@@ -333,3 +333,83 @@ def test_cve_enrich_budget_check_fires():
     assert any("job cap" in p for p in cve_enrich_budget_problems(t.replace("timeout-minutes: 150", "timeout-minutes: 120")))
     assert any("under 1.3x" in p for p in cve_enrich_budget_problems(t.replace("timeout-minutes: 60  # measured 35", "timeout-minutes: 40  # measured 35")))
     assert any("not below the job cap" in p for p in cve_enrich_budget_problems(t.replace("timeout-minutes: 60  # measured 35", "timeout-minutes: 150  # measured 35")))
+
+
+# ---- W3b (audit R29): the Windows job and its skip context ----
+
+ALLOWLIST = ROOT / "tests" / "ci_skip_allowlist.json"
+
+
+def windows_problems(wf_text: str, allowlist_text: str) -> list[str]:
+    import json
+
+    problems = []
+    doc = yaml.safe_load(wf_text)
+    job = doc["jobs"]["windows"]
+    if job.get("runs-on") != "windows-latest":
+        problems.append("the windows job must run on windows-latest")
+    trig = on(doc)
+    for t in ("pull_request", "schedule", "workflow_dispatch"):
+        if t not in trig:
+            problems.append(f"windows.yml must trigger on {t}")
+    if "main" not in (trig.get("push") or {}).get("branches", []):
+        problems.append("windows.yml must run on push to main")
+    step = next((s for s in job["steps"] if re.search(r"(?m)^\s*pytest tests\b", s.get("run", ""))), None)
+    if step is None:
+        return problems + ["the windows job runs no pytest"]
+    env = step.get("env") or {}
+    if env.get("GENAI_CI_SKIP_CONTEXT") != "windows":
+        problems.append("the windows pytest step must use GENAI_CI_SKIP_CONTEXT: windows")
+    if env.get("GENAI_CI_SKIP_ALLOWLIST") != "tests/ci_skip_allowlist.json":
+        problems.append("the windows pytest step must use the skip allowlist")
+    if env.get("REQUIRE_DATASETS") != "1":
+        problems.append("the windows pytest step must set REQUIRE_DATASETS=1")
+    if not any("datasets" in s.get("run", "") and "pip install" in s.get("run", "") for s in job["steps"]):
+        problems.append("the windows job must install datasets")
+    checkout = next(s for s in job["steps"] if "actions/checkout" in s.get("uses", ""))
+    if (checkout.get("with") or {}).get("fetch-depth") != 0:
+        problems.append("the windows checkout must be fetch-depth: 0")
+    if not step.get("timeout-minutes") or step["timeout-minutes"] >= job["timeout-minutes"]:
+        problems.append("the unit-test step cap must be below the job cap")
+    entries = json.loads(allowlist_text)["skips"]
+    win = [e for e in entries if "windows" in e.get("contexts", [])]
+    if not any(e["test"].endswith("test_udp_sendmsg_to_remote_raises") for e in win):
+        problems.append("the Windows-only sendmsg skip is not allowlisted for context windows")
+    for e in entries:
+        if e["test"].endswith("test_udp_sendmsg_to_remote_raises") and set(e.get("contexts", [])) != {"windows"}:
+            problems.append("the sendmsg skip is structural on Windows only: on Linux that test must RUN")
+    return problems
+
+
+def test_windows_job_is_wired_like_the_other_pytest_jobs():
+    assert windows_problems(WF_DIR.joinpath("windows.yml").read_text(encoding="utf-8"),
+                            ALLOWLIST.read_text(encoding="utf-8")) == []
+
+
+def test_windows_check_fires():
+    t = (WF_DIR / "windows.yml").read_text(encoding="utf-8")
+    al = ALLOWLIST.read_text(encoding="utf-8")
+    assert windows_problems(t, al) == []  # control
+
+    def fires(text, needle, allow=al):
+        assert any(needle in p for p in windows_problems(text, allow)), needle
+
+    fires(t.replace("windows-latest", "ubuntu-latest"), "windows-latest")
+    fires(t.replace("GENAI_CI_SKIP_CONTEXT: windows", "GENAI_CI_SKIP_CONTEXT: validate"), "GENAI_CI_SKIP_CONTEXT")
+    fires(t.replace("          GENAI_CI_SKIP_ALLOWLIST: tests/ci_skip_allowlist.json\n", ""), "skip allowlist")
+    fires(t.replace('REQUIRE_DATASETS: "1"', 'REQUIRE_DATASETS: "0"'), "REQUIRE_DATASETS")
+    fires(t.replace("  pull_request:\n", ""), "pull_request")
+    fires(t.replace("  schedule:\n    - cron: \"17 3 * * *\"\n", ""), "schedule")
+    fires(t.replace("          fetch-depth: 0", "          fetch-depth: 1"), "fetch-depth")
+    fires(t.replace("        timeout-minutes: 60\n        run: pytest", "        timeout-minutes: 75\n        run: pytest"), "below the job cap")
+    # the allowlist side: drop the windows entry, or widen it to Linux
+    import json
+    d = json.loads(al)
+    d["skips"] = [e for e in d["skips"] if not e["test"].endswith("test_udp_sendmsg_to_remote_raises")]
+    fires(t, "not allowlisted", json.dumps(d))
+    d = json.loads(al)
+    for e in d["skips"]:
+        if e["test"].endswith("test_udp_sendmsg_to_remote_raises"):
+            e["contexts"] = ["windows", "validate"]
+    fires(t, "must RUN", json.dumps(d))
+
