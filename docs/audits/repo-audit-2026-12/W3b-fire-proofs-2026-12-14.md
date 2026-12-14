@@ -104,6 +104,19 @@ Fire-proofs (`tests/test_main_red.py`): a red scheduled Windows run on main open
 
 This changes what `ci_status.py` treats as OPTIONAL: a red Windows run on a SHA blocks a PASS.
 
+### Bounce-1 plants (real files, restored with `git checkout`)
+
+| Plant | Result |
+|---|---|
+| `main_red.py`: `EVENTS = {}` (push-only as before) | 3 FAILED, incl. `test_red_scheduled_windows_run_on_main_opens_an_issue` |
+| `main-red-alert.yml`: `if:` back to push-only | `test_alert_job_condition_admits_scheduled_windows_runs_and_nothing_else_scheduled` FAILED |
+| same `if:` admitting ANY scheduled workflow | same test FAILED |
+| `collect()` queries `push` only | 2 FAILED (`test_collect_...`) |
+| `dispatch-pr-ci.yml`: head read from `git/ref/heads/main` (the reviewer's mutation) | 9 FAILED, first `test_both_runs_succeed_posts_pending_then_success_for_each` |
+| `dispatch-pr-ci.yml`: status posted to `/statuses/main` | 10 FAILED |
+
+The fake `gh` in `tests/test_dispatch_pr_ci.py` now resolves only `repos/o/r/git/ref/heads/<FAKE_BRANCH>`, accepts a POST only at `repos/o/r/statuses/<head sha>`, and the test asserts that exact path (the old `"statuses" in p` could not fail).
+
 ## Verification
 
 - `actionlint 1.7.12` (`-shellcheck= -pyflakes=`; shellcheck and pyflakes are not installed here): clean on all workflows.
