@@ -124,3 +124,49 @@ def test_built_card_states_the_cc_by_release_boundary(tmp_path):
     assert "Releases up to and including v2.14.0 were published under CC BY 4.0 and stay under it." in card
     assert "{last_cc_by_release}" not in card
     assert "Data is released under **CC BY-SA 4.0** overall (`license: cc-by-sa-4.0` above" in card
+
+
+# --- AIAAIC rows: same licence as the dataset, attribution obligation kept ---------------
+
+
+def _aiaaic_errors(card: str, notice: str) -> list[str]:
+    card, notice = " ".join(card.split()), " ".join(notice.split())
+    errs = []
+    for needle in ("is under the same licence as the dataset (CC BY-SA 4.0) and keeps its attribution obligation to AIAAIC",
+                   "AIAAIC-derived rows are under the same licence as the dataset and keep their attribution obligation to AIAAIC"):
+        if needle not in card:
+            errs.append(f"card lacks: {needle}")
+    if "additional, row-level" in card or "with exceptions that travel with specific rows" in card:
+        errs.append("card still presents AIAAIC's CC BY-SA 4.0 as an exception")
+    # NOTICE-DATA says the same thing (D191)
+    if "the licence of the AIAAIC-derived rows are now the same licence" not in notice:
+        errs.append("NOTICE-DATA lost the same-licence statement")
+    if "does not remove the attribution obligation to AIAAIC" not in notice:
+        errs.append("NOTICE-DATA lost the kept-attribution statement")
+    return errs
+
+
+def test_hf_card_and_notice_data_say_the_same_about_aiaaic_rows(tmp_path):
+    hf.build(tmp_path)
+    card = (tmp_path / "README.md").read_text(encoding="utf-8")
+    notice = (ROOT / "NOTICE-DATA").read_text(encoding="utf-8")
+    assert _aiaaic_errors(card, notice) == []
+    # the inputs that make it fail
+    assert _aiaaic_errors(card.replace("is under the same licence as the dataset (CC BY-SA 4.0)", "carries an additional, row-level"), notice)
+    assert _aiaaic_errors(card, " ".join(notice.split()).replace("does not remove the attribution obligation", "removes the attribution obligation"))
+
+
+def test_citation_cff_types_are_in_the_cff_1_2_0_enum():
+    """Skipped where cffconvert (which ships the 1.2.0 schema, and pins jsonschema<4) is not installed."""
+    import importlib.util
+    spec = importlib.util.find_spec("cffconvert")
+    if spec is None or not spec.submodule_search_locations:
+        pytest.skip("cffconvert not installed")
+    schema = json.loads((Path(next(iter(spec.submodule_search_locations))) / "schemas" / "1.2.0" / "schema.json")
+                        .read_text(encoding="utf-8"))
+    ref = schema["properties"]["preferred-citation"]["$ref"].rsplit("/", 1)[1]
+    enum = schema["definitions"][ref]["properties"]["type"]["enum"]
+    cff = (ROOT / "CITATION.cff").read_text(encoding="utf-8")
+    m = re.search(r"^preferred-citation:\n  type: (\S+)", cff, flags=re.M)
+    assert m and m.group(1) in enum, (m and m.group(1))
+    assert "dataset" not in enum   # the value that was wrong before D191 part B

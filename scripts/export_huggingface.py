@@ -212,12 +212,11 @@ cite the **AIAAIC Repository** — those whose description derives from
 AIAAIC's sheet (`description_source == "aiaaic"`) plus a smaller set of hand-curated
 rows whose title and categorical facts derive from AIAAIC directly (current count
 audited in `docs/SOURCE_LICENSES.md` §1.1, not restated here to avoid drift) —
-carries an *additional*, row-level **CC BY-SA 4.0** attribution/share-alike obligation — this
-does not apply project-wide, only to those specific rows. Each such row carries a
+is under the same licence as the dataset (CC BY-SA 4.0) and keeps its attribution obligation to
+AIAAIC. Each such row carries a
 machine-readable `content_license` field (`source`, `license`, `attribution`,
 `obligations`) naming AIAAIC as the attribution target; redistributing or adapting
-one of those rows' content should honor that row's attribution and share-alike
-obligation. A separate, open question about an EU/UK *sui generis* database right
+one of those rows' content should honor that row's attribution obligation to AIAAIC. A separate, open question about an EU/UK *sui generis* database right
 over the AIAAIC extraction is tracked in `NOTICE-DATA` (shipped in this repository) and in the source
 repository's `docs/SOURCE_LICENSES.md` (§1.1) and is **not** resolved by this row-level marker.
 
@@ -274,7 +273,7 @@ repository keep their own upstream terms and are not shipped here. `NOTICE-DATA`
 - **Build provenance:** `build_manifest.json` (commit, build time, counts, taxonomy versions), `SHA256SUMS` (`sha256sum -c`) and the licence notice files `NOTICE-DATA`, `LICENSE-DATA`, `LICENSES/Apache-2.0.txt` and `LICENSES/CC-BY-4.0.txt` ship beside `incidents.jsonl` in this repository
 - **Citation:** [`CITATION.cff`](https://github.com/emmanuelgjr/genai_incidents/blob/main/CITATION.cff) · DOI [10.5281/zenodo.20248675](https://doi.org/10.5281/zenodo.20248675) (Zenodo concept DOI, always resolves to the latest release)
 
-**Licence:** data **CC-BY-SA-4.0**, with exceptions that travel with specific rows or files: AIAAIC-citing rows carry a CC BY-SA 4.0 attribution/share-alike obligation (row-level `content_license`); rows or text derived from the CVE Program (CVE Terms of Use), AVID (MIT), the hackingincidents.ai ledger (MIT) and MITRE ATLAS and garak (Apache-2.0) carry upstream copyright and permission notices, reproduced in `NOTICE-DATA`, which ships in this repository with `LICENSE-DATA`, `LICENSES/Apache-2.0.txt` and `LICENSES/CC-BY-4.0.txt`; the OWASP mapping files (CC BY-SA 4.0, not part of this dataset) are in the source repository. See Licensing above. Code Apache-2.0.
+**Licence:** data **CC-BY-SA-4.0**. AIAAIC-derived rows are under the same licence as the dataset and keep their attribution obligation to AIAAIC (row-level `content_license`). Terms that travel with other specific rows or files: rows or text derived from the CVE Program (CVE Terms of Use), AVID (MIT), the hackingincidents.ai ledger (MIT) and MITRE ATLAS and garak (Apache-2.0) carry upstream copyright and permission notices, reproduced in `NOTICE-DATA`, which ships in this repository with `LICENSE-DATA`, `LICENSES/Apache-2.0.txt` and `LICENSES/CC-BY-4.0.txt`; the OWASP mapping files (CC BY-SA 4.0, not part of this dataset) are in the source repository. See Licensing above. Code Apache-2.0.
 """
 
 
