@@ -69,7 +69,7 @@ jobs:
           mkdir -p docs/data
           cp data/incidents.min.json docs/data/incidents.min.json
       # D172 R1/R10: the Pages root serves the licence notices (docs/NOTICE-DATA,
-      # docs/LICENSE-DATA, docs/LICENSES/Apache-2.0.txt), copied from the repo
+      # docs/LICENSE-DATA, docs/LICENSES/Apache-2.0.txt, docs/LICENSES/CC-BY-4.0.txt), copied from the repo
       # root so there is one hand-maintained source. The site footers link to
       # NOTICE-DATA relatively. The data/, taxii2/ and misp/ trees get their own
       # copies, listed in their SHA256SUMS, from gen_data_integrity.py below.

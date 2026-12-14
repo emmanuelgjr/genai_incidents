@@ -8,9 +8,9 @@ Reads the already-generated exports (``make stix taxii misp``) and writes to
     taxii2.zip            the static TAXII collection (docs/taxii2/)
     misp-feed.zip         the MISP feed (docs/misp/)
     NOTICE-DATA           licence notices, byte-identical to the repo root (D172):
-    LICENSE-DATA          these three ride with every copy of the dataset; the
-    Apache-2.0.txt        Apache text is LICENSES/Apache-2.0.txt, flattened
-                          because a release upload has no directories
+    LICENSE-DATA          these four ride with every copy of the dataset; the
+    Apache-2.0.txt        Apache and CC BY 4.0 texts are LICENSES/*.txt, flattened
+    CC-BY-4.0.txt         because a release upload has no directories
     build_manifest.json   commit, built_at, counts, taxonomy_versions
     SHA256SUMS            ``sha256sum -c`` over every file above
 

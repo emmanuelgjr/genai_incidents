@@ -18,7 +18,7 @@ def test_build_emits_jsonl_and_card(tmp_path):
     # dataset card has the required HF front matter
     card = (tmp_path / "README.md").read_text(encoding="utf-8")
     assert card.startswith("---")
-    assert "license: cc-by-4.0" in card
+    assert "license: cc-by-sa-4.0" in card
     assert "configs:" in card and "data_files: incidents.parquet" in card
 
 

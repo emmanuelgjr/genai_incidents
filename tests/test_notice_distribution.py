@@ -1,5 +1,5 @@
 """D172 (licence-notice compliance): every distributed copy of the dataset ships
-NOTICE-DATA, LICENSE-DATA and LICENSES/Apache-2.0.txt, byte-identical to the
+NOTICE-DATA, LICENSE-DATA, LICENSES/Apache-2.0.txt and LICENSES/CC-BY-4.0.txt, byte-identical to the
 repo root, and lists them in its checksums where it has any.
 
 Each surface that can be built offline is built here and checked per file for
@@ -50,7 +50,7 @@ def test_the_three_source_files_exist_and_the_apache_text_is_the_licence():
     assert "Apache License" in apache and "Version 2.0, January 2004" in apache
     assert "TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION" in apache
     # reuse lint's complaint: used SPDX ids need their texts
-    for lic in ("MIT", "CC-BY-4.0", "Apache-2.0"):
+    for lic in ("MIT", "CC-BY-4.0", "CC-BY-SA-4.0", "Apache-2.0"):
         assert (ROOT / "LICENSES" / f"{lic}.txt").is_file(), lic
 
 
@@ -220,10 +220,10 @@ def test_docs_copies_of_the_notices_are_build_products_not_second_sources():
 # --- package metadata ----------------------------------------------------------------
 
 
-def test_pyproject_declares_mit_and_cc_by_and_ships_the_apache_text():
+def test_pyproject_declares_apache_and_cc_by_sa_and_ships_the_apache_text():
     tomllib = pytest.importorskip("tomllib")              # Python 3.11+
     proj = tomllib.loads((ROOT / "pyproject.toml").read_text(encoding="utf-8"))["project"]
-    assert proj["license"] == "MIT AND CC-BY-4.0"
+    assert proj["license"] == "Apache-2.0 AND CC-BY-SA-4.0"
     assert "NOTICE-DATA" in proj["license-files"] and "LICENSES/Apache-2.0.txt" in proj["license-files"]
     assert not any(c.startswith("License ::") for c in proj["classifiers"])
 
@@ -383,11 +383,11 @@ def test_live_surfaces_do_not_promise_the_llm_rewrite_for_the_next_release():
         assert _stale_rewrite_errors(path, text) == [], path
     assert D96_RULING in " ".join(texts["docs/SOURCE_LICENSES.md"].split()), "the kept ruling string moved"
 
-    # (a) README: a promise before "See NOTICE-DATA" in the OWASP LLM bullet
+    # (a) README: a promise after "stays on these files as described here." in the OWASP LLM bullet
     readme = " ".join(texts["README.md"].split())
-    a = "carve-out described here. See [`NOTICE-DATA`]"
+    a = "the OWASP attribution stays on these files as described here."   # D191: README no longer says "See NOTICE-DATA" after it
     assert a in readme
-    mut = readme.replace(a, "carve-out described here. The rewrite will land in the next release. See [`NOTICE-DATA`]", 1)
+    mut = readme.replace(a, a + " The rewrite will land in the next release.", 1)
     assert any("next release" in e for e in _stale_rewrite_errors("README.md", mut))
     # (b) dep5: the OWASP LLM stanza
     dep5 = " ".join(texts[".reuse/dep5"].split())

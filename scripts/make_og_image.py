@@ -108,7 +108,7 @@ def main() -> None:
         raise SystemExit(f"og-image: taxonomy line wraps to {len(lines)} lines: {lines}")
     for i, line in enumerate(lines):
         draw.text((64, 268 + 36 * i), line, font=tax_font, fill=MUTED)
-    draw.text((760, 470), "open data · CC-BY-4.0", font=_font(26), fill=RUST)
+    draw.text((760, 470), "open data · CC-BY-SA-4.0", font=_font(26), fill=RUST)
     draw.text((760, 510), "emmanuelgjr.github.io/genai_incidents",
               font=_font(24), fill=MUTED)
 
