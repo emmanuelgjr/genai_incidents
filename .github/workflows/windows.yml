@@ -7,7 +7,7 @@ name: Windows tests
 # is not listed in tests/ci_skip_allowlist.json for that context fails the run.
 #
 # Cost, measured on a branch push (run 49377843252, 2026-12-14): 22.3 min wall (Unit tests
-# 20.4 min), against validate.yml's 17-27 min per Linux leg. It runs in PARALLEL with the Linux
+# 20.4 min), against 19-30 min wall per Linux validate leg (runs 49377966106 and 49390803618). It runs in PARALLEL with the Linux
 # legs, so on a PR it adds runner minutes but no wall-clock time; that is why it runs on every
 # PR and every push to main (same triggers as validate.yml) and not only nightly. The nightly
 # run on main catches a change that arrives without a merge (a new dependency release).

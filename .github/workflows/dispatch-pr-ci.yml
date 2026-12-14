@@ -24,7 +24,9 @@ name: Dispatch PR CI (reusable)
 #   failure  it concluded failure or timed_out
 #   error    the dispatch failed, no run appeared, the run was cancelled/skipped, or the
 #            wait ran out: in every case there is NO green independent CI for this head
-# Unverified until a live refresh: every status post in this file (see the W3b report).
+# Live-proven on a probe branch (commit statuses on 010aa385: validate failure, a11y success;
+# on 6253ffbe: both success; docs/audits/repo-audit-2026-12/W3b-fire-proofs-2026-12-14.md). Not yet
+# exercised by a real refresh PR: the `pr_number` outputs and the branch names are proven by tests only.
 
 on:
   workflow_call:
