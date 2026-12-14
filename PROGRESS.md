@@ -604,6 +604,31 @@ The gate then re-runs only the Verification blocks plus string checks.
   6. No CHANGELOG [Unreleased] entry (low).
 - **FD-4b (foreman, supersedes FD-4):** split ba3b3133. KEEP the main-red-alert half (and fix defect 1); REVERT the ci_status.py half pending the user's RU-15 (Windows as a required check / PASS-gate input). **Foreman error recorded:** FD-4 ruled the whole commit in before reading the gate's full analysis. The corrected instructions were sent to `w3b-ci`.
 
+- **W3b gate-1 evidence (agreement 5, from gate-w3b's resend):**
+  - Scope: 17 files, 0 data; check_field_delta vs the merge-base errors=0; merge-tree vs main clean; scrape_aiid edits do not overlap R32's.
+  - **dispatch-pr-ci.yml security review:** empty workflow perms; the job holds actions+statuses write only; no checkout, no `uses:`, no pull_request_target; template expressions are in env/concurrency only, never in `run:`; SHA from git/ref/heads/$BRANCH, plus a headSha + createdAt filter; actionlint clean.
+  - **Probe statuses via gh api:** 010aa385 validate failure (49384308835), combined failure; 6253ffbe both success; created by github-actions[bot].
+  - **R21:** the allowlist reasons are true (check_slim_projection runs at validate.yml:192 + self_check; readme_assets/tax.py is run by nothing). Fire: CI 49384292328 red / 49390572588 green.
+  - **R29:** Windows 22.3 min (Unit tests 20.4); Linux legs 19.0–30.3; green on the final head (49402674127; 3 allowlisted skips).
+  - None of the 4 changed tests weakens its guard (before/after recorded by the gate).
+  - **CI on 880386d5:** Validate 49402673999 (2182 passed per leg), Windows 49402674127, a11y 49402674123, CodeQL 49402668406, all success.
+  - **The gate's extra fire-proofs:**
+    - P1 (head SHA resolved from main) → 135 pass (defect 2);
+    - P2 (sys.modules builtins exec) → passes (R21 gap);
+    - P4 (continue-on-error on cve-enrich make build) → passes (the parity test does not check fatality).
+- **Foreman acknowledgements of deviations from the register text (recorded, accepted):**
+  (i) R21's register says "explicit (empty) allowlist"; it has 3 measured entries with true reasons;
+  (ii) R24's "make build in all three workflows" holds literally only in cve-enrich. auto-refresh/atlas-refresh run the same steps directly (atlas's lint is non-fatal by design); input_guard/id_contract are enforced inside the merge (merge_and_dedupe.py:3368/:4152).
+- **Follow-ups W3b-F:**
+  (a) R21 gaps: attribute exec/eval/__import__, ImportFrom of import_module/run_path/run_module, marshal/pickle loads, plus the violation line attribution in walk order;
+  (b) the parity test should assert the build step is fatal (P4);
+  (c) validate workflow_call inputs and quote $WORKFLOWS;
+  (d) the refresh PR bodies should name the new status contexts; a dispatched validate skips the PR-only step at validate.yml:199;
+  (e) the D127 substring match could be fooled by a comment;
+  (f) the caller concurrency hold grows to about 100 min;
+  (g) verify on the first real refresh PR after merge.
+  The gate's note on the undeclared half of defect 4 (pending exit 2) is resolved by FD-4b (ci_status half reverted).
+
 - **W6/R32 (#135):** pushed 84e45abb with its report in the PR body ("Gate pending"). The board never recorded the report; the next step is red-reviewer. It conflicts in `data/` with the coming refresh PR and #136, so the merge order goes to the user.
 
 ## 🧭 2026-12-01: USER GOAL (part 4): "hard audit the whole repository, apply carlini loop. check opportunity for improvements and build the next phase T2 etc."
