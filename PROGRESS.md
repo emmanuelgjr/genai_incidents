@@ -376,6 +376,11 @@ The gate then re-runs only the Verification blocks plus string checks.
     - The scope choice (drop tags from the classifier text, or use the domain as an explicit, documented rule) and the field-level delta across all affected rows are the specialist's to measure.
     - It needs a gate and agreement 2's full delta. It may change corpus on many existing rows, so the delta goes to the user before merge.
 
+- **Main CI (agreement 7a), 2026-12-14:** green on merge 3698b289 and board commit 9dd7780b.
+  - Runs: Validate success; Deploy GitHub Pages success (49353300398); a11y success; CodeQL success; Main red alert success.
+  - **Live check, a different route than CI:** fetched the served `docs/data/incidents.min.json` with a cache-buster: incident_count **16,024**, generated 2026-12-14, 16,065 rows. The served index.html shows "16,024" three times and no 15,999.
+  - **The stale-count goal is CLOSED.**
+
 - **W6/R32 (#135):** pushed 84e45abb with its report in the PR body ("Gate pending"). The board never recorded the report; the next step is red-reviewer. It conflicts in `data/` with the coming refresh PR and #136, so the merge order goes to the user.
 
 ## 🧭 2026-12-01: USER GOAL (part 4): "hard audit the whole repository, apply carlini loop. check opportunity for improvements and build the next phase T2 etc."
