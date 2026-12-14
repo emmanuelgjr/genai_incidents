@@ -532,6 +532,23 @@ The gate then re-runs only the Verification blocks plus string checks.
   - Delta :187 is now 2,157 + 406; the declarations reason text was also corrected (ids and counts untouched).
   - **RE-GATE (gate 2)** sent to the same `gate-r32`.
 
+- **✅ W6/R32 DONE (2026-12-14), merge 95e54472** (PR #135). gate-r32: BOUNCE #1 (2 prose defects) on 57cbd5ea, then **PASS on d725dfd1, 0 defects**. Verdict text (agreement 5): "W6/R32 gate 2 (head d725dfd1): PASS, no defects. Both defects from bounce 1 are fixed where they were made."
+  - **Gate evidence [R]:**
+    - CS0019 → only INC-04803; CS0031 → only INC-08183; CS0027 → INC-04792 (never carried it); CS0064/65 unreferenced.
+    - The INC-08183 title matches CS0029.
+    - Corrections appended, not rewritten (sample +12/-0; delta §3 untouched).
+    - Declarations JSON diff: only the tactics reason text changed (2,575 − 2,563 = 12).
+    - check_field_delta errors=0; self_check 6/6.
+    - data/incidents.json byte-identical 57cbd5ea↔d725dfd1, so every gate-1 measurement stands (per-entity delta, control build, deterministic double build, benchmark, fire tests, suite 2145p).
+  - **CI (7e):** Validate 49386664773 + a11y 49386664765 success on d725dfd1. Step-6 stray check: main-tree porcelain empty.
+  - **Post-merge:** .github/field-delta-declarations.json reset in this board commit, byte-equal to pre-R32 main 317a3675 (C1 A5 precedent).
+  - **Follow-ups R32-F:**
+    (a) source-level T0115.001 for INC-04803/INC-08183;
+    (b) INC-08183 merges 3 case studies under the CS0029 title;
+    (c) impact labels for the 406 rows now without an ATLAS technique;
+    (d) R65 TAXONOMIES technique counts move.
+  - **Unblocks:** D189-F1 and RCF-F2 (#136 ATLAS 2026.11), both serial on data/.
+
 - **W6/R32 (#135):** pushed 84e45abb with its report in the PR body ("Gate pending"). The board never recorded the report; the next step is red-reviewer. It conflicts in `data/` with the coming refresh PR and #136, so the merge order goes to the user.
 
 ## 🧭 2026-12-01: USER GOAL (part 4): "hard audit the whole repository, apply carlini loop. check opportunity for improvements and build the next phase T2 etc."
