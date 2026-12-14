@@ -440,6 +440,136 @@ The gate then re-runs only the Verification blocks plus string checks.
     - Dated records (docs/releases/*, outreach, specs, audits, the board) are NOT rewritten (agreement 4).
   - **Effect on D190:** the R01/N02 rewrite of the owner's own text is no longer needed for licence compatibility. It becomes quality work, re-scoped after D191 lands. The 21 OWASP ASI rows become compatible as attributed CC BY-SA content. R54 (OECD terms unknown) and K3-C1 (AVID) keep their licensing relevance.
 
+- **DISPATCHED D191 part A (licence text):** license-auditor `d191-text`; worktree C:/repos/gi-wt-d191; branch ws0/d191-relicense-2026-12-14 @13d59fb2; no Bash, so the foreman commits.
+  - Live surfaces are corrected in place; dated records are untouched (agreement 4).
+  - Delivers TRADEMARK.md plus a part-B string list for the generated surfaces.
+  - **Part B** (pipeline-engineer: export_huggingface/export_misp/make_og_image/ingest_cve_nvd_expanded + tests) follows on the same branch. Then the gate, then merge.
+
+- **W6/R32 integration REPORTED** (`w6-r32-int`, head **57cbd5ea**, pushed). Foreman-verified: merge 0d10ab08 has parents 84e45abb + a3276272; merge-tree into main is clean; branch CI Validate 49372989275 success on 57cbd5ea, a11y 49372989453 success.
+  - **Specialist claims (testimony):** delta label_method/mitre_atlas 2,575, tactics 2,563, updated/last_seen 2,347 (228 already carried 12-14); 0 added/removed; id set unchanged; aiid_full.json rederive re-applied on main's copy (27 rows, idempotent); corpus flips 0; benchmark OK (0.178 → 0.174); fire test 8/8 with per-input failures; sample 0/30 + census 0/4; suite 2145p/3s/1x in a venv.
+  - **Advisories:** PR #135 body still quotes the 12-04 figures; sample_w6_r32.py has a cp1252 crash on Windows redirect.
+  - **GATE DISPATCHED:** red-reviewer `gate-r32` on 57cbd5ea (gate 1; covers the never-gated 84e45abb work plus the integration).
+
+- **D191 part A REPORTED** (`d191-text`). The foreman committed it as **2735d03b** (22 files; pushed, ls-remote equal).
+  - **Foreman checks [R]:** `cmp` LICENSE == LICENSES/Apache-2.0.txt and LICENSE-DATA == LICENSES/CC-BY-SA-4.0.txt; pyproject `Apache-2.0 AND CC-BY-SA-4.0`; CITATION and zenodo CC-BY-SA-4.0, both parse.
+  - **Foreman defect fix:** .reuse/dep5 came back with CRLF (285 CR bytes; a Windows write), normalised to LF before the commit; committed blobs have 0 control/CR bytes.
+  - **Author notes for the user:**
+    - CITATION.cff maps "Emmanuel G. Jr." to given "Emmanuel" / family "G." / name-suffix "Jr.", which needs confirming.
+    - The site footers and the methods paper carried "Emmanuel Guilherme Junior", now the ruled form.
+    - The CITATION `version` stays 2.14.0 until the cut.
+    - R71/R01 work will conflict in NOTICE-DATA, dep5 and README.
+- **DISPATCHED D191 part B:** pipeline-engineer `d191-code` on the same branch.
+  - Scope: the part-B list; LICENSES/CC-BY-4.0.txt added to NOTICE_FILES (a foreman decision; no Apache NOTICE file); 3 new fire-proven tests (licence bytes; SPDX↔dep5; one dataset licence across all surfaces).
+  - Verification: reuse lint, a licence detector, cffconvert; data delta ZERO.
+
+- **⛔ RU-10 package BOUNCE #1 (gate-ru10 on 256e429b), 7 defects.** Verdict text (agreement 5):
+  1. No CI run on the head (7e): **a foreman miss**. Fixed: draft PR #142 opened.
+  2. The R01/N02 overlap is 22, not 11. The union is **157** rows (= the exact union), not 168. Character-route split of the 92: 70 md-exact (24 ASI + 46 additional) + 22 crosswalk-string edited copies. 27 of the 114 crosswalk descriptions are tracker copies, so N02-A would cover 3 ASI rows.
+  3. ASI exact is 24, not 21 (an 8-token filter; INC-02191/02300/03300). The 92 splits 27 ASI / 65 additional.
+  4. The §8.1 absence check cannot fail correctly: "crosswalk" also matches the D99/VERIS mapping files. The absence claim itself was confirmed.
+  5. R71 was marked [R-fm] but is J5 testimony, so [A]. The gate reran it with the same values.
+  6. **PII:** a third party's GitHub login, not in the repo, was named at line 146.
+  7. K3-A cited nonexistent per-source marker counts.
+  - **Gate evidence [R]:** every carlini V5 repro reproduces the brief's figures.
+  - R01c on the PyPI v2.14.0 wheel (sha256 = PyPI digest): all 157 union rows ship in min.json.
+  - MISP v2.14.0 feed carries no description key (0/157).
+  - The legacy ASI md is blob f59c55e5, identical to the upstream; upstream has no additional-exploits file.
+  - GSP LICENSE.md history: MIT → CC BY-SA the same day → holder line changed to "OWASP GenAI Data Security Initiative" (ba43c096), all commits by the owner.
+  - **R54-B: OECD-titled rows with an AIID link = 0 of 3,935**, so the D190 "linked AIID title" branch covers NO rows (input to the D190 re-scope).
+  - K3: 19/20 at ≥ 0.80 on freshly fetched avid-db records.
+  - OECD terms page still 403. reuse lint lists both legacy md files as unlicensed.
+  - **Redispatched** to the same `ru10-pkg`, with the gate's figures supplied as [R-gate], the advisories, and a dated "rulings received (D190/D191)" do-not-regenerate section.
+
+- **RU-10 bounce-1 fixes REPORTED** (`ru10-pkg`). Committed by the foreman as **431e964d** (pushed, ls-remote equal; blob 52,228 B, 0 CR, 0 control).
+  - Foreman grep: 157 ×4, R-gate ×21, DO-NOT-REGENERATE ×2, "another account" ×1, "himself" ×0.
+  - **RE-GATE (gate 2)** sent to the same `gate-ru10`; it must verify the removed login, the drafter's new §8.1 fire test, and the rulings-received section.
+
+- **⛔ W6/R32 BOUNCE #1 (gate-r32 on 57cbd5ea): 2 PROSE defects; data, code and build clean.** Verdict (agreement 5):
+  1. CHANGELOG:13 names one correct label lost (INC-04803 PoisonGPT). There are TWO: INC-08183 (merged, carries ATLAS-AML.CS0031, gold includes T0115.001, mapping-table only). The sample doc :102 and delta §3 need dated updates.
+  2. Delta doc :187 mixes bases (2,169 + 406 ≠ 2,563): it should be 2,157.
+  - **Gate evidence [R]:** its own per-entity diff, origin/main 3230933 vs 57cbd5ea: 16,065 rows, same order; 2,575 changed, all base T0115.001 carriers; removals only, order kept; label_method aligned (0 misaligned); `updated` moves only on content change (invariant 4; the 228 already carried the build date); no `added` moved.
+  - aiid_full.json: 27 rows lose only T0058; byte format preserved.
+  - **Control build from the pre-change state equals origin/main on every content field.** Emitter sweep: 0 data carriers left.
+  - Build run twice: byte-reproducible. Benchmark OK (gated drops ≤ 0.6 pt). Per-input revert fire test OK. Gate judged 8 sample rows (T0115.001 wrong on all 8) and agrees with removal over T0048.002.
+  - Suite 2145p/3s/1x; self_check 6/6; drift and live-docs clean; CI 49372989275/49372989453 green.
+  - **Gate follow-ups:** source-level T0115.001 for PoisonGPT/CS0031; INC-08183 merges 3 case studies under one title; 406 rows now have no ATLAS technique; R65 TAXONOMIES lists move.
+  - **Redispatched** to the same `w6-r32-int` with the 7(d) string-check requirement on the gate-suggested wording.
+
+- **⛔⛔ RU-10 BOUNCE #2 (gate-ru10 on 431e964d): ESCALATED TO THE USER (protocol step 6).** All 7 bounce-1 defects are fixed where they were made (the gate executed the new §8.1 fire test: baseline 0, fires on probe lines; the login is gone; blob clean). Verdict text:
+  1. **The "rulings received" section misstates D190/D191:**
+     (a) it presents the rewrite route as the user's words, though it was the foreman's reading;
+     (b) it calls Q1/Q3 open, though D190(2) answers them subject to the ASI-file caveat; Q2 remains open;
+     (c) it gives K3-C1 as 20 rows, though D190 says ≥ 0.50, 61 rows;
+     (d) it omits Q4 (keep legacy ASI file + attribution), N01, R71, R54 (3,935 titles; delta to the user before merge) and D190(1) on Q5;
+     (e) it omits D191's "Effect on D190", so the 157-row rewrite overstates the current scope.
+     **Root cause (a foreman defect):** the drafter's worktree predates D190/D191, and the foreman relayed a summary instead of the board text (7c again).
+  2. **CI:** Validate 49382785370 on 431e964d was still in progress at verdict time; a11y, CodeQL and package-compat green.
+  - **Gate's escalation suggestion:** apply the board's D190/D191 text verbatim, plus a foreman string check.
+  - **Gate advisories:**
+    - The board's D190/D191 figures are stale: the 11 overlap / 21 exact are now 22 overlap / 157 union / 24 exact / 27 by the character route. **A dated correction note follows here:** "Update 2026-12-14 (foreman, after gate-ru10): the D190 and D191 entries above quote '11-row overlap' and '21 exact rows'. Measured since by gate-ru10 on a3276272: overlap 22, union 157, ASI 24 exact / 27 by character route. The entries are left as written (agreement 4)."
+    - [R-gate] is undefined in the §0 marks.
+    - Fold in the run results: R01c done on the PyPI wheel; byte check done; MISP feed confirmed to have no description key.
+    - The §8.1 check misses prose, e.g. "Agent(ic)? Security Initiative|Exploits (&|and) Incidents"; also run it on the D191 branch.
+
+- **⚖ USER RULING D192 (2026-12-14), RU-10 bounce #2: "Verbatim + check (Recommended)".**
+  - The drafter replaces the rulings-received section with a verbatim blockquote of the board's D190 / licence-question / D191 text (extracted by the foreman from main 6875b6dc), plus one sentence citing the corrected figures, and folds in the gate's 3 advisories.
+  - **The foreman string-checks the quote against PROGRESS.md before merge.** No third gate. CI on the final head must be green (7e).
+
+- **D191 part B REPORTED** (`d191-code`, 5dedfc1c, pushed). **PR #143** opened by the foreman (merges clean, 33 files).
+  - Claims (testimony):
+    - new tests/test_licence_consistency.py (7 tests), each corruption fired;
+    - venv suite 2144p/3s/1x;
+    - check_field_delta zero; live-docs and drift clean;
+    - reuse lint non-compliant both before and after (92 pre-existing unlicensed files; the legacy/ files now covered).
+  - **Premises that failed:** a v2.14.0 literal is banned in the HF card (fixed with a LAST_CC_BY_RELEASE placeholder); the README anchor string did not exist (re-anchored, mutation still fires); the OG PNG is gitignored and built by Pages.
+  - **Sent back before the gate:**
+    - **(B) GitHub licence API returns NOASSERTION for the new LICENSE** (main returns MIT), so the badge would read "Other". Experiment on a scratch branch with the canonical apache.org layout, then apply;
+    - (A) CITATION.cff preferred-citation.type `dataset` is invalid CFF 1.2.0 (pre-existing);
+    - (D) the HF card still calls the AIAAIC BY-SA rows an exception.
+
+- **W6/R32 bounce-1 fixes REPORTED** (`w6-r32-int`, **d725dfd1**, pushed). Foreman-verified: 4 files +27/-3 on top of 57cbd5ea; Validate 49386664773 success on d725dfd1.
+  - The gate wording was string-checked by the specialist (7d) against load_gold and the pin: CS0019/0027/0031/0064/0065 are T0115.001 gold; only INC-04803 and INC-08183 lose it; INC-04792 (CS0027) never had it.
+  - Delta :187 is now 2,157 + 406; the declarations reason text was also corrected (ids and counts untouched).
+  - **RE-GATE (gate 2)** sent to the same `gate-r32`.
+
+- **✅ W6/R32 DONE (2026-12-14), merge 95e54472** (PR #135). gate-r32: BOUNCE #1 (2 prose defects) on 57cbd5ea, then **PASS on d725dfd1, 0 defects**. Verdict text (agreement 5): "W6/R32 gate 2 (head d725dfd1): PASS, no defects. Both defects from bounce 1 are fixed where they were made."
+  - **Gate evidence [R]:**
+    - CS0019 → only INC-04803; CS0031 → only INC-08183; CS0027 → INC-04792 (never carried it); CS0064/65 unreferenced.
+    - The INC-08183 title matches CS0029.
+    - Corrections appended, not rewritten (sample +12/-0; delta §3 untouched).
+    - Declarations JSON diff: only the tactics reason text changed (2,575 − 2,563 = 12).
+    - check_field_delta errors=0; self_check 6/6.
+    - data/incidents.json byte-identical 57cbd5ea↔d725dfd1, so every gate-1 measurement stands (per-entity delta, control build, deterministic double build, benchmark, fire tests, suite 2145p).
+  - **CI (7e):** Validate 49386664773 + a11y 49386664765 success on d725dfd1. Step-6 stray check: main-tree porcelain empty.
+  - **Post-merge:** .github/field-delta-declarations.json reset in this board commit, byte-equal to pre-R32 main 317a3675 (C1 A5 precedent).
+  - **Follow-ups R32-F:**
+    (a) source-level T0115.001 for INC-04803/INC-08183;
+    (b) INC-08183 merges 3 case studies under the CS0029 title;
+    (c) impact labels for the 406 rows now without an ATLAS technique;
+    (d) R65 TAXONOMIES technique counts move.
+  - **Unblocks:** D189-F1 and RCF-F2 (#136 ATLAS 2026.11), both serial on data/.
+
+- **DISPATCHED (post-R32):**
+  - **D189-F1:** label-scientist `d189-f1`; worktree C:/repos/gi-wt-d189; branch ws2/d189-f1-corpus-tag-decouple-2026-12-14 @ca78088b. The brief binds it to the D154 hold / unruled RU-05: no silent R1/R2 adoption. It measures options a–d (exclude MIT tags / all source tags / sticky corpus on tag-only change / other) with deltas, plus a ≥ 20-row sample judged under both R1 and R2. **The delta goes to the user before merge.**
+  - **docs-warden** `warden-r32`: the step-7 sweep for ATLAS technique counts (R65), 16,024, and corpus splits on live surfaces.
+  - Main CI on 95e54472/ca78088b is being watched (7a).
+
+- **✅ RU-10 package DONE (2026-12-14), merge fc58d2ff** (PR #142).
+  - **Gate record:** gate-ru10 BOUNCE #1 (7 defects) → BOUNCE #2 (rulings section misstated D190/D191; a foreman relay defect) → escalated → D192 (verbatim + string check).
+  - **Foreman string check [R] on 1c549745:** the rulings blockquote equals the board extract from main 6875b6dc (22 lines, normalised line-by-line); every block is present in origin/main PROGRESS.md; 0 CR / 0 control; the advisories are present.
+  - **CI (7e):** Validate 49387342334 success on 1c549745 (all PR checks pass). Step-6 strays: none.
+- **D191 part B fixes REPORTED** (`d191-code`, 17a3704e):
+  - (A) CITATION preferred-citation.type `dataset` → `data`; cffconvert valid; a new test that skips without cffconvert.
+  - (D) the HF card now reads AIAAIC rows as same-licence with the attribution obligation; a new test ties it to NOTICE-DATA.
+  - **(B) diagnosed on a scratch branch, since deleted:** GitHub reports NOASSERTION whenever a root *licen[sc]e* file holds CC BY-SA text (LICENSE-DATA). Renaming it gives Apache-2.0; the canonical-layout LICENSE alone does not.
+- **⚖ USER RULING D193 (2026-12-14): KEEP the LICENSE-DATA filename ("Keep LICENSE-DATA (Recommended)")** and accept that GitHub's API shows "Other". The README gets a dated sentence explaining the detector result and pointing at the pyproject SPDX expression. The gate on #143 follows.
+
+- **docs-warden `warden-r32` (step 7), on ca78088b: 0 high / 1 medium / 2 low.** No live surface states T0115.001/TA0003 counts. 16,024 is consistent (README:48, DATASHEET:20, index.html 37/45/116, INCIDENTS.md); check_stats_drift clean; landmark 2,114 matches the data; corpus is now security 15,501 / ai-harm 564, and no live surface states the split.
+  - **F1 (medium) → W7 / R65 (governance-scribe):** TAXONOMIES.md:114-129 "Key LLM-era techniques used heavily" lists T0070 20 / T0054 75 / T0018 102 / T0066 152 / T0020 201 and omits T0050 6,872, T0048.003 2,762, T0012 2,416, T0085.002 1,091. Pre-existing; not caused by R32.
+  - **F2 (low) → a docs follow-up note (FU-DOCS-2, governance-scribe):** CHANGELOG [Unreleased] has no entry for refresh #141 (3698b289: 15,999 → 16,024, +25 AIID rows, 57 corpus flips under D189).
+  - **F3 (process):** main CI was still queued on 95e54472/ca78088b/ae16b9b8 at sweep time; the foreman's watcher holds 7a.
+  - **Premise note:** check_stats_drift needs PYTHONPATH=scripts when run bare (ModuleNotFoundError: release_label); the warden flags this as a usability defect.
+
 - **W6/R32 (#135):** pushed 84e45abb with its report in the PR body ("Gate pending"). The board never recorded the report; the next step is red-reviewer. It conflicts in `data/` with the coming refresh PR and #136, so the merge order goes to the user.
 
 ## 🧭 2026-12-01: USER GOAL (part 4): "hard audit the whole repository, apply carlini loop. check opportunity for improvements and build the next phase T2 etc."

@@ -160,7 +160,9 @@ TAXONOMY_RULES = [
     (r"membership inference", ["LLM02"], [], ["AML.T0024.000"], "membership-inference"),
     (r"adversarial example|adversarial input|evasion attack|fgsm|pgd", [], [], ["AML.T0043"], "adversarial-input"),
     (r"poisoning|backdoor", ["LLM05"], ["ASI06"], ["AML.T0020", "AML.T0018"], "model-poisoning"),
-    (r"hallucinat", ["LLM07"], [], ["AML.T0058"], "other"),
+    # W6/R32: no ATLAS id. This rule used to emit AML.T0058 "Publish Poisoned Models", which a
+    # hallucination is not (docs/audits/repo-audit-2026-12/W6-R32-sample-2026-12-04.md).
+    (r"hallucinat", ["LLM07"], [], [], "other"),
     (r"misinform|disinform|propaganda|influence operation", ["LLM07"], [], ["AML.T0048"], "other"),
     (r"election", ["LLM07"], [], ["AML.T0048"], "other"),
     (r"agent.*hijack|agent goal", ["LLM03"], ["ASI01"], ["AML.T0051"], "agent-hijack"),
