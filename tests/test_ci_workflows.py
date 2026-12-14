@@ -430,8 +430,9 @@ def test_no_measurement_only_trigger_or_temp_workflow_is_left_in_the_tree():
 
 
 def test_main_red_alert_watches_every_workflow_ci_status_gates_on():
-    """W3b/R29: windows.yml also runs nightly on main. A red run there must reach the alert
-    (and the foreman's ci_status gate), not sit unseen because the watch list predates it."""
+    """W3b/R29: the name lists only. This compares the alert's workflow_run list with
+    ci_status's gated names; it cannot show that a red nightly run alerts. That is proved
+    behaviourally in tests/test_main_red.py (scheduled-run cases and the `if:` evaluation)."""
     import sys
 
     sys.path.insert(0, str(ROOT / "scripts"))

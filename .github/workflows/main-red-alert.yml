@@ -56,7 +56,9 @@ jobs:
     # filter above already limits it; this is the second, explicit check).
     if: >
       github.event_name != 'workflow_run' ||
-      (github.event.workflow_run.event == 'push' && github.event.workflow_run.head_branch == 'main')
+      (github.event.workflow_run.head_branch == 'main' &&
+       (github.event.workflow_run.event == 'push' ||
+        (github.event.workflow_run.event == 'schedule' && github.event.workflow_run.name == 'Windows tests')))
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:

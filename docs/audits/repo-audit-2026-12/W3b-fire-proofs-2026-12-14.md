@@ -94,9 +94,15 @@ New: `.github/workflows/windows.yml` (`windows-latest`, Python 3.12, `datasets` 
 | The entry removed and pushed (`010aa385`) | CI, `windows-latest`, run **49384292513**: red at `Unit tests`: `UNLISTED SKIP tests/test_network_guard.py::test_udp_sendmsg_to_remote_raises: 'socket.sendmsg is not available on this platform'`. Restored in `6253ffbe`: run 49390572586 green |
 | `windows-latest` -> `ubuntu-latest`; context `windows` -> `validate` (real file) | `test_windows_job_is_wired_like_the_other_pytest_jobs` FAILED |
 
-## Extra scope, flagged (separate commit `ba3b3133`)
+## Extra scope (commit `ba3b3133`), ruled in scope by the foreman (FD-4), and its bounce-1 fix
 
-`windows.yml` also runs nightly on main, and `main-red-alert.yml` / `scripts/ci_status.py` did not watch it, so a red nightly would have been silent. "Windows tests" was added to both; `test_main_red_alert_watches_every_workflow_ci_status_gates_on` pins the two lists together (fire: delete the entry from the alert, FAILED). This changes what `ci_status.py` treats as OPTIONAL (a red Windows run on a SHA now blocks a PASS).
+FD-4: the foreman ruled commit `ba3b3133` (main-red-alert and `ci_status` watching "Windows tests") IN scope for R29, extending agreement 7(e) to the new platform.
+
+**Bounce 1 (red-reviewer, on `880386d5`):** the first version only added the name to the watch lists. The alert path was push-only in three places (the alert job's `if:`, `main_red._is_main_push`, `collect()`'s `--event push`), so a red NIGHTLY Windows run raised nothing, although this section claimed it would. Fixed: `scripts/main_red.py` now has an `EVENTS` table (`"Windows tests": {push, schedule}`; every other workflow stays push-only), `streak()` and `collect()` use it (collect issues one query per workflow and event), and the alert job's `if:` admits `schedule` runs only when `workflow_run.name == 'Windows tests'` on `main`. Scheduled runs of other workflows are deliberately not alerts: none of them is scheduled today, and adding one is an edit of `EVENTS`.
+
+Fire-proofs (`tests/test_main_red.py`): a red scheduled Windows run on main opens an issue (`decide` and `collect` through a fake `gh` that returns the run only for `--event schedule`); a green one does not, and a later green push ends a red nightly streak; a red scheduled `Validate dataset` run and a red scheduled Windows run on another branch do not alert; the `if:` expression is evaluated for five (event, workflow, branch) cases. `test_main_red_alert_watches_every_workflow_ci_status_gates_on` only compares name lists; these behavioural tests are what prove the nightly path.
+
+This changes what `ci_status.py` treats as OPTIONAL: a red Windows run on a SHA blocks a PASS.
 
 ## Verification
 

@@ -35,12 +35,16 @@ T_BEFORE = "2000-01-01T00:00:00Z"  # an earlier dispatched run (a previous week'
 FAKE_GH = r"""#!/bin/bash
 # fake gh: canned answers from $FAKE/, every status POST appended to $FAKE/posts.log
 if [ "$1" = "api" ] && [ "$2" = "-X" ]; then
-  shift 3  # api -X POST <endpoint>  (endpoint is $4 originally)
+  # api -X POST <endpoint> ...: only the real statuses endpoint of the real head is accepted
+  [ "$4" = "repos/o/r/statuses/$FAKE_HEAD_SHA" ] || { echo "fake gh: 404 for POST $4" >&2; exit 1; }
+  shift 3
   printf '%s\n' "POST $*" >> "$FAKE/posts.log"
   [ -f "$FAKE/post_fails" ] && exit 1
   exit 0
 elif [ "$1" = "api" ]; then
+  # GET: only the branch ref resolves, to the branch head; any other endpoint is an error
   [ -f "$FAKE/no_sha" ] && exit 1
+  [ "$2" = "repos/o/r/git/ref/heads/$FAKE_BRANCH" ] || { echo "fake gh: 404 for GET $2" >&2; exit 1; }
   printf '%s\n' "$FAKE_HEAD_SHA"
 elif [ "$1 $2" = "workflow run" ]; then
   printf '%s\n' "$3" >> "$FAKE/dispatched.log"
@@ -77,7 +81,7 @@ def _run(tmp_path: Path, runs: dict[str, list[dict]], *, env_extra=None, files=(
         (fake / f"runs_{wf}.json").write_text(json.dumps(rows), encoding="utf-8")
     for f in files:
         (fake / f).write_text("1", encoding="utf-8")
-    env = {**os.environ, "FAKE": fake.as_posix(), "FAKE_HEAD_SHA": SHA, "GITHUB_REPOSITORY": "o/r",
+    env = {**os.environ, "FAKE": fake.as_posix(), "FAKE_HEAD_SHA": SHA, "FAKE_BRANCH": "auto-refresh/data", "GITHUB_REPOSITORY": "o/r",
            "BRANCH": "auto-refresh/data", "WORKFLOWS": "validate.yml a11y.yml", "GH_TOKEN": "x",
            "POLL_SECONDS": "0", "START_WAIT_SECONDS": "300", "MAX_WAIT_SECONDS": "300",
            "PATH": binp.as_posix() + os.pathsep + os.environ["PATH"], **(env_extra or {})}
@@ -112,7 +116,7 @@ def test_both_runs_succeed_posts_pending_then_success_for_each(tmp_path):
     got = states(posts)
     assert got[V] == ["pending", "success"] and got[A] == ["pending", "success"], posts
     assert any("target_url=https://x/runs/7" in p for p in posts)  # the status links to the run
-    assert all(f"/statuses/{SHA}" in p or "statuses" in p for p in posts)
+    assert posts and all(p.startswith(f"POST repos/o/r/statuses/{SHA} ") for p in posts), posts
 
 
 def test_a_failed_validate_run_posts_failure_not_success(tmp_path):
@@ -179,3 +183,11 @@ def test_unresolvable_head_still_dispatches_posts_nothing_and_exits_zero(tmp_pat
 def test_status_post_failures_never_flip_the_exit_code(tmp_path):
     rc, out, err, posts, _d = _run(tmp_path, {"validate.yml": [run_row()], "a11y.yml": [run_row()]}, files=["post_fails"])
     assert rc == 0 and "could not post commit status" in out + err
+
+
+def test_a_wrong_branch_ref_resolves_nothing_so_no_status_is_posted(tmp_path):
+    """The head is read from git/ref/heads/<BRANCH>; the fake 404s any other ref, so a script
+    that read the wrong ref would post nothing (or to the wrong sha) and this fails."""
+    rc, out, err, posts, dispatched = _run(
+        tmp_path, {"validate.yml": [run_row()], "a11y.yml": [run_row()]}, env_extra={"BRANCH": "main"})
+    assert rc == 0 and posts == [] and "no commit statuses will be posted" in out + err

@@ -14,7 +14,7 @@ the decision from that alone. So the handler is idempotent, tolerant of
 
 Decision (see decide()):
   * any monitored workflow RED on main (its newest non-cancelled completed push
-    run is failure / timed_out / startup_failure), or the watchdog finds
+    run, or schedule run for a workflow listed in EVENTS, is failure / timed_out / startup_failure), or the watchdog finds
     validate missing / stuck for the head commit  ->  problem
   * problem and no open issue            -> open ONE issue
   * problem and an open issue            -> update it in place (extras closed)
@@ -57,15 +57,28 @@ def _ts(s: str) -> datetime:
     return datetime.fromisoformat(s.replace("Z", "+00:00"))
 
 
-def _is_main_push(r: dict) -> bool:
+# Events that count as "main" for a monitored workflow. Every workflow counts push runs. A
+# `schedule` run is also main's own state ONLY for a workflow whose nightly run is its purpose:
+# windows.yml (R29) runs nightly on main to catch a change that arrives without a merge, so a red
+# nightly must alert. Other workflows' scheduled runs stay unmonitored (none of them is scheduled
+# today; adding one here must be a deliberate edit of this table).
+EVENTS = {"Windows tests": frozenset({"push", "schedule"})}
+PUSH_ONLY = frozenset({"push"})
+
+
+def events_for(name: str | None) -> frozenset:
+    return EVENTS.get(name, PUSH_ONLY)
+
+
+def _is_main_push(r: dict, name: str | None = None) -> bool:
     # headBranch/event are checked here as well as in the query: a fixture or a
     # future caller that forgets the filter must not turn a PR run into a main alert.
-    return r.get("event") == "push" and r.get("headBranch") == "main"
+    return r.get("event") in events_for(name) and r.get("headBranch") == "main"
 
 
-def streak(runs: list[dict]) -> dict:
+def streak(runs: list[dict], name: str | None = None) -> dict:
     """Consecutive red runs counted from the newest completed one."""
-    ordered = sorted((r for r in runs if _is_main_push(r) and r.get("status") == "completed"),
+    ordered = sorted((r for r in runs if _is_main_push(r, name) and r.get("status") == "completed"),
                      key=lambda r: r.get("createdAt") or "", reverse=True)
     count, first_red, newest_red = 0, None, None
     for r in ordered:
@@ -125,7 +138,7 @@ def decide(inp: dict, now: datetime) -> dict:
     wf = inp.get("workflows") or {}
     red = {}
     for name in MONITORED:
-        s = streak(wf.get(name) or [])
+        s = streak(wf.get(name) or [], name)
         if s["count"]:
             red[name] = s
     stale = watchdog(inp.get("head_commit"), wf.get(VALIDATE) or [], now)
@@ -163,8 +176,10 @@ def collect(repo: str, gh=gh_cli) -> dict:
     fields = "databaseId,workflowName,conclusion,status,headSha,headBranch,event,createdAt,url"
     wf = {}
     for name in MONITORED:
-        wf[name] = json.loads(gh(["run", "list", "-R", repo, "--branch", "main", "--event", "push",
-                                  "--workflow", name, "--limit", "50", "--json", fields]) or "[]")
+        wf[name] = []
+        for event in sorted(events_for(name)):
+            wf[name] += json.loads(gh(["run", "list", "-R", repo, "--branch", "main", "--event", event,
+                                       "--workflow", name, "--limit", "50", "--json", fields]) or "[]")
     c = json.loads(gh(["api", f"repos/{repo}/commits/main"]))
     issues = json.loads(gh(["issue", "list", "-R", repo, "--label", LABEL, "--state", "open",
                             "--limit", "20", "--json", "number,createdAt,body"]) or "[]")
