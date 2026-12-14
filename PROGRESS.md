@@ -450,6 +450,18 @@ The gate then re-runs only the Verification blocks plus string checks.
   - **Advisories:** PR #135 body still quotes the 12-04 figures; sample_w6_r32.py has a cp1252 crash on Windows redirect.
   - **GATE DISPATCHED:** red-reviewer `gate-r32` on 57cbd5ea (gate 1; covers the never-gated 84e45abb work plus the integration).
 
+- **D191 part A REPORTED** (`d191-text`). The foreman committed it as **2735d03b** (22 files; pushed, ls-remote equal).
+  - **Foreman checks [R]:** `cmp` LICENSE == LICENSES/Apache-2.0.txt and LICENSE-DATA == LICENSES/CC-BY-SA-4.0.txt; pyproject `Apache-2.0 AND CC-BY-SA-4.0`; CITATION and zenodo CC-BY-SA-4.0, both parse.
+  - **Foreman defect fix:** .reuse/dep5 came back with CRLF (285 CR bytes; a Windows write), normalised to LF before the commit; committed blobs have 0 control/CR bytes.
+  - **Author notes for the user:**
+    - CITATION.cff maps "Emmanuel G. Jr." to given "Emmanuel" / family "G." / name-suffix "Jr.", which needs confirming.
+    - The site footers and the methods paper carried "Emmanuel Guilherme Junior", now the ruled form.
+    - The CITATION `version` stays 2.14.0 until the cut.
+    - R71/R01 work will conflict in NOTICE-DATA, dep5 and README.
+- **DISPATCHED D191 part B:** pipeline-engineer `d191-code` on the same branch.
+  - Scope: the part-B list; LICENSES/CC-BY-4.0.txt added to NOTICE_FILES (a foreman decision; no Apache NOTICE file); 3 new fire-proven tests (licence bytes; SPDX↔dep5; one dataset licence across all surfaces).
+  - Verification: reuse lint, a licence detector, cffconvert; data delta ZERO.
+
 - **W6/R32 (#135):** pushed 84e45abb with its report in the PR body ("Gate pending"). The board never recorded the report; the next step is red-reviewer. It conflicts in `data/` with the coming refresh PR and #136, so the merge order goes to the user.
 
 ## 🧭 2026-12-01: USER GOAL (part 4): "hard audit the whole repository, apply carlini loop. check opportunity for improvements and build the next phase T2 etc."
