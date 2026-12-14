@@ -570,6 +570,10 @@ The gate then re-runs only the Verification blocks plus string checks.
   - **F3 (process):** main CI was still queued on 95e54472/ca78088b/ae16b9b8 at sweep time; the foreman's watcher holds 7a.
   - **Premise note:** check_stats_drift needs PYTHONPATH=scripts when run bare (ModuleNotFoundError: release_label); the warden flags this as a usability defect.
 
+- **D191 complete for review:** afeb4a8e (the D193 README note plus a pyproject-tied test that fires on a planted CC-BY-4.0 expression).
+  - **Foreman integration 929162ca:** origin/main merged in, after merge-tree showed a CHANGELOG conflict post R32/RU-10. Resolved as a union (licence-change entry + R32 entry; precedent C1/W4/W1); blob 0 CR; pushed, ls-remote equal.
+  - **GATE DISPATCHED:** red-reviewer `gate-d191` on 929162ca (gate 1). Covers: legal-text integrity vs the canonical upstreams; every live surface, including the built HF card and MISP README; a per-attribution diff of third-party obligations; no legal overreach; dated records untouched; test fire-proofs; data delta zero; the integration merge; CI on 929162ca.
+
 - **W6/R32 (#135):** pushed 84e45abb with its report in the PR body ("Gate pending"). The board never recorded the report; the next step is red-reviewer. It conflicts in `data/` with the coming refresh PR and #136, so the merge order goes to the user.
 
 ## 🧭 2026-12-01: USER GOAL (part 4): "hard audit the whole repository, apply carlini loop. check opportunity for improvements and build the next phase T2 etc."
