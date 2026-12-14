@@ -423,6 +423,8 @@ Found something wrong in an existing entry? Open a [data correction](https://git
 
 **Licence change (decision D191, 2026-12-14).** These licences apply to releases after v2.14.0. Releases up to and including v2.14.0 (on GitHub, PyPI, Hugging Face and Zenodo) were published with the code under MIT and the dataset under CC BY 4.0, and copies already distributed stay under those terms; such grants are irrevocable and are not affected. See the `[Unreleased]` entry of [`CHANGELOG.md`](https://github.com/emmanuelgjr/genai_incidents/blob/main/CHANGELOG.md).
 
+**How GitHub shows this (2026-12-14).** GitHub's licence detector shows this dual-licensed repository as "Other" rather than naming one licence. The code is Apache-2.0 ([`LICENSE`](https://github.com/emmanuelgjr/genai_incidents/blob/main/LICENSE)) and the data is CC BY-SA 4.0 ([`LICENSE-DATA`](https://github.com/emmanuelgjr/genai_incidents/blob/main/LICENSE-DATA)); the machine-readable SPDX expression, `Apache-2.0 AND CC-BY-SA-4.0`, is the `license` field in [`pyproject.toml`](https://github.com/emmanuelgjr/genai_incidents/blob/main/pyproject.toml).
+
 Neither licence is the whole story:
 
 - **Two verbatim text bodies are Apache-2.0, not CC-BY-SA-4.0, and are not relicensed by it**: MITRE ATLAS case-study text and NVIDIA garak probe docstrings, each reproduced under its own upstream license with its own attribution requirement that stays attached to that material specifically.

@@ -170,3 +170,17 @@ def test_citation_cff_types_are_in_the_cff_1_2_0_enum():
     m = re.search(r"^preferred-citation:\n  type: (\S+)", cff, flags=re.M)
     assert m and m.group(1) in enum, (m and m.group(1))
     assert "dataset" not in enum   # the value that was wrong before D191 part B
+
+
+# --- README's note on GitHub's licence badge (D193) -------------------------------------
+
+
+def test_readme_github_detector_note_matches_pyproject_and_licence_files():
+    tomllib = pytest.importorskip("tomllib")
+    expr = tomllib.loads((ROOT / "pyproject.toml").read_text(encoding="utf-8"))["project"]["license"]
+    readme = " ".join((ROOT / "README.md").read_text(encoding="utf-8").split())
+    assert 'shows this dual-licensed repository as "Other"' in readme
+    assert f"the machine-readable SPDX expression, `{expr}`, is the `license` field in" in readme
+    assert (ROOT / "LICENSE").read_text(encoding="utf-8").lstrip().startswith("Apache License")
+    assert "Attribution-ShareAlike 4.0 International" in (ROOT / "LICENSE-DATA").read_text(encoding="utf-8")[:200]
+    assert "data is CC BY-SA 4.0" in readme and "code is Apache-2.0" in readme
