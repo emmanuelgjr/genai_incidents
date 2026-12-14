@@ -9,6 +9,7 @@ afterwards); the repository tree is only read. No network, no model calls.
             probe  unchanged decisions, plus a per-entry attribution log (OUT.probe.jsonl)
             a      classifier text excludes `mit-risk-domain:*` tags
             b      classifier text excludes every tag
+            emptypin  (refs with the D189-F1 pin only) the pin emptied: must reproduce variant a's moves
     python scripts/audit/d189_corpus_tag_decouple.py report --dir DIR [--ref REF]
     python scripts/audit/d189_corpus_tag_decouple.py sample --dir DIR --variant a [--seed 20261214 --n 24] [--exclude-prior] --out CSV
     python scripts/audit/d189_corpus_tag_decouple.py prior  --dir DIR --variant a
@@ -149,6 +150,11 @@ def cmd_dryrun(a) -> int:
         mad = wt / "scripts" / "merge_and_dedupe.py"
         if a.variant in _TAGS_EXPR:
             _patch(mad, _TEXT_OLD, _TEXT_OLD.replace('(entry.get("tags") or [])', "(" + _TAGS_EXPR[a.variant] + ")"))
+        elif a.variant == "emptypin":
+            pin = wt / "ingest" / "pins" / "aiid_mit_domain.json"
+            if not pin.exists():
+                sys.exit(f"{a.ref} has no D189-F1 pin")
+            pin.write_text('{"schema": 1, "count": 0, "domains": {}}\n', encoding="utf-8")
         elif a.variant == "probe":
             _patch(mad, "def _classify_corpus(entry: dict) -> str:\n",
                    _PROBE_HOOK + "def _classify_corpus(entry: dict) -> str:\n")
@@ -312,6 +318,24 @@ def cmd_report(a) -> int:
                 print("   tag -> keyword hits on variant-b moved rows (top 25):")
                 for (t, k), n in kw.most_common(25):
                     print(f"      {t:<55} {k!r:<14} {n}")
+    if a.summary:
+        out = {}
+        for f in sorted(dirp.glob("*.json")):
+            d = json.loads(f.read_text(encoding="utf-8"))
+            if "fields" not in d:
+                continue
+            out[f.stem] = {
+                "ref": d["ref"], "rows_before": d["rows_before"], "rows_after": d["rows_after"],
+                "ids_added": d["ids_added"], "ids_removed": d["ids_removed"],
+                "id_order_equal": d.get("id_order_equal"),
+                "rows_tag_swapped_in_ingest": d.get("rows_tag_swapped_in_ingest"),
+                "fields_changed": {k: sorted(v) for k, v in d["fields"].items()},
+                "corpus": {i: v for i, v in sorted(d["fields"].get("corpus", {}).items())},
+                "label_method_corpus": {i: [(o or {}).get("corpus"), (n or {}).get("corpus")]
+                                        for i, (o, n) in sorted(d["fields"].get("label_method", {}).items())},
+            }
+        Path(a.summary).write_bytes((json.dumps(out, indent=1, sort_keys=True) + "\n").encode("utf-8"))
+        print(f"\nsummary of {sorted(out)} -> {a.summary}")
     return 0
 
 
@@ -424,7 +448,7 @@ def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(dest="cmd", required=True)
     p = sub.add_parser("dryrun")
-    p.add_argument("--variant", choices=["base", "probe", "a", "b"], required=True)
+    p.add_argument("--variant", choices=["base", "probe", "a", "b", "emptypin"], required=True)
     p.add_argument("--scratch", required=True)
     p.add_argument("--ref", default=DEFAULT_REF)
     p.add_argument("--json", required=True)
@@ -432,6 +456,7 @@ def main(argv=None) -> int:
     p = sub.add_parser("report")
     p.add_argument("--dir", required=True)
     p.add_argument("--ref", default=DEFAULT_REF)
+    p.add_argument("--summary", help="write a compact per-entity summary of every dryrun/tagswap JSON in --dir")
     p.set_defaults(fn=cmd_report)
     p = sub.add_parser("sample")
     p.add_argument("--dir", required=True)

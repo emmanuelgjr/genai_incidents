@@ -836,6 +836,9 @@ def classify_corpus_signal(title: str, narrative_text: str, tags: list[str]) -> 
     using the identical keyword lists `merge_and_dedupe.py::_classify_corpus()`
     applies to a corpus entry -- so a persisted OECD `corpus` value is exactly
     what the merge-time classifier would have produced anyway, byte for byte.
+    (D189-F1: `_classify_corpus` swaps live `mit-risk-domain:*` tags for a
+    pinned copy keyed on AIID source ids. OECD rows carry neither, so the
+    parity holds.)
 
     `narrative_text` is deliberately the OLD-style summary/evidences text
     this ingest used to persist wholesale as `description` -- the exact
