@@ -462,6 +462,24 @@ The gate then re-runs only the Verification blocks plus string checks.
   - Scope: the part-B list; LICENSES/CC-BY-4.0.txt added to NOTICE_FILES (a foreman decision; no Apache NOTICE file); 3 new fire-proven tests (licence bytes; SPDX↔dep5; one dataset licence across all surfaces).
   - Verification: reuse lint, a licence detector, cffconvert; data delta ZERO.
 
+- **⛔ RU-10 package BOUNCE #1 (gate-ru10 on 256e429b), 7 defects.** Verdict text (agreement 5):
+  1. No CI run on the head (7e): **a foreman miss**. Fixed: draft PR #142 opened.
+  2. The R01/N02 overlap is 22, not 11. The union is **157** rows (= the exact union), not 168. Character-route split of the 92: 70 md-exact (24 ASI + 46 additional) + 22 crosswalk-string edited copies. 27 of the 114 crosswalk descriptions are tracker copies, so N02-A would cover 3 ASI rows.
+  3. ASI exact is 24, not 21 (an 8-token filter; INC-02191/02300/03300). The 92 splits 27 ASI / 65 additional.
+  4. The §8.1 absence check cannot fail correctly: "crosswalk" also matches the D99/VERIS mapping files. The absence claim itself was confirmed.
+  5. R71 was marked [R-fm] but is J5 testimony, so [A]. The gate reran it with the same values.
+  6. **PII:** a third party's GitHub login, not in the repo, was named at line 146.
+  7. K3-A cited nonexistent per-source marker counts.
+  - **Gate evidence [R]:** every carlini V5 repro reproduces the brief's figures.
+  - R01c on the PyPI v2.14.0 wheel (sha256 = PyPI digest): all 157 union rows ship in min.json.
+  - MISP v2.14.0 feed carries no description key (0/157).
+  - The legacy ASI md is blob f59c55e5, identical to the upstream; upstream has no additional-exploits file.
+  - GSP LICENSE.md history: MIT → CC BY-SA the same day → holder line changed to "OWASP GenAI Data Security Initiative" (ba43c096), all commits by the owner.
+  - **R54-B: OECD-titled rows with an AIID link = 0 of 3,935**, so the D190 "linked AIID title" branch covers NO rows (input to the D190 re-scope).
+  - K3: 19/20 at ≥ 0.80 on freshly fetched avid-db records.
+  - OECD terms page still 403. reuse lint lists both legacy md files as unlicensed.
+  - **Redispatched** to the same `ru10-pkg`, with the gate's figures supplied as [R-gate], the advisories, and a dated "rulings received (D190/D191)" do-not-regenerate section.
+
 - **W6/R32 (#135):** pushed 84e45abb with its report in the PR body ("Gate pending"). The board never recorded the report; the next step is red-reviewer. It conflicts in `data/` with the coming refresh PR and #136, so the merge order goes to the user.
 
 ## 🧭 2026-12-01: USER GOAL (part 4): "hard audit the whole repository, apply carlini loop. check opportunity for improvements and build the next phase T2 etc."
