@@ -4,29 +4,25 @@
     {
       "test": "tests/test_input_shrink_guard.py::test_well_formed_short_input_is_refused_then_acked[ingest/cve_ai_curated.json]",
       "reason": "no collection with more than one member at baseline",
-      "contexts": [
-        "validate",
-        "refresh",
-        "windows"
-      ],
+      "contexts": ["validate", "refresh", "windows"],
       "why": "Structural: ingest/cve_ai_curated.json holds no collection with more than one member at the baseline commit, so there is nothing to shorten. Data-dependent; it stops skipping when that snapshot gains a second member."
     },
     {
       "test": "tests/test_version_single_source.py::test_installed_metadata_and_build_manifest_agree_with_dunder_version",
       "reason": "neither installed nor release-stamped",
-      "contexts": [
-        "validate",
-        "refresh",
-        "windows"
-      ],
+      "contexts": ["validate", "refresh", "windows"],
       "why": "Structural in CI: the pytest environment neither pip-installs the package nor stamps build_manifest.json. The same equality is checked from a clean venv by the validate step 'Clean-venv wheel install, version single-source check (R05)'."
+    },
+    {
+      "test": "tests/test_network_guard.py::test_udp_sendmsg_to_remote_raises",
+      "reason": "socket.sendmsg is not available on this platform",
+      "contexts": ["windows"],
+      "why": "Structural on Windows: socket.socket has no sendmsg there, so the test cannot exercise the guard's sendmsg wrapper. On Linux (validate, refresh) it must RUN, which is why the entry is windows-only. R29."
     },
     {
       "test": "tests/test_check_corpus_flips.py::test_step_real_checker_on_the_committed_tree_reports_zero_flips",
       "reason": "data/incidents.json has uncommitted changes",
-      "contexts": [
-        "refresh"
-      ],
+      "contexts": ["refresh"],
       "why": "Structural in the refresh, ATLAS-refresh and CVE-enrich jobs: the unit tests run after the re-merge, so data/incidents.json is deliberately dirty. validate.yml runs it on the clean committed tree and must NOT skip it."
     }
   ]

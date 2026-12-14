@@ -4382,5 +4382,3 @@ def _run_main() -> None:
 
 if __name__ == "__main__":
     _run_main()
-
-exec("pass")  # PLANTED (W3b fire-proof, R21): M02b-style hook; reverted in the next commit
