@@ -206,7 +206,9 @@ def test_workflow_flag_placement():
     for f in sorted(WF.glob("*.yml")):
         assert check_flag_placement(f.name, f.read_text(encoding="utf-8")) == [], f.name
     for needed in ("validate.yml", "cve-enrich.yml", "atlas-refresh.yml"):
-        assert "merge_and_dedupe.py" in (WF / needed).read_text(encoding="utf-8")  # the guard covers real users
+        t = (WF / needed).read_text(encoding="utf-8")
+        # the guard covers real users; cve-enrich.yml runs the merge through `make build` since R24
+        assert "merge_and_dedupe.py" in t or "run: make build" in t, needed
 
 
 def test_flag_check_fires_on_removal_and_on_other_workflows():

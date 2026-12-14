@@ -45,7 +45,7 @@ def test_committed_allowlist_is_well_formed_and_justified():
     for e in entries:
         assert e["test"].startswith("tests/") and "::" in e["test"], e
         assert e["reason"].strip() and len(e["why"]) > 20, e
-        assert set(e.get("contexts", ["validate"])) <= {"validate", "refresh"}, e
+        assert set(e.get("contexts", ["validate"])) <= {"validate", "refresh", "windows"}, e
 
 
 def _run(tmp_path: Path, test_body: str, allowlist: list[dict], context="validate"):

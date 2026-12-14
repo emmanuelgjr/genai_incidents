@@ -46,6 +46,8 @@ concurrency:
 jobs:
   refresh:
     runs-on: ubuntu-latest
+    outputs:
+      pr_number: ${{ steps.cpr.outputs.pull-request-number }}
     timeout-minutes: 50  # RCF 2026-12-14: 30 -> 50; the suite now runs the datasets tests (Validate with datasets: up to 23.7 min; this job took 19.6 min on 12-04 without them)
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -106,6 +108,11 @@ jobs:
           python scripts/render_markdown.py
           python scripts/render_docs_stats.py
           python scripts/validate.py
+          # R24: invariant 6 gate, as in auto-refresh.yml. This step is `make build` without
+          # lint-atlas (the lint is its own recorded-not-fatal step below: an id removed
+          # upstream needs a human decision and must not stop the PR opening) plus
+          # `make check-stats-drift`; tests/test_ci_workflows.py pins that parity.
+          python scripts/check_stats_drift.py
 
       # Non-zero when an entry outside the declared change set moved, or the
       # ID set changed: recorded in the PR table instead of blocking the PR.
@@ -127,8 +134,10 @@ jobs:
       # pull_request workflows (GitHub's recursion guard), so validate.yml will
       # not run on this PR by itself. That is why lint, validate.py and pytest
       # all run in THIS workflow and their outcomes are tabulated in the PR
-      # body. A human reviewer who wants the full CI matrix closes and reopens
-      # the PR (or pushes a commit as themselves), which does trigger it.
+      # body. Since audit R24 the dispatch-pr-ci job at the bottom of this file also
+      # dispatches validate.yml and a11y.yml on the branch and mirrors their outcome as
+      # commit statuses on the PR; a human reviewer who wants the full pull_request matrix
+      # still closes and reopens the PR (or pushes a commit as themselves).
       - name: Lint ATLAS ids against the new pin
         if: steps.changed.outputs.changed == 'true'
         id: lint
@@ -197,13 +206,14 @@ jobs:
             echo "- [ ] Untouched entries are reported byte-identical and only \`updated\`/\`last_seen\` moved on changed ones."
             echo "- [ ] The suspicious-content scan shows zero hits (or each hit is explained)."
             echo "- [ ] If the ATLAS pin changed, a row for the new ATLAS version was appended to \`REVISIONS\` in \`scripts/taxonomy_versions.py\` (append-only); otherwise the STIX/MISP exports and pytest fail."
-            echo "- [ ] The lint / validate / pytest outcomes in the table above are green (this PR was opened with GITHUB_TOKEN, so the validate.yml CI matrix did not run; close and reopen the PR to trigger it before merging)."
+            echo "- [ ] The lint / validate / pytest outcomes in the table above are green. This PR was opened with GITHUB_TOKEN, so validate.yml did not run as a pull_request check; its dispatched run and the accessibility run report as the commit statuses \"dispatched-ci / validate\" and \"dispatched-ci / a11y\" on this PR once they finish. Both must be green; if either is missing or not green, close and reopen the PR to trigger the full matrix before merging."
             echo
             echo "Recreated from current \`main\` on every run: **merge promptly**, or close it and re-run"
             echo "(Actions -> Monthly ATLAS refresh -> Run workflow) if \`main\` has moved."
           } > /tmp/atlas-pr-body.md
 
       - name: Open / update refresh PR
+        id: cpr
         if: steps.changed.outputs.changed == 'true'
         # Pinned to a full commit SHA for supply-chain safety (same pin as
         # auto-refresh.yml); bump deliberately rather than tracking a mutable tag.
@@ -219,3 +229,17 @@ jobs:
           # which do not apply here.
           labels: atlas-refresh, automated
           body-path: /tmp/atlas-pr-body.md
+
+  # R24: independent CI on the exact PR head. A PR opened with GITHUB_TOKEN starts no
+  # pull_request workflows, so validate.yml and a11y.yml are dispatched on the branch and
+  # mirrored as commit statuses (dispatch-pr-ci.yml; no PAT, RU-19 option a). Separate job:
+  # `actions: write` is never held by the refresh job. Nothing needs it; it only warns.
+  dispatch-pr-ci:
+    needs: refresh
+    if: ${{ !cancelled() && needs.refresh.outputs.pr_number != '' }}
+    permissions:
+      actions: write
+      statuses: write
+    uses: ./.github/workflows/dispatch-pr-ci.yml
+    with:
+      branch: atlas-refresh/monthly

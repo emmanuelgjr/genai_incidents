@@ -165,7 +165,13 @@ def test_collect_queries_main_pushes_and_shapes_the_input():
     assert inp["head_commit"] == {"sha": "c" * 40, "committed_at": "2026-12-02T11:50:00Z"}
     assert inp["open_issues"] == []
     runs = [a for a in seen if a[:2] == ["run", "list"]]
-    assert all("main" in a and "push" in a for a in runs) and len(runs) == len(main_red.MONITORED)
+    assert all("main" in a for a in runs)
+    # one query per (workflow, event): push for all, plus schedule for the workflows in EVENTS
+    want = sum(len(main_red.events_for(n)) for n in main_red.MONITORED)
+    assert len(runs) == want and want == len(main_red.MONITORED) + 1
+    ev = {(a[a.index("--workflow") + 1], a[a.index("--event") + 1]) for a in runs}
+    assert ("Windows tests", "schedule") in ev and ("Windows tests", "push") in ev
+    assert ("Validate dataset", "schedule") not in ev
 
 
 def test_workflow_wiring():
@@ -189,3 +195,81 @@ def test_codeql_is_not_monitored_because_it_cannot_alert():
     import yaml
     on = yaml.safe_load(wf).get("on") or yaml.safe_load(wf)[True]
     assert "CodeQL" not in on["workflow_run"]["workflows"]
+
+
+# ---- R29 / FD-4: a red NIGHTLY Windows run on main must alert ----------------------------
+
+WIN = "Windows tests"
+
+
+def _run(workflow, event, conclusion, created, rid, branch="main"):
+    return {"databaseId": rid, "workflowName": workflow, "conclusion": conclusion, "status": "completed",
+            "headSha": "d" * 40, "headBranch": branch, "event": event, "createdAt": created,
+            "url": f"https://github.com/o/r/actions/runs/{rid}"}
+
+
+def _fixture(runs_by_wf):
+    base = load("validate_green_no_issue.json")
+    base["workflows"].update(runs_by_wf)
+    return base
+
+
+def test_red_scheduled_windows_run_on_main_opens_an_issue():
+    d = main_red.decide(_fixture({WIN: [_run(WIN, "schedule", "failure", "2026-12-02T03:17:00Z", 900)]}), NOW)
+    assert d["problem"] and d["red"] == [WIN] and d["action"] == "open"
+    assert "actions/runs/900" in d["body"]
+
+
+def test_green_scheduled_windows_run_does_not_alert_and_a_later_green_ends_a_red_streak():
+    ok = main_red.decide(_fixture({WIN: [_run(WIN, "schedule", "success", "2026-12-02T03:17:00Z", 901)]}), NOW)
+    assert ok["problem"] is False
+    runs = [_run(WIN, "schedule", "failure", "2026-12-01T03:17:00Z", 902),
+            _run(WIN, "push", "success", "2026-12-02T01:00:00Z", 903)]
+    assert main_red.decide(_fixture({WIN: runs}), NOW)["problem"] is False
+
+
+def test_red_scheduled_run_of_another_workflow_is_declared_not_an_alert():
+    """Only workflows in main_red.EVENTS count scheduled runs; validate's scheduled run stays out."""
+    v = "Validate dataset"
+    d = main_red.decide(_fixture({v: [_run(v, "schedule", "failure", "2026-12-02T03:17:00Z", 904)]}), NOW)
+    assert d["problem"] is False
+    # and a red scheduled Windows run on a branch other than main is not main either
+    d = main_red.decide(_fixture({WIN: [_run(WIN, "schedule", "failure", "2026-12-02T03:17:00Z", 905, "feature")]}), NOW)
+    assert d["problem"] is False
+
+
+def test_collect_feeds_a_red_scheduled_windows_run_through_to_the_decision():
+    """The watchdog path end to end: fake gh returns the red run only for `--event schedule`."""
+    commit = json.dumps({"sha": "d" * 40, "commit": {"committer": {"date": "2026-12-02T11:50:00Z"}}})
+    red = json.dumps([_run(WIN, "schedule", "failure", "2026-12-02T03:17:00Z", 906)])
+
+    def gh(args, stdin=None):
+        if args[0] == "api":
+            return commit
+        if args[:2] == ["run", "list"] and args[args.index("--workflow") + 1] == WIN and args[args.index("--event") + 1] == "schedule":
+            return red
+        return "[]"
+
+    inp = main_red.collect("o/r", gh)
+    # validate has no run for the head commit; the watchdog is a separate concern, so judge by `red`
+    assert main_red.decide(inp, NOW)["red"] == [WIN]
+
+
+def test_alert_job_condition_admits_scheduled_windows_runs_and_nothing_else_scheduled():
+    import yaml
+
+    wf = yaml.safe_load((ROOT / ".github/workflows/main-red-alert.yml").read_text(encoding="utf-8"))
+    cond = " ".join(str(wf["jobs"]["alert"]["if"]).split())
+
+    def evaluate(event, name, branch):
+        # the condition is a small boolean expression over three workflow_run fields
+        py = (cond.replace("github.event_name != 'workflow_run' ||", "").replace("&&", " and ").replace("||", " or ")
+              .replace("github.event.workflow_run.head_branch", "br").replace("github.event.workflow_run.event", "ev")
+              .replace("github.event.workflow_run.name", "nm"))
+        return eval(py, {}, {"br": branch, "ev": event, "nm": name})  # noqa: S307 - test-local, fixed expression
+
+    assert evaluate("schedule", WIN, "main") is True
+    assert evaluate("push", "Validate dataset", "main") is True
+    assert evaluate("schedule", "Validate dataset", "main") is False
+    assert evaluate("schedule", WIN, "feature") is False
+    assert evaluate("pull_request", WIN, "main") is False

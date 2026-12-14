@@ -207,79 +207,136 @@ def strip_shell_comments(text: str) -> str:
     return chr(10).join(out)
 
 
-def check_ci_dispatch(text: str, validate_text: str, a11y_text: str) -> list[str]:
-    import yaml
+REUSABLE = WF_DIR / "dispatch-pr-ci.yml"
+REUSABLE_USES = "./.github/workflows/dispatch-pr-ci.yml"
+DISPATCH_PERMS = {"actions": "write", "statuses": "write"}
+# caller workflow file -> (job that opens the PR, branch the PR is opened from)
+CALLERS = {
+    "auto-refresh.yml": ("refresh", "auto-refresh/data"),
+    "atlas-refresh.yml": ("refresh", "atlas-refresh/monthly"),
+    "cve-enrich.yml": ("enrich", "cve-enrich/data"),
+}
 
-    problems = []
-    jobs = yaml.safe_load(text)["jobs"]
-    refresh = jobs["refresh"]
-    top = yaml.safe_load(text)
+
+def _perm_problems(label: str, perms) -> list[str]:
     # a string value (write-all, read-all, ...) is a violation: it grants every scope,
     # including actions, and `"actions" in "write-all"` is False
-    for label, perms in (("the refresh job", refresh.get("permissions")), ("the workflow level", top.get("permissions"))):
-        if perms is not None and not isinstance(perms, dict):
-            problems.append(f"{label} permissions must be a mapping, not {perms!r}")
-        elif "actions" in (perms or {}):
-            problems.append(f"{label} must not hold an actions permission")
-    if "steps.cpr.outputs.pull-request-number" not in str((refresh.get("outputs") or {}).get("pr_number", "")):
-        problems.append("refresh must expose outputs.pr_number from the cpr step")
-    # whole-workflow rule: ONLY dispatch-pr-ci may hold an actions permission, and no
-    # other job may carry a string permission (write-all) that implies one
+    if perms is not None and not isinstance(perms, dict):
+        return [f"{label} permissions must be a mapping, not {perms!r}"]
+    return [f"{label} must not hold an {s} permission (only dispatch-pr-ci may)" for s in ("actions", "statuses") if s in (perms or {})]
+
+
+def check_caller_doc(top: dict, producer: str, branch: str) -> list[str]:
+    """A refresh workflow's dispatch-pr-ci job: a call of the reusable workflow, guarded on
+    an open PR, holding exactly actions+statuses write, and held by nothing else."""
+    problems = []
+    jobs = top["jobs"]
+    prod = jobs[producer]
+    problems += _perm_problems(f"the {producer} job", prod.get("permissions"))
+    problems += _perm_problems("the workflow level", top.get("permissions"))
+    if "steps.cpr.outputs.pull-request-number" not in str((prod.get("outputs") or {}).get("pr_number", "")):
+        problems.append(f"{producer} must expose outputs.pr_number from the cpr step")
+    if not any(str(s.get("uses", "")).startswith("peter-evans/create-pull-request") and s.get("id") == "cpr" for s in prod["steps"]):
+        problems.append("the create-pull-request step must carry id: cpr")
+    # whole-workflow rule: ONLY dispatch-pr-ci may hold actions/statuses, and no other job
+    # may carry a string permission (write-all) that implies them
     for name, j in jobs.items():
-        if name in ("refresh", "dispatch-pr-ci"):
-            continue  # refresh is checked above; dispatch-pr-ci is checked exactly below
-        jp = j.get("permissions")
-        if jp is not None and not isinstance(jp, dict):
-            problems.append(f"job {name} permissions must be a mapping, not {jp!r}")
-        elif "actions" in (jp or {}):
-            problems.append(f"job {name} must not hold an actions permission (only dispatch-pr-ci may)")
+        if name not in (producer, "dispatch-pr-ci"):
+            problems += _perm_problems(f"job {name}", j.get("permissions"))
     job = jobs.get("dispatch-pr-ci")
     if job is None:
         return problems + ["no dispatch-pr-ci job"]
-    if job.get("needs") != "refresh":
-        problems.append("dispatch job must need refresh")
-    cond = str(job.get("if", "")).strip()
-    cond = re.sub(r"^\$\{\{|\}\}$", "", cond).strip()
+    if job.get("needs") != producer:
+        problems.append(f"dispatch job must need {producer}")
+    cond = re.sub(r"^\$\{\{|\}\}$", "", str(job.get("if", "")).strip()).strip()
     terms = [t.strip() for t in cond.split("&&")]
     if "||" in cond:
         problems.append("dispatch job if: must be a pure AND (an OR lets it run without a PR)")
-    if "needs.refresh.outputs.pr_number != ''" not in terms:
+    if f"needs.{producer}.outputs.pr_number != ''" not in terms:
         problems.append("dispatch job must be guarded on a non-empty pr_number")
     if "!cancelled()" not in terms:
-        problems.append("dispatch job if: needs !cancelled() (implicit success() would skip it when cve-sweep fails)")
-    if job.get("permissions") != {"actions": "write"}:
-        problems.append("dispatch job permissions must be exactly actions: write")
+        problems.append("dispatch job if: needs !cancelled() (implicit success() would skip it when an upstream job fails)")
+    if job.get("permissions") != DISPATCH_PERMS:
+        problems.append("dispatch job permissions must be exactly actions: write and statuses: write")
+    if job.get("uses") != REUSABLE_USES:
+        problems.append(f"dispatch job must call {REUSABLE_USES}")
+    if "steps" in job or "runs-on" in job:
+        problems.append("dispatch job must be a bare reusable-workflow call (no steps, no runs-on, no checkout)")
+    if (job.get("with") or {}).get("branch") != branch:
+        problems.append(f"dispatch job must pass branch: {branch}")
+    for name, j in jobs.items():
+        if "dispatch-pr-ci" in (j.get("needs") if isinstance(j.get("needs"), list) else [j.get("needs")]):
+            problems.append(f"{name} must not depend on dispatch-pr-ci")
+    return problems
+
+
+def check_reusable(text: str) -> list[str]:
+    """dispatch-pr-ci.yml itself: no checkout, no `uses:` steps, exactly the two permissions,
+    warns instead of failing, and posts commit statuses."""
+    import yaml
+
+    problems = []
+    doc = yaml.safe_load(text)
+    on_ = doc.get(True) or doc.get("on") or {}  # PyYAML parses `on` as True
+    call = on_.get("workflow_call") if isinstance(on_, dict) else None
+    if call is None:
+        return ["dispatch-pr-ci.yml has no workflow_call trigger"]
+    default = str(((call.get("inputs") or {}).get("workflows") or {}).get("default", "")).split()
+    for wf in DISPATCHED:
+        if wf not in default:
+            problems.append(f"{wf} not in the default `workflows` input")
+    if doc.get("permissions") != {}:
+        problems.append("workflow-level permissions must be empty ({}); the job holds the two it needs")
+    job = (doc.get("jobs") or {}).get("dispatch")
+    if job is None:
+        return problems + ["no dispatch job"]
+    if job.get("permissions") != DISPATCH_PERMS:
+        problems.append("dispatch job permissions must be exactly actions: write and statuses: write")
     if not job.get("timeout-minutes"):
         problems.append("dispatch job needs timeout-minutes")
     steps = job["steps"]
     if any("uses" in s for s in steps):
         problems.append("dispatch job must have no uses: steps (no checkout, no third-party action)")
+    if not all(s.get("continue-on-error") is True for s in steps):
+        problems.append("dispatch steps must be continue-on-error")
+    for s in steps:
+        if not s.get("timeout-minutes") or s["timeout-minutes"] >= (job.get("timeout-minutes") or 0):
+            problems.append("every step needs a timeout-minutes below the job cap")
     run = strip_shell_comments(chr(10).join(s.get("run", "") for s in steps))
     if "gh workflow run" not in run:
         problems.append("dispatch job does not run `gh workflow run`")
-    elif any(not re.match("[ " + BS + "t]*gh workflow run" + BS + "b", ln) for ln in run.splitlines() if "gh workflow run" in ln):
+    else:
+        gwr_lines = [ln for ln in run.splitlines() if "gh workflow run" in ln]
         # conservative and lexical: every line naming the command must START with it
-        problems.append("`gh workflow run` must be at command position (line must start with the command)")
-        problems.append("`gh workflow run` must be at command position (no echo/:/printf/true prefix)")
-    for wf in DISPATCHED:
-        if wf not in run:
-            problems.append(f"{wf} not in the dispatch loop")
-    if '-R "$GITHUB_REPOSITORY"' not in run:
-        problems.append('dispatch must pass -R "$GITHUB_REPOSITORY" (no checkout, so gh has no repo context)')
+        if any(not re.match("[ " + BS + "t]*gh workflow run" + BS + "b", ln) for ln in gwr_lines):
+            problems.append("`gh workflow run` must be at command position (line must start with the command)")
+        if any('-R "$repo"' not in ln or '--ref "$BRANCH"' not in ln for ln in gwr_lines):
+            problems.append('dispatch must pass --ref "$BRANCH" and -R "$repo" (no checkout, so gh has no repo context)')
+    if 'repo="$GITHUB_REPOSITORY"' not in run:
+        problems.append('repo must be set from "$GITHUB_REPOSITORY"')
+    if "::warning::could not dispatch" not in run:
+        problems.append("a failed dispatch must warn, not fail")
+    if 'repos/$repo/statuses/$sha' not in run or "state=" not in run:
+        problems.append("the job must post commit statuses (repos/$repo/statuses/$sha)")
+    if run.strip().splitlines()[-1].strip() != "exit 0":
+        problems.append("the script must end with exit 0 (a mirror failure must never flip the refresh)")
     for s_ in steps:
-        if "gh workflow run" in s_.get("run", ""):
-            tok = str((s_.get("env") or {}).get("GH_TOKEN", "")).strip()
+        if "gh " in s_.get("run", ""):
+            env = s_.get("env") or {}
+            tok = str(env.get("GH_TOKEN", "")).strip()
             if not re.fullmatch(r"[$][{][{]\s*(github[.]token|secrets[.]GITHUB_TOKEN)\s*[}][}]", tok):
                 problems.append("the dispatch step GH_TOKEN must be exactly ${{ github.token }} or ${{ secrets.GITHUB_TOKEN }}")
-    if "--ref auto-refresh/data" not in run:
-        problems.append("dispatch must target --ref auto-refresh/data")
-    if '|| echo "::warning::' not in run:
-        problems.append("a failed dispatch must warn, not fail")
-    if not all(s.get("continue-on-error") is True for s in steps):
-        problems.append("dispatch steps must be continue-on-error")
-    for name, j in jobs.items():
-        if "dispatch-pr-ci" in (j.get("needs") if isinstance(j.get("needs"), list) else [j.get("needs")]):
-            problems.append(f"{name} must not depend on dispatch-pr-ci")
+            if str(env.get("BRANCH", "")).replace(" ", "") != "${{inputs.branch}}":
+                problems.append("BRANCH must come from ${{ inputs.branch }} via env")
+    return problems
+
+
+def check_ci_dispatch(text: str, validate_text: str, a11y_text: str, reusable_text: str | None = None,
+                      producer: str = "refresh", branch: str = "auto-refresh/data") -> list[str]:
+    import yaml
+
+    problems = check_caller_doc(yaml.safe_load(text), producer, branch)
+    problems += check_reusable(reusable_text if reusable_text is not None else REUSABLE.read_text(encoding="utf-8"))
     for label, body in (("validate.yml", validate_text), ("a11y.yml", a11y_text)):
         if "workflow_dispatch" not in (yaml.safe_load(body).get(True) or {}):  # PyYAML parses `on` as True
             problems.append(f"{label} has no workflow_dispatch trigger")
@@ -287,10 +344,10 @@ def check_ci_dispatch(text: str, validate_text: str, a11y_text: str) -> list[str
     if '"$EVENT_NAME" = "workflow_dispatch"' not in remerge:
         problems.append("validate.yml re-merge baseline does not handle workflow_dispatch (would fail closed)")
     else:
-        branch = remerge.split('"$EVENT_NAME" = "workflow_dispatch"', 1)[1].split("else", 1)[0]
-        if "origin/main" not in branch or not re.search(r"base=.*origin/main", branch):
+        branch_ = remerge.split('"$EVENT_NAME" = "workflow_dispatch"', 1)[1].split("else", 1)[0]
+        if "origin/main" not in branch_ or not re.search(r"base=.*origin/main", branch_):
             problems.append("the workflow_dispatch baseline must be assigned from origin/main")
-        if "exit 1" not in branch:
+        if "exit 1" not in branch_:
             problems.append("the workflow_dispatch baseline must fail closed (exit 1)")
     return problems
 
@@ -298,54 +355,80 @@ def check_ci_dispatch(text: str, validate_text: str, a11y_text: str) -> list[str
 def test_refresh_dispatches_independent_ci():
     v = (WF_DIR / "validate.yml").read_text(encoding="utf-8")
     a = (WF_DIR / "a11y.yml").read_text(encoding="utf-8")
-    assert check_ci_dispatch(WORKFLOW.read_text(encoding="utf-8"), v, a) == []
+    for name, (producer, branch) in CALLERS.items():
+        assert check_ci_dispatch((WF_DIR / name).read_text(encoding="utf-8"), v, a, producer=producer, branch=branch) == [], name
+
+
+def test_every_workflow_that_opens_a_refresh_pr_has_the_dispatch_job():
+    """R24: ATLAS-refresh and cve-enrich had no CI dispatch. Any workflow that runs
+    peter-evans/create-pull-request must be a CALLERS entry, so a fourth cannot be added bare."""
+    import yaml
+
+    openers = sorted(
+        p.name for p in WF_DIR.glob("*.yml")
+        if any(str(s.get("uses", "")).startswith("peter-evans/create-pull-request")  # parsed, so a comment cannot count
+               for j in yaml.safe_load(p.read_text(encoding="utf-8"))["jobs"].values() for s in j.get("steps", [])))
+    assert openers == sorted(CALLERS), (openers, sorted(CALLERS))
+    for name in openers:
+        assert "dispatch-pr-ci" in yaml.safe_load((WF_DIR / name).read_text(encoding="utf-8"))["jobs"], name
 
 
 def test_ci_dispatch_check_fires():
+    """Each mutation of the reusable workflow's text or of validate/a11y must produce a problem."""
     nl = chr(10)
-    good = WORKFLOW.read_text(encoding="utf-8").replace(chr(13) + nl, nl)
+    good = REUSABLE.read_text(encoding="utf-8").replace(chr(13) + nl, nl)
+    caller = WORKFLOW.read_text(encoding="utf-8")
     v = (WF_DIR / "validate.yml").read_text(encoding="utf-8")
     a = (WF_DIR / "a11y.yml").read_text(encoding="utf-8")
+    assert check_ci_dispatch(caller, v, a, good) == []  # control
 
-    def fires(text, needle):
-        assert any(needle in p for p in check_ci_dispatch(text, v, a)), needle
+    def fires(text, needle, vt=v, at=a):
+        assert any(needle in p for p in check_ci_dispatch(caller, vt, at, text)), needle
 
-    marker = "    needs: cve-sweep" + nl
-    assert marker in good
-    fires(good.replace(marker, marker + "    permissions:" + nl + "      actions: write" + nl, 1), "must not hold an actions")
     fires(good.replace("gh workflow run", "gh echo"), "gh workflow run")
-    fires(good.replace("    if: ${{ !cancelled() && needs.refresh.outputs.pr_number != '' }}" + nl, ""), "guarded")
-    perm = "    permissions:" + nl + "      actions: write" + nl
-    assert perm in good
-    fires(good.replace(perm, perm + "      contents: read" + nl, 1), "exactly actions: write")
-    step = "      - name: Dispatch validate and a11y on the refresh branch" + nl
+    perm = "    permissions:" + nl + "      actions: write" + nl + "      statuses: write" + nl
+    assert good.count(perm) == 1
+    fires(good.replace(perm, perm + "      contents: read" + nl), "exactly actions: write and statuses: write")
+    fires(good.replace(perm, "    permissions:" + nl + "      actions: write" + nl), "exactly actions: write and statuses: write")
+    step = "      - name: Dispatch CI on the refresh branch and mirror it as commit statuses" + nl
     assert step in good
     fires(good.replace(step, "      - uses: actions/checkout@v6" + nl + step, 1), "no uses")
-    fires(good.replace(' || echo "::warning::could not dispatch', " # could not dispatch"), "warn")
-    fires(good.replace("      pr_number: ${{ steps.cpr.outputs.pull-request-number }}" + nl, ""), "pr_number")
-    fires(good.replace("    needs: [refresh, oecd-fetch]" + nl, "    needs: [refresh, oecd-fetch, dispatch-pr-ci]" + nl), "must not depend")
-    fires(good.replace("if: ${{ !cancelled() && needs.refresh", "if: ${{ needs.refresh"), "!cancelled()")
-    # string permissions (write-all) at the refresh job and at the workflow level
-    fires(good.replace(marker, marker + "    permissions: write-all" + nl, 1), "must be a mapping")
-    top = "permissions:" + nl + "  contents: write" + nl + "  pull-requests: write" + nl
-    assert top in good
-    fires(good.replace(top, "permissions: write-all" + nl, 1), "must be a mapping")
-    fires(good.replace(top, "permissions: read-all" + nl, 1), "must be a mapping")
-    fires(good.replace(' -R "$GITHUB_REPOSITORY"', "", 1), "GITHUB_REPOSITORY")
-    tok = "        env:" + nl + "          GH_TOKEN: ${{ github.token }}" + nl + "        run: |" + nl + "          for wf"
-    assert tok in good
-    fires(good.replace(tok, "        run: |" + nl + "          for wf", 1), "GH_TOKEN")
-    # validate.yml baseline mutations
-    assert any("workflow_dispatch" in p for p in check_ci_dispatch(good, v.replace("  workflow_dispatch:" + nl, ""), a))
-    assert any("workflow_dispatch" in p for p in check_ci_dispatch(good, v, a.replace("  workflow_dispatch:" + nl, "")))
+    fires(good.replace("::warning::could not dispatch", "::notice::could not dispatch"), "warn")
+    fires(good.replace(' -R "$repo" ||', " ||", 1), '-R "$repo"')
+    fires(good.replace("repos/$repo/statuses/$sha", "repos/$repo/x/$sha"), "commit statuses")
+    fires(good.replace('        default: "validate.yml a11y.yml"', '        default: "validate.yml"'), "a11y.yml not in the default")
+    fires(good.replace("permissions: {}" + nl, "", 1), "workflow-level permissions")
+    fires(good.replace("        continue-on-error: true" + nl, "", 1), "continue-on-error")
+    fires(good.replace("          exit 0" + nl, "", 1), "exit 0")
+    fires(good.replace("        timeout-minutes: 95", "        timeout-minutes: 100"), "timeout-minutes below the job cap")
+    fires(good.replace("          BRANCH: ${{ inputs.branch }}", "          BRANCH: auto-refresh/data"), "BRANCH must come from")
+    # (M6) neutered command: a prefix token makes `gh workflow run` an argument, not a command
+    gwr = 'gh workflow run "$wf"'
+    assert good.count(gwr) == 1
+    for prefix in ("echo ", ": ", "printf '%s' ", "true ", "cat <<< ", "echo do ", "echo then ", "echo " + BS + "; "):
+        fires(good.replace(gwr, prefix + gwr), "command position")
+    fires(good.replace(gwr, "echo '; " + gwr.replace(chr(34), "") + "'"), "command position")
+    # (b) empty or look-alike token
+    tok = "          GH_TOKEN: ${{ github.token }}" + nl
+    assert good.count(tok) == 1
+    for bad in ('""', '"github.token"', "${{ secrets.PAT || github.token }}", "${{ github.token }}x"):
+        fires(good.replace(tok, "          GH_TOKEN: " + bad + nl), "GH_TOKEN")
+    assert check_ci_dispatch(caller, v, a, good.replace(tok, "          GH_TOKEN: ${{secrets.GITHUB_TOKEN}}" + nl)) == []  # tolerated form stays clean
+    # (c) the default input only in a comment
+    fires(good.replace('        default: "validate.yml a11y.yml"', '        default: "validate.yml" # a11y.yml'), "a11y.yml not in the default")
+    # validate.yml / a11y.yml baseline mutations
+    assert any("workflow_dispatch" in p for p in check_ci_dispatch(caller, v.replace("  workflow_dispatch:" + nl, ""), a, good))
+    assert any("workflow_dispatch" in p for p in check_ci_dispatch(caller, v, a.replace("  workflow_dispatch:" + nl, ""), good))
     vn = v.replace(chr(13) + nl, nl)
     vbase = "base=" + chr(34) + "$(git rev-parse --verify --quiet 'origin/main^{commit}')" + chr(34)
     assert vbase in vn
-    assert any("origin/main" in p for p in check_ci_dispatch(good, vn.replace(vbase, 'base="HEAD"', 1), a))
+    fires(good, "origin/main", vt=vn.replace(vbase, 'base="HEAD"', 1))
     vexit = "exit 1" + nl + "            }" + nl
     assert vexit in vn
-    assert any("fail closed" in p for p in check_ci_dispatch(good, vn.replace(vexit, ":" + nl + "            }" + nl, 1), a))
-    assert any("workflow_dispatch" in p for p in check_ci_dispatch(good, vn.replace('"$EVENT_NAME" = "workflow_dispatch"', '"$EVENT_NAME" = "other"'), a))
+    fires(good, "fail closed", vt=vn.replace(vexit, ":" + nl + "            }" + nl, 1))
+    fires(good, "workflow_dispatch", vt=vn.replace('"$EVENT_NAME" = "workflow_dispatch"', '"$EVENT_NAME" = "other"'))
+    fires(good, "origin/main", vt=vn.replace(vbase, "base=HEAD # base=origin/main", 1))
+    fires(good, "fail closed", vt=vn.replace(vexit, "# exit 1" + nl + "            }" + nl, 1))
 
 
 # ---- threshold <-> PR-warning text -------------------------------------------------
@@ -404,55 +487,50 @@ def test_threshold_text_check_fires():
     assert any("not weekly" in p for p in check_threshold_text(wf.replace('"0 4 * * 0"', '"0 4 * * *"'), h))
 
 
-def test_ci_dispatch_check_fires_comment_or_and_token_and_new_job():
-    """Gate advisories (a)-(d) on check_ci_dispatch: each mutation must produce a problem."""
+def test_ci_dispatch_caller_check_fires_for_every_caller():
+    """R24 caller side, on all three workflows: each structural mutation must produce a problem."""
+    import copy
+
     import yaml
 
-    nl = chr(10)
-    good = WORKFLOW.read_text(encoding="utf-8").replace(chr(13) + nl, nl)
-    v = (WF_DIR / "validate.yml").read_text(encoding="utf-8").replace(chr(13) + nl, nl)
-    a = (WF_DIR / "a11y.yml").read_text(encoding="utf-8")
-    assert check_ci_dispatch(good, v, a) == []  # control: the unmutated pair is clean
+    for name, (producer, branch) in CALLERS.items():
+        top = yaml.safe_load((WF_DIR / name).read_text(encoding="utf-8"))
+        assert check_caller_doc(top, producer, branch) == [], name  # control
 
-    def fires(text, vt, needle):
-        assert any(needle in p for p in check_ci_dispatch(text, vt, a)), needle
+        def fires(mutate, needle, name=name, top=top, producer=producer, branch=branch):
+            doc = copy.deepcopy(top)
+            mutate(doc)
+            assert any(needle in p for p in check_caller_doc(doc, producer, branch)), (name, needle)
 
-    # (a) OR in place of AND
-    cond = "!cancelled() && needs.refresh.outputs.pr_number != ''"
-    assert cond in good
-    fires(good.replace(cond, "!cancelled() || needs.refresh.outputs.pr_number != ''"), v, "pure AND")
-    # (M6) neutered command: a prefix token makes `gh workflow run` an argument, not a command
-    gwr = 'gh workflow run "$wf"'
-    assert good.count(gwr) == 1
-    for prefix in ("echo ", ": ", "printf '%s' ", "true ", "cat <<< ", "echo do ", "echo then ", "echo " + BS + "; "):
-        fires(good.replace(gwr, prefix + gwr), v, "command position")
-    fires(good.replace(gwr, "echo '; " + gwr.replace(chr(34), "") + "'"), v, "command position")
-    # (b) empty token
-    tok = "GH_TOKEN: ${{ github.token }}" + nl + "        run: |" + nl + "          for wf"
-    assert good.count(tok) == 1
-    tail_ = nl + "        run: |" + nl + "          for wf"
-    for bad in ('""', '"github.token"', "${{ secrets.PAT || github.token }}", "${{ github.token }}x"):
-        fires(good.replace(tok, "GH_TOKEN: " + bad + tail_), v, "GH_TOKEN")
-    assert check_ci_dispatch(good.replace(tok, "GH_TOKEN: ${{secrets.GITHUB_TOKEN}}" + tail_), v, a) == []  # tolerated forms stay clean
-    # (c) text only in a comment
-    loop = "for wf in validate.yml a11y.yml; do"
-    assert loop in good
-    fires(good.replace(loop, "for wf in validate.yml; do # a11y.yml"), v, "a11y.yml not in the dispatch loop")
-    ref = ' --ref auto-refresh/data'
-    assert ref in good
-    fires(good.replace(ref, "", 1).replace(loop, "# --ref auto-refresh/data" + nl + "          " + loop), v, "--ref auto-refresh/data")
-    vbase = "base=" + chr(34) + "$(git rev-parse --verify --quiet 'origin/main^{commit}')" + chr(34)
-    assert vbase in v
-    fires(good, v.replace(vbase, "base=HEAD # base=origin/main", 1), "origin/main")
-    vexit = "exit 1" + nl + "            }" + nl
-    assert vexit in v
-    fires(good, v.replace(vexit, "# exit 1" + nl + "            }" + nl, 1), "fail closed")
-    # (d) a new job holding actions: write, with a checkout
-    extra = nl + "  sneaky:" + nl + "    runs-on: ubuntu-latest" + nl + "    permissions:" + nl + "      actions: write" + nl + "    steps:" + nl + "      - uses: actions/checkout@v6" + nl
-    mutated = good.rstrip(nl) + nl + extra
-    assert "sneaky" in yaml.safe_load(mutated)["jobs"]
-    fires(mutated, v, "only dispatch-pr-ci may")
-    fires(good.rstrip(nl) + nl + extra.replace("actions: write", "x: y").replace("    permissions:" + nl + "      x: y" + nl, "    permissions: write-all" + nl), v, "must be a mapping")
+        d = lambda doc: doc["jobs"]["dispatch-pr-ci"]  # noqa: E731
+        # (a) OR in place of AND; guard removed; !cancelled() removed
+        guard = f"needs.{producer}.outputs.pr_number != ''"
+        fires(lambda doc: d(doc).update({"if": f"${{{{ !cancelled() || {guard} }}}}"}), "pure AND")
+        fires(lambda doc: d(doc).update({"if": "${{ !cancelled() }}"}), "guarded")
+        fires(lambda doc: d(doc).update({"if": f"${{{{ {guard} }}}}"}), "!cancelled()")
+        fires(lambda doc: d(doc).pop("if"), "guarded")
+        # permissions: extra scope, missing scope, string form, at the producer, at workflow level
+        fires(lambda doc: d(doc)["permissions"].update({"contents": "read"}), "exactly actions")
+        fires(lambda doc: d(doc)["permissions"].pop("statuses"), "exactly actions")
+        fires(lambda doc: d(doc).update({"permissions": "write-all"}), "exactly actions")
+        fires(lambda doc: doc["jobs"][producer].update({"permissions": {"actions": "write"}}), f"the {producer} job must not hold an actions")
+        fires(lambda doc: doc["jobs"][producer].update({"permissions": {"statuses": "write"}}), f"the {producer} job must not hold an statuses")
+        fires(lambda doc: doc["jobs"][producer].update({"permissions": "write-all"}), "must be a mapping")
+        fires(lambda doc: doc.update({"permissions": "read-all"}), "must be a mapping")
+        fires(lambda doc: doc.update({"permissions": {"contents": "write", "statuses": "write"}}), "workflow level must not hold")
+        # the call itself: a different workflow, inline steps (a checkout), the wrong branch
+        fires(lambda doc: d(doc).update({"uses": "./.github/workflows/other.yml"}), "must call")
+        fires(lambda doc: d(doc).update({"steps": [{"uses": "actions/checkout@v6"}]}), "bare reusable-workflow call")
+        fires(lambda doc: d(doc)["with"].update({"branch": "main"}), "must pass branch")
+        fires(lambda doc: d(doc).update({"needs": "finalize" if producer == "refresh" else "x"}), "must need")
+        # outputs and the cpr id the guard reads
+        fires(lambda doc: doc["jobs"][producer].pop("outputs"), "pr_number")
+        fires(lambda doc: [s.pop("id") for s in doc["jobs"][producer]["steps"] if s.get("id") == "cpr"], "id: cpr")
+        # nothing may wait on it, and no sneaky second job may hold actions
+        fires(lambda doc: doc["jobs"].update({"after": {"needs": ["dispatch-pr-ci"], "runs-on": "x"}}), "must not depend")
+        fires(lambda doc: doc["jobs"].update({"sneaky": {"runs-on": "x", "permissions": {"actions": "write"}, "steps": []}}), "only dispatch-pr-ci may")
+        fires(lambda doc: doc["jobs"].update({"sneaky": {"runs-on": "x", "permissions": "write-all", "steps": []}}), "must be a mapping")
+        fires(lambda doc: doc["jobs"].pop("dispatch-pr-ci"), "no dispatch-pr-ci job")
 
 
 # ---- execute the workflow_dispatch / push / pull_request baseline shell block ------
