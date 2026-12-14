@@ -164,9 +164,23 @@ def test_report_step_is_non_blocking_and_a_failed_report_flags_needs_ruling(tmp_
 
 
 def test_report_step_success_path_reports_clean_with_the_static_body(tmp_path):
+    """Control: HEAD against an unchanged tree reports clean.
+
+    Runs the step in a clean detached worktree of HEAD, not in ROOT: the refresh,
+    ATLAS-refresh and CVE-enrich jobs run this suite after the re-merge, so ROOT's
+    data is deliberately dirty there, and whether that week's data earns
+    needs-ruling (an AIID change, a corpus flip) is the PR's business, not this
+    test's. Against ROOT the test failed the 2026-12-13 refresh (RCF)."""
+    import subprocess
     work = tmp_path / "w"
     work.mkdir()
-    rc, kv, body = _run_report_step(ROOT, work)
+    clean = tmp_path / "clean"
+    subprocess.run(["git", "worktree", "add", "--detach", "--quiet", str(clean), "HEAD"],
+                   cwd=ROOT, check=True, capture_output=True)
+    try:
+        rc, kv, body = _run_report_step(clean, work)
+    finally:
+        subprocess.run(["git", "worktree", "remove", "--force", str(clean)], cwd=ROOT, capture_output=True)
     assert rc == 0 and kv == {"count": "0", "needs_ruling": "false"}
     assert "Automated weekly refresh" in body and "None: no entry is retracted" in body
 

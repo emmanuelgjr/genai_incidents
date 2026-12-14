@@ -246,9 +246,14 @@ jobs:
     # minus the OECD step, about 12 min then; with the CI-measured tests time of
     # 10.8 min (Validate on main, run 40921156247) about 15 min (tests 10.8 + about
     # 4.5 other). 40 min = more than 2.5x that, and above the tests cap (25) + other.
+    # RCF (2026-12-14): the suite now runs the `datasets` HF load tests here too,
+    # and it had already grown to 15.7 min without them (run 49148641592).
+    # Re-measured with datasets: Validate on main, worst of the last 10 green
+    # runs = 23.7 min. Tests cap 25 -> 50 (2x), job 40 -> 60 (> 50 + 4.5 other,
+    # and > 1.5x the 28.2 min need).
     # Every step that can hang has its own timeout-minutes below, so a hang
     # fails fast at the step instead of consuming this budget.
-    timeout-minutes: 40
+    timeout-minutes: 60
     needs: cve-sweep
     # run even when the sweep job failed or was skipped: it is not a gate
     if: ${{ !cancelled() }}
@@ -430,9 +435,19 @@ jobs:
 
       # Hard gate: the same suite that runs on every PR/push. A regression in the
       # refreshed data or generated outputs blocks the PR instead of shipping it.
+      - name: Install datasets (D182 HF load test)
+        # Same pin as validate.yml. tests/test_hf_load_dataset.py loads the
+        # built HF bundle with datasets.load_dataset; the D182 break was
+        # data-shape dependent, so the job whose data just changed must run it
+        # rather than skip it. REQUIRE_DATASETS=1 below makes a missing import
+        # a failure (RCF, 2026-12-14).
+        timeout-minutes: 10
+        run: pip install "datasets>=3.6,<6"
+
       - name: Unit tests
-        timeout-minutes: 25
+        timeout-minutes: 50
         env:
+          REQUIRE_DATASETS: "1"  # missing datasets fails the test instead of skipping it
           # R14: any skip not listed in tests/ci_skip_allowlist.json fails this step.
           GENAI_CI_SKIP_ALLOWLIST: tests/ci_skip_allowlist.json
           GENAI_CI_SKIP_CONTEXT: refresh
