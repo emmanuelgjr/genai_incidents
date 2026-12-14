@@ -440,6 +440,11 @@ The gate then re-runs only the Verification blocks plus string checks.
     - Dated records (docs/releases/*, outreach, specs, audits, the board) are NOT rewritten (agreement 4).
   - **Effect on D190:** the R01/N02 rewrite of the owner's own text is no longer needed for licence compatibility. It becomes quality work, re-scoped after D191 lands. The 21 OWASP ASI rows become compatible as attributed CC BY-SA content. R54 (OECD terms unknown) and K3-C1 (AVID) keep their licensing relevance.
 
+- **DISPATCHED D191 part A (licence text):** license-auditor `d191-text`; worktree C:/repos/gi-wt-d191; branch ws0/d191-relicense-2026-12-14 @13d59fb2; no Bash, so the foreman commits.
+  - Live surfaces are corrected in place; dated records are untouched (agreement 4).
+  - Delivers TRADEMARK.md plus a part-B string list for the generated surfaces.
+  - **Part B** (pipeline-engineer: export_huggingface/export_misp/make_og_image/ingest_cve_nvd_expanded + tests) follows on the same branch. Then the gate, then merge.
+
 - **W6/R32 (#135):** pushed 84e45abb with its report in the PR body ("Gate pending"). The board never recorded the report; the next step is red-reviewer. It conflicts in `data/` with the coming refresh PR and #136, so the merge order goes to the user.
 
 ## 🧭 2026-12-01: USER GOAL (part 4): "hard audit the whole repository, apply carlini loop. check opportunity for improvements and build the next phase T2 etc."
