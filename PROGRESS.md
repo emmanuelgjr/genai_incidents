@@ -515,6 +515,18 @@ The gate then re-runs only the Verification blocks plus string checks.
   - The drafter replaces the rulings-received section with a verbatim blockquote of the board's D190 / licence-question / D191 text (extracted by the foreman from main 6875b6dc), plus one sentence citing the corrected figures, and folds in the gate's 3 advisories.
   - **The foreman string-checks the quote against PROGRESS.md before merge.** No third gate. CI on the final head must be green (7e).
 
+- **D191 part B REPORTED** (`d191-code`, 5dedfc1c, pushed). **PR #143** opened by the foreman (merges clean, 33 files).
+  - Claims (testimony):
+    - new tests/test_licence_consistency.py (7 tests), each corruption fired;
+    - venv suite 2144p/3s/1x;
+    - check_field_delta zero; live-docs and drift clean;
+    - reuse lint non-compliant both before and after (92 pre-existing unlicensed files; the legacy/ files now covered).
+  - **Premises that failed:** a v2.14.0 literal is banned in the HF card (fixed with a LAST_CC_BY_RELEASE placeholder); the README anchor string did not exist (re-anchored, mutation still fires); the OG PNG is gitignored and built by Pages.
+  - **Sent back before the gate:**
+    - **(B) GitHub licence API returns NOASSERTION for the new LICENSE** (main returns MIT), so the badge would read "Other". Experiment on a scratch branch with the canonical apache.org layout, then apply;
+    - (A) CITATION.cff preferred-citation.type `dataset` is invalid CFF 1.2.0 (pre-existing);
+    - (D) the HF card still calls the AIAAIC BY-SA rows an exception.
+
 - **W6/R32 (#135):** pushed 84e45abb with its report in the PR body ("Gate pending"). The board never recorded the report; the next step is red-reviewer. It conflicts in `data/` with the coming refresh PR and #136, so the merge order goes to the user.
 
 ## 🧭 2026-12-01: USER GOAL (part 4): "hard audit the whole repository, apply carlini loop. check opportunity for improvements and build the next phase T2 etc."
