@@ -496,6 +496,21 @@ re-cutting anything — `gh workflow run publish.yml` — which is how the
 afterward to confirm the re-triggered run completed successfully.
 
 
+## A licence change is a consumer-facing notice (D191)
+
+D191 (2026-12-14) changes the licences from the first release after v2.14.0:
+data CC BY 4.0 to CC BY-SA 4.0, code MIT to Apache-2.0. SemVer here is about
+schema and ID changes, so a licence change does not bump a version part by
+itself; which version number carries it is chosen when that release is cut. What
+the cut must do: name the change at the top of the release notes and the
+CHANGELOG entry, state that releases up to and including v2.14.0 stay MIT and
+CC BY 4.0 for the copies already distributed, and check that the licence strings
+agree on every channel that carries one (`LICENSE`, `LICENSE-DATA`,
+`pyproject.toml`, `CITATION.cff`, `.zenodo.json`, the Hugging Face card, the MISP
+and STIX metadata, the site footers). A copy taken from before the cut keeps the
+old terms; a copy taken from after it has the new ones, so the release notes name
+the first release under the new licences.
+
 ## What bumps what in the exports (v2.13.0 item 8)
 
 The STIX bundle, the static TAXII collection and the MISP feed are generated at
