@@ -94,11 +94,11 @@ New: `.github/workflows/windows.yml` (`windows-latest`, Python 3.12, `datasets` 
 | The entry removed and pushed (`010aa385`) | CI, `windows-latest`, run **49384292513**: red at `Unit tests`: `UNLISTED SKIP tests/test_network_guard.py::test_udp_sendmsg_to_remote_raises: 'socket.sendmsg is not available on this platform'`. Restored in `6253ffbe`: run 49390572586 green |
 | `windows-latest` -> `ubuntu-latest`; context `windows` -> `validate` (real file) | `test_windows_job_is_wired_like_the_other_pytest_jobs` FAILED |
 
-## Extra scope (commit `ba3b3133`), ruled in scope by the foreman (FD-4), and its bounce-1 fix
+## Extra scope (commit `ba3b3133`), ruled in scope by the foreman (FD-4b), and its bounce-1 fix
 
-FD-4: the foreman ruled commit `ba3b3133` (main-red-alert and `ci_status` watching "Windows tests") IN scope for R29, extending agreement 7(e) to the new platform.
+FD-4b (foreman, superseding FD-4): the main-red-alert half of `ba3b3133` is ruled into R29; the `ci_status` half was reverted pending the user's ruling RU-15 (whether Windows is a required check).
 
-**FD-4b (foreman, supersedes FD-4 for the `ci_status.py` half):** the alert half of `ba3b3133` (`main-red-alert.yml`, `scripts/main_red.py`) is ruled into R29; the `scripts/ci_status.py` half ("Windows tests" in OPTIONAL) was reverted to `origin/main` behaviour pending the user's RU-15, because an in-progress Windows run would make every gate wait 18-28 min and a later red nightly would flip an already-green SHA red. `main_red.ALERT_ONLY` carries the name instead, and a test fails if Windows is added to `ci_status`.
+Reasons for the revert: an in-progress Windows run makes `ci_status.py` exit 2 (pending), so every gate and release step would wait 18-28 min; latest-run-wins lets a later red nightly turn a green SHA red. `main_red.ALERT_ONLY` carries the name instead, and a test fails if Windows is added to `ci_status`.
 
 **Bounce 1 (red-reviewer, on `880386d5`):** the first version only added the name to the watch lists. The alert path was push-only in three places (the alert job's `if:`, `main_red._is_main_push`, `collect()`'s `--event push`), so a red NIGHTLY Windows run raised nothing, although this section claimed it would. Fixed: `scripts/main_red.py` now has an `EVENTS` table (`"Windows tests": {push, schedule}`; every other workflow stays push-only), `streak()` and `collect()` use it (collect issues one query per workflow and event), and the alert job's `if:` admits `schedule` runs only when `workflow_run.name == 'Windows tests'` on `main`. Scheduled runs of other workflows are deliberately not alerts: none of them is scheduled today, and adding one is an edit of `EVENTS`.
 
