@@ -629,6 +629,13 @@ The gate then re-runs only the Verification blocks plus string checks.
   (g) verify on the first real refresh PR after merge.
   The gate's note on the undeclared half of defect 4 (pending exit 2) is resolved by FD-4b (ci_status half reverted).
 
+- **W3b fixes PARTIAL at 2ed386ad** (`w3b-ci`; Validate 49409301104 success).
+  - **Done, with fire-proofs:**
+    - defect 1: main_red.py EVENTS maps "Windows tests" → {push, schedule}; the alert `if:` admits scheduled Windows runs on main only; behavioural tests; 4 plants each fail;
+    - defect 2: the fake gh resolves per endpoint; an exact /statuses/<SHA> assert; the gate's mutation now fails 9 tests;
+    - defect 3: the allowlist comment.
+  - **NOT applied (agreement 3, foreman read the tree):** FD-4b (ci_status.py:36 still adds Windows), DATA_DICTIONARY:188, the CHANGELOG entry; the fire-proofs record cites the superseded FD-4. The specialist acted on the first message only. **Re-prompted once** with A–D; replace on the next miss.
+
 - **W6/R32 (#135):** pushed 84e45abb with its report in the PR body ("Gate pending"). The board never recorded the report; the next step is red-reviewer. It conflicts in `data/` with the coming refresh PR and #136, so the merge order goes to the user.
 
 ## 🧭 2026-12-01: USER GOAL (part 4): "hard audit the whole repository, apply carlini loop. check opportunity for improvements and build the next phase T2 etc."
