@@ -427,3 +427,18 @@ def test_no_measurement_only_trigger_or_temp_workflow_is_left_in_the_tree():
         if extra:
             leftovers.append(f"{p.name}: push branches {extra}")
     assert not leftovers, leftovers
+
+
+def test_main_red_alert_watches_every_workflow_ci_status_gates_on():
+    """W3b/R29: windows.yml also runs nightly on main. A red run there must reach the alert
+    (and the foreman's ci_status gate), not sit unseen because the watch list predates it."""
+    import sys
+
+    sys.path.insert(0, str(ROOT / "scripts"))
+    import ci_status
+
+    watched = set(on(load("main-red-alert.yml"))["workflow_run"]["workflows"])
+    gated = set(ci_status.REQUIRED) | set(ci_status.OPTIONAL)
+    assert watched == gated - {"CodeQL"}, (watched, gated)  # CodeQL is GitHub's own default setup, not a repo workflow file
+    names = {load(p)["name"] for p in WORKFLOWS}
+    assert watched <= names, watched - names  # every watched name is a real workflow's `name:`
