@@ -450,6 +450,7 @@ REGISTERED_PRODUCERS = {
     "mark_release.py": "INTERNAL (D132 cut-time writer of data/last_release.json)",
     "check_dead_filters.py": "INTERNAL (CI gate over the served payload)",
     "audit_cve_bridge.py": "INTERNAL (audit report)",
+    "sample_w6_r32.py": "INTERNAL (W6/R32 seeded annotation sample; prints a review table, distributes nothing)",
     "make_og_image.py": "INTERNAL (renders counts into an image, no per-row fields)",
     "parse_existing.py": "INTERNAL (build input)",
     "label_provenance.py": "INTERNAL (C1 label_method attribution, imported by merge_and_dedupe; matched only because it names ingest/*_incidents.json files, it never reads the corpus)",

@@ -112,7 +112,6 @@ Auto-generated from the current dataset. SVGs live under [`docs/charts/`](docs/c
 | `AML.T0010` | 8,331 |
 | `AML.T0050` | 6,851 |
 | `AML.T0048.003` | 2,760 |
-| `AML.T0115.001` | 2,575 |
 | `AML.T0012` | 2,410 |
 | `AML.T0048` | 1,960 |
 | `AML.T0053` | 1,400 |
@@ -124,6 +123,7 @@ Auto-generated from the current dataset. SVGs live under [`docs/charts/`](docs/c
 | `AML.T0010.001` | 320 |
 | `AML.T0020` | 198 |
 | `AML.T0066` | 149 |
+| `AML.T0018` | 100 |
 
 ## Incidents
 
