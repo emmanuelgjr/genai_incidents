@@ -598,6 +598,12 @@ The gate then re-runs only the Verification blocks plus string checks.
 - **FD-4 (foreman decision, 2026-12-14): ba3b3133 is IN scope for R29** (it extends 7(e) to the new platform). Hence defect 1 is sent back as a real FIX (scheduled Windows runs must reach the alert, with a behavioural fire test), not a rewording.
   - **Redispatched** to the same `w3b-ci` with all 4 defects. The rest of the gate's evidence was requested (its report was truncated).
 
+- **W3b gate revised list (supersedes the first):** defects 1–3 as above, plus:
+  4. **ci_status.py's "Windows tests" in OPTIONAL is a gate-policy change, half undeclared.** An in-progress Windows run is pending (exit 2) at ci_status.py:62-63, so every gate and release step waits 18–28 min. Latest-run-wins lets a later red nightly turn a green SHA red. It partially decides R25, contradicting windows.yml's own "R25's call".
+  5. docs/DATA_DICTIONARY.md:188 is stale (it names only auto-refresh's dispatch).
+  6. No CHANGELOG [Unreleased] entry (low).
+- **FD-4b (foreman, supersedes FD-4):** split ba3b3133. KEEP the main-red-alert half (and fix defect 1); REVERT the ci_status.py half pending the user's RU-15 (Windows as a required check / PASS-gate input). **Foreman error recorded:** FD-4 ruled the whole commit in before reading the gate's full analysis. The corrected instructions were sent to `w3b-ci`.
+
 - **W6/R32 (#135):** pushed 84e45abb with its report in the PR body ("Gate pending"). The board never recorded the report; the next step is red-reviewer. It conflicts in `data/` with the coming refresh PR and #136, so the merge order goes to the user.
 
 ## 🧭 2026-12-01: USER GOAL (part 4): "hard audit the whole repository, apply carlini loop. check opportunity for improvements and build the next phase T2 etc."
