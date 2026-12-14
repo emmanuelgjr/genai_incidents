@@ -445,6 +445,11 @@ The gate then re-runs only the Verification blocks plus string checks.
   - Delivers TRADEMARK.md plus a part-B string list for the generated surfaces.
   - **Part B** (pipeline-engineer: export_huggingface/export_misp/make_og_image/ingest_cve_nvd_expanded + tests) follows on the same branch. Then the gate, then merge.
 
+- **W6/R32 integration REPORTED** (`w6-r32-int`, head **57cbd5ea**, pushed). Foreman-verified: merge 0d10ab08 has parents 84e45abb + a3276272; merge-tree into main is clean; branch CI Validate 49372989275 success on 57cbd5ea, a11y 49372989453 success.
+  - **Specialist claims (testimony):** delta label_method/mitre_atlas 2,575, tactics 2,563, updated/last_seen 2,347 (228 already carried 12-14); 0 added/removed; id set unchanged; aiid_full.json rederive re-applied on main's copy (27 rows, idempotent); corpus flips 0; benchmark OK (0.178 → 0.174); fire test 8/8 with per-input failures; sample 0/30 + census 0/4; suite 2145p/3s/1x in a venv.
+  - **Advisories:** PR #135 body still quotes the 12-04 figures; sample_w6_r32.py has a cp1252 crash on Windows redirect.
+  - **GATE DISPATCHED:** red-reviewer `gate-r32` on 57cbd5ea (gate 1; covers the never-gated 84e45abb work plus the integration).
+
 - **W6/R32 (#135):** pushed 84e45abb with its report in the PR body ("Gate pending"). The board never recorded the report; the next step is red-reviewer. It conflicts in `data/` with the coming refresh PR and #136, so the merge order goes to the user.
 
 ## 🧭 2026-12-01: USER GOAL (part 4): "hard audit the whole repository, apply carlini loop. check opportunity for improvements and build the next phase T2 etc."
