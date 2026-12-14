@@ -429,6 +429,17 @@ The gate then re-runs only the Verification blocks plus string checks.
     - **R54/RU-12:** replace OECD verbatim LLM titles (3,935 rows) with the linked AIID title where one exists, else a factual templated title. **Its full field-level delta goes to the user before merge.**
   - **Sequencing:** every data change is serial after W6/R32 merges (shared data/). The spec phase starts now (no data). Rewrites go into source/curation files and the build regenerates data/*.json (no hand-edit). Authoring is model-assisted, so it is disclosed per the AI-assisted change policy, and no model call enters the build path.
 
+- **User question (2026-12-14): "what would be the best license to share with the world but to protect what I built".** Foreman options memo (not legal advice) committed BEFORE it was shown: `docs/specs/licence-options-2026-12-14.md`, bf6048ab on ws0/d190-spec-2026-12-14 (pushed, ls-remote equal). The D190 spec dispatch was HELD pending the answer.
+- **⚖ USER RULING D191 (2026-12-14), all "(Recommended)" except the name:**
+  - **(1) From the next release: data CC BY-SA 4.0, code Apache-2.0.** Published releases (v2.14.0 and earlier) stay MIT / CC BY 4.0 (irrevocable).
+  - **(2) Add a trademark/naming policy** (TRADEMARK.md).
+  - **(3) RU-09: the rights-holder is "Emmanuel G. Jr."** (as in LICENSE); the GitHub handle stays an alias.
+  - **Foreman-measured inputs:**
+    - `git log` over *.py/src/scripts: 482 commits by the owner, 7 github-actions[bot], 1 schema-architect (agent), 1 Mayur Agnihotri (069d11e3, a one-value data edit in incidents.min.json, not code). So the code relicense needs no third-party consent.
+    - The licence strings sit in root/doc files, scripts/export_huggingface.py, export_misp.py, make_og_image.py, ingest_cve_nvd_expanded.py, tests/test_export_huggingface.py and test_notice_distribution.py. data/incidents.json carries no licence field, so no data rebuild.
+    - Dated records (docs/releases/*, outreach, specs, audits, the board) are NOT rewritten (agreement 4).
+  - **Effect on D190:** the R01/N02 rewrite of the owner's own text is no longer needed for licence compatibility. It becomes quality work, re-scoped after D191 lands. The 21 OWASP ASI rows become compatible as attributed CC BY-SA content. R54 (OECD terms unknown) and K3-C1 (AVID) keep their licensing relevance.
+
 - **W6/R32 (#135):** pushed 84e45abb with its report in the PR body ("Gate pending"). The board never recorded the report; the next step is red-reviewer. It conflicts in `data/` with the coming refresh PR and #136, so the merge order goes to the user.
 
 ## 🧭 2026-12-01: USER GOAL (part 4): "hard audit the whole repository, apply carlini loop. check opportunity for improvements and build the next phase T2 etc."
