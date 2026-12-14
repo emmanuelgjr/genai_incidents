@@ -642,6 +642,21 @@ The gate then re-runs only the Verification blocks plus string checks.
   - Specialist FROZEN (7b). The gate was re-pointed at dcd27d0b as the final head.
   - PR #144 pull_request runs on dcd27d0b are in progress: Validate, **Windows tests**, a11y, CodeQL. These are the 7e evidence.
 
+- **✅ W3b DONE (2026-12-14), merge e401ef25** (PR #144). gate-w3b: BOUNCE #1 (6 defects) on 880386d5, then **PASS on dcd27d0b, 0 defects**. Verdict (agreement 5): "W3b gate 2: PASS on dcd27d0b... All 6 bounce-1 defects are fixed where they were made, and every PR #144 workflow is green on this head."
+  - **Gate's own plants [R]:**
+    - ALERT_ONLY=() → 4 fail;
+    - events_for widened to every workflow → 2 fail;
+    - head_branch term removed from the alert `if:` → 1 fails;
+    - Windows re-added to ci_status → 2 fail;
+    - head read from main → 9 fail;
+    - statuses posted to GITHUB_SHA → 10 fail.
+    - ci_status.py diff vs main is empty.
+  - The CHANGELOG entry was checked against the tree. 20 files, 0 data.
+  - **CI (7e), PR #144 pull_request runs on dcd27d0b:** Validate 49420677039 (2188 passed per leg), **Windows tests 49420676915** (2187 passed, 3 allowlisted skips), a11y 49420676406, CodeQL 49420670015, all success. Step-6 strays: none.
+  - **Advisory:** the fire-proofs record names FD-4b but no longer quotes FD-4 (the board holds FD-4). The gate-1 advisories carry as W3b-F (a)–(g).
+  - **Live-only checks still owed:** the first real refresh PR's dispatched-ci statuses; a scheduled nightly Windows run; the alert on a red Windows run from main.
+  - **RU-15 now also decides** whether Windows becomes a PASS-gate / required check.
+
 - **W6/R32 (#135):** pushed 84e45abb with its report in the PR body ("Gate pending"). The board never recorded the report; the next step is red-reviewer. It conflicts in `data/` with the coming refresh PR and #136, so the merge order goes to the user.
 
 ## 🧭 2026-12-01: USER GOAL (part 4): "hard audit the whole repository, apply carlini loop. check opportunity for improvements and build the next phase T2 etc."
