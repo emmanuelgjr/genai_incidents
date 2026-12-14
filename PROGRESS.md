@@ -480,6 +480,10 @@ The gate then re-runs only the Verification blocks plus string checks.
   - OECD terms page still 403. reuse lint lists both legacy md files as unlicensed.
   - **Redispatched** to the same `ru10-pkg`, with the gate's figures supplied as [R-gate], the advisories, and a dated "rulings received (D190/D191)" do-not-regenerate section.
 
+- **RU-10 bounce-1 fixes REPORTED** (`ru10-pkg`). Committed by the foreman as **431e964d** (pushed, ls-remote equal; blob 52,228 B, 0 CR, 0 control).
+  - Foreman grep: 157 ×4, R-gate ×21, DO-NOT-REGENERATE ×2, "another account" ×1, "himself" ×0.
+  - **RE-GATE (gate 2)** sent to the same `gate-ru10`; it must verify the removed login, the drafter's new §8.1 fire test, and the rulings-received section.
+
 - **W6/R32 (#135):** pushed 84e45abb with its report in the PR body ("Gate pending"). The board never recorded the report; the next step is red-reviewer. It conflicts in `data/` with the coming refresh PR and #136, so the merge order goes to the user.
 
 ## 🧭 2026-12-01: USER GOAL (part 4): "hard audit the whole repository, apply carlini loop. check opportunity for improvements and build the next phase T2 etc."
