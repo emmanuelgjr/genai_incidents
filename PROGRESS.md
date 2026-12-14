@@ -408,6 +408,14 @@ The gate then re-runs only the Verification blocks plus string checks.
   - **W3b** (pipeline-engineer `w3b-ci`; C:/repos/gi-wt-w3b; branch ws4/w3b-ci-wave-2026-12-14 @a3276272): R24 using the RU-19 (a) commit-status route (no PAT), plus RCF-F3 cve-enrich step caps and drift; R21 AST exec/eval ban; R29 windows-latest pytest. Expected data delta ZERO; fire-proofs go to W3b-fire-proofs-2026-12-14.md.
   - **RU-10 package** (license-auditor `ru10-pkg`, no Bash, the foreman commits; C:/repos/gi-wt-ru10; branch ws0/ru10-licence-package-2026-12-14): one file, docs/audits/RU-10-licence-ruling-package-2026-12-14.md. Factual inputs only; the user rules.
 
+- **RU-10 package REPORTED** (`ru10-pkg`); foreman-verified in the tree (agreement 3): 287 lines, sections 0–10, 0 control/CR bytes, the only email address is OECD's institutional one already in docs/outreach. Committed by the foreman as **256e429b** on ws0/ru10-licence-package-2026-12-14 (pushed, ls-remote equal).
+  - **Brief defects the drafter caught (foreman errors, 7c):**
+    (i) "archived repo" was wrong: the crosswalk repo is not archived (API, pushed 2026-12-07); the foreman copied the repro's label;
+    (ii) "154 tracker rows" was wrong: 87 are crosswalk strings and 46 come from additional-exploits-incidents.md (no identified upstream); only 21 are shown to be the OWASP ASI tracker's.
+  - The drafter also explained 70 vs 67 (short rows skipped at R01_legacy_copy.py:53) and recorded that the crosswalk LICENSE.md began as MIT (2026-03-27).
+  - **The decisions it asks for:** Q-SA (the share-alike posture until counsel); user-held facts (authorship of the 114 crosswalk descriptions, terms of the OWASP-org move, who wrote additional-exploits, RU-09 spelling); R01+N02 as one ruling (11-row overlap); K3-C1 under D173 (20 or 61 rows); R71 timing, R54 status and the D116(d) follow-up.
+  - **GATE DISPATCHED:** red-reviewer `gate-ru10` on 256e429b; the package's §8 checks run by a different route.
+
 - **W6/R32 (#135):** pushed 84e45abb with its report in the PR body ("Gate pending"). The board never recorded the report; the next step is red-reviewer. It conflicts in `data/` with the coming refresh PR and #136, so the merge order goes to the user.
 
 ## 🧭 2026-12-01: USER GOAL (part 4): "hard audit the whole repository, apply carlini loop. check opportunity for improvements and build the next phase T2 etc."
