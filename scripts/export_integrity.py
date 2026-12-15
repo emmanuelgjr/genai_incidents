@@ -56,19 +56,20 @@ MANIFEST_NAME = "build_manifest.json"
 SUMS_NAME = "SHA256SUMS"
 
 # D172 (licence-notice compliance): every distributed copy of the dataset ships
-# these three files, byte-identical to the repo root. Paths are relative to the
+# these four files, byte-identical to the repo root. Paths are relative to the
 # repo root AND to each tree that carries them (HF bundle, docs/data, docs/taxii2,
 # docs/misp, the Pages root); the GitHub release assets are a flat upload, so
-# there the Apache text is the bare name in RELEASE_NOTICE_NAMES.
-NOTICE_FILES: tuple[str, ...] = ("NOTICE-DATA", "LICENSE-DATA", "LICENSES/Apache-2.0.txt")
+# there the Apache and CC BY 4.0 texts are bare names in RELEASE_NOTICE_NAMES.
+NOTICE_FILES: tuple[str, ...] = ("NOTICE-DATA", "LICENSE-DATA", "LICENSES/Apache-2.0.txt",
+                                    "LICENSES/CC-BY-4.0.txt")  # D191: NOTICE-DATA points GHSA rows here
 RELEASE_NOTICE_NAMES: dict[str, str] = {
     "NOTICE-DATA": "NOTICE-DATA", "LICENSE-DATA": "LICENSE-DATA",
-    "LICENSES/Apache-2.0.txt": "Apache-2.0.txt",
+    "LICENSES/Apache-2.0.txt": "Apache-2.0.txt", "LICENSES/CC-BY-4.0.txt": "CC-BY-4.0.txt",
 }
 
 
 def copy_notices(dest: Path, flat: bool = False, src_root: Path | None = None) -> list[str]:
-    """Copy the three notice files from the repo root into ``dest`` unchanged.
+    """Copy the four notice files from the repo root into ``dest`` unchanged.
     A missing source is a build failure, never a silent skip. Returns the
     relative names written (sorted)."""
     import shutil

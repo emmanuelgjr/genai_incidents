@@ -6,8 +6,8 @@ placeholder identifier, used in .reuse/dep5, that means:
     The files so marked are third-party upstream snapshots or hand-curated
     records derived from third-party sources. They remain under each
     upstream source's OWN terms, which differ from source to source. They are
-    not covered by this repository's CC BY 4.0 data grant (LICENSE-DATA) or by
-    its MIT code licence (LICENSE), and nothing in this repository grants you
+    not covered by this repository's CC BY-SA 4.0 data grant (LICENSE-DATA) or
+    by its Apache-2.0 code licence (LICENSE), and nothing in this repository grants you
     rights in them beyond what the upstream grants.
 
 Where to find the terms for a given file:

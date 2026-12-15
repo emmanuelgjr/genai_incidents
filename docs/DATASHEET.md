@@ -136,11 +136,23 @@ review, and the Heuristic labels bullet below for known gaps.
   text.
 
 ## Distribution & licence
-- **Data:** CC-BY-4.0, with the exceptions below. **Code:** MIT. DOI [10.5281/zenodo.20248675](https://doi.org/10.5281/zenodo.20248675).
+- **Data:** CC-BY-SA-4.0, with the exceptions below. **Code:** Apache-2.0.
+  DOI [10.5281/zenodo.20248675](https://doi.org/10.5281/zenodo.20248675).
+  Forks are welcome but may not use the project name or imply endorsement
+  ([`TRADEMARK.md`](https://github.com/emmanuelgjr/genai_incidents/blob/main/TRADEMARK.md)). This is not legal advice.
+- **Licence change (D191, 2026-12-14).** The licence files a copy carries
+  decide its terms. Copies carrying the Apache-2.0 `LICENSE` and the CC BY-SA
+  4.0 `LICENSE-DATA` (the commit that adds these licence files, and every later
+  commit and release) are under those licences. Copies carrying the earlier MIT
+  `LICENSE` and CC BY 4.0 `LICENSE-DATA` (every release up to and including
+  v2.14.0, and the main branch before that commit) stay under the MIT and CC BY
+  4.0 terms they carry; CC BY 4.0 states its grant to be irrevocable (section
+  2(a)(1)), and the MIT text does not use that word.
 - **AIAAIC-derived rows carry an additional obligation.** Every row whose
   `content_license` field names the AIAAIC Repository (CC BY-SA 4.0,
   share-alike) carries that field as a row-level attribution/share-alike
-  obligation marker — this does not apply to the dataset as a whole. A
+  obligation marker. Since D191 the dataset as a whole is CC BY-SA 4.0 too, so
+  the licence is the same; the attribution to AIAAIC stays on those rows. A
   separate, open question about whether an EU/UK *sui generis* database
   right also applies to this extraction is pending AIAAIC's reply to
   outreach (sent 2026-07-27) or a qualified-counsel resolution; the
@@ -176,15 +188,17 @@ review, and the Heuristic labels bullet below for known gaps.
   permission notice (Copyright (c) 2022 AI Vulnerability Database (AVID)) must accompany
   copies; it covers AVID-authored content only. See `NOTICE-DATA` and
   [`docs/SOURCE_LICENSES.md`](SOURCE_LICENSES.md) §6.1.
-- **Five mapping files are CC BY-SA 4.0 in part.** `mappings/owasp_asi_top10.json`
+- **Five mapping files carry OWASP material under CC BY-SA 4.0, with
+  attribution to OWASP** (the same licence as the dataset). `mappings/owasp_asi_top10.json`
   (OWASP ASI codes and risk names), `mappings/owasp_dsgai_2026.json` (the 21
   OWASP DSGAI codes and short risk titles; no OWASP description text),
   `mappings/owasp_llm_top10_2026.json`,
   `mappings/owasp_llm_top10_2025.json` and the crosswalk
   `mappings/owasp_llm_2025_to_2026.json` (OWASP LLM codes, names and description
-  or scope text) are each `CC-BY-SA-4.0 AND CC-BY-4.0`. The OWASP LLM description
-  and scope text stays under that carve-out: a rewrite as this project's own paraphrase was planned for the release after v2.13.0; that
-  has not been done, and until it is the files stay under the CC BY-SA 4.0 carve-out
+  or scope text) are CC-BY-SA-4.0. Releases up to and including v2.14.0 carried
+  the project's own content in them under CC BY 4.0. The OWASP LLM description
+  and scope text carries the OWASP attribution: a rewrite as this project's own paraphrase was planned for the release after v2.13.0; that
+  has not been done, and until it is the OWASP attribution stays on these files as
   described here. See `NOTICE-DATA` and [`docs/SOURCE_LICENSES.md`](SOURCE_LICENSES.md)
   §3.6, §3.7 and §3.8.
 - **Two rows carried OWASP Gen AI round-up text (CC BY-SA 4.0) up to and including
@@ -192,9 +206,9 @@ review, and the Heuristic labels bullet below for known gaps.
   project's own wording on 2026-10-13 (D97); earlier releases still carry the
   original text (`NOTICE-DATA`; [`docs/SOURCE_LICENSES.md`](SOURCE_LICENSES.md) §1.6).
 - **`ingest/` keeps upstream terms.** The `ingest/*.json` snapshots stay under
-  each upstream source's own terms, not this dataset's CC-BY-4.0 grant (carve-backs:
+  each upstream source's own terms, not this dataset's CC-BY-SA-4.0 grant (carve-backs:
   provenance files, `ingest/_state/*`, `ingest/README.md` and
-  `ingest/cve_rejections.json` are CC-BY-4.0; `ingest/atlas/ATLAS-*.yaml` is
+  `ingest/cve_rejections.json` are CC-BY-SA-4.0; `ingest/atlas/ATLAS-*.yaml` is
   Apache-2.0). None of the `ingest/` snapshots is in the PyPI wheel or sdist (the sdist picks up only `ingest/README.md`) or the Hugging Face dataset, but they are in
   the repository and so in the GitHub source archives and each Zenodo deposit. File-level terms: `.reuse/dep5`.
 - Distributed via GitHub, PyPI (`genai-incidents`), Hugging Face Datasets, a

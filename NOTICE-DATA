@@ -3,26 +3,42 @@ mappings/
 
 Copyright (c) 2026 Emmanuel G. Jr. and contributors.
 
-This file explains how the CC BY 4.0 grant in LICENSE-DATA applies to
+This file explains how the CC BY-SA 4.0 grant in LICENSE-DATA applies to
 this repository's dataset and other non-code material, and records the
 specific exceptions to it. It is explanatory only: it grants no rights
 beyond, and takes nothing away from, LICENSE-DATA and
-docs/SOURCE_LICENSES.md, which remain the operative texts.
+docs/SOURCE_LICENSES.md, which remain the operative texts. It is not
+legal advice.
 
 This repository is dual-licensed. The dataset and other non-code
 material (files under data/, the INCIDENTS.md rollup, and the
-mappings/ reference tables) is Creative Commons Attribution 4.0
-International (CC BY 4.0), for original and aggregated genai_incidents
-content, per LICENSE-DATA. The code in this repository (notably
-scripts/ and schema/) is licensed separately under the MIT License --
-see LICENSE.
+mappings/ reference tables) is Creative Commons Attribution-ShareAlike
+4.0 International (CC BY-SA 4.0, SPDX: CC-BY-SA-4.0), for original and
+aggregated genai_incidents content, per LICENSE-DATA. The code in this
+repository (notably scripts/ and schema/) is licensed separately under
+the Apache License, Version 2.0 (SPDX: Apache-2.0) -- see LICENSE.
+Neither grant covers trademarks or the project name; see TRADEMARK.md.
+
+Licence change (project decision D191, 2026-12-14). Which terms apply
+to a copy is decided by the licence files that copy carries. A copy
+carrying the Apache-2.0 LICENSE and the CC BY-SA 4.0 LICENSE-DATA (the
+commit that adds these licence files, and every later commit and
+release) is under the two grants in the previous paragraph. A copy
+carrying the earlier MIT LICENSE and CC BY 4.0 LICENSE-DATA (every
+release up to and including v2.14.0, on GitHub, PyPI, Hugging Face and
+Zenodo, and the main branch before that commit) stays under the MIT
+License and CC BY 4.0 terms it carries; the change does not alter them.
+CC BY 4.0 states its own grant to be irrevocable (section 2(a)(1)); the
+MIT text does not use that word, and a copy already distributed remains
+under the MIT terms it carries. Contributions are accepted under the
+same terms (CONTRIBUTING.md).
 
 Content sourced from upstream providers carries its own terms in
 addition to this grant. The complete, per-source enumeration of
 upstream license, scrape-permission, redistribution, and
 relicense-compatibility status is recorded in docs/SOURCE_LICENSES.md
-and governs wherever it is more restrictive than the CC BY 4.0 grant in
-LICENSE-DATA.
+and governs wherever it is more restrictive than the CC BY-SA 4.0 grant
+in LICENSE-DATA.
 
 As of this writing, thirteen upstream sources carry an obligation
 detailed in full below: MITRE ATLAS and garak (Apache License 2.0
@@ -48,8 +64,8 @@ sources with an escalation, not every source with an obligation, and
 is not an enumeration of the thirteen above.)
 
 Two verbatim text bodies embedded in this dataset are Apache License
-2.0, not the CC BY 4.0 grant in LICENSE-DATA, and are not relicensed by
-it:
+2.0, not the CC BY-SA 4.0 grant in LICENSE-DATA, and are not relicensed
+by it:
 
   - MITRE ATLAS case-study text, reproduced verbatim by
     scripts/ingest_external.py, is Copyright 2021-2026 The MITRE
@@ -68,8 +84,8 @@ it:
 
 Two further upstream notices are required by their licences and are
 reproduced here so they travel with the dataset. Neither makes the
-material they cover Apache-2.0 or otherwise exempt from the CC BY 4.0
-grant in LICENSE-DATA; each requires only that the notice accompany
+material they cover Apache-2.0 or otherwise exempt from the CC BY-SA
+4.0 grant in LICENSE-DATA; each requires only that the notice accompany
 copies. Third-party text that an upstream record merely quotes or
 summarises is not covered by these notices (see the rows in
 docs/SOURCE_LICENSES.md section 6).
@@ -113,12 +129,13 @@ surrounding whitespace trimmed and no other change.
 
 GitHub Advisory Database. Advisory text in rows built from the GitHub
 Advisory Database is licensed under the Creative Commons Attribution 4.0
-license, https://creativecommons.org/licenses/by/4.0/ (full text in
-LICENSE-DATA). GitHub's own terms say the attribution term may be
+license, https://creativecommons.org/licenses/by/4.0/. GitHub's own terms say the attribution term may be
 fulfilled by linking to the GitHub Advisory Database at
 https://github.com/advisories or to individual GitHub Advisory Database
 records used, prefixed by https://github.com/advisories (GitHub Terms
 for Additional Products and Features, section "Advisory Database").
+The CC BY 4.0 legal code is in LICENSES/CC-BY-4.0.txt; LICENSE-DATA is
+the CC BY-SA 4.0 legal code that governs this dataset as a whole.
 Source: GitHub Advisory Database, https://github.com/advisories. Rows
 carry a link to the advisory in references, which is the attribution
 GitHub's terms accept; rows built from a GHSA record that has no CVE id
@@ -223,9 +240,12 @@ mappings/owasp_asi_top10.json are this project's own paraphrase. This attributio
 names wherever they are reproduced: mappings/owasp_asi_top10.json,
 INCIDENTS.md and docs/charts/owasp_asi.svg (both via
 scripts/render_markdown.py), docs/TAXONOMIES.md and docs/app.js.
-mappings/owasp_asi_top10.json is carved out of the CC BY
-4.0 grant for this material (CC BY-SA 4.0; see .reuse/dep5 and the
-OWASP row, section 3.6, of docs/SOURCE_LICENSES.md). The OWASP-* rows
+mappings/owasp_asi_top10.json is licensed CC BY-SA 4.0, the same
+licence as the dataset grant in LICENSE-DATA; the OWASP attribution
+above continues to apply to the codes and names (see .reuse/dep5 and the
+OWASP row, section 3.6, of docs/SOURCE_LICENSES.md). Releases up to and
+including v2.14.0 carried the project's own descriptions in this file
+under CC BY 4.0 and the codes and names under CC BY-SA 4.0. The OWASP-* rows
 of ingest/avid_owasp_incidents.json are a different use of OWASP
 material and are covered by the round-up paragraph below.
 
@@ -249,9 +269,12 @@ docs/TAXONOMIES.md, and, as codes only, the owasp_dsgai values in
 data/incidents.json and the files rendered or exported from it
 (docs/DATA_DICTIONARY.md, the Hugging Face dataset card). The titles
 appear only in the mapping file and docs/TAXONOMIES.md.
-mappings/owasp_dsgai_2026.json is carved out of the CC BY 4.0 grant for
-this material (CC BY-SA 4.0; see .reuse/dep5 and the OWASP DSGAI row,
-section 3.8, of docs/SOURCE_LICENSES.md; decision D144).
+mappings/owasp_dsgai_2026.json is licensed CC BY-SA 4.0, the same
+licence as the dataset grant in LICENSE-DATA; the OWASP attribution above
+continues to apply (see .reuse/dep5 and the OWASP DSGAI row, section 3.8,
+of docs/SOURCE_LICENSES.md; decision D144). Releases up to and including
+v2.14.0 carried the project's own file structure in this file under
+CC BY 4.0 and the codes and titles under CC BY-SA 4.0.
 
 OWASP Top 10 for Large Language Model Applications (LLM Top 10). The
 risk codes LLM01-LLM10, the risk names, and the description and scope text
@@ -276,12 +299,15 @@ two are verbatim, three are near-verbatim or share a phrase, five are the
 project's own wording. This attribution covers the codes, names,
 descriptions and scope text wherever they are reproduced from these three
 files (including INCIDENTS.md, docs/TAXONOMIES.md and the charts and site
-that display them). All three mapping files are carved out of the CC BY
-4.0 grant for this material (CC BY-SA 4.0; see .reuse/dep5 and the OWASP
-LLM Top 10 row, section 3.7, of docs/SOURCE_LICENSES.md; decisions D96 and
-D99). A rewrite of the descriptions and scope text as the project's own
-paraphrase was planned for the release after v2.13.0 and has not been done;
-until it is, the files stay under the CC BY-SA 4.0 carve-out described here.
+that display them). All three mapping files are licensed CC BY-SA 4.0, the
+same licence as the dataset grant in LICENSE-DATA; the OWASP attribution
+above continues to apply (see .reuse/dep5 and the OWASP LLM Top 10 row,
+section 3.7, of docs/SOURCE_LICENSES.md; decisions D96 and D99). Releases up
+to and including v2.14.0 carried these files as a CC BY-SA 4.0 carve-out
+from the CC BY 4.0 grant. A rewrite of the descriptions and scope text as
+the project's own paraphrase was planned for the release after v2.13.0 and
+has not been done; until it is, the attribution to OWASP stays on these
+files as described here.
 Every release that carried
 each of these files, from its introduction, shipped it under CC BY 4.0
 without this attribution (the 2026 file and the crosswalk first shipped in
@@ -310,16 +336,24 @@ OWASP-GENAI-Q1-2026-01, -02 and -03, is unconfirmed: they appear on no
 cited round-up page. The three OWASP-AIX-* rows are the project's own
 wording. See section 1.6 of docs/SOURCE_LICENSES.md.
 
-The AIAAIC Repository is a CC BY-SA 4.0 source (share-alike). Per
+The AIAAIC Repository is a CC BY-SA 4.0 source (share-alike). Since
+decision D191 (2026-12-14) this repository's own LICENSE-DATA grant is
+also CC BY-SA 4.0, so the licence of the dataset and the licence of the
+AIAAIC-derived rows are now the same licence. That does not remove the
+attribution obligation to AIAAIC, which stays on every AIAAIC-citing
+row through the content_license marker described below, and it does not
+decide the open questions below (E13, E15/D17). The text that follows
+records the position taken before that decision, which is the reason
+the marker exists. Per
 project decision D2, AIAAIC's own narrative/descriptive cell text is
 never carried in this dataset -- what is kept is the AIAAIC-authored
 title (a short headline, not narrative) plus short taxonomy-tag facts
 (system, technology, sector, jurisdiction, affected) plus a source
 pointer to the specific AIAAIC entry -- which disposes of the
 *copyright* share-alike question (the separate database-right
-question is addressed below; see E13) and keeps this repository's
-own LICENSE-DATA grant a single, clean CC BY 4.0 with no
-dataset-wide BY-SA carve-out. The retained headline is itself
+question is addressed below; see E13) and, in releases up to and
+including v2.14.0, kept this repository's own LICENSE-DATA grant a
+single, clean CC BY 4.0 with no dataset-wide BY-SA carve-out. The retained headline is itself
 AIAAIC-authored text, not a bare fact; it is covered, on every entry
 that cites an AIAAIC source -- both the rows whose description derives
 from AIAAIC's sheet (recorded via description_source == "aiaaic") and
@@ -346,7 +380,9 @@ regulation-18/Article-11 maker-nexus test fails) -- so even if
 AIAAIC's own database right subsists and this project's extraction is
 judged substantial, the worst case is row-level CC BY-SA 4.0
 attribution/share-alike on the specific AIAAIC-derived rows, never a
-dataset-wide obligation on LICENSE-DATA as a whole. That row-level
+dataset-wide obligation on LICENSE-DATA as a whole (that analysis
+predates D191; the dataset grant is now itself CC BY-SA 4.0, and the
+attribution to AIAAIC stays attached to the specific rows). That row-level
 worst case is honored proactively, not merely accepted: every entry
 that cites an AIAAIC source -- the rows whose description derives from
 AIAAIC's sheet (recorded via description_source == "aiaaic") plus the
@@ -369,7 +405,9 @@ ephemeral, in-memory classification signal that is never persisted --
 what is kept is the AIID-authored title (a short headline, not
 narrative) plus structured, non-narrative facts (id, date, url, entity
 slugs, taxonomy fields). As with AIAAIC, this reduction means
-LICENSE-DATA carries no BY-SA carve-out for AIID. AIID's
+no AIID-specific carve-out is needed in LICENSE-DATA (the dataset grant is
+itself CC BY-SA 4.0 since D191, and AIID's attribution stays with the
+rows it applies to). AIID's
 content-licensing exposure is RESOLVED, not open, for the population
 that ships -- the opposite posture from AIAAIC's, not the same one.
 docs/audits/E23-aiid-marking-ruling-2026-07-30.md finds AIID's maker
@@ -416,7 +454,7 @@ AIID). For nine of the other ten (MITRE ATLAS, garak, the CVE
 Program, the GitHub Advisory Database, AVID, the OWASP Top 10 for Agentic Applications, OWASP GenAI
 Data Security Risks and Mitigations, the OWASP Top 10 for LLM
 Applications and the hackingincidents.ai ledger), the grant covers the material reproduced
-(for the OWASP mapping files, subject to the carve-outs above), and the
+(for the OWASP mapping files, subject to the OWASP attribution above), and the
 obligation is attribution or a notice that accompanies copies. Some
 rows also carry a row-level content_license marker as a convenience:
 rows whose surviving text came from the CVE Program's records through
@@ -499,5 +537,5 @@ file alone knows it is there. See docs/SOURCE_LICENSES.md section 1.5
 for the full framing and docs/audits/E21-oecd-narrative-licence-2026-07-30.md
 for the full reasoning.
 
-The full CC BY 4.0 Public License text is in LICENSE-DATA at the
-repository root.
+The full CC BY-SA 4.0 Public License text is in LICENSE-DATA at the
+repository root, and the full Apache License 2.0 text is in LICENSE.

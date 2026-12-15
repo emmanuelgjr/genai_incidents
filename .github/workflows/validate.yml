@@ -251,6 +251,10 @@ jobs:
           pip install --quiet --upgrade build
           python -m build --wheel
 
+      - name: Wheel ships every licence file NOTICE-DATA points at (D191)
+        if: ${{ !cancelled() }}
+        run: python scripts/check_wheel_licences.py dist/*.whl
+
       - name: Clean-venv wheel install, version single-source check (R05)
         if: ${{ !cancelled() }}
         # `genai_incidents.__version__` == `VERSION` == the wheel's own

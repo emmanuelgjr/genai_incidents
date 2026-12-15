@@ -4,19 +4,29 @@ Source: https://github.com/emmanuelgjr/genai_incidents
 
 Files: scripts/* schema/* Makefile *.py
 Copyright: 2026 Emmanuel G. Jr.
-License: MIT
+License: Apache-2.0
+Comment: Licence change (decision D191, 2026-12-14). The terms in this file
+ apply to copies that carry the Apache-2.0 LICENSE and the CC BY-SA 4.0
+ LICENSE-DATA (the commit that adds these licence files, and every later
+ commit and release). Copies carrying the earlier MIT LICENSE and CC BY 4.0
+ LICENSE-DATA (releases up to and including v2.14.0, and the main branch
+ before that commit) stay under the MIT and CC BY 4.0 terms they carry. See
+ NOTICE-DATA.
 
 Files: data/* INCIDENTS.md mappings/*
 Copyright: 2026 Emmanuel G. Jr. and contributors
-License: CC-BY-4.0
+License: CC-BY-SA-4.0
 Comment: This dataset aggregates entries from many upstream sources, each
  carrying its own terms; see docs/SOURCE_LICENSES.md for the complete
  per-source enumeration. Two verbatim text bodies embedded in data/incidents.json
- by scripts/ingest_external.py are NOT covered by this CC-BY-4.0 grant and
+ by scripts/ingest_external.py are NOT covered by this CC-BY-SA-4.0 grant and
  remain Apache-2.0: MITRE ATLAS case-study text (Copyright 2021-2026 The
  MITRE Corporation) and garak probe-docstring text (Copyright 2023 Leon
- Derczynski and NVIDIA). AIAAIC-derived entries carry no BY-SA subset in
- this CC-BY-4.0 grant per decision D2 (title/headline + short
+ Derczynski and NVIDIA). AIAAIC is itself a CC BY-SA 4.0 source and, since
+ D191, the dataset grant is the same licence; the attribution to AIAAIC stays
+ on every AIAAIC-citing row and the open questions below are not decided by
+ that. Per decision D2, AIAAIC-derived entries carry no AIAAIC narrative
+ prose (title/headline + short
  non-narrative facts -- system, technology, sector, jurisdiction, and
  the affected developer/deployer, an organisation name and not a
  taxonomy tag -- plus a source pointer kept, no verbatim AIAAIC
@@ -34,7 +44,8 @@ Comment: This dataset aggregates entries from many upstream sources, each
  covers the retained headline itself. See NOTICE-DATA and
  docs/SOURCE_LICENSES.md section 1.1 for the full framing. AIID-derived
  entries (ingested via AIID's official snapshot, SOURCE_LICENSES.md
- section 1.2a) likewise carry no BY-SA subset -- only the AIID-authored
+ section 1.2a) likewise carry no AIID narrative text, and no AIID-specific
+ licence stanza is needed -- only the AIID-authored
  title and structured facts are kept, never the licensed narrative.
  AIID's content-licensing question is RESOLVED, not open, for the
  population that ships (0 of 1,585 rows carry a content_license marker
@@ -64,7 +75,7 @@ Comment: This dataset aggregates entries from many upstream sources, each
  CVE Program, the GitHub Advisory Database, AVID, the OWASP Top 10 for Agentic Applications, OWASP
  GenAI Data Security Risks and Mitigations, the OWASP Top 10 for LLM
  Applications and the hackingincidents.ai ledger), the grant (for the five OWASP
- mapping files, the carve-out stanzas below) covers the material reproduced, and the obligation is attribution or a notice that accompanies copies.
+ mapping files, the attribution stanzas below) covers the material reproduced, and the obligation is attribution or a notice that accompanies copies.
  Some rows also carry a row-level content_license marker as a
  convenience: rows whose surviving text came from the CVE Program's
  records through the cvelistV5 ingest or through AVID's CVE-class
@@ -136,24 +147,29 @@ Comment: This dataset aggregates entries from many upstream sources, each
 Files: mappings/owasp_asi_top10.json
 Copyright: OWASP Gen AI Security Project (risk codes and names)
  2026 Emmanuel G. Jr. and contributors (descriptions and file structure)
-License: CC-BY-SA-4.0 AND CC-BY-4.0
-Comment: Carve-out from the "data/* INCIDENTS.md mappings/*" stanza above
- (this stanza must stay AFTER it: in dep5 the last matching stanza wins).
+License: CC-BY-SA-4.0
+Comment: Attribution stanza for the "data/* INCIDENTS.md mappings/*" grant
+ above (same licence since D191; kept as its own stanza so the OWASP
+ attribution stays attached to the file, and AFTER the grant: in dep5 the
+ last matching stanza wins).
  The risk codes ASI01-ASI10 and the ten risk names are from "OWASP Top 10
  For Agentic Applications 2026" (Version 2026 / December 2025), OWASP Gen
  AI Security Project - Agentic Security Initiative,
  https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications-for-2026/,
  and are licensed CC BY-SA 4.0 (decision D80). The ten descriptions are
- this project's own paraphrase, not OWASP text, and stay CC BY 4.0. See
+ this project's own paraphrase, not OWASP text. Releases up to and
+ including v2.14.0 carried them under CC BY 4.0. See
  NOTICE-DATA and docs/SOURCE_LICENSES.md section 3.6, and
  docs/audits/item9-owasp-asi-2026-source-check-2026-10-12.md.
 
 Files: mappings/owasp_dsgai_2026.json
 Copyright: OWASP Gen AI Security Project, OWASP Foundation (risk codes and titles)
  2026 Emmanuel G. Jr. and contributors (file structure)
-License: CC-BY-SA-4.0 AND CC-BY-4.0
-Comment: Carve-out from the "data/* INCIDENTS.md mappings/*" stanza above
- (this stanza must stay AFTER it: in dep5 the last matching stanza wins).
+License: CC-BY-SA-4.0
+Comment: Attribution stanza for the "data/* INCIDENTS.md mappings/*" grant
+ above (same licence since D191; this stanza must stay AFTER it: in dep5 the
+ last matching stanza wins). Releases up to and including v2.14.0 carried
+ the file structure under CC BY 4.0.
  The codes DSGAI01-DSGAI21 and the 21 short risk titles are from "OWASP
  GenAI Data Security Risks & Mitigations 2026" (resource page dated
  2026-03-17), OWASP Gen AI Security Project - Data Security Initiative,
@@ -168,9 +184,11 @@ Copyright: OWASP GenAI Security Project, OWASP Foundation (risk codes, names and
  description and scope text taken from, or following, the OWASP Top 10 for
  Large Language Model Applications)
  2026 Emmanuel G. Jr. and contributors (selection, editing and file structure)
-License: CC-BY-SA-4.0 AND CC-BY-4.0
-Comment: Carve-out from the "data/* INCIDENTS.md mappings/*" stanza above
- (this stanza must stay AFTER it: in dep5 the last matching stanza wins).
+License: CC-BY-SA-4.0
+Comment: Attribution stanza for the "data/* INCIDENTS.md mappings/*" grant
+ above (same licence since D191; this stanza must stay AFTER it: in dep5 the
+ last matching stanza wins). Releases up to and including v2.14.0 carried
+ these files as a CC BY-SA 4.0 carve-out from the CC BY 4.0 grant.
  The risk codes LLM01-LLM10, the risk names and the description text are
  from, or in part follow, "OWASP Top 10 for Large Language Model
  Applications", OWASP GenAI Security Project (2026 edition, Version 2026,
@@ -185,21 +203,21 @@ Comment: Carve-out from the "data/* INCIDENTS.md mappings/*" stanza above
  edition's source files (LLM00_Preface.md and the LLM01-LLM10 files): 2 verbatim, 3 near-verbatim or shared-phrase, 5 own.
  A rewrite of the descriptions and scope_change strings as the
  project's own paraphrase was planned for the release after v2.13.0 and has
- not been done; until it is, the files stay under the CC BY-SA 4.0 carve-out
- described here. See NOTICE-DATA,
+ not been done; until it is, the attribution to OWASP stays on these files
+ as described here. See NOTICE-DATA,
  docs/SOURCE_LICENSES.md section 3.7 and
  docs/audits/licensing-overlap-measurements-2026-10-13.md.
 
 Files: docs/*
 Copyright: 2026 Emmanuel G. Jr. and contributors
-License: CC-BY-4.0
+License: CC-BY-SA-4.0
 
 Files: ingest/atlas/ATLAS-*.yaml
 Copyright: 2021-2026 The MITRE Corporation
 License: Apache-2.0
 Comment: Verbatim copy of a MITRE ATLAS release (mitre-atlas/atlas-data,
  dist/v6/), committed as the pinned snapshot that mappings/mitre_atlas.json
- is derived from. Apache-2.0, NOT the CC-BY-4.0 grant; redistribution
+ is derived from. Apache-2.0, NOT the CC-BY-SA-4.0 grant; redistribution
  verbatim is covered by docs/SOURCE_LICENSES.md section 3.1 and the
  MITRE ATLAS notice in NOTICE-DATA. Provenance and sha256 are in
  ingest/atlas/ATLAS.provenance.json.
@@ -210,8 +228,8 @@ License: LicenseRef-upstream-terms
 Comment: Everything under ingest/ that matches this pattern is a third-party
  upstream snapshot, or a hand-curated record derived from third-party
  sources, and stays under each upstream's OWN terms (decision D101). It is
- NOT covered by this project's CC-BY-4.0 data grant or its MIT code
- licence, and no specific licence (CC0, CC-BY or other) is claimed for it
+ NOT covered by this project's CC-BY-SA-4.0 data grant or its Apache-2.0
+ code licence, and no specific licence (CC0, CC-BY or other) is claimed for it
  here. Some hand-curated files also contain the maintainers' own short
  summaries and links; the file as a whole is still marked with the upstream
  terms. The terms per source are in docs/SOURCE_LICENSES.md and the
@@ -220,12 +238,12 @@ Comment: Everything under ingest/ that matches this pattern is a third-party
  Carve-backs for project-authored files under ingest/ follow in the next
  stanza (this stanza must stay BEFORE it: in dep5 the last matching
  stanza wins). ingest/atlas/ATLAS-*.yaml has its own Apache-2.0 stanza
- above, and the *.py files (ingest/common.py, ingest/__init__.py) are MIT
- under the first stanza.
+ above, and the *.py files (ingest/common.py, ingest/__init__.py) are
+ Apache-2.0 under the first stanza.
 
 Files: ingest/*.provenance.json ingest/_state/* ingest/README.md ingest/cve_rejections.json
 Copyright: 2026 Emmanuel G. Jr. and contributors
-License: CC-BY-4.0
+License: CC-BY-SA-4.0
 Comment: Project-authored files under ingest/, carved back out of the
  "ingest/*.json" upstream-terms stanza above (decision D101): the
  per-ingest provenance records (release tags, hashes, windows, yields),
@@ -236,16 +254,47 @@ Comment: Project-authored files under ingest/, carved back out of the
 
 Files: LICENSE
 Copyright: 2026 Emmanuel G. Jr.
-License: MIT
+License: Apache-2.0
+Comment: Pure, unmodified Apache License 2.0 text, so that license detectors
+ match it cleanly.
 
 Files: LICENSE-DATA
 Copyright: 2026 Emmanuel G. Jr. and contributors
-License: CC-BY-4.0
-Comment: Pure, unmodified CC BY 4.0 legal code -- no framing or pointer text
+License: CC-BY-SA-4.0
+Comment: Creative Commons' official CC BY-SA 4.0 legal code (legalcode.txt) -- no framing or pointer text
  is added here so that license detectors match it cleanly. See NOTICE-DATA
  for the licensing framing (two-license split, Apache-2.0 carve-outs, the
  D2 AIAAIC note) that used to live in this file.
 
-Files: NOTICE-DATA
+Files: NOTICE-DATA TRADEMARK.md
 Copyright: 2026 Emmanuel G. Jr. and contributors
+License: CC-BY-SA-4.0
+
+Files: legacy/ASI_Agentic_Exploits_Incidents.md
+Copyright: OWASP Gen AI Security Project, Agentic Security Initiative, and the contributors to its ASI Exploits and Incidents tracker
+License: CC-BY-SA-4.0
+Comment: A copy of the OWASP ASI Exploits and Incidents tracker
+ (the file names its lead and maintainer in its own header), kept as an
+ historical input and licensed by OWASP as CC BY-SA 4.0
+ (https://creativecommons.org/licenses/by-sa/4.0/legalcode; OWASP Gen AI
+ Security Project, https://genai.owasp.org/). It is third-party content, not
+ this project's text, and no change has been made to it. Attribution:
+ OWASP Gen AI Security Project - Agentic Security Initiative. See NOTICE-DATA
+ and docs/SOURCE_LICENSES.md.
+
+Files: legacy/additional-exploits-incidents.md legacy/incidents.json
+Copyright: 2026 Emmanuel G. Jr. and contributors
+License: CC-BY-SA-4.0
+Comment: Historical input files that the project owner states they authored
+ (decision D190). Licensed as the dataset is.
+
+Files: tests/fixtures/cff/schema-1.2.0.json
+Copyright: The Citation File Format contributors
 License: CC-BY-4.0
+Comment: Verbatim copy of the Citation File Format 1.2.0 JSON schema, fetched
+ once from https://raw.githubusercontent.com/citation-file-format/citation-file-format/1.2.0/schema.json
+ (sha256 0b8d22140da702d766df318dcff3a91af2f39521298dcf36d76315fd99cc169b),
+ under that repository's CC BY 4.0 licence (attribution: the Citation File
+ Format contributors, https://citation-file-format.github.io/). It is a test
+ fixture used by tests/test_licence_consistency.py to validate CITATION.cff
+ offline; it is not part of the dataset and is not distributed with it.

@@ -354,7 +354,7 @@ Then *Fetch and store all feed data*. MISP reads `manifest.json`, pulls each
 | `hashes.csv` | `value-md5,event-uuid` for pull-time dedup |
 | `build_manifest.json`, `SHA256SUMS` | build provenance and `sha256sum -c` checksums for every file here (MISP ignores them) |
 
-TLP: clear. The dataset is CC-BY-4.0; attributes are catalogue references to
+TLP: clear. The dataset is CC-BY-SA-4.0 (releases up to v2.14.0: CC-BY-4.0); attributes are catalogue references to
 public disclosures, not active-campaign IOCs (threat level: low).
 """
     (OUT / "README.md").write_text(readme, encoding="utf-8", newline="\n")
