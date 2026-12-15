@@ -816,20 +816,28 @@ def _load_aiid_mit_pin(path: Path | None = None) -> dict[str, list[str]]:
     if path is None and _aiid_mit_pin_cache is not None:
         return _aiid_mit_pin_cache
     p = path or AIID_MIT_PIN_PATH
+    problem, domains = None, None
     try:
         d = json.loads(p.read_text(encoding="utf-8"))
-        domains = d["domains"]
-        if d.get("schema") != 1 or not isinstance(domains, dict) or len(domains) != d.get("count"):
-            raise ValueError("schema must be 1 and len(domains) must equal count")
-        for sid, tags in domains.items():
-            if (not str(sid).startswith("AIID-") or not isinstance(tags, list) or not tags
-                    or not all(isinstance(t, str) and t.startswith(_MIT_TAG_PREFIX) for t in tags)):
-                raise ValueError(f"bad pin entry {sid!r}: {tags!r}")
-    except (OSError, ValueError, KeyError, TypeError) as ex:
+    except (OSError, ValueError) as ex:
+        problem = f"{type(ex).__name__}: {ex}"
+    else:
+        domains = d.get("domains") if isinstance(d, dict) else None
+        if not isinstance(d, dict) or d.get("schema") != 1 or not isinstance(domains, dict):
+            problem = "schema must be 1 and domains a dict"
+        elif len(domains) != d.get("count"):
+            problem = f"len(domains) {len(domains)} != count {d.get('count')!r}"
+        else:
+            problem = next((f"bad pin entry {sid!r}: {tags!r}" for sid, tags in domains.items()
+                            if not str(sid).startswith("AIID-") or not isinstance(tags, list) or not tags
+                            or not all(isinstance(t, str) and t.startswith(_MIT_TAG_PREFIX) for t in tags)),
+                           None)
+    if problem is not None:
         raise SystemExit(
-            f"[FATAL] D189-F1: the AIID MIT-domain pin {p} is unusable ({type(ex).__name__}: {ex}). "
-            "corpus reads it; restore it from git (python scripts/build_aiid_mit_domain_pin.py --check)."
-        ) from ex
+            f"[FATAL] D189-F1: the AIID MIT-domain pin {p} is unusable ({problem}). corpus reads it; "
+            "restore it from git (python scripts/build_aiid_mit_domain_pin.py --check). "
+            + abort_sentence()
+        )
     if path is None:
         _aiid_mit_pin_cache = domains
     return domains
