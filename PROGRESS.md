@@ -678,6 +678,17 @@ The gate then re-runs only the Verification blocks plus string checks.
 - **⚖ USER RULING D194 (2026-12-14): citation name form:** given "Emmanuel", family "Guilherme Junior" ("Guilherme Junior, E."); Zenodo "Guilherme Junior, Emmanuel". The rights-holder line stays "Emmanuel G. Jr." (RU-09). Supersedes the part-A CITATION split.
 - **Redispatched in two passes on the same branch:** prose (defects 2, 4, 5-wording, 6, legal-conclusion advisories, D194) to `d191-text` first; then code (1, 3, 5-files, 7, FD-6 test, wheel-build test) to `d191-code`.
 
+- **D191 prose pass committed: 43966774** (12 files; pushed, ls-remote equal; committed blobs 0 CR).
+  - **Foreman correction (recorded):** the earlier "dep5 CRLF fix" (2735d03b) was an artefact of this worktree's core.autocrlf=true checkout, not a real defect, since git normalises on commit. Check COMMITTED blobs, never working files, on Windows worktrees.
+  - Spot checks: CITATION/zenodo license CC-BY-4.0 (FD-6); CITATION family "Guilherme Junior" / given "Emmanuel" (D194); zenodo "Guilherme Junior, Emmanuel"; no "after that decision" / "apply to releases after" left on live surfaces; both files parse.
+  - **Code pass dispatched** to `d191-code`:
+    - vendored CFF schema + a jsonschema check (no skip);
+    - a test that encodes FD-6 both ways;
+    - CC-BY-4.0.txt in license-files + a wheel-build test;
+    - FD-5 CC legalcode.txt for LICENSE-DATA and LICENSES/CC-BY-SA-4.0.txt;
+    - pinned dep5 code/data stanzas (M4/M5 must fail);
+    - the reuse-lint unused-licences fix.
+
 - **W6/R32 (#135):** pushed 84e45abb with its report in the PR body ("Gate pending"). The board never recorded the report; the next step is red-reviewer. It conflicts in `data/` with the coming refresh PR and #136, so the merge order goes to the user.
 
 ## 🧭 2026-12-01: USER GOAL (part 4): "hard audit the whole repository, apply carlini loop. check opportunity for improvements and build the next phase T2 etc."
