@@ -738,6 +738,10 @@ The gate then re-runs only the Verification blocks plus string checks.
 - **Main CI on bd1b5d9b (7a):** a11y + Dependency Graph success; Validate, Windows, Pages and CodeQL in progress at the time of writing.
 - **Open user question:** a NOTICE file naming the code rights-holder (Apache §4(d)).
 
+- **warden-d191 count correction:** 0 high / **2 medium / 4 low** (no third medium; its first headline miscounted). The D191-F list stands.
+- **D189-F1:** CI green on ed6ea3f8 (Validate, Windows, a11y, CodeQL). The relicense merge then created a CHANGELOG conflict, so the **foreman integrated origin/main as 1e135f92** (CHANGELOG union, both entries kept; blob 0 CR; no data change; pushed, ls-remote equal). The specialist is frozen, its report requested.
+  - **GATE DISPATCHED:** red-reviewer `gate-d189` on 1e135f92 (zero delta by its own build; a tag-swap replay old vs new; pin provenance --check; fail-closed; unchanged classifier semantics; forward-behaviour wording; the REGISTER note; CI 7e; benchmark).
+
 - **W6/R32 (#135):** pushed 84e45abb with its report in the PR body ("Gate pending"). The board never recorded the report; the next step is red-reviewer. It conflicts in `data/` with the coming refresh PR and #136, so the merge order goes to the user.
 
 ## 🧭 2026-12-01: USER GOAL (part 4): "hard audit the whole repository, apply carlini loop. check opportunity for improvements and build the next phase T2 etc."
