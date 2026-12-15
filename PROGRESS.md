@@ -700,6 +700,16 @@ The gate then re-runs only the Verification blocks plus string checks.
   (2) **D153 stands: corpus definition = R1.** RU-05 is answered (the register gets a dated note); R40's ruling dependency is met.
   - The specialist adds the REGISTER dated note, then reports and freezes for the gate.
 
+- **D191 code pass REPORTED** (`d191-code`, **19d5764c**; CI green: Validate 49624799672, Windows 49624799678, a11y 49624799693, CodeQL 49624784661; merge-tree clean). Claims (testimony):
+  - vendored CFF 1.2.0 schema (sha256 0b8d2214…, = cffconvert's copy; a dep5 stanza) validated with jsonschema, no skip;
+  - FD-6 rule test, fired both ways;
+  - LICENSES/CC-BY-4.0.txt in license-files + scripts/check_wheel_licences.py + a validate.yml step (the script was fired on a real wheel; the CI step itself was not fired);
+  - FD-5 official CC legalcode.txt (sha256 28a9529c…1cf5) pinned;
+  - local suite 2163p/3s/1x.
+  - The specialist is frozen. **RE-GATE (gate 2)** sent to `gate-d191`.
+- **D189-F1 PR #145 opened by the foreman** (merges clean); ed6ea3f8 adds the D195 dated notes, with CI pending. The gate waits for the specialist's report and freeze.
+- **Plan for #136 (RCF-F2):** after D189-F1 and D191 merge, re-run atlas-refresh.yml (it recreates its branch from current main and now carries the W3b dispatched-ci statuses). Then a specialist adds the ATLAS 2026.11 REVISIONS entry and the benchmark re-baseline on that branch.
+
 - **W6/R32 (#135):** pushed 84e45abb with its report in the PR body ("Gate pending"). The board never recorded the report; the next step is red-reviewer. It conflicts in `data/` with the coming refresh PR and #136, so the merge order goes to the user.
 
 ## 🧭 2026-12-01: USER GOAL (part 4): "hard audit the whole repository, apply carlini loop. check opportunity for improvements and build the next phase T2 etc."
