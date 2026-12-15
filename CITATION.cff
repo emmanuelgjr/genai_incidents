@@ -45,7 +45,7 @@ abstract: >-
   ATLAS, AVID, MIT FutureTech AI Risk Navigator, NVD/GHSA/OSV, garak,
   promptfoo, and dozens of researcher blogs and vendor threat reports.
   Licence of this version (2.14.0): the dataset is CC BY 4.0 and the code
-  MIT; a later release changes this to CC BY-SA 4.0 and Apache-2.0 (D191).
+  MIT; copies carrying the D191 licence files are CC BY-SA 4.0 and Apache-2.0 (D191).
   Exceptions in this version: five mapping files (mappings/owasp_asi_top10.json,
   owasp_dsgai_2026.json, owasp_llm_top10_2026.json,
   owasp_llm_top10_2025.json, owasp_llm_2025_to_2026.json) are

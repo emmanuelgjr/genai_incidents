@@ -24,8 +24,8 @@ no third-party obligation):
 - **CC BY 4.0 sources** (GitHub Advisory Database, OSV origins other than
   `MAL-`, AIRI's own data): **the project's position** is that CC BY 4.0
   material can be included in a CC BY-SA 4.0 collection (it is not a quotation
-  of Creative Commons; see its compatibility guidance, and the BY-SA text, in
-  `LICENSE-DATA`); attribution stays.
+  of Creative Commons; see Creative Commons' compatibility guidance; the BY-SA
+  legal code is in `LICENSE-DATA`); attribution stays.
 - **MIT** (AVID, hackingincidents.ai), **CVE Terms of Use**, **NVD**,
   **Apache-2.0** (MITRE ATLAS, garak): unchanged. The upstream notice travels
   with the material, and the Apache-2.0 text bodies are not relicensed.
