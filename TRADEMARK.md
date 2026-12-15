@@ -8,10 +8,13 @@ a plain-language policy, not legal advice.
 ## What the licences do and do not cover
 
 The code is licensed under Apache-2.0 (`LICENSE`) and the dataset under CC BY-SA
-4.0 (`LICENSE-DATA`). Neither licence grants any right to use the project's names
-or marks. Apache-2.0 section 6 says so for the code, and CC BY-SA 4.0 section
-2(b)(2) says so for the dataset. This policy says what the project permits on top
-of that.
+4.0 (`LICENSE-DATA`). Neither licence grants trademark rights. Apache-2.0 section 6
+reads: "This License does not grant permission to use the trade names, trademarks,
+service marks, or product names of the Licensor, except as required for reasonable
+and customary use in describing the origin of the Work and reproducing the content
+of the NOTICE file." CC BY-SA 4.0 section 2(b)(2) reads: "Patent and trademark
+rights are not licensed under this Public License." This policy says what the
+project permits on top of that.
 
 "Project name" here means **genai_incidents**, **GenAI & Agentic AI Security
 Incidents**, the `genai-incidents` package, dataset and repository names, and the

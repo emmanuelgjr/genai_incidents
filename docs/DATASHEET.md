@@ -140,10 +140,14 @@ review, and the Heuristic labels bullet below for known gaps.
   DOI [10.5281/zenodo.20248675](https://doi.org/10.5281/zenodo.20248675).
   Forks are welcome but may not use the project name or imply endorsement
   ([`TRADEMARK.md`](https://github.com/emmanuelgjr/genai_incidents/blob/main/TRADEMARK.md)). This is not legal advice.
-- **Licence change (D191, 2026-12-14).** These licences apply to releases
-  after v2.14.0. Releases up to and including v2.14.0 were published with the
-  data under CC BY 4.0 and the code under MIT, and copies already distributed
-  stay under those terms (the grants are irrevocable).
+- **Licence change (D191, 2026-12-14).** The licence files a copy carries
+  decide its terms. Copies carrying the Apache-2.0 `LICENSE` and the CC BY-SA
+  4.0 `LICENSE-DATA` (the commit that adds these licence files, and every later
+  commit and release) are under those licences. Copies carrying the earlier MIT
+  `LICENSE` and CC BY 4.0 `LICENSE-DATA` (every release up to and including
+  v2.14.0, and the main branch before that commit) stay under the MIT and CC BY
+  4.0 terms they carry; CC BY 4.0 states its grant to be irrevocable (section
+  2(a)(1)), and the MIT text does not use that word.
 - **AIAAIC-derived rows carry an additional obligation.** Every row whose
   `content_license` field names the AIAAIC Repository (CC BY-SA 4.0,
   share-alike) carries that field as a row-level attribution/share-alike

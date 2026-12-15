@@ -164,7 +164,7 @@ treatment.
 
 ## 9. Availability and reproducibility
 
-Open data (CC-BY-SA-4.0 from the release after v2.14.0, CC-BY-4.0 up to v2.14.0, with documented exceptions, see NOTICE-DATA) and code (Apache-2.0 from the release after v2.14.0, MIT up to v2.14.0). Distributed via GitHub, PyPI
+Open data (CC-BY-SA-4.0 in copies carrying the new licence files, CC-BY-4.0 in releases up to and including v2.14.0, with documented exceptions, see NOTICE-DATA) and code (Apache-2.0 in copies carrying the new licence files, MIT in releases up to and including v2.14.0). Distributed via GitHub, PyPI
 (`genai-incidents`), Hugging Face Datasets, a STIX 2.1 bundle, a static
 TAXII-compatible discovery document, a MISP feed, a browsable site, and a
 per-version DOI on Zenodo. The entire dataset is regenerable from the

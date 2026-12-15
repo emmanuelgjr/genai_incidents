@@ -19,15 +19,19 @@ repository (notably scripts/ and schema/) is licensed separately under
 the Apache License, Version 2.0 (SPDX: Apache-2.0) -- see LICENSE.
 Neither grant covers trademarks or the project name; see TRADEMARK.md.
 
-Licence change (project decision D191, 2026-12-14). These two grants
-apply to releases made after v2.14.0. Every release up to and including
-v2.14.0 was published with the code under the MIT License and the
-dataset under CC BY 4.0, and those copies stay under those terms: a
-grant already made to a recipient of a published copy is irrevocable,
-and the change does not alter it. A copy of the repository taken from a
-release after v2.14.0, or from the main branch after that decision, is
-under the grants in the previous paragraph. Contributions are accepted
-under the same terms (CONTRIBUTING.md).
+Licence change (project decision D191, 2026-12-14). Which terms apply
+to a copy is decided by the licence files that copy carries. A copy
+carrying the Apache-2.0 LICENSE and the CC BY-SA 4.0 LICENSE-DATA (the
+commit that adds these licence files, and every later commit and
+release) is under the two grants in the previous paragraph. A copy
+carrying the earlier MIT LICENSE and CC BY 4.0 LICENSE-DATA (every
+release up to and including v2.14.0, on GitHub, PyPI, Hugging Face and
+Zenodo, and the main branch before that commit) stays under the MIT
+License and CC BY 4.0 terms it carries; the change does not alter them.
+CC BY 4.0 states its own grant to be irrevocable (section 2(a)(1)); the
+MIT text does not use that word, and a copy already distributed remains
+under the MIT terms it carries. Contributions are accepted under the
+same terms (CONTRIBUTING.md).
 
 Content sourced from upstream providers carries its own terms in
 addition to this grant. The complete, per-source enumeration of

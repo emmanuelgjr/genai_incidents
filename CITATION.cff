@@ -10,9 +10,8 @@ message: >-
   version DOI only when deliberately pinning to that specific version.
 type: dataset
 authors:
-  - family-names: "G."
+  - family-names: "Guilherme Junior"
     given-names: "Emmanuel"
-    name-suffix: "Jr."
     alias: "emmanuelgjr"
 url: "https://github.com/emmanuelgjr/genai_incidents"
 repository-code: "https://github.com/emmanuelgjr/genai_incidents"
@@ -21,9 +20,10 @@ identifiers:
   - type: doi
     value: 10.5281/zenodo.20248675
     description: "Zenodo concept DOI (always resolves to the latest release)"
-# The licence of the dataset as released after v2.14.0 (D191). Releases up to
-# and including v2.14.0 were published under CC-BY-4.0 and stay under it.
-license: CC-BY-SA-4.0
+# Release metadata describes the release (FD-6): this file describes the
+# published v2.14.0, which is CC-BY-4.0. At the next cut, version and licence
+# switch together to the D191 licence (CC-BY-SA-4.0); see docs/VERSIONING.md.
+license: CC-BY-4.0
 keywords:
   - "AI security"
   - "LLM security"
@@ -44,13 +44,13 @@ abstract: >-
   computed at export time. Aggregated from AIID, OECD AIM, AIAAIC, MITRE
   ATLAS, AVID, MIT FutureTech AI Risk Navigator, NVD/GHSA/OSV, garak,
   promptfoo, and dozens of researcher blogs and vendor threat reports.
-  Licence: the dataset is CC BY-SA 4.0 and the code Apache-2.0 from the
-  release after v2.14.0; releases up to v2.14.0 stay CC BY 4.0 and MIT.
-  Exceptions: OWASP codes and names or titles, and the OWASP LLM description
-  text, in five mapping files (mappings/owasp_asi_top10.json,
+  Licence of this version (2.14.0): the dataset is CC BY 4.0 and the code
+  MIT; a later release changes this to CC BY-SA 4.0 and Apache-2.0 (D191).
+  Exceptions in this version: five mapping files (mappings/owasp_asi_top10.json,
   owasp_dsgai_2026.json, owasp_llm_top10_2026.json,
-  owasp_llm_top10_2025.json, owasp_llm_2025_to_2026.json) are CC BY-SA 4.0
-  with attribution to OWASP; two entries (INC-02646, INC-03233) carried OWASP
+  owasp_llm_top10_2025.json, owasp_llm_2025_to_2026.json) are
+  CC-BY-SA-4.0 AND CC-BY-4.0 (OWASP codes and names or titles, and the
+  OWASP LLM description text, are CC BY-SA 4.0); two entries (INC-02646, INC-03233) carried OWASP
   round-up text under CC BY-SA 4.0 up to v2.13.0, since rewritten; ingest/
   snapshots keep their upstream terms; see NOTICE-DATA.
 version: "2.14.0"
@@ -59,9 +59,8 @@ preferred-citation:
   type: data
   title: "GenAI & Agentic AI Security Incidents"
   authors:
-    - family-names: "G."
+    - family-names: "Guilherme Junior"
       given-names: "Emmanuel"
-      name-suffix: "Jr."
       alias: "emmanuelgjr"
   year: 2026
   version: "2.14.0"

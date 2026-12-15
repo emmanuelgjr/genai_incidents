@@ -125,6 +125,14 @@ disagrees with `stats.json`.
      and `date-released:` (set to the actual cut date, not the notes'
      drafting date if they differ).
    - `.zenodo.json` — the top-level `"version"` field.
+   - **Licence switch (D191, FD-6): the first cut after the new licence files
+     land.** `CITATION.cff` (`license:`) and `.zenodo.json` (`"license"`) describe
+     the release, so they keep `CC-BY-4.0` while the version they carry is
+     v2.14.0, and they change to `CC-BY-SA-4.0` **in the same edit** that bumps
+     their version. Their abstract and description sentences about the licence
+     change in that edit too. `pyproject.toml`'s `license` describes the files a
+     build ships and is already `Apache-2.0 AND CC-BY-SA-4.0`. A version bump
+     without the licence switch, or the reverse, is a defect.
    - `ingest/common.py`'s `USER_AGENT` constant — the literal version
      string every ingest HTTP request sends to every upstream host
      (`genai_incidents/<X.Y.Z> (+https://github.com/emmanuelgjr; ...)`, where `<X.Y.Z>` is the
@@ -498,18 +506,23 @@ afterward to confirm the re-triggered run completed successfully.
 
 ## A licence change is a consumer-facing notice (D191)
 
-D191 (2026-12-14) changes the licences from the first release after v2.14.0:
-data CC BY 4.0 to CC BY-SA 4.0, code MIT to Apache-2.0. SemVer here is about
-schema and ID changes, so a licence change does not bump a version part by
-itself; which version number carries it is chosen when that release is cut. What
-the cut must do: name the change at the top of the release notes and the
-CHANGELOG entry, state that releases up to and including v2.14.0 stay MIT and
-CC BY 4.0 for the copies already distributed, and check that the licence strings
-agree on every channel that carries one (`LICENSE`, `LICENSE-DATA`,
+D191 (2026-12-14) changes the licences: data CC BY 4.0 to CC BY-SA 4.0, code MIT
+to Apache-2.0. The licence files a copy carries decide its terms: copies carrying
+the Apache-2.0 `LICENSE` and the CC BY-SA 4.0 `LICENSE-DATA` (the commit that adds
+these licence files, and every later commit and release) are under the new
+licences; copies carrying the earlier MIT `LICENSE` and CC BY 4.0 `LICENSE-DATA`
+(releases up to and including v2.14.0, and main before that commit) stay under
+the terms they carry. SemVer here is about schema and ID changes, so a licence
+change does not bump a version part by itself; which version number carries it is
+chosen when that release is cut. What the cut must do: name the change at the top
+of the release notes and the CHANGELOG entry, name the first release under the new
+licences, state that releases up to and including v2.14.0 stay under the MIT and
+CC BY 4.0 terms they carry, switch the release metadata (`CITATION.cff`,
+`.zenodo.json`) together with its version (step 2), and check that the licence
+strings agree on every channel that carries one: `LICENSE`, `LICENSE-DATA`,
 `pyproject.toml`, `CITATION.cff`, `.zenodo.json`, the Hugging Face card, the MISP
-and STIX metadata, the site footers). A copy taken from before the cut keeps the
-old terms; a copy taken from after it has the new ones, so the release notes name
-the first release under the new licences.
+feed README and the site footers. The STIX bundle and TAXII collection carry no
+dataset-level licence string, only the per-row `x_content_license`.
 
 ## What bumps what in the exports (v2.13.0 item 8)
 

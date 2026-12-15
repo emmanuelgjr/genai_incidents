@@ -6,9 +6,12 @@ Files: scripts/* schema/* Makefile *.py
 Copyright: 2026 Emmanuel G. Jr.
 License: Apache-2.0
 Comment: Licence change (decision D191, 2026-12-14). The terms in this file
- apply to releases after v2.14.0. Releases up to and including v2.14.0 were
- published with the code under the MIT License and the data under CC BY 4.0,
- and those published copies stay under those terms. See NOTICE-DATA.
+ apply to copies that carry the Apache-2.0 LICENSE and the CC BY-SA 4.0
+ LICENSE-DATA (the commit that adds these licence files, and every later
+ commit and release). Copies carrying the earlier MIT LICENSE and CC BY 4.0
+ LICENSE-DATA (releases up to and including v2.14.0, and the main branch
+ before that commit) stay under the MIT and CC BY 4.0 terms they carry. See
+ NOTICE-DATA.
 
 Files: data/* INCIDENTS.md mappings/*
 Copyright: 2026 Emmanuel G. Jr. and contributors
@@ -41,7 +44,8 @@ Comment: This dataset aggregates entries from many upstream sources, each
  covers the retained headline itself. See NOTICE-DATA and
  docs/SOURCE_LICENSES.md section 1.1 for the full framing. AIID-derived
  entries (ingested via AIID's official snapshot, SOURCE_LICENSES.md
- section 1.2a) likewise carry no BY-SA subset -- only the AIID-authored
+ section 1.2a) likewise carry no AIID narrative text, and no AIID-specific
+ licence stanza is needed -- only the AIID-authored
  title and structured facts are kept, never the licensed narrative.
  AIID's content-licensing question is RESOLVED, not open, for the
  population that ships (0 of 1,585 rows carry a content_license marker
@@ -257,7 +261,7 @@ Comment: Pure, unmodified Apache License 2.0 text, so that license detectors
 Files: LICENSE-DATA
 Copyright: 2026 Emmanuel G. Jr. and contributors
 License: CC-BY-SA-4.0
-Comment: Pure, unmodified CC BY-SA 4.0 legal code -- no framing or pointer text
+Comment: Creative Commons' official CC BY-SA 4.0 legal code (legalcode.txt) -- no framing or pointer text
  is added here so that license detectors match it cleanly. See NOTICE-DATA
  for the licensing framing (two-license split, Apache-2.0 carve-outs, the
  D2 AIAAIC note) that used to live in this file.
