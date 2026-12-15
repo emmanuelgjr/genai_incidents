@@ -727,6 +727,17 @@ The gate then re-runs only the Verification blocks plus string checks.
     (d) **user decision pending:** a NOTICE file naming the code rights-holder (Apache §4(d) duties);
     (e) docs/ JS/CSS under the CC BY-SA stanza; src/genai_incidents/data/* has no dep5 stanza; the style.css:949 comment (pre-existing).
 
+- **docs-warden `warden-d191` (step 7), post-relicense sweep: 0 high / 3 medium / 3 low.** No live surface contradicts D191/D193/D194/FD-5/FD-6 on a user-facing licence claim. Routed as one bundled follow-up, **D191-F** (WS6 distribution-engineer for code/metadata, WS0 for SOURCE_LICENSES):
+  1. (medium) pyproject.toml:11 comment "From the release after v2.14.0" contradicts line 10 and VERSIONING FD-6.
+  2. (medium) CITATION.cff:47-48 description "a later release changes this" ties the change to a release, not to the files. Reword under FD-6; check test_release_metadata* first.
+  3. (low) SOURCE_LICENSES:27: the compatibility-guidance referent reads as inside LICENSE-DATA.
+  4. (low) the style.css:949 comment names the retired licences.
+  5. (low, informational) LICENSE:61 Apache appendix boilerplate unfilled (standard).
+  6. (low) DATASHEET:198-200 / NOTICE-DATA OWASP rewrite-owed tense: correct today, re-check when the rewrite ships.
+  - (The 3rd medium was truncated in the report; requested.)
+- **Main CI on bd1b5d9b (7a):** a11y + Dependency Graph success; Validate, Windows, Pages and CodeQL in progress at the time of writing.
+- **Open user question:** a NOTICE file naming the code rights-holder (Apache §4(d)).
+
 - **W6/R32 (#135):** pushed 84e45abb with its report in the PR body ("Gate pending"). The board never recorded the report; the next step is red-reviewer. It conflicts in `data/` with the coming refresh PR and #136, so the merge order goes to the user.
 
 ## 🧭 2026-12-01: USER GOAL (part 4): "hard audit the whole repository, apply carlini loop. check opportunity for improvements and build the next phase T2 etc."
