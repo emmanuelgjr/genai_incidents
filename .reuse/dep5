@@ -287,3 +287,14 @@ Copyright: 2026 Emmanuel G. Jr. and contributors
 License: CC-BY-SA-4.0
 Comment: Historical input files that the project owner states they authored
  (decision D190). Licensed as the dataset is.
+
+Files: tests/fixtures/cff/schema-1.2.0.json
+Copyright: The Citation File Format contributors
+License: CC-BY-4.0
+Comment: Verbatim copy of the Citation File Format 1.2.0 JSON schema, fetched
+ once from https://raw.githubusercontent.com/citation-file-format/citation-file-format/1.2.0/schema.json
+ (sha256 0b8d22140da702d766df318dcff3a91af2f39521298dcf36d76315fd99cc169b),
+ under that repository's CC BY 4.0 licence (attribution: the Citation File
+ Format contributors, https://citation-file-format.github.io/). It is a test
+ fixture used by tests/test_licence_consistency.py to validate CITATION.cff
+ offline; it is not part of the dataset and is not distributed with it.

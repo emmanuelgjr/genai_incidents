@@ -11,12 +11,15 @@ it fail (working agreement 6):
 
 from __future__ import annotations
 
+import hashlib
 import json
 import re
+import zipfile
 from pathlib import Path
 
 import pytest
 
+import check_wheel_licences as cwl
 import export_huggingface as hf
 import export_misp as misp
 
@@ -28,8 +31,9 @@ CODE_LICENCE = "Apache-2.0"
 # --- 1. licence texts ---------------------------------------------------------------
 
 
-def _differs(a: bytes, b: bytes) -> bool:
-    return a != b
+# FD-5: LICENSE-DATA and LICENSES/CC-BY-SA-4.0.txt are Creative Commons' official legal code,
+# https://creativecommons.org/licenses/by-sa/4.0/legalcode.txt (fetched 2026-12-15).
+CC_BY_SA_SHA256 = "28a9529c7d0bb4dc51f4bf5c116a3d16ef247a052f7591466768ddf563fd1cf5"
 
 
 def test_licence_files_are_the_spdx_texts_byte_for_byte():
@@ -37,13 +41,10 @@ def test_licence_files_are_the_spdx_texts_byte_for_byte():
     assert (ROOT / "LICENSE-DATA").read_bytes() == (ROOT / "LICENSES" / "CC-BY-SA-4.0.txt").read_bytes()
 
 
-def test_licence_text_comparison_fires_on_a_one_byte_change():
-    for root_name, spdx in (("LICENSE", "Apache-2.0"), ("LICENSE-DATA", "CC-BY-SA-4.0")):
-        good = (ROOT / "LICENSES" / f"{spdx}.txt").read_bytes()
-        assert not _differs((ROOT / root_name).read_bytes(), good)
-        bad = bytearray((ROOT / root_name).read_bytes())
-        bad[len(bad) // 2] ^= 0x01
-        assert _differs(bytes(bad), good), root_name
+def test_data_licence_is_the_official_creative_commons_text():
+    b = (ROOT / "LICENSE-DATA").read_bytes()
+    assert hashlib.sha256(b).hexdigest() == CC_BY_SA_SHA256
+    assert b.startswith(b"Attribution-ShareAlike 4.0 International\n")
 
 
 # --- 2. pyproject ids vs .reuse/dep5 -------------------------------------------------
@@ -71,48 +72,117 @@ def test_every_pyproject_spdx_id_has_a_dep5_stanza_and_a_licence_text():
         assert (ROOT / "LICENSES" / f"{i}.txt").is_file(), i
 
 
-def test_dep5_check_fires_when_a_stanza_is_dropped():
+def _dep5_stanza_licence(text: str, files_line: str) -> str | None:
+    """The License of the stanza whose Files: field is exactly `files_line`."""
+    for block in re.split(r"\r?\n\r?\n", text):
+        m = re.search(r"^Files:[ \t]*(.*?)[ \t]*\r?$", block, flags=re.M)
+        if m and m.group(1) == files_line:
+            lic = re.search(r"^License:[ \t]*(\S+)", block, flags=re.M)
+            return lic.group(1) if lic else None
+    return None
+
+
+def test_dep5_code_stanza_is_apache():
     text = (ROOT / ".reuse" / "dep5").read_text(encoding="utf-8")
-    mutated = re.sub(r"^License: Apache-2\.0\s*$", "License: MIT", text, flags=re.M)
-    assert CODE_LICENCE in _dep5_licences(text)
-    assert CODE_LICENCE not in _dep5_licences(mutated)
+    assert _dep5_stanza_licence(text, "scripts/* schema/* Makefile *.py") == CODE_LICENCE
 
 
-# --- 3. one dataset licence across the machine-readable surfaces ---------------------
+def test_dep5_data_stanza_is_cc_by_sa():
+    text = (ROOT / ".reuse" / "dep5").read_text(encoding="utf-8")
+    assert _dep5_stanza_licence(text, "data/* INCIDENTS.md mappings/*") == DATA_LICENCE
+
+
+def test_dep5_stanza_lookup_fires_on_a_single_stanza_change():
+    text = (ROOT / ".reuse" / "dep5").read_text(encoding="utf-8")
+    code = re.sub(r"(Files: scripts/\* schema/\* Makefile \*\.py\r?\nCopyright: .*\r?\nLicense: )Apache-2\.0", r"\1MIT", text)
+    data = re.sub(r"(Files: data/\* INCIDENTS\.md mappings/\*\r?\nCopyright: .*\r?\nLicense: )CC-BY-SA-4\.0", r"\1CC-BY-4.0", text)
+    assert code != text and data != text
+    assert _dep5_stanza_licence(code, "scripts/* schema/* Makefile *.py") != CODE_LICENCE
+    assert _dep5_stanza_licence(code, "data/* INCIDENTS.md mappings/*") == DATA_LICENCE
+    assert _dep5_stanza_licence(data, "data/* INCIDENTS.md mappings/*") != DATA_LICENCE
+    assert _dep5_stanza_licence(data, "scripts/* schema/* Makefile *.py") == CODE_LICENCE
+
+
+# --- 3. dataset licence across the machine-readable surfaces (FD-6) ------------------
+#
+# Release metadata describes the PUBLISHED release it names: CITATION.cff and .zenodo.json carry
+# the licence of their `version` (<= v2.14.0 -> CC-BY-4.0, later -> CC-BY-SA-4.0). The surfaces
+# that describe the files being shipped (HF card, MISP README, pyproject) carry CC-BY-SA-4.0.
+
+LAST_CC_BY = (2, 14, 0)
+
+
+def _vtuple(v: str) -> tuple[int, ...]:
+    return tuple(int(x) for x in re.match(r"\d+\.\d+\.\d+", v.strip().strip('"')).group(0).split("."))
+
+
+def _release_licence(version: str) -> str:
+    return "CC-BY-4.0" if _vtuple(version) <= LAST_CC_BY else DATA_LICENCE
+
+
+def _meta_errors(cff_version: str, cff_licence: str, zen_version: str, zen_licence: str) -> list[str]:
+    errs = []
+    for name, ver, lic in (("CITATION.cff", cff_version, cff_licence), (".zenodo.json", zen_version, zen_licence)):
+        want = _release_licence(ver)
+        if _norm(lic) != _norm(want):
+            errs.append(f"{name}: version {ver} must carry {want}, has {lic}")
+    return errs
 
 
 def _norm(s: str) -> str:
     return s.strip().upper()
 
 
-def _surfaces(misp_dir: Path) -> dict[str, str]:
+def _release_meta() -> tuple[str, str, str, str]:
+    cff = (ROOT / "CITATION.cff").read_text(encoding="utf-8")
+    cv = re.search(r"^version:\s*(\S+)\s*$", cff, flags=re.M).group(1).strip('"')
+    cl = re.search(r"^license:\s*(\S+)\s*$", cff, flags=re.M).group(1)
+    z = json.loads((ROOT / ".zenodo.json").read_text(encoding="utf-8"))
+    return cv, cl, z["version"], z["license"]
+
+
+def _shipped_surfaces(misp_dir: Path) -> dict[str, str]:
     card_lic = re.search(r"\A---\n(?:.*\n)*?license:\s*(\S+)\n", hf.CARD).group(1)
     misp.OUT = misp_dir
     misp._write_readme(0)
     misp_lic = re.search(r"The dataset is (CC-BY[A-Z-]*-\d\.\d)",
                          (misp_dir / "README.md").read_text(encoding="utf-8")).group(1)
-    cff = re.search(r"^license:\s*(\S+)\s*$", (ROOT / "CITATION.cff").read_text(encoding="utf-8"), flags=re.M).group(1)
-    zen = json.loads((ROOT / ".zenodo.json").read_text(encoding="utf-8"))["license"]
     py = sorted(_spdx_ids(_pyproject_expr()) - {CODE_LICENCE})
     assert len(py) == 1, py
-    return {"hf-card": card_lic, "misp-readme": misp_lic, "pyproject": py[0],
-            "CITATION.cff": cff, ".zenodo.json": zen}
+    return {"hf-card": card_lic, "misp-readme": misp_lic, "pyproject": py[0]}
 
 
 def _drift(surfaces: dict[str, str]) -> list[str]:
     return [f"{k}={v}" for k, v in surfaces.items() if _norm(v) != _norm(DATA_LICENCE)]
 
 
-def test_every_surface_states_the_same_dataset_licence(tmp_path, monkeypatch):
+def test_shipped_surfaces_state_the_same_dataset_licence(tmp_path, monkeypatch):
     monkeypatch.setattr(misp, "OUT", tmp_path)
-    s = _surfaces(tmp_path)
-    assert set(s) == {"hf-card", "misp-readme", "pyproject", "CITATION.cff", ".zenodo.json"}
+    s = _shipped_surfaces(tmp_path)
+    assert set(s) == {"hf-card", "misp-readme", "pyproject"}
     assert _drift(s) == [], s
 
 
-def test_surface_check_fires_when_any_single_surface_drifts(tmp_path, monkeypatch):
+def test_release_metadata_carries_the_licence_of_the_version_it_names():
+    assert _meta_errors(*_release_meta()) == [], _release_meta()
+    cv, _, zv, _ = _release_meta()
+    assert cv == zv, "CITATION.cff and .zenodo.json name different versions"
+
+
+def test_release_metadata_rule_fires_both_ways_and_on_each_file():
+    assert _meta_errors("2.14.0", "CC-BY-4.0", "2.14.0", "CC-BY-4.0") == []
+    assert _meta_errors("2.15.0", "CC-BY-SA-4.0", "2.15.0", "CC-BY-SA-4.0") == []
+    # the old licence on a later version, and the new licence on a published one
+    assert len(_meta_errors("2.15.0", "CC-BY-4.0", "2.15.0", "CC-BY-4.0")) == 2
+    assert len(_meta_errors("2.14.0", "CC-BY-SA-4.0", "2.14.0", "CC-BY-SA-4.0")) == 2
+    # one file only
+    assert [e.split(":")[0] for e in _meta_errors("2.14.0", "CC-BY-SA-4.0", "2.14.0", "CC-BY-4.0")] == ["CITATION.cff"]
+    assert [e.split(":")[0] for e in _meta_errors("2.14.0", "CC-BY-4.0", "2.14.0", "CC-BY-SA-4.0")] == [".zenodo.json"]
+
+
+def test_shipped_surface_check_fires_when_any_single_surface_drifts(tmp_path, monkeypatch):
     monkeypatch.setattr(misp, "OUT", tmp_path)
-    s = _surfaces(tmp_path)
+    s = _shipped_surfaces(tmp_path)
     for k in s:
         bad = dict(s, **{k: "CC-BY-4.0"})
         assert _drift(bad) == [f"{k}=CC-BY-4.0"], k
@@ -156,20 +226,69 @@ def test_hf_card_and_notice_data_say_the_same_about_aiaaic_rows(tmp_path):
     assert _aiaaic_errors(card, " ".join(notice.split()).replace("does not remove the attribution obligation", "removes the attribution obligation"))
 
 
-def test_citation_cff_types_are_in_the_cff_1_2_0_enum():
-    """Skipped where cffconvert (which ships the 1.2.0 schema, and pins jsonschema<4) is not installed."""
-    import importlib.util
-    spec = importlib.util.find_spec("cffconvert")
-    if spec is None or not spec.submodule_search_locations:
-        pytest.skip("cffconvert not installed")
-    schema = json.loads((Path(next(iter(spec.submodule_search_locations))) / "schemas" / "1.2.0" / "schema.json")
-                        .read_text(encoding="utf-8"))
-    ref = schema["properties"]["preferred-citation"]["$ref"].rsplit("/", 1)[1]
-    enum = schema["definitions"][ref]["properties"]["type"]["enum"]
-    cff = (ROOT / "CITATION.cff").read_text(encoding="utf-8")
-    m = re.search(r"^preferred-citation:\n  type: (\S+)", cff, flags=re.M)
-    assert m and m.group(1) in enum, (m and m.group(1))
-    assert "dataset" not in enum   # the value that was wrong before D191 part B
+# Vendored CFF 1.2.0 schema: tests/fixtures/cff/schema-1.2.0.json, fetched once from
+# https://raw.githubusercontent.com/citation-file-format/citation-file-format/1.2.0/schema.json
+# sha256 0b8d22140da702d766df318dcff3a91af2f39521298dcf36d76315fd99cc169b (CC BY 4.0, see .reuse/dep5).
+CFF_SCHEMA = ROOT / "tests" / "fixtures" / "cff" / "schema-1.2.0.json"
+CFF_SCHEMA_SHA256 = "0b8d22140da702d766df318dcff3a91af2f39521298dcf36d76315fd99cc169b"
+
+
+def _cff_errors(text: str) -> list[str]:
+    import jsonschema
+    import yaml
+    schema = json.loads(CFF_SCHEMA.read_text(encoding="utf-8"))
+    doc = yaml.safe_load(text)
+    v = jsonschema.Draft7Validator(schema)
+    return sorted(f"{'/'.join(map(str, e.absolute_path))}: {e.message[:80]}" for e in v.iter_errors(doc))
+
+
+def test_vendored_cff_schema_is_the_pinned_one():
+    assert hashlib.sha256(CFF_SCHEMA.read_bytes()).hexdigest() == CFF_SCHEMA_SHA256
+
+
+def test_citation_cff_validates_against_cff_1_2_0():
+    """No skip, no new dependency: jsonschema and PyYAML are already in requirements.txt."""
+    assert _cff_errors((ROOT / "CITATION.cff").read_text(encoding="utf-8")) == []
+
+
+def test_cff_validation_fires_on_the_dataset_type():
+    text = (ROOT / "CITATION.cff").read_text(encoding="utf-8")
+    bad = re.sub(r"^(preferred-citation:\n  type: )\S+", r"\1dataset", text, flags=re.M)
+    assert bad != text
+    errs = _cff_errors(bad)
+    assert errs and any(e.startswith("preferred-citation/type") for e in errs), errs
+
+
+# --- the wheel carries every licence file NOTICE-DATA points at -----------------------
+
+
+def _referenced_licence_files() -> set[str]:
+    return set(cwl.REF_RE.findall((ROOT / "NOTICE-DATA").read_text(encoding="utf-8")))
+
+
+def test_pyproject_license_files_cover_every_licence_file_notice_data_names():
+    tomllib = pytest.importorskip("tomllib")
+    lf = set(tomllib.loads((ROOT / "pyproject.toml").read_text(encoding="utf-8"))["project"]["license-files"])
+    refs = _referenced_licence_files()
+    assert "LICENSES/CC-BY-4.0.txt" in refs      # the GHSA rows' legal code
+    assert refs <= lf, sorted(refs - lf)
+    assert set(cwl.ALWAYS) <= lf
+
+
+def _fake_wheel(path: Path, files: set[str]) -> Path:
+    with zipfile.ZipFile(path, "w") as z:
+        for rel in files:
+            body = (ROOT / rel).read_bytes() if (ROOT / rel).is_file() else b"x"
+            z.writestr(f"genai_incidents-0.dist-info/licenses/{rel}", body)
+    return path
+
+
+def test_wheel_licence_checker_passes_when_everything_ships_and_fires_when_one_file_is_missing(tmp_path):
+    full = set(cwl.ALWAYS) | _referenced_licence_files()
+    assert cwl.check_wheel(_fake_wheel(tmp_path / "ok.whl", full)) == []
+    errs = cwl.check_wheel(_fake_wheel(tmp_path / "bad.whl", full - {"LICENSES/CC-BY-4.0.txt"}))
+    assert errs == ["bad.whl: LICENSES/CC-BY-4.0.txt is missing from dist-info/licenses"]
+    assert cwl.main([str(tmp_path / "bad.whl")]) == 1 and cwl.main([str(tmp_path / "ok.whl")]) == 0
 
 
 # --- README's note on GitHub's licence badge (D193) -------------------------------------
