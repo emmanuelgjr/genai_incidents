@@ -746,6 +746,8 @@ The gate then re-runs only the Verification blocks plus string checks.
 - **Main CI on the relicense merge bd1b5d9b (7a):** Validate, Windows, a11y, CodeQL and Dependency Graph success; Pages deploy still in progress at the time of writing.
 - **DISPATCHED D191-F** (the 4 warden wording fixes: pyproject comment, CITATION description, SOURCE_LICENSES:24-28, style.css:949) to `d191-code`. New worktree C:/repos/gi-wt-d191f; branch ws6/d191-f-wording-2026-12-15 @021ecc3a. No file overlap with D189-F1.
 
+- **D191-F REPORTED** (`d191-code`, **36467113**; 5 files +8/-7; pushed, ls-remote equal). The 4 warden fixes plus .zenodo.json `description` carrying the same stale sentence: the specialist added it in a separate commit, and the **foreman accepts it as in scope** (one answer on every surface; FD-6 fields untouched). No URL cited for CC's compatibility guidance (could not be confirmed). Tests 56 passed; live-docs and drift clean. **PR #146** opened; **GATE DISPATCHED** `gate-d191f`.
+
 - **W6/R32 (#135):** pushed 84e45abb with its report in the PR body ("Gate pending"). The board never recorded the report; the next step is red-reviewer. It conflicts in `data/` with the coming refresh PR and #136, so the merge order goes to the user.
 
 ## 🧭 2026-12-01: USER GOAL (part 4): "hard audit the whole repository, apply carlini loop. check opportunity for improvements and build the next phase T2 etc."
