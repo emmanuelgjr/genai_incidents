@@ -710,6 +710,23 @@ The gate then re-runs only the Verification blocks plus string checks.
 - **D189-F1 PR #145 opened by the foreman** (merges clean); ed6ea3f8 adds the D195 dated notes, with CI pending. The gate waits for the specialist's report and freeze.
 - **Plan for #136 (RCF-F2):** after D189-F1 and D191 merge, re-run atlas-refresh.yml (it recreates its branch from current main and now carries the W3b dispatched-ci statuses). Then a specialist adds the ATLAS 2026.11 REVISIONS entry and the benchmark re-baseline on that branch.
 
+- **✅ D191 RELICENSE DONE (2026-12-15), merge bd1b5d9b** (PR #143). gate-d191: BOUNCE #1 (7 defects) on 929162ca, then **PASS on 19d5764c, 0 defects**. Verdict (agreement 5): "D191 gate 2 (PR #143, head 19d5764c), 0 defects. All 7 bounce-1 defects are fixed where they were made. CI is green on the head."
+  - **Gate evidence [R]:**
+    - Validate 49624799672, both legs "2206 passed, 2 skipped, 1 xfailed", no unlisted skip.
+    - The vendored CFF schema is byte-identical to upstream 1.2.0 and to cffconvert's copy; the upstream licence is CC BY 4.0 (dep5 matches).
+    - One licence answer on every surface, anchored at the commit adding the files.
+    - **The wheel check is proven both ways on real wheels:** ok at 19d5764c, rc 1 on the 929162ca wheel, and it ran in both CI legs.
+    - FD-6 fires on M18–M20; FD-5 official CC legalcode (sha256 28a9529c…) fires on M16; dep5 pins fire on M4/M5; M17/M21/M22/M23 fire.
+    - Every quotation is a verbatim substring of the licence texts.
+    - Data blob unchanged; dated records untouched; 0 CR/control.
+  - **Live from this merge:** copies carrying the new LICENSE (Apache-2.0) / LICENSE-DATA (CC BY-SA 4.0 official legal code) are under the new terms. CITATION/zenodo switch with the version at the next cut (FD-6, a VERSIONING step).
+  - **Follow-ups D191-F:**
+    (a) pyproject.toml:11 comment still says "From the release after v2.14.0";
+    (b) SOURCE_LICENSES:27 compatibility-guidance wording;
+    (c) reuse lint shows MIT unused (kept deliberately);
+    (d) **user decision pending:** a NOTICE file naming the code rights-holder (Apache §4(d) duties);
+    (e) docs/ JS/CSS under the CC BY-SA stanza; src/genai_incidents/data/* has no dep5 stanza; the style.css:949 comment (pre-existing).
+
 - **W6/R32 (#135):** pushed 84e45abb with its report in the PR body ("Gate pending"). The board never recorded the report; the next step is red-reviewer. It conflicts in `data/` with the coming refresh PR and #136, so the merge order goes to the user.
 
 ## 🧭 2026-12-01: USER GOAL (part 4): "hard audit the whole repository, apply carlini loop. check opportunity for improvements and build the next phase T2 etc."
