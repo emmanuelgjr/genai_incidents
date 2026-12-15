@@ -748,6 +748,8 @@ The gate then re-runs only the Verification blocks plus string checks.
 
 - **D191-F REPORTED** (`d191-code`, **36467113**; 5 files +8/-7; pushed, ls-remote equal). The 4 warden fixes plus .zenodo.json `description` carrying the same stale sentence: the specialist added it in a separate commit, and the **foreman accepts it as in scope** (one answer on every surface; FD-6 fields untouched). No URL cited for CC's compatibility guidance (could not be confirmed). Tests 56 passed; live-docs and drift clean. **PR #146** opened; **GATE DISPATCHED** `gate-d191f`.
 
+- **⛔ D191-F BOUNCE #1 (gate-d191f on 36467113), 1 defect:** the pyproject.toml:11-13 comment says releases "up to and including v2.14.0" were "MIT AND CC-BY-4.0". **Foreman string check [R]:** tags v2.0.0–v2.13.0 have `license = "MIT"`; only v2.14.0 has "MIT AND CC-BY-4.0" (D172). The old comment carried the same error. All else passed (CITATION/zenodo/SOURCE_LICENSES/style.css true; FD-6 intact; CI green on 36467113). Redispatched to `d191-code` with the corrected wording. **Gate advisory:** check_live_docs/check_stats_drift cannot see this class of error (both passed on the stale base); the grep is the real check.
+
 - **W6/R32 (#135):** pushed 84e45abb with its report in the PR body ("Gate pending"). The board never recorded the report; the next step is red-reviewer. It conflicts in `data/` with the coming refresh PR and #136, so the merge order goes to the user.
 
 ## 🧭 2026-12-01: USER GOAL (part 4): "hard audit the whole repository, apply carlini loop. check opportunity for improvements and build the next phase T2 etc."
