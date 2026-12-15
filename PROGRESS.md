@@ -657,6 +657,12 @@ The gate then re-runs only the Verification blocks plus string checks.
   - **Live-only checks still owed:** the first real refresh PR's dispatched-ci statuses; a scheduled nightly Windows run; the alert on a red Windows run from main.
   - **RU-15 now also decides** whether Windows becomes a PASS-gate / required check.
 
+- **Main CI (7a) on the W3b merge e401ef25:** Validate, Deploy GitHub Pages, a11y, CodeQL and **Windows tests** (the first push-to-main Windows run) all success. The foreman's background watcher was stopped by the harness for low memory; checked once directly instead.
+- **Foreman CI read (agreement 3), 2026-12-15, finding two unreported RED branch runs:**
+  - **D191 @929162ca:** Validate 49393012942 FAILED in the R14 skip gate: UNLISTED SKIP test_licence_consistency.py::test_citation_cff_types_are_in_the_cff_1_2_0_enum ("cffconvert not installed"). Suite 2155 passed per leg. A check that skips in CI checks nothing (6a). Folded into gate-d191, which was asked for its content verdict now; the specialist is held until then (7b).
+  - **D189-F1 @51c708cf:** Validate 49397162817 FAILED: test_d121_loud_abort, 4 raises in the new `_load_aiid_mit_pin` without the D121 sentence. The specialist went idle about 3 h ago without reporting; **re-prompted once** with the defect (agreement 3: replace on the next miss).
+  - Commits: f57ad5e6 "corpus reads a frozen AIID MIT-domain pin, not the live upstream tags"; 51c708cf options audit, measured deltas, judged sample.
+
 - **W6/R32 (#135):** pushed 84e45abb with its report in the PR body ("Gate pending"). The board never recorded the report; the next step is red-reviewer. It conflicts in `data/` with the coming refresh PR and #136, so the merge order goes to the user.
 
 ## 🧭 2026-12-01: USER GOAL (part 4): "hard audit the whole repository, apply carlini loop. check opportunity for improvements and build the next phase T2 etc."
