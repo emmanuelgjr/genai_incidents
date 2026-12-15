@@ -689,6 +689,17 @@ The gate then re-runs only the Verification blocks plus string checks.
     - pinned dep5 code/data stanzas (M4/M5 must fail);
     - the reuse-lint unused-licences fix.
 
+- **D189-F1 on 64c98f93: CI green** (Validate 49607468228; the D121 fix 837f31a3; 64c98f93 prose). Foreman read the delta doc [testimony until gated]:
+  - Only `mit-risk-domain:1-discrimination-and-toxicity` hits a corpus keyword (ai-harm `discriminat`); none hits security. 203 rows depend on it.
+  - **Option (a), drop the MIT text:** 203 ai-harm → security, about 81% wrong under R1 and 86% under R2 (31 prior-adjudicated + seeded n=24).
+  - **(d) frozen pin implemented:** ingest/pins/aiid_mit_domain.json, 1,757 AIID records frozen at ae16b9b8. **Data delta empty.** Full-build replay of #141: 57 flips on the old code → 0 on the new. The pin builder `--check` re-derives it byte-for-byte; it fails closed.
+  - **Cost:** post-pin AIID rows get no MIT hint (2 of #141's 25).
+  - The specialist corrected the foreman's brief: #141's flips were 40 security → ai-harm / 17 the other way (not 36/21); only one slug matches; RU-05 vs D153 conflict.
+- **⚖ USER RULING D195 (2026-12-15):**
+  (1) **keep option (d), the frozen pin** ("(d) Frozen pin (Recommended)"), retired when the user rules the AIID corpus rule after the D154 study;
+  (2) **D153 stands: corpus definition = R1.** RU-05 is answered (the register gets a dated note); R40's ruling dependency is met.
+  - The specialist adds the REGISTER dated note, then reports and freezes for the gate.
+
 - **W6/R32 (#135):** pushed 84e45abb with its report in the PR body ("Gate pending"). The board never recorded the report; the next step is red-reviewer. It conflicts in `data/` with the coming refresh PR and #136, so the merge order goes to the user.
 
 ## 🧭 2026-12-01: USER GOAL (part 4): "hard audit the whole repository, apply carlini loop. check opportunity for improvements and build the next phase T2 etc."
