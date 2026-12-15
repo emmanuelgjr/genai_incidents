@@ -13,6 +13,7 @@
 - **Implemented: option (d), a frozen pin.** The classifier drops the live `mit-risk-domain:*` tags and reads a committed copy, frozen at `ae16b9b8` (`ingest/pins/aiid_mit_domain.json`, 1,757 AIID records). **The data delta is empty** across all 16,065 rows. Replaying #141's tag swap through a full build moves corpus on exactly #141's 57 rows on the old code and on **0** rows on the new code.
 - **The cost of (d), stated up front.** AIID records first ingested after the pin get no MIT text. On #141's 25 new rows, 2 depended on it, and both read as ai-harm. At that rate, future new rows of this kind will default to `security`.
 - **For the user to rule:** keep (d), or take (a)'s 203-row delta (§4, §6), or (e) first-seen pinning (§4). Under D154, (a) cannot merge until the second-annotator study.
+- *Update 2026-12-15 (D195): the user ruled **keep (d), the frozen pin**, to be retired when the AIID corpus rule is ruled after the D154 study.*
 
 ## 1. Premises in the brief and on the board, checked
 
@@ -28,6 +29,8 @@
 | classifier at `merge_and_dedupe.py` ~810; tags written at `ingest_aiid_snapshot.py:316-322` | **Confirmed** | n/a |
 
 Because of the RU-05/D153 conflict, every judgment below is given under R1 and R2 separately, as the brief asks.
+
+*Update 2026-12-15 (D195): the conflict is resolved. D153 stands (corpus definition = R1), confirmed by the user under D195, so RU-05 is answered, and REGISTER.md carries a dated note. The R2 columns below remain as recorded; R1 is the reading of record.*
 
 ## 2. Mechanism
 
@@ -87,6 +90,7 @@ So the MIT tag can only push a row toward ai-harm, and only when nothing in the 
 
 - **D154** forbids a mass AIID corpus relabel until a two-annotator study is gated and the user rules on the option. (a) and (b) are AIID corpus relabels of 203 and 204 rows, so they are held. (d) and (c) move nothing.
 - **RU-05 / D153.** (d) adopts neither reading. It changes no keyword, no default and no precedence, and it decides every row exactly as before. (a) also adopts neither reading, since it removes an input and nothing else, but §6 shows that what it removes is mostly correct signal under both.
+- *Update 2026-12-15 (D195): D153 (R1) stands and RU-05 is answered. (d) remains compatible: it adopts no reading. D154 still holds any AIID corpus relabel, including (a) and (b).*
 
 ## 6. Judged rows (both readings, single annotator, title + entity list)
 
@@ -186,6 +190,7 @@ Each build takes about 40 s; the probe build takes a few minutes. `f57ad5e6` is 
 ## 11. Follow-ups and interface notes
 
 - **For the user (needs a ruling):** keep (d), or choose (a)/(b) (203/204 rows; held by D154), or (e) (an ingest change). Also the RU-05 / D153 register conflict (§1).
+- *Update 2026-12-15 (D195): ruled. Keep (d); D153 (R1) stands; RU-05 is answered.*
 - **WS2-T3 / schema-architect (no change requested):** `label_method.corpus` reads `rule` for a decision made by pinned text that can differ from the row's live `tags`. A distinct method value (for example `mapping-table`, or a new `pinned`) would need a schema enum change. I do not propose one before the D154 ruling retires the pin.
 - **D154 study:** the 203 MIT-dependent rows and the 73 tag-only security rows are natural strata for the two-annotator packet.
 - **Out of scope, noted:** the `rce` substring artefact is still reached through tags (`perception`, `law-enforcement`) on some of the 73 method-only rows; it is O2, held under D154.

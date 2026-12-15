@@ -163,6 +163,8 @@ Labels first (Track C; each fix is a transformative data operation that needs a 
 | RU-19 | **The refresh PR check route** (only if chosen) | (a) Commit statuses posted by the dispatch job (no security trade). (b) A PAT or GitHub App so `pull_request` fires natively, deliberately giving up GITHUB_TOKEN's no-recursion guard. | R24 | 04 CI-14 |
 | RU-20 | **Decisions carried from the 2026-10-13 register**, status not re-verified | a7 source waves 3/4; a8 duplicate-rejected CVEs (re-point or retract); a9 N11 (410 suppressed wave-12 rows); a10 E5/WS1-T4 (scope rename or `ai_system_type` tagging); a11 WS6-T4 TAXII (real server or relabel); a12 MAL-2026-3607 as a bare id; e4 the annotator (blocks WS2-T2, which C4's agreement study leans on). | R84 / Track C | OLD (a), (e) |
 
+*Update 2026-12-15 (RU-05): RU-05 was answered by D153 (2026-11-25, corpus definition = R1), confirmed by the user under D195; R40's ruling dependency is met. The RU-05 row above is kept as written; the D154 hold on AIID corpus relabels still applies (see docs/audits/D189-F1-corpus-tag-decouple-2026-12-14.md).*
+
 **Foreman decisions (no user ruling needed):**
 - **FD-1:** whether the D71 content check runs on any changed gated input or is documented as flag-only (R27).
 - **FD-2:** whether the build documents "requires a git checkout" or gains a `--baseline` input, and whether WS4-T1's board status is corrected (R63).
