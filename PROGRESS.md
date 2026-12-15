@@ -554,6 +554,190 @@ The gate then re-runs only the Verification blocks plus string checks.
   - **docs-warden** `warden-r32`: the step-7 sweep for ATLAS technique counts (R65), 16,024, and corpus splits on live surfaces.
   - Main CI on 95e54472/ca78088b is being watched (7a).
 
+- **✅ RU-10 package DONE (2026-12-14), merge fc58d2ff** (PR #142).
+  - **Gate record:** gate-ru10 BOUNCE #1 (7 defects) → BOUNCE #2 (rulings section misstated D190/D191; a foreman relay defect) → escalated → D192 (verbatim + string check).
+  - **Foreman string check [R] on 1c549745:** the rulings blockquote equals the board extract from main 6875b6dc (22 lines, normalised line-by-line); every block is present in origin/main PROGRESS.md; 0 CR / 0 control; the advisories are present.
+  - **CI (7e):** Validate 49387342334 success on 1c549745 (all PR checks pass). Step-6 strays: none.
+- **D191 part B fixes REPORTED** (`d191-code`, 17a3704e):
+  - (A) CITATION preferred-citation.type `dataset` → `data`; cffconvert valid; a new test that skips without cffconvert.
+  - (D) the HF card now reads AIAAIC rows as same-licence with the attribution obligation; a new test ties it to NOTICE-DATA.
+  - **(B) diagnosed on a scratch branch, since deleted:** GitHub reports NOASSERTION whenever a root *licen[sc]e* file holds CC BY-SA text (LICENSE-DATA). Renaming it gives Apache-2.0; the canonical-layout LICENSE alone does not.
+- **⚖ USER RULING D193 (2026-12-14): KEEP the LICENSE-DATA filename ("Keep LICENSE-DATA (Recommended)")** and accept that GitHub's API shows "Other". The README gets a dated sentence explaining the detector result and pointing at the pyproject SPDX expression. The gate on #143 follows.
+
+- **docs-warden `warden-r32` (step 7), on ca78088b: 0 high / 1 medium / 2 low.** No live surface states T0115.001/TA0003 counts. 16,024 is consistent (README:48, DATASHEET:20, index.html 37/45/116, INCIDENTS.md); check_stats_drift clean; landmark 2,114 matches the data; corpus is now security 15,501 / ai-harm 564, and no live surface states the split.
+  - **F1 (medium) → W7 / R65 (governance-scribe):** TAXONOMIES.md:114-129 "Key LLM-era techniques used heavily" lists T0070 20 / T0054 75 / T0018 102 / T0066 152 / T0020 201 and omits T0050 6,872, T0048.003 2,762, T0012 2,416, T0085.002 1,091. Pre-existing; not caused by R32.
+  - **F2 (low) → a docs follow-up note (FU-DOCS-2, governance-scribe):** CHANGELOG [Unreleased] has no entry for refresh #141 (3698b289: 15,999 → 16,024, +25 AIID rows, 57 corpus flips under D189).
+  - **F3 (process):** main CI was still queued on 95e54472/ca78088b/ae16b9b8 at sweep time; the foreman's watcher holds 7a.
+  - **Premise note:** check_stats_drift needs PYTHONPATH=scripts when run bare (ModuleNotFoundError: release_label); the warden flags this as a usability defect.
+
+- **D191 complete for review:** afeb4a8e (the D193 README note plus a pyproject-tied test that fires on a planted CC-BY-4.0 expression).
+  - **Foreman integration 929162ca:** origin/main merged in, after merge-tree showed a CHANGELOG conflict post R32/RU-10. Resolved as a union (licence-change entry + R32 entry; precedent C1/W4/W1); blob 0 CR; pushed, ls-remote equal.
+  - **GATE DISPATCHED:** red-reviewer `gate-d191` on 929162ca (gate 1). Covers: legal-text integrity vs the canonical upstreams; every live surface, including the built HF card and MISP README; a per-attribution diff of third-party obligations; no legal overreach; dated records untouched; test fire-proofs; data delta zero; the integration merge; CI on 929162ca.
+
+- **W3b REPORTED** (`w3b-ci`, **880386d5**, pushed, ls-remote equal; 17 files; 0 data). **PR #144** opened by the foreman (merges clean).
+  - Validate dispatched on 880386d5: run 49397672357 success. Windows green on 6253ffbe (run 49390572586).
+  - **R24:** a reusable dispatch-pr-ci.yml posts commit statuses (RU-19 (a), no PAT). Live probe fire-proof: run 49384308835 failure on planted 010aa385, green on 6253ffbe. 8 mutations plus real-file plants. cve-enrich runs make build + drift with every step capped (job 120 → 150; the sweep cap is an estimate). atlas-refresh got the drift check (its lint is non-fatal by design, so no full make build).
+  - **R21:** an AST ban over scripts/src/ingest/root with a 3-entry count-capped allowlist; scrape_aiid.py:104 fixed.
+  - **R29:** a Windows pytest job (details pending a resend).
+  - **Brief premises that failed (foreman 7c):** "R21 currently clean" was false (4 hits); the M02b hook text is recorded nowhere; the dead pull_request a11y runs are GitHub behaviour for token-opened PRs.
+  - 4 existing tests were adjusted, plus a corpus-flips test fix (found by the full suite).
+  - **GATE DISPATCHED:** red-reviewer `gate-w3b` on 880386d5 (security of the new workflow, status attachment, R21 coverage, R29 measured by the gate, a weakened-test check, CI 7e).
+
+- **Main CI (7a), 2026-12-14:** green on the R32 merge 95e54472 (Validate, Deploy GitHub Pages, a11y, CodeQL all success) and on ca78088b; green on the RU-10 merge fc58d2ff (Validate, Pages, a11y) and on every later board commit through 44616fba.
+- **W3b resend received:**
+  - R29 windows.yml runs on PR, push to main, nightly 17 3 * * * and dispatch; 22.3 min (run 49377843252), in parallel with Linux.
+  - Windows allowlist context: the udp sendmsg entry is Windows-only; fire: run 49384292513 UNLISTED SKIP when it is removed.
+  - R21 CI fire: 49384292328 red, 49390572588 green.
+  - **Declared extra scope:** "Windows tests" watched by main-red-alert/ci_status (ba3b3133). Forwarded to gate-w3b for an in-scope judgement.
+
+- **⛔ W3b BOUNCE #1 (gate-w3b on 880386d5), 4 defects:**
+  1. **A red NIGHTLY Windows run raises no alert**, though ba3b3133 and its prose claim it does. The alert path is push-only (the main-red-alert.yml alert `if:`, main_red.py:63 `_is_main_push`, main_red.py:166 `--event push`). The test that guards it compares name lists only (form a/d).
+  2. **tests/test_dispatch_pr_ci.py:115 cannot fail** (`"statuses" in p` is always true; the fake gh returns the head SHA for every GET). Gate fire-proof: retargeting `git/ref/heads/$BRANCH` → `main` left 135 tests passing. The live probe proves current behaviour, but nothing guards against a regression.
+  3. The allowlist `_comment` says the Windows context is "nightly", but the workflow runs on PR, push and nightly.
+  4. ba3b3133's scope needed a recorded ruling.
+- **FD-4 (foreman decision, 2026-12-14): ba3b3133 is IN scope for R29** (it extends 7(e) to the new platform). Hence defect 1 is sent back as a real FIX (scheduled Windows runs must reach the alert, with a behavioural fire test), not a rewording.
+  - **Redispatched** to the same `w3b-ci` with all 4 defects. The rest of the gate's evidence was requested (its report was truncated).
+
+- **W3b gate revised list (supersedes the first):** defects 1–3 as above, plus:
+  4. **ci_status.py's "Windows tests" in OPTIONAL is a gate-policy change, half undeclared.** An in-progress Windows run is pending (exit 2) at ci_status.py:62-63, so every gate and release step waits 18–28 min. Latest-run-wins lets a later red nightly turn a green SHA red. It partially decides R25, contradicting windows.yml's own "R25's call".
+  5. docs/DATA_DICTIONARY.md:188 is stale (it names only auto-refresh's dispatch).
+  6. No CHANGELOG [Unreleased] entry (low).
+- **FD-4b (foreman, supersedes FD-4):** split ba3b3133. KEEP the main-red-alert half (and fix defect 1); REVERT the ci_status.py half pending the user's RU-15 (Windows as a required check / PASS-gate input). **Foreman error recorded:** FD-4 ruled the whole commit in before reading the gate's full analysis. The corrected instructions were sent to `w3b-ci`.
+
+- **W3b gate-1 evidence (agreement 5, from gate-w3b's resend):**
+  - Scope: 17 files, 0 data; check_field_delta vs the merge-base errors=0; merge-tree vs main clean; scrape_aiid edits do not overlap R32's.
+  - **dispatch-pr-ci.yml security review:** empty workflow perms; the job holds actions+statuses write only; no checkout, no `uses:`, no pull_request_target; template expressions are in env/concurrency only, never in `run:`; SHA from git/ref/heads/$BRANCH, plus a headSha + createdAt filter; actionlint clean.
+  - **Probe statuses via gh api:** 010aa385 validate failure (49384308835), combined failure; 6253ffbe both success; created by github-actions[bot].
+  - **R21:** the allowlist reasons are true (check_slim_projection runs at validate.yml:192 + self_check; readme_assets/tax.py is run by nothing). Fire: CI 49384292328 red / 49390572588 green.
+  - **R29:** Windows 22.3 min (Unit tests 20.4); Linux legs 19.0–30.3; green on the final head (49402674127; 3 allowlisted skips).
+  - None of the 4 changed tests weakens its guard (before/after recorded by the gate).
+  - **CI on 880386d5:** Validate 49402673999 (2182 passed per leg), Windows 49402674127, a11y 49402674123, CodeQL 49402668406, all success.
+  - **The gate's extra fire-proofs:**
+    - P1 (head SHA resolved from main) → 135 pass (defect 2);
+    - P2 (sys.modules builtins exec) → passes (R21 gap);
+    - P4 (continue-on-error on cve-enrich make build) → passes (the parity test does not check fatality).
+- **Foreman acknowledgements of deviations from the register text (recorded, accepted):**
+  (i) R21's register says "explicit (empty) allowlist"; it has 3 measured entries with true reasons;
+  (ii) R24's "make build in all three workflows" holds literally only in cve-enrich. auto-refresh/atlas-refresh run the same steps directly (atlas's lint is non-fatal by design); input_guard/id_contract are enforced inside the merge (merge_and_dedupe.py:3368/:4152).
+- **Follow-ups W3b-F:**
+  (a) R21 gaps: attribute exec/eval/__import__, ImportFrom of import_module/run_path/run_module, marshal/pickle loads, plus the violation line attribution in walk order;
+  (b) the parity test should assert the build step is fatal (P4);
+  (c) validate workflow_call inputs and quote $WORKFLOWS;
+  (d) the refresh PR bodies should name the new status contexts; a dispatched validate skips the PR-only step at validate.yml:199;
+  (e) the D127 substring match could be fooled by a comment;
+  (f) the caller concurrency hold grows to about 100 min;
+  (g) verify on the first real refresh PR after merge.
+  The gate's note on the undeclared half of defect 4 (pending exit 2) is resolved by FD-4b (ci_status half reverted).
+
+- **W3b fixes PARTIAL at 2ed386ad** (`w3b-ci`; Validate 49409301104 success).
+  - **Done, with fire-proofs:**
+    - defect 1: main_red.py EVENTS maps "Windows tests" → {push, schedule}; the alert `if:` admits scheduled Windows runs on main only; behavioural tests; 4 plants each fail;
+    - defect 2: the fake gh resolves per endpoint; an exact /statuses/<SHA> assert; the gate's mutation now fails 9 tests;
+    - defect 3: the allowlist comment.
+  - **NOT applied (agreement 3, foreman read the tree):** FD-4b (ci_status.py:36 still adds Windows), DATA_DICTIONARY:188, the CHANGELOG entry; the fire-proofs record cites the superseded FD-4. The specialist acted on the first message only. **Re-prompted once** with A–D; replace on the next miss.
+
+- **W3b correction APPLIED at 4edb4759** (re-prompt worked; no replacement needed). Foreman-verified [R]: ci_status.py identical to origin/main (FD-4b revert); a new ALERT_ONLY keeps Windows in main_red's MONITORED; DATA_DICTIONARY names atlas-refresh/monthly; the CHANGELOG W3b entry is present; the fire-proofs record has FD-4b ×2; merge-tree clean; Validate 49415219070 success on 4edb4759. **RE-GATE (gate 2)** sent to `gate-w3b`; a second bounce goes to the user.
+
+- **W3b head moved mid-gate:** the specialist pushed **dcd27d0b** after the re-gate was sent on 4edb4759. Foreman-measured: `git diff 4edb4759 dcd27d0b` is 1 file (W3b-fire-proofs, +3/-3, text only).
+  - Specialist FROZEN (7b). The gate was re-pointed at dcd27d0b as the final head.
+  - PR #144 pull_request runs on dcd27d0b are in progress: Validate, **Windows tests**, a11y, CodeQL. These are the 7e evidence.
+
+- **✅ W3b DONE (2026-12-14), merge e401ef25** (PR #144). gate-w3b: BOUNCE #1 (6 defects) on 880386d5, then **PASS on dcd27d0b, 0 defects**. Verdict (agreement 5): "W3b gate 2: PASS on dcd27d0b... All 6 bounce-1 defects are fixed where they were made, and every PR #144 workflow is green on this head."
+  - **Gate's own plants [R]:**
+    - ALERT_ONLY=() → 4 fail;
+    - events_for widened to every workflow → 2 fail;
+    - head_branch term removed from the alert `if:` → 1 fails;
+    - Windows re-added to ci_status → 2 fail;
+    - head read from main → 9 fail;
+    - statuses posted to GITHUB_SHA → 10 fail.
+    - ci_status.py diff vs main is empty.
+  - The CHANGELOG entry was checked against the tree. 20 files, 0 data.
+  - **CI (7e), PR #144 pull_request runs on dcd27d0b:** Validate 49420677039 (2188 passed per leg), **Windows tests 49420676915** (2187 passed, 3 allowlisted skips), a11y 49420676406, CodeQL 49420670015, all success. Step-6 strays: none.
+  - **Advisory:** the fire-proofs record names FD-4b but no longer quotes FD-4 (the board holds FD-4). The gate-1 advisories carry as W3b-F (a)–(g).
+  - **Live-only checks still owed:** the first real refresh PR's dispatched-ci statuses; a scheduled nightly Windows run; the alert on a red Windows run from main.
+  - **RU-15 now also decides** whether Windows becomes a PASS-gate / required check.
+
+- **Main CI (7a) on the W3b merge e401ef25:** Validate, Deploy GitHub Pages, a11y, CodeQL and **Windows tests** (the first push-to-main Windows run) all success. The foreman's background watcher was stopped by the harness for low memory; checked once directly instead.
+- **Foreman CI read (agreement 3), 2026-12-15, finding two unreported RED branch runs:**
+  - **D191 @929162ca:** Validate 49393012942 FAILED in the R14 skip gate: UNLISTED SKIP test_licence_consistency.py::test_citation_cff_types_are_in_the_cff_1_2_0_enum ("cffconvert not installed"). Suite 2155 passed per leg. A check that skips in CI checks nothing (6a). Folded into gate-d191, which was asked for its content verdict now; the specialist is held until then (7b).
+  - **D189-F1 @51c708cf:** Validate 49397162817 FAILED: test_d121_loud_abort, 4 raises in the new `_load_aiid_mit_pin` without the D121 sentence. The specialist went idle about 3 h ago without reporting; **re-prompted once** with the defect (agreement 3: replace on the next miss).
+  - Commits: f57ad5e6 "corpus reads a frozen AIID MIT-domain pin, not the live upstream tags"; 51c708cf options audit, measured deltas, judged sample.
+
+- **⛔ D191 BOUNCE #1 (gate-d191 on 929162ca), 7 defects** (agreement 5):
+  1. CI red: an unlisted skip of the CITATION enum test (cffconvert is never installed in CI; it will not install cleanly).
+  2. Three answers for main's licence before the cut. NOTICE-DATA's "main branch after that decision" is FALSE for fc58d2ff/a4af5f78/e5b68b54/44616fba, which carry the old files (overreach).
+  3. **Wheel regression:** dist-info has no CC-BY-4.0 text while its NOTICE-DATA:133 points at LICENSES/CC-BY-4.0.txt (missing from pyproject license-files; no wheel-build test).
+  4. CITATION/zenodo/pyproject pair version 2.14.0 with the new licence.
+  5. LICENSE-DATA is the SPDX rendering, not CC's legalcode.txt (§6 relettered, the CC0 sentence and wiki URLs dropped, §5 case), yet dep5:260 says "unmodified".
+  6. False prose: README:144 present tense; CHANGELOG:15 "LICENSE notices" carry the name (they do not); CHANGELOG:17/VERSIONING:509 STIX licence strings (none); TRADEMARK paraphrase of Apache §6 drops the customary-use right.
+  7. The SPDX↔dep5 test cannot see a single-stanza change (M4/M5 pass); the "fires" test exercises only `!=`.
+  - **Passed [R]:** LICENSE token-identical to apache.org; per-attribution word-diff shows every third-party notice kept; dated records untouched; data delta zero (blob 319d127a identical); 15 fire mutations (11 fail correctly); 0 CR/control; integration merge = merge-tree plus marker removal.
+  - **Advisories:** "irrevocable" applied to MIT; the "analyses not forced open" conclusion; SOURCE_LICENSES BY → BY-SA statement; reuse lint now flags unused CC-BY-4.0/MIT; no file names the code rights-holder (a NOTICE file would be a user call); src/genai_incidents/data/* has no dep5 stanza (pre-existing).
+- **FD-5 (foreman):** LICENSE-DATA and LICENSES/CC-BY-SA-4.0.txt become Creative Commons' official legalcode.txt (best practice: the licensor's own text); dep5 wording to match.
+- **FD-6 (foreman):** release metadata (CITATION.cff, .zenodo.json) describes the published release, so it keeps v2.14.0 ↔ CC-BY-4.0 until the cut, then version and licence switch together (a VERSIONING cut step). pyproject describes the shipped files and keeps the new expression. The consistency test encodes the rule.
+- **⚖ USER RULING D194 (2026-12-14): citation name form:** given "Emmanuel", family "Guilherme Junior" ("Guilherme Junior, E."); Zenodo "Guilherme Junior, Emmanuel". The rights-holder line stays "Emmanuel G. Jr." (RU-09). Supersedes the part-A CITATION split.
+- **Redispatched in two passes on the same branch:** prose (defects 2, 4, 5-wording, 6, legal-conclusion advisories, D194) to `d191-text` first; then code (1, 3, 5-files, 7, FD-6 test, wheel-build test) to `d191-code`.
+
+- **D191 prose pass committed: 43966774** (12 files; pushed, ls-remote equal; committed blobs 0 CR).
+  - **Foreman correction (recorded):** the earlier "dep5 CRLF fix" (2735d03b) was an artefact of this worktree's core.autocrlf=true checkout, not a real defect, since git normalises on commit. Check COMMITTED blobs, never working files, on Windows worktrees.
+  - Spot checks: CITATION/zenodo license CC-BY-4.0 (FD-6); CITATION family "Guilherme Junior" / given "Emmanuel" (D194); zenodo "Guilherme Junior, Emmanuel"; no "after that decision" / "apply to releases after" left on live surfaces; both files parse.
+  - **Code pass dispatched** to `d191-code`:
+    - vendored CFF schema + a jsonschema check (no skip);
+    - a test that encodes FD-6 both ways;
+    - CC-BY-4.0.txt in license-files + a wheel-build test;
+    - FD-5 CC legalcode.txt for LICENSE-DATA and LICENSES/CC-BY-SA-4.0.txt;
+    - pinned dep5 code/data stanzas (M4/M5 must fail);
+    - the reuse-lint unused-licences fix.
+
+- **D189-F1 on 64c98f93: CI green** (Validate 49607468228; the D121 fix 837f31a3; 64c98f93 prose). Foreman read the delta doc [testimony until gated]:
+  - Only `mit-risk-domain:1-discrimination-and-toxicity` hits a corpus keyword (ai-harm `discriminat`); none hits security. 203 rows depend on it.
+  - **Option (a), drop the MIT text:** 203 ai-harm → security, about 81% wrong under R1 and 86% under R2 (31 prior-adjudicated + seeded n=24).
+  - **(d) frozen pin implemented:** ingest/pins/aiid_mit_domain.json, 1,757 AIID records frozen at ae16b9b8. **Data delta empty.** Full-build replay of #141: 57 flips on the old code → 0 on the new. The pin builder `--check` re-derives it byte-for-byte; it fails closed.
+  - **Cost:** post-pin AIID rows get no MIT hint (2 of #141's 25).
+  - The specialist corrected the foreman's brief: #141's flips were 40 security → ai-harm / 17 the other way (not 36/21); only one slug matches; RU-05 vs D153 conflict.
+- **⚖ USER RULING D195 (2026-12-15):**
+  (1) **keep option (d), the frozen pin** ("(d) Frozen pin (Recommended)"), retired when the user rules the AIID corpus rule after the D154 study;
+  (2) **D153 stands: corpus definition = R1.** RU-05 is answered (the register gets a dated note); R40's ruling dependency is met.
+  - The specialist adds the REGISTER dated note, then reports and freezes for the gate.
+
+- **D191 code pass REPORTED** (`d191-code`, **19d5764c**; CI green: Validate 49624799672, Windows 49624799678, a11y 49624799693, CodeQL 49624784661; merge-tree clean). Claims (testimony):
+  - vendored CFF 1.2.0 schema (sha256 0b8d2214…, = cffconvert's copy; a dep5 stanza) validated with jsonschema, no skip;
+  - FD-6 rule test, fired both ways;
+  - LICENSES/CC-BY-4.0.txt in license-files + scripts/check_wheel_licences.py + a validate.yml step (the script was fired on a real wheel; the CI step itself was not fired);
+  - FD-5 official CC legalcode.txt (sha256 28a9529c…1cf5) pinned;
+  - local suite 2163p/3s/1x.
+  - The specialist is frozen. **RE-GATE (gate 2)** sent to `gate-d191`.
+- **D189-F1 PR #145 opened by the foreman** (merges clean); ed6ea3f8 adds the D195 dated notes, with CI pending. The gate waits for the specialist's report and freeze.
+- **Plan for #136 (RCF-F2):** after D189-F1 and D191 merge, re-run atlas-refresh.yml (it recreates its branch from current main and now carries the W3b dispatched-ci statuses). Then a specialist adds the ATLAS 2026.11 REVISIONS entry and the benchmark re-baseline on that branch.
+
+- **✅ D191 RELICENSE DONE (2026-12-15), merge bd1b5d9b** (PR #143). gate-d191: BOUNCE #1 (7 defects) on 929162ca, then **PASS on 19d5764c, 0 defects**. Verdict (agreement 5): "D191 gate 2 (PR #143, head 19d5764c), 0 defects. All 7 bounce-1 defects are fixed where they were made. CI is green on the head."
+  - **Gate evidence [R]:**
+    - Validate 49624799672, both legs "2206 passed, 2 skipped, 1 xfailed", no unlisted skip.
+    - The vendored CFF schema is byte-identical to upstream 1.2.0 and to cffconvert's copy; the upstream licence is CC BY 4.0 (dep5 matches).
+    - One licence answer on every surface, anchored at the commit adding the files.
+    - **The wheel check is proven both ways on real wheels:** ok at 19d5764c, rc 1 on the 929162ca wheel, and it ran in both CI legs.
+    - FD-6 fires on M18–M20; FD-5 official CC legalcode (sha256 28a9529c…) fires on M16; dep5 pins fire on M4/M5; M17/M21/M22/M23 fire.
+    - Every quotation is a verbatim substring of the licence texts.
+    - Data blob unchanged; dated records untouched; 0 CR/control.
+  - **Live from this merge:** copies carrying the new LICENSE (Apache-2.0) / LICENSE-DATA (CC BY-SA 4.0 official legal code) are under the new terms. CITATION/zenodo switch with the version at the next cut (FD-6, a VERSIONING step).
+  - **Follow-ups D191-F:**
+    (a) pyproject.toml:11 comment still says "From the release after v2.14.0";
+    (b) SOURCE_LICENSES:27 compatibility-guidance wording;
+    (c) reuse lint shows MIT unused (kept deliberately);
+    (d) **user decision pending:** a NOTICE file naming the code rights-holder (Apache §4(d) duties);
+    (e) docs/ JS/CSS under the CC BY-SA stanza; src/genai_incidents/data/* has no dep5 stanza; the style.css:949 comment (pre-existing).
+
+- **docs-warden `warden-d191` (step 7), post-relicense sweep: 0 high / 3 medium / 3 low.** No live surface contradicts D191/D193/D194/FD-5/FD-6 on a user-facing licence claim. Routed as one bundled follow-up, **D191-F** (WS6 distribution-engineer for code/metadata, WS0 for SOURCE_LICENSES):
+  1. (medium) pyproject.toml:11 comment "From the release after v2.14.0" contradicts line 10 and VERSIONING FD-6.
+  2. (medium) CITATION.cff:47-48 description "a later release changes this" ties the change to a release, not to the files. Reword under FD-6; check test_release_metadata* first.
+  3. (low) SOURCE_LICENSES:27: the compatibility-guidance referent reads as inside LICENSE-DATA.
+  4. (low) the style.css:949 comment names the retired licences.
+  5. (low, informational) LICENSE:61 Apache appendix boilerplate unfilled (standard).
+  6. (low) DATASHEET:198-200 / NOTICE-DATA OWASP rewrite-owed tense: correct today, re-check when the rewrite ships.
+  - (The 3rd medium was truncated in the report; requested.)
+- **Main CI on bd1b5d9b (7a):** a11y + Dependency Graph success; Validate, Windows, Pages and CodeQL in progress at the time of writing.
+- **Open user question:** a NOTICE file naming the code rights-holder (Apache §4(d)).
+
 - **W6/R32 (#135):** pushed 84e45abb with its report in the PR body ("Gate pending"). The board never recorded the report; the next step is red-reviewer. It conflicts in `data/` with the coming refresh PR and #136, so the merge order goes to the user.
 
 ## 🧭 2026-12-01: USER GOAL (part 4): "hard audit the whole repository, apply carlini loop. check opportunity for improvements and build the next phase T2 etc."

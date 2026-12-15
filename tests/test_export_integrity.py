@@ -239,7 +239,7 @@ def test_release_assets_package_is_complete_verifiable_and_reproducible(site, tm
     names = {l.split("  ")[1] for l in lines}
     assert names == {"incidents.stix.json", "incidents.min.json", "taxii2.zip",
                      "misp-feed.zip", "build_manifest.json",
-                     "NOTICE-DATA", "LICENSE-DATA", "Apache-2.0.txt"}  # D172
+                     "NOTICE-DATA", "LICENSE-DATA", "Apache-2.0.txt", "CC-BY-4.0.txt"}  # D172
     assert ei.verify_sums(tmp_path / "r1") == []
     assert ei.validate_manifest(json.loads((tmp_path / "r1" / "build_manifest.json").read_text(encoding="utf-8"))) == []
     pra.package(tmp_path / "r2", assets, **kw)
@@ -266,7 +266,7 @@ def test_huggingface_build_ships_manifest_and_sums(tmp_path):
     assert ei.validate_manifest(m) == [] and m["incident_count"] == n == STATS["incident_count"]
     listed = ei.parse_sums((tmp_path / "SHA256SUMS").read_text(encoding="utf-8"))
     assert set(listed) == {"incidents.jsonl", "incidents.parquet", "README.md", "build_manifest.json",
-                           "NOTICE-DATA", "LICENSE-DATA", "LICENSES/Apache-2.0.txt"}  # D172
+                           "NOTICE-DATA", "LICENSE-DATA", "LICENSES/Apache-2.0.txt", "LICENSES/CC-BY-4.0.txt"}  # D172
 
 
 def test_package_build_manifest_is_none_when_unstamped_and_a_dict_when_stamped(monkeypatch, tmp_path):

@@ -1,17 +1,23 @@
 {
-  "_comment": "R14 CI skip allowlist (scripts/ci_skip_gate.py). In CI every skipped test must be listed here by exact test id, with a reason substring and the context it is expected in; an unlisted skip fails the run. Measured 2026-12-02 on Linux with full history: validate context = 2 skips, refresh context = 6 skips (see each why). 2026-12-14 (RCF): the refresh jobs now install `datasets` with REQUIRE_DATASETS=1 like validate.yml, so the three datasets skip entries were removed; refresh context = 3 skips. Do not add an entry to make a red run green: fix the cause (shallow clone, dirty tree, missing dependency) unless the skip is structural, and say why it is structural.",
+  "_comment": "R14 CI skip allowlist (scripts/ci_skip_gate.py). In CI every skipped test must be listed here by exact test id, with a reason substring and the context it is expected in; an unlisted skip fails the run. Measured 2026-12-02 on Linux with full history: validate context = 2 skips, refresh context = 6 skips (see each why). 2026-12-14 (RCF): the refresh jobs now install `datasets` with REQUIRE_DATASETS=1 like validate.yml, so the three datasets skip entries were removed; refresh context = 3 skips. 2026-12-14 (W3b/R29): context windows added for the windows-latest job (.github/workflows/windows.yml: every PR, push to main, nightly and dispatch); see each entry's contexts. Do not add an entry to make a red run green: fix the cause (shallow clone, dirty tree, missing dependency) unless the skip is structural, and say why it is structural.",
   "skips": [
     {
       "test": "tests/test_input_shrink_guard.py::test_well_formed_short_input_is_refused_then_acked[ingest/cve_ai_curated.json]",
       "reason": "no collection with more than one member at baseline",
-      "contexts": ["validate", "refresh"],
+      "contexts": ["validate", "refresh", "windows"],
       "why": "Structural: ingest/cve_ai_curated.json holds no collection with more than one member at the baseline commit, so there is nothing to shorten. Data-dependent; it stops skipping when that snapshot gains a second member."
     },
     {
       "test": "tests/test_version_single_source.py::test_installed_metadata_and_build_manifest_agree_with_dunder_version",
       "reason": "neither installed nor release-stamped",
-      "contexts": ["validate", "refresh"],
+      "contexts": ["validate", "refresh", "windows"],
       "why": "Structural in CI: the pytest environment neither pip-installs the package nor stamps build_manifest.json. The same equality is checked from a clean venv by the validate step 'Clean-venv wheel install, version single-source check (R05)'."
+    },
+    {
+      "test": "tests/test_network_guard.py::test_udp_sendmsg_to_remote_raises",
+      "reason": "socket.sendmsg is not available on this platform",
+      "contexts": ["windows"],
+      "why": "Structural on Windows: socket.socket has no sendmsg there, so the test cannot exercise the guard's sendmsg wrapper. On Linux (validate, refresh) it must RUN, which is why the entry is windows-only. R29."
     },
     {
       "test": "tests/test_check_corpus_flips.py::test_step_real_checker_on_the_committed_tree_reports_zero_flips",

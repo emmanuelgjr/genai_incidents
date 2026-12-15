@@ -5,7 +5,7 @@ name: Release assets (STIX / TAXII / MISP / manifest / SHA256SUMS)
 # had no build_manifest.json and no checksums at all. On each published release
 # this builds the export set from the tagged commit and attaches:
 #   incidents.stix.json  incidents.min.json  taxii2.zip  misp-feed.zip
-#   NOTICE-DATA  LICENSE-DATA  Apache-2.0.txt   (D172: licence notices, byte-identical
+#   NOTICE-DATA  LICENSE-DATA  Apache-2.0.txt  CC-BY-4.0.txt   (D172: licence notices, byte-identical
 #                                             to the repo root, listed in SHA256SUMS)
 #   build_manifest.json  SHA256SUMS
 # See scripts/package_release_assets.py. It adds assets only: it never edits the

@@ -1,0 +1,70 @@
+name: Windows tests
+
+# Audit R29. Every other job is ubuntu-latest, so a test that behaves differently on
+# Windows was validated on one side only (the D166 red streak was a Linux-only failure of
+# a test that had been vacuous on Windows). This runs the SAME `pytest tests -q -ra` on
+# windows-latest, with the R14 skip allowlist in its own context ("windows"): a skip that
+# is not listed in tests/ci_skip_allowlist.json for that context fails the run.
+#
+# Cost, measured on a branch push (run 49377843252, 2026-12-14): 22.3 min wall (Unit tests
+# 20.4 min), against 19-30 min wall per Linux validate leg (runs 49377966106 and 49390803618). It runs in PARALLEL with the Linux
+# legs, so on a PR it adds runner minutes but no wall-clock time; that is why it runs on every
+# PR and every push to main (same triggers as validate.yml) and not only nightly. The nightly
+# run on main catches a change that arrives without a merge (a new dependency release).
+#
+# It is a separate workflow, not a job of validate.yml: required-gate aggregates one workflow's
+# jobs, and Pages gates on validate's result. A ruleset that wants Windows required (R25, not
+# decided here) lists the check named `windows` next to `required-gate`.
+#
+# Python 3.12 only: the Linux matrix already covers 3.13, and the platform is the variable
+# under test here. `datasets` is installed and REQUIRE_DATASETS=1, as in validate.yml.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    - cron: "17 3 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# R77/CI-07, as validate.yml: cancel superseded runs on PULL REQUEST refs only; every other
+# event gets a group unique to its run, so a push to main is never cancelled or replaced.
+concurrency:
+  group: windows-${{ github.event_name == 'pull_request' && github.ref || github.run_id }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 75
+    steps:
+      # Full history + tags, as validate.yml: the pinned-blob and tag tests skip in a
+      # shallow clone and the skip allowlist fails the run if they do.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install dependencies
+        timeout-minutes: 10
+        run: pip install -r requirements.txt
+
+      - name: Install datasets (D182 HF load test)
+        timeout-minutes: 10
+        run: pip install "datasets>=3.6,<6"
+
+      - name: Unit tests
+        env:
+          REQUIRE_DATASETS: "1"  # missing datasets fails the test instead of skipping it
+          # R14: any skip not listed in tests/ci_skip_allowlist.json for context "windows" fails this step.
+          GENAI_CI_SKIP_ALLOWLIST: tests/ci_skip_allowlist.json
+          GENAI_CI_SKIP_CONTEXT: windows
+        timeout-minutes: 60
+        run: pytest tests -q -ra

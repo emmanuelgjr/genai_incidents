@@ -31,9 +31,13 @@ ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data"
 OUT = ROOT / "dist" / "hf"
 
+# D191: the last release published under CC BY 4.0 / MIT (a fixed historical fact, passed
+# in as a placeholder so the template carries no version literal: check_stats_drift).
+LAST_CC_BY_RELEASE = "v2.14.0"
+
 CARD = """\
 ---
-license: cc-by-4.0
+license: cc-by-sa-4.0
 language:
   - en
 pretty_name: GenAI & Agentic AI Security Incidents
@@ -202,18 +206,17 @@ the datasheet for full scope, collection method, and limitations.
 
 ## Licensing
 
-Data is released under **CC BY 4.0** overall (`license: cc-by-4.0` above; see
-`LICENSE-DATA` and `NOTICE-DATA`, which ship in this repository beside `incidents.jsonl`). A subset of entries that
+Data is released under **CC BY-SA 4.0** overall (`license: cc-by-sa-4.0` above; see
+`LICENSE-DATA` and `NOTICE-DATA`, which ship in this repository beside `incidents.jsonl`). Releases up to and including {last_cc_by_release} were published under CC BY 4.0 and stay under it. A subset of entries that
 cite the **AIAAIC Repository** — those whose description derives from
 AIAAIC's sheet (`description_source == "aiaaic"`) plus a smaller set of hand-curated
 rows whose title and categorical facts derive from AIAAIC directly (current count
 audited in `docs/SOURCE_LICENSES.md` §1.1, not restated here to avoid drift) —
-carries an *additional*, row-level **CC BY-SA 4.0** attribution/share-alike obligation — this
-does not apply project-wide, only to those specific rows. Each such row carries a
+is under the same licence as the dataset (CC BY-SA 4.0) and keeps its attribution obligation to
+AIAAIC. Each such row carries a
 machine-readable `content_license` field (`source`, `license`, `attribution`,
 `obligations`) naming AIAAIC as the attribution target; redistributing or adapting
-one of those rows' content should honor that row's attribution and share-alike
-obligation. A separate, open question about an EU/UK *sui generis* database right
+one of those rows' content should honor that row's attribution obligation to AIAAIC. A separate, open question about an EU/UK *sui generis* database right
 over the AIAAIC extraction is tracked in `NOTICE-DATA` (shipped in this repository) and in the source
 repository's `docs/SOURCE_LICENSES.md` (§1.1) and is **not** resolved by this row-level marker.
 
@@ -242,7 +245,7 @@ Miessler) and asks for the citation "hackingincidents.ai, Unsupervised Learning,
 **AVID**'s MIT copyright and permission notice (`NOTICE-DATA`; `docs/SOURCE_LICENSES.md`
 §6.1) must likewise accompany copies of AVID-derived content.
 
-`NOTICE-DATA`, `LICENSE-DATA` and `LICENSES/Apache-2.0.txt` ship in this repository beside
+`NOTICE-DATA`, `LICENSE-DATA`, `LICENSES/Apache-2.0.txt` and `LICENSES/CC-BY-4.0.txt` ship in this repository beside
 `incidents.jsonl`, byte-identical to the source repository's files and listed in
 `SHA256SUMS`. They carry the MITRE CVE Terms of Use notice, the AVID MIT notice, the
 hackingincidents.ai MIT notice, the Apache-2.0 notices for MITRE ATLAS and garak text,
@@ -257,7 +260,7 @@ earlier releases; they were rewritten in the project's own wording on
 repository (`mappings/owasp_asi_top10.json`, `mappings/owasp_dsgai_2026.json`,
 `mappings/owasp_llm_top10_2026.json`, `mappings/owasp_llm_top10_2025.json`,
 `mappings/owasp_llm_2025_to_2026.json`) are
-`CC-BY-SA-4.0 AND CC-BY-4.0` for the OWASP codes, names or titles and (LLM files) description
+CC BY-SA 4.0 (the same licence as the dataset, with attribution to OWASP) for the OWASP codes, names or titles and (LLM files) description
 text; they are not part of this dataset. The `ingest/` upstream snapshots in the source
 repository keep their own upstream terms and are not shipped here. `NOTICE-DATA`
 (shipped in this repository) is the authoritative account.
@@ -267,10 +270,10 @@ repository keep their own upstream terms and are not shipped here. `NOTICE-DATA`
 - **Code & issues:** <https://github.com/emmanuelgjr/genai_incidents>
 - **Field reference:** [`docs/DATA_DICTIONARY.md`](https://github.com/emmanuelgjr/genai_incidents/blob/main/docs/DATA_DICTIONARY.md)
 - **Provenance, scope & limitations:** [`docs/DATASHEET.md`](https://github.com/emmanuelgjr/genai_incidents/blob/main/docs/DATASHEET.md)
-- **Build provenance:** `build_manifest.json` (commit, build time, counts, taxonomy versions), `SHA256SUMS` (`sha256sum -c`) and the licence notice files `NOTICE-DATA`, `LICENSE-DATA` and `LICENSES/Apache-2.0.txt` ship beside `incidents.jsonl` in this repository
+- **Build provenance:** `build_manifest.json` (commit, build time, counts, taxonomy versions), `SHA256SUMS` (`sha256sum -c`) and the licence notice files `NOTICE-DATA`, `LICENSE-DATA`, `LICENSES/Apache-2.0.txt` and `LICENSES/CC-BY-4.0.txt` ship beside `incidents.jsonl` in this repository
 - **Citation:** [`CITATION.cff`](https://github.com/emmanuelgjr/genai_incidents/blob/main/CITATION.cff) · DOI [10.5281/zenodo.20248675](https://doi.org/10.5281/zenodo.20248675) (Zenodo concept DOI, always resolves to the latest release)
 
-**Licence:** data **CC-BY-4.0**, with exceptions that travel with specific rows or files: AIAAIC-citing rows carry a CC BY-SA 4.0 attribution/share-alike obligation (row-level `content_license`); rows or text derived from the CVE Program (CVE Terms of Use), AVID (MIT), the hackingincidents.ai ledger (MIT) and MITRE ATLAS and garak (Apache-2.0) carry upstream copyright and permission notices, reproduced in `NOTICE-DATA`, which ships in this repository with `LICENSE-DATA` and `LICENSES/Apache-2.0.txt`; the OWASP mapping files (CC BY-SA 4.0, not part of this dataset) are in the source repository. See Licensing above. Code MIT.
+**Licence:** data **CC-BY-SA-4.0**. AIAAIC-derived rows are under the same licence as the dataset and keep their attribution obligation to AIAAIC (row-level `content_license`). Terms that travel with other specific rows or files: rows or text derived from the CVE Program (CVE Terms of Use), AVID (MIT), the hackingincidents.ai ledger (MIT) and MITRE ATLAS and garak (Apache-2.0) carry upstream copyright and permission notices, reproduced in `NOTICE-DATA`, which ships in this repository with `LICENSE-DATA`, `LICENSES/Apache-2.0.txt` and `LICENSES/CC-BY-4.0.txt`; the OWASP mapping files (CC BY-SA 4.0, not part of this dataset) are in the source repository. See Licensing above. Code Apache-2.0.
 """
 
 
@@ -492,7 +495,7 @@ def build(out_dir: Path) -> tuple[int, Path]:
     size_cat = ("n<1K" if n < 1_000 else "1K<n<10K" if n < 10_000
                 else "10K<n<100K" if n < 100_000 else "100K<n<1M")
     card = CARD.format(count=f"{n:,}", disputed=f"{disputed:,}", version=(st.get("version") if stats_path.exists() else None) or raw.get("version", "?"),
-                       size_cat=size_cat, features_yaml=features_yaml(feats, n), repo="emmanuelgjr/genai-incidents",
+                       last_cc_by_release=LAST_CC_BY_RELEASE, size_cat=size_cat, features_yaml=features_yaml(feats, n), repo="emmanuelgjr/genai-incidents",
                        taxonomy_versions=as_text(taxonomy_versions()))
     (out_dir / "README.md").write_text(card, encoding="utf-8", newline="\n")
     # v2.13.0 item 8: provenance + integrity ride with the upload (the whole

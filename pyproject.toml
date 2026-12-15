@@ -7,13 +7,18 @@ name = "genai-incidents"
 version = "2.14.0"
 description = "Curated dataset of GenAI & agentic-AI security incidents mapped to OWASP LLM Top 10, OWASP Top 10 for Agentic Applications, NIST AI RMF, and MITRE ATLAS."
 readme = "README.md"
-license = "MIT AND CC-BY-4.0"
-# Explicit (hatchling would default to LICENSE*/NOTICE* only): the wheel also
-# carries the Apache-2.0 text, because the bundled data embeds ATLAS/garak text
-# licensed under it (D172 R1/R3).
-license-files = ["LICENSE", "LICENSE-DATA", "NOTICE-DATA", "LICENSES/Apache-2.0.txt"]
+license = "Apache-2.0 AND CC-BY-SA-4.0"
+# From the release after v2.14.0 (D191): code Apache-2.0, bundled data
+# CC-BY-SA-4.0. Releases up to v2.14.0 were published as "MIT AND CC-BY-4.0".
+# Apache-2.0 in the expression also covers the ATLAS/garak text the bundled
+# data embeds under it (D172 R1/R3, RU-11). Explicit license-files (hatchling
+# would default to LICENSE*/NOTICE* only): the wheel also carries the
+# Apache-2.0 text from LICENSES/, which is the same text as LICENSE, and the
+# CC-BY-4.0 legal code that NOTICE-DATA points to for the GitHub Advisory rows
+# (scripts/check_wheel_licences.py proves every LICENSES/ file NOTICE-DATA names ships).
+license-files = ["LICENSE", "LICENSE-DATA", "NOTICE-DATA", "LICENSES/Apache-2.0.txt", "LICENSES/CC-BY-4.0.txt"]
 requires-python = ">=3.10"
-authors = [{ name = "Emmanuel G. Junior Rodrigues" }]
+authors = [{ name = "Emmanuel G. Jr." }]
 keywords = [
   "AI security",
   "LLM security",
