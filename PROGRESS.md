@@ -663,6 +663,21 @@ The gate then re-runs only the Verification blocks plus string checks.
   - **D189-F1 @51c708cf:** Validate 49397162817 FAILED: test_d121_loud_abort, 4 raises in the new `_load_aiid_mit_pin` without the D121 sentence. The specialist went idle about 3 h ago without reporting; **re-prompted once** with the defect (agreement 3: replace on the next miss).
   - Commits: f57ad5e6 "corpus reads a frozen AIID MIT-domain pin, not the live upstream tags"; 51c708cf options audit, measured deltas, judged sample.
 
+- **⛔ D191 BOUNCE #1 (gate-d191 on 929162ca), 7 defects** (agreement 5):
+  1. CI red: an unlisted skip of the CITATION enum test (cffconvert is never installed in CI; it will not install cleanly).
+  2. Three answers for main's licence before the cut. NOTICE-DATA's "main branch after that decision" is FALSE for fc58d2ff/a4af5f78/e5b68b54/44616fba, which carry the old files (overreach).
+  3. **Wheel regression:** dist-info has no CC-BY-4.0 text while its NOTICE-DATA:133 points at LICENSES/CC-BY-4.0.txt (missing from pyproject license-files; no wheel-build test).
+  4. CITATION/zenodo/pyproject pair version 2.14.0 with the new licence.
+  5. LICENSE-DATA is the SPDX rendering, not CC's legalcode.txt (§6 relettered, the CC0 sentence and wiki URLs dropped, §5 case), yet dep5:260 says "unmodified".
+  6. False prose: README:144 present tense; CHANGELOG:15 "LICENSE notices" carry the name (they do not); CHANGELOG:17/VERSIONING:509 STIX licence strings (none); TRADEMARK paraphrase of Apache §6 drops the customary-use right.
+  7. The SPDX↔dep5 test cannot see a single-stanza change (M4/M5 pass); the "fires" test exercises only `!=`.
+  - **Passed [R]:** LICENSE token-identical to apache.org; per-attribution word-diff shows every third-party notice kept; dated records untouched; data delta zero (blob 319d127a identical); 15 fire mutations (11 fail correctly); 0 CR/control; integration merge = merge-tree plus marker removal.
+  - **Advisories:** "irrevocable" applied to MIT; the "analyses not forced open" conclusion; SOURCE_LICENSES BY → BY-SA statement; reuse lint now flags unused CC-BY-4.0/MIT; no file names the code rights-holder (a NOTICE file would be a user call); src/genai_incidents/data/* has no dep5 stanza (pre-existing).
+- **FD-5 (foreman):** LICENSE-DATA and LICENSES/CC-BY-SA-4.0.txt become Creative Commons' official legalcode.txt (best practice: the licensor's own text); dep5 wording to match.
+- **FD-6 (foreman):** release metadata (CITATION.cff, .zenodo.json) describes the published release, so it keeps v2.14.0 ↔ CC-BY-4.0 until the cut, then version and licence switch together (a VERSIONING cut step). pyproject describes the shipped files and keeps the new expression. The consistency test encodes the rule.
+- **⚖ USER RULING D194 (2026-12-14): citation name form:** given "Emmanuel", family "Guilherme Junior" ("Guilherme Junior, E."); Zenodo "Guilherme Junior, Emmanuel". The rights-holder line stays "Emmanuel G. Jr." (RU-09). Supersedes the part-A CITATION split.
+- **Redispatched in two passes on the same branch:** prose (defects 2, 4, 5-wording, 6, legal-conclusion advisories, D194) to `d191-text` first; then code (1, 3, 5-files, 7, FD-6 test, wheel-build test) to `d191-code`.
+
 - **W6/R32 (#135):** pushed 84e45abb with its report in the PR body ("Gate pending"). The board never recorded the report; the next step is red-reviewer. It conflicts in `data/` with the coming refresh PR and #136, so the merge order goes to the user.
 
 ## 🧭 2026-12-01: USER GOAL (part 4): "hard audit the whole repository, apply carlini loop. check opportunity for improvements and build the next phase T2 etc."
