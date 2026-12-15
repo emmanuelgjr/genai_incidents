@@ -132,7 +132,7 @@ So (a) would fix roughly 30 to 40 rows and break roughly 165 to 175.
 
 - **`corpus` feeds:** `_derive_tier` (ai-harm → landmark), the `updated` content snapshot (D73/D81), the four `incidents.min.json` copies, the site's corpus filter, STIX `x_corpus`, the MISP `genai-incidents:corpus` tag, the HF column and TAXII.
 - **Under (d):** none of these move. The per-entity delta is empty.
-- **Under (a):** tier does not move, because all 203 are AIID rows. `updated` does not move *only because* every one of the 203 already carries `updated: 2026-12-14` (R32 and #141 touched 1,327 AIID rows today). **Built on any later date, (a) would also move `updated` and `last_seen` on all 203**, and through them STIX `modified`.
+- **Under (a):** tier does not move, because all 203 are AIID rows. `updated` does not move *only because* every one of the 203 already carries `updated: 2026-12-14` (1,327 of the 1,679 AIID rows carry that date at `ae16b9b8`). **Built on any later date, (a) would also move `updated` and `last_seen` on all 203**, and through them STIX `modified`.
 - **Under (b):** INC-07511 moves tier landmark→feed, which moves `landmark_count`.
 - **attack_vector, OWASP, ATLAS and severity do not read `corpus`.** They are assigned before step 5. The ATLAS benchmark (`benchmark_atlas.py --check`) is unaffected: gate OK, doc block current.
 - **The OECD ingest classifier** (`ingest_oecd_aim.classify_corpus_signal`) promises parity with `_classify_corpus`. OECD rows carry no `mit-risk-domain:*` tag and no AIID source id, so parity holds; its docstring now says so.
@@ -142,7 +142,7 @@ So (a) would fix roughly 30 to 40 rows and break roughly 165 to 175.
 - **`scripts/merge_and_dedupe.py`.**
   - `_corpus_tags(entry, mit_pin)` drops the live `mit-risk-domain:*` tags and appends the sorted pinned tags of the row's source ids.
   - `_classify_corpus[_with_method](entry, mit_pin=None)` reads it. `mit_pin` exists for tests only.
-  - `_load_aiid_mit_pin()` **fails closed**: a missing file, the wrong schema, `len(domains) != count`, a non-AIID key or a non-MIT tag each stop the build with `[FATAL] D189-F1`.
+  - `_load_aiid_mit_pin()` **fails closed**: a missing file, the wrong schema, `len(domains) != count`, a non-AIID key or a non-MIT tag each stop the build with `[FATAL] D189-F1` plus the D121 abort sentence.
   - Every other tag, keyword and branch is unchanged, and so is `label_method` ("rule" / "default").
 - **`ingest/pins/aiid_mit_domain.json`.** 1,757 AIID records, derived from `ae16b9b8:ingest/aiid_full.json` (blob `3c3162d8`, AIID snapshot `backup-20261207100658`). It sits in a subdirectory so that no `ingest/*.json` row loader, input guard or health check enumerates it. The dep5 `ingest/*.json` stanza (upstream terms) covers it, which is right for a copy of AIID's own classification. The same tags are already published on each row.
 - **`scripts/build_aiid_mit_domain_pin.py --check | --write`** re-derives the pin from the pinned commit. It is not a refresh step: regenerating the pin from a newer commit would re-import upstream reclassification.
