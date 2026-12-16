@@ -917,6 +917,15 @@ The gate then re-runs only the Verification blocks plus string checks.
     - D3: 14 mutants.
     - Security shape intact. shellcheck and actionlint clean.
     - CI on 8d0e4011 at send time: Windows 49841686874 success, CodeQL 49841671299 pass; Validate 49841686587 in progress.
+- **⚖ USER RULING D197 (2026-12-16): W3b-F bounce #2 → "Verbatim + check (Recommended)".** The foreman applied the gate's wording to CHANGELOG.md:12 verbatim, on the W3b-F branch as **312a39b9** (1 file, +1/-1; pushed, ls-remote equal; the blob has the new text and 0 CR). The string check is recorded above (script :105 / :110 / :125 / :128-139 / :147). PR #150 merges when CI on 312a39b9 is green (7e).
+- **Main CI (7a) on b920e2ec (D189-F1 merge):** Validate, Windows, a11y, Pages and Push on main are all success.
+- **RCF-F2: the atlas-refresh run 49841399733 succeeded** (refresh plus dispatch-pr-ci). It recreated #136 at **3d71e53a** on main 632cecbc.
+  - Dispatched validate 49846555287: **fail** (60 failed / 18 errors / 2147 passed). a11y: pass.
+  - **Measured causes [R]** (`gh run view --log-failed`): (1) atlas 2026.11 is not in taxonomy_versions.REVISIONS, which fails every export test and test_current_pins_are_registered; (2) the benchmark baseline is for 2026.10, so a re-baseline is needed. No other class.
+  - **The W3b-F (g) first real refresh PR check, observed:** `dispatched-ci / validate` = fail ("dispatched run failure") and `dispatched-ci / a11y` = pass were posted on 3d71e53a. The statuses work end to end.
+- **DISPATCHED RCF-F2** to label-scientist `atlas1126`.
+  - Worktree C:/repos/gi-wt-atlas1126; branch ws2/rcf-f2-atlas-2026-11-2026-12-16 @3d71e53a.
+  - Scope: the REVISIONS row; a benchmark re-baseline (invariant 8, STOP if F1 drops more than 2 pts); an independent field delta; the release-diff audit doc; CHANGELOG; live ATLAS-version surfaces.
 - **Dependabot merged (2026-12-16):** **#121** (peter-evans/create-pull-request 8.1.2→8.1.3, refresh workflows) → 6986a944; **#137** (minimatch 11.0.9→11.0.10, tests/a11y lock) → fb86b34b. Both were rebased, all green on the rebased heads 9b7b971b and 25c1a862, and behind main only by board commits; merge-tree clean. After these merges, #145, #149 and #150 all still merge clean. **#138** (setup-node 5→7) has not been rebased by Dependabot (head 0d950f90, 2026-12-09) and stays held.
 
 - **W6/R32 (#135):** pushed 84e45abb with its report in the PR body ("Gate pending"). The board never recorded the report; the next step is red-reviewer. It conflicts in `data/` with the coming refresh PR and #136, so the merge order goes to the user.
