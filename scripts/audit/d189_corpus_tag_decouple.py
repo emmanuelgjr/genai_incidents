@@ -135,16 +135,31 @@ def entity_delta(before: list[dict], after: list[dict]) -> dict:
             "fields": {k: v for k, v in sorted(fields.items())}}
 
 
-def cmd_dryrun(a) -> int:
-    scratch = Path(a.scratch).resolve()
-    if ROOT in scratch.parents or scratch == ROOT:
-        sys.exit("--scratch must be outside the repository")
-    scratch.mkdir(parents=True, exist_ok=True)
-    wt = scratch / f"wt-d189-{a.variant}"
+def _registered_worktrees() -> list[Path]:
+    out = subprocess.run(["git", "worktree", "list", "--porcelain"], cwd=ROOT, check=True,
+                         capture_output=True, text=True).stdout
+    return [Path(x[len("worktree "):]).resolve() for x in out.splitlines() if x.startswith("worktree ")]
+
+
+def _fresh_worktree(scratch_arg: str, name: str, ref: str) -> Path:
+    """Add a throw-away worktree at scratch/name. Refuses (never force-removes) when the scratch
+    path is inside the repo or inside/equal to any registered worktree, or when the target
+    already exists: a stale target from a crashed run is the user's to inspect and remove."""
+    scratch = Path(scratch_arg).resolve()
+    wt = scratch / name
+    for reg in [ROOT] + _registered_worktrees():
+        if scratch == reg or reg in scratch.parents or wt == reg:
+            sys.exit(f"refusing: --scratch {scratch} is (inside) the registered worktree {reg}")
     if wt.exists():
-        subprocess.run(["git", "worktree", "remove", "--force", str(wt)], cwd=ROOT)
-    subprocess.run(["git", "worktree", "add", "--detach", str(wt), a.ref], cwd=ROOT, check=True,
+        sys.exit(f"refusing: {wt} already exists; inspect it, then `git worktree remove` it yourself")
+    scratch.mkdir(parents=True, exist_ok=True)
+    subprocess.run(["git", "worktree", "add", "--detach", str(wt), ref], cwd=ROOT, check=True,
                    capture_output=True)
+    return wt
+
+
+def cmd_dryrun(a) -> int:
+    wt = _fresh_worktree(a.scratch, f"wt-d189-{a.variant}", a.ref)
     probe_log = Path(a.json).resolve().with_suffix(".probe.jsonl")
     try:
         mad = wt / "scripts" / "merge_and_dedupe.py"
@@ -187,15 +202,7 @@ def cmd_dryrun(a) -> int:
 
 
 def cmd_tagswap(a) -> int:
-    scratch = Path(a.scratch).resolve()
-    if ROOT in scratch.parents or scratch == ROOT:
-        sys.exit("--scratch must be outside the repository")
-    scratch.mkdir(parents=True, exist_ok=True)
-    wt = scratch / "wt-d189-tagswap"
-    if wt.exists():
-        subprocess.run(["git", "worktree", "remove", "--force", str(wt)], cwd=ROOT)
-    subprocess.run(["git", "worktree", "add", "--detach", str(wt), a.ref], cwd=ROOT, check=True,
-                   capture_output=True)
+    wt = _fresh_worktree(a.scratch, "wt-d189-tagswap", a.ref)
     try:
         old = {str(r.get("source_id")): [t for t in r.get("tags") or [] if str(t).startswith(MIT)]
                for r in json.loads(git_show(a.old_tags_ref, "ingest/aiid_full.json").decode("utf-8"))}
