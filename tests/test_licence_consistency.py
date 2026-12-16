@@ -339,3 +339,13 @@ def test_wheel_licence_checker_fires_when_notice_is_missing(tmp_path):
     full = set(cwl.ALWAYS) | _referenced_licence_files()
     errs = cwl.check_wheel(_fake_wheel(tmp_path / "nonotice.whl", full - {"NOTICE"}))
     assert errs == ["nonotice.whl: NOTICE is missing from dist-info/licenses"]
+
+
+def test_notice_is_code_only_and_not_in_the_data_bundle_notice_set():
+    """Deliberate split (D196, foreman-accepted): NOTICE rides with copies of the CODE
+    (wheel, sdist, GitHub source archives). The data bundles (HF, Pages, STIX, TAXII, MISP,
+    release assets) carry only data, under LICENSE-DATA/NOTICE-DATA, so NOTICE is NOT in
+    export_integrity.NOTICE_FILES. Do not 'fix' this by adding it there."""
+    import export_integrity as ei
+    assert "NOTICE" not in ei.NOTICE_FILES
+    assert "NOTICE-DATA" in ei.NOTICE_FILES
