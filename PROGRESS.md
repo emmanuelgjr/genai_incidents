@@ -885,6 +885,13 @@ The gate then re-runs only the Verification blocks plus string checks.
     - (f) caps and p90/max match.
     - Suite exit 0 in a scratch clone.
   - Redispatched to `w3bf-eng`: defects 1–3, advisories b, c and f in scope.
+- **W3b-F bounce-1 fix REPORTED** (`w3bf-eng`, head **8d0e4011**, pushed, ls-remote equal; 6 files +83/-29; merge-tree clean).
+  - **D1:** the specialist re-ran check_field_delta (errors=9: 8 fields plus 25 added; the earlier miss was a `head -12` cut) and reworded the rationale.
+  - **D2:** the gloss now reads "none could be posted". A refused workflows input on a resolvable head now posts `error` on both contexts (fire-proven).
+  - **D3:** a piped build without pipefail / PIPESTATUS / `shell: bash` fails, as does `bash {0}`. `|| exit 1` is allowed, with clean controls asserted.
+  - **Advisories b/c/f:** done.
+  - 162 touched tests pass.
+  - **RE-GATE sent to `gate-w3bf`.** Foreman flag: CHANGELOG's "before any gh call" vs the new head-resolve plus error post.
 - **Dependabot merged (2026-12-16):** **#121** (peter-evans/create-pull-request 8.1.2→8.1.3, refresh workflows) → 6986a944; **#137** (minimatch 11.0.9→11.0.10, tests/a11y lock) → fb86b34b. Both were rebased, all green on the rebased heads 9b7b971b and 25c1a862, and behind main only by board commits; merge-tree clean. After these merges, #145, #149 and #150 all still merge clean. **#138** (setup-node 5→7) has not been rebased by Dependabot (head 0d950f90, 2026-12-09) and stays held.
 
 - **W6/R32 (#135):** pushed 84e45abb with its report in the PR body ("Gate pending"). The board never recorded the report; the next step is red-reviewer. It conflicts in `data/` with the coming refresh PR and #136, so the merge order goes to the user.
