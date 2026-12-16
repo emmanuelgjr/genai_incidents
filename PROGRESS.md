@@ -788,6 +788,14 @@ The gate then re-runs only the Verification blocks plus string checks.
 - **DISPATCHED W3b-F (a)–(f)** to a fresh pipeline-engineer, `w3bf-eng`. Worktree C:/repos/gi-wt-w3bf; branch ws4/w3b-f-ci-hardening-2026-12-16 @8fd8f0ad.
   - No file overlap with D189-F1 or D196.
   - (g) stays with the foreman: verify on the first real refresh PR.
+- **D189-F1 bounce-1 fix REPORTED** (`d189-f1`, head **16ea3d91**, pushed, ls-remote equal; merges clean with main 78daa07d).
+  - c94865a4: the defect-1 fix. aiid_corpus_audit's corpus_text, reclassify and path_of take the ref and pass source_ids, using the pin at --ref and, for pre-pin refs, that ref's live tags.
+    - `paths`: 204→1 at ae3a39a0 and 178→0 at 8753a7fe. The outputs are cmp-identical to the pre-D189 code.
+    - New fire-proven test.
+    - Dated note in the delta doc.
+  - 16ea3d91: advisories A1 (DATA_DICTIONARY clause) and A3 (`_fresh_worktree` refuses registered worktrees).
+  - Data diff empty. Validate 49826404131 dispatched.
+  - **RE-GATE sent to `gate-d189`.**
 
 - **W6/R32 (#135):** pushed 84e45abb with its report in the PR body ("Gate pending"). The board never recorded the report; the next step is red-reviewer. It conflicts in `data/` with the coming refresh PR and #136, so the merge order goes to the user.
 
