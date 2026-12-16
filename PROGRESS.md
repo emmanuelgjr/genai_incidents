@@ -782,6 +782,189 @@ The gate then re-runs only the Verification blocks plus string checks.
     - **E11:** full suite 2197 passed. The 24 failures and errors are all HF pyarrow/numpy local-env, identical on the origin/main control.
     - **E12:** CI green.
   - Redispatched to `d189-f1` with defect 1, and A1/A3 as optional in-scope fixes.
+- **Dependabot (2026-12-16, user's standing "merge when green"):**
+  - **#147** (ruby/setup-ruby 1.338.0→1.349.0, pages.yml) was based 2 board commits behind main. CI was all green and merge-tree clean, so it was **merged at 8fd8f0ad**.
+  - **#121, #137, #138** were based 11, 86 and 86 commits behind main. They were green on those stale bases, so `@dependabot rebase` was requested so CI runs on the current main before merging (7e).
+- **DISPATCHED W3b-F (a)–(f)** to a fresh pipeline-engineer, `w3bf-eng`. Worktree C:/repos/gi-wt-w3bf; branch ws4/w3b-f-ci-hardening-2026-12-16 @8fd8f0ad.
+  - No file overlap with D189-F1 or D196.
+  - (g) stays with the foreman: verify on the first real refresh PR.
+- **D189-F1 bounce-1 fix REPORTED** (`d189-f1`, head **16ea3d91**, pushed, ls-remote equal; merges clean with main 78daa07d).
+  - c94865a4: the defect-1 fix. aiid_corpus_audit's corpus_text, reclassify and path_of take the ref and pass source_ids, using the pin at --ref and, for pre-pin refs, that ref's live tags.
+    - `paths`: 204→1 at ae3a39a0 and 178→0 at 8753a7fe. The outputs are cmp-identical to the pre-D189 code.
+    - New fire-proven test.
+    - Dated note in the delta doc.
+  - 16ea3d91: advisories A1 (DATA_DICTIONARY clause) and A3 (`_fresh_worktree` refuses registered worktrees).
+  - Data diff empty. Validate 49826404131 dispatched.
+  - **RE-GATE sent to `gate-d189`.**
+- **FD-7 (foreman, D196 scope): NOTICE ships with code copies only.** That means the wheel, the sdist and the GitHub source archives. It does not go into `export_integrity.NOTICE_FILES` or the data bundles (HF, Pages, STIX, TAXII, MISP, release assets).
+  - `notice-eng` refuted the brief's premise ("ships wherever NOTICE-DATA ships"). Those bundles are data-only, under LICENSE-DATA/NOTICE-DATA. Their Apache-2.0 text covers ATLAS/garak content in the data, not this project's code.
+  - Adding NOTICE to them would change generated trees and checksums on 5 surfaces for no §4(d) duty.
+  - A test or CHANGELOG line must state the split.
+- **D196 REPORTED** (`notice-eng`, head **66226a9b**, pushed, ls-remote equal; merge-tree clean vs f82a3155). **PR #149.**
+  - 7 files, +66/-3:
+    - NOTICE (15 lines, "Copyright 2026 Emmanuel G. Jr.");
+    - pyproject license-files and the sdist include list;
+    - check_wheel_licences ALWAYS;
+    - a dep5 `Files: NOTICE` stanza;
+    - a README row and pointer;
+    - a CHANGELOG line;
+    - 3 tests.
+  - Fire-proofs: 6 plants, each failing.
+  - Suite: 2202 passed, 9 skipped, 1 xfailed (venv).
+  - `python -m build`: NOTICE is in both the sdist and the wheel `dist-info/licenses`.
+  - Data diff empty.
+  - **Head correction (D196):** the specialist pushed **a24d5e83** (+1 test pinning FD-7: NOTICE not in NOTICE_FILES; fire-proven) before the gate began. The gate was re-pointed to a24d5e83. Foreman error: the brief named 66226a9b without re-reading ls-remote.
+  - **GATE DISPATCHED** `gate-d196`, with string checks asked for: NOTICE's code/doc path lists vs dep5 (src/, docs/), the §4(d) wording, and copyright-line agreement.
+- **W3b-F REPORTED** (`w3bf-eng`, head **a198c7a6**, pushed, ls-remote equal; merge-tree clean). **PR #150.** 11 files, +287/-22. Data diff empty. Suite: 2223 passed (venv).
+  - **(a)** The R21 scan now flags attribute exec/eval/__import__, ImportFrom importlib/runpy, and pickle/marshal-family loads, with lines in source order. Gate probe P2 is now caught.
+  - **(b)** The parity test requires a fatal build step: no continue-on-error, no `|| true`, no non-success `if:`. The old fullmatch missed `make build || true`.
+  - **(c)** dispatch-pr-ci validates BRANCH and requires WORKFLOWS to be in the allowlist (validate.yml, a11y.yml), read as a quoted array. shellcheck and actionlint -shellcheck= are clean.
+  - **(d)** The bodies of the 3 callers name `dispatched-ci / validate|a11y`. The validate.yml PR-only field-delta step is **stated as a gap, not enforced**: on #141 it reports 8 UNDECLARED by design, and the bot branch cannot carry declarations.
+  - **(e)** D127 parses YAML and ignores comments.
+  - **(f)** The hold bound is documented: dispatch 100 min; worst-case chains 220/150/250 min; validate p90 36 and max 47 over 50 runs. No caps changed.
+  - **GATE DISPATCHED** `gate-w3bf` (fresh), asked for a regression hunt on caller inputs and branch names vs the new allowlist and regex, plus independent fires.
+- **✅ D189-F1 DONE (2026-12-16), merge b920e2ec** (PR #145). gate-d189 BOUNCE #1 (aiid_corpus_audit reclassify omits source_ids), then **PASS on 16ea3d91, 0 defects**.
+  - Verdict (agreement 5): "Bounce-1 defect fixed and verified by a different route. CI green on the head."
+  - **Evidence:**
+    - **E1:** 8 audit commands (paths at 3 refs, crosscheck x2, project, flip, avscan) are cmp-identical to the pre-D189 code. `paths --ref 16ea3d91` gives 1 ['INC-07572'] (204 at gate 1); 8753a7fe gives 0.
+    - **E2 (own route, live tags mutated D1→D4 on 1,679 AIID rows):** a ref with the pin gives 1 mismatch; a pre-pin ref (live mode) gives 204. corpus_text plus the pin equals _corpus_tags on 1,679/1,679.
+    - **E3:** the `_LIVE` sentinel appears only when the ref predates the pin, and reaches no other branch.
+    - **E4:** the new test fires when source_ids is dropped.
+    - **E5:** the gate's own caller grep finds no real-row caller that omits source_ids.
+    - **E6:** the A3 guard fired, with no worktree added.
+    - **E7:** 8 build steps rc 0 with porcelain empty; check_field_delta added=0 removed=0 errors=0; pin --check ok (1757); data/incidents.json blob 319d127a unchanged.
+    - **E8:** the docs are true as written.
+    - **E9:** suite 2198 passed. The 24 HF pyarrow/numpy local-env failures are identical to gate 1 and the control.
+  - **CI (7e) on 16ea3d91:** Validate 49826404131 / 49826419743, Windows 49826420005, a11y 49826419840 and CodeQL 49826404894, all success.
+  - Step-6 strays: main-tree porcelain empty.
+  - **Advisories → D189-F2:**
+    - R2-A1: aiid_corpus_audit `dryrun` still force-removes `--scratch`; reuse `_fresh_worktree()`.
+    - R2-A2 (= gate-1 A4): an internally consistent pin edit passes the build loader; only `--check` in CI catches it.
+    - R2-A3: pin_at() treats any CalledProcessError as "predates the pin"; test path existence explicitly.
+  - **Unblocks:** RCF-F2 (#136 ATLAS 2026.11 re-run from main).
+- **⛔ D196 BOUNCE #1 (gate-d196 on a24d5e83), 1 defect.**
+  1. **.gitattributes has no `NOTICE text eol=lf` pin.** Every sibling shipped licence file is pinned (LICENSE, LICENSE-DATA, NOTICE-DATA, LICENSES/**). `git check-attr` on NOTICE gives unspecified.
+     - Failing input: a plain clone on this autocrlf=true machine, then `python -m build`. NOTICE in the wheel is CRLF, and in the sdist it is the only CRLF member. A control clone with autocrlf=false gives LF.
+     - The published artifacts are unaffected (publish.yml builds on ubuntu), but this breaks the repo's byte-identity convention.
+     - "No CR in blob" was the wrong check.
+  - **Advisories:**
+    - **A1:** deleting or corrupting the dep5 NOTICE stanza passes all 22 tests (reuse lint catches it, but CI does not run reuse lint).
+    - **A2:** deleting the NOTICE copyright line passes all tests.
+    - **A3:** the sdist-include assert pins config only; hatchling ships license-files in the sdist anyway.
+    - **A4:** the NOTICE's "code in … src/genai_incidents/" overlaps, inside the wheel, the bundled dataset at src/genai_incidents/data/. src/genai_incidents/data/* and the schema mirror have no dep5 stanza (pre-existing, D191 advisory e).
+    - **A5:** docs/ (including app.js, the CSS and 185 audit .py files) is CC BY-SA in dep5, so Pages counts as code-free only by that declaration.
+    - **A6:** §4(d) "asks … to carry along" understates "must include".
+    - **A7:** reuse lint is non-compliant on base and head alike (pre-existing).
+  - **Evidence:**
+    - 7 files, +76/-3, zero data delta.
+    - Copyright lines agree across NOTICE and dep5.
+    - **FD-7 holds:** every channel checked (release assets, HF dist, Pages, git archive). No code channel lacks NOTICE.
+    - **Fires:** wheel license-files drop → check_wheel_licences rc 1; the "see LICENSE" pointer removal fires; the FD-7 test fires.
+    - Suite 2209 passed / 3 skipped / 1 xfailed (venv, numpy 2.5.5).
+    - CI on a24d5e83 green (49829752965, Windows 49829753074, CodeQL 49829732644).
+  - Redispatched to `notice-eng` with defect 1, plus A1, A2, A4 and A6 in scope.
+- **D196 bounce-1 fix REPORTED** (`notice-eng`, head **068f146b**, pushed, ls-remote equal; 3 files, +79/-6; merge-tree clean).
+  - **D1:** `NOTICE text eol=lf` added to .gitattributes. CR bytes in NOTICE in a fresh autocrlf=true build, wheel/sdist: 15/15 before, 0/0 after. The new test fires.
+  - **A1/A2:** dep5-stanza and copyright-line tests added, each fire-proven.
+  - **A4:** NOTICE scopes the code as "src/genai_incidents/ apart from its data/ directory" and adds "The dataset copies bundled inside the package (src/genai_incidents/data/) are part of the dataset, not of the code."
+  - **A6:** NOTICE quotes §4(d) verbatim, with a test that the quote appears in LICENSE.
+  - Touched tests: 79 passed.
+  - **RE-GATE sent to `gate-d196`.**
+- **RCF-F2 started:** atlas-refresh.yml dispatched on main 632cecbc (run **49841399733**). It should rebuild #136 (ATLAS 2026.10→2026.11) on the post-D189-F1 main. Next step, once the run lands: a specialist adds the ATLAS 2026.11 REVISIONS entry and the benchmark re-baseline on that branch.
+- **⛔ W3b-F BOUNCE #1 (gate-w3bf on a198c7a6), 3 defects.** CI was still running at send time (CodeQL 49833788570 passed; Validate 49833797243 and Windows 49833797308 in progress).
+  1. **(d) wrong published figure.** dispatch-pr-ci.yml:30-32 and CHANGELOG:12 say "8 undeclared findings (7 changed fields … plus 25 rows added)". The gate re-ran check_field_delta on 3698b289^1..3698b289 and got **errors=9**: @added x25, affected x7, corpus x57, description x7, label_method x57, last_seen x462, status_reason x1, tags x460, updated x462. That is 8 fields plus @added, and `updated` is omitted from the text. A second route (its own per-field diff, also over the PR's base..head ce52489c..7419b97b) agrees. The conclusion stands; the number does not.
+  2. **(d) false diagnostic in PR bodies.** auto-refresh.yml:530 and cve-enrich.yml:150 say a missing status means the dispatch job did not run. It does run and posts nothing in three cases: (i) the new refusal path, :98-115, exits 1 before the sha (probe: rc=1, posts=0); (ii) an unresolvable head, :117-119; (iii) every POST failing, :126-127, which only warns. The caller still ends success (continue-on-error), with only an ::error:: annotation. atlas-refresh's "missing or not green" is fine.
+  3. **(b) build-fatal check incomplete.** `make build 2>&1 | tee build.log` passes the check, but bash -e without pipefail swallows the failure; the idiom is used at atlas-refresh.yml:128/145. `shell: bash {0}` (no -e) also passes. CHANGELOG claims the check catches error-swallowing.
+  - **Advisories:**
+    - a: `|| exit 1` is a false positive (no current user).
+    - b: multi-line `workflows` input silently drops lines after the first.
+    - c: the empty-input assert precedence in test_dispatch_pr_ci.
+    - d: R21 follow-ups (exec_module, yaml.unsafe_load, read_pickle, numpy allow_pickle).
+    - e: contrived misses in _runs_the_merge.
+    - f: "can carry no declaration" is overstated (the real reasons: a self-generated declaration is vacuous, and a stale one fails the next PR).
+    - g: required-gate's 5 min is left out of the 70+5 bound (80 < 90, conclusion holds).
+  - **Evidence:**
+    - 16 own R21 probes plus a disk plant in a new file.
+    - 9 (b) mutants.
+    - (c): the real caller branches are accepted (4 posts each) and 10 malformed ones refused; the disk allowlist mutant gives 3 failed.
+    - shellcheck and actionlint clean; the actionlint hang confirmed pre-existing.
+    - Security shape intact.
+    - (f) caps and p90/max match.
+    - Suite exit 0 in a scratch clone.
+  - Redispatched to `w3bf-eng`: defects 1–3, advisories b, c and f in scope.
+- **W3b-F bounce-1 fix REPORTED** (`w3bf-eng`, head **8d0e4011**, pushed, ls-remote equal; 6 files +83/-29; merge-tree clean).
+  - **D1:** the specialist re-ran check_field_delta (errors=9: 8 fields plus 25 added; the earlier miss was a `head -12` cut) and reworded the rationale.
+  - **D2:** the gloss now reads "none could be posted". A refused workflows input on a resolvable head now posts `error` on both contexts (fire-proven).
+  - **D3:** a piped build without pipefail / PIPESTATUS / `shell: bash` fails, as does `bash {0}`. `|| exit 1` is allowed, with clean controls asserted.
+  - **Advisories b/c/f:** done.
+  - 162 touched tests pass.
+  - **RE-GATE sent to `gate-w3bf`.** Foreman flag: CHANGELOG's "before any gh call" vs the new head-resolve plus error post.
+- **⛔⛔ W3b-F BOUNCE #2 (gate-w3bf on 8d0e4011) → ESCALATED TO USER (step 6).** The 3 code defects are fixed and fire-proven; **1 prose defect** remains.
+  - **Defect 1.** CHANGELOG.md:12 says dispatch-pr-ci refuses "a `workflows` input outside … and a malformed `branch` input before any `gh` call (a refused workflows input on a resolvable head posts `error`…)". That is false for the workflows half and contradicts its own parenthesis.
+    - The script order: the branch `case` (:105), then `gh api …/git/ref/heads/$BRANCH` (:110), then the workflows checks in refuse() (:128-139), which post through `gh api -X POST`, then `gh workflow run` (:147).
+    - What holds: the branch is refused before any gh call; workflows are refused before any dispatch.
+  - **Gate's proposed wording:** "refuses a malformed `branch` input before any `gh` call, and a `workflows` input outside `validate.yml` / `a11y.yml` (or spanning several lines) before any dispatch; on a resolvable head that refusal posts `error` on both contexts".
+  - **Foreman string check [R]** (`git show` of the branch file, grepped for case/gh api/refuse/gh workflow run): the branch case at :105 precedes the first gh call at :110; the workflows checks at :128-139 precede `gh workflow run` at :147; refuse() at :125 posts `error` on validate and a11y. **The wording is true.**
+  - **Advisories:**
+    - **a:** the pipefail check is textual (an echo of PIPESTATUS counts, as does pipefail set after the pipe; `shell: sh` is a false positive).
+    - **b:** a trailing newline in `workflows` is refused (fails closed, visible).
+    - **c:** the "CI is still dispatched" warning on the unresolved-head refusal path.
+    - **d:** the auto-refresh `error` parenthetical omits "refused".
+  - **Evidence:**
+    - Full suite 2225 passed / 9 skipped / 1 xfailed (scratch clone).
+    - D1 figures match exactly.
+    - D2: the gate's own probes (3 real branches rc 0; 4 bad workflows inputs give rc 1, 0 dispatches and `error` on both; bad branches post nothing). Its own fire gives 8 failed.
+    - D3: 14 mutants.
+    - Security shape intact. shellcheck and actionlint clean.
+    - CI on 8d0e4011 at send time: Windows 49841686874 success, CodeQL 49841671299 pass; Validate 49841686587 in progress.
+- **⚖ USER RULING D197 (2026-12-16): W3b-F bounce #2 → "Verbatim + check (Recommended)".** The foreman applied the gate's wording to CHANGELOG.md:12 verbatim, on the W3b-F branch as **312a39b9** (1 file, +1/-1; pushed, ls-remote equal; the blob has the new text and 0 CR). The string check is recorded above (script :105 / :110 / :125 / :128-139 / :147). PR #150 merges when CI on 312a39b9 is green (7e).
+- **Main CI (7a) on b920e2ec (D189-F1 merge):** Validate, Windows, a11y, Pages and Push on main are all success.
+- **RCF-F2: the atlas-refresh run 49841399733 succeeded** (refresh plus dispatch-pr-ci). It recreated #136 at **3d71e53a** on main 632cecbc.
+  - Dispatched validate 49846555287: **fail** (60 failed / 18 errors / 2147 passed). a11y: pass.
+  - **Measured causes [R]** (`gh run view --log-failed`): (1) atlas 2026.11 is not in taxonomy_versions.REVISIONS, which fails every export test and test_current_pins_are_registered; (2) the benchmark baseline is for 2026.10, so a re-baseline is needed. No other class.
+  - **The W3b-F (g) first real refresh PR check, observed:** `dispatched-ci / validate` = fail ("dispatched run failure") and `dispatched-ci / a11y` = pass were posted on 3d71e53a. The statuses work end to end.
+- **DISPATCHED RCF-F2** to label-scientist `atlas1126`.
+  - Worktree C:/repos/gi-wt-atlas1126; branch ws2/rcf-f2-atlas-2026-11-2026-12-16 @3d71e53a.
+  - Scope: the REVISIONS row; a benchmark re-baseline (invariant 8, STOP if F1 drops more than 2 pts); an independent field delta; the release-diff audit doc; CHANGELOG; live ATLAS-version surfaces.
+- **✅ D196 DONE (2026-12-16), merge 797dfbdf** (PR #149). gate-d196: BOUNCE #1 (NOTICE lacked its eol=lf pin), then **PASS on 068f146b, 0 defects**.
+  - Verdict (agreement 5): "Bounce-1 defect D1 … is fixed, and I verified the fix by a different route: a fresh clone and a real build, with a control at the old head."
+  - **Evidence:**
+    - **Fresh clone (system autocrlf=true):** check-attr on NOTICE shows eol lf. The wheel's NOTICE has 0 CR, and no sdist member is CRLF; the a24d5e83 control has 15 CR.
+    - **§4(d) quote:** a literal substring of LICENSE (`grep -c -F` = 1).
+    - **Mutations (gate's own):** 8 of 10 fire, namely M1 and M3–M9: the pin deleted or set to crlf; the dep5 stanza deleted or its holder or licence changed; the copyright line removed; the 4(d) quote altered; the bundled-data sentence removed. M2 (`-text`) is harmless; M10 is advisory A1.
+    - **Suite:** 2213 passed / 3 skipped / 1 xfailed (+4 tests).
+  - **CI (7e) on 068f146b:** 49842224440, Windows 49842224562 and CodeQL 49842201173, all success.
+  - Step-6 strays: main-tree porcelain empty. Merge-tree clean against 41d807d2.
+  - **Advisories → D196-F:**
+    - A1: "apart from its data/ directory" is unpinned (the bundled-data sentence is pinned).
+    - A2: "dataset copies" is loose for taxonomy_versions.json, which is an extract of data/stats.json, not a copy; "dataset files" is suggested, string-check first.
+    - A3: the gitattributes test reads text; a check-attr assertion is the optional hardening.
+    - A4 (pre-existing): no dep5 stanza for src/genai_incidents/data/* or the schema mirror; docs/ code under CC BY-SA; reuse lint non-compliant, not in CI.
+  - **The user's NOTICE question (board :739) is CLOSED.**
+- **docs-warden `warden-d196` (step 7, after D196 + D189-F1), at 6ad073ba: 0 high / 1 medium / 3 low.** The checks of (a) NOTICE/FD-7, (b) rights-holder, (c) corpus pin and (d) CHANGELOG vs code all found nothing on live surfaces.
+  - **M1. README.md:144** (the v2.14.0 paragraph): "`NOTICE-DATA`, `LICENSE-DATA` and the Apache-2.0 text now ship in every distributed copy". The warden reads it as an overclaim that conflicts with "never carried any of the three".
+    - **Foreman read [R]** (sed of line 144): the sentence is tensed "as of v2.14.0" and names the three data-notice files, not NOTICE. "Never carried" is about the copies published BEFORE D172 (2.9.0–2.13.0, HF, Release assets, Pages, feeds). So the foreman finds no contradiction and no FD-7 conflict.
+    - Routed as a **wording check at the next release cut**, when README:144 is re-tensed anyway (release-cut step 5). No edit now.
+  - **L2. NOTICE-DATA:472-473:** the data-copy notice list never mentions that code copies carry NOTICE. This is an optional pointer, and goes to **D196-F**.
+  - **L3. pyproject license-files** omits LICENSES/CC-BY-SA-4.0.txt.
+    - **Foreman measured [R]:** `cmp LICENSE-DATA LICENSES/CC-BY-SA-4.0.txt` gives identical, so the wheel carries the CC BY-SA legal code as LICENSE-DATA. NOTICE-DATA names only LICENSES/Apache-2.0.txt and LICENSES/CC-BY-4.0.txt (grep), which check_wheel_licences enforces. **No missing text.**
+    - Goes to **D196-F** as optional consistency.
+  - **L4.** CI on 6ad073ba was in progress at sweep time; the foreman will check main CI.
+- **Dependabot #138 (actions/setup-node 5.0.0→7.2.0, a11y.yml) MERGED → b79b3c1f.** Dependabot ignored the rebase request (head is still 0d950f90 from 2026-12-09), so the foreman used a different route [R]:
+  - `git diff d8519d23 origin/main -- .github/workflows/a11y.yml` is empty, so the workflow is unchanged since the PR's base.
+  - In a scratch worktree at origin/main with only the PR's a11y.yml applied, the workflow tests (test_ci_workflows, test_auto_refresh_workflow, test_dispatch_pr_ci) gave 85 passed.
+  - CI on the head was green (a11y pass), and merge-tree was clean.
+- **DISPATCHED D196-F** to `notice-eng`: worktree C:/repos/gi-wt-notice, branch ws6/d196-f-notice-followups-2026-12-16 @b79b3c1f.
+  - Scope: gate A1 (pin the scope words), A2 ("dataset files" wording, measured), A3 (assert check-attr), warden L2 (optional NOTICE-DATA pointer), L3 (optional, with reasoning).
+- **DISPATCHED D189-F2** to `d189-f1`: worktree C:/repos/gi-wt-d189, branch ws2/d189-f2-audit-hardening-2026-12-16 @b79b3c1f.
+  - Scope: R2-A1 (dryrun refuses registered/existing paths), R2-A3 (pin_at checks the path explicitly), and R2-A2 (a build-time pin guard only if it is non-vacuous; otherwise reported).
+- **D189-F2 REPORTED** (`d189-f1`, head **5259e261**, pushed, ls-remote equal; 4 files, +131/-35; merge-tree clean). **PR #151.**
+  - R2-A1: a shared scripts/audit/scratch_worktree.fresh_worktree() is used by both audit scripts, and force-remove happens only in `finally`. The fires: a registered worktree, a subdir, an existing target. A normal dryrun O1 equals the committed dryrun-O1.json.
+  - R2-A3: pin_at runs rev-parse --verify, then ls-tree. A bad ref now exits; the old code returned None, which silently put it in live mode. `paths` is unchanged (0 / 1).
+  - R2-A2: no code. A stored hash would be vacuous (6b); re-derivation from PIN_REF already runs in CI.
+  - 28 touched tests pass; self_check 6/6; Validate 49873028817 dispatched.
+  - **GATE DISPATCHED** `gate-d189`.
+- **Dependabot merged (2026-12-16):** **#121** (peter-evans/create-pull-request 8.1.2→8.1.3, refresh workflows) → 6986a944; **#137** (minimatch 11.0.9→11.0.10, tests/a11y lock) → fb86b34b. Both were rebased, all green on the rebased heads 9b7b971b and 25c1a862, and behind main only by board commits; merge-tree clean. After these merges, #145, #149 and #150 all still merge clean. **#138** (setup-node 5→7) has not been rebased by Dependabot (head 0d950f90, 2026-12-09) and stays held.
 
 - **W6/R32 (#135):** pushed 84e45abb with its report in the PR body ("Gate pending"). The board never recorded the report; the next step is red-reviewer. It conflicts in `data/` with the coming refresh PR and #136, so the merge order goes to the user.
 

@@ -801,15 +801,77 @@ def _aiaaic_seed_text(entry: dict) -> str | None:
     return (facts + " " + tags).strip()
 
 
-def _classify_corpus(entry: dict) -> str:
+AIID_MIT_PIN_PATH = INGEST / "pins" / "aiid_mit_domain.json"
+_MIT_TAG_PREFIX = "mit-risk-domain:"
+_aiid_mit_pin_cache: dict[str, list[str]] | None = None
+
+
+def _load_aiid_mit_pin(path: Path | None = None) -> dict[str, list[str]]:
+    """D189-F1: the frozen AIID source_id -> `mit-risk-domain:*` tags that corpus reads.
+
+    Fails closed. A missing, malformed or truncated pin must stop the build: read as
+    "no MIT text", it would silently relabel every row whose corpus the pinned domain
+    decides (203 rows when introduced, all ai-harm -> security)."""
+    global _aiid_mit_pin_cache
+    if path is None and _aiid_mit_pin_cache is not None:
+        return _aiid_mit_pin_cache
+    p = path or AIID_MIT_PIN_PATH
+    problem, domains = None, None
+    try:
+        d = json.loads(p.read_text(encoding="utf-8"))
+    except (OSError, ValueError) as ex:
+        problem = f"{type(ex).__name__}: {ex}"
+    else:
+        domains = d.get("domains") if isinstance(d, dict) else None
+        if not isinstance(d, dict) or d.get("schema") != 1 or not isinstance(domains, dict):
+            problem = "schema must be 1 and domains a dict"
+        elif len(domains) != d.get("count"):
+            problem = f"len(domains) {len(domains)} != count {d.get('count')!r}"
+        else:
+            problem = next((f"bad pin entry {sid!r}: {tags!r}" for sid, tags in domains.items()
+                            if not str(sid).startswith("AIID-") or not isinstance(tags, list) or not tags
+                            or not all(isinstance(t, str) and t.startswith(_MIT_TAG_PREFIX) for t in tags)),
+                           None)
+    if problem is not None:
+        raise SystemExit(
+            f"[FATAL] D189-F1: the AIID MIT-domain pin {p} is unusable ({problem}). corpus reads it; "
+            "restore it from git (python scripts/build_aiid_mit_domain_pin.py --check). "
+            + abort_sentence()
+        )
+    if path is None:
+        _aiid_mit_pin_cache = domains
+    return domains
+
+
+def _corpus_tags(entry: dict, mit_pin: dict[str, list[str]] | None = None) -> list[str]:
+    """The tags the corpus classifier reads (D189-F1).
+
+    The live `mit-risk-domain:*` tags are dropped: they are AIID's automated MIT
+    classification, which AIID re-runs upstream, so reading them let an upstream
+    re-run flip corpus (refresh #141: 57 rows, no other content change). In their
+    place come the pinned tags of the row's AIID source ids, frozen at one commit
+    (ingest/pins/aiid_mit_domain.json). At that commit the two are identical, so no
+    label moved when this was introduced; afterwards a reclassification still
+    updates the published `tags`, but not `corpus`. An AIID record ingested after
+    the pin has no entry and contributes no MIT text. Every other tag is unchanged."""
+    pin = _load_aiid_mit_pin() if mit_pin is None else mit_pin
+    tags = [t for t in (entry.get("tags") or []) if not str(t).startswith(_MIT_TAG_PREFIX)]
+    pinned = sorted({t for sid in (entry.get("source_ids") or [])
+                     for t in pin.get(str(sid), ())})
+    return tags + pinned
+
+
+def _classify_corpus(entry: dict, mit_pin: dict[str, list[str]] | None = None) -> str:
     """`security` or `ai-harm`. Security wins ties — a deepfake scam is
     a security incident even if it also has a fairness angle."""
-    return _classify_corpus_with_method(entry)[0]
+    return _classify_corpus_with_method(entry, mit_pin)[0]
 
 
-def _classify_corpus_with_method(entry: dict) -> tuple[str, str]:
+def _classify_corpus_with_method(entry: dict, mit_pin: dict[str, list[str]] | None = None
+                                 ) -> tuple[str, str]:
     """_classify_corpus plus its label_method: "rule" when a branch decided, "default"
-    for the final fall-through to `security`."""
+    for the final fall-through to `security`. `mit_pin` overrides the committed pin
+    (tests only)."""
     if entry.get("cve_ids"):
         return "security", "rule"
     seed_text = _aiaaic_seed_text(entry)
@@ -819,7 +881,7 @@ def _classify_corpus_with_method(entry: dict) -> tuple[str, str]:
         + " "
         + desc_text
         + " "
-        + " ".join(entry.get("tags") or [])
+        + " ".join(_corpus_tags(entry, mit_pin))
     ).lower()
     has_security = any(kw in text for kw in _SECURITY_KEYWORDS_FOR_CORPUS)
     if has_security:
