@@ -964,6 +964,12 @@ The gate then re-runs only the Verification blocks plus string checks.
   - R2-A2: no code. A stored hash would be vacuous (6b); re-derivation from PIN_REF already runs in CI.
   - 28 touched tests pass; self_check 6/6; Validate 49873028817 dispatched.
   - **GATE DISPATCHED** `gate-d189`.
+- **W3b-F merge attempt:** CI on 312a39b9 was all green (10 checks: Validate 49865556833, Windows 49865556919, CodeQL). merge-tree against main 8a1b9fd2 then hit a **CHANGELOG conflict** with D196's [Unreleased] "Added" entry. The merge stopped before running (the `&&` chain).
+  - **The foreman integrated main into the branch** as **6043f73a**: CHANGELOG [Unreleased] is the union (D196 Added, then W3b-F Changed), with no other conflict. `git diff HEAD^2 HEAD` covers the 11 W3b-F files only. Pushed, ls-remote equal, 0 CR.
+  - It merges once CI on 6043f73a is green (7e).
+- **Main CI (7a):**
+  - On 797dfbdf (D196 merge): Validate, Windows and Push on main are success.
+  - On b79b3c1f (#138): a11y and Push are success; Validate and Windows are in progress.
 - **Dependabot merged (2026-12-16):** **#121** (peter-evans/create-pull-request 8.1.2→8.1.3, refresh workflows) → 6986a944; **#137** (minimatch 11.0.9→11.0.10, tests/a11y lock) → fb86b34b. Both were rebased, all green on the rebased heads 9b7b971b and 25c1a862, and behind main only by board commits; merge-tree clean. After these merges, #145, #149 and #150 all still merge clean. **#138** (setup-node 5→7) has not been rebased by Dependabot (head 0d950f90, 2026-12-09) and stays held.
 
 - **W6/R32 (#135):** pushed 84e45abb with its report in the PR body ("Gate pending"). The board never recorded the report; the next step is red-reviewer. It conflicts in `data/` with the coming refresh PR and #136, so the merge order goes to the user.
