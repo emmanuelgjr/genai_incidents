@@ -926,6 +926,21 @@ The gate then re-runs only the Verification blocks plus string checks.
 - **DISPATCHED RCF-F2** to label-scientist `atlas1126`.
   - Worktree C:/repos/gi-wt-atlas1126; branch ws2/rcf-f2-atlas-2026-11-2026-12-16 @3d71e53a.
   - Scope: the REVISIONS row; a benchmark re-baseline (invariant 8, STOP if F1 drops more than 2 pts); an independent field delta; the release-diff audit doc; CHANGELOG; live ATLAS-version surfaces.
+- **✅ D196 DONE (2026-12-16), merge 797dfbdf** (PR #149). gate-d196: BOUNCE #1 (NOTICE lacked its eol=lf pin), then **PASS on 068f146b, 0 defects**.
+  - Verdict (agreement 5): "Bounce-1 defect D1 … is fixed, and I verified the fix by a different route: a fresh clone and a real build, with a control at the old head."
+  - **Evidence:**
+    - **Fresh clone (system autocrlf=true):** check-attr on NOTICE shows eol lf. The wheel's NOTICE has 0 CR, and no sdist member is CRLF; the a24d5e83 control has 15 CR.
+    - **§4(d) quote:** a literal substring of LICENSE (`grep -c -F` = 1).
+    - **Mutations (gate's own):** 8 of 10 fire, namely M1 and M3–M9: the pin deleted or set to crlf; the dep5 stanza deleted or its holder or licence changed; the copyright line removed; the 4(d) quote altered; the bundled-data sentence removed. M2 (`-text`) is harmless; M10 is advisory A1.
+    - **Suite:** 2213 passed / 3 skipped / 1 xfailed (+4 tests).
+  - **CI (7e) on 068f146b:** 49842224440, Windows 49842224562 and CodeQL 49842201173, all success.
+  - Step-6 strays: main-tree porcelain empty. Merge-tree clean against 41d807d2.
+  - **Advisories → D196-F:**
+    - A1: "apart from its data/ directory" is unpinned (the bundled-data sentence is pinned).
+    - A2: "dataset copies" is loose for taxonomy_versions.json, which is an extract of data/stats.json, not a copy; "dataset files" is suggested, string-check first.
+    - A3: the gitattributes test reads text; a check-attr assertion is the optional hardening.
+    - A4 (pre-existing): no dep5 stanza for src/genai_incidents/data/* or the schema mirror; docs/ code under CC BY-SA; reuse lint non-compliant, not in CI.
+  - **The user's NOTICE question (board :739) is CLOSED.**
 - **Dependabot merged (2026-12-16):** **#121** (peter-evans/create-pull-request 8.1.2→8.1.3, refresh workflows) → 6986a944; **#137** (minimatch 11.0.9→11.0.10, tests/a11y lock) → fb86b34b. Both were rebased, all green on the rebased heads 9b7b971b and 25c1a862, and behind main only by board commits; merge-tree clean. After these merges, #145, #149 and #150 all still merge clean. **#138** (setup-node 5→7) has not been rebased by Dependabot (head 0d950f90, 2026-12-09) and stays held.
 
 - **W6/R32 (#135):** pushed 84e45abb with its report in the PR body ("Gate pending"). The board never recorded the report; the next step is red-reviewer. It conflicts in `data/` with the coming refresh PR and #136, so the merge order goes to the user.
