@@ -642,3 +642,50 @@ def test_baseline_shell_block_executes(tmp_path):
     for mutated in (script.replace(vbase, vbase.replace(" || {", " || base=HEAD; true || {"), 1),
                     script.replace("exit 1", "true")):
         assert not fails_closed(mutated)  # the fail-open mutant is detected by the executed check
+
+
+# ---- W3b-F (d): the refresh PR bodies name the status contexts and state the skipped gate ----
+
+def _body_text(name: str) -> str:
+    """Everything a refresh workflow can put in a PR body: its `run:` scripts (the body is
+    written there) and any create-pull-request `with.body`. Parsed, so a YAML comment cannot count."""
+    import yaml
+
+    doc = yaml.safe_load((WF_DIR / name).read_text(encoding="utf-8"))
+    parts = []
+    for job in doc["jobs"].values():
+        for st in job.get("steps") or []:
+            parts.append(str(st.get("run", "")))
+            parts.append(str((st.get("with") or {}).get("body", "")))
+    return "\n".join(parts)
+
+
+def body_problems(text: str) -> list[str]:
+    problems = []
+    for ctx in ("dispatched-ci / validate", "dispatched-ci / a11y"):
+        if ctx not in text:
+            problems.append(f"PR body does not name the status context {ctx!r}")
+    if not re.search(r"(skips|does NOT run)[^.]*declared-field|declared-field[^.]*delta gate", text):
+        problems.append("PR body does not say the dispatched validate run skips the declared-field delta gate")
+    return problems
+
+
+@__import__("pytest").mark.parametrize("name", sorted(CALLERS))
+def test_refresh_pr_body_names_the_dispatched_statuses_and_the_skipped_gate(name):
+    assert body_problems(_body_text(name)) == [], name
+
+
+def test_body_check_fires_when_a_context_or_the_gap_sentence_is_dropped():
+    for name in sorted(CALLERS):
+        t = _body_text(name)
+        assert t.replace("dispatched-ci / a11y", "x") != t
+        assert any("a11y" in p for p in body_problems(t.replace("dispatched-ci / a11y", "x"))), name
+        assert any("declared-field" in p for p in body_problems(t.replace("declared-field", "x"))), name
+
+
+def test_reusable_never_expands_workflows_unquoted():
+    """W3b-F (c): `for wf in $WORKFLOWS` globs and word-splits an input; the validated array must be used."""
+    run = strip_shell_comments(REUSABLE.read_text(encoding="utf-8"))
+    assert not re.search(r"\bin\s+\$\{?WORKFLOWS", run), "unquoted $WORKFLOWS expansion"
+    planted = run.replace('"${wf_list[@]}"', "$WORKFLOWS", 1)
+    assert re.search(r"\bin\s+\$\{?WORKFLOWS", planted)  # the pattern fires on the old form

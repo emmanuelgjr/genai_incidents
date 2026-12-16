@@ -212,6 +212,9 @@ def make_build_scripts(makefile_text: str) -> list[str]:
     return out
 
 
+BUILD_STEP_OK_IF = ("success()", "${{ success() }}", "steps.changed.outputs.changed == 'true'")  # atlas: no-op when upstream is unchanged
+
+
 def refresh_build_problems(wf_text: str, job: str, makefile_text: str, exempt: dict) -> list[str]:
     doc = yaml.safe_load(wf_text)
     run = "\n".join(s.get("run", "") for s in doc["jobs"][job]["steps"])
@@ -227,6 +230,22 @@ def refresh_build_problems(wf_text: str, job: str, makefile_text: str, exempt: d
             problems.append(f"{job}: `make build` runs {script} but this workflow never does")
     if not (uses_make_build or any("python scripts/render_docs_stats.py" in c for c in cmds)):
         problems.append(f"{job}: render_docs_stats.py never runs")
+    # P4 (W3b-F b): the step that runs the build must itself be fatal. A build that fails
+    # but lets the job go green opens a PR from stale artifacts.
+    for step in doc["jobs"][job]["steps"]:
+        lines = [ln.strip() for ln in step.get("run", "").splitlines() if ln.strip() and not ln.strip().startswith("#")]
+        if not any(re.match(r"make\b.*\bbuild\b", c) or "python scripts/merge_and_dedupe.py" in c for c in lines):
+            continue
+        label = f"{job}: build step {step.get('name')!r}"
+        if step.get("continue-on-error"):
+            problems.append(f"{label} must be fatal (continue-on-error)")
+        if str(step.get("if", "success()")).strip() not in BUILD_STEP_OK_IF:
+            problems.append(f"{label} must be fatal (disabling if: {step.get('if')!r})")
+        for c in lines:
+            if re.search(r"\|\||;\s*(true|:)\s*$|\bset\s+\+e\b|\bset\s+\+o\s+errexit\b", c):
+                problems.append(f"{label} must be fatal (error-swallowing shell: {c!r})")
+        if step.get("shell") and not str(step["shell"]).startswith(("bash", "sh")):
+            problems.append(f"{label} must be fatal (custom shell {step['shell']!r})")
     drift = [c for c in cmds if c in ("make check-stats-drift",) or "python scripts/check_stats_drift.py" in c]
     if not drift:
         problems.append(f"{job}: check_stats_drift.py (make check-stats-drift) never runs")
@@ -289,6 +308,12 @@ def test_refresh_build_parity_check_fires():
     fires(atlas.replace("python scripts/lint_atlas_ids.py 2>&1 | tee", "echo | tee"), "refresh", {}, "lint_atlas_ids.py")
     fires(atlas.replace("        if: steps.changed.outputs.changed == 'true'\n        id: build", "        if: false\n        id: build"), "refresh", ex_atlas, "hard gate")
     fires(auto.replace("          python scripts/validate.py\n          python scripts/lint_atlas_ids.py\n", "          python scripts/lint_atlas_ids.py\n"), "refresh", {}, "validate.py")
+    # P4: the build step made non-fatal, three ways (gate probe P4 was the first)
+    fires(cve.replace("        run: make build", "        continue-on-error: true\n        run: make build"), "enrich", {}, "must be fatal (continue-on-error)")
+    fires(cve.replace("        run: make build", "        run: make build || true"), "enrich", {}, "must be fatal (error-swallowing")
+    fires(cve.replace("        run: make build", "        if: always() && false\n        run: make build"), "enrich", {}, "disabling if:")
+    fires(auto.replace("          python scripts/merge_and_dedupe.py\n", "          python scripts/merge_and_dedupe.py || true\n", 1), "refresh", {}, "error-swallowing")
+    fires(atlas.replace("        if: steps.changed.outputs.changed == 'true'\n        id: build", "        if: always()\n        id: build"), "refresh", ex_atlas, "disabling if:")
     # control: the unmutated files are clean
     assert refresh_build_problems(cve, "enrich", mk, {}) == []
 
