@@ -796,6 +796,10 @@ The gate then re-runs only the Verification blocks plus string checks.
   - 16ea3d91: advisories A1 (DATA_DICTIONARY clause) and A3 (`_fresh_worktree` refuses registered worktrees).
   - Data diff empty. Validate 49826404131 dispatched.
   - **RE-GATE sent to `gate-d189`.**
+- **FD-7 (foreman, D196 scope): NOTICE ships with code copies only.** That means the wheel, the sdist and the GitHub source archives. It does not go into `export_integrity.NOTICE_FILES` or the data bundles (HF, Pages, STIX, TAXII, MISP, release assets).
+  - `notice-eng` refuted the brief's premise ("ships wherever NOTICE-DATA ships"). Those bundles are data-only, under LICENSE-DATA/NOTICE-DATA. Their Apache-2.0 text covers ATLAS/garak content in the data, not this project's code.
+  - Adding NOTICE to them would change generated trees and checksums on 5 surfaces for no §4(d) duty.
+  - A test or CHANGELOG line must state the split.
 
 - **W6/R32 (#135):** pushed 84e45abb with its report in the PR body ("Gate pending"). The board never recorded the report; the next step is red-reviewer. It conflicts in `data/` with the coming refresh PR and #136, so the merge order goes to the user.
 
