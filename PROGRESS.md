@@ -813,6 +813,7 @@ The gate then re-runs only the Verification blocks plus string checks.
   - Suite: 2202 passed, 9 skipped, 1 xfailed (venv).
   - `python -m build`: NOTICE is in both the sdist and the wheel `dist-info/licenses`.
   - Data diff empty.
+  - **Head correction:** the specialist pushed **a24d5e83** (+1 test pinning FD-7: NOTICE not in NOTICE_FILES; fire-proven) before the gate began. The gate was re-pointed to a24d5e83. Foreman error: the brief named 66226a9b without re-reading ls-remote.
   - **GATE DISPATCHED** `gate-d196`, with string checks asked for: NOTICE's code/doc path lists vs dep5 (src/, docs/), the §4(d) wording, and copyright-line agreement.
 
 - **W6/R32 (#135):** pushed 84e45abb with its report in the PR body ("Gate pending"). The board never recorded the report; the next step is red-reviewer. It conflicts in `data/` with the coming refresh PR and #136, so the merge order goes to the user.
