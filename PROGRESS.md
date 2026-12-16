@@ -800,6 +800,20 @@ The gate then re-runs only the Verification blocks plus string checks.
   - `notice-eng` refuted the brief's premise ("ships wherever NOTICE-DATA ships"). Those bundles are data-only, under LICENSE-DATA/NOTICE-DATA. Their Apache-2.0 text covers ATLAS/garak content in the data, not this project's code.
   - Adding NOTICE to them would change generated trees and checksums on 5 surfaces for no §4(d) duty.
   - A test or CHANGELOG line must state the split.
+- **D196 REPORTED** (`notice-eng`, head **66226a9b**, pushed, ls-remote equal; merge-tree clean vs f82a3155). **PR #149.**
+  - 7 files, +66/-3:
+    - NOTICE (15 lines, "Copyright 2026 Emmanuel G. Jr.");
+    - pyproject license-files and the sdist include list;
+    - check_wheel_licences ALWAYS;
+    - a dep5 `Files: NOTICE` stanza;
+    - a README row and pointer;
+    - a CHANGELOG line;
+    - 3 tests.
+  - Fire-proofs: 6 plants, each failing.
+  - Suite: 2202 passed, 9 skipped, 1 xfailed (venv).
+  - `python -m build`: NOTICE is in both the sdist and the wheel `dist-info/licenses`.
+  - Data diff empty.
+  - **GATE DISPATCHED** `gate-d196`, with string checks asked for: NOTICE's code/doc path lists vs dep5 (src/, docs/), the §4(d) wording, and copyright-line agreement.
 
 - **W6/R32 (#135):** pushed 84e45abb with its report in the PR body ("Gate pending"). The board never recorded the report; the next step is red-reviewer. It conflicts in `data/` with the coming refresh PR and #136, so the merge order goes to the user.
 
