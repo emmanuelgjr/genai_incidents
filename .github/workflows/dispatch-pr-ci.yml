@@ -27,11 +27,18 @@ name: Dispatch PR CI (reusable)
 # KNOWN GAP (W3b-F d): validate.yml's "Declared-field per-entity delta vs the PR base" step
 # (scripts/check_field_delta.py) is `github.event_name == 'pull_request'` only, so a dispatched
 # validate run skips it. Chosen: leave it skipped and say so in each refresh PR body. Measured
-# on refresh PR #141 (merge 3698b289, baseline 3698b289^1): the gate reports 8 undeclared findings
-# (7 changed fields: last_seen on 462 rows, tags on 460, corpus and label_method on 57 each, and
-# three smaller ones; plus 25 rows added). A refresh changes those by design and the bot branch is recreated every run, so it can
-# carry no declaration in .github/field-delta-declarations.json; enforcing the gate on a
-# dispatched run would make every refresh PR red with no route to green.
+# on refresh PR #141 (merge 3698b289, baseline 3698b289^1): the gate reports 9 undeclared
+# findings (errors=9): 8 changed fields (last_seen 462 rows, updated 462, tags 460, corpus 57,
+# label_method 57, affected 7, description 7, status_reason 1) plus 25 rows added. A refresh
+# changes those by design. Enforcing the gate on a dispatched run would make every refresh PR
+# red, and the declaration route does not fit: a declaration written by the same automation
+# that makes the change would be vacuous (the party making the change declares it), and a
+# declaration expires, failing the next PR's gate once the change is in its baseline.
+#
+# MISSING STATUS (W3b-F d): the job can run and post nothing: refused input before the head
+# resolved (bad branch), an unresolvable branch head, or every status POST failing. Each only
+# warns / errors in this job's log; the caller still ends green (continue-on-error). A refused
+# `workflows` input on a resolvable head posts `error` on both contexts.
 #
 # CONCURRENCY HOLD (W3b-F f): the caller's workflow-level group (`auto-refresh`, `atlas-refresh`,
 # `cve-enrich`; cancel-in-progress false) is held until this called job ends, so a second run of
@@ -100,20 +107,6 @@ jobs:
               echo "::error::dispatch-pr-ci: refusing branch input '$BRANCH' (allowed: letters, digits, . _ / - ; no leading dash, no ..)"
               exit 1 ;;
           esac
-          read -r -a wf_list <<< "$WORKFLOWS"   # word-split only: no glob expansion, unlike an unquoted $WORKFLOWS
-          if [ "${#wf_list[@]}" -eq 0 ]; then
-            echo "::error::dispatch-pr-ci: the workflows input is empty; nothing to dispatch"
-            exit 1
-          fi
-          for wf in "${wf_list[@]}"; do
-            case "$wf" in
-              validate.yml | a11y.yml) ;;  # the explicit allowlist: the two PR checks a refresh PR lacks
-              *)
-                echo "::error::dispatch-pr-ci: refusing workflow '$wf' (allowed: validate.yml, a11y.yml)"
-                exit 1 ;;
-            esac
-          done
-
           sha="$(gh api "repos/$repo/git/ref/heads/$BRANCH" --jq .object.sha)" || sha=""
           if [ -z "$sha" ]; then
             echo "::warning::could not resolve the head of $BRANCH; CI is still dispatched but no commit statuses will be posted"
@@ -126,6 +119,26 @@ jobs:
             gh api -X POST "repos/$repo/statuses/$sha" "${args[@]}" > /dev/null \
               || echo "::warning::could not post commit status $1=$2"
           }
+
+          refuse() {  # refuse <message>: loud, and visible on the PR where the head resolved
+            echo "::error::dispatch-pr-ci: $1"
+            for c in validate a11y; do post "dispatched-ci / $c" error "dispatch refused (invalid input): no independent CI for this head"; done
+            exit 1
+          }
+          case "$WORKFLOWS" in
+            *$'\n'*) refuse "the workflows input must be one line (a newline was given)" ;;
+          esac
+          read -r -a wf_list <<< "$WORKFLOWS"   # word-split only: no glob expansion, unlike an unquoted $WORKFLOWS
+          if [ "${#wf_list[@]}" -eq 0 ]; then
+            refuse "the workflows input is empty; nothing to dispatch"
+          fi
+          for wf in "${wf_list[@]}"; do
+            case "$wf" in
+              validate.yml | a11y.yml) ;;  # the explicit allowlist: the two PR checks a refresh PR lacks
+              *)
+                refuse "refusing workflow '$wf' (allowed: validate.yml, a11y.yml)" ;;
+            esac
+          done
 
           t0="$(date -u +%Y-%m-%dT%H:%M:%SZ)"
           declare -A state announced

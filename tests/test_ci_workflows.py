@@ -220,7 +220,7 @@ def refresh_build_problems(wf_text: str, job: str, makefile_text: str, exempt: d
     run = "\n".join(s.get("run", "") for s in doc["jobs"][job]["steps"])
     cmds = [ln.strip() for ln in run.splitlines() if not ln.strip().startswith("#")]
     problems = []
-    uses_make_build = any(re.fullmatch(r"make build", c) for c in cmds)
+    uses_make_build = any(re.match(r"make build(\s|;|$)", c) for c in cmds)  # also `make build 2>&1 | tee x`: fatality is checked below
     for script in make_build_scripts(makefile_text):
         if uses_make_build or script in exempt:
             continue
@@ -241,11 +241,24 @@ def refresh_build_problems(wf_text: str, job: str, makefile_text: str, exempt: d
             problems.append(f"{label} must be fatal (continue-on-error)")
         if str(step.get("if", "success()")).strip() not in BUILD_STEP_OK_IF:
             problems.append(f"{label} must be fatal (disabling if: {step.get('if')!r})")
+        run_text = "\n".join(lines)
         for c in lines:
-            if re.search(r"\|\||;\s*(true|:)\s*$|\bset\s+\+e\b|\bset\s+\+o\s+errexit\b", c):
+            c_ = re.sub(r"\|\|\s*exit\s+[1-9]\d*\b", "", c)  # `|| exit 1` keeps the failure
+            if re.search(r"\|\||;\s*(true|:)\s*$|\bset\s+\+e\b|\bset\s+\+o\s+errexit\b", c_):
                 problems.append(f"{label} must be fatal (error-swallowing shell: {c!r})")
-        if step.get("shell") and not str(step["shell"]).startswith(("bash", "sh")):
-            problems.append(f"{label} must be fatal (custom shell {step['shell']!r})")
+        shell = str(step.get("shell") or "").strip()
+        if shell:
+            if not re.match(r"(ba)?sh\b", shell):
+                problems.append(f"{label} must be fatal (custom shell {shell!r})")
+            elif shell != "bash" and not re.search(r"(^|\s)-[A-Za-z]*e[A-Za-z]*(\s|$)", shell):
+                problems.append(f"{label} must be fatal (shell {shell!r} has no -e)")
+        # a pipeline hides the left side's failure unless pipefail is on or PIPESTATUS is checked
+        # (GitHub's default `bash -e {0}` has no pipefail; plain `shell: bash` is `bash -eo pipefail {0}`)
+        piped = any(re.search(r"(?<!\|)\|(?!\|)", c) for c in lines if not c.startswith(("echo", "cat ", "printf")))
+        has_pipefail = (bool(re.search(r"set\s+-[A-Za-z]*o\s+pipefail", run_text))
+                        or "PIPESTATUS" in run_text or shell == "bash" or "pipefail" in shell)
+        if piped and not has_pipefail:
+            problems.append(f"{label} must be fatal (a pipeline without pipefail or a PIPESTATUS check hides the build's exit code)")
     drift = [c for c in cmds if c in ("make check-stats-drift",) or "python scripts/check_stats_drift.py" in c]
     if not drift:
         problems.append(f"{job}: check_stats_drift.py (make check-stats-drift) never runs")
@@ -314,6 +327,17 @@ def test_refresh_build_parity_check_fires():
     fires(cve.replace("        run: make build", "        if: always() && false\n        run: make build"), "enrich", {}, "disabling if:")
     fires(auto.replace("          python scripts/merge_and_dedupe.py\n", "          python scripts/merge_and_dedupe.py || true\n", 1), "refresh", {}, "error-swallowing")
     fires(atlas.replace("        if: steps.changed.outputs.changed == 'true'\n        id: build", "        if: always()\n        id: build"), "refresh", ex_atlas, "disabling if:")
+    # W3b-F bounce 1 (b): a pipe without pipefail, and a shell with no -e
+    fires(cve.replace("        run: make build", "        run: make build 2>&1 | tee build.log"), "enrich", {}, "pipeline without pipefail")
+    fires(cve.replace("        run: make build", "        shell: bash {0}\n        run: make build"), "enrich", {}, "has no -e")
+    fires(cve.replace("        run: make build", "        shell: pwsh\n        run: make build"), "enrich", {}, "custom shell")
+    # ... and the same edits made safe must stay allowed (controls)
+    for ok in ("        run: make build 2>&1 | tee build.log; exit \"${PIPESTATUS[0]}\"",
+               "        run: |\n          set -o pipefail\n          make build 2>&1 | tee build.log",
+               "        shell: bash\n        run: make build 2>&1 | tee build.log",
+               "        shell: bash -eo pipefail {0}\n        run: make build",
+               "        run: make build || exit 1"):
+        assert refresh_build_problems(cve.replace("        run: make build", ok, 1), "enrich", mk, {}) == [], ok
     # control: the unmutated files are clean
     assert refresh_build_problems(cve, "enrich", mk, {}) == []
 
