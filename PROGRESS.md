@@ -752,6 +752,12 @@ The gate then re-runs only the Verification blocks plus string checks.
 
 - **✅ D191-F DONE (2026-12-15), merge 4bc1c138** (PR #146). gate-d191f: BOUNCE #1 (pyproject comment tag history), then **PASS on 0683e103, 0 defects**. Verdict (agreement 5): "The one defect from bounce 1 ... is fixed where it was made. Nothing else changed." Gate route: tomllib-parsed all 16 tags (v2.0.0–v2.13.0 'MIT'; v2.14.0 'MIT AND CC-BY-4.0'). **CI (7e):** Validate 49646067680 (2206 passed per leg), Windows 49646067681, a11y 49646067695, all success. Step-6 strays: none.
   - **Advisories → D191-F2:** the test_licence_consistency.py:1 docstring "relicence from the release after v2.14.0"; README:144 "the licences change after it" (re-check at the cut); CITATION/zenodo "the D191 licence files" internal label (replaced at the cut by FD-6); SOURCE_LICENSES CC-guidance pointer without a URL.
+- **Main CI (7a) on 4bc1c138 (D191-F merge), checked 2026-12-16 [R] (`gh run list --commit`):** Validate dataset, Windows tests, Site accessibility + integrity, Deploy GitHub Pages and Push on main are all success. The board push ff0d66ff: Validate, Windows and Push on main are success.
+- **⚖ USER RULING D196 (2026-12-16): "add NOTICE".** This answers the open question above (an Apache §4(d) NOTICE file naming the code rights-holder, "Emmanuel G. Jr." per D191-3). NOTICE-DATA stays the data notice.
+- **DISPATCHED D196** to distribution-engineer `notice-eng`. Worktree C:/repos/gi-wt-notice; branch ws6/notice-apache-4d-2026-12-16 @ff0d66ff.
+  - Scope: a root NOTICE file that ships wherever NOTICE-DATA ships (wheel license-files, sdist, export_integrity NOTICE_FILES, release assets, check_wheel_licences ALWAYS), with dep5 coverage, a README Licensing line, a CHANGELOG line and a fire-proven test.
+  - Expected data delta: zero.
+- **D189-F1 (#145):** CI on head 1e135f92 is all green (validate 3.12/3.13, windows, a11y, package-compat 3.10/3.11, required-gate, CodeQL). The verdict was re-requested from `gate-d189` on 2026-12-16 (agreement 3).
 
 - **W6/R32 (#135):** pushed 84e45abb with its report in the PR body ("Gate pending"). The board never recorded the report; the next step is red-reviewer. It conflicts in `data/` with the coming refresh PR and #136, so the merge order goes to the user.
 
