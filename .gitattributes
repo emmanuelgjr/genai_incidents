@@ -15,6 +15,7 @@
 *.css           text eol=lf
 *.js            text eol=lf
 *.txt           text eol=lf
+NOTICE          text eol=lf
 NOTICE-DATA     text eol=lf
 LICENSE-DATA    text eol=lf
 LICENSE         text eol=lf

@@ -349,3 +349,71 @@ def test_notice_is_code_only_and_not_in_the_data_bundle_notice_set():
     import export_integrity as ei
     assert "NOTICE" not in ei.NOTICE_FILES
     assert "NOTICE-DATA" in ei.NOTICE_FILES
+
+
+# --- NOTICE hardening (gate-d196 bounce 1) ------------------------------------------------
+
+
+def _ws(s: str) -> str:
+    return re.sub(r"\s+", " ", s)
+
+
+def _gitattributes_pins_notice_lf(text: str) -> bool:
+    return any(ln.split()[:1] == ["NOTICE"] and "eol=lf" in ln.split() for ln in text.splitlines())
+
+
+def test_gitattributes_pins_notice_to_lf_like_its_sibling_licence_files():
+    text = (ROOT / ".gitattributes").read_text(encoding="utf-8")
+    for sibling in ("NOTICE-DATA", "LICENSE-DATA", "LICENSE"):
+        assert any(ln.split()[:1] == [sibling] and "eol=lf" in ln.split() for ln in text.splitlines()), sibling
+    assert _gitattributes_pins_notice_lf(text)
+    assert not _gitattributes_pins_notice_lf(text.replace("NOTICE          text eol=lf\n", ""))  # fires
+
+
+def _dep5_notice_stanza_errors(dep5: str) -> list[str]:
+    stanzas = [s for s in re.split(r"\r?\n\r?\n", dep5) if re.match(r"Files: NOTICE\s*\r?\n", s)]
+    if len(stanzas) != 1:
+        return [f"expected one 'Files: NOTICE' stanza, found {len(stanzas)}"]
+    s = stanzas[0]
+    errs = []
+    if not re.search(r"^License: Apache-2\.0\s*$", s, re.M):
+        errs.append("NOTICE stanza is not License: Apache-2.0")
+    if not re.search(r"^Copyright: 2026 Emmanuel G\. Jr\.\s*$", s, re.M):
+        errs.append("NOTICE stanza lacks 'Copyright: 2026 Emmanuel G. Jr.'")
+    return errs
+
+
+def test_dep5_covers_notice_as_apache_with_the_holder():
+    dep5 = (ROOT / ".reuse" / "dep5").read_text(encoding="utf-8")
+    assert _dep5_notice_stanza_errors(dep5) == []
+    assert _dep5_notice_stanza_errors(dep5.replace("Files: NOTICE\r\n", "Files: NOTICEX\r\n").replace("Files: NOTICE\n", "Files: NOTICEX\n"))
+    i = dep5.index("Files: NOTICE")
+    j = dep5.index("License: Apache-2.0", i)
+    assert _dep5_notice_stanza_errors(dep5[:j] + "License: CC-BY-SA-4.0" + dep5[j + len("License: Apache-2.0"):])
+    assert _dep5_notice_stanza_errors(dep5.replace("Copyright: 2026 Emmanuel G. Jr.\r\nLicense: Apache-2.0\r\nComment: Apache-2.0 section 4(d)",
+                                                  "Copyright: 2026 Someone\r\nLicense: Apache-2.0\r\nComment: Apache-2.0 section 4(d)")
+                                      .replace("Copyright: 2026 Emmanuel G. Jr.\nLicense: Apache-2.0\nComment: Apache-2.0 section 4(d)",
+                                               "Copyright: 2026 Someone\nLicense: Apache-2.0\nComment: Apache-2.0 section 4(d)"))
+
+
+def _notice_copyright_line_ok(text: str) -> bool:
+    return any(ln.startswith("Copyright ") and "Emmanuel G. Jr." in ln for ln in text.splitlines())
+
+
+def test_notice_has_a_copyright_line_for_the_holder():
+    text = (ROOT / "NOTICE").read_text(encoding="utf-8")
+    assert _notice_copyright_line_ok(text)
+    assert not _notice_copyright_line_ok(text.replace("Copyright 2026 Emmanuel G. Jr.\n", ""))  # name survives elsewhere
+
+
+def test_notice_quotes_license_4d_verbatim_and_scopes_the_bundled_data():
+    notice = _ws((ROOT / "NOTICE").read_text(encoding="utf-8"))
+    lic = _ws((ROOT / "LICENSE").read_text(encoding="utf-8"))
+    quoted = re.search(r'"(include a readable copy[^"]*)"', notice)
+    assert quoted and quoted.group(1) in lic
+    assert "src/genai_incidents/data/" in notice and "not of the code" in notice
+    # the directory the clause names exists and holds the dataset copies
+    bundled = ROOT / "src" / "genai_incidents" / "data"
+    assert (bundled / "incidents.min.json").is_file()
+    # fires: an altered quotation is no longer in LICENSE
+    assert quoted.group(1).replace("readable copy", "readable duplicate") not in lic
