@@ -160,3 +160,23 @@ def test_pin_is_load_bearing_on_the_committed_build():
     entry = {k: r.get(k) for k in ("title", "description", "tags", "source_ids", "cve_ids")}
     assert m._classify_corpus(entry) == "ai-harm"
     assert m._classify_corpus(entry, {}) == "security"   # without the pin (option a)
+
+
+def _audit_mismatches(acc) -> tuple[set, set]:
+    rows = json.loads((ROOT / "data" / "incidents.json").read_text(encoding="utf-8"))["incidents"]
+    ov = json.loads((ROOT / "data" / "curation_overrides.json").read_text(encoding="utf-8"))["overrides"]
+    keys = {k for k, v in ov.items() if isinstance(v, dict) and "corpus" in v}
+    overridden = {r["id"] for r in rows if keys & set(r.get("source_ids") or [])}
+    mism = {r["id"] for r in rows if acc.is_aiid(r) and acc.reclassify(r, "HEAD") != r.get("corpus")}
+    return mism, overridden
+
+
+def test_audit_reclassify_reads_the_pin():
+    """D189-F1 bounce 1: scripts/audit/aiid_corpus_audit.reclassify() passed no source_ids, so
+    it scored every AIID row without the pinned MIT text (204 mismatches instead of 1). Fails on
+    any caller-side drop of source_ids or of the pin: only corpus-overridden rows may disagree."""
+    sys.path.insert(0, str(ROOT / "scripts" / "audit"))
+    import aiid_corpus_audit as acc
+    mism, overridden = _audit_mismatches(acc)
+    assert mism <= overridden, sorted(mism - overridden)[:10]
+    assert "INC-07572" in mism  # the AIID-195 override: the classifier alone says security

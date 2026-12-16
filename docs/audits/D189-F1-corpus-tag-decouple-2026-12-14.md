@@ -156,6 +156,12 @@ So (a) would fix roughly 30 to 40 rows and break roughly 165 to 175.
 - An AIID record ingested after `ae16b9b8` has no pin entry. Its corpus comes from its title and description, which is what (a) does for every row.
 - A pinned record whose upstream domain later changes keeps its corpus, while its published `tags` show the new domain. A consumer can therefore see `corpus: ai-harm` with `label_method.corpus: rule` next to a live tag that no longer contains `discriminat`. `DATA_DICTIONARY.md` states this.
 
+*Update 2026-12-16 (D189-F1 bounce 1, gate-d189 on 1e135f92):*
+- *§7 and §8 missed one in-repo caller. `scripts/audit/aiid_corpus_audit.py` `reclassify()` built its entry without `source_ids`, so after this change it scored every AIID row without the pinned MIT text, that is, as option (a). `paths --ref <main>` reported 204 mismatches instead of 1. No build path was affected: the data delta stays empty.*
+- *Fix: that script's `corpus_text`, `reclassify` and `path_of` now pass `source_ids` and are ref-faithful. They use the pin committed at `--ref`, or, for a ref that predates the pin, that ref's own live MIT tags. Run on the fixed branch, `paths` (at 8753a7fe and at main), `crosscheck`, `flip` and `project` print byte-identical output to the same commands on origin/main's pre-D189 code: 0 and 1 (INC-07572) mismatches. `tests/test_d189_corpus_mit_pin.py::test_audit_reclassify_reads_the_pin` guards this, and it fires (204) when `source_ids` is dropped.*
+- *A full grep of the callers (calls of `_classify_corpus`, `_classify_corpus_with_method` and `_corpus_tags`, and re-implementations of the title + description + tags text) found no other non-synthetic caller that omits `source_ids`. `tests/test_aiid_corpus_inc07572.py` omitted them on a real row (AIID-195); its verdict did not change, because security wins through `rce`, but it now passes them.*
+- *Non-MIT tags are still read by the classifier unchanged (§8, "every other tag"). Only `mit-risk-domain:*` is swapped for the pin.*
+
 ## 9. Checks that can fail (agreement 6): each one shown failing
 
 | check | input that makes it fail | shown |
