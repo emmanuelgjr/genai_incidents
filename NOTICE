@@ -14,6 +14,6 @@ part of the Derivative Works"; this file is that NOTICE file.
 The dataset and documentation (data/, INCIDENTS.md, mappings/, docs/) are
 licensed separately under CC BY-SA 4.0; see LICENSE-DATA, and NOTICE-DATA for
 how that grant applies and the upstream attributions it carries. The dataset
-copies bundled inside the package (src/genai_incidents/data/) are part of the
+files bundled inside the package (src/genai_incidents/data/) are part of the
 dataset, not of the code. The project name and endorsement policy are in
 TRADEMARK.md.

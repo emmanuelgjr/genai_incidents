@@ -417,3 +417,38 @@ def test_notice_quotes_license_4d_verbatim_and_scopes_the_bundled_data():
     assert (bundled / "incidents.min.json").is_file()
     # fires: an altered quotation is no longer in LICENSE
     assert quoted.group(1).replace("readable copy", "readable duplicate") not in lic
+
+
+# --- D196-F: pins left as advisories by gate-d196 --------------------------------------
+
+
+def _git_check_attr(cwd: Path) -> dict[str, str]:
+    import subprocess
+    out = subprocess.run(["git", "check-attr", "eol", "text", "--", "NOTICE"], cwd=cwd, check=True,
+                         capture_output=True, text=True).stdout
+    return {ln.split(":")[1].strip(): ln.split(":")[2].strip() for ln in out.splitlines()}
+
+
+def test_git_check_attr_resolves_notice_to_text_eol_lf_and_an_override_is_caught(tmp_path):
+    import subprocess
+    assert _git_check_attr(ROOT) == {"eol": "lf", "text": "set"}
+    # fire: a later overriding line (the text-level test passes on this input; check-attr does not)
+    subprocess.run(["git", "init", "-q", str(tmp_path)], check=True)
+    ga = (ROOT / ".gitattributes").read_text(encoding="utf-8")
+    (tmp_path / ".gitattributes").write_text(ga + "NOTICE text eol=crlf\n", encoding="utf-8", newline="\n")
+    assert _gitattributes_pins_notice_lf((tmp_path / ".gitattributes").read_text(encoding="utf-8"))
+    assert _git_check_attr(tmp_path) == {"eol": "crlf", "text": "set"}
+
+
+def test_notice_code_sentence_excludes_data_dir_and_bundled_dataset_files_are_dataset():
+    import json
+    notice = _ws((ROOT / "NOTICE").read_text(encoding="utf-8"))
+    assert "src/genai_incidents/ apart from its data/ directory" in notice
+    assert "The dataset files bundled inside the package (src/genai_incidents/data/)" in notice
+    bundled = ROOT / "src" / "genai_incidents" / "data"
+    stats = json.loads((ROOT / "data" / "stats.json").read_text(encoding="utf-8"))
+    files = sorted(p.name for p in bundled.iterdir() if p.is_file())
+    assert files == ["id_deprecations.json", "incidents.min.json", "taxonomy_versions.json"], files
+    for name in ("id_deprecations.json", "incidents.min.json"):
+        assert (bundled / name).read_bytes() == (ROOT / "data" / name).read_bytes(), name
+    assert json.loads((bundled / "taxonomy_versions.json").read_text(encoding="utf-8")) == stats["taxonomy_versions"]

@@ -10,6 +10,7 @@ ingest expansions, patch bumps for routine refreshes and bug fixes.
 ### Added
 
 - **`NOTICE` (Apache-2.0 section 4(d)).** A root `NOTICE` file names the code's rights-holder (Emmanuel G. Jr.), states that the code is Apache-2.0 (`LICENSE`), and points to `LICENSE-DATA`/`NOTICE-DATA` for the data and `TRADEMARK.md`. It ships in the wheel (`license-files`) and the sdist, and `scripts/check_wheel_licences.py` now requires it. It is not copied into the data-only bundles (HF, Pages, STIX, TAXII, MISP, release assets), which carry `NOTICE-DATA`.
+- `NOTICE` now says the files under `src/genai_incidents/data/` are dataset files, not code, and `NOTICE-DATA` notes that copies of the code also carry `NOTICE`.
 
 ### Changed - LICENCE CHANGE after v2.14.0: data CC BY-SA 4.0, code Apache-2.0 (D191, user ruling 2026-12-14)
 
