@@ -258,6 +258,12 @@ License: Apache-2.0
 Comment: Pure, unmodified Apache License 2.0 text, so that license detectors
  match it cleanly.
 
+Files: NOTICE
+Copyright: 2026 Emmanuel G. Jr.
+License: Apache-2.0
+Comment: Apache-2.0 section 4(d) attribution notice for the code; the data
+ notice is NOTICE-DATA.
+
 Files: LICENSE-DATA
 Copyright: 2026 Emmanuel G. Jr. and contributors
 License: CC-BY-SA-4.0
