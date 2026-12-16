@@ -823,6 +823,25 @@ The gate then re-runs only the Verification blocks plus string checks.
   - **(e)** D127 parses YAML and ignores comments.
   - **(f)** The hold bound is documented: dispatch 100 min; worst-case chains 220/150/250 min; validate p90 36 and max 47 over 50 runs. No caps changed.
   - **GATE DISPATCHED** `gate-w3bf` (fresh), asked for a regression hunt on caller inputs and branch names vs the new allowlist and regex, plus independent fires.
+- **✅ D189-F1 DONE (2026-12-16), merge b920e2ec** (PR #145). gate-d189 BOUNCE #1 (aiid_corpus_audit reclassify omits source_ids), then **PASS on 16ea3d91, 0 defects**.
+  - Verdict (agreement 5): "Bounce-1 defect fixed and verified by a different route. CI green on the head."
+  - **Evidence:**
+    - **E1:** 8 audit commands (paths at 3 refs, crosscheck x2, project, flip, avscan) are cmp-identical to the pre-D189 code. `paths --ref 16ea3d91` gives 1 ['INC-07572'] (204 at gate 1); 8753a7fe gives 0.
+    - **E2 (own route, live tags mutated D1→D4 on 1,679 AIID rows):** a ref with the pin gives 1 mismatch; a pre-pin ref (live mode) gives 204. corpus_text plus the pin equals _corpus_tags on 1,679/1,679.
+    - **E3:** the `_LIVE` sentinel appears only when the ref predates the pin, and reaches no other branch.
+    - **E4:** the new test fires when source_ids is dropped.
+    - **E5:** the gate's own caller grep finds no real-row caller that omits source_ids.
+    - **E6:** the A3 guard fired, with no worktree added.
+    - **E7:** 8 build steps rc 0 with porcelain empty; check_field_delta added=0 removed=0 errors=0; pin --check ok (1757); data/incidents.json blob 319d127a unchanged.
+    - **E8:** the docs are true as written.
+    - **E9:** suite 2198 passed. The 24 HF pyarrow/numpy local-env failures are identical to gate 1 and the control.
+  - **CI (7e) on 16ea3d91:** Validate 49826404131 / 49826419743, Windows 49826420005, a11y 49826419840 and CodeQL 49826404894, all success.
+  - Step-6 strays: main-tree porcelain empty.
+  - **Advisories → D189-F2:**
+    - R2-A1: aiid_corpus_audit `dryrun` still force-removes `--scratch`; reuse `_fresh_worktree()`.
+    - R2-A2 (= gate-1 A4): an internally consistent pin edit passes the build loader; only `--check` in CI catches it.
+    - R2-A3: pin_at() treats any CalledProcessError as "predates the pin"; test path existence explicitly.
+  - **Unblocks:** RCF-F2 (#136 ATLAS 2026.11 re-run from main).
 - **⛔ W3b-F BOUNCE #1 (gate-w3bf on a198c7a6), 3 defects.** CI was still running at send time (CodeQL 49833788570 passed; Validate 49833797243 and Windows 49833797308 in progress).
   1. **(d) wrong published figure.** dispatch-pr-ci.yml:30-32 and CHANGELOG:12 say "8 undeclared findings (7 changed fields … plus 25 rows added)". The gate re-ran check_field_delta on 3698b289^1..3698b289 and got **errors=9**: @added x25, affected x7, corpus x57, description x7, label_method x57, last_seen x462, status_reason x1, tags x460, updated x462. That is 8 fields plus @added, and `updated` is omitted from the text. A second route (its own per-field diff, also over the PR's base..head ce52489c..7419b97b) agrees. The conclusion stands; the number does not.
   2. **(d) false diagnostic in PR bodies.** auto-refresh.yml:530 and cve-enrich.yml:150 say a missing status means the dispatch job did not run. It does run and posts nothing in three cases: (i) the new refusal path, :98-115, exits 1 before the sha (probe: rc=1, posts=0); (ii) an unresolvable head, :117-119; (iii) every POST failing, :126-127, which only warns. The caller still ends success (continue-on-error), with only an ::error:: annotation. atlas-refresh's "missing or not green" is fine.
