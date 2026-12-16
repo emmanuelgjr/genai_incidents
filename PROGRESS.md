@@ -950,6 +950,14 @@ The gate then re-runs only the Verification blocks plus string checks.
     - **Foreman measured [R]:** `cmp LICENSE-DATA LICENSES/CC-BY-SA-4.0.txt` gives identical, so the wheel carries the CC BY-SA legal code as LICENSE-DATA. NOTICE-DATA names only LICENSES/Apache-2.0.txt and LICENSES/CC-BY-4.0.txt (grep), which check_wheel_licences enforces. **No missing text.**
     - Goes to **D196-F** as optional consistency.
   - **L4.** CI on 6ad073ba was in progress at sweep time; the foreman will check main CI.
+- **Dependabot #138 (actions/setup-node 5.0.0→7.2.0, a11y.yml) MERGED → b79b3c1f.** Dependabot ignored the rebase request (head is still 0d950f90 from 2026-12-09), so the foreman used a different route [R]:
+  - `git diff d8519d23 origin/main -- .github/workflows/a11y.yml` is empty, so the workflow is unchanged since the PR's base.
+  - In a scratch worktree at origin/main with only the PR's a11y.yml applied, the workflow tests (test_ci_workflows, test_auto_refresh_workflow, test_dispatch_pr_ci) gave 85 passed.
+  - CI on the head was green (a11y pass), and merge-tree was clean.
+- **DISPATCHED D196-F** to `notice-eng`: worktree C:/repos/gi-wt-notice, branch ws6/d196-f-notice-followups-2026-12-16 @b79b3c1f.
+  - Scope: gate A1 (pin the scope words), A2 ("dataset files" wording, measured), A3 (assert check-attr), warden L2 (optional NOTICE-DATA pointer), L3 (optional, with reasoning).
+- **DISPATCHED D189-F2** to `d189-f1`: worktree C:/repos/gi-wt-d189, branch ws2/d189-f2-audit-hardening-2026-12-16 @b79b3c1f.
+  - Scope: R2-A1 (dryrun refuses registered/existing paths), R2-A3 (pin_at checks the path explicitly), and R2-A2 (a build-time pin guard only if it is non-vacuous; otherwise reported).
 - **Dependabot merged (2026-12-16):** **#121** (peter-evans/create-pull-request 8.1.2→8.1.3, refresh workflows) → 6986a944; **#137** (minimatch 11.0.9→11.0.10, tests/a11y lock) → fb86b34b. Both were rebased, all green on the rebased heads 9b7b971b and 25c1a862, and behind main only by board commits; merge-tree clean. After these merges, #145, #149 and #150 all still merge clean. **#138** (setup-node 5→7) has not been rebased by Dependabot (head 0d950f90, 2026-12-09) and stays held.
 
 - **W6/R32 (#135):** pushed 84e45abb with its report in the PR body ("Gate pending"). The board never recorded the report; the next step is red-reviewer. It conflicts in `data/` with the coming refresh PR and #136, so the merge order goes to the user.
