@@ -56,23 +56,56 @@ def is_aiid(r: dict) -> bool:
     return any(str(s).startswith("AIID-") for s in r.get("source_ids") or [])
 
 
-def corpus_text(r: dict) -> str:
-    """The exact text _classify_corpus reads for a non-AIAAIC row."""
+# Update 2026-12-16 (D189-F1 bounce 1): the classifier now reads the AIID MIT-domain pin
+# (ingest/pins/aiid_mit_domain.json) instead of the live `mit-risk-domain:*` tags, looked up by
+# source_ids. reclassify() used to pass no source_ids, so it scored every AIID row as if the MIT
+# text were removed (paths: 204 mismatches at main instead of 1). The helpers below are
+# ref-faithful: they use the pin committed AT --ref, or, for a ref that predates the pin, that
+# ref's own live MIT tags (what the classifier at that ref read). So the 2026-11-24 figures
+# still reproduce at 8753a7fe, and current refs use the current pin.
+PIN_PATH = "ingest/pins/aiid_mit_domain.json"
+_LIVE = "<live-mit-tags>"
+_pin_cache: dict[str, dict | None] = {}
+
+
+def pin_at(ref: str) -> dict | None:
+    """The D189-F1 pin as committed at ref, or None when ref predates it."""
+    if ref not in _pin_cache:
+        try:
+            _pin_cache[ref] = json.loads(git_show(ref, PIN_PATH).decode("utf-8"))["domains"]
+        except subprocess.CalledProcessError:
+            _pin_cache[ref] = None
+    return _pin_cache[ref]
+
+
+def _entry_and_pin(r: dict, ref: str) -> tuple[dict, dict]:
+    e = {k: r.get(k) for k in ("title", "description", "tags", "cve_ids", "source_ids",
+                               "description_source", "aiaaic_seed_facts", "aiaaic_ethical_tags")}
+    pin = pin_at(ref)
+    if pin is None:  # pre-pin ref: the classifier there read the row's live MIT tags
+        live = [t for t in r.get("tags") or [] if str(t).startswith(m._MIT_TAG_PREFIX)]
+        e["source_ids"] = list(r.get("source_ids") or []) + [_LIVE]
+        pin = {_LIVE: live}
+    return e, pin
+
+
+def corpus_text(r: dict, ref: str) -> str:
+    """The exact text _classify_corpus reads at ref for a non-AIAAIC row."""
+    e, pin = _entry_and_pin(r, ref)
     return ((r.get("title") or "") + " " + (r.get("description") or "") + " "
-            + " ".join(r.get("tags") or [])).lower()
+            + " ".join(m._corpus_tags(e, pin))).lower()
 
 
-def reclassify(r: dict) -> str:
-    e = {k: r.get(k) for k in ("title", "description", "tags", "cve_ids", "description_source",
-                               "aiaaic_seed_facts", "aiaaic_ethical_tags")}
-    return m._classify_corpus(e)
+def reclassify(r: dict, ref: str) -> str:
+    e, pin = _entry_and_pin(r, ref)
+    return m._classify_corpus(e, pin)
 
 
-def path_of(r: dict) -> tuple[str, list[str], list[str]]:
-    """Which branch of _classify_corpus decides this row."""
+def path_of(r: dict, ref: str) -> tuple[str, list[str], list[str]]:
+    """Which branch of _classify_corpus decides this row (at ref)."""
     if r.get("cve_ids"):
         return "cve", [], []
-    t = corpus_text(r)
+    t = corpus_text(r, ref)
     sec = [k for k in m._SECURITY_KEYWORDS_FOR_CORPUS if k in t]
     harm = [k for k in m._AI_HARM_KEYWORDS if k in t]
     real_sec = [k for k in sec if k != "rce" or RCE_WORD.search(t)]
@@ -89,10 +122,10 @@ def path_of(r: dict) -> tuple[str, list[str], list[str]]:
 def cmd_flip(a):
     for label, ref in (("before", a.before), ("after", a.after)):
         r = next(x for x in load_rows(ref) if x["id"] == a.id)
-        t = corpus_text(r)
+        t = corpus_text(r, ref)
         hits = [(k, t[max(0, mm.start() - 20):mm.end() + 20])
                 for k in m._SECURITY_KEYWORDS_FOR_CORPUS for mm in re.finditer(re.escape(k), t)]
-        print(f"[{label} {ref}] {a.id} stored corpus={r.get('corpus')} reclassified={reclassify(r)}")
+        print(f"[{label} {ref}] {a.id} stored corpus={r.get('corpus')} reclassified={reclassify(r, ref)}")
         print(f"   affected={r.get('affected')!r}")
         print(f"   security-keyword hits: {hits or 'none'}")
         print(f"   ai-harm-keyword hits: {[k for k in m._AI_HARM_KEYWORDS if k in t] or 'none'}")
@@ -102,14 +135,14 @@ def cmd_flip(a):
 def cmd_paths(a):
     rows = load_rows(a.ref)
     A = [r for r in rows if is_aiid(r)]
-    mism = [r["id"] for r in A if reclassify(r) != r.get("corpus")]
+    mism = [r["id"] for r in A if reclassify(r, a.ref) != r.get("corpus")]
     print(f"ref {a.ref}: {len(rows)} rows, {len(A)} carry an AIID- source_id; "
           f"stored corpus != re-run classifier on {len(mism)} {mism[:5]}")
     print("corpus on AIID rows:", dict(collections.Counter(r.get("corpus") for r in A)))
-    tab = collections.Counter((path_of(r)[0], r.get("corpus")) for r in A)
+    tab = collections.Counter((path_of(r, a.ref)[0], r.get("corpus")) for r in A)
     for (p, c), n in sorted(tab.items()):
         print(f"  path={p:<13} corpus={c:<8} n={n}")
-    harm_suppressed = sorted(r["id"] for r in A if path_of(r)[0] == "rce-artifact" and path_of(r)[2])
+    harm_suppressed = sorted(r["id"] for r in A if path_of(r, a.ref)[0] == "rce-artifact" and path_of(r, a.ref)[2])
     print(f"rce-artifact rows that ALSO carry an ai-harm keyword (suppressed ai-harm): "
           f"{len(harm_suppressed)} {harm_suppressed}")
 
@@ -120,7 +153,7 @@ def cmd_sample(a):
     A = sorted((r for r in rows if is_aiid(r)), key=lambda r: r["id"])
     by = collections.defaultdict(list)
     for r in A:
-        by[path_of(r)[0]].append(r)
+        by[path_of(r, a.ref)[0]].append(r)
     out = []
     plan = dict(STRATUM_N)
     if a.strata:  # held-out draw: "default=30,rce-artifact=10"
@@ -132,7 +165,7 @@ def cmd_sample(a):
         pick = sorted(rng.sample(pool, min(n, len(pool))), key=lambda r: r["id"])
         print(f"stratum {stratum}: population {len(pool)}, drawn {len(pick)}")
         for r in pick:
-            p, sec, harm = path_of(r)
+            p, sec, harm = path_of(r, a.ref)
             out.append({"id": r["id"], "stratum": stratum, "population": len(pool),
                         "source_ids": " ".join(r["source_ids"]), "stored_corpus": r.get("corpus"),
                         "attack_vector": r.get("attack_vector"), "sec_hits": " ".join(sec),
@@ -310,9 +343,9 @@ def cmd_crosscheck(a):
     A = {r["id"]: r for r in rows if is_aiid(r)}
     rule = {
         "O1": {"INC-07572"},
-        "O2": {i for i, r in A.items() if path_of(r)[0] == "rce-artifact" and path_of(r)[2]},
-        "O3": {i for i, r in A.items() if path_of(r)[0] == "default"},
-        "O2+O3": {i for i, r in A.items() if path_of(r)[0] in ("default", "rce-artifact")},
+        "O2": {i for i, r in A.items() if path_of(r, a.ref)[0] == "rce-artifact" and path_of(r, a.ref)[2]},
+        "O3": {i for i, r in A.items() if path_of(r, a.ref)[0] == "default"},
+        "O2+O3": {i for i, r in A.items() if path_of(r, a.ref)[0] in ("default", "rce-artifact")},
     }
     bad = 0
     for opt, want in rule.items():

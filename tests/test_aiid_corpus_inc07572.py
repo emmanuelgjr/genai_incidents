@@ -41,8 +41,10 @@ def test_inc07572_is_ai_harm():
 
 def test_override_is_still_load_bearing():
     r = _row("INC-07572")
-    entry = {k: r.get(k) for k in ("title", "description", "tags", "cve_ids")}
-    text = (entry["title"] + " " + entry["description"] + " " + " ".join(entry["tags"])).lower()
+    entry = {k: r.get(k) for k in ("title", "description", "tags", "cve_ids", "source_ids")}
+    # D189-F1 (2026-12-16): source_ids passed and the text built from _corpus_tags, so the
+    # pinned MIT text (AIID-195: domain 1, an ai-harm hit) is what the classifier really reads.
+    text = (entry["title"] + " " + entry["description"] + " " + " ".join(m._corpus_tags(entry))).lower()
     assert "law enforcement" in text
     # Without the override, the classifier labels this row `security`, through "rce"
     # inside "enforcement" and not through any real security keyword.
