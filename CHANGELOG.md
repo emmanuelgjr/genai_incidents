@@ -7,6 +7,28 @@ ingest expansions, patch bumps for routine refreshes and bug fixes.
 
 ## [Unreleased]
 
+### Changed - MITRE ATLAS pin refreshed 2026.10 -> 2026.11 (no entry re-mapped; benchmark re-baselined)
+
+- **ATLAS pin: 2026.10 -> 2026.11** (`collection.version`, released 2026-11-27, format 6.2.0). The pointer chain is `dist/ATLAS-latest.yaml` -> `dist/v6/ATLAS-2026.11.yaml`, and the sha256 `e35c866d...00d3ce` is recorded in `ingest/atlas/ATLAS.provenance.json`. Release diff (`docs/audits/atlas-refresh-2026.11-release-diff.md`, checked by a second parse of both YAMLs):
+  - 15 techniques or subtechniques added, among them `AML.T0147` "Poison AI Model", `AML.T0148` "Embed Malicious Code in AI Artifacts", `AML.T0149` to `AML.T0153` and `AML.T0067.001` to `AML.T0067.003`.
+  - 1 retired: `AML.T0018.002` "Embed Malware".
+  - 7 renamed, among them `AML.T0018` "Manipulate AI Model" -> "Manipulate AI Model Artifact", `AML.T0018.000` "Poison AI Model" -> "Modify AI Model Weights", and `AML.T0067` -> "LLM Response Components Manipulation".
+  - No technique->tactic link changes and no tactic changes.
+  - `taxonomy_versions.atlas` is now `2026.11`.
+- **Export stamps.** `REVISIONS` gains row 5. Measured per object against a build from `632cecbc`:
+  - STIX: the `identity` `modified` moves 1 ms. The 53 live `attack-pattern` objects move to the new release date (2026-11-27), and two of them change name (`AML.T0018`, `AML.T0067`). No incident, relationship or vulnerability object changes.
+  - MISP: all 31 events swap the `taxonomy-atlas` tag and their timestamps move 1 s. No attribute changes.
+- **No data change.** `data/incidents.json` is byte-identical: 16,065 rows, ID set unchanged, 0 fields changed on a per-entity diff. No corpus row carries the retired id. 102 rows carry the renamed `AML.T0018` and 8 carry `AML.T0067`; both ids are still valid. The only committed generated changes are the `atlas` key in `data/stats.json` and `src/genai_incidents/data/taxonomy_versions.json`, and the pin `mappings/mitre_atlas.json`. The pin gains the 15 ids and 7 new names, and marks `AML.T0018.002` `deprecated`.
+- **Semantic note (not acted on).** 2026.11 moves training-time poisoning to `AML.T0147` and embedded malicious code to `AML.T0148`. The 102 `AML.T0018` rows keep the id under its narrower meaning. Re-targeting their poisoning and deserialization rows is left to a separate reviewed change (see the audit doc).
+- **ATLAS benchmark (invariant 8), re-baselined to 2026.11.** The gold labels changed on 6 of the 57 evaluated case studies:
+  - `AML.CS0027`, `AML.CS0031`: `AML.T0018.002` -> `AML.T0148`.
+  - `AML.CS0041`: `AML.T0067` -> `AML.T0067.002`.
+  - `AML.CS0009`: loses `AML.T0010.002`, gains `AML.T0048.001` and `AML.T0147.000`.
+  - `AML.CS0013`: gains `AML.T0146`.
+  - `AML.CS0025`: gains `AML.T0147.000`.
+
+  No heuristic prediction changed. Against `632cecbc`, each gated F1 moves between -0.11 and +0.21 points. Against the previous baseline (measured 2026-12-01, before the W6/R32 LLM07 fix below), each moves between -0.71 and +0.03 points. Every move is within the 2-point gate. The 8 new case studies (`AML.CS0077` to `AML.CS0084`) are not yet ingested, so they are excluded (28 excluded, up from 20).
+
 ### Changed - LICENCE CHANGE after v2.14.0: data CC BY-SA 4.0, code Apache-2.0 (D191, user ruling 2026-12-14)
 
 - **What changes.** The licence files a copy carries decide its terms. From the commit that adds the new licence files, the **dataset** (`data/`, `INCIDENTS.md`, `mappings/`, `docs/`) is licensed **CC BY-SA 4.0** (`LICENSE-DATA`, SPDX `CC-BY-SA-4.0`) instead of CC BY 4.0, and the **code** (`scripts/`, `schema/`, `src/genai_incidents/`) is licensed **Apache-2.0** (`LICENSE`) instead of MIT. The package licence expression (`pyproject.toml`, which describes the files a build ships) becomes `Apache-2.0 AND CC-BY-SA-4.0`. In plain terms: anyone may still use, cite and build on the data, including commercially, with credit; a modified version of the dataset itself, if shared, must be shared under the same licence. The licence states the scope of its ShareAlike condition in section 3(b): it applies "if You Share Adapted Material You produce".

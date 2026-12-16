@@ -29,7 +29,8 @@ def _stix(monkeypatch, tv):
     return {o["id"]: o for o in s.build_bundle(_INC)["objects"]}
 
 
-# Every registered transition (rows 1->2 D133, 2->3 ATLAS 2026.10, 3->4 D146-2).
+# Every registered transition (rows 1->2 D133, 2->3 ATLAS 2026.10, 3->4 D146-2,
+# 4->5 ATLAS 2026.11).
 _PAIRS = list(zip(tvm.REVISIONS, tvm.REVISIONS[1:]))
 
 
