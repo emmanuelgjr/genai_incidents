@@ -823,6 +823,27 @@ The gate then re-runs only the Verification blocks plus string checks.
   - **(e)** D127 parses YAML and ignores comments.
   - **(f)** The hold bound is documented: dispatch 100 min; worst-case chains 220/150/250 min; validate p90 36 and max 47 over 50 runs. No caps changed.
   - **GATE DISPATCHED** `gate-w3bf` (fresh), asked for a regression hunt on caller inputs and branch names vs the new allowlist and regex, plus independent fires.
+- **⛔ W3b-F BOUNCE #1 (gate-w3bf on a198c7a6), 3 defects.** CI was still running at send time (CodeQL 49833788570 passed; Validate 49833797243 and Windows 49833797308 in progress).
+  1. **(d) wrong published figure.** dispatch-pr-ci.yml:30-32 and CHANGELOG:12 say "8 undeclared findings (7 changed fields … plus 25 rows added)". The gate re-ran check_field_delta on 3698b289^1..3698b289 and got **errors=9**: @added x25, affected x7, corpus x57, description x7, label_method x57, last_seen x462, status_reason x1, tags x460, updated x462. That is 8 fields plus @added, and `updated` is omitted from the text. A second route (its own per-field diff, also over the PR's base..head ce52489c..7419b97b) agrees. The conclusion stands; the number does not.
+  2. **(d) false diagnostic in PR bodies.** auto-refresh.yml:530 and cve-enrich.yml:150 say a missing status means the dispatch job did not run. It does run and posts nothing in three cases: (i) the new refusal path, :98-115, exits 1 before the sha (probe: rc=1, posts=0); (ii) an unresolvable head, :117-119; (iii) every POST failing, :126-127, which only warns. The caller still ends success (continue-on-error), with only an ::error:: annotation. atlas-refresh's "missing or not green" is fine.
+  3. **(b) build-fatal check incomplete.** `make build 2>&1 | tee build.log` passes the check, but bash -e without pipefail swallows the failure; the idiom is used at atlas-refresh.yml:128/145. `shell: bash {0}` (no -e) also passes. CHANGELOG claims the check catches error-swallowing.
+  - **Advisories:**
+    - a: `|| exit 1` is a false positive (no current user).
+    - b: multi-line `workflows` input silently drops lines after the first.
+    - c: the empty-input assert precedence in test_dispatch_pr_ci.
+    - d: R21 follow-ups (exec_module, yaml.unsafe_load, read_pickle, numpy allow_pickle).
+    - e: contrived misses in _runs_the_merge.
+    - f: "can carry no declaration" is overstated (the real reasons: a self-generated declaration is vacuous, and a stale one fails the next PR).
+    - g: required-gate's 5 min is left out of the 70+5 bound (80 < 90, conclusion holds).
+  - **Evidence:**
+    - 16 own R21 probes plus a disk plant in a new file.
+    - 9 (b) mutants.
+    - (c): the real caller branches are accepted (4 posts each) and 10 malformed ones refused; the disk allowlist mutant gives 3 failed.
+    - shellcheck and actionlint clean; the actionlint hang confirmed pre-existing.
+    - Security shape intact.
+    - (f) caps and p90/max match.
+    - Suite exit 0 in a scratch clone.
+  - Redispatched to `w3bf-eng`: defects 1–3, advisories b, c and f in scope.
 - **Dependabot merged (2026-12-16):** **#121** (peter-evans/create-pull-request 8.1.2→8.1.3, refresh workflows) → 6986a944; **#137** (minimatch 11.0.9→11.0.10, tests/a11y lock) → fb86b34b. Both were rebased, all green on the rebased heads 9b7b971b and 25c1a862, and behind main only by board commits; merge-tree clean. After these merges, #145, #149 and #150 all still merge clean. **#138** (setup-node 5→7) has not been rebased by Dependabot (head 0d950f90, 2026-12-09) and stays held.
 
 - **W6/R32 (#135):** pushed 84e45abb with its report in the PR body ("Gate pending"). The board never recorded the report; the next step is red-reviewer. It conflicts in `data/` with the coming refresh PR and #136, so the merge order goes to the user.
