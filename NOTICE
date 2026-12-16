@@ -1,0 +1,15 @@
+genai_incidents
+Copyright 2026 Emmanuel G. Jr.
+
+This product includes software developed by Emmanuel G. Jr.
+(https://github.com/emmanuelgjr/genai_incidents).
+
+The code in this repository (scripts/, schema/, src/genai_incidents/) is
+licensed under the Apache License, Version 2.0; see LICENSE. This NOTICE file
+is the attribution notice that section 4(d) of that licence asks
+redistributors of the code to carry along.
+
+The dataset and documentation (data/, INCIDENTS.md, mappings/, docs/) are
+licensed separately under CC BY-SA 4.0; see LICENSE-DATA, and NOTICE-DATA for
+how that grant applies and the upstream attributions it carries. The project
+name and endorsement policy are in TRADEMARK.md.

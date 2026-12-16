@@ -303,3 +303,39 @@ def test_readme_github_detector_note_matches_pyproject_and_licence_files():
     assert (ROOT / "LICENSE").read_text(encoding="utf-8").lstrip().startswith("Apache License")
     assert "Attribution-ShareAlike 4.0 International" in (ROOT / "LICENSE-DATA").read_text(encoding="utf-8")[:200]
     assert "data is CC BY-SA 4.0" in readme and "code is Apache-2.0" in readme
+
+
+# --- NOTICE: the Apache-2.0 section 4(d) notice for the code ----------------------------
+
+
+def _notice_errors(text: str) -> list[str]:
+    errs = []
+    if "Emmanuel G. Jr." not in text:
+        errs.append("NOTICE does not name the rights-holder 'Emmanuel G. Jr.'")
+    if "Apache License, Version 2.0" not in text or "LICENSE" not in text.replace("LICENSE-DATA", ""):
+        errs.append("NOTICE does not point at LICENSE as Apache-2.0")
+    return errs
+
+
+def test_notice_names_rights_holder_and_points_at_license():
+    text = (ROOT / "NOTICE").read_text(encoding="utf-8")
+    assert _notice_errors(text) == []
+    for ref in ("LICENSE-DATA", "NOTICE-DATA", "TRADEMARK.md"):
+        assert ref in text and (ROOT / ref).is_file(), ref
+    # the check fires on a NOTICE that drops the holder or the licence pointer
+    assert _notice_errors(text.replace("Emmanuel G. Jr.", "Someone Else"))
+    assert _notice_errors(text.replace("Apache License, Version 2.0", "MIT"))
+
+
+def test_notice_is_in_pyproject_license_files_sdist_and_wheel_check():
+    tomllib = pytest.importorskip("tomllib")
+    cfg = tomllib.loads((ROOT / "pyproject.toml").read_text(encoding="utf-8"))
+    assert "NOTICE" in cfg["project"]["license-files"]
+    assert "NOTICE" in cfg["tool"]["hatch"]["build"]["targets"]["sdist"]["include"]
+    assert "NOTICE" in cwl.ALWAYS
+
+
+def test_wheel_licence_checker_fires_when_notice_is_missing(tmp_path):
+    full = set(cwl.ALWAYS) | _referenced_licence_files()
+    errs = cwl.check_wheel(_fake_wheel(tmp_path / "nonotice.whl", full - {"NOTICE"}))
+    assert errs == ["nonotice.whl: NOTICE is missing from dist-info/licenses"]
