@@ -899,6 +899,24 @@ The gate then re-runs only the Verification blocks plus string checks.
   - **Advisories b/c/f:** done.
   - 162 touched tests pass.
   - **RE-GATE sent to `gate-w3bf`.** Foreman flag: CHANGELOG's "before any gh call" vs the new head-resolve plus error post.
+- **⛔⛔ W3b-F BOUNCE #2 (gate-w3bf on 8d0e4011) → ESCALATED TO USER (step 6).** The 3 code defects are fixed and fire-proven; **1 prose defect** remains.
+  - **Defect 1.** CHANGELOG.md:12 says dispatch-pr-ci refuses "a `workflows` input outside … and a malformed `branch` input before any `gh` call (a refused workflows input on a resolvable head posts `error`…)". That is false for the workflows half and contradicts its own parenthesis.
+    - The script order: the branch `case` (:105), then `gh api …/git/ref/heads/$BRANCH` (:110), then the workflows checks in refuse() (:128-139), which post through `gh api -X POST`, then `gh workflow run` (:147).
+    - What holds: the branch is refused before any gh call; workflows are refused before any dispatch.
+  - **Gate's proposed wording:** "refuses a malformed `branch` input before any `gh` call, and a `workflows` input outside `validate.yml` / `a11y.yml` (or spanning several lines) before any dispatch; on a resolvable head that refusal posts `error` on both contexts".
+  - **Foreman string check [R]** (`git show` of the branch file, grepped for case/gh api/refuse/gh workflow run): the branch case at :105 precedes the first gh call at :110; the workflows checks at :128-139 precede `gh workflow run` at :147; refuse() at :125 posts `error` on validate and a11y. **The wording is true.**
+  - **Advisories:**
+    - **a:** the pipefail check is textual (an echo of PIPESTATUS counts, as does pipefail set after the pipe; `shell: sh` is a false positive).
+    - **b:** a trailing newline in `workflows` is refused (fails closed, visible).
+    - **c:** the "CI is still dispatched" warning on the unresolved-head refusal path.
+    - **d:** the auto-refresh `error` parenthetical omits "refused".
+  - **Evidence:**
+    - Full suite 2225 passed / 9 skipped / 1 xfailed (scratch clone).
+    - D1 figures match exactly.
+    - D2: the gate's own probes (3 real branches rc 0; 4 bad workflows inputs give rc 1, 0 dispatches and `error` on both; bad branches post nothing). Its own fire gives 8 failed.
+    - D3: 14 mutants.
+    - Security shape intact. shellcheck and actionlint clean.
+    - CI on 8d0e4011 at send time: Windows 49841686874 success, CodeQL 49841671299 pass; Validate 49841686587 in progress.
 - **Dependabot merged (2026-12-16):** **#121** (peter-evans/create-pull-request 8.1.2→8.1.3, refresh workflows) → 6986a944; **#137** (minimatch 11.0.9→11.0.10, tests/a11y lock) → fb86b34b. Both were rebased, all green on the rebased heads 9b7b971b and 25c1a862, and behind main only by board commits; merge-tree clean. After these merges, #145, #149 and #150 all still merge clean. **#138** (setup-node 5→7) has not been rebased by Dependabot (head 0d950f90, 2026-12-09) and stays held.
 
 - **W6/R32 (#135):** pushed 84e45abb with its report in the PR body ("Gate pending"). The board never recorded the report; the next step is red-reviewer. It conflicts in `data/` with the coming refresh PR and #136, so the merge order goes to the user.
