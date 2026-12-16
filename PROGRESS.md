@@ -863,6 +863,13 @@ The gate then re-runs only the Verification blocks plus string checks.
     - Suite 2209 passed / 3 skipped / 1 xfailed (venv, numpy 2.5.5).
     - CI on a24d5e83 green (49829752965, Windows 49829753074, CodeQL 49829732644).
   - Redispatched to `notice-eng` with defect 1, plus A1, A2, A4 and A6 in scope.
+- **D196 bounce-1 fix REPORTED** (`notice-eng`, head **068f146b**, pushed, ls-remote equal; 3 files, +79/-6; merge-tree clean).
+  - **D1:** `NOTICE text eol=lf` added to .gitattributes. CR bytes in NOTICE in a fresh autocrlf=true build, wheel/sdist: 15/15 before, 0/0 after. The new test fires.
+  - **A1/A2:** dep5-stanza and copyright-line tests added, each fire-proven.
+  - **A4:** NOTICE scopes the code as "src/genai_incidents/ apart from its data/ directory" and adds "The dataset copies bundled inside the package (src/genai_incidents/data/) are part of the dataset, not of the code."
+  - **A6:** NOTICE quotes §4(d) verbatim, with a test that the quote appears in LICENSE.
+  - Touched tests: 79 passed.
+  - **RE-GATE sent to `gate-d196`.**
 - **RCF-F2 started:** atlas-refresh.yml dispatched on main 632cecbc (run **49841399733**). It should rebuild #136 (ATLAS 2026.10→2026.11) on the post-D189-F1 main. Next step, once the run lands: a specialist adds the ATLAS 2026.11 REVISIONS entry and the benchmark re-baseline on that branch.
 - **⛔ W3b-F BOUNCE #1 (gate-w3bf on a198c7a6), 3 defects.** CI was still running at send time (CodeQL 49833788570 passed; Validate 49833797243 and Windows 49833797308 in progress).
   1. **(d) wrong published figure.** dispatch-pr-ci.yml:30-32 and CHANGELOG:12 say "8 undeclared findings (7 changed fields … plus 25 rows added)". The gate re-ran check_field_delta on 3698b289^1..3698b289 and got **errors=9**: @added x25, affected x7, corpus x57, description x7, label_method x57, last_seen x462, status_reason x1, tags x460, updated x462. That is 8 fields plus @added, and `updated` is omitted from the text. A second route (its own per-field diff, also over the PR's base..head ce52489c..7419b97b) agrees. The conclusion stands; the number does not.
