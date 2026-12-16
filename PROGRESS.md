@@ -970,6 +970,14 @@ The gate then re-runs only the Verification blocks plus string checks.
 - **Main CI (7a):**
   - On 797dfbdf (D196 merge): Validate, Windows and Push on main are success.
   - On b79b3c1f (#138): a11y and Push are success; Validate and Windows are in progress.
+- **D196-F REPORTED** (`notice-eng`, head **d5bfd041**, pushed, ls-remote equal; 4 files, +39/-2; merge-tree clean). **PR #152.**
+  - A1: the scope words are pinned.
+  - A2: "dataset files"; the test asserts the bundled set and its byte/JSON equalities.
+  - A3: the check-attr assertion catches a crlf override that the text test passes.
+  - L2: NOTICE-DATA gains "copies of the code also carry NOTICE".
+  - L3: not added (byte-identical to LICENSE-DATA, which already ships).
+  - Suite: 2228 passed.
+  - **GATE DISPATCHED** `gate-d196`. Foreman concern raised: does the A2 test tie licence tests to data values, so that it breaks on the next refresh or ATLAS bump?
 - **Dependabot merged (2026-12-16):** **#121** (peter-evans/create-pull-request 8.1.2→8.1.3, refresh workflows) → 6986a944; **#137** (minimatch 11.0.9→11.0.10, tests/a11y lock) → fb86b34b. Both were rebased, all green on the rebased heads 9b7b971b and 25c1a862, and behind main only by board commits; merge-tree clean. After these merges, #145, #149 and #150 all still merge clean. **#138** (setup-node 5→7) has not been rebased by Dependabot (head 0d950f90, 2026-12-09) and stays held.
 
 - **W6/R32 (#135):** pushed 84e45abb with its report in the PR body ("Gate pending"). The board never recorded the report; the next step is red-reviewer. It conflicts in `data/` with the coming refresh PR and #136, so the merge order goes to the user.
