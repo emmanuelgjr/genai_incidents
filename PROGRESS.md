@@ -782,6 +782,12 @@ The gate then re-runs only the Verification blocks plus string checks.
     - **E11:** full suite 2197 passed. The 24 failures and errors are all HF pyarrow/numpy local-env, identical on the origin/main control.
     - **E12:** CI green.
   - Redispatched to `d189-f1` with defect 1, and A1/A3 as optional in-scope fixes.
+- **Dependabot (2026-12-16, user's standing "merge when green"):**
+  - **#147** (ruby/setup-ruby 1.338.0→1.349.0, pages.yml) was based 2 board commits behind main. CI was all green and merge-tree clean, so it was **merged at 8fd8f0ad**.
+  - **#121, #137, #138** were based 11, 86 and 86 commits behind main. They were green on those stale bases, so `@dependabot rebase` was requested so CI runs on the current main before merging (7e).
+- **DISPATCHED W3b-F (a)–(f)** to a fresh pipeline-engineer, `w3bf-eng`. Worktree C:/repos/gi-wt-w3bf; branch ws4/w3b-f-ci-hardening-2026-12-16 @8fd8f0ad.
+  - No file overlap with D189-F1 or D196.
+  - (g) stays with the foreman: verify on the first real refresh PR.
 
 - **W6/R32 (#135):** pushed 84e45abb with its report in the PR body ("Gate pending"). The board never recorded the report; the next step is red-reviewer. It conflicts in `data/` with the coming refresh PR and #136, so the merge order goes to the user.
 
