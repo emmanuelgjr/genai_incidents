@@ -758,6 +758,30 @@ The gate then re-runs only the Verification blocks plus string checks.
   - Scope: a root NOTICE file that ships wherever NOTICE-DATA ships (wheel license-files, sdist, export_integrity NOTICE_FILES, release assets, check_wheel_licences ALWAYS), with dep5 coverage, a README Licensing line, a CHANGELOG line and a fire-proven test.
   - Expected data delta: zero.
 - **D189-F1 (#145):** CI on head 1e135f92 is all green (validate 3.12/3.13, windows, a11y, package-compat 3.10/3.11, required-gate, CodeQL). The verdict was re-requested from `gate-d189` on 2026-12-16 (agreement 3).
+- **⛔ D189-F1 BOUNCE #1 (gate-d189 on 1e135f92), 1 defect.** The core work holds on every route the gate took.
+  - **Defect 1.** scripts/audit/aiid_corpus_audit.py:65-68 `reclassify()` passes no `source_ids`. The new `_corpus_tags` drops the live mit tags and finds the pin only by source_ids, so this in-repo caller now scores every AIID row as option (a).
+    - Measured: `aiid_corpus_audit.py paths --ref up/main` reports "stored corpus != re-run classifier on 204"; with origin/main's merge_and_dedupe it reports 1 (INC-07572, the known override).
+    - The delta doc's §7 cascade and §8 "nothing else changed" omit this caller, which makes it an undeclared behaviour change.
+    - Remedy, the specialist's choice: (a) add source_ids to reclassify() and re-show 1 (the gate's recommendation), or (b) a dated §7 note plus a docstring note.
+  - **Advisories:**
+    - **A1:** DATA_DICTIONARY does not say that AIID records ingested after the pin get no MIT text (CHANGELOG does).
+    - **A2:** delta doc §8 omits that non-MIT tags are still read. Only a dated note may fix it.
+    - **A3:** d189_corpus_tag_decouple.py:145,196 runs `git worktree remove --force` on `--scratch` before the add, which can destroy a real worktree. Follow-up: refuse a registered path.
+    - **A4:** a pin edit that stays internally consistent passes the build loader; only `--check` in CI catches it.
+    - **A5:** the tag order changed and the gate proved it cannot change a decision.
+  - **Evidence:**
+    - **E1:** the build steps reproduce the tree byte for byte, twice. data/incidents.json blob 319d127a equals origin/main. check_field_delta: added=0 removed=0 errors=0.
+    - **E2:** the gate's own synthetic tag swap gives 0 flips on the new code vs 362 on the old.
+    - **E3:** #141 per entity: 57 flips (40 security→ai-harm, 17 ai-harm→security), all D1.
+    - **E4:** the pin matches the gate's own derivation from ae16b9b8 (1757 tagged), and REUSE resolves it to LicenseRef-upstream-terms.
+    - **E5:** the emptypin control gives 203, and check_field_delta fires (errors=4).
+    - **E6:** the build fails closed on 3 corruptions with data untouched.
+    - **E7:** the sample figures check out (R1 80.9%, R2 85.9%).
+    - **E8:** the diff covers 13 files, all listed.
+    - **E10:** benchmark `--check` OK.
+    - **E11:** full suite 2197 passed. The 24 failures and errors are all HF pyarrow/numpy local-env, identical on the origin/main control.
+    - **E12:** CI green.
+  - Redispatched to `d189-f1` with defect 1, and A1/A3 as optional in-scope fixes.
 
 - **W6/R32 (#135):** pushed 84e45abb with its report in the PR body ("Gate pending"). The board never recorded the report; the next step is red-reviewer. It conflicts in `data/` with the coming refresh PR and #136, so the merge order goes to the user.
 
