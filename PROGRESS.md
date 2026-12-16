@@ -813,8 +813,16 @@ The gate then re-runs only the Verification blocks plus string checks.
   - Suite: 2202 passed, 9 skipped, 1 xfailed (venv).
   - `python -m build`: NOTICE is in both the sdist and the wheel `dist-info/licenses`.
   - Data diff empty.
-  - **Head correction:** the specialist pushed **a24d5e83** (+1 test pinning FD-7: NOTICE not in NOTICE_FILES; fire-proven) before the gate began. The gate was re-pointed to a24d5e83. Foreman error: the brief named 66226a9b without re-reading ls-remote.
+  - **Head correction (D196):** the specialist pushed **a24d5e83** (+1 test pinning FD-7: NOTICE not in NOTICE_FILES; fire-proven) before the gate began. The gate was re-pointed to a24d5e83. Foreman error: the brief named 66226a9b without re-reading ls-remote.
   - **GATE DISPATCHED** `gate-d196`, with string checks asked for: NOTICE's code/doc path lists vs dep5 (src/, docs/), the §4(d) wording, and copyright-line agreement.
+- **W3b-F REPORTED** (`w3bf-eng`, head **a198c7a6**, pushed, ls-remote equal; merge-tree clean). **PR #150.** 11 files, +287/-22. Data diff empty. Suite: 2223 passed (venv).
+  - **(a)** The R21 scan now flags attribute exec/eval/__import__, ImportFrom importlib/runpy, and pickle/marshal-family loads, with lines in source order. Gate probe P2 is now caught.
+  - **(b)** The parity test requires a fatal build step: no continue-on-error, no `|| true`, no non-success `if:`. The old fullmatch missed `make build || true`.
+  - **(c)** dispatch-pr-ci validates BRANCH and requires WORKFLOWS to be in the allowlist (validate.yml, a11y.yml), read as a quoted array. shellcheck and actionlint -shellcheck= are clean.
+  - **(d)** The bodies of the 3 callers name `dispatched-ci / validate|a11y`. The validate.yml PR-only field-delta step is **stated as a gap, not enforced**: on #141 it reports 8 UNDECLARED by design, and the bot branch cannot carry declarations.
+  - **(e)** D127 parses YAML and ignores comments.
+  - **(f)** The hold bound is documented: dispatch 100 min; worst-case chains 220/150/250 min; validate p90 36 and max 47 over 50 runs. No caps changed.
+  - **GATE DISPATCHED** `gate-w3bf` (fresh), asked for a regression hunt on caller inputs and branch names vs the new allowlist and regex, plus independent fires.
 
 - **W6/R32 (#135):** pushed 84e45abb with its report in the PR body ("Gate pending"). The board never recorded the report; the next step is red-reviewer. It conflicts in `data/` with the coming refresh PR and #136, so the merge order goes to the user.
 
