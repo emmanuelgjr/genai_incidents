@@ -941,6 +941,15 @@ The gate then re-runs only the Verification blocks plus string checks.
     - A3: the gitattributes test reads text; a check-attr assertion is the optional hardening.
     - A4 (pre-existing): no dep5 stanza for src/genai_incidents/data/* or the schema mirror; docs/ code under CC BY-SA; reuse lint non-compliant, not in CI.
   - **The user's NOTICE question (board :739) is CLOSED.**
+- **docs-warden `warden-d196` (step 7, after D196 + D189-F1), at 6ad073ba: 0 high / 1 medium / 3 low.** The checks of (a) NOTICE/FD-7, (b) rights-holder, (c) corpus pin and (d) CHANGELOG vs code all found nothing on live surfaces.
+  - **M1. README.md:144** (the v2.14.0 paragraph): "`NOTICE-DATA`, `LICENSE-DATA` and the Apache-2.0 text now ship in every distributed copy". The warden reads it as an overclaim that conflicts with "never carried any of the three".
+    - **Foreman read [R]** (sed of line 144): the sentence is tensed "as of v2.14.0" and names the three data-notice files, not NOTICE. "Never carried" is about the copies published BEFORE D172 (2.9.0–2.13.0, HF, Release assets, Pages, feeds). So the foreman finds no contradiction and no FD-7 conflict.
+    - Routed as a **wording check at the next release cut**, when README:144 is re-tensed anyway (release-cut step 5). No edit now.
+  - **L2. NOTICE-DATA:472-473:** the data-copy notice list never mentions that code copies carry NOTICE. This is an optional pointer, and goes to **D196-F**.
+  - **L3. pyproject license-files** omits LICENSES/CC-BY-SA-4.0.txt.
+    - **Foreman measured [R]:** `cmp LICENSE-DATA LICENSES/CC-BY-SA-4.0.txt` gives identical, so the wheel carries the CC BY-SA legal code as LICENSE-DATA. NOTICE-DATA names only LICENSES/Apache-2.0.txt and LICENSES/CC-BY-4.0.txt (grep), which check_wheel_licences enforces. **No missing text.**
+    - Goes to **D196-F** as optional consistency.
+  - **L4.** CI on 6ad073ba was in progress at sweep time; the foreman will check main CI.
 - **Dependabot merged (2026-12-16):** **#121** (peter-evans/create-pull-request 8.1.2→8.1.3, refresh workflows) → 6986a944; **#137** (minimatch 11.0.9→11.0.10, tests/a11y lock) → fb86b34b. Both were rebased, all green on the rebased heads 9b7b971b and 25c1a862, and behind main only by board commits; merge-tree clean. After these merges, #145, #149 and #150 all still merge clean. **#138** (setup-node 5→7) has not been rebased by Dependabot (head 0d950f90, 2026-12-09) and stays held.
 
 - **W6/R32 (#135):** pushed 84e45abb with its report in the PR body ("Gate pending"). The board never recorded the report; the next step is red-reviewer. It conflicts in `data/` with the coming refresh PR and #136, so the merge order goes to the user.
