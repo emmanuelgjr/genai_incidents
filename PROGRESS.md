@@ -842,6 +842,27 @@ The gate then re-runs only the Verification blocks plus string checks.
     - R2-A2 (= gate-1 A4): an internally consistent pin edit passes the build loader; only `--check` in CI catches it.
     - R2-A3: pin_at() treats any CalledProcessError as "predates the pin"; test path existence explicitly.
   - **Unblocks:** RCF-F2 (#136 ATLAS 2026.11 re-run from main).
+- **⛔ D196 BOUNCE #1 (gate-d196 on a24d5e83), 1 defect.**
+  1. **.gitattributes has no `NOTICE text eol=lf` pin.** Every sibling shipped licence file is pinned (LICENSE, LICENSE-DATA, NOTICE-DATA, LICENSES/**). `git check-attr` on NOTICE gives unspecified.
+     - Failing input: a plain clone on this autocrlf=true machine, then `python -m build`. NOTICE in the wheel is CRLF, and in the sdist it is the only CRLF member. A control clone with autocrlf=false gives LF.
+     - The published artifacts are unaffected (publish.yml builds on ubuntu), but this breaks the repo's byte-identity convention.
+     - "No CR in blob" was the wrong check.
+  - **Advisories:**
+    - **A1:** deleting or corrupting the dep5 NOTICE stanza passes all 22 tests (reuse lint catches it, but CI does not run reuse lint).
+    - **A2:** deleting the NOTICE copyright line passes all tests.
+    - **A3:** the sdist-include assert pins config only; hatchling ships license-files in the sdist anyway.
+    - **A4:** the NOTICE's "code in … src/genai_incidents/" overlaps, inside the wheel, the bundled dataset at src/genai_incidents/data/. src/genai_incidents/data/* and the schema mirror have no dep5 stanza (pre-existing, D191 advisory e).
+    - **A5:** docs/ (including app.js, the CSS and 185 audit .py files) is CC BY-SA in dep5, so Pages counts as code-free only by that declaration.
+    - **A6:** §4(d) "asks … to carry along" understates "must include".
+    - **A7:** reuse lint is non-compliant on base and head alike (pre-existing).
+  - **Evidence:**
+    - 7 files, +76/-3, zero data delta.
+    - Copyright lines agree across NOTICE and dep5.
+    - **FD-7 holds:** every channel checked (release assets, HF dist, Pages, git archive). No code channel lacks NOTICE.
+    - **Fires:** wheel license-files drop → check_wheel_licences rc 1; the "see LICENSE" pointer removal fires; the FD-7 test fires.
+    - Suite 2209 passed / 3 skipped / 1 xfailed (venv, numpy 2.5.5).
+    - CI on a24d5e83 green (49829752965, Windows 49829753074, CodeQL 49829732644).
+  - Redispatched to `notice-eng` with defect 1, plus A1, A2, A4 and A6 in scope.
 - **RCF-F2 started:** atlas-refresh.yml dispatched on main 632cecbc (run **49841399733**). It should rebuild #136 (ATLAS 2026.10→2026.11) on the post-D189-F1 main. Next step, once the run lands: a specialist adds the ATLAS 2026.11 REVISIONS entry and the benchmark re-baseline on that branch.
 - **⛔ W3b-F BOUNCE #1 (gate-w3bf on a198c7a6), 3 defects.** CI was still running at send time (CodeQL 49833788570 passed; Validate 49833797243 and Windows 49833797308 in progress).
   1. **(d) wrong published figure.** dispatch-pr-ci.yml:30-32 and CHANGELOG:12 say "8 undeclared findings (7 changed fields … plus 25 rows added)". The gate re-ran check_field_delta on 3698b289^1..3698b289 and got **errors=9**: @added x25, affected x7, corpus x57, description x7, label_method x57, last_seen x462, status_reason x1, tags x460, updated x462. That is 8 fields plus @added, and `updated` is omitted from the text. A second route (its own per-field diff, also over the PR's base..head ce52489c..7419b97b) agrees. The conclusion stands; the number does not.
