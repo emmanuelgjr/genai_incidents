@@ -958,6 +958,12 @@ The gate then re-runs only the Verification blocks plus string checks.
   - Scope: gate A1 (pin the scope words), A2 ("dataset files" wording, measured), A3 (assert check-attr), warden L2 (optional NOTICE-DATA pointer), L3 (optional, with reasoning).
 - **DISPATCHED D189-F2** to `d189-f1`: worktree C:/repos/gi-wt-d189, branch ws2/d189-f2-audit-hardening-2026-12-16 @b79b3c1f.
   - Scope: R2-A1 (dryrun refuses registered/existing paths), R2-A3 (pin_at checks the path explicitly), and R2-A2 (a build-time pin guard only if it is non-vacuous; otherwise reported).
+- **D189-F2 REPORTED** (`d189-f1`, head **5259e261**, pushed, ls-remote equal; 4 files, +131/-35; merge-tree clean). **PR #151.**
+  - R2-A1: a shared scripts/audit/scratch_worktree.fresh_worktree() is used by both audit scripts, and force-remove happens only in `finally`. The fires: a registered worktree, a subdir, an existing target. A normal dryrun O1 equals the committed dryrun-O1.json.
+  - R2-A3: pin_at runs rev-parse --verify, then ls-tree. A bad ref now exits; the old code returned None, which silently put it in live mode. `paths` is unchanged (0 / 1).
+  - R2-A2: no code. A stored hash would be vacuous (6b); re-derivation from PIN_REF already runs in CI.
+  - 28 touched tests pass; self_check 6/6; Validate 49873028817 dispatched.
+  - **GATE DISPATCHED** `gate-d189`.
 - **Dependabot merged (2026-12-16):** **#121** (peter-evans/create-pull-request 8.1.2→8.1.3, refresh workflows) → 6986a944; **#137** (minimatch 11.0.9→11.0.10, tests/a11y lock) → fb86b34b. Both were rebased, all green on the rebased heads 9b7b971b and 25c1a862, and behind main only by board commits; merge-tree clean. After these merges, #145, #149 and #150 all still merge clean. **#138** (setup-node 5→7) has not been rebased by Dependabot (head 0d950f90, 2026-12-09) and stays held.
 
 - **W6/R32 (#135):** pushed 84e45abb with its report in the PR body ("Gate pending"). The board never recorded the report; the next step is red-reviewer. It conflicts in `data/` with the coming refresh PR and #136, so the merge order goes to the user.
