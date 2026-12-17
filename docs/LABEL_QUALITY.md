@@ -109,14 +109,22 @@ is documented in full in the module docstring of `scripts/benchmark_atlas.py`.
 - **Resolution changes with the baseline: one emptied table is below
   merge_owasp's resolution (measured 2026-12-16, ATLAS 2026.11 baseline).**
   Emptying `merge_and_dedupe.LLM_TO_ATLAS` alone lowers merge_owasp parent
-  micro F1 by 1.88 points (0.1948 -> 0.1760), under the 2-point tolerance. At
-  the 2026.10 baseline the same mutation lowered it by 2.09 points
-  (0.1969 -> 0.1760) and fired. The gate still catches that mutation, through
+  micro F1 by 1.88 points (0.1948 -> 0.1760), 0.12 points under the 2-point
+  tolerance. On the 2026.10 trees (`14f9b272` and `632cecbc`) the same
+  mutation lowered it by 2.33 points (baseline 0.1969 -> 0.1736) and fired with
+  0.33 points to spare. Two things moved that margin by 0.45 points. The
+  baseline fell 0.21 net: -0.43 from the W6/R32 LLM07 fix, then +0.22 from the
+  2026.11 gold labels. The mutated score rose 0.24 (0.1736 -> 0.1760), all from
+  the 2026.11 gold labels; W6/R32 did not move it (0.1736 on both 2026.10
+  trees). The gate still catches that mutation, through
   merge_text (parent micro 0.1059 -> 0.0136, 9.23 points). Emptying
   `LLM_TO_ATLAS` and `ASI_TO_ATLAS` together fires merge_owasp: exact micro
   -7.71, parent micro -19.48 and parent macro -3.99 points. The test pins the
   1.88-point figure (±0.05), so it fails if a later re-baseline moves this
-  margin in either direction.
+  margin by more than 0.05 points in either direction. That resolution catches
+  a gained or lost true positive (about 0.31 points on the baseline side, 0.34
+  on the mutated side) but not a single added false positive or false negative
+  (about 0.03 points on either side).
 - **Version coupling.** The ground truth moves with the ATLAS pin. A re-pin
   that changes the gold labels or the evaluated set fails `--check` until the
   baseline is regenerated in the same reviewed PR
