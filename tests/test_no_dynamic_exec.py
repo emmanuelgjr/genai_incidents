@@ -18,7 +18,16 @@ What it flags, by AST (a comment or string cannot trip or satisfy it):
     alias `f = exec`, a pass-as-argument), so `re.compile` (an Attribute) is NOT flagged;
   - `import builtins` / `from builtins import ...`;
   - getattr(x, "exec" | "eval" | "compile" | "__import__") with a literal name;
-  - the attributes importlib.import_module, runpy.run_path / run_module.
+  - the attributes `.import_module`, `.run_path`, `.run_module`, and the attributes `.exec`,
+    `.eval`, `.__import__` on anything (`builtins.exec`, `sys.modules["builtins"].exec`);
+    `.compile` only on a subscript receiver (`sys.modules["builtins"].compile`), because
+    `re.compile` is everywhere and compile alone cannot run code;
+  - `from importlib|runpy import import_module|run_path|run_module` (or `*`), which bind
+    the callable to a bare name no attribute scan sees;
+  - deserialisers that execute code: `loads` / `load` / `Unpickler` / `Pickler` on pickle,
+    cPickle, _pickle, dill, cloudpickle, marshal, shelve (through any `import x as y`
+    alias), and the same names via `from <that module> import ...`;
+  - getattr(x, "<any name above>") with a literal name.
 A file that does not parse is a finding, never a skip.
 
 Limits, stated: an AST scan cannot see a determined obfuscation (`vars(...)["ex"+"ec"]`,
@@ -44,7 +53,11 @@ SCAN_DIRS = ("scripts", "src", "ingest")
 EXCLUDED_PREFIXES = ("tests/", "docs/audits/")
 
 BANNED_NAMES = {"exec", "eval", "compile", "__import__", "__builtins__"}
-BANNED_ATTRS = {"import_module", "run_path", "run_module"}
+BANNED_ATTRS = {"import_module", "run_path", "run_module", "exec", "eval", "__import__"}
+# `.compile` is banned only on a subscript receiver, see the module docstring.
+CODE_LOADING_MODULES = {"pickle", "cPickle", "_pickle", "dill", "cloudpickle", "marshal", "shelve"}
+CODE_LOADING_NAMES = {"loads", "load", "Unpickler", "Pickler", "open"}
+IMPORT_CALLABLE_MODULES = {"importlib": {"import_module", "__import__"}, "runpy": {"run_path", "run_module"}}
 
 # (path, finding name) -> (max occurrences, reason). Paths are repo-relative, forward slash.
 ALLOWED: dict[tuple[str, str], tuple[int, str]] = {
@@ -70,19 +83,36 @@ def findings_in_source(src: str, rel: str) -> list[tuple[str, int, str]]:
     except SyntaxError as exc:
         return [(rel, exc.lineno or 0, "UNPARSEABLE")]
     out: list[tuple[str, int, str]] = []
+    # local names bound to a code-loading module: `import pickle as p` -> {"p", "pickle"}
+    loaders = set(CODE_LOADING_MODULES)
+    for n in ast.walk(tree):
+        if isinstance(n, ast.Import):
+            loaders |= {a.asname for a in n.names if a.name.split(".")[0] in CODE_LOADING_MODULES and a.asname}
     for n in ast.walk(tree):
         if isinstance(n, ast.Name) and n.id in BANNED_NAMES:
             out.append((rel, n.lineno, n.id))
-        elif isinstance(n, ast.Attribute) and n.attr in BANNED_ATTRS:
-            out.append((rel, n.lineno, n.attr))
+        elif isinstance(n, ast.Attribute):
+            if n.attr in BANNED_ATTRS:
+                out.append((rel, n.lineno, n.attr))
+            elif n.attr == "compile" and isinstance(n.value, ast.Subscript):
+                out.append((rel, n.lineno, "compile"))
+            elif n.attr in CODE_LOADING_NAMES and isinstance(n.value, ast.Name) and n.value.id in loaders:
+                out.append((rel, n.lineno, f"{n.value.id}.{n.attr}"))
         elif isinstance(n, ast.Import):
             out += [(rel, n.lineno, "import builtins") for a in n.names if a.name == "builtins"]
-        elif isinstance(n, ast.ImportFrom) and n.module == "builtins":
-            out.append((rel, n.lineno, "import builtins"))
+        elif isinstance(n, ast.ImportFrom):
+            mod = (n.module or "").split(".")[0]
+            names = {a.name for a in n.names}
+            if mod == "builtins":
+                out.append((rel, n.lineno, "import builtins"))
+            elif mod in IMPORT_CALLABLE_MODULES and (names & IMPORT_CALLABLE_MODULES[mod] or "*" in names):
+                out += [(rel, n.lineno, f"from {mod} import {x}") for x in sorted(names & IMPORT_CALLABLE_MODULES[mod] or {"*"})]
+            elif mod in CODE_LOADING_MODULES and (names & CODE_LOADING_NAMES or "*" in names):
+                out += [(rel, n.lineno, f"from {mod} import {x}") for x in sorted(names & CODE_LOADING_NAMES or {"*"})]
         elif (isinstance(n, ast.Call) and isinstance(n.func, ast.Name) and n.func.id == "getattr"
-              and len(n.args) >= 2 and _lit(n.args[1]) in BANNED_NAMES):
+              and len(n.args) >= 2 and _lit(n.args[1]) in (BANNED_NAMES | BANNED_ATTRS | CODE_LOADING_NAMES)):
             out.append((rel, n.lineno, f"getattr:{_lit(n.args[1])}"))
-    return out
+    return sorted(out, key=lambda f: (f[1], f[2]))  # source order, not ast.walk (breadth-first) order
 
 
 def scan_files(root: Path = ROOT) -> list[Path]:
@@ -103,6 +133,8 @@ def violations(found: list[tuple[str, int, str]], allowed=ALLOWED) -> list[str]:
     counts: dict[tuple[str, str], list[int]] = {}
     for path, line, name in found:
         counts.setdefault((path, name), []).append(line)
+    for lines in counts.values():
+        lines.sort()  # the reported line is the first use ABOVE the cap in source order
     bad = []
     for key, lines in sorted(counts.items()):
         cap = allowed.get(key, (0, ""))[0]
@@ -164,6 +196,22 @@ def test_every_banned_form_is_flagged_and_re_compile_is_not():
         ("getattr(__builtins__, 'exec')", "getattr:exec"),
         ("import importlib\nimportlib.import_module('x')", "import_module"),
         ("import runpy\nrunpy.run_path('x.py')", "run_path"),
+        # W3b-F (a): the forms the gate's probes and review found passing
+        ("import sys\nsys.modules['builtins'].exec('1')", "exec"),                 # probe P2
+        ("import builtins as b\nb.eval('1')", "eval"),
+        ("import importlib\nimportlib.__import__('os')", "__import__"),
+        ("import sys\nsys.modules['builtins'].compile('1','f','eval')", "compile"),
+        ("from importlib import import_module\nimport_module('x')", "from importlib import import_module"),
+        ("from importlib import import_module as im", "from importlib import import_module"),
+        ("from runpy import run_path", "from runpy import run_path"),
+        ("from runpy import *", "from runpy import *"),
+        ("import pickle\npickle.loads(b'')", "pickle.loads"),
+        ("import marshal\nmarshal.load(f)", "marshal.load"),
+        ("import pickle as p\np.loads(b'')", "p.loads"),
+        ("from pickle import loads", "from pickle import loads"),
+        ("from marshal import loads as ml", "from marshal import loads"),
+        ("getattr(m, 'import_module')", "getattr:import_module"),
+        ("getattr(m, 'loads')", "getattr:loads"),
     ]:
         names = {n for _p, _l, n in findings_in_source(body, "x.py")}
         assert want in names, (body, names)
@@ -179,3 +227,16 @@ def test_a_second_use_in_an_allowlisted_file_and_a_stale_entry_both_fail():
     found = [("scripts/readme_assets/tax.py", 2, "exec"), ("scripts/readme_assets/tax.py", 9, "exec")]
     assert any("allowed 1, found 2" in v for v in violations(found))
     assert any("stale allowlist entry" in v for v in violations([]))
+
+
+def test_violation_line_is_the_first_use_above_the_cap_in_source_order():
+    """W3b-F (a): ast.walk is breadth-first, so a nested use can be listed before an earlier
+    top-level one; the old report named whichever came first in walk order."""
+    src = "def f():\n    if 1:\n        exec('a')\nexec('b')\n"
+    found = findings_in_source(src, "scripts/x.py")
+    assert [l for _p, l, _n in found] == [3, 4]  # source order (walk order is 4, 3)
+    msg = violations(found, allowed={("scripts/x.py", "exec"): (1, "one allowed use")})
+    assert len(msg) == 1 and msg[0].startswith("scripts/x.py:4:"), msg
+    # and when handed unsorted, violations() sorts for itself
+    msg = violations([("scripts/x.py", 4, "exec"), ("scripts/x.py", 3, "exec")], allowed={("scripts/x.py", "exec"): (1, "ok")})
+    assert msg[0].startswith("scripts/x.py:4:"), msg

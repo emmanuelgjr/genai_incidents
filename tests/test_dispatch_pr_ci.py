@@ -191,3 +191,53 @@ def test_a_wrong_branch_ref_resolves_nothing_so_no_status_is_posted(tmp_path):
     rc, out, err, posts, dispatched = _run(
         tmp_path, {"validate.yml": [run_row()], "a11y.yml": [run_row()]}, env_extra={"BRANCH": "main"})
     assert rc == 0 and posts == [] and "no commit statuses will be posted" in out + err
+
+
+# W3b-F (c): the inputs are validated before any gh call. Each case is a bad input that must
+# be refused with an ::error:: and ZERO dispatches and ZERO statuses (control: the good
+# default inputs, every other test in this file, still dispatch both).
+@pytest.mark.parametrize("workflows", [
+    "validate.yml evil.yml",                   # a workflow outside the allowlist
+    "release.yml",                             # a real, privileged workflow of this repo
+    "validate.yml;touch pwned",                # shell metacharacter in a name
+    "../x.yml",                                # path traversal
+    "*",                                       # a glob the unquoted expansion would have expanded
+    "",                                        # nothing at all
+    "VALIDATE.YML",                            # case-sensitive allowlist
+    "validate.yml\na11y.yml",                   # multi-line: read would silently drop every line after the first
+])
+def test_a_workflow_outside_the_allowlist_is_refused_before_any_dispatch(tmp_path, workflows):
+    rc, out, err, posts, dispatched = _run(
+        tmp_path, {"validate.yml": [run_row()], "a11y.yml": [run_row()]}, env_extra={"WORKFLOWS": workflows})
+    assert rc != 0, (out, err)
+    assert "::error::dispatch-pr-ci:" in out + err, (out, err)
+    assert dispatched == [], dispatched
+    # the head resolves, so the PR is told: an `error` on both contexts and nothing else
+    got = states(posts)
+    assert got == {V: ["error"], A: ["error"]}, posts
+    assert not (tmp_path / "pwned").exists()
+
+
+@pytest.mark.parametrize("branch", ["--help", "-x", "a b", "a;b", "a$(id)", "a/../b", "", "a\"b", "a'b"])
+def test_a_malformed_branch_is_refused_before_any_gh_call(tmp_path, branch):
+    rc, out, err, posts, dispatched = _run(
+        tmp_path, {"validate.yml": [run_row()], "a11y.yml": [run_row()]}, env_extra={"BRANCH": branch})
+    assert rc != 0 and "::error::dispatch-pr-ci: refusing branch input" in out + err, (out, err)
+    assert dispatched == [] and posts == []
+
+
+def test_the_script_allowlist_matches_the_documented_default():
+    """The allowlist in the script and the `workflows` default input must agree, or the
+    default call (every refresh workflow) would be refused."""
+    wf = yaml.safe_load(REUSABLE.read_text(encoding="utf-8"))
+    default = (wf.get(True) or wf.get("on"))["workflow_call"]["inputs"]["workflows"]["default"].split()
+    assert default == ["validate.yml", "a11y.yml"]
+    assert "validate.yml | a11y.yml) ;;" in _script()
+
+
+def test_a_refused_workflow_on_an_unresolvable_head_posts_nothing_but_still_fails_loudly(tmp_path):
+    """The no-status case the PR bodies describe: refusal where no head SHA exists to post to."""
+    rc, out, err, posts, dispatched = _run(
+        tmp_path, {}, env_extra={"WORKFLOWS": "evil.yml"}, files=["no_sha"])
+    assert rc != 0 and "::error::dispatch-pr-ci: refusing workflow" in out + err
+    assert posts == [] and dispatched == []

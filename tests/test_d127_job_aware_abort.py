@@ -208,7 +208,33 @@ def test_workflow_flag_placement():
     for needed in ("validate.yml", "cve-enrich.yml", "atlas-refresh.yml"):
         t = (WF / needed).read_text(encoding="utf-8")
         # the guard covers real users; cve-enrich.yml runs the merge through `make build` since R24
-        assert "merge_and_dedupe.py" in t or "run: make build" in t, needed
+        assert _runs_the_merge(t), needed
+
+
+def _runs_the_merge(wf_text: str) -> bool:
+    """True iff a step's `run:` COMMAND (comment lines stripped, YAML parsed) runs the merge.
+    A raw substring match was satisfied by a comment or a step name that merely mentioned
+    it (W3b-F e)."""
+    for job in (yaml.safe_load(wf_text).get("jobs") or {}).values():
+        for st in job.get("steps") or []:
+            for ln in str(st.get("run", "")).splitlines():
+                ln = ln.strip()
+                if ln.startswith("#"):
+                    continue
+                if "python scripts/merge_and_dedupe.py" in ln or ln == "make build":
+                    return True
+    return False
+
+
+def test_runs_the_merge_ignores_comments_and_fires_when_the_command_is_gone():
+    real = (WF / "cve-enrich.yml").read_text(encoding="utf-8")
+    assert _runs_the_merge(real)
+    # the command is removed from the run but a comment (and the step name) still say it
+    gutted = real.replace("        run: make build", "        run: |\n          # make build\n          # python scripts/merge_and_dedupe.py\n          echo skipped", 1)
+    assert gutted != real and "merge_and_dedupe.py" in gutted and "run: make build" not in gutted
+    assert not _runs_the_merge(gutted)
+    # the OLD substring test would have passed on the gutted file
+    assert "merge_and_dedupe.py" in gutted
 
 
 def test_flag_check_fires_on_removal_and_on_other_workflows():
