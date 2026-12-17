@@ -522,9 +522,18 @@ jobs:
           (the same job that produced the data, so not independent). Because a
           PR opened with the workflow token does not trigger `pull_request`
           checks, the workflow also dispatches "Validate dataset" and
-          "Site accessibility + integrity (WS6-T5)" on `auto-refresh/data`; look for them
-          under the PR's checks and do not merge on a red or missing run
-          (dispatch failures only warn, so check they exist).
+          "Site accessibility + integrity (WS6-T5)" on `auto-refresh/data` and
+          mirrors them as the commit statuses `dispatched-ci / validate` and
+          `dispatched-ci / a11y` (pending, then success / failure / error). Do not
+          merge unless both show success; `error` means no green independent CI
+          exists for this head (dispatch failed, no run appeared, or it was
+          cancelled). A missing status means no status could be posted (the
+          dispatch job did not run, or it refused its input, could not resolve the
+          branch head, or every status POST failed: see its log); treat it as not
+          green. The dispatched validate run does NOT run the declared-field
+          per-entity delta gate (a pull_request-only step: a refresh moves
+          `last_seen` and `tags` on hundreds of rows by design and carries no
+          declaration), so read the per-entity diff yourself.
 
           BODY
           if [ -s "$RUNNER_TEMP/aiaaic-yield-override.md" ]; then

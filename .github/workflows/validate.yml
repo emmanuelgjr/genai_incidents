@@ -196,6 +196,10 @@ jobs:
         # base. Comparing against HEAD here would be vacuous (the checkout already
         # contains the change). Undeclared field changes fail; declare intended ones in
         # .github/field-delta-declarations.json (see scripts/check_field_delta.py).
+        # pull_request only, on purpose: a dispatched run (the refresh PRs, via
+        # dispatch-pr-ci.yml) skips it because a refresh changes last_seen/tags on
+        # hundreds of rows by design and cannot carry a declaration; the refresh PR bodies
+        # say so (W3b-F d; measured on refresh #141 in dispatch-pr-ci.yml's header).
         if: ${{ !cancelled() && github.event_name == 'pull_request' }}
         run: python scripts/check_field_delta.py --base-ref HEAD^1
 

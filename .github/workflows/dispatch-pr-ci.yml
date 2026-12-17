@@ -24,6 +24,33 @@ name: Dispatch PR CI (reusable)
 #   failure  it concluded failure or timed_out
 #   error    the dispatch failed, no run appeared, the run was cancelled/skipped, or the
 #            wait ran out: in every case there is NO green independent CI for this head
+# KNOWN GAP (W3b-F d): validate.yml's "Declared-field per-entity delta vs the PR base" step
+# (scripts/check_field_delta.py) is `github.event_name == 'pull_request'` only, so a dispatched
+# validate run skips it. Chosen: leave it skipped and say so in each refresh PR body. Measured
+# on refresh PR #141 (merge 3698b289, baseline 3698b289^1): the gate reports 9 undeclared
+# findings (errors=9): 8 changed fields (last_seen 462 rows, updated 462, tags 460, corpus 57,
+# label_method 57, affected 7, description 7, status_reason 1) plus 25 rows added. A refresh
+# changes those by design. Enforcing the gate on a dispatched run would make every refresh PR
+# red, and the declaration route does not fit: a declaration written by the same automation
+# that makes the change would be vacuous (the party making the change declares it), and a
+# declaration expires, failing the next PR's gate once the change is in its baseline.
+#
+# MISSING STATUS (W3b-F d): the job can run and post nothing: refused input before the head
+# resolved (bad branch), an unresolvable branch head, or every status POST failing. Each only
+# warns / errors in this job's log; the caller still ends green (continue-on-error). A refused
+# `workflows` input on a resolvable head posts `error` on both contexts.
+#
+# CONCURRENCY HOLD (W3b-F f): the caller's workflow-level group (`auto-refresh`, `atlas-refresh`,
+# `cve-enrich`; cancel-in-progress false) is held until this called job ends, so a second run of
+# the same caller queues behind it. Bounds, from the job timeouts at this commit: this job <= 100
+# min (the wait loop stops at 90 min; validate.yml's own cap is 70 + up to 5 min for the run to
+# appear). Typical: validate.yml over its last 50 completed runs took median 26 / p90 36 / max
+# 47 min, a11y.yml max 28. Worst-case caller chain (sum of job caps along `needs`): auto-refresh
+# 60+60+100 = 220 min, atlas-refresh 50+100 = 150, cve-enrich 150+100 = 250; the callers run
+# weekly (Sun 04:00 UTC), monthly (3rd, 05:00 UTC) and by hand, so the hold only delays a manual
+# re-run. The caps are deliberately not raised and not lowered: lowering the wait below the
+# 70 + 5 min bound would post a false `error` for a slow-but-healthy validate run.
+#
 # Live-proven on a probe branch (commit statuses on 010aa385: validate failure, a11y success;
 # on 6253ffbe: both success; docs/audits/repo-audit-2026-12/W3b-fire-proofs-2026-12-14.md). Not yet
 # exercised by a real refresh PR: the `pr_number` outputs and the branch names are proven by tests only.
@@ -70,6 +97,16 @@ jobs:
         run: |
           set -u
           repo="$GITHUB_REPOSITORY"
+
+          # W3b-F (c): validate the two workflow_call inputs BEFORE any use. A caller (this repo's
+          # own workflows today, but any future one) must not be able to make this job, which holds
+          # actions: write, dispatch an arbitrary workflow file or smuggle an option or a path into
+          # `gh api`. Fail loudly (the step is continue-on-error, so the refresh still proceeds).
+          case "$BRANCH" in
+            '' | -* | *..* | *[!A-Za-z0-9._/-]*)
+              echo "::error::dispatch-pr-ci: refusing branch input '$BRANCH' (allowed: letters, digits, . _ / - ; no leading dash, no ..)"
+              exit 1 ;;
+          esac
           sha="$(gh api "repos/$repo/git/ref/heads/$BRANCH" --jq .object.sha)" || sha=""
           if [ -z "$sha" ]; then
             echo "::warning::could not resolve the head of $BRANCH; CI is still dispatched but no commit statuses will be posted"
@@ -83,14 +120,34 @@ jobs:
               || echo "::warning::could not post commit status $1=$2"
           }
 
+          refuse() {  # refuse <message>: loud, and visible on the PR where the head resolved
+            echo "::error::dispatch-pr-ci: $1"
+            for c in validate a11y; do post "dispatched-ci / $c" error "dispatch refused (invalid input): no independent CI for this head"; done
+            exit 1
+          }
+          case "$WORKFLOWS" in
+            *$'\n'*) refuse "the workflows input must be one line (a newline was given)" ;;
+          esac
+          read -r -a wf_list <<< "$WORKFLOWS"   # word-split only: no glob expansion, unlike an unquoted $WORKFLOWS
+          if [ "${#wf_list[@]}" -eq 0 ]; then
+            refuse "the workflows input is empty; nothing to dispatch"
+          fi
+          for wf in "${wf_list[@]}"; do
+            case "$wf" in
+              validate.yml | a11y.yml) ;;  # the explicit allowlist: the two PR checks a refresh PR lacks
+              *)
+                refuse "refusing workflow '$wf' (allowed: validate.yml, a11y.yml)" ;;
+            esac
+          done
+
           t0="$(date -u +%Y-%m-%dT%H:%M:%SZ)"
           declare -A state announced
-          for wf in $WORKFLOWS; do
+          for wf in "${wf_list[@]}"; do
             ctx="dispatched-ci / ${wf%.yml}"
             gh workflow run "$wf" --ref "$BRANCH" -R "$repo" || {
               echo "::warning::could not dispatch $wf on $BRANCH; the PR has no independent CI for it"
               post "$ctx" error "dispatch failed: no independent CI for this head"
-              state[$wf]=done
+              state[$wf]=closed
               continue
             }
             post "$ctx" pending "dispatched; waiting for the run to start"
@@ -116,8 +173,8 @@ jobs:
           start=$SECONDS
           while :; do
             open=0
-            for wf in $WORKFLOWS; do
-              [ "${state[$wf]:-done}" = done ] && continue
+            for wf in "${wf_list[@]}"; do
+              [ "${state[$wf]:-closed}" = closed ] && continue
               open=1
               ctx="dispatched-ci / ${wf%.yml}"
               row="$(find_run "$wf")" || row=""
@@ -125,7 +182,7 @@ jobs:
               if [ -z "$row" ]; then
                 if [ "$elapsed" -ge "$START_WAIT_SECONDS" ]; then
                   post "$ctx" error "no dispatched run appeared: no independent CI for this head"
-                  state[$wf]=done
+                  state[$wf]=closed
                 fi
                 continue
               fi
@@ -142,12 +199,12 @@ jobs:
                 failure | timed_out) post "$ctx" failure "dispatched run $conclusion" "$url" ;;
                 *) post "$ctx" error "dispatched run ended $conclusion: no green independent CI" "$url" ;;
               esac
-              state[$wf]=done
+              state[$wf]=closed
             done
             [ "$open" -eq 0 ] && break
             if [ $((SECONDS - start)) -ge "$MAX_WAIT_SECONDS" ]; then
-              for wf in $WORKFLOWS; do
-                [ "${state[$wf]:-done}" = done ] && continue
+              for wf in "${wf_list[@]}"; do
+                [ "${state[$wf]:-closed}" = closed ] && continue
                 post "dispatched-ci / ${wf%.yml}" error "gave up waiting for the run after $((MAX_WAIT_SECONDS / 60)) min"
               done
               break

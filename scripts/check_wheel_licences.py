@@ -20,7 +20,7 @@ import zipfile
 from pathlib import Path
 
 REF_RE = re.compile(r"LICENSES/[A-Za-z0-9._-]+\.txt")
-ALWAYS = ("LICENSE", "LICENSE-DATA", "NOTICE-DATA")
+ALWAYS = ("LICENSE", "LICENSE-DATA", "NOTICE", "NOTICE-DATA")
 
 
 def check_wheel(path: Path) -> list[str]:

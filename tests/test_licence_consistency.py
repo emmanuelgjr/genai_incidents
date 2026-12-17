@@ -303,3 +303,152 @@ def test_readme_github_detector_note_matches_pyproject_and_licence_files():
     assert (ROOT / "LICENSE").read_text(encoding="utf-8").lstrip().startswith("Apache License")
     assert "Attribution-ShareAlike 4.0 International" in (ROOT / "LICENSE-DATA").read_text(encoding="utf-8")[:200]
     assert "data is CC BY-SA 4.0" in readme and "code is Apache-2.0" in readme
+
+
+# --- NOTICE: the Apache-2.0 section 4(d) notice for the code ----------------------------
+
+
+def _notice_errors(text: str) -> list[str]:
+    errs = []
+    if "Emmanuel G. Jr." not in text:
+        errs.append("NOTICE does not name the rights-holder 'Emmanuel G. Jr.'")
+    if "Apache License, Version 2.0" not in text or "LICENSE" not in text.replace("LICENSE-DATA", ""):
+        errs.append("NOTICE does not point at LICENSE as Apache-2.0")
+    return errs
+
+
+def test_notice_names_rights_holder_and_points_at_license():
+    text = (ROOT / "NOTICE").read_text(encoding="utf-8")
+    assert _notice_errors(text) == []
+    for ref in ("LICENSE-DATA", "NOTICE-DATA", "TRADEMARK.md"):
+        assert ref in text and (ROOT / ref).is_file(), ref
+    # the check fires on a NOTICE that drops the holder or the licence pointer
+    assert _notice_errors(text.replace("Emmanuel G. Jr.", "Someone Else"))
+    assert _notice_errors(text.replace("Apache License, Version 2.0", "MIT"))
+
+
+def test_notice_is_in_pyproject_license_files_sdist_and_wheel_check():
+    tomllib = pytest.importorskip("tomllib")
+    cfg = tomllib.loads((ROOT / "pyproject.toml").read_text(encoding="utf-8"))
+    assert "NOTICE" in cfg["project"]["license-files"]
+    assert "NOTICE" in cfg["tool"]["hatch"]["build"]["targets"]["sdist"]["include"]
+    assert "NOTICE" in cwl.ALWAYS
+
+
+def test_wheel_licence_checker_fires_when_notice_is_missing(tmp_path):
+    full = set(cwl.ALWAYS) | _referenced_licence_files()
+    errs = cwl.check_wheel(_fake_wheel(tmp_path / "nonotice.whl", full - {"NOTICE"}))
+    assert errs == ["nonotice.whl: NOTICE is missing from dist-info/licenses"]
+
+
+def test_notice_is_code_only_and_not_in_the_data_bundle_notice_set():
+    """Deliberate split (D196, foreman-accepted): NOTICE rides with copies of the CODE
+    (wheel, sdist, GitHub source archives). The data bundles (HF, Pages, STIX, TAXII, MISP,
+    release assets) carry only data, under LICENSE-DATA/NOTICE-DATA, so NOTICE is NOT in
+    export_integrity.NOTICE_FILES. Do not 'fix' this by adding it there."""
+    import export_integrity as ei
+    assert "NOTICE" not in ei.NOTICE_FILES
+    assert "NOTICE-DATA" in ei.NOTICE_FILES
+
+
+# --- NOTICE hardening (gate-d196 bounce 1) ------------------------------------------------
+
+
+def _ws(s: str) -> str:
+    return re.sub(r"\s+", " ", s)
+
+
+def _gitattributes_pins_notice_lf(text: str) -> bool:
+    return any(ln.split()[:1] == ["NOTICE"] and "eol=lf" in ln.split() for ln in text.splitlines())
+
+
+def test_gitattributes_pins_notice_to_lf_like_its_sibling_licence_files():
+    text = (ROOT / ".gitattributes").read_text(encoding="utf-8")
+    for sibling in ("NOTICE-DATA", "LICENSE-DATA", "LICENSE"):
+        assert any(ln.split()[:1] == [sibling] and "eol=lf" in ln.split() for ln in text.splitlines()), sibling
+    assert _gitattributes_pins_notice_lf(text)
+    assert not _gitattributes_pins_notice_lf(text.replace("NOTICE          text eol=lf\n", ""))  # fires
+
+
+def _dep5_notice_stanza_errors(dep5: str) -> list[str]:
+    stanzas = [s for s in re.split(r"\r?\n\r?\n", dep5) if re.match(r"Files: NOTICE\s*\r?\n", s)]
+    if len(stanzas) != 1:
+        return [f"expected one 'Files: NOTICE' stanza, found {len(stanzas)}"]
+    s = stanzas[0]
+    errs = []
+    if not re.search(r"^License: Apache-2\.0\s*$", s, re.M):
+        errs.append("NOTICE stanza is not License: Apache-2.0")
+    if not re.search(r"^Copyright: 2026 Emmanuel G\. Jr\.\s*$", s, re.M):
+        errs.append("NOTICE stanza lacks 'Copyright: 2026 Emmanuel G. Jr.'")
+    return errs
+
+
+def test_dep5_covers_notice_as_apache_with_the_holder():
+    dep5 = (ROOT / ".reuse" / "dep5").read_text(encoding="utf-8")
+    assert _dep5_notice_stanza_errors(dep5) == []
+    assert _dep5_notice_stanza_errors(dep5.replace("Files: NOTICE\r\n", "Files: NOTICEX\r\n").replace("Files: NOTICE\n", "Files: NOTICEX\n"))
+    i = dep5.index("Files: NOTICE")
+    j = dep5.index("License: Apache-2.0", i)
+    assert _dep5_notice_stanza_errors(dep5[:j] + "License: CC-BY-SA-4.0" + dep5[j + len("License: Apache-2.0"):])
+    assert _dep5_notice_stanza_errors(dep5.replace("Copyright: 2026 Emmanuel G. Jr.\r\nLicense: Apache-2.0\r\nComment: Apache-2.0 section 4(d)",
+                                                  "Copyright: 2026 Someone\r\nLicense: Apache-2.0\r\nComment: Apache-2.0 section 4(d)")
+                                      .replace("Copyright: 2026 Emmanuel G. Jr.\nLicense: Apache-2.0\nComment: Apache-2.0 section 4(d)",
+                                               "Copyright: 2026 Someone\nLicense: Apache-2.0\nComment: Apache-2.0 section 4(d)"))
+
+
+def _notice_copyright_line_ok(text: str) -> bool:
+    return any(ln.startswith("Copyright ") and "Emmanuel G. Jr." in ln for ln in text.splitlines())
+
+
+def test_notice_has_a_copyright_line_for_the_holder():
+    text = (ROOT / "NOTICE").read_text(encoding="utf-8")
+    assert _notice_copyright_line_ok(text)
+    assert not _notice_copyright_line_ok(text.replace("Copyright 2026 Emmanuel G. Jr.\n", ""))  # name survives elsewhere
+
+
+def test_notice_quotes_license_4d_verbatim_and_scopes_the_bundled_data():
+    notice = _ws((ROOT / "NOTICE").read_text(encoding="utf-8"))
+    lic = _ws((ROOT / "LICENSE").read_text(encoding="utf-8"))
+    quoted = re.search(r'"(include a readable copy[^"]*)"', notice)
+    assert quoted and quoted.group(1) in lic
+    assert "src/genai_incidents/data/" in notice and "not of the code" in notice
+    # the directory the clause names exists and holds the dataset copies
+    bundled = ROOT / "src" / "genai_incidents" / "data"
+    assert (bundled / "incidents.min.json").is_file()
+    # fires: an altered quotation is no longer in LICENSE
+    assert quoted.group(1).replace("readable copy", "readable duplicate") not in lic
+
+
+# --- D196-F: pins left as advisories by gate-d196 --------------------------------------
+
+
+def _git_check_attr(cwd: Path) -> dict[str, str]:
+    import subprocess
+    out = subprocess.run(["git", "check-attr", "eol", "text", "--", "NOTICE"], cwd=cwd, check=True,
+                         capture_output=True, text=True).stdout
+    return {ln.split(":")[1].strip(): ln.split(":")[2].strip() for ln in out.splitlines()}
+
+
+def test_git_check_attr_resolves_notice_to_text_eol_lf_and_an_override_is_caught(tmp_path):
+    import subprocess
+    assert _git_check_attr(ROOT) == {"eol": "lf", "text": "set"}
+    # fire: a later overriding line (the text-level test passes on this input; check-attr does not)
+    subprocess.run(["git", "init", "-q", str(tmp_path)], check=True)
+    ga = (ROOT / ".gitattributes").read_text(encoding="utf-8")
+    (tmp_path / ".gitattributes").write_text(ga + "NOTICE text eol=crlf\n", encoding="utf-8", newline="\n")
+    assert _gitattributes_pins_notice_lf((tmp_path / ".gitattributes").read_text(encoding="utf-8"))
+    assert _git_check_attr(tmp_path) == {"eol": "crlf", "text": "set"}
+
+
+def test_notice_code_sentence_excludes_data_dir_and_bundled_dataset_files_are_dataset():
+    import json
+    notice = _ws((ROOT / "NOTICE").read_text(encoding="utf-8"))
+    assert "src/genai_incidents/ apart from its data/ directory" in notice
+    assert "The dataset files bundled inside the package (src/genai_incidents/data/)" in notice
+    bundled = ROOT / "src" / "genai_incidents" / "data"
+    stats = json.loads((ROOT / "data" / "stats.json").read_text(encoding="utf-8"))
+    files = sorted(p.name for p in bundled.iterdir() if p.is_file())
+    assert files == ["id_deprecations.json", "incidents.min.json", "taxonomy_versions.json"], files
+    for name in ("id_deprecations.json", "incidents.min.json"):
+        assert (bundled / name).read_bytes() == (ROOT / "data" / name).read_bytes(), name
+    assert json.loads((bundled / "taxonomy_versions.json").read_text(encoding="utf-8")) == stats["taxonomy_versions"]

@@ -35,6 +35,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "scripts"))
 import merge_and_dedupe as m  # noqa: E402
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from scratch_worktree import fresh_worktree  # noqa: E402
 
 AUDIT_DIR = ROOT / "docs" / "audits" / "aiid-corpus-classifier-2026-11-24"
 DEFAULT_REF = "8753a7fe"
@@ -69,12 +71,24 @@ _pin_cache: dict[str, dict | None] = {}
 
 
 def pin_at(ref: str) -> dict | None:
-    """The D189-F1 pin as committed at ref, or None when ref predates it."""
+    """The D189-F1 pin as committed at ref, or None when ref predates it.
+
+    D189-F2 (R2-A3): "predates the pin" is tested explicitly (the path is absent from ref's
+    tree), not inferred from a failed `git show`. A bad ref, or any other git error, exits
+    loudly instead of silently selecting live-tag mode."""
     if ref not in _pin_cache:
-        try:
-            _pin_cache[ref] = json.loads(git_show(ref, PIN_PATH).decode("utf-8"))["domains"]
-        except subprocess.CalledProcessError:
+        v = subprocess.run(["git", "rev-parse", "--verify", "--quiet", f"{ref}^{{commit}}"], cwd=ROOT,
+                           capture_output=True, text=True)
+        if v.returncode != 0:
+            sys.exit(f"pin_at: {ref!r} is not a commit in this repository (git rev-parse rc {v.returncode})")
+        ls = subprocess.run(["git", "ls-tree", "--name-only", ref, "--", PIN_PATH], cwd=ROOT,
+                            capture_output=True, text=True)
+        if ls.returncode != 0:
+            sys.exit(f"pin_at: git ls-tree {ref} failed (rc {ls.returncode}): {ls.stderr.strip()}")
+        if ls.stdout.strip() != PIN_PATH:
             _pin_cache[ref] = None
+        else:
+            _pin_cache[ref] = json.loads(git_show(ref, PIN_PATH).decode("utf-8"))["domains"]
     return _pin_cache[ref]
 
 
@@ -440,12 +454,8 @@ def entity_delta(before: list[dict], after: list[dict]) -> dict:
 
 
 def cmd_dryrun(a):
-    scratch = Path(a.scratch).resolve()
-    wt = scratch / f"wt-{a.option.replace('+', '_')}"
-    if wt.exists():
-        subprocess.run(["git", "worktree", "remove", "--force", str(wt)], cwd=ROOT)
-    subprocess.run(["git", "worktree", "add", "--detach", str(wt), a.ref], cwd=ROOT, check=True,
-                   capture_output=True)
+    # D189-F2 (R2-A1): refuse, never force-remove, a registered or existing path.
+    wt = fresh_worktree(a.scratch, f"wt-{a.option.replace('+', '_')}", a.ref)
     try:
         if "O1" in a.option:
             write_o1_override(wt / "data" / "curation_overrides.json")
