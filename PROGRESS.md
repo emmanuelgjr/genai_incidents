@@ -1074,6 +1074,32 @@ The gate then re-runs only the Verification blocks plus string checks.
   - The merge 37aadfcb diff vs HEAD^2 covers only the task's 17 files. The CHANGELOG union removes 0 lines of main's.
   - Field delta unchanged: errors=0, blob 319d127a, 0 of 16,065 rows changed.
   - **GATE DISPATCHED** `gate-rcf2`. Its brief asks for an independent benchmark route (632cecbc vs head), CODE-level mutations (the specialist's fires were baseline edits), a per-id mapping-vs-YAML diff, and live-surface 2026.10 staleness, with 7e on windows.
+- **⛔ RCF-F2 BOUNCE #1 (gate-rcf2 on 37aadfcb), 2 prose defects.** Code, data, benchmark and CI all pass.
+  1. **The "2.09 pt at the 2026.10 baseline" figure is false** (LABEL_QUALITY.md:113-114, CHANGELOG.md:35, tests/test_benchmark_atlas.py:117 comment). It subtracts across two trees: the old baseline 0.1969 minus the 2026.11 mutated score 0.1760.
+     - Measured on the 2026.10 trees (632cecbc and 14f9b272): 0.1969 → 0.1736 = **2.33 pt**. On the 2026.11 head: 0.1948 → 0.1760 = 1.88 pt.
+     - The margin went from +0.33 above the tolerance to -0.12 below it, not "+0.09".
+     - W6/R32 cannot move the mutated score (pre- and post-W6 both give 0.1736). The causes are a baseline move of -0.21 net (-0.43 W6/R32, +0.22 gold) and a mutated-score rise of +0.24 from the 2026.11 gold.
+     - **Board correction (agreement 4):** the RCF-F2 interim entry above ("it was 2.09 pt, a 0.09-pt margin. Most of the margin loss is W6/R32 drift") repeats the specialist's unmeasured figure and is WRONG. It stands as the dated record, corrected here. Foreman 7c lapse: I relayed it without measuring.
+  2. **docs/SOURCE_LICENSES.md:375 is a stale live cell:** "1,154,660-byte for 2026.10". The pinned 2026.11 YAML is 1,277,908 bytes (wc -c and the provenance agree). This is the same cell the 2026.10 re-pin bounced on (8503c6dd).
+  - **Advisories:**
+    - A1: the ±0.05 pin catches any TP change (0.34 pt per TP) but not a single FP/FN (0.033 pt), so the "either direction" wording should say ">0.05 pt".
+    - A2: the `__init__.py:196` docstring example still says atlas 2026.10.
+    - A3: the bot boilerplate's translation note (0 rows).
+    - A4 (pre-existing): LLM_TO_ATLAS["LLM02"] emits deprecated AML.T0057.
+    - A5: MISP figures are [A]. `make misp` is blocked by auto mode and the gate rightly did not route round it; test_taxonomy_versions_stamp passes.
+    - A6: the paper's 2026.10 is correct until the cut.
+  - **Gate evidence:**
+    - CI is all green on 37aadfcb: Validate 49959598873, Windows 49959598874, a11y 49959598948, CodeQL 49959596768.
+    - The build is reproduced twice with clean porcelain, and `atlas_pin build` reproduces mitre_atlas.json.
+    - Per-id YAML-vs-pin: 0 mismatches over 235 live ids.
+    - Independent F1 recompute matches all 36 cells, with 0 predictions changed.
+    - Code-level mutations fire the (a+) tests: skipping merge_owasp, skipping merge_text, a 0.9 tolerance, and an ASI01 heuristic change each fail.
+    - The 4fb84017 fix is confirmed on both the CLI and test routes.
+    - REVISIONS rows 1-4 are equal, and the `>= 4` relaxation can still fail.
+    - STIX per object over 65,016 objects: 53 attack-patterns plus 1 identity changed, nothing else.
+    - The merge diff is exactly 17 files, and the CHANGELOG union loses nothing. 0 CR bytes.
+    - Suite: 2271 passed.
+  - **Redispatched to `atlas1126`:** defects 1-2 plus A1 and A2. Replacement figures must come from the specialist's own rerun on both trees and be string-checked.
 - **Dependabot merged (2026-12-16):** **#121** (peter-evans/create-pull-request 8.1.2→8.1.3, refresh workflows) → 6986a944; **#137** (minimatch 11.0.9→11.0.10, tests/a11y lock) → fb86b34b. Both were rebased, all green on the rebased heads 9b7b971b and 25c1a862, and behind main only by board commits; merge-tree clean. After these merges, #145, #149 and #150 all still merge clean. **#138** (setup-node 5→7) has not been rebased by Dependabot (head 0d950f90, 2026-12-09) and stays held.
 
 - **W6/R32 (#135):** pushed 84e45abb with its report in the PR body ("Gate pending"). The board never recorded the report; the next step is red-reviewer. It conflicts in `data/` with the coming refresh PR and #136, so the merge order goes to the user.
