@@ -999,6 +999,22 @@ The gate then re-runs only the Verification blocks plus string checks.
     - B4: fold the CHANGELOG "NOTICE now says" bullet into the NOTICE entry at the release cut.
     - B5: a cosmetic short wrapped line in NOTICE-DATA.
   - Main CI (7a) is pending on ff2d7625.
+- **✅ D189-F2 DONE: gate-d189 PASS on 5259e261; merged as PR #151 → main 3e56a00b (2026-12-16).** DEFECTS: none. Step 6: the main tree is clean; merge-tree is clean.
+  - **Gate evidence:**
+    - E1: the diff covers 4 files (scripts/audit only, plus a test), with zero data delta.
+    - E2: R2-A1 refusal. All 5 cases return rc 1 (registered target, scratch equal to a registered worktree, scratch inside one, scratch inside the repo, an existing non-worktree target), and all marker files survive.
+    - E3: control. The pre-change b79b3c1f code DESTROYED a held worktree and its MARKER.txt, so the hazard was real.
+    - E4: a normal dryrun O1 at 8753a7fe is byte-equal (cmp) to the committed dryrun-O1.json.
+    - E5: R2-A3. 3 bad refs now SystemExit "not a commit"; the old code returned None, silently switching to live mode. paths, crosscheck, project, flip and avscan are cmp-identical between old and new code. paths gives 0 at 8753a7fe and 1 (INC-07572) at main.
+    - E6: the pin re-derivation test runs on every data-landing path. All 3 refresh workflows open PRs and run the full suite at fetch-depth 0. Validate runs on PRs, on pushes to main and on dispatch.
+    - E7: the AST guard test FAILS when the old force-remove is reinserted. The 28 touched tests pass.
+    - E8: the local suite fails only the same 24 HF tests (pyarrow/NumPy 1.26.4, environment only), identical to the D189-F1 runs.
+    - E9: CI is all success: Validate 49873028817 and 49873433434, Windows 49873433417, CodeQL 49873427659.
+  - **R2-A2, recorded per the gate (F2-A2):** "not added: redundant with CI". A build-time derive() would be a real check, but it duplicates CI; a stored hash would be vacuous.
+  - **Advisories (non-blocking):**
+    - F2-A1: the refusal message wording is backwards when the target equals the registered worktree. Cosmetic; a follow-up.
+    - F2-A3: no CHANGELOG entry, which is correct by convention.
+    - F2-A4: main has no branch protection, so pre-merge CI is enforced only by agreement 7e. This already feeds open question RU-15.
 - **Dependabot merged (2026-12-16):** **#121** (peter-evans/create-pull-request 8.1.2→8.1.3, refresh workflows) → 6986a944; **#137** (minimatch 11.0.9→11.0.10, tests/a11y lock) → fb86b34b. Both were rebased, all green on the rebased heads 9b7b971b and 25c1a862, and behind main only by board commits; merge-tree clean. After these merges, #145, #149 and #150 all still merge clean. **#138** (setup-node 5→7) has not been rebased by Dependabot (head 0d950f90, 2026-12-09) and stays held.
 
 - **W6/R32 (#135):** pushed 84e45abb with its report in the PR body ("Gate pending"). The board never recorded the report; the next step is red-reviewer. It conflicts in `data/` with the coming refresh PR and #136, so the merge order goes to the user.
