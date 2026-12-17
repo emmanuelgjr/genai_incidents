@@ -1053,6 +1053,17 @@ The gate then re-runs only the Verification blocks plus string checks.
   2. Structural pipefail check (gate-w3bf b2 advisory a) plus advisories c and d (dispatch-pr-ci.yml:112 warning text; "refused" in the auto-refresh parenthetical).
   3. scratch_worktree.py refusal wording (gate-d189 F2-A1).
 - **Not taken, and why:** D196-F B2 (iterdir vs ls-files) and B3 (no shutil.which guard) stay as they are. The gate judged both arguably correct (hatchling ships untracked files; hard-failing beats skipping under the CI skip allowlist), so a change has no clear benefit.
+- **FU-1216 REPORTED** (`fu1216-eng`, head **08f43486**, ls-remote equal; 8 files, +199/-17 vs the merge-base; data delta empty; merge-tree clean). **PR #154.**
+  - Item 1, R21: exec_module, unsafe/full_load, yaml.load without a provably-safe Loader, read_pickle and allow_pickle are now flagged. One real use is allowlisted (scripts/archive/_finish_cve_from_cache.py:25 exec_module).
+  - Item 2: pipeline_hides_failure is order-aware.
+    - Old → new: an echoed PIPESTATUS goes 0 → flagged; pipefail after the pipe 0 → flagged; sh+pipefail 0 → flagged; bare sh 1 (false positive) → 0.
+    - (c) The dispatch-pr-ci warning was false on the refusal path and is fixed, with an assertion.
+    - (d) "refused" is added at auto-refresh.yml:527.
+    - The specialist refuted the foreman's "dash has no pipefail" premise: Git-for-Windows dash accepts it. Ubuntu is unverified.
+  - Item 3: 3 distinct messages, and the new test fails on the old script.
+  - Suite: venv on Windows, 2263 passed / 8 skipped / 1 xfailed.
+  - Specialist claim refuted by the foreman: ".venv not in .gitignore" (it is, at .gitignore:5).
+  - **GATE DISPATCHED** `gate-fu1216`.
 - **Dependabot merged (2026-12-16):** **#121** (peter-evans/create-pull-request 8.1.2→8.1.3, refresh workflows) → 6986a944; **#137** (minimatch 11.0.9→11.0.10, tests/a11y lock) → fb86b34b. Both were rebased, all green on the rebased heads 9b7b971b and 25c1a862, and behind main only by board commits; merge-tree clean. After these merges, #145, #149 and #150 all still merge clean. **#138** (setup-node 5→7) has not been rebased by Dependabot (head 0d950f90, 2026-12-09) and stays held.
 
 - **W6/R32 (#135):** pushed 84e45abb with its report in the PR body ("Gate pending"). The board never recorded the report; the next step is red-reviewer. It conflicts in `data/` with the coming refresh PR and #136, so the merge order goes to the user.
