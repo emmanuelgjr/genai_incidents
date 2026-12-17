@@ -1037,6 +1037,16 @@ The gate then re-runs only the Verification blocks plus string checks.
     - The benchmark_atlas.py `--write-baseline --write-docs` ordering bug: the block renders from the OLD baseline, so --check goes red, and that is the command the gate's own error message suggests. Fixed on this branch as a separate commit with a test.
     - Main is integrated by merge (CHANGELOG union).
   - **New follow-up, RCF-F3:** in 2026.11, poisoning moves to T0147 and embedded malicious code to T0148, and T0018 now means direct artifact modification. T0018's 102 rows split backdoor 25 / PI 13 / rce 12 / deser 8 / poisoning 7 / other 37. A re-target is its own sample-reviewed relabel task with a field delta and a gate.
+- **Main CI (7a), all green:**
+  - 79ab03df (W3b-F): Validate, Windows, Push.
+  - ff2d7625 (D196-F): Validate, Windows, a11y, Pages, Push.
+  - 3e56a00b (D189-F2): Validate, Windows, Push.
+  - b79b3c1f (#138): Validate 49872213524, Windows 49872213285, a11y, Push.
+- **RCF-F2 progress (tree read, agreement 3):** the branch is at **37aadfcb**, ls-remote equal. Commits:
+  - 7ad1a3b4: the (a+) tests;
+  - 4fb84017: SEPARATE FIX, benchmark_atlas renders the block after --write-baseline;
+  - 37aadfcb: the main merge, with a CHANGELOG union.
+  - Validate 49949960794 is success on 37aadfcb. The specialist's final report is pending.
 - **Dependabot merged (2026-12-16):** **#121** (peter-evans/create-pull-request 8.1.2→8.1.3, refresh workflows) → 6986a944; **#137** (minimatch 11.0.9→11.0.10, tests/a11y lock) → fb86b34b. Both were rebased, all green on the rebased heads 9b7b971b and 25c1a862, and behind main only by board commits; merge-tree clean. After these merges, #145, #149 and #150 all still merge clean. **#138** (setup-node 5→7) has not been rebased by Dependabot (head 0d950f90, 2026-12-09) and stays held.
 
 - **W6/R32 (#135):** pushed 84e45abb with its report in the PR body ("Gate pending"). The board never recorded the report; the next step is red-reviewer. It conflicts in `data/` with the coming refresh PR and #136, so the merge order goes to the user.
