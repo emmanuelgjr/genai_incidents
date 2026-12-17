@@ -1108,6 +1108,28 @@ The gate then re-runs only the Verification blocks plus string checks.
   - **Foreman string check [R]:** `git grep "2\.09\|1,154,660"` on the branch over docs, CHANGELOG, tests and README gives only arXiv-id hits (1712.09665). `git diff --stat 37aadfcb..03c0215f` = the 6 files reported.
   - **RE-GATE sent to `gate-rcf2`.**
 - **CI note:** a background security review of a board commit did not complete (HTTP 429, API busy); see the local security log. A board-only commit; no code.
+- **⛔ FU-1216 BOUNCE #1 (gate-fu1216 on 08f43486), 2 defects.**
+  1. **The pipefail check passes an unconsumed PIPESTATUS** (tests/test_ci_workflows.py, _CONSUMES ~:222). `\[` matches the array subscript in `${PIPESTATUS[0]}`, so any subscripted spelling counts as "consumed".
+     - End-to-end input on cve-enrich.yml: `make build 2>&1 | tee b.log` / `rc=${PIPESTATUS[0]}` / `echo "rc=$rc"` gives [] (PASS). In real bash it prints rc=1 and the step exits 0.
+     - Control: `rc=$PIPESTATUS` is flagged.
+     - Also passing: a bare `rc=${PIPESTATUS[0]}`; `: "${PIPESTATUS[0]}"`; `st=("${PIPESTATUS[@]}")`; `rc=${PIPESTATUS[0]} && echo ok`.
+     - The docstring and the CHANGELOG ("only when consumed") are false.
+  2. **A false R21 docstring limit** (tests/test_no_dynamic_exec.py ~:45). `yaml` is always in the yamls set, so `from ruamel import yaml; yaml.load(t)` IS flagged. What actually escapes: `from ruamel import yaml as r; r.load(t)` and `ruamel.yaml.load(t)`.
+  - **Advisories:**
+    - A1: a PIPESTATUS read after an intervening command passes. A test on an earlier, unrelated pipeline satisfies the check for a later one (also true of the old check). pipefail between two pipelines is a false positive.
+    - A2: Ubuntu 24.04 dash 0.5.12 rejects `set -o pipefail` ("Illegal option"), measured in WSL.
+    - A3: the dispatch-pr-ci.yml:25 legend omits "refused".
+    - A4: no test pins the auto-refresh :529 wording.
+    - A5: unstated R21 limits: bare `load(f, None, True)` after `from numpy import load`; `np.lib.format.read_array(fp, True)`; the conservative 3rd-positional rule.
+    - A6: suite counts differ by environment skips only.
+  - **Gate evidence:**
+    - CI on 08f43486 is all success: Validate 49962815231, Windows 49962815152, CodeQL 49962812198.
+    - Local suite (fresh venv): 2269 passed / 2 skipped / 1 xfailed.
+    - Old vs new pipefail logic over all 120 real run steps (12 piped): 0 disagreements. The new check is not looser than the old, except that it now correctly accepts `set -e -o pipefail`.
+    - R21: every rule fires on a copied scan root, the stale and over-count allowlist errors fire, and an independent grep finds only the one allowlisted archive use.
+    - Items 2c and 3: each new assertion fails against the aad4913c code.
+    - 0 CR; data delta 0; merge-tree clean.
+  - **Redispatched to `fu1216-eng`:** D1, D2, A1 (the intervening-command case), A2, A3 and A5 (state the limits). A1's earlier-pipeline case and the between-pipelines false positive may be fixed or stated as limits.
 - **Dependabot merged (2026-12-16):** **#121** (peter-evans/create-pull-request 8.1.2→8.1.3, refresh workflows) → 6986a944; **#137** (minimatch 11.0.9→11.0.10, tests/a11y lock) → fb86b34b. Both were rebased, all green on the rebased heads 9b7b971b and 25c1a862, and behind main only by board commits; merge-tree clean. After these merges, #145, #149 and #150 all still merge clean. **#138** (setup-node 5→7) has not been rebased by Dependabot (head 0d950f90, 2026-12-09) and stays held.
 
 - **W6/R32 (#135):** pushed 84e45abb with its report in the PR body ("Gate pending"). The board never recorded the report; the next step is red-reviewer. It conflicts in `data/` with the coming refresh PR and #136, so the merge order goes to the user.
