@@ -106,6 +106,17 @@ is documented in full in the module docstring of `scripts/benchmark_atlas.py`.
   the gate. `tests/test_benchmark_atlas.py` demonstrates that the gate fires
   when a mapping-table cell is dropped, a table is emptied, or the
   attack-vector classifier is broken.
+- **Resolution changes with the baseline: one emptied table is below
+  merge_owasp's resolution (measured 2026-12-16, ATLAS 2026.11 baseline).**
+  Emptying `merge_and_dedupe.LLM_TO_ATLAS` alone lowers merge_owasp parent
+  micro F1 by 1.88 points (0.1948 -> 0.1760), under the 2-point tolerance. At
+  the 2026.10 baseline the same mutation lowered it by 2.09 points
+  (0.1969 -> 0.1760) and fired. The gate still catches that mutation, through
+  merge_text (parent micro 0.1059 -> 0.0136, 9.23 points). Emptying
+  `LLM_TO_ATLAS` and `ASI_TO_ATLAS` together fires merge_owasp: exact micro
+  -7.71, parent micro -19.48 and parent macro -3.99 points. The test pins the
+  1.88-point figure (±0.05), so it fails if a later re-baseline moves this
+  margin in either direction.
 - **Version coupling.** The ground truth moves with the ATLAS pin. A re-pin
   that changes the gold labels or the evaluated set fails `--check` until the
   baseline is regenerated in the same reviewed PR

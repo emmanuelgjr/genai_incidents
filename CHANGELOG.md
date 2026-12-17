@@ -28,6 +28,7 @@ ingest expansions, patch bumps for routine refreshes and bug fixes.
   - `AML.CS0025`: gains `AML.T0147.000`.
 
   No heuristic prediction changed. Against `632cecbc`, each gated F1 moves between -0.11 and +0.21 points. Against the previous baseline (measured 2026-12-01, before the W6/R32 LLM07 fix below), each moves between -0.71 and +0.03 points. Every move is within the 2-point gate. The 8 new case studies (`AML.CS0077` to `AML.CS0084`) are not yet ingested, so they are excluded (28 excluded, up from 20).
+- **Gate resolution after the re-baseline.** Emptying `merge_and_dedupe.LLM_TO_ATLAS` alone now lowers merge_owasp parent micro F1 by 1.88 points (0.1948 -> 0.1760). That is below the 2-point tolerance; at the 2026.10 baseline it was 2.09 points and fired. merge_text still catches the mutation (parent micro 0.1059 -> 0.0136, 9.23 points). Emptying `LLM_TO_ATLAS` and `ASI_TO_ATLAS` together fires merge_owasp (exact micro -7.71, parent micro -19.48, parent macro -3.99 points). `tests/test_benchmark_atlas.py` asserts both cases and pins the 1.88-point margin. The tolerance and every heuristic are unchanged.
 
 ### Changed - LICENCE CHANGE after v2.14.0: data CC BY-SA 4.0, code Apache-2.0 (D191, user ruling 2026-12-14)
 

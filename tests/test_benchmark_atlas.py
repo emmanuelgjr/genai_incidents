@@ -112,10 +112,46 @@ def test_gate_fires_when_one_merge_cell_is_dropped(baseline):
     assert b.check_gate(b.run(), baseline) == []  # restored
 
 
+# Measured at the ATLAS 2026.11 baseline (RCF-F2, 2026-12-16): emptying
+# LLM_TO_ATLAS alone drops merge_owasp parent micro F1 by 1.88 points, BELOW the
+# 2-point tolerance (it was 2.09 at the 2026.10 baseline, so the old version of this
+# test asserted merge_owasp fired). Detection of "the LLM table is gone" now rests
+# on merge_text; merge_owasp still fires when both OWASP->ATLAS tables are emptied.
+_SINGLE_TABLE_MERGE_OWASP_DROP_PT = 1.88
+
+
+def _emptied(baseline, *tables):
+    saved = [dict(t) for t in tables]
+    for t in tables:
+        t.clear()
+    try:
+        res = b.run()
+    finally:
+        for t, s in zip(tables, saved):
+            t.update(s)
+    return res, b.check_gate(res, baseline)
+
+
 def test_gate_fires_when_merge_table_is_emptied(baseline):
-    saved = dict(mad.LLM_TO_ATLAS)
-    errs = _fails(baseline, mad.LLM_TO_ATLAS.clear, lambda: mad.LLM_TO_ATLAS.update(saved))
-    assert any(e.startswith("invariant 8: merge_owasp") for e in errs), errs
+    res, errs = _emptied(baseline, mad.LLM_TO_ATLAS)
+    assert errs, "emptying LLM_TO_ATLAS must fail the gate"
+    assert all(e.startswith("invariant 8: merge_text") for e in errs), errs
+    assert any("merge_text parent micro_f1" in e for e in errs), errs
+    # merge_owasp alone no longer resolves this mutation; pin the measured margin so a
+    # re-baseline that moves it (either way) is visible here, not silent.
+    drop = (baseline["gated"]["merge_owasp"]["parent"]["micro_f1"]
+            - b.gated_metrics(res)["merge_owasp"]["parent"]["micro_f1"]) * 100
+    assert drop < b.TOLERANCE_POINTS, drop
+    assert drop == pytest.approx(_SINGLE_TABLE_MERGE_OWASP_DROP_PT, abs=0.05), drop
+    assert b.check_gate(b.run(), baseline) == []  # restored
+
+
+def test_gate_fires_on_merge_owasp_when_both_owasp_tables_are_emptied(baseline):
+    _, errs = _emptied(baseline, mad.LLM_TO_ATLAS, mad.ASI_TO_ATLAS)
+    owasp = [e for e in errs if e.startswith("invariant 8: merge_owasp")]
+    assert any("merge_owasp parent micro_f1" in e for e in owasp), errs
+    assert any("merge_owasp exact micro_f1" in e for e in owasp), errs
+    assert b.check_gate(b.run(), baseline) == []  # restored
 
 
 def test_gate_fires_when_classifier_breaks(baseline, monkeypatch):
