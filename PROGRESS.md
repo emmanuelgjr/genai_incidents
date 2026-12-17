@@ -1015,6 +1015,28 @@ The gate then re-runs only the Verification blocks plus string checks.
     - F2-A1: the refusal message wording is backwards when the target equals the registered worktree. Cosmetic; a follow-up.
     - F2-A3: no CHANGELOG entry, which is correct by convention.
     - F2-A4: main has no branch protection, so pre-merge CI is enforced only by agreement 7e. This already feeds open question RU-15.
+- **RCF-F2 (#136 ATLAS 2026.11) INTERIM REPORT** (`atlas1126`, head **58a14e1f**, pushed, ls-remote equal):
+  - **Benchmark (inv 8, 57 case studies, no prediction changed):** all 12 metrics move -0.11 to +0.21 pt vs main and -0.71 to +0.03 pt vs the 12-01 baseline. NO STOP.
+    - Gold changed on 6 case studies (CS0009/13/25/27/31/41).
+    - Excluded rises from 20 to 28 (CS0077-84 not ingested).
+  - **Field delta:** check_field_delta errors=0, 0 rows added/removed. data/incidents.json is the same blob 319d127a. An independent per-entity diff over 16,065 rows shows 0 changed.
+  - **Release diff:** independent PyYAML parse = bot (15 added, 1 removed T0018.002, 7 renamed, 0 link/tactic changes). 0 corpus rows carry retired ids.
+  - **Export stamps:** STIX has 53 attack-patterns re-dated (2 renamed) and 0 incident, relationship or vulnerability objects changed. MISP has 31 events +1 s with the atlas tag swapped; attributes and hashes.csv are unchanged.
+  - **Foreman brief error (7c):** the brief said 16,040 rows; measured is 16,065.
+  - **BLOCKER:** test_gate_fires_when_merge_table_is_emptied fails after the re-baseline.
+    - The merge_owasp drop with LLM_TO_ATLAS emptied is 1.88 pt (it was 2.09 pt, a 0.09-pt margin). Most of the margin loss is W6/R32 drift absorbed by the re-baseline.
+    - merge_text still fires (0.1059 → 0.0136).
+    - Dual-table emptying fires merge_owasp at 7.71/19.48/3.99 pt.
+    - The specialist edited nothing and asked (a) both-tables mutation / (b) a tolerance change (an inv-8 change, so the user's call) / (c) no re-baseline (not viable).
+  - **FOREMAN RULING (a+), stricter than (a), with no inv-8 or heuristic change:**
+    - Keep the single-table mutation, asserting that the gate fires via merge_text and that merge_owasp's measured drop is below 2 pt.
+    - Add a dual-table case asserting merge_owasp fires.
+    - Document the resolution limit in LABEL_QUALITY.md and the CHANGELOG, with fire proofs required.
+    - Rationale: no detection is lost, so it is not a check made unable to fail (6). Option (b) stays with the user, unasked, because nothing needs it.
+  - **Also routed:**
+    - The benchmark_atlas.py `--write-baseline --write-docs` ordering bug: the block renders from the OLD baseline, so --check goes red, and that is the command the gate's own error message suggests. Fixed on this branch as a separate commit with a test.
+    - Main is integrated by merge (CHANGELOG union).
+  - **New follow-up, RCF-F3:** in 2026.11, poisoning moves to T0147 and embedded malicious code to T0148, and T0018 now means direct artifact modification. T0018's 102 rows split backdoor 25 / PI 13 / rce 12 / deser 8 / poisoning 7 / other 37. A re-target is its own sample-reviewed relabel task with a field delta and a gate.
 - **Dependabot merged (2026-12-16):** **#121** (peter-evans/create-pull-request 8.1.2→8.1.3, refresh workflows) → 6986a944; **#137** (minimatch 11.0.9→11.0.10, tests/a11y lock) → fb86b34b. Both were rebased, all green on the rebased heads 9b7b971b and 25c1a862, and behind main only by board commits; merge-tree clean. After these merges, #145, #149 and #150 all still merge clean. **#138** (setup-node 5→7) has not been rebased by Dependabot (head 0d950f90, 2026-12-09) and stays held.
 
 - **W6/R32 (#135):** pushed 84e45abb with its report in the PR body ("Gate pending"). The board never recorded the report; the next step is red-reviewer. It conflicts in `data/` with the coming refresh PR and #136, so the merge order goes to the user.
