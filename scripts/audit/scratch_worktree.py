@@ -25,8 +25,12 @@ def fresh_worktree(scratch_arg: str, name: str, ref: str, root: Path = ROOT) -> 
     scratch = Path(scratch_arg).resolve()
     wt = scratch / name
     for reg in [root.resolve()] + registered_worktrees(root):
-        if scratch == reg or reg in scratch.parents or wt == reg:
-            sys.exit(f"refusing: --scratch {scratch} is (inside) the registered worktree {reg}")
+        if scratch == reg:
+            sys.exit(f"refusing: --scratch {scratch} is the registered worktree {reg}")
+        if reg in scratch.parents:
+            sys.exit(f"refusing: --scratch {scratch} is inside the registered worktree {reg}")
+        if wt == reg:  # scratch is then reg's parent directory: the TARGET is the registered worktree
+            sys.exit(f"refusing: the target {wt} (--scratch {scratch} + {name}) is the registered worktree {reg}")
     if wt.exists():
         sys.exit(f"refusing: {wt} already exists; inspect it, then `git worktree remove` it yourself")
     scratch.mkdir(parents=True, exist_ok=True)

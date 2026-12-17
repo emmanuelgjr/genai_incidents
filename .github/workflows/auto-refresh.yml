@@ -526,8 +526,8 @@ jobs:
           mirrors them as the commit statuses `dispatched-ci / validate` and
           `dispatched-ci / a11y` (pending, then success / failure / error). Do not
           merge unless both show success; `error` means no green independent CI
-          exists for this head (dispatch failed, no run appeared, or it was
-          cancelled). A missing status means no status could be posted (the
+          exists for this head (dispatch failed or was refused, no run appeared,
+          or it was cancelled). A missing status means no status could be posted (the
           dispatch job did not run, or it refused its input, could not resolve the
           branch head, or every status POST failed: see its log); treat it as not
           green. The dispatched validate run does NOT run the declared-field
