@@ -30,6 +30,30 @@ def test_refuses_scratch_inside_the_repo():
     assert not (ROOT / "never-created").exists()
 
 
+def test_refusal_message_states_the_actual_relationship_in_each_case(tmp_path, monkeypatch):
+    """FU-1216 (gate-d189 F2-A1): the one old message said "(inside)" for all three cases, which
+    is backwards when the registered worktree lies inside the scratch dir (target == registered)."""
+    reg = (tmp_path / "scratch" / "wt-x").resolve()
+    reg.mkdir(parents=True)
+    monkeypatch.setattr(sw, "registered_worktrees", lambda root=sw.ROOT: [reg])
+    # root is a throwaway dir so only `reg` is registered
+    root = tmp_path / "elsewhere"
+    root.mkdir()
+    cases = [
+        (reg, "unused", "is the registered worktree"),                       # scratch == reg
+        (reg / "sub", "unused", "is inside the registered worktree"),         # scratch inside reg
+        (reg.parent, "wt-x", "the target"),                                   # reg inside scratch: target == reg
+    ]
+    for scratch, name, want in cases:
+        with pytest.raises(SystemExit) as e:
+            sw.fresh_worktree(str(scratch), name, "HEAD", root=root)
+        msg = str(e.value)
+        assert want in msg and str(reg) in msg, (scratch, msg)
+        if want == "the target":
+            assert "(inside)" not in msg and "--scratch" in msg and "is the registered worktree" in msg
+    assert (reg / "sub").exists() is False  # nothing was created
+
+
 def test_refuses_an_existing_target(tmp_path):
     (tmp_path / "wt-x").mkdir()
     (tmp_path / "wt-x" / "keep.txt").write_text("mine", encoding="utf-8")

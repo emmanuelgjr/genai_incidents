@@ -27,10 +27,25 @@ What it flags, by AST (a comment or string cannot trip or satisfy it):
   - deserialisers that execute code: `loads` / `load` / `Unpickler` / `Pickler` on pickle,
     cPickle, _pickle, dill, cloudpickle, marshal, shelve (through any `import x as y`
     alias), and the same names via `from <that module> import ...`;
-  - getattr(x, "<any name above>") with a literal name.
+  - getattr(x, "<any name above>") with a literal name;
+  - FU-1216 (gate-w3bf R21 follow-ups): the attribute `.exec_module` (importlib loader
+    execution); `.unsafe_load[_all]` / `.full_load[_all]` on anything (PyYAML's code-capable
+    loaders); `.load` / `.load_all` on a name bound to `yaml` (through `import yaml as y`) UNLESS
+    the call passes a Loader (2nd positional or `Loader=`) that is a bare name or attribute
+    spelled SafeLoader / CSafeLoader / BaseLoader / CBaseLoader. A yaml.load with no Loader, with
+    FullLoader/UnsafeLoader/Loader, or with a non-literal Loader expression is flagged: the rule
+    is "provably safe or listed", and `yaml.safe_load` is the spelling that needs no argument;
+    `.read_pickle` on anything (pandas executes pickles); and any call that passes
+    `allow_pickle=` anything other than the literal False, or a third positional argument to a
+    `.load(...)` call that is not the literal False (numpy.load(file, mmap_mode, allow_pickle));
+  - `from yaml import load|load_all|unsafe_load[_all]|full_load[_all]` and
+    `from pandas import read_pickle`, which bind the callable to a bare name.
 A file that does not parse is a finding, never a skip.
 
-Limits, stated: an AST scan cannot see a determined obfuscation (`vars(...)["ex"+"ec"]`,
+Limits, stated: the yaml rule follows `import yaml [as y]` only (not `from ruamel import yaml`,
+not a Loader held in a variable, which is flagged as non-literal); `**kwargs` can hide
+allow_pickle; `.read_pickle` is flagged by name, so an unrelated method of that name would also
+be (list it with a reason). An AST scan cannot see a determined obfuscation (`vars(...)["ex"+"ec"]`,
 a string handed to `subprocess` as `python -c`). That is why this is the cheap first layer
 and not the only one: the published-ID contract (scripts/id_contract.py, R06) and the
 per-entity output guards (check_slim_projection.py, check_field_delta.py) catch the EFFECT
@@ -53,11 +68,16 @@ SCAN_DIRS = ("scripts", "src", "ingest")
 EXCLUDED_PREFIXES = ("tests/", "docs/audits/")
 
 BANNED_NAMES = {"exec", "eval", "compile", "__import__", "__builtins__"}
-BANNED_ATTRS = {"import_module", "run_path", "run_module", "exec", "eval", "__import__"}
+BANNED_ATTRS = {"import_module", "run_path", "run_module", "exec", "eval", "__import__",
+                "exec_module", "unsafe_load", "unsafe_load_all", "full_load", "full_load_all", "read_pickle"}
+YAML_LOAD_ATTRS = {"load", "load_all"}  # code-capable unless given a safe Loader
+SAFE_YAML_LOADERS = {"SafeLoader", "CSafeLoader", "BaseLoader", "CBaseLoader"}
 # `.compile` is banned only on a subscript receiver, see the module docstring.
 CODE_LOADING_MODULES = {"pickle", "cPickle", "_pickle", "dill", "cloudpickle", "marshal", "shelve"}
 CODE_LOADING_NAMES = {"loads", "load", "Unpickler", "Pickler", "open"}
-IMPORT_CALLABLE_MODULES = {"importlib": {"import_module", "__import__"}, "runpy": {"run_path", "run_module"}}
+IMPORT_CALLABLE_MODULES = {"importlib": {"import_module", "__import__"}, "runpy": {"run_path", "run_module"},
+                          "yaml": {"load", "load_all", "unsafe_load", "unsafe_load_all", "full_load", "full_load_all"},
+                          "pandas": {"read_pickle"}}
 
 # (path, finding name) -> (max occurrences, reason). Paths are repo-relative, forward slash.
 ALLOWED: dict[tuple[str, str], tuple[int, str]] = {
@@ -66,6 +86,10 @@ ALLOWED: dict[tuple[str, str], tuple[int, str]] = {
            "(AST-extracted from the committed source) so the slim copies are compared with the real projection"),
     ("scripts/check_slim_projection.py", "compile"): (
         1, "same line as the exec above: compile() of the AST module extracted from merge_and_dedupe.py"),
+    ("scripts/archive/_finish_cve_from_cache.py", "exec_module"): (
+        1, "outside the build path: an archived one-off NVD recovery script, run by no Makefile target or "
+           "workflow; loads the sibling scripts/ingest_cve_nvd_expanded.py by file path. Delete it when the "
+           "archive is pruned rather than extend this entry"),
     ("scripts/readme_assets/tax.py", "exec"): (
         1, "outside the build path: an ad-hoc README-asset helper, run by no Makefile target or workflow; "
            "execs the sibling flow.py text. Retire or rewrite it rather than extend this entry"),
@@ -88,12 +112,32 @@ def findings_in_source(src: str, rel: str) -> list[tuple[str, int, str]]:
     for n in ast.walk(tree):
         if isinstance(n, ast.Import):
             loaders |= {a.asname for a in n.names if a.name.split(".")[0] in CODE_LOADING_MODULES and a.asname}
+    yamls = {"yaml"} | {a.asname for n in ast.walk(tree) if isinstance(n, ast.Import)
+                        for a in n.names if a.name == "yaml" and a.asname}
+    safe_yaml_calls: set[int] = set()  # id() of the `X.load` func node of a call with a safe literal Loader
+    for n in ast.walk(tree):
+        if (isinstance(n, ast.Call) and isinstance(n.func, ast.Attribute) and n.func.attr in YAML_LOAD_ATTRS
+                and isinstance(n.func.value, ast.Name) and n.func.value.id in yamls):
+            ldr = n.args[1] if len(n.args) >= 2 else next((k.value for k in n.keywords if k.arg == "Loader"), None)
+            ldr_name = ldr.id if isinstance(ldr, ast.Name) else ldr.attr if isinstance(ldr, ast.Attribute) else None
+            if ldr_name in SAFE_YAML_LOADERS:
+                safe_yaml_calls.add(id(n.func))
+        elif isinstance(n, ast.Call):
+            for k in n.keywords:
+                if k.arg == "allow_pickle" and not (isinstance(k.value, ast.Constant) and k.value.value is False):
+                    out.append((rel, n.lineno, "allow_pickle"))
+            if (isinstance(n.func, ast.Attribute) and n.func.attr == "load" and len(n.args) >= 3
+                    and not (isinstance(n.args[2], ast.Constant) and n.args[2].value is False)):
+                out.append((rel, n.lineno, "allow_pickle"))  # numpy.load(file, mmap_mode, allow_pickle)
     for n in ast.walk(tree):
         if isinstance(n, ast.Name) and n.id in BANNED_NAMES:
             out.append((rel, n.lineno, n.id))
         elif isinstance(n, ast.Attribute):
             if n.attr in BANNED_ATTRS:
                 out.append((rel, n.lineno, n.attr))
+            elif (n.attr in YAML_LOAD_ATTRS and isinstance(n.value, ast.Name) and n.value.id in yamls
+                  and id(n) not in safe_yaml_calls):
+                out.append((rel, n.lineno, f"yaml.{n.attr}"))
             elif n.attr == "compile" and isinstance(n.value, ast.Subscript):
                 out.append((rel, n.lineno, "compile"))
             elif n.attr in CODE_LOADING_NAMES and isinstance(n.value, ast.Name) and n.value.id in loaders:
@@ -212,9 +256,35 @@ def test_every_banned_form_is_flagged_and_re_compile_is_not():
         ("from marshal import loads as ml", "from marshal import loads"),
         ("getattr(m, 'import_module')", "getattr:import_module"),
         ("getattr(m, 'loads')", "getattr:loads"),
+        # FU-1216
+        ("spec.loader.exec_module(m)", "exec_module"),
+        ("import yaml\nyaml.unsafe_load(t)", "unsafe_load"),
+        ("import yaml\nyaml.full_load(t)", "full_load"),
+        ("import yaml\nyaml.load(t)", "yaml.load"),                                     # no Loader
+        ("import yaml\nyaml.load(t, Loader=yaml.FullLoader)", "yaml.load"),
+        ("import yaml\nyaml.load(t, yaml.UnsafeLoader)", "yaml.load"),
+        ("import yaml\nyaml.load(t, Loader=L)", "yaml.load"),                           # non-literal Loader
+        ("import yaml\nyaml.load_all(t)", "yaml.load_all"),
+        ("import yaml as y\ny.load(t)", "yaml.load"),
+        ("import yaml\nf = yaml.load", "yaml.load"),                                    # pass-as-value
+        ("from yaml import unsafe_load", "from yaml import unsafe_load"),
+        ("from yaml import load", "from yaml import load"),
+        ("import pandas as pd\npd.read_pickle('x')", "read_pickle"),
+        ("from pandas import read_pickle", "from pandas import read_pickle"),
+        ("import numpy as np\nnp.load(f, allow_pickle=True)", "allow_pickle"),
+        ("import numpy as np\nnp.load(f, allow_pickle=flag)", "allow_pickle"),
+        ("import numpy as np\nnp.load(f, None, True)", "allow_pickle"),
     ]:
         names = {n for _p, _l, n in findings_in_source(body, "x.py")}
         assert want in names, (body, names)
+    # FU-1216 negatives: the provably safe spellings are not findings
+    for ok in ("import yaml\nyaml.safe_load(t)", "import yaml\nyaml.safe_load_all(t)",
+               "import yaml\nyaml.load(t, Loader=yaml.SafeLoader)", "import yaml\nyaml.load(t, yaml.CSafeLoader)",
+               "import yaml\nyaml.load(t, Loader=SafeLoader)", "import yaml\nyaml.load_all(t, yaml.BaseLoader)",
+               "import numpy as np\nnp.load(f)", "import numpy as np\nnp.load(f, allow_pickle=False)",
+               "import numpy as np\nnp.load(f, None, False)", "import json\njson.load(f)",
+               "import pandas as pd\npd.read_csv('x')", "x = {}\nx.load(a)"):
+        assert findings_in_source(ok, "x.py") == [], ok
     assert findings_in_source("import re\nre.compile('a')\nx.compile('b')\n", "x.py") == []
     assert findings_in_source("# exec('x')\ns = \"eval('x')\"\n", "x.py") == []  # comments/strings cannot trip it
 

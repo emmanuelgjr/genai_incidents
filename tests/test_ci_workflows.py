@@ -215,6 +215,60 @@ def make_build_scripts(makefile_text: str) -> list[str]:
 BUILD_STEP_OK_IF = ("success()", "${{ success() }}", "steps.changed.outputs.changed == 'true'")  # atlas: no-op when upstream is unchanged
 
 
+_PIPE = re.compile(r"(?<!\|)\|(?!\|)")
+_PF_ON = re.compile(r"\bset\b[^;&|]*\s-[A-Za-z]*o\s+pipefail\b")
+_PF_OFF = re.compile(r"\bset\b[^;&|]*\s\+[A-Za-z]*o\s+pipefail\b")
+_ECHOED = re.compile(r"\b(?:echo|printf)\b[^;&|]*")
+_CONSUMES = re.compile(r"\[|\btest\b|\bexit\b|\breturn\b|\(\(|\bif\b|\|\||&&")
+
+
+def pipeline_hides_failure(lines: list[str], shell: str) -> str:
+    """"" if every pipeline in the step's command lines keeps the left side's exit status, else why not.
+
+    Structural, in command order (FU-1216; gate-w3bf bounce-2 advisory a): a `set -o pipefail`
+    counts only BEFORE the first pipeline (and not after a `set +o pipefail`); a PIPESTATUS counts
+    only AFTER it and only when something consumes it (a test, exit/return, if, ||, &&, or a
+    variable that a later such line reads), never when it is only echoed or printed. Under
+    `shell: sh` (`sh -e {0}`, no pipefail by contract) neither escape counts: PIPESTATUS is
+    bash-only (measured on dash: "Bad substitution") and `set -o pipefail` is not portable to
+    sh (the dash on the runner image is not measurable from here; a current dash accepts it,
+    older ones reject it), so a pipe under sh is flagged and the fix is `shell: bash`."""
+    pipe = next(((i, m.start()) for i, c in enumerate(lines) if not c.startswith(("echo", "cat ", "printf"))
+                 for m in [_PIPE.search(c)] if m), None)
+    if pipe is None:
+        return ""
+    if shell.split()[:1] == ["sh"]:
+        return "`shell: sh` has no pipefail and no PIPESTATUS; use `shell: bash`"
+    if shell == "bash" or "pipefail" in shell:
+        return ""
+    on = False
+    for i, c in enumerate(lines):  # events in command order, up to the first pipeline
+        if c.startswith(("echo", "printf")):
+            continue
+        for m in sorted([(m.start(), True) for m in _PF_ON.finditer(c)] + [(m.start(), False) for m in _PF_OFF.finditer(c)]):
+            if (i, m[0]) < pipe:
+                on = m[1]
+    if on:
+        return ""
+    for i, c in enumerate(lines):
+        c_ = _ECHOED.sub("", c)  # an echoed PIPESTATUS reports the status, it does not act on it
+        m = re.search(r"PIPESTATUS", c_)
+        if not m or (i, m.start()) < pipe:
+            continue
+        if _CONSUMES.search(c_):
+            return ""
+        v = re.match(r"\s*(?:local\s+)?(\w+)=.*PIPESTATUS", c_)
+        if v and any(re.search(r"\$\{?" + v.group(1) + r"\b", _ECHOED.sub("", d)) and _CONSUMES.search(_ECHOED.sub("", d))
+                     for d in lines[i + 1:]):
+            return ""
+    if any("PIPESTATUS" in c for c in lines):
+        return "PIPESTATUS appears but is only echoed, or comes before the pipeline"
+    if any(_PF_ON.search(c) for c in lines):
+        return "pipefail is set only after the first pipeline (or switched off before it)"
+    return "no pipefail before it and no PIPESTATUS check after it"
+
+
+
 def refresh_build_problems(wf_text: str, job: str, makefile_text: str, exempt: dict) -> list[str]:
     doc = yaml.safe_load(wf_text)
     run = "\n".join(s.get("run", "") for s in doc["jobs"][job]["steps"])
@@ -250,15 +304,11 @@ def refresh_build_problems(wf_text: str, job: str, makefile_text: str, exempt: d
         if shell:
             if not re.match(r"(ba)?sh\b", shell):
                 problems.append(f"{label} must be fatal (custom shell {shell!r})")
-            elif shell != "bash" and not re.search(r"(^|\s)-[A-Za-z]*e[A-Za-z]*(\s|$)", shell):
+            elif shell not in ("bash", "sh") and not re.search(r"(^|\s)-[A-Za-z]*e[A-Za-z]*(\s|$)", shell):  # bare sh is `sh -e {0}`
                 problems.append(f"{label} must be fatal (shell {shell!r} has no -e)")
-        # a pipeline hides the left side's failure unless pipefail is on or PIPESTATUS is checked
-        # (GitHub's default `bash -e {0}` has no pipefail; plain `shell: bash` is `bash -eo pipefail {0}`)
-        piped = any(re.search(r"(?<!\|)\|(?!\|)", c) for c in lines if not c.startswith(("echo", "cat ", "printf")))
-        has_pipefail = (bool(re.search(r"set\s+-[A-Za-z]*o\s+pipefail", run_text))
-                        or "PIPESTATUS" in run_text or shell == "bash" or "pipefail" in shell)
-        if piped and not has_pipefail:
-            problems.append(f"{label} must be fatal (a pipeline without pipefail or a PIPESTATUS check hides the build's exit code)")
+        why = pipeline_hides_failure(lines, shell)
+        if why:
+            problems.append(f"{label} must be fatal (a pipeline without pipefail or a PIPESTATUS check hides the build's exit code: {why})")
     drift = [c for c in cmds if c in ("make check-stats-drift",) or "python scripts/check_stats_drift.py" in c]
     if not drift:
         problems.append(f"{job}: check_stats_drift.py (make check-stats-drift) never runs")
@@ -337,6 +387,30 @@ def test_refresh_build_parity_check_fires():
                "        shell: bash\n        run: make build 2>&1 | tee build.log",
                "        shell: bash -eo pipefail {0}\n        run: make build",
                "        run: make build || exit 1"):
+        assert refresh_build_problems(cve.replace("        run: make build", ok, 1), "enrich", mk, {}) == [], ok
+    # FU-1216 (gate-w3bf bounce-2 advisory a): the three textual false results, each a mutation
+    # that the old `"PIPESTATUS" in text` / `set -o pipefail in text` / shell-name test accepted
+    def pipe_fires(run_block, needle, shell=""):
+        sh = f"        shell: {shell}\n" if shell else ""
+        t = cve.replace("        run: make build", sh + run_block, 1)
+        assert any(needle in p for p in refresh_build_problems(t, "enrich", mk, {})), (run_block, shell)
+
+    pipe_fires("        run: |\n          make build 2>&1 | tee build.log\n          echo \"rc=${PIPESTATUS[0]}\"",
+               "only echoed")                                                            # echo of PIPESTATUS
+    pipe_fires("        run: make build 2>&1 | tee build.log; echo \"rc=${PIPESTATUS[0]}\"", "only echoed")
+    pipe_fires("        run: |\n          make build 2>&1 | tee build.log\n          set -o pipefail",
+               "only after the first pipeline")                                          # pipefail after the pipe
+    pipe_fires("        run: |\n          set -o pipefail\n          set +o pipefail\n          make build 2>&1 | tee b.log",
+               "switched off before it")                                                 # switched off again
+    pipe_fires("        run: |\n          set -o pipefail\n          make build 2>&1 | tee build.log", "`shell: sh`", "sh")
+    pipe_fires("        run: |\n          set -o pipefail\n          make build 2>&1 | tee build.log", "`shell: sh`", "sh -e {0}")
+    pipe_fires("        run: make build 2>&1 | tee b.log; exit \"${PIPESTATUS[0]}\"", "`shell: sh`", "sh")
+    # controls: sh with no pipe is fine (bare `shell: sh` is `sh -e {0}`, so it is not "no -e" either);
+    # an assignment later consumed, and PIPESTATUS checked in a test, stay allowed
+    for ok in ("        shell: sh\n        run: make build",
+               "        run: |\n          make build 2>&1 | tee b.log\n          rc=${PIPESTATUS[0]}\n          exit $rc",
+               "        run: |\n          make build 2>&1 | tee b.log\n          [ \"${PIPESTATUS[0]}\" -eq 0 ] || exit 1",
+               "        run: |\n          set -eo pipefail\n          make build 2>&1 | tee b.log"):
         assert refresh_build_problems(cve.replace("        run: make build", ok, 1), "enrich", mk, {}) == [], ok
     # control: the unmutated files are clean
     assert refresh_build_problems(cve, "enrich", mk, {}) == []
