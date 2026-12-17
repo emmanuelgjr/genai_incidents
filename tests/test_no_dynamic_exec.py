@@ -42,10 +42,15 @@ What it flags, by AST (a comment or string cannot trip or satisfy it):
     `from pandas import read_pickle`, which bind the callable to a bare name.
 A file that does not parse is a finding, never a skip.
 
-Limits, stated: the yaml rule follows `import yaml [as y]` only (not `from ruamel import yaml`,
-not a Loader held in a variable, which is flagged as non-literal); `**kwargs` can hide
-allow_pickle; `.read_pickle` is flagged by name, so an unrelated method of that name would also
-be (list it with a reason). An AST scan cannot see a determined obfuscation (`vars(...)["ex"+"ec"]`,
+Limits, stated (each string-checked with findings_in_source, FU-1216): the yaml rule keys on the
+NAME `yaml`, plus any `import yaml as y` alias. So `from ruamel import yaml; yaml.load(t)` and
+`yaml = Parser(); yaml.load(t)` ARE flagged (the name is `yaml`), while `from ruamel import yaml as
+r; r.load(t)` and `import ruamel.yaml; ruamel.yaml.load(t)` are NOT. A Loader held in a variable is
+flagged as non-literal. `**kwargs` can hide allow_pickle. Not flagged: a bare `load(f, None, True)`
+after `from numpy import load`, and `np.lib.format.read_array(fp, True)` (positional
+allow_pickle); the 3rd-positional rule is conservative, it flags ANY `.load(a, b, c)` receiver
+whose third argument is not the literal False, numpy or not. `.read_pickle` is flagged by name,
+so an unrelated method of that name would also be (list it with a reason). An AST scan cannot see a determined obfuscation (`vars(...)["ex"+"ec"]`,
 a string handed to `subprocess` as `python -c`). That is why this is the cheap first layer
 and not the only one: the published-ID contract (scripts/id_contract.py, R06) and the
 per-entity output guards (check_slim_projection.py, check_field_delta.py) catch the EFFECT

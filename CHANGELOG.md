@@ -15,7 +15,7 @@ ingest expansions, patch bumps for routine refreshes and bug fixes.
 ### Changed - CI advisory follow-ups (FU-1216; tooling, tests and workflow text only; no data change)
 
 - The R21 scan (`tests/test_no_dynamic_exec.py`) also flags `.exec_module`, `yaml.unsafe_load` / `full_load`, `yaml.load` unless given a SafeLoader/CSafeLoader/BaseLoader/CBaseLoader, `.read_pickle`, and `allow_pickle` other than the literal `False`; the one existing use (`scripts/archive/_finish_cve_from_cache.py`, `exec_module`) is allowlisted with a reason.
-- The pipefail check on refresh build steps (`tests/test_ci_workflows.py`) is now ordered: `set -o pipefail` counts only before the first pipeline, a PIPESTATUS only after it and only when consumed (an echo does not count), and `shell: sh` (no pipefail, no PIPESTATUS) is flagged when the step pipes; a bare `shell: sh` is no longer reported as "no -e".
+- The pipefail check on refresh build steps (`tests/test_ci_workflows.py`) is now ordered: `set -o pipefail` counts only before the first pipeline, a PIPESTATUS only when the very next command acts on it (`exit`/`return` with it, or it inside a test; an echo, a bare assignment, `:`, an array copy or `&& echo` does not count, and an intervening command resets it), checked per pipeline, and `shell: sh` (no pipefail, no PIPESTATUS) is flagged when the step pipes; a bare `shell: sh` is no longer reported as "no -e".
 - `dispatch-pr-ci.yml`'s unresolved-head warning no longer says CI "is still dispatched" when the workflows input is refused (nothing is dispatched then), and the auto-refresh PR body's `error` description now includes "refused".
 - `scripts/audit/scratch_worktree.py` refusal messages name the real relationship (is / inside / target is the registered worktree).
 
