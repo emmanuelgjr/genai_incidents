@@ -470,7 +470,8 @@ ledger, which carry no hackingincidents marker (some carry another
 source's marker). The upstream licence of the origin applies to
 them, and the notice duty is met only for copies that carry the notices
 in this file. Copies built by this project's tooling from this change
-on include NOTICE-DATA, LICENSE-DATA and LICENSES/Apache-2.0.txt. Counts are
+on include NOTICE-DATA, LICENSE-DATA and LICENSES/Apache-2.0.txt; copies of the
+code also carry NOTICE. Counts are
 audited in docs/SOURCE_LICENSES.md, not restated here. The tenth, the OWASP Gen AI incident round-ups, is an exception: two
 shipped entries (INC-02646, INC-03233) carried CC BY-SA 4.0 round-up text
 up to and including v2.13.0 and were rewritten from their primary sources
