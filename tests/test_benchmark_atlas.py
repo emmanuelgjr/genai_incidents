@@ -198,6 +198,28 @@ def test_doc_drift_is_detected(tmp_path, monkeypatch, capsys):
     assert "generated block is stale" in capsys.readouterr().out
 
 
+def test_one_pass_rebaseline_leaves_check_green(tmp_path, monkeypatch, capsys):
+    """The command the gate's own failure message prescribes
+    (`--write-baseline --write-docs`) must leave `--check` green in ONE pass. Before
+    the RCF-F2 fix the doc block was rendered before the new baseline was written,
+    so it embedded the OLD baseline and `--check` reported the block stale."""
+    stale = copy.deepcopy(b._load_json(b.BASELINE_PATH))
+    stale["atlas_version"], stale["measured"] = "1999.01", "1999-01-01"
+    for levels in stale["gated"].values():
+        for cell in levels.values():
+            for k in cell:
+                cell[k] = round(cell[k] + 0.01, 4)
+    bp, dp = tmp_path / "baseline.json", tmp_path / "LABEL_QUALITY.md"
+    bp.write_text(json.dumps(stale), encoding="utf-8")
+    dp.write_text(b.DOC_PATH.read_text(encoding="utf-8"), encoding="utf-8")
+    monkeypatch.setattr(b, "BASELINE_PATH", bp)
+    monkeypatch.setattr(b, "DOC_PATH", dp)
+    assert b.main(["--write-baseline", "--write-docs"]) == 0
+    capsys.readouterr()
+    assert b.main(["--check"]) == 0, capsys.readouterr().out
+    assert "1999.01" not in dp.read_text(encoding="utf-8")
+
+
 def test_missing_input_is_exit_2(tmp_path, monkeypatch):
     monkeypatch.setattr(b, "ATLAS_FULL_PATH", tmp_path / "absent.json")
     assert b.main([]) == 2

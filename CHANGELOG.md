@@ -7,6 +7,10 @@ ingest expansions, patch bumps for routine refreshes and bug fixes.
 
 ## [Unreleased]
 
+### Fixed - `benchmark_atlas.py --write-baseline --write-docs` left the doc block stale (found in RCF-F2; tooling only)
+
+- In one invocation, the doc block was rendered before the new baseline was written, so `docs/LABEL_QUALITY.md` showed the old baseline's gate table and `--check` failed with "generated block is stale". This is the same command the gate's own failure message tells you to run. A second `--write-docs` was needed. The block is now rendered after the baseline write. Test: `tests/test_benchmark_atlas.py::test_one_pass_rebaseline_leaves_check_green` fails on the old ordering. No benchmark figure changes.
+
 ### Changed - MITRE ATLAS pin refreshed 2026.10 -> 2026.11 (no entry re-mapped; benchmark re-baselined)
 
 - **ATLAS pin: 2026.10 -> 2026.11** (`collection.version`, released 2026-11-27, format 6.2.0). The pointer chain is `dist/ATLAS-latest.yaml` -> `dist/v6/ATLAS-2026.11.yaml`, and the sha256 `e35c866d...00d3ce` is recorded in `ingest/atlas/ATLAS.provenance.json`. Release diff (`docs/audits/atlas-refresh-2026.11-release-diff.md`, checked by a second parse of both YAMLs):
