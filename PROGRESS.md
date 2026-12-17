@@ -979,6 +979,26 @@ The gate then re-runs only the Verification blocks plus string checks.
   - Suite: 2228 passed.
   - **GATE DISPATCHED** `gate-d196`. Foreman concern raised: does the A2 test tie licence tests to data values, so that it breaks on the next refresh or ATLAS bump?
 - **✅ W3b-F DONE: merged as PR #150 → main 79ab03df (2026-12-16).** Closing route: D197 (the gate's bounce-2 wording applied verbatim as 312a39b9, plus the foreman's string check), then main integrated as 6043f73a (CHANGELOG union). CI on 6043f73a is all green: Validate 49873727571, Windows 49873727669, CodeQL, package-compat 3.10/3.11, and required-gate. Step 6: `git status --porcelain` in the main tree is empty. merge-tree against origin/main 93b9868c is clean. The gate's evidence is the gate-w3bf bounce-1/bounce-2 records above: the 3 code defects are fixed and fire-proven, and the only remaining defect was prose, which D197 closed. Advisories carried as follow-ups: a textual pipefail check, and the R21 extras (exec_module, yaml.unsafe_load, read_pickle, numpy allow_pickle). Main CI (7a) is pending on 79ab03df.
+- **✅ D196-F DONE: gate-d196 PASS on d5bfd041; merged as PR #152 → main ff2d7625 (2026-12-16).** DEFECTS: none. Step 6: the main tree is clean; merge-tree against origin/main 0b2a3fa0 is clean.
+  - **Gate evidence:**
+    - The diff against merge-base b79b3c1f is 4 files, +39/-2, with zero data delta.
+    - Fire-proofs in scratch clones:
+      - G1 ("apart from its data/ directory" deleted) fails the test.
+      - G2 ("dataset copies" restored) fails.
+      - G3 (a `NOTICE text eol=crlf` override) fails the check-attr test while the old text test passes, which confirms A3.
+      - G4 (stale package taxonomy mirror) fails.
+      - G5 (one byte appended to the package id_deprecations.json) fails.
+      - G6 (an untracked stray file) fails.
+      - C1 (a simulated ATLAS bump through the real render_markdown.py) passes, so the coupling concern is NOT a defect: render_markdown.py:835-853 regenerates all three bundled files.
+    - Full suite on a fresh clone (venv): 2234 passed, 3 skipped, 1 xfailed, exit 0.
+    - CI on d5bfd041 is all success: 49876568647 (required-gate, validate 3.12/3.13, package-compat 3.10/3.11), windows 49876568640, a11y 49876568425, CodeQL 49876562860.
+    - L3 (not adding LICENSES/CC-BY-SA-4.0.txt) is confirmed correct: it is identical to LICENSE-DATA, 20,138 bytes, pinned at test_licence_consistency.py:41.
+  - **Advisories (non-blocking, carried as follow-ups):**
+    - B2: the file-set uses iterdir, so it fails on untracked strays; git ls-files would be quieter.
+    - B3: the check-attr test has no shutil.which guard.
+    - B4: fold the CHANGELOG "NOTICE now says" bullet into the NOTICE entry at the release cut.
+    - B5: a cosmetic short wrapped line in NOTICE-DATA.
+  - Main CI (7a) is pending on ff2d7625.
 - **Dependabot merged (2026-12-16):** **#121** (peter-evans/create-pull-request 8.1.2→8.1.3, refresh workflows) → 6986a944; **#137** (minimatch 11.0.9→11.0.10, tests/a11y lock) → fb86b34b. Both were rebased, all green on the rebased heads 9b7b971b and 25c1a862, and behind main only by board commits; merge-tree clean. After these merges, #145, #149 and #150 all still merge clean. **#138** (setup-node 5→7) has not been rebased by Dependabot (head 0d950f90, 2026-12-09) and stays held.
 
 - **W6/R32 (#135):** pushed 84e45abb with its report in the PR body ("Gate pending"). The board never recorded the report; the next step is red-reviewer. It conflicts in `data/` with the coming refresh PR and #136, so the merge order goes to the user.
