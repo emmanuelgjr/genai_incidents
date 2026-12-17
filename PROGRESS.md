@@ -1100,6 +1100,14 @@ The gate then re-runs only the Verification blocks plus string checks.
     - The merge diff is exactly 17 files, and the CHANGELOG union loses nothing. 0 CR bytes.
     - Suite: 2271 passed.
   - **Redispatched to `atlas1126`:** defects 1-2 plus A1 and A2. Replacement figures must come from the specialist's own rerun on both trees and be string-checked.
+- **RCF-F2 bounce-1 fix REPORTED** (`atlas1126`, head **03c0215f**, one commit on 37aadfcb, ls-remote equal; 6 files, +19/-10).
+  - D1: 2.09 is replaced with 2.33 / +0.33 (2026.10) and 1.88 / -0.12 (2026.11) plus the decomposition. Its own reruns on 14f9b272, 632cecbc and the head match the gate. The scratch string-check derives all 16 figures.
+  - D2: SOURCE_LICENSES:375 now reads 1,277,908-byte for 2026.11. The forced extra change: the live_docs_baseline key was renamed.
+  - A1: the pin resolution is stated. A2: the docstring now has 2026.11.
+  - Touched tests: 65 passed. benchmark --check OK. The full suite was not re-run.
+  - **Foreman string check [R]:** `git grep "2\.09\|1,154,660"` on the branch over docs, CHANGELOG, tests and README gives only arXiv-id hits (1712.09665). `git diff --stat 37aadfcb..03c0215f` = the 6 files reported.
+  - **RE-GATE sent to `gate-rcf2`.**
+- **CI note:** a background security review of a board commit did not complete (HTTP 429, API busy); see the local security log. A board-only commit; no code.
 - **Dependabot merged (2026-12-16):** **#121** (peter-evans/create-pull-request 8.1.2→8.1.3, refresh workflows) → 6986a944; **#137** (minimatch 11.0.9→11.0.10, tests/a11y lock) → fb86b34b. Both were rebased, all green on the rebased heads 9b7b971b and 25c1a862, and behind main only by board commits; merge-tree clean. After these merges, #145, #149 and #150 all still merge clean. **#138** (setup-node 5→7) has not been rebased by Dependabot (head 0d950f90, 2026-12-09) and stays held.
 
 - **W6/R32 (#135):** pushed 84e45abb with its report in the PR body ("Gate pending"). The board never recorded the report; the next step is red-reviewer. It conflicts in `data/` with the coming refresh PR and #136, so the merge order goes to the user.
