@@ -1047,6 +1047,12 @@ The gate then re-runs only the Verification blocks plus string checks.
   - 4fb84017: SEPARATE FIX, benchmark_atlas renders the block after --write-baseline;
   - 37aadfcb: the main merge, with a CHANGELOG union.
   - Validate 49949960794 is success on 37aadfcb. The specialist's final report is pending.
+- **RCF-F2 PR opened: #153** (head 37aadfcb), superseding bot PR #136 (whose 3d71e53a it contains). Gate dispatch waits on the specialist's final report.
+- **DISPATCHED FU-1216** (pipeline-engineer `fu1216-eng`; worktree gi-wt-fu1216; branch `ws4/fu-1216-ci-advisories-2026-12-16` @aad4913c, pushed). Zero data delta. Items:
+  1. R21 extras (gate-w3bf advisory d): exec_module, yaml unsafe loaders, read_pickle, numpy allow_pickle.
+  2. Structural pipefail check (gate-w3bf b2 advisory a) plus advisories c and d (dispatch-pr-ci.yml:112 warning text; "refused" in the auto-refresh parenthetical).
+  3. scratch_worktree.py refusal wording (gate-d189 F2-A1).
+- **Not taken, and why:** D196-F B2 (iterdir vs ls-files) and B3 (no shutil.which guard) stay as they are. The gate judged both arguably correct (hatchling ships untracked files; hard-failing beats skipping under the CI skip allowlist), so a change has no clear benefit.
 - **Dependabot merged (2026-12-16):** **#121** (peter-evans/create-pull-request 8.1.2→8.1.3, refresh workflows) → 6986a944; **#137** (minimatch 11.0.9→11.0.10, tests/a11y lock) → fb86b34b. Both were rebased, all green on the rebased heads 9b7b971b and 25c1a862, and behind main only by board commits; merge-tree clean. After these merges, #145, #149 and #150 all still merge clean. **#138** (setup-node 5→7) has not been rebased by Dependabot (head 0d950f90, 2026-12-09) and stays held.
 
 - **W6/R32 (#135):** pushed 84e45abb with its report in the PR body ("Gate pending"). The board never recorded the report; the next step is red-reviewer. It conflicts in `data/` with the coming refresh PR and #136, so the merge order goes to the user.
