@@ -625,7 +625,6 @@ def main(argv=None) -> int:
             print(json.dumps({k: v for k, v in res.items()}, indent=1, sort_keys=True, default=sorted))
             return 0
         print(summary(res))
-        block = render_block(res)
         if a.write_baseline:
             base = {
                 "$comment": "WS2-T1 / invariant 8 baseline. Written only by `python scripts/benchmark_atlas.py "
@@ -639,6 +638,9 @@ def main(argv=None) -> int:
             }
             BASELINE_PATH.write_text(json.dumps(base, indent=2) + "\n", encoding="utf-8", newline="\n")
             print(f"wrote {_rel(BASELINE_PATH)}")
+        # Rendered AFTER any baseline write: the block embeds the baseline's gate
+        # table, so rendering first published the OLD baseline (RCF-F2).
+        block = render_block(res)
         if a.write_docs:
             doc = DOC_PATH.read_text(encoding="utf-8")
             new = splice(doc, block)

@@ -364,7 +364,7 @@ HTTP fetch of the latest release from
 text-pointer chain to `dist/v6/ATLAS-<release>.yaml`), through `ingest/common.py`
 (robots.txt check, per-host rate limit, identifying User-Agent). It is not in the
 deterministic build: `make build` only reads the committed copy. The verbatim release
-is committed as `ingest/atlas/ATLAS-<release>.yaml` (currently 2026.10) with
+is committed as `ingest/atlas/ATLAS-<release>.yaml` (currently 2026.11) with
 `ingest/atlas/ATLAS.provenance.json` (sha256, URL, pointer chain, retrieval date);
 `scripts/atlas_pin.py` derives `mappings/mitre_atlas.json` from it. Run monthly by
 `.github/workflows/atlas-refresh.yml`; an unchanged release writes nothing.
@@ -372,7 +372,7 @@ is committed as `ingest/atlas/ATLAS-<release>.yaml` (currently 2026.10) with
 | Field | Value |
 |---|---|
 | License | **Apache License 2.0**, stated in the `mitre-atlas/atlas-data` LICENSE file (fetched 2026-07-15) in its header form only: *"Copyright 2021-2026 MITRE. Licensed under the Apache License, Version 2.0."* The upstream file is a 13-line header without the full licence terms, which is why the GitHub API reports its licence as `other` / `NOASSERTION` (checked 2026-11-26, D169 F6a). The grant is the standard Apache-2.0 notice; the full text this project ships is the SPDX `LICENSES/Apache-2.0.txt` (D172). |
-| Scrape-permitted | Yes for the HTTP path: the file is a published release artifact of a public repo under Apache-2.0, fetched via `ingest/common.py` (robots.txt for `raw.githubusercontent.com` fetched once per process and cached by `ingest/common.py`, then checked before every request; 1 s default spacing; up to four requests per run: the robots.txt, two ~20-byte pointers and the ~1.15 MB (1,154,660-byte for 2026.10) release, at most monthly). The case-study path (1) is a local clone: N/A. |
+| Scrape-permitted | Yes for the HTTP path: the file is a published release artifact of a public repo under Apache-2.0, fetched via `ingest/common.py` (robots.txt for `raw.githubusercontent.com` fetched once per process and cached by `ingest/common.py`, then checked before every request; 1 s default spacing; up to four requests per run: the robots.txt, two ~20-byte pointers and the ~1.28 MB (1,277,908-byte for 2026.11) release, at most monthly). The case-study path (1) is a local clone: N/A. |
 | Redistribute-verbatim | **YES** under Apache-2.0 terms (case-study titles/descriptions are reproduced from the dist YAML; the whole release YAML is also committed verbatim under `ingest/atlas/`, covered by the `.reuse/dep5` stanza `ingest/atlas/ATLAS-*.yaml`: Apache-2.0, copyright 2021-2026 The MITRE Corporation, with MITRE's notice carried in `NOTICE-DATA`). |
 | Relicense-compatible | **YES, with a carve-out.** Apache-2.0 does not require share-alike, but it does require preserving the copyright/license notice on the covered material — MITRE's Apache-2.0 notice must stay attached to ATLAS-derived case-study text specifically; it cannot be silently folded into a blanket "project licence, all rights reserved by us" claim (CC-BY-4.0 up to v2.14.0, CC-BY-SA-4.0 since D191). |
 | Action | **(a) compatible**, but the repo's licensing docs (LICENSE-DATA / this file) must state the ATLAS-derived carve-out explicitly — this is a direct input to WS0-T2. |

@@ -87,7 +87,9 @@ def test_revision_4_registers_the_new_keys():
     prev, row4 = tvm.REVISIONS[2], tvm.REVISIONS[3]
     assert set(row4) - set(prev) == set(NEW)
     assert {k: row4[k] for k in prev} == prev                # nothing else re-pinned
-    assert tvm.tv_revision() == 4 == len(tvm.REVISIONS)
+    # Row 4 stays in place; later re-pins append after it (row 5: ATLAS 2026.11).
+    assert len(tvm.REVISIONS) >= 4
+    assert tvm.tv_revision() == len(tvm.REVISIONS)
 
 
 def test_exports_carry_the_new_keys(tmp_path, monkeypatch):
