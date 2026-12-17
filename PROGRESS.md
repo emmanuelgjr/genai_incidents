@@ -1064,6 +1064,16 @@ The gate then re-runs only the Verification blocks plus string checks.
   - Suite: venv on Windows, 2263 passed / 8 skipped / 1 xfailed.
   - Specialist claim refuted by the foreman: ".venv not in .gitignore" (it is, at .gitignore:5).
   - **GATE DISPATCHED** `gate-fu1216`.
+- **RCF-F2 REPORTED (final)** (`atlas1126`, head **37aadfcb**, ls-remote equal; PR #153). It arrived after one re-prompt (agreement 3).
+  - Suite (venv, numpy 2.5.5): 2271 passed, 3 skipped, 1 xfailed, rc 0. Validate 49949960794 is success on the head.
+  - (a+) fire proofs, made by mutating the baseline JSON:
+    - (A) restoring merge_owasp parent micro to 0.1969 fails the single-table test (merge_owasp fires at 2.09);
+    - (B) zeroed merge_owasp cells fail the dual test;
+    - (C) zeroed merge_text cells fail the single test ("assert []").
+  - Ordering fix 4fb84017: the test fails on the old ordering ("generated block is stale"); reproduced on the real 3d71e53a tree too.
+  - The merge 37aadfcb diff vs HEAD^2 covers only the task's 17 files. The CHANGELOG union removes 0 lines of main's.
+  - Field delta unchanged: errors=0, blob 319d127a, 0 of 16,065 rows changed.
+  - **GATE DISPATCHED** `gate-rcf2`. Its brief asks for an independent benchmark route (632cecbc vs head), CODE-level mutations (the specialist's fires were baseline edits), a per-id mapping-vs-YAML diff, and live-surface 2026.10 staleness, with 7e on windows.
 - **Dependabot merged (2026-12-16):** **#121** (peter-evans/create-pull-request 8.1.2→8.1.3, refresh workflows) → 6986a944; **#137** (minimatch 11.0.9→11.0.10, tests/a11y lock) → fb86b34b. Both were rebased, all green on the rebased heads 9b7b971b and 25c1a862, and behind main only by board commits; merge-tree clean. After these merges, #145, #149 and #150 all still merge clean. **#138** (setup-node 5→7) has not been rebased by Dependabot (head 0d950f90, 2026-12-09) and stays held.
 
 - **W6/R32 (#135):** pushed 84e45abb with its report in the PR body ("Gate pending"). The board never recorded the report; the next step is red-reviewer. It conflicts in `data/` with the coming refresh PR and #136, so the merge order goes to the user.
