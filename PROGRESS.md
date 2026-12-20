@@ -1257,6 +1257,34 @@ The gate then re-runs only the Verification blocks plus string checks.
     - **WS4-T5:** this delivers 78 decisions for one class only; the charter is not met.
     - **7 questions for the user** (doc §9): BULLETIN keep or split; the option and its population; split-list authorization (WS4-T19 mechanism, D25(b)); trim vs invariant 3; split_applied; issue/manifest text corrections; round-up and GHSA-only follow-ups.
     - **GATE DISPATCHED** `gate-d199` (detached worktree C:/repos/gi-wt-gate-d199 @052727a8). The brief asks for an independent seeded re-hand-call (≥12 of the 78 + ≥5 outside), a re-measurement of S1 in its own clone with a per-id all-field comparator proven to fire, an attempt to explain the July cascade, and an arithmetic check.
+  - **⛔ D198 BOUNCE #1 (gate-d198 on 5ba77f0c).** Verdict as returned (agreement 5), condensed:
+    1. **The reply draft makes refuted claims about our project and pre-decides escalations (a)/(b).**
+       - "keeps only structured facts and links / we do not carry upstream free-text prose" is false: 2,171 rows are `description_provenance: verbatim` (cvelistv5 2,046; cve-cna-via-avid 125), and the only pinned snapshot is ingest/snapshots/hackingincidents/.
+       - "our rule of keeping upstream free text and labels out" is false: no such rule exists, and 9,480 rows have label_method.severity = source-provided.
+       - "fits any ruling" is false, because the draft commits to option B and to an in-house adapter.
+    2. **Data-shape facts wrong at raw bytes (criterion c).** `external_ids` is on 10 records with aiid/oecd_aim only. CVEs are in a top-level `cve` list (51 records have it, 40 non-empty, 48 distinct); a top-level `cwe` is on 46; there is no `ghsa`. No record carries a bare-string CVE. R1's query returns 0. timeline/related_incidents/last_updated are not listed. Sakana has `owasp_agentic: ["T6"]`; Klarna and McDonald's have no `mappings`.
+    3. **No CI run on the head:** the branch had no PR. **Foreman fix:** draft PRs **#156** (D198) and **#157** (D199) opened 2026-12-20 so CI runs on every head.
+    - **Advisories:**
+      - seeded Random(198) sample: 15 same-event / 1 parent / 14 none (vs 13/2/15), so "about half" holds;
+      - CVE overlap is 22 of 40 (kiro missed);
+      - 72/181 records share a hard id or a normalised URL, 17 of them on HIAI rows;
+      - URL-only dedupe is insufficient (10 of 16 found);
+      - **CVE-2025-53773 and CVE-2026-42271 are deliberate #88 exclusions** (exclude_suppress_source_ids), so 4 swarmproof records would be silently dropped; this overlaps D199;
+      - R7: longest verbatim run 17 words across 23 records, none ≥20, which supports the free-text hold;
+      - R9: no ids removed across 5 tags; main differs from 2026.11.3 in 1 record while generated_at is unchanged, so pin by sha256;
+      - R6: LICENSE-DATA is byte-identical to the CC BY 4.0 legalcode;
+      - R5: no circularity (the search fires on aiaaic);
+      - autocurate.yml is opt-in and dormant without an API key;
+      - drop the employer bio; NOTICE-DATA line 448, not 447.
+    - **Evidence:**
+      - a full upstream clone at HEAD b5f98dad; feed 1,527,410 B (matches the doc);
+      - the matcher fires on re-keyed INC-00924/02592/17336, and the nonsense control does not match;
+      - the 22-row CVE table checked 0 mismatches;
+      - both files UTF-8, LF, no BOM, no control bytes;
+      - scope is the 2 docs only;
+      - the local suite did not complete (pyarrow/numpy env; a full run was stopped at about 45 min).
+    - No brief premise was refuted.
+    - **Redispatched to `d198-eval`** (same instance, first bounce): D1 by editing the draft in place, with conditional wording and a list of every our-repo factual sentence for the foreman's string check (7d); D2 as dated correction notes (agreement 4); the advisories as dated updates.
 
 ## 🧭 2026-12-01: USER GOAL (part 4): "hard audit the whole repository, apply carlini loop. check opportunity for improvements and build the next phase T2 etc."
 
