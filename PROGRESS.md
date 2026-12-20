@@ -1154,6 +1154,29 @@ The gate then re-runs only the Verification blocks plus string checks.
     - **Basis for merging:** the user's instruction "get those done". The precedent is that a refresh PR merges on a user word (#110, #141).
     - **Flag (not a defect, for D189-F1/D153 follow-up):** all 9 new AIID rows landed corpus=security, 5 by the AIID no-match `default` rule, e.g. INC-17618 "ChatGPT Reportedly Worsened a Young Woman's Suicidal Crisis" and INC-17621. This is the ruled D153–D156 default, not a new behaviour.
   - **#136** (bot ATLAS refresh) stays open until #153, which supersedes it, merges; then it is closed.
+  - **Main CI (7a) after #155:** b91a743a and 608f5100 show Validate, Windows, a11y, CodeQL and Main red alert all success. Pages (50636028602) was still in progress when this was written.
+  - **✅ FU-1216 DONE: re-gate PASS (`gate-fu1216-r2`, a fresh red-reviewer, on 1439a8c8), MERGED → 299ecc49 (#154).** Verdict text as returned (agreement 5), condensed:
+    - **VERDICT PASS. DEFECTS: none.** Both bounce-1 defects are fixed, each checked against real bash and the checker; the prose matches the code. Brief premises confirmed: 1439a8c8 is one commit on 08f43486, 4 files; the specialist's "120 steps, 0 disagreements" is confirmed by the gate's own route. The specialist's "all 3 A1 cases handled" is qualified (A-4).
+    - **Advisories.** None is a regression: every hiding spelling also passed on aad4913c and 08f43486.
+      - A-1: a test on PIPESTATUS counts whatever happens to its result. `[ "${PIPESTATUS[0]}" -eq 0 ] && echo ok` followed by another line, `if [ … -ne 0 ]; then echo warn; fi`, rc= then a test, and `[ -n "${PIPESTATUS[0]}" ]` all pass both checks, yet bash -e exits 0. The docstring's first line is false for these, and Limits does not mention them. Proposed: count a test only when its failure propagates, or at least state the limit (string-checked).
+      - A-2: the PIPESTATUS index is unchecked; `exit "${PIPESTATUS[1]}"` hides the failure.
+      - A-3: the CHANGELOG clause "`set -o pipefail` counts only before the first pipeline" is stale. It is wrong in the safe direction.
+      - A-4: the A1 between-pipelines case is "flagged by design", not "now allowed", and it is not fire-tested.
+      - A-5: safe false positives, none in the real workflows: `exit $PIPESTATUS`, an `st=(…)` array then exit, and a `{ …; }` group.
+      - A-6: pipefail can be faked by text alone: `: set -o pipefail`, `x="set -o pipefail"`, `if false; then set -o pipefail; fi`, `shopt -u -o pipefail`.
+      - A-7: the `&&`/`||` segment split has no fire test (removing it survives).
+      - A-8: the R21 docstring overstates "ANY .load(a,b,c)" and "any allow_pickle=" for a `yaml`-named receiver with a safe Loader. PyYAML raises TypeError, so nothing executes.
+      - A-9: the gate's own footprint: it fetched origin/main into the shared .git, merge-tree wrote loose objects, and the run left gitignored __pycache__ in the gate worktree. HEAD never moved.
+    - **Evidence the gate measured:**
+      - CI on 1439a8c8, all success: Validate 49990450314 (3.12, 3.13, package-compat 3.10/3.11, required-gate); Windows 49990450125; CodeQL 49990442815. ls-remote equals the local head.
+      - Full suite in a fresh venv (numpy 2.5.5, datasets 5.2.0): **2268 passed, 3 skipped (environmental), 1 xfailed**, 0 failures, 29m18s.
+      - Scope 08f43486..1439a8c8: exactly 4 files, +99/-45, all routed. Scope aad4913c..1439a8c8: 8 files, items 1-3 only. merge-tree vs 608f5100 is clean.
+      - Data delta empty (data/ and src/genai_incidents/data); 0 CR bytes; no new HTTP calls.
+      - D1 re-derived in WSL Ubuntu 24.04.1, bash 5.2.21, with a fake make that exits 1. The head flags all 5 gate-1 inputs plus the intervening-command and earlier-pipeline cases; 08f43486 passed every one. The controls pass with bash rc 1.
+      - Real workflows: 120 steps, 0 disagreements across 3 versions.
+      - **Fire proofs:** 5 code mutations fail test_refresh_build_parity_check_fires and 5 fail test_no_dynamic_exec; the suite is restored after (70 passed). A2: Ubuntu dash rejects pipefail.
+    - **Foreman pre-PASS checks:** porcelain on the main tree is empty. Agreement 7e is met by the gate's head CI evidence above.
+    - **Follow-up FU-1216-F (OPEN, WS4, not dispatched):** A-1, A-2, A-6 and A-7 in code or as stated limits; the A-3 and A-8 prose. A string check is required for any wording.
 
 ## 🧭 2026-12-01: USER GOAL (part 4): "hard audit the whole repository, apply carlini loop. check opportunity for improvements and build the next phase T2 etc."
 
