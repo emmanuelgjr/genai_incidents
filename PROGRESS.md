@@ -1205,6 +1205,17 @@ The gate then re-runs only the Verification blocks plus string checks.
     - **Foreman pre-PASS checks:** main-tree porcelain empty; 7e met by the head CI above; `git merge-tree origin/main 03c0215f` clean at merge time (main 212d5a1f, board-only after the 299ecc49 check).
     - **Follow-ups still OPEN from RCF-F2:** bounce-1 A3 (bot boilerplate translation note), A4 (LLM_TO_ATLAS["LLM02"] emits deprecated AML.T0057, pre-existing), and the T0018 re-target relabel task (named "RCF-F3" in the interim entry; that collides with the earlier RCF-F3 cve-enrich follow-up, so it is renamed here **RCF-F5: T0018 2026.11 re-target**).
   - **"get those done": all 4 PRs resolved.** #155 merged, #154 merged, #153 merged, #136 closed. No open PRs remain.
+  - **docs-warden sweep (protocol step 7; `warden-1220` on 1a9e2cf8).** Findings as returned (agreement 5):
+    1. **Medium:** docs/paper/genai-incidents-methods.md:116 says "ATLAS v2026.10" while the pin is 2026.11. **Foreman disposition: NOT a defect now. Routed to the next release cut.** The paper's header (:3, :9-11) says it "tracks the dataset release noted in CITATION.cff" (2.14.0, which shipped ATLAS 2026.10), and the numbers are stated "as of release". The RCF-F2 bounce-1 gate made the same call (A6: "the paper's 2026.10 is correct until the cut"). **Release-cut checklist item:** re-tense paper :116 to 2026.11 at the v2.15.0 cut.
+    2. **Info:** main CI on 1a9e2cf8 was still in progress at sweep time. The foreman tracks this separately (7a).
+    - **Tooling gaps (pre-existing, not from these merges). New follow-up DW-1220 (OPEN, WS6 distribution-engineer, not dispatched):**
+      - (A) check_live_docs / check_stats_drift do not compare `taxonomy_versions.atlas` against `ATLAS v?20NN.NN` strings on live surfaces. Any fix must handle the paper's release-tracking tense, or it fires falsely between cuts.
+      - (B) paper:95 hard-codes "776 of the 1,065 deprecated IDs" outside a stats marker. It is true at head: the warden re-derived 1,065 = unique `from` in id_deprecations.json (1,084 rows) and 776 = unresolvable via resolve_id(). It will go stale on the next deprecation.
+    - **Consistent, by the warden's own route:**
+      - ATLAS release diff from its own YAML parse: 221→235 techniques; +15 / −1 (T0018.002) / 7 renamed; case studies 77→85 (57 evaluated + 28 excluded). The CHANGELOG matches.
+      - YAML 1,277,908 bytes = provenance = SOURCE_LICENSES:375. mitre_atlas.json, the baseline JSON, taxonomy_versions.json and stats.json all say 2026.11. TAXONOMIES:132 says v2026.11. REVISIONS row 5 is correct.
+      - Counts: 16,033 / landmark 2,123 across README, DATASHEET, index.html and INCIDENTS.md; 16,074 rows. render_docs_stats --check is a no-op; check_stats_drift is clean.
+      - pyproject, CITATION.cff, .zenodo.json and tag v2.14.0 all agree; stats has 2.14.0+main.
 
 ## 🧭 2026-12-01: USER GOAL (part 4): "hard audit the whole repository, apply carlini loop. check opportunity for improvements and build the next phase T2 etc."
 
