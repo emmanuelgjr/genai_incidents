@@ -1218,6 +1218,25 @@ The gate then re-runs only the Verification blocks plus string checks.
       - pyproject, CITATION.cff, .zenodo.json and tag v2.14.0 all agree; stats has 2.14.0+main.
   - **Main CI (7a) after #153:** d4a18cd4 shows Validate 50642895538, Windows 50642895540, a11y 50642895512, CodeQL 50642894995, Deploy GitHub Pages 50642895577 and Main red alert all success. **All three merges are green on main.**
 
+- **🧭 2026-12-20: USER: "let's work on these issues" (the open issues: #148, #88).**
+  - **#148** (external proposal: ingest swarmproof/agent-postmortems; 181 records per the issue, CC-BY-4.0 data per the issue, unverified). Per CLAUDE.md the license-auditor runs first on any proposed source (D159 precedent).
+    - **DISPATCHED D198:** license-auditor `d198-eval`; worktree C:/repos/gi-wt-d198; branch ws0/d198-swarmproof-eval-2026-12-20 @7958fb38, pushed. No Bash, so the foreman commits.
+    - Deliverables: docs/audits/D198-swarmproof-source-eval-2026-12-20.md, plus a DRAFT reply for #148 (the user posts it; protocol step 8).
+    - Brief items: operator and provenance (aggregator? circular with ours?); licence and terms verbatim; data shape incl. hazard-vs-realized scope under INCLUSION.md; seeded-random overlap with a fire-proven matcher (all 40 CVE-backed records by CVE); a draft SOURCE_LICENSES row; a recommendation for the user, including whether to accept the proposer's adapter PR.
+  - **#88** (grandfathered CVE-bridge merges). **Foreman premise check [R]** (`python -I -X utf8 scripts/audit_cve_bridge.py` on 7958fb38):
+    - 603 multi-CVE suspects: LIKELY_SPLIT 18, REVIEW 244, LIKELY_KEEP 341; 0 out of scope.
+    - data/issue88_remediation.json holds 25 `exclude` decisions (active, #95, 2026-07-12) and 19 `split` decisions. 18 of the 19 equal today's LIKELY_SPLIT; INC-01897 was retired in WS4-T21 (D28).
+    - `_split_status` says "CHARACTERIZED, NOT EXECUTED" (the v3.0 re-baseline). **But the same file has `"split_applied": true`, and nothing in scripts/ or tests/ reads it.** This is a contradiction, routed to the audit.
+    - The 3-9 CVE REVIEW band has never been sampled.
+    - **DISPATCHED D199:** pipeline-engineer `d199-audit` (WS4-T5's false-merge half on the #88 population); worktree C:/repos/gi-wt-d199; branch ws4/d199-issue88-audit-2026-12-20 @7958fb38, pushed. Audit only, NO data change. Brief items:
+      - seeded stratified hand-verified samples of the REVIEW (≥40) and LIKELY_KEEP (≥20) bands, with CIs;
+      - re-confirm the 18 split decisions on today's data;
+      - measure today's un-grandfathered rebuild cascade in a throwaway clone (unrelated-row movement);
+      - option sizing (leave / trim-to-primary / v3.0 re-baseline);
+      - the split_applied finding;
+      - questions for the user.
+  - **Next:** a red-reviewer gate on each deliverable, then the user's rulings: #148 ingest scope; #88 migration choice (a v3.0-scale data change, so the user decides).
+
 ## 🧭 2026-12-01: USER GOAL (part 4): "hard audit the whole repository, apply carlini loop. check opportunity for improvements and build the next phase T2 etc."
 
 - **Premise check (foreman):** the hard audit (Track B, `14e105e5`) and the Carlini loop (`c6ed8b28`, #119) are already merged. RESULT §4 ranks the fixes by mechanism, so this run **builds**. It starts with the work that needs no RU ruling, while RU-01..20 go to the user.
