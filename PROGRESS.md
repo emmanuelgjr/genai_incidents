@@ -1177,6 +1177,34 @@ The gate then re-runs only the Verification blocks plus string checks.
       - **Fire proofs:** 5 code mutations fail test_refresh_build_parity_check_fires and 5 fail test_no_dynamic_exec; the suite is restored after (70 passed). A2: Ubuntu dash rejects pipefail.
     - **Foreman pre-PASS checks:** porcelain on the main tree is empty. Agreement 7e is met by the gate's head CI evidence above.
     - **Follow-up FU-1216-F (OPEN, WS4, not dispatched):** A-1, A-2, A-6 and A-7 in code or as stated limits; the A-3 and A-8 prose. A string check is required for any wording.
+  - **Main CI (7a) after #154:** 299ecc49 shows Validate, Windows and CodeQL all success. **Live site, a different route than CI:** the served docs/data/incidents.min.json (cache-busted) gives incident_count 16033, generated 2026-12-20, 16,074 rows; index.html shows "16,033" 3×.
+  - **✅ RCF-F2 DONE: re-gate PASS (`gate-rcf2-r2`, a fresh red-reviewer, on 03c0215f), MERGED → d4a18cd4 (#153). Bot PR #136 CLOSED as superseded** (#153 contains its 3d71e53a). Verdict text as returned (agreement 5), condensed:
+    - **VERDICT PASS. DEFECTS: none.** Both bounce-1 defects are fixed, and every replacement figure matches a different-route recompute.
+    - **Advisories:**
+      1. The gate's own gitignored scripts/__pycache__ in its worktree.
+      2. Main moved (#155) after PR CI ran. The local merge with 608f5100 is clean (tree ed07e689). On it, benchmark --check is OK, check_live_docs is clean and 57 targeted tests pass, but no CI ran on it, so check main after the merge.
+      3. **Foreman brief premise wrong (7c):** the data/incidents.json blob 319d127a equals the merge-base 95debfae, not current main (6df03ca7 after #155). The branch's only data delta is the declared stats.json atlas stamp 2026.10→2026.11.
+      4. No single local interpreter ran the whole suite. Global py3.12/numpy 1.26.4 gave 2245 passed with 24 F/E, all "pyarrow requires NumPy ≥2.0"; the 9 affected files re-run in a numpy 2.5.5 venv gave 209 passed, 1 xfailed. 2275 collected. Head CI full-suite runs (3.12, 3.13, windows) are green and cover the gap.
+      5. Optional wording: "0.33 to spare" holds only against the stale 12-01 baseline file. The prose discloses this via its decomposition; no change.
+      6. Bounce-1 A3/A4 remain unaddressed (out of re-gate scope). A5 (`make misp`, blocked by auto mode) and the CHANGELOG "−0.11 to +0.21" / parent macro −3.99 were not re-checked.
+    - **Evidence the gate measured:**
+      - (a) Its own scorer (YAML-parsed gold, integer TP/FP/FN, no benchmark_atlas import) on fresh clones. merge_owasp parent micro F1, unmutated → LLM_TO_ATLAS emptied:
+        - 14f9b272 57/88/377 = 0.1969 → 46/50/388 = 0.1736;
+        - 632cecbc 0.1926 → 0.1736;
+        - 03c0215f 56/81/382 = 0.1948 → 47/49/391 = 0.1760;
+        - with both tables emptied at the head, the drop is 7.71 exact / 19.48 parent.
+        - The gate's own gated_metrics: 2.33 > 2.0 fires on both 2026.10 trees; 1.88 at the head.
+        - Attribution: head code+data vs the 2026.10 YAML reproduces 632cecbc exactly (+0.22 / +0.24 are 2026.11 gold). An entity diff 14f9b272→632cecbc shows 5 LLM07 rows dropping AML.T0115.001 (−0.43 = W6/R32).
+        - Resolution: 1 TP = 0.313/0.341 pt; 1 FP/FN = 0.034/0.033.
+        - String check: all 16 figures are present and consistent; 0 hits for 2.09 / 1,154,660 outside PROGRESS dated records and an arXiv id.
+      - (b) 37aadfcb..03c0215f: 6 files, +19/-10, every hunk D1/D2/A1/A2 or the key rename. YAML 1,277,908 bytes by 3 routes. The baseline JSON's single key change is group:1,154,660:1 → group:1,277,908:1. Fire proofs via check_live_docs.compare(): old text, a duplicated new size and a reintroduced old size each error, and the old baseline errors (the rename was forced). The real tree gives [].
+      - (c) Suite as in advisory 4.
+      - (d) CI on 03c0215f, all pass: Validate 49967920434 (3.12, 3.13, package-compat 3.10/3.11, required-gate), Windows 49967920443, a11y 49967920418, CodeQL 49967915577.
+      - (e) The fix commit touches nothing under data/. Porcelain is empty in the gate worktree, the main repo and gi-wt-atlas1126.
+      - (f) The 2026.10 staleness grep over live surfaces finds only historical/correct hits; the one live stale string (__init__.py:196) is fixed.
+    - **Foreman pre-PASS checks:** main-tree porcelain empty; 7e met by the head CI above; `git merge-tree origin/main 03c0215f` clean at merge time (main 212d5a1f, board-only after the 299ecc49 check).
+    - **Follow-ups still OPEN from RCF-F2:** bounce-1 A3 (bot boilerplate translation note), A4 (LLM_TO_ATLAS["LLM02"] emits deprecated AML.T0057, pre-existing), and the T0018 re-target relabel task (named "RCF-F3" in the interim entry; that collides with the earlier RCF-F3 cve-enrich follow-up, so it is renamed here **RCF-F5: T0018 2026.11 re-target**).
+  - **"get those done": all 4 PRs resolved.** #155 merged, #154 merged, #153 merged, #136 closed. No open PRs remain.
 
 ## 🧭 2026-12-01: USER GOAL (part 4): "hard audit the whole repository, apply carlini loop. check opportunity for improvements and build the next phase T2 etc."
 
