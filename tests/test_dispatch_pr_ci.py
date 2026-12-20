@@ -241,3 +241,6 @@ def test_a_refused_workflow_on_an_unresolvable_head_posts_nothing_but_still_fail
         tmp_path, {}, env_extra={"WORKFLOWS": "evil.yml"}, files=["no_sha"])
     assert rc != 0 and "::error::dispatch-pr-ci: refusing workflow" in out + err
     assert posts == [] and dispatched == []
+    # FU-1216 (gate-w3bf bounce-2 c): the head warning must not promise a dispatch the refusal
+    # path never makes, and must still say that no statuses are posted
+    assert "a refused input dispatches nothing" in out + err and "no commit statuses will be posted" in out + err

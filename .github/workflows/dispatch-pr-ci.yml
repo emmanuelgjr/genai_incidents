@@ -22,7 +22,7 @@ name: Dispatch PR CI (reusable)
 #   pending  dispatched, or the run is queued / in progress (target_url = the run)
 #   success  the dispatched run concluded `success`
 #   failure  it concluded failure or timed_out
-#   error    the dispatch failed, no run appeared, the run was cancelled/skipped, or the
+#   error    the dispatch failed or was refused, no run appeared, the run was cancelled/skipped, or the
 #            wait ran out: in every case there is NO green independent CI for this head
 # KNOWN GAP (W3b-F d): validate.yml's "Declared-field per-entity delta vs the PR base" step
 # (scripts/check_field_delta.py) is `github.event_name == 'pull_request'` only, so a dispatched
@@ -109,7 +109,7 @@ jobs:
           esac
           sha="$(gh api "repos/$repo/git/ref/heads/$BRANCH" --jq .object.sha)" || sha=""
           if [ -z "$sha" ]; then
-            echo "::warning::could not resolve the head of $BRANCH; CI is still dispatched but no commit statuses will be posted"
+            echo "::warning::could not resolve the head of $BRANCH; CI is still dispatched if the workflows input is accepted (a refused input dispatches nothing), but no commit statuses will be posted"
           fi
 
           post() {  # post <context> <state> <description> [target_url]
