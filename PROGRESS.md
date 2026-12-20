@@ -1247,6 +1247,16 @@ The gate then re-runs only the Verification blocks plus string checks.
     - **Brief premises corrected (7c):** the dataset licence is CC BY-SA 4.0 since D191; the upstream values are `incident|hazard`.
     - **Side findings → board:** INC-02434/INC-02435 are a possible duplicate pair (CVE-2025-55284); the NOTICE-DATA and .reuse/dep5 "thirteen" upstream count goes stale on any ingest.
     - **GATE DISPATCHED** `gate-d198` (detached worktree C:/repos/gi-wt-gate-d198 @5ba77f0c). The brief asks for a raw-curl re-derivation, a seeded-random (198) plus full-181 overlap with a fire-proven matcher, verbatim-run measurement, ID stability across tags, a LICENSE-DATA legal-code diff, and byte checks.
+  - **D199 REPORTED** (`d199-audit`, head **052727a8**, ls-remote equal; 3 new files, +2,582: the audit .md, a .json with per-row evidence for 78 rows, and a read-only sampler). Foreman tree read: section headings 0–10 present. The committed blobs have 0 CR and 0 control bytes; the working-tree CRs are autocrlf on checkout (eol=lf attr). No data change.
+    - **Testimony headline:**
+      - REVIEW n=54 (seed 20261220): **0 are one flaw**; 41 SPLIT / 12 BULLETIN (distinct flaws, one same-product bulletin) / 1 ambiguous. 3-4: 22/30; 5-9: 19/24. Extrapolated about 183 of 244 SPLIT (138–213).
+      - LIKELY_KEEP n=24: 22 SPLIT / 2 BULLETIN, so the "two CVEs = one advisory" assumption is not supported.
+      - The 18 LIKELY_SPLIT all hold (CVE sets identical to 99cbcd0d). INC-00004 was one of the 25 excludes.
+    - **Crux (testimony):** a throwaway-clone un-grandfather of the 18 gives +575 rows with 0 unrelated rows moved; all 603 gives +1,681 with 0 unrelated. Both are fixed points. **The July 13011→13574→14812 cascade did NOT reproduce, and why is unexplained.** The comparator fires (no-prior-map S4 moves 3 OWASP round-up rows). The real build refuses the runs (WS4-T19 split-guard; 4 curation overrides) and writes no deprecation records.
+    - **split_applied: true** was set in the same commit as "NOT EXECUTED", nothing reads it, and it is false.
+    - **WS4-T5:** this delivers 78 decisions for one class only; the charter is not met.
+    - **7 questions for the user** (doc §9): BULLETIN keep or split; the option and its population; split-list authorization (WS4-T19 mechanism, D25(b)); trim vs invariant 3; split_applied; issue/manifest text corrections; round-up and GHSA-only follow-ups.
+    - **GATE DISPATCHED** `gate-d199` (detached worktree C:/repos/gi-wt-gate-d199 @052727a8). The brief asks for an independent seeded re-hand-call (≥12 of the 78 + ≥5 outside), a re-measurement of S1 in its own clone with a per-id all-field comparator proven to fire, an attempt to explain the July cascade, and an arithmetic check.
 
 ## 🧭 2026-12-01: USER GOAL (part 4): "hard audit the whole repository, apply carlini loop. check opportunity for improvements and build the next phase T2 etc."
 
