@@ -1294,6 +1294,17 @@ The gate then re-runs only the Verification blocks plus string checks.
       - claim 2: DATA_DICTIONARY:45 is 2026 ✓;
       - claim 3 is a status claim.
     - 0 CR / 0 control bytes. **SCOPED RE-GATE sent to `gate-d198`.**
+  - **⛔⛔ D198 BOUNCE #2 (gate-d198 scoped re-gate on f70a07aa) → ESCALATED TO THE USER (protocol step 6).** Both defects are one-line wording fixes. Defect 1 was already present at 5ba77f0c; the gate called it "my miss from bounce 1, not a regression". **CI is green on f70a07aa:** Validate 50680060017, Windows 50680060093, a11y 50680060057, required-gate, package-compat 3.10/3.11, CodeQL.
+    1. **The reply draft misstates the overlap finding.** Body 1's "value would mostly be primary-source links and some new events rather than bulk new rows" contradicts the evaluation: §5 found 15/30 with no match, the gate's seeded sample 14/30, and U3 says "about half is not in the corpus". Gate-suggested direction: "...primary-source links for the records we already hold, and possibly new entries for roughly half of the records, which we did not find in our corpus."
+       - **Foreman string check [R]** (git show f70a07aa): eval :50 says "15 no match found (50%…)"; :605 says "14 no match" (gate); :425-426 says "about 60 to 121 records with no corpus match (unverified, planning figure)"; :51 says "Novelty is an upper bound". The suggested wording ("did not find") is consistent with all four.
+    2. **The §8 :497 "22 of 39" has no correction marker,** while U1 claims the corrections are inline in §§0, 3, 4, 7, 9. (:47 is covered by the §0.4 marker.)
+    - **Answers:** D1/D2 are otherwise fixed; every U1–U9 figure matches the gate's measurements; U8 is stronger (all 8 CVEs have state PUBLISHED). The §7 PENDING cells left unedited are acceptable under agreement 4; an inline "(superseded: see U4/U5)" pointer would be better (advisory).
+    - **Advisories:**
+      - U3 "the gate's 72 is the better whole-feed figure" overreads it; it is "an unadjudicated pointer-overlap count";
+      - Body 2's decline reason ("mainly because of overlap") should be the user's to state, since the eval's option-D basis is single-maintainer/age risk;
+      - the Update omits the R3/R4 results (no licence/rights/attribution/quote/excerpt key anywhere in the raw feed; no quote field in any of 589 sources);
+      - gate footprint: a `git fetch` of the branch updated a remote-tracking ref only; HEAD unchanged.
+    - **Evidence:** 5ba77f0c..f70a07aa is 2 files, +124/-48 (+717 vs 7958fb38), nothing under data/ingest/scripts. Bytes: eval 55,204 B, reply 3,686 B, 0 control, 0 CR; "Xerberus" absent. A grep for "22 of 39" leaves :497 as the only unmarked one.
 
 ## 🧭 2026-12-01: USER GOAL (part 4): "hard audit the whole repository, apply carlini loop. check opportunity for improvements and build the next phase T2 etc."
 
