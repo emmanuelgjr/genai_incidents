@@ -1141,6 +1141,20 @@ The gate then re-runs only the Verification blocks plus string checks.
 
 - **W6/R32 (#135):** pushed 84e45abb with its report in the PR body ("Gate pending"). The board never recorded the report; the next step is red-reviewer. It conflicts in `data/` with the coming refresh PR and #136, so the merge order goes to the user.
 
+- **🧭 2026-12-20: USER: "get those done" (the open PRs: #136, #153, #154, #155).** A new session; the gate agents `gate-rcf2` and `gate-fu1216` died with the last session, so the re-gates "sent" above never returned (agreement 3: a verdict that was never sent does not exist).
+  - **RE-GATES DISPATCHED as fresh red-reviewers:** `gate-rcf2-r2` on **03c0215f** (detached worktree C:/repos/gi-wt-gate-rcf2-r2) and `gate-fu1216-r2` on **1439a8c8** (C:/repos/gi-wt-gate-fu1216-r2). Each brief carries the bounce-1 defect list and asks for a different-route re-check plus the full suite, which neither specialist re-ran.
+  - **Overlap, foreman-measured:** #153 and #155 share only data/stats.json, in disjoint hunks (atlas stamp vs counts/generated). #153 and #154 share only CHANGELOG.md. `git merge-tree` is clean for #155 vs #153 and for #155 vs #154.
+  - **✅ Refresh PR #155 MERGED → b91a743a** (base 4f5c1a50 = main, so not stale).
+    - **Foreman per-entity review [R]:** an ID-keyed diff of data/incidents.json, main vs auto-refresh/data, run as a scratch script rather than the PR's own D120 report:
+      - 16,065 → 16,074 rows; **9 added** INC-17615..17623 (AIID-1881..1893, added 2026-12-20); **0 removed; 0 status changes; 0 corpus flips.**
+      - INC-17612/13/14 gained a `mit-risk-domain:*` tag (last_seen/updated also moved), and **corpus is unchanged on all three**. This is live evidence that the D189-F1 decoupling holds.
+      - INC-00601, INC-08934 and INC-16090 (2 retracted, 1 disputed): `status_reason.as_of` moved 2026-10-09 → 2026-12-20 and nothing else changed. Cause: `as_of` = min(`checked`) over the row's CVEs (merge_and_dedupe.py:1573/1581), and the rolling sweep re-checked 1,200 of 9,169 CVEs with 0 state changes (docs/audits/cve-sweep/2026-12-20.md). The PR body's D120 report covers AIID rows only, so it does not list these 3.
+      - Counts: incident_count 16,024 → 16,033 (+9 = the 9 new rows, none of them retracted or unverified); landmark 2,114 → 2,123; id_high_water 17614 → 17623 (it only rises, inv 9).
+    - **CI:** dispatched-ci / validate and dispatched-ci / a11y success on 3c87a31c; CodeQL success. needs-ruling was NOT applied.
+    - **Basis for merging:** the user's instruction "get those done". The precedent is that a refresh PR merges on a user word (#110, #141).
+    - **Flag (not a defect, for D189-F1/D153 follow-up):** all 9 new AIID rows landed corpus=security, 5 by the AIID no-match `default` rule, e.g. INC-17618 "ChatGPT Reportedly Worsened a Young Woman's Suicidal Crisis" and INC-17621. This is the ruled D153–D156 default, not a new behaviour.
+  - **#136** (bot ATLAS refresh) stays open until #153, which supersedes it, merges; then it is closed.
+
 ## 🧭 2026-12-01: USER GOAL (part 4): "hard audit the whole repository, apply carlini loop. check opportunity for improvements and build the next phase T2 etc."
 
 - **Premise check (foreman):** the hard audit (Track B, `14e105e5`) and the Carlini loop (`c6ed8b28`, #119) are already merged. RESULT §4 ranks the fixes by mechanism, so this run **builds**. It starts with the work that needs no RU ruling, while RU-01..20 go to the user.
