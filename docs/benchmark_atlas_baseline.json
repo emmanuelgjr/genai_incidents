@@ -1,7 +1,7 @@
 {
   "$comment": "WS2-T1 / invariant 8 baseline. Written only by `python scripts/benchmark_atlas.py --write-baseline`; a change to this file is a reviewed re-baseline, never a fix for a red gate.",
-  "atlas_version": "2026.10",
-  "measured": "2026-12-01",
+  "atlas_version": "2026.11",
+  "measured": "2026-12-16",
   "tolerance_points": 2.0,
   "case_studies": [
     "AML.CS0000",
@@ -65,32 +65,32 @@
   "gated": {
     "merge_text": {
       "exact": {
-        "micro_f1": 0.0281,
-        "macro_f1": 0.0081
+        "micro_f1": 0.0244,
+        "macro_f1": 0.007
       },
       "parent": {
-        "micro_f1": 0.113,
-        "macro_f1": 0.0247
+        "micro_f1": 0.1059,
+        "macro_f1": 0.0219
       }
     },
     "merge_owasp": {
       "exact": {
-        "micro_f1": 0.0831,
-        "macro_f1": 0.0185
+        "micro_f1": 0.0771,
+        "macro_f1": 0.0159
       },
       "parent": {
-        "micro_f1": 0.1969,
-        "macro_f1": 0.0433
+        "micro_f1": 0.1948,
+        "macro_f1": 0.0399
       }
     },
     "legacy_owasp": {
       "exact": {
-        "micro_f1": 0.1427,
-        "macro_f1": 0.0413
+        "micro_f1": 0.1411,
+        "macro_f1": 0.039
       },
       "parent": {
-        "micro_f1": 0.2216,
-        "macro_f1": 0.0685
+        "micro_f1": 0.2219,
+        "macro_f1": 0.0671
       }
     }
   }

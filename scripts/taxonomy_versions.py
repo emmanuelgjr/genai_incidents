@@ -5,7 +5,7 @@ a literal in an exporter), so a re-pin of any taxonomy (e.g. the v2.13.0 OWASP
 ASI 2026 re-pin) flows into stats.json, the STIX bundle, the MISP manifest, the
 Hugging Face card and the pip package without touching any of them.
 
-    {"atlas": "2026.10", "owasp_llm": "2026", "owasp_asi": "2026",
+    {"atlas": "2026.11", "owasp_llm": "2026", "owasp_asi": "2026",
      "capec": null, "veris": "1.4.1", "owasp_dsgai": "2026",
      "maestro": "1.0", "nist_ai_rmf": "1.0"}
 
@@ -87,6 +87,10 @@ REVISIONS = (
      "capec": None, "veris": "1.4.1", "owasp_dsgai": "2026"},
     # 4 -- D146-2: maestro and nist_ai_rmf added
     {"atlas": "2026.10", "owasp_llm": "2026", "owasp_asi": "2026",
+     "capec": None, "veris": "1.4.1", "owasp_dsgai": "2026",
+     "maestro": "1.0", "nist_ai_rmf": "1.0"},
+    # 5 -- ATLAS 2026.11 re-pin (RCF-F2)
+    {"atlas": "2026.11", "owasp_llm": "2026", "owasp_asi": "2026",
      "capec": None, "veris": "1.4.1", "owasp_dsgai": "2026",
      "maestro": "1.0", "nist_ai_rmf": "1.0"},
 )
