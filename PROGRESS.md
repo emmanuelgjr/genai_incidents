@@ -1285,6 +1285,15 @@ The gate then re-runs only the Verification blocks plus string checks.
       - the local suite did not complete (pyarrow/numpy env; a full run was stopped at about 45 min).
     - No brief premise was refuted.
     - **Redispatched to `d198-eval`** (same instance, first bounce): D1 by editing the draft in place, with conditional wording and a list of every our-repo factual sentence for the foreman's string check (7d); D2 as dated correction notes (agreement 4); the advisories as dated updates.
+  - **D198 bounce-1 fix REPORTED** (`d198-eval`; committed by the foreman as **f70a07aa**, ls-remote equal; 2 files, +124/-48).
+    - D1: the reply draft is rewritten conditionally, with no claim about our ingest practice and no commitment to option B or the adapter.
+    - D2: 5 inline "Correction 2026-12-20, gate-d198 bounce #1" markers. The original text is retained; only the bio was removed, per the advisory.
+    - The advisories are an Update section, U1–U9 ([A], the gate's figures).
+    - **Foreman string check (7d) [R]** of the draft's our-repo claims:
+      - claim 1: 8/8 feed AIID ids are corpus source_ids, by a different route (the gate's clone feed vs data/incidents.json; the fake-id control is absent and a known id present);
+      - claim 2: DATA_DICTIONARY:45 is 2026 ✓;
+      - claim 3 is a status claim.
+    - 0 CR / 0 control bytes. **SCOPED RE-GATE sent to `gate-d198`.**
 
 ## 🧭 2026-12-01: USER GOAL (part 4): "hard audit the whole repository, apply carlini loop. check opportunity for improvements and build the next phase T2 etc."
 
