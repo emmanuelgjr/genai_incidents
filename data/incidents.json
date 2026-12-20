@@ -1,9 +1,9 @@
 {
   "version": "2.14.0",
-  "generated": "2026-12-14",
+  "generated": "2026-12-20",
   "description": "A consolidated, machine-readable index of GenAI and agentic AI security incidents. Every applicable entry is mapped to four core taxonomies: OWASP LLM Top 10 (2026), OWASP Top 10 for Agentic Applications, NIST AI RMF (AI 100-1), and MITRE ATLAS. A companion MAESTRO architectural-layer mapping is carried where the source provides it, and an experimental VERIS 1.4.1 crosswalk is computed at export time (see docs/TAXONOMIES.md).",
   "schema": "schema/incident.schema.json",
-  "incident_count": 16024,
+  "incident_count": 16033,
   "retracted_count": 29,
   "unverified_count": 12,
   "incidents": [
@@ -335451,10 +335451,11 @@
         }
       ],
       "tags": [
-        "aiid"
+        "aiid",
+        "mit-risk-domain:7-ai-system-safety-failures-and-limitations"
       ],
       "added": "2026-12-14",
-      "updated": "2026-12-14",
+      "updated": "2026-12-20",
       "aiid_id": 1878,
       "quality_tier": "reviewed",
       "corpus": "security",
@@ -335470,7 +335471,7 @@
       "confidence": "high",
       "source_status": "active",
       "first_seen": "2026-12-14",
-      "last_seen": "2026-12-14"
+      "last_seen": "2026-12-20"
     },
     {
       "id": "INC-17613",
@@ -335512,10 +335513,11 @@
         }
       ],
       "tags": [
-        "aiid"
+        "aiid",
+        "mit-risk-domain:2-privacy-security"
       ],
       "added": "2026-12-14",
-      "updated": "2026-12-14",
+      "updated": "2026-12-20",
       "aiid_id": 1879,
       "mitre_atlas_tactics": [
         "AML.TA0004",
@@ -335566,7 +335568,7 @@
       "confidence": "high",
       "source_status": "active",
       "first_seen": "2026-12-14",
-      "last_seen": "2026-12-14"
+      "last_seen": "2026-12-20"
     },
     {
       "id": "INC-17614",
@@ -335595,10 +335597,11 @@
         }
       ],
       "tags": [
-        "aiid"
+        "aiid",
+        "mit-risk-domain:4-malicious-actors-misuse"
       ],
       "added": "2026-12-14",
-      "updated": "2026-12-14",
+      "updated": "2026-12-20",
       "aiid_id": 1880,
       "mitre_atlas_tactics": [
         "AML.TA0011"
@@ -335623,7 +335626,547 @@
       "confidence": "high",
       "source_status": "active",
       "first_seen": "2026-12-14",
-      "last_seen": "2026-12-14"
+      "last_seen": "2026-12-20"
+    },
+    {
+      "id": "INC-17615",
+      "source_ids": [
+        "AIID-1881"
+      ],
+      "title": "Purportedly AI-Generated Funeral Image Was Reportedly Used in an Attempted Romance Scam in Miaoli County, Taiwan",
+      "date": "2026-12-02",
+      "year": 2026,
+      "category": "real-world",
+      "description": "AI Incident Database (AIID) entry #1881: Purportedly AI-Generated Funeral Image Was Reportedly Used in an Attempted Romance Scam in Miaoli County, Taiwan. Alleged deployer/developer: Cybercriminals, Deepfake Creators, Deepfake Technology Developers, Romance Scammers, Scammers, Synthetic Image Generation Technology Developers, Synthetic Media Creators, Synthetic Media Generation Technology Developers. See the linked AIID entry for full narrative, sourcing, and classification.",
+      "attack_vector": "deepfake",
+      "affected": "Cybercriminals, Deepfake Creators, Deepfake Technology Developers, Romance Scammers, Scammers, Synthetic Image Generation Technology Developers, Synthetic Media Creators, Synthetic Media Generation Technology Developers",
+      "severity": "Medium",
+      "owasp_llm": [],
+      "owasp_asi": [],
+      "nist_ai_rmf": [],
+      "mitre_atlas": [
+        "AML.T0048"
+      ],
+      "references": [
+        {
+          "title": "AIID incident #1881",
+          "url": "https://incidentdatabase.ai/cite/1881/",
+          "type": "report"
+        }
+      ],
+      "tags": [
+        "aiid",
+        "mit-risk-domain:4-malicious-actors-misuse"
+      ],
+      "added": "2026-12-20",
+      "updated": "2026-12-20",
+      "aiid_id": 1881,
+      "mitre_atlas_tactics": [
+        "AML.TA0011"
+      ],
+      "quality_tier": "reviewed",
+      "corpus": "security",
+      "tier": "landmark",
+      "label_method": {
+        "severity": "default",
+        "attack_vector": "rule",
+        "category": "rule",
+        "corpus": "rule",
+        "quality_tier": "rule",
+        "mitre_atlas": [
+          "rule"
+        ],
+        "mitre_atlas_tactics": [
+          "mapping-table"
+        ]
+      },
+      "source_count": 1,
+      "confidence": "high",
+      "source_status": "active",
+      "first_seen": "2026-12-20",
+      "last_seen": "2026-12-20"
+    },
+    {
+      "id": "INC-17616",
+      "source_ids": [
+        "AIID-1882"
+      ],
+      "title": "Blockchain Infrastructure Provider Chainstack Reported an AI-Assisted Intrusion That Reached Customer Account Data",
+      "date": "2026-10-26",
+      "year": 2026,
+      "category": "real-world",
+      "description": "AI Incident Database (AIID) entry #1882: Blockchain Infrastructure Provider Chainstack Reported an AI-Assisted Intrusion That Reached Customer Account Data. Alleged deployer/developer: Agentic Threat Actors, Ai Agent System Deployers, Ai Agent System Developers, Artex Developers, Autumn 27, Threat Actors. See the linked AIID entry for full narrative, sourcing, and classification.",
+      "attack_vector": "other",
+      "affected": "Agentic Threat Actors, Ai Agent System Deployers, Ai Agent System Developers, Artex Developers, Autumn 27, Threat Actors",
+      "severity": "Medium",
+      "owasp_llm": [],
+      "owasp_asi": [],
+      "nist_ai_rmf": [],
+      "mitre_atlas": [],
+      "references": [
+        {
+          "title": "AIID incident #1882",
+          "url": "https://incidentdatabase.ai/cite/1882/",
+          "type": "report"
+        }
+      ],
+      "tags": [
+        "aiid",
+        "mit-risk-domain:4-malicious-actors-misuse"
+      ],
+      "added": "2026-12-20",
+      "updated": "2026-12-20",
+      "aiid_id": 1882,
+      "quality_tier": "reviewed",
+      "corpus": "security",
+      "tier": "landmark",
+      "label_method": {
+        "severity": "default",
+        "attack_vector": "default",
+        "category": "rule",
+        "corpus": "default",
+        "quality_tier": "rule"
+      },
+      "source_count": 1,
+      "confidence": "high",
+      "source_status": "active",
+      "first_seen": "2026-12-20",
+      "last_seen": "2026-12-20"
+    },
+    {
+      "id": "INC-17617",
+      "source_ids": [
+        "AIID-1883"
+      ],
+      "title": "Alleged Invoice Fraud Campaign Reportedly Used Invisible Unicode to Target AI Email Assistants",
+      "date": "2026-10-21",
+      "year": 2026,
+      "category": "real-world",
+      "description": "AI Incident Database (AIID) entry #1883: Alleged Invoice Fraud Campaign Reportedly Used Invisible Unicode to Target AI Email Assistants. Alleged deployer/developer: Ai Agent System Developers, Cybercriminals, Cybersecurity Firms, Ocean Developer, Ocean Security, Scammers, Threat Actors. See the linked AIID entry for full narrative, sourcing, and classification.",
+      "attack_vector": "other",
+      "affected": "Ai Agent System Developers, Cybercriminals, Cybersecurity Firms, Ocean Developer, Ocean Security, Scammers, Threat Actors",
+      "severity": "Medium",
+      "owasp_llm": [],
+      "owasp_asi": [],
+      "nist_ai_rmf": [],
+      "mitre_atlas": [
+        "AML.T0048"
+      ],
+      "references": [
+        {
+          "title": "AIID incident #1883",
+          "url": "https://incidentdatabase.ai/cite/1883/",
+          "type": "report"
+        }
+      ],
+      "tags": [
+        "aiid",
+        "mit-risk-domain:4-malicious-actors-misuse"
+      ],
+      "added": "2026-12-20",
+      "updated": "2026-12-20",
+      "aiid_id": 1883,
+      "mitre_atlas_tactics": [
+        "AML.TA0011"
+      ],
+      "quality_tier": "reviewed",
+      "corpus": "security",
+      "tier": "landmark",
+      "label_method": {
+        "severity": "default",
+        "attack_vector": "default",
+        "category": "rule",
+        "corpus": "rule",
+        "quality_tier": "rule",
+        "mitre_atlas": [
+          "rule"
+        ],
+        "mitre_atlas_tactics": [
+          "mapping-table"
+        ]
+      },
+      "source_count": 1,
+      "confidence": "high",
+      "source_status": "active",
+      "first_seen": "2026-12-20",
+      "last_seen": "2026-12-20"
+    },
+    {
+      "id": "INC-17618",
+      "source_ids": [
+        "AIID-1885"
+      ],
+      "title": "ChatGPT Reportedly Worsened a Young Woman's Suicidal Crisis in Poland",
+      "date": "2025-07-01",
+      "year": 2025,
+      "category": "real-world",
+      "description": "AI Incident Database (AIID) entry #1885: ChatGPT Reportedly Worsened a Young Woman's Suicidal Crisis in Poland. Alleged deployer/developer: Chatbot Developers, Large Language Model Developers, Openai. See the linked AIID entry for full narrative, sourcing, and classification.",
+      "attack_vector": "unsafe-advice",
+      "affected": "Chatbot Developers, Large Language Model Developers, Openai",
+      "severity": "Medium",
+      "owasp_llm": [],
+      "owasp_asi": [],
+      "nist_ai_rmf": [
+        "MEASURE-2.6"
+      ],
+      "mitre_atlas": [],
+      "references": [
+        {
+          "title": "AIID incident #1885",
+          "url": "https://incidentdatabase.ai/cite/1885/",
+          "type": "report"
+        }
+      ],
+      "tags": [
+        "aiid",
+        "mit-risk-domain:5-human-computer-interaction"
+      ],
+      "added": "2026-12-20",
+      "updated": "2026-12-20",
+      "aiid_id": 1885,
+      "quality_tier": "reviewed",
+      "corpus": "security",
+      "tier": "landmark",
+      "label_method": {
+        "severity": "default",
+        "attack_vector": "rule",
+        "category": "rule",
+        "corpus": "default",
+        "quality_tier": "rule",
+        "nist_ai_rmf": [
+          "mapping-table"
+        ]
+      },
+      "source_count": 1,
+      "confidence": "high",
+      "source_status": "active",
+      "first_seen": "2026-12-20",
+      "last_seen": "2026-12-20"
+    },
+    {
+      "id": "INC-17619",
+      "source_ids": [
+        "AIID-1887"
+      ],
+      "title": "Teacher in East Windsor, Connecticut, Allegedly Used AI to Create Sexual Abuse Material From Children's Photos",
+      "date": "2026-11-29",
+      "year": 2026,
+      "category": "real-world",
+      "description": "AI Incident Database (AIID) entry #1887: Teacher in East Windsor, Connecticut, Allegedly Used AI to Create Sexual Abuse Material From Children's Photos. Alleged deployer/developer: Christopher Gold Thomas, Deepfake Creators, Deepfake Technology Developers, Synthetic Image Generation Technology Developers, Synthetic Media Creators, Synthetic Media Generation Technology Developers. See the linked AIID entry for full narrative, sourcing, and classification.",
+      "attack_vector": "deepfake",
+      "affected": "Christopher Gold Thomas, Deepfake Creators, Deepfake Technology Developers, Synthetic Image Generation Technology Developers, Synthetic Media Creators, Synthetic Media Generation Technology Developers",
+      "severity": "Medium",
+      "owasp_llm": [
+        "LLM07"
+      ],
+      "owasp_asi": [],
+      "nist_ai_rmf": [
+        "MEASURE-2.8"
+      ],
+      "mitre_atlas": [
+        "AML.T0048"
+      ],
+      "references": [
+        {
+          "title": "AIID incident #1887",
+          "url": "https://incidentdatabase.ai/cite/1887/",
+          "type": "report"
+        }
+      ],
+      "tags": [
+        "aiid",
+        "mit-risk-domain:1-discrimination-and-toxicity"
+      ],
+      "added": "2026-12-20",
+      "updated": "2026-12-20",
+      "aiid_id": 1887,
+      "mitre_atlas_tactics": [
+        "AML.TA0011"
+      ],
+      "quality_tier": "reviewed",
+      "corpus": "security",
+      "tier": "landmark",
+      "label_method": {
+        "severity": "default",
+        "attack_vector": "rule",
+        "category": "rule",
+        "corpus": "rule",
+        "quality_tier": "rule",
+        "owasp_llm": [
+          "rule"
+        ],
+        "nist_ai_rmf": [
+          "mapping-table"
+        ],
+        "mitre_atlas": [
+          "rule"
+        ],
+        "mitre_atlas_tactics": [
+          "mapping-table"
+        ]
+      },
+      "source_count": 1,
+      "confidence": "high",
+      "source_status": "active",
+      "first_seen": "2026-12-20",
+      "last_seen": "2026-12-20"
+    },
+    {
+      "id": "INC-17620",
+      "source_ids": [
+        "AIID-1888"
+      ],
+      "title": "Reportedly AI-Assisted Cyberattacks Disrupted U.S. State Unemployment Insurance Portals",
+      "date": "2026-12-04",
+      "year": 2026,
+      "category": "real-world",
+      "description": "AI Incident Database (AIID) entry #1888: Reportedly AI-Assisted Cyberattacks Disrupted U.S. State Unemployment Insurance Portals. Alleged deployer/developer: Cybercriminals, Developers Of Ai Tools Used In Cyber Intrusions, Hackers, Threat Actors. See the linked AIID entry for full narrative, sourcing, and classification.",
+      "attack_vector": "other",
+      "affected": "Cybercriminals, Developers Of Ai Tools Used In Cyber Intrusions, Hackers, Threat Actors",
+      "severity": "Medium",
+      "owasp_llm": [],
+      "owasp_asi": [],
+      "nist_ai_rmf": [],
+      "mitre_atlas": [],
+      "references": [
+        {
+          "title": "AIID incident #1888",
+          "url": "https://incidentdatabase.ai/cite/1888/",
+          "type": "report"
+        }
+      ],
+      "tags": [
+        "aiid",
+        "mit-risk-domain:4-malicious-actors-misuse"
+      ],
+      "added": "2026-12-20",
+      "updated": "2026-12-20",
+      "aiid_id": 1888,
+      "quality_tier": "reviewed",
+      "corpus": "security",
+      "tier": "landmark",
+      "label_method": {
+        "severity": "default",
+        "attack_vector": "default",
+        "category": "rule",
+        "corpus": "default",
+        "quality_tier": "rule"
+      },
+      "source_count": 1,
+      "confidence": "high",
+      "source_status": "active",
+      "first_seen": "2026-12-20",
+      "last_seen": "2026-12-20"
+    },
+    {
+      "id": "INC-17621",
+      "source_ids": [
+        "AIID-1890"
+      ],
+      "title": "Litigant Reportedly Used OpenAI's Codex AI Agent to Review Airbnb's Confidential Report in Violation of Kansas Federal Court Order",
+      "date": "2026-07-29",
+      "year": 2026,
+      "category": "real-world",
+      "description": "AI Incident Database (AIID) entry #1890: Litigant Reportedly Used OpenAI's Codex AI Agent to Review Airbnb's Confidential Report in Violation of Kansas Federal Court Order. Alleged deployer/developer: Ai Agent System Deployers, Ai Agent System Developers, Alan Tillman, Chatbot Developers, Large Language Model Developers, Litigants, Openai, Pro Se Litigants. See the linked AIID entry for full narrative, sourcing, and classification.",
+      "attack_vector": "other",
+      "affected": "Ai Agent System Deployers, Ai Agent System Developers, Alan Tillman, Chatbot Developers, Large Language Model Developers, Litigants, Openai, Pro Se Litigants",
+      "severity": "Medium",
+      "owasp_llm": [],
+      "owasp_asi": [],
+      "nist_ai_rmf": [],
+      "mitre_atlas": [],
+      "references": [
+        {
+          "title": "AIID incident #1890",
+          "url": "https://incidentdatabase.ai/cite/1890/",
+          "type": "report"
+        }
+      ],
+      "tags": [
+        "aiid",
+        "mit-risk-domain:2-privacy-security"
+      ],
+      "added": "2026-12-20",
+      "updated": "2026-12-20",
+      "aiid_id": 1890,
+      "quality_tier": "reviewed",
+      "corpus": "security",
+      "tier": "landmark",
+      "label_method": {
+        "severity": "default",
+        "attack_vector": "default",
+        "category": "rule",
+        "corpus": "default",
+        "quality_tier": "rule"
+      },
+      "source_count": 1,
+      "confidence": "high",
+      "source_status": "active",
+      "first_seen": "2026-12-20",
+      "last_seen": "2026-12-20"
+    },
+    {
+      "id": "INC-17622",
+      "source_ids": [
+        "AIID-1892"
+      ],
+      "title": "Canadian Payments Network Interac Reported AI-Assisted Intrusion That Exposed Customer and Employee Data",
+      "date": "2026-11-23",
+      "year": 2026,
+      "category": "real-world",
+      "description": "AI Incident Database (AIID) entry #1892: Canadian Payments Network Interac Reported AI-Assisted Intrusion That Exposed Customer and Employee Data. Alleged deployer/developer: Cybercriminals, Developers Of Ai Tools Used In Cyber Intrusions, Hackers, Threat Actors. See the linked AIID entry for full narrative, sourcing, and classification.",
+      "attack_vector": "data-exfiltration",
+      "affected": "Cybercriminals, Developers Of Ai Tools Used In Cyber Intrusions, Hackers, Threat Actors",
+      "severity": "Medium",
+      "owasp_llm": [
+        "LLM02"
+      ],
+      "owasp_asi": [
+        "ASI03"
+      ],
+      "nist_ai_rmf": [
+        "GOVERN-1.4",
+        "MEASURE-2.10"
+      ],
+      "mitre_atlas": [
+        "AML.T0012",
+        "AML.T0085.002"
+      ],
+      "references": [
+        {
+          "title": "AIID incident #1892",
+          "url": "https://incidentdatabase.ai/cite/1892/",
+          "type": "report"
+        }
+      ],
+      "tags": [
+        "aiid",
+        "mit-risk-domain:4-malicious-actors-misuse"
+      ],
+      "added": "2026-12-20",
+      "updated": "2026-12-20",
+      "aiid_id": 1892,
+      "mitre_atlas_tactics": [
+        "AML.TA0004",
+        "AML.TA0009",
+        "AML.TA0012",
+        "AML.TA0015"
+      ],
+      "quality_tier": "reviewed",
+      "corpus": "security",
+      "tier": "landmark",
+      "label_method": {
+        "severity": "default",
+        "attack_vector": "rule",
+        "category": "rule",
+        "corpus": "default",
+        "quality_tier": "rule",
+        "owasp_llm": [
+          "rule"
+        ],
+        "owasp_asi": [
+          "rule"
+        ],
+        "nist_ai_rmf": [
+          "mapping-table",
+          "mapping-table"
+        ],
+        "mitre_atlas": [
+          "mapping-table",
+          "rule"
+        ],
+        "mitre_atlas_tactics": [
+          "mapping-table",
+          "mapping-table",
+          "mapping-table",
+          "mapping-table"
+        ]
+      },
+      "source_count": 1,
+      "confidence": "high",
+      "source_status": "active",
+      "first_seen": "2026-12-20",
+      "last_seen": "2026-12-20"
+    },
+    {
+      "id": "INC-17623",
+      "source_ids": [
+        "AIID-1893"
+      ],
+      "title": "Prosecutors Reportedly Relied on a Copilot-Drafted Victim Statement Tailored to Support a Harsher Sentence in Nottingham, England",
+      "date": "2026-01-06",
+      "year": 2026,
+      "category": "real-world",
+      "description": "AI Incident Database (AIID) entry #1893: Prosecutors Reportedly Relied on a Copilot-Drafted Victim Statement Tailored to Support a Harsher Sentence in Nottingham, England. Alleged deployer/developer: British Law Enforcement, Chatbot Developers, Large Language Model Developers, Law Enforcement, Microsoft, Police Departments, Police Departments In The United Kingdom, Police Officers. See the linked AIID entry for full narrative, sourcing, and classification.",
+      "attack_vector": "other",
+      "affected": "British Law Enforcement, Chatbot Developers, Large Language Model Developers, Law Enforcement, Microsoft, Police Departments, Police Departments In The United Kingdom, Police Officers",
+      "severity": "Medium",
+      "owasp_llm": [
+        "LLM03"
+      ],
+      "owasp_asi": [
+        "ASI01"
+      ],
+      "nist_ai_rmf": [
+        "MAP-3.5",
+        "MEASURE-2.7"
+      ],
+      "mitre_atlas": [
+        "AML.T0051",
+        "AML.T0053"
+      ],
+      "references": [
+        {
+          "title": "AIID incident #1893",
+          "url": "https://incidentdatabase.ai/cite/1893/",
+          "type": "report"
+        }
+      ],
+      "tags": [
+        "aiid"
+      ],
+      "added": "2026-12-20",
+      "updated": "2026-12-20",
+      "aiid_id": 1893,
+      "mitre_atlas_tactics": [
+        "AML.TA0005",
+        "AML.TA0012",
+        "AML.TA0015"
+      ],
+      "quality_tier": "reviewed",
+      "corpus": "security",
+      "tier": "landmark",
+      "label_method": {
+        "severity": "default",
+        "attack_vector": "default",
+        "category": "rule",
+        "corpus": "rule",
+        "quality_tier": "rule",
+        "owasp_llm": [
+          "rule"
+        ],
+        "owasp_asi": [
+          "rule"
+        ],
+        "nist_ai_rmf": [
+          "mapping-table",
+          "mapping-table"
+        ],
+        "mitre_atlas": [
+          "mapping-table",
+          "mapping-table"
+        ],
+        "mitre_atlas_tactics": [
+          "mapping-table",
+          "mapping-table",
+          "mapping-table"
+        ]
+      },
+      "source_count": 1,
+      "confidence": "high",
+      "source_status": "active",
+      "first_seen": "2026-12-20",
+      "last_seen": "2026-12-20"
     },
     {
       "id": "INC-02382",
@@ -538743,7 +539286,7 @@
       "status": "retracted",
       "status_reason": {
         "code": "cve-rejected",
-        "as_of": "2026-10-09"
+        "as_of": "2026-12-20"
       },
       "quality_tier": "auto",
       "corpus": "security",
@@ -578055,7 +578598,7 @@
       "status": "retracted",
       "status_reason": {
         "code": "cve-rejected",
-        "as_of": "2026-10-09"
+        "as_of": "2026-12-20"
       },
       "quality_tier": "auto",
       "corpus": "security",
@@ -1637162,7 +1637705,7 @@
       "status": "disputed",
       "status_reason": {
         "code": "cve-disputed",
-        "as_of": "2026-10-09"
+        "as_of": "2026-12-20"
       },
       "corpus": "security",
       "tier": "feed",

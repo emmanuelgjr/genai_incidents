@@ -49691,7 +49691,8 @@
       }
     ],
     "tags": [
-      "aiid"
+      "aiid",
+      "mit-risk-domain:7-ai-system-safety-failures-and-limitations"
     ]
   },
   {
@@ -49725,7 +49726,8 @@
       }
     ],
     "tags": [
-      "aiid"
+      "aiid",
+      "mit-risk-domain:2-privacy-security"
     ]
   },
   {
@@ -49748,6 +49750,258 @@
       {
         "title": "AIID incident #1880",
         "url": "https://incidentdatabase.ai/cite/1880/",
+        "type": "report"
+      }
+    ],
+    "tags": [
+      "aiid",
+      "mit-risk-domain:4-malicious-actors-misuse"
+    ]
+  },
+  {
+    "source_id": "AIID-1881",
+    "aiid_id": 1881,
+    "title": "Purportedly AI-Generated Funeral Image Was Reportedly Used in an Attempted Romance Scam in Miaoli County, Taiwan",
+    "date": "2026-12-02",
+    "year": 2026,
+    "category": "real-world",
+    "description": "AI Incident Database (AIID) entry #1881: Purportedly AI-Generated Funeral Image Was Reportedly Used in an Attempted Romance Scam in Miaoli County, Taiwan. Alleged deployer/developer: Cybercriminals, Deepfake Creators, Deepfake Technology Developers, Romance Scammers, Scammers, Synthetic Image Generation Technology Developers, Synthetic Media Creators, Synthetic Media Generation Technology Developers. See the linked AIID entry for full narrative, sourcing, and classification.",
+    "attack_vector": "other",
+    "affected": "Cybercriminals, Deepfake Creators, Deepfake Technology Developers, Romance Scammers, Scammers, Synthetic Image Generation Technology Developers, Synthetic Media Creators, Synthetic Media Generation Technology Developers",
+    "severity": "Medium",
+    "owasp_llm": [],
+    "owasp_asi": [],
+    "mitre_atlas": [
+      "AML.T0048"
+    ],
+    "references": [
+      {
+        "title": "AIID incident #1881",
+        "url": "https://incidentdatabase.ai/cite/1881/",
+        "type": "report"
+      }
+    ],
+    "tags": [
+      "aiid",
+      "mit-risk-domain:4-malicious-actors-misuse"
+    ]
+  },
+  {
+    "source_id": "AIID-1882",
+    "aiid_id": 1882,
+    "title": "Blockchain Infrastructure Provider Chainstack Reported an AI-Assisted Intrusion That Reached Customer Account Data",
+    "date": "2026-10-26",
+    "year": 2026,
+    "category": "real-world",
+    "description": "AI Incident Database (AIID) entry #1882: Blockchain Infrastructure Provider Chainstack Reported an AI-Assisted Intrusion That Reached Customer Account Data. Alleged deployer/developer: Agentic Threat Actors, Ai Agent System Deployers, Ai Agent System Developers, Artex Developers, Autumn 27, Threat Actors. See the linked AIID entry for full narrative, sourcing, and classification.",
+    "attack_vector": "other",
+    "affected": "Agentic Threat Actors, Ai Agent System Deployers, Ai Agent System Developers, Artex Developers, Autumn 27, Threat Actors",
+    "severity": "Medium",
+    "owasp_llm": [],
+    "owasp_asi": [],
+    "mitre_atlas": [],
+    "references": [
+      {
+        "title": "AIID incident #1882",
+        "url": "https://incidentdatabase.ai/cite/1882/",
+        "type": "report"
+      }
+    ],
+    "tags": [
+      "aiid",
+      "mit-risk-domain:4-malicious-actors-misuse"
+    ]
+  },
+  {
+    "source_id": "AIID-1883",
+    "aiid_id": 1883,
+    "title": "Alleged Invoice Fraud Campaign Reportedly Used Invisible Unicode to Target AI Email Assistants",
+    "date": "2026-10-21",
+    "year": 2026,
+    "category": "real-world",
+    "description": "AI Incident Database (AIID) entry #1883: Alleged Invoice Fraud Campaign Reportedly Used Invisible Unicode to Target AI Email Assistants. Alleged deployer/developer: Ai Agent System Developers, Cybercriminals, Cybersecurity Firms, Ocean Developer, Ocean Security, Scammers, Threat Actors. See the linked AIID entry for full narrative, sourcing, and classification.",
+    "attack_vector": "other",
+    "affected": "Ai Agent System Developers, Cybercriminals, Cybersecurity Firms, Ocean Developer, Ocean Security, Scammers, Threat Actors",
+    "severity": "Medium",
+    "owasp_llm": [],
+    "owasp_asi": [],
+    "mitre_atlas": [
+      "AML.T0048"
+    ],
+    "references": [
+      {
+        "title": "AIID incident #1883",
+        "url": "https://incidentdatabase.ai/cite/1883/",
+        "type": "report"
+      }
+    ],
+    "tags": [
+      "aiid",
+      "mit-risk-domain:4-malicious-actors-misuse"
+    ]
+  },
+  {
+    "source_id": "AIID-1885",
+    "aiid_id": 1885,
+    "title": "ChatGPT Reportedly Worsened a Young Woman's Suicidal Crisis in Poland",
+    "date": "2025-07-01",
+    "year": 2025,
+    "category": "real-world",
+    "description": "AI Incident Database (AIID) entry #1885: ChatGPT Reportedly Worsened a Young Woman's Suicidal Crisis in Poland. Alleged deployer/developer: Chatbot Developers, Large Language Model Developers, Openai. See the linked AIID entry for full narrative, sourcing, and classification.",
+    "attack_vector": "other",
+    "affected": "Chatbot Developers, Large Language Model Developers, Openai",
+    "severity": "Medium",
+    "owasp_llm": [],
+    "owasp_asi": [],
+    "mitre_atlas": [],
+    "references": [
+      {
+        "title": "AIID incident #1885",
+        "url": "https://incidentdatabase.ai/cite/1885/",
+        "type": "report"
+      }
+    ],
+    "tags": [
+      "aiid",
+      "mit-risk-domain:5-human-computer-interaction"
+    ]
+  },
+  {
+    "source_id": "AIID-1887",
+    "aiid_id": 1887,
+    "title": "Teacher in East Windsor, Connecticut, Allegedly Used AI to Create Sexual Abuse Material From Children's Photos",
+    "date": "2026-11-29",
+    "year": 2026,
+    "category": "real-world",
+    "description": "AI Incident Database (AIID) entry #1887: Teacher in East Windsor, Connecticut, Allegedly Used AI to Create Sexual Abuse Material From Children's Photos. Alleged deployer/developer: Christopher Gold Thomas, Deepfake Creators, Deepfake Technology Developers, Synthetic Image Generation Technology Developers, Synthetic Media Creators, Synthetic Media Generation Technology Developers. See the linked AIID entry for full narrative, sourcing, and classification.",
+    "attack_vector": "other",
+    "affected": "Christopher Gold Thomas, Deepfake Creators, Deepfake Technology Developers, Synthetic Image Generation Technology Developers, Synthetic Media Creators, Synthetic Media Generation Technology Developers",
+    "severity": "Medium",
+    "owasp_llm": [
+      "LLM07"
+    ],
+    "owasp_asi": [],
+    "mitre_atlas": [
+      "AML.T0048"
+    ],
+    "references": [
+      {
+        "title": "AIID incident #1887",
+        "url": "https://incidentdatabase.ai/cite/1887/",
+        "type": "report"
+      }
+    ],
+    "tags": [
+      "aiid",
+      "mit-risk-domain:1-discrimination-and-toxicity"
+    ]
+  },
+  {
+    "source_id": "AIID-1888",
+    "aiid_id": 1888,
+    "title": "Reportedly AI-Assisted Cyberattacks Disrupted U.S. State Unemployment Insurance Portals",
+    "date": "2026-12-04",
+    "year": 2026,
+    "category": "real-world",
+    "description": "AI Incident Database (AIID) entry #1888: Reportedly AI-Assisted Cyberattacks Disrupted U.S. State Unemployment Insurance Portals. Alleged deployer/developer: Cybercriminals, Developers Of Ai Tools Used In Cyber Intrusions, Hackers, Threat Actors. See the linked AIID entry for full narrative, sourcing, and classification.",
+    "attack_vector": "other",
+    "affected": "Cybercriminals, Developers Of Ai Tools Used In Cyber Intrusions, Hackers, Threat Actors",
+    "severity": "Medium",
+    "owasp_llm": [],
+    "owasp_asi": [],
+    "mitre_atlas": [],
+    "references": [
+      {
+        "title": "AIID incident #1888",
+        "url": "https://incidentdatabase.ai/cite/1888/",
+        "type": "report"
+      }
+    ],
+    "tags": [
+      "aiid",
+      "mit-risk-domain:4-malicious-actors-misuse"
+    ]
+  },
+  {
+    "source_id": "AIID-1890",
+    "aiid_id": 1890,
+    "title": "Litigant Reportedly Used OpenAI's Codex AI Agent to Review Airbnb's Confidential Report in Violation of Kansas Federal Court Order",
+    "date": "2026-07-29",
+    "year": 2026,
+    "category": "real-world",
+    "description": "AI Incident Database (AIID) entry #1890: Litigant Reportedly Used OpenAI's Codex AI Agent to Review Airbnb's Confidential Report in Violation of Kansas Federal Court Order. Alleged deployer/developer: Ai Agent System Deployers, Ai Agent System Developers, Alan Tillman, Chatbot Developers, Large Language Model Developers, Litigants, Openai, Pro Se Litigants. See the linked AIID entry for full narrative, sourcing, and classification.",
+    "attack_vector": "other",
+    "affected": "Ai Agent System Deployers, Ai Agent System Developers, Alan Tillman, Chatbot Developers, Large Language Model Developers, Litigants, Openai, Pro Se Litigants",
+    "severity": "Medium",
+    "owasp_llm": [],
+    "owasp_asi": [],
+    "mitre_atlas": [],
+    "references": [
+      {
+        "title": "AIID incident #1890",
+        "url": "https://incidentdatabase.ai/cite/1890/",
+        "type": "report"
+      }
+    ],
+    "tags": [
+      "aiid",
+      "mit-risk-domain:2-privacy-security"
+    ]
+  },
+  {
+    "source_id": "AIID-1892",
+    "aiid_id": 1892,
+    "title": "Canadian Payments Network Interac Reported AI-Assisted Intrusion That Exposed Customer and Employee Data",
+    "date": "2026-11-23",
+    "year": 2026,
+    "category": "real-world",
+    "description": "AI Incident Database (AIID) entry #1892: Canadian Payments Network Interac Reported AI-Assisted Intrusion That Exposed Customer and Employee Data. Alleged deployer/developer: Cybercriminals, Developers Of Ai Tools Used In Cyber Intrusions, Hackers, Threat Actors. See the linked AIID entry for full narrative, sourcing, and classification.",
+    "attack_vector": "data-exfiltration",
+    "affected": "Cybercriminals, Developers Of Ai Tools Used In Cyber Intrusions, Hackers, Threat Actors",
+    "severity": "Medium",
+    "owasp_llm": [
+      "LLM02"
+    ],
+    "owasp_asi": [
+      "ASI03"
+    ],
+    "mitre_atlas": [
+      "AML.T0057"
+    ],
+    "references": [
+      {
+        "title": "AIID incident #1892",
+        "url": "https://incidentdatabase.ai/cite/1892/",
+        "type": "report"
+      }
+    ],
+    "tags": [
+      "aiid",
+      "mit-risk-domain:4-malicious-actors-misuse"
+    ]
+  },
+  {
+    "source_id": "AIID-1893",
+    "aiid_id": 1893,
+    "title": "Prosecutors Reportedly Relied on a Copilot-Drafted Victim Statement Tailored to Support a Harsher Sentence in Nottingham, England",
+    "date": "2026-01-06",
+    "year": 2026,
+    "category": "real-world",
+    "description": "AI Incident Database (AIID) entry #1893: Prosecutors Reportedly Relied on a Copilot-Drafted Victim Statement Tailored to Support a Harsher Sentence in Nottingham, England. Alleged deployer/developer: British Law Enforcement, Chatbot Developers, Large Language Model Developers, Law Enforcement, Microsoft, Police Departments, Police Departments In The United Kingdom, Police Officers. See the linked AIID entry for full narrative, sourcing, and classification.",
+    "attack_vector": "other",
+    "affected": "British Law Enforcement, Chatbot Developers, Large Language Model Developers, Law Enforcement, Microsoft, Police Departments, Police Departments In The United Kingdom, Police Officers",
+    "severity": "Medium",
+    "owasp_llm": [
+      "LLM03"
+    ],
+    "owasp_asi": [
+      "ASI01"
+    ],
+    "mitre_atlas": [],
+    "references": [
+      {
+        "title": "AIID incident #1893",
+        "url": "https://incidentdatabase.ai/cite/1893/",
         "type": "report"
       }
     ],
