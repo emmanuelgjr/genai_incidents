@@ -52,7 +52,7 @@ One paragraph each:
 4. **Scope: hazards are in scope; a few records are not.** INCLUSION.md section 1
    admits "disclosed vulnerability, or documented attack technique", so
    `incident_type: hazard` records pass gate 2 when they are PoCs/disclosures of an
-   AI system. Candidate gate-2 failures to adjudicate (observed mappings none/none,
+   AI system. *[Correction 2026-12-20, gate-d198 bounce #1: "22 of the 39" in point 3 is 22 of 40, and the mapping facts here are wrong; see sections 3 and 4 corrections and the Update section.]* Candidate gate-2 failures to adjudicate (observed mappings none/none,
    non-security): `2025-klarna-ai-cs-reversal`, `2025-sakana-ai-cuda-reward-hacking`.
 5. **Do not let upstream labels move our fields.** `schema/framework-mappings.yaml`
    states the OWASP LLM Top 10 **2025** edition; our `owasp_llm` is the **2026**
@@ -123,7 +123,7 @@ questions the reply asks (attribution target, prose provenance, pin target).
 | Sibling repos | all created 2026-07-13 within minutes (cairn-protocol 2026-03-15), licences Apache-2.0 / MIT / CC0 / NOASSERTION | GitHub API JSON |
 | Org members (public) | `MarouaBoud` only | GitHub API JSON |
 | Contributors | `MarouaBoud` 552, `github-actions[bot]` 41, `cleitonaugusto` 1, `lesbass` 1 | GitHub API JSON |
-| Issue author | `MarouaBoud`, user created 2021-11-10, 38 public repos, bio "Head of AI at Xerberus · Agent reliability research ..." (self-declared) | GitHub API JSON |
+| Issue author | `MarouaBoud`, user created 2021-11-10, 38 public repos (self-declared bio omitted per gate-d198 bounce #1; the finding does not need it) | GitHub API JSON |
 | Last commits | 2026-12-12 merge of PR #234 (remove private-repo links); 2026-12-01 bot "refresh exports and source archives"; branch names include `codex/...` | GitHub API JSON |
 | Org funding / legal entity | DATASHEET: "unfunded open-source project"; no legal address found (unverified: only summariser reads) | WebFetch summary |
 
@@ -229,7 +229,7 @@ Verified claims from #148 (each is the proposer's claim; status as measured):
 |---|---|
 | 181 sourced records | **Holds for `main`:** feed `count` 181; per-window extraction sums to 181. Upstream DATASHEET says 180 (release 2026.11.2). |
 | 102 incidents / 79 hazards | My tally from the extraction: 101 incident, 78 hazard, 2 records with the type cut off by a window boundary (`2026-kiro-hidden-web-text-mcp-config-rce`, `2026-openclaw-email-deletion-context-compaction`): consistent with 102/79 if the two split 1/1. Unverified at raw (R1). |
-| 40 CVE-backed | 39 records with a non-empty CVE seen; up to 6 records have unreadable ids at window boundaries. Consistent. Several records carry `cve: []` (empty), and some carry the CVE only as `CVE-2026-24834`-style bare string or inside text (e.g. a GHSA/MAL id in `detection`), so a raw count must define "CVE-backed" (R1). |
+| 40 CVE-backed | 39 records with a non-empty CVE seen; up to 6 records have unreadable ids at window boundaries. Consistent. Several records carry `cve: []` (empty), and some carry the CVE only as `CVE-2026-24834`-style bare string or inside text (e.g. a GHSA/MAL id in `detection`), so a raw count must define "CVE-backed" (R1). **Correction 2026-12-20, gate-d198 bounce #1 (gate, 2026-12-20): the original text in this cell is wrong at raw bytes. CVEs live in a TOP-LEVEL `cve` list (51 records have the key, 40 are non-empty, 48 distinct ids; a top-level `cwe` is on 46 records). No record carries a CVE only as a bare string or inside text, and there is no `ghsa` key. 40 matches the claim exactly.** |
 | 2023-2026 | First record 2023-12-18; DATASHEET: 97.2% of records dated 2025 or 2026. |
 | Feed URLs | `export/incidents.json` and `incidents.v2.json` exist (contents API). |
 | Regenerated per merge, no API key | Anonymous fetch worked; bot commits "refresh exports" exist (41 bot contributions). |
@@ -249,7 +249,7 @@ mappings, tags[], machine_export{replayable, stampede_scenario_hint}, sources[]
 {url,title,publisher,type,date_accessed,archive_url}`. `status` takes
 `preliminary | factual | final`; `confidence` takes values seen: `reported`,
 `corroborated`, `confirmed`, `disputed` (two records observed: `2026-grok-cfo-bot-
-slack-disclosure`, `2026-kimi-k3-eval-sandbox-escape`). `external_ids` keys seen:
+slack-disclosure`, `2026-kimi-k3-eval-sandbox-escape`). *[Correction 2026-12-20, gate-d198 bounce #1 (gate): `external_ids` is on 10 records only, keys `aiid` (8) and `oecd_aim` (2); no `cve` or `ghsa` key inside it. Fields missing from the list above: `timeline` (97 records), `related_incidents` (158), `last_updated` (110), top-level `cve` (51 have the key) and `cwe` (46).]* `external_ids` keys seen:
 `aiid`, `oecd_aim`, `cve`, `ghsa` (and a stray bare `CVE-...` string).
 
 **Mapping to our corpus/status model (a proposal for schema-architect and
@@ -272,7 +272,7 @@ test is "agent or LLM systems taking or recommending actions" plus one public
 source, which is broader on safety and narrower on security. From the extraction:
 hazards are mostly vendor-disclosed vulnerabilities and researcher PoCs (e.g.
 EchoLeak, Framelink Figma MCP, the OpenClaw/Claude Code/Cursor exploit rows): **in
-scope**. Candidate gate-2 failures to adjudicate in the ingest PR (observed
+scope**. *[Correction 2026-12-20, gate-d198 bounce #1 (gate): the mapping facts in this paragraph and in section 0.4 are wrong. Sakana has `owasp_agentic: ["T6"]`, not none/none. Klarna and McDonald's have NO `mappings` key at all (179 of 181 records have one). The scope candidates stand as candidates only.]* Candidate gate-2 failures to adjudicate in the ingest PR (observed
 mappings `none | none`; this is a heuristic, not a ruling): `2025-klarna-ai-cs-
 reversal` (a business decision), `2025-sakana-ai-cuda-reward-hacking` (a
 benchmark integrity story). `2024-mcdonalds-ibm-drivethru-ended` has the same
@@ -304,7 +304,8 @@ not copied; a corrupted-fixture run proves it fires).
   (table below); 17 share none (the corpus has zero occurrences of their CVE ids).
   Our corpus is NVD/GHSA-fed, so for the 22 the gain is the primary write-up link
   and the hazard/incident typing, not a new vulnerability.
-- **Corpus gap signal (unverified):** the 17 CVE-bearing records with no CVE in the
+- **[Correction 2026-12-20, gate-d198 bounce #1 (gate): the CVE-overlap count is 22 of 40, not 22 of 39; the missed record is the kiro record (CVE-2026-10591, not in our corpus), so 18 CVE-backed records are unmatched, not 17. The "corpus gap" bullet below is also wrong for CVE-2025-53773: it and CVE-2026-42271 are deliberate exclusions in `data/issue88_remediation.json` `exclude_suppress_source_ids`, so `merge_and_dedupe` would silently drop 4 swarmproof records (agenthopper, copilot-autoapprove, microsoft-litellm-ragflow-kestra, poellm). Any ingest spec must state this; it overlaps D199 (#88).]**
+- **Corpus gap signal (unverified, see correction above):** the 17 CVE-bearing records with no CVE in the
   corpus include widely discussed AI-agent CVEs (CVE-2025-53773 GitHub Copilot
   auto-approve RCE, CVE-2025-48757 Lovable, CVE-2026-70335 VS Code Copilot).
   Whether those ids are in NVD at all and merely outside our window, or are wrong
@@ -471,7 +472,7 @@ verified and a stripped snapshot committed.
 | Date-checked | 2026-12-20 (WebFetch + GitHub REST API JSON); raw-file checks pending reviewer. All dates UTC. |
 
 **NOTICE-DATA and `.reuse/dep5` implications (for the ingest PR, not now):**
-- `NOTICE-DATA` lines 43, 64 and 447 say "thirteen" upstream sources and line 453
+- *(Correction 2026-12-20, gate-d198: the third NOTICE-DATA line is 448, not 447.)* `NOTICE-DATA` lines 43, 64 and 447 say "thirteen" upstream sources and line 453
   "nine of the other ten"; `.reuse/dep5` line 69 ("thirteen") and line 74
   ("nine of the other ten") say the same. Adding a source makes those counts stale;
   they are live surfaces and must be corrected in place in the same PR (invariant 6
@@ -512,7 +513,7 @@ ruling in section 0.
 
 ## 9. Checks for red-reviewer (shell required; I have none)
 
-R1. Re-derive the feed facts from raw bytes. `curl -sL
+R1. *(Correction 2026-12-20, gate-d198: the `.external_ids.cve` query below returns 0; use the top-level `cve` list. R1 to R11 are superseded where the Update section at the end reports gate measurements.)* Re-derive the feed facts from raw bytes. `curl -sL
 https://raw.githubusercontent.com/swarmproof/agent-postmortems/main/export/incidents.json -o f.json;
 wc -c f.json; sha256sum f.json` (expect 1,527,410 bytes unless `main` moved);
 `jq '.count, (.incidents|length), .generated_at'`;
@@ -576,3 +577,69 @@ not) to see what the auto-draft layer does and which model it calls.
 - NOTICE-DATA and `.reuse/dep5` counts ("thirteen") go stale on any ingest.
 - Upstream DATASHEET (180) vs README (181) vs feed (181) disagree: a signal that
   the upstream docs lag its exports; a reason to pin a tag and re-measure it.
+
+---
+
+## Update 2026-12-20 (after gate-d198 bounce #1). Original text above is preserved; this update supersedes the named halves. Do-not-regenerate.
+
+All measurements below are the gate's, from a full upstream clone (HEAD b5f98dad,
+`export/incidents.json` 1,527,410 B, sha256 ef99a78d...), attested [A] by gate-d198
+(gate, 2026-12-20). I have no shell and re-measured none of them.
+
+**U1. Data-shape corrections** are inline at each passage (sections 0, 3, 4, 7, 9).
+Summary: CVEs are a top-level `cve` list (51 records have the key, 40 non-empty, 48
+distinct ids), `cwe` on 46; `external_ids` only on 10 records (`aiid` 8,
+`oecd_aim` 2); no `ghsa` key; extra fields `timeline` (97), `related_incidents`
+(158), `last_updated` (110); 179 of 181 records have `mappings`, Klarna and
+McDonald's have none, Sakana has `owasp_agentic: ["T6"]`. CVE overlap is 22 of 40;
+18 CVE-backed records are unmatched (the missed one is kiro, CVE-2026-10591).
+
+**U2. Deliberate exclusions on our side (supersedes the "corpus gap" bullet).**
+CVE-2025-53773 and CVE-2026-42271 are in `data/issue88_remediation.json`
+`exclude_suppress_source_ids`. `merge_and_dedupe` would silently drop 4 swarmproof
+records (agenthopper, copilot-autoapprove, microsoft-litellm-ragflow-kestra,
+poellm). **Any ingest spec must state this and decide it explicitly;** it overlaps
+D199 (#88).
+
+**U3. Overlap (supplements section 5).** Seeded sample, `Random(198)`, n = 30:
+15 same-event, 1 parent-level, 14 no match, against my systematic 13/2/15. "About
+half is not in the corpus" holds, and my 15 no-match calls held under a broader
+keyword search (gate). Whole feed: 72 of 181 share a hard id or a normalised source
+URL with us; 17 of those land on HIAI rows. URL+CVE matching found only 10 of the
+16 overlapping records in the seeded sample, because AIID rows cite only
+`incidentdatabase.ai/cite` URLs: **the ingest must NOT dedupe on URL alone**; it
+needs AIID/OECD id joins and reviewed title matches too. My 31-of-181 "floor"
+stands as a floor; the gate's 72 is the better whole-feed figure.
+
+**U4. Verbatim runs (replaces PENDING R7).** Measured on 23 records: longest shared
+run 17 words (gym `detection`, Meta `trigger`, both quoted statements); 4 records at
+12 words or more; none at 20 or more. Supports the free-text hold. Replace
+"PENDING (R7)" in the section 7 draft row with this measurement.
+
+**U5. Licence and terms (replaces PENDING R5, R6, R8 where stated).**
+`LICENSE-DATA` is byte-identical to the CC BY 4.0 `legalcode.txt` (18,657 B): the
+trailing `---` was a summariser artefact. `raw.githubusercontent.com/robots.txt` is
+404, confirmed. No reference to `emmanuelgjr`, `genai_incidents` or
+`genai-incidents` anywhere in upstream history (the search fires on `aiaaic`).
+
+**U6. ID stability (replaces PENDING R9).** No ids removed across tags 2026.10 (63
+records), 2026.11 (81), 2026.11.1 (148), 2026.11.2 (180), 2026.11.3 (181) and main
+(181): no deletions or renames in history. `main` differs from 2026.11.3 only in
+`2026-binance-internal-ai-tool-lateral-movement`, while `generated_at` is unchanged:
+**pin by sha256, not by `generated_at`.** This is five months of history; the
+policy is still a promise.
+
+**U7. Auto-draft layer.** Upstream `autocurate.yml` is opt-in and dormant unless
+`ANTHROPIC_API_KEY` is set; there is also `.claude/agents/incident-curator.md`.
+Whether the layer ever ran is unmeasured. This weakens, but does not remove, my
+"may be model-drafted" caution; the hold rests on U4 and on provenance being
+unstated.
+
+**U8. R10.** 8 of 8 unmatched CVEs spot-checked return HTTP 200 on
+`cveawg.mitre.org`, so they are published ids (not wrong ids).
+
+**U9. Recommendation: unchanged.** Facts + link only, hazards admitted per
+INCLUSION gates, no upstream labels or prose, attach-before-add dedupe with joins
+beyond URL, in-house adapter. The only additions are the explicit decision on the
+two excluded CVEs (U2) and the join requirement (U3). The reply draft no longer
+asserts any of this as our practice (defect 1).
