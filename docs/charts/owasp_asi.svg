@@ -2,14 +2,14 @@
 <rect x="0" y="0" width="100%" height="100%" fill="white"/>
 <text x="12" y="18" font-weight="600">OWASP Top 10 for Agentic Applications (ASI) — incident coverage</text>
 <text x="212" y="47" text-anchor="end" fill="#333">ASI01 · Agent Goal Hijack</text>
-<rect x="220" y="36" width="27.1" height="14" fill="#0a58ca" rx="2"><title>Agent Goal Hijack: 458</title></rect>
-<text x="253.1" y="47" fill="#666">458</text>
+<rect x="220" y="36" width="27.2" height="14" fill="#0a58ca" rx="2"><title>Agent Goal Hijack: 459</title></rect>
+<text x="253.2" y="47" fill="#666">459</text>
 <text x="212" y="69" text-anchor="end" fill="#333">ASI02 · Tool Misuse &amp; Exploitation</text>
 <rect x="220" y="58" width="43.2" height="14" fill="#0a58ca" rx="2"><title>Tool Misuse &amp; Exploitation: 730</title></rect>
 <text x="269.2" y="69" fill="#666">730</text>
 <text x="212" y="91" text-anchor="end" fill="#333">ASI03 · Identity &amp; Privilege Abuse</text>
-<rect x="220" y="80" width="142.8" height="14" fill="#0a58ca" rx="2"><title>Identity &amp; Privilege Abuse: 2,410</title></rect>
-<text x="368.8" y="91" fill="#666">2,410</text>
+<rect x="220" y="80" width="142.8" height="14" fill="#0a58ca" rx="2"><title>Identity &amp; Privilege Abuse: 2,411</title></rect>
+<text x="368.8" y="91" fill="#666">2,411</text>
 <text x="212" y="113" text-anchor="end" fill="#333">ASI04 · Agentic Supply Chain Vulnerabilities</text>
 <rect x="220" y="102" width="480.0" height="14" fill="#0a58ca" rx="2"><title>Agentic Supply Chain Vulnerabilities: 8,103</title></rect>
 <text x="706.0" y="113" fill="#666">8,103</text>

@@ -1,11 +1,11 @@
 {
   "source": "AIID official weekly snapshot",
   "snapshots_index_url": "https://incidentdatabase.ai/research/snapshots/",
-  "snapshot_filename": "backup-20261207100658.tar.bz2",
-  "snapshot_url": "https://pub-72b2b2fc36ec423189843747af98f80e.r2.dev/backup-20261207100658.tar.bz2",
-  "snapshot_sha256": "050dfebdd1a3c809e7492988df65cd5ba388d0e9e4f966c6fe6e0eee9cfb3893",
+  "snapshot_filename": "backup-20261214100748.tar.bz2",
+  "snapshot_url": "https://pub-72b2b2fc36ec423189843747af98f80e.r2.dev/backup-20261214100748.tar.bz2",
+  "snapshot_sha256": "ccef3605dca9b3b350a1d995f8f9fe5143f1d726df76ac8ff664bb718c2e4a76",
   "snapshot_license_txt": "Report contents are subject to their own intellectual property rights. Unless otherwise noted, the database is shared under (CC BY-SA 4.0). See: https://creativecommons.org/licenses/by-sa/4.0/",
-  "fetched_at": "2026-12-14",
+  "fetched_at": "2026-12-20",
   "members_extracted": [
     "mongodump_full_snapshot/classifications_MIT.csv",
     "mongodump_full_snapshot/duplicates.csv",
@@ -13,7 +13,7 @@
     "mongodump_full_snapshot/license.txt"
   ],
   "reports_collection_extracted": false,
-  "entries_written": 1760,
-  "entries_security_relevant": 1306,
+  "entries_written": 1769,
+  "entries_security_relevant": 1315,
   "entries_preserved_for_continuity": 454
 }
