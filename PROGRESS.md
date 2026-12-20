@@ -1216,6 +1216,7 @@ The gate then re-runs only the Verification blocks plus string checks.
       - YAML 1,277,908 bytes = provenance = SOURCE_LICENSES:375. mitre_atlas.json, the baseline JSON, taxonomy_versions.json and stats.json all say 2026.11. TAXONOMIES:132 says v2026.11. REVISIONS row 5 is correct.
       - Counts: 16,033 / landmark 2,123 across README, DATASHEET, index.html and INCIDENTS.md; 16,074 rows. render_docs_stats --check is a no-op; check_stats_drift is clean.
       - pyproject, CITATION.cff, .zenodo.json and tag v2.14.0 all agree; stats has 2.14.0+main.
+  - **Main CI (7a) after #153:** d4a18cd4 shows Validate 50642895538, Windows 50642895540, a11y 50642895512, CodeQL 50642894995, Deploy GitHub Pages 50642895577 and Main red alert all success. **All three merges are green on main.**
 
 ## 🧭 2026-12-01: USER GOAL (part 4): "hard audit the whole repository, apply carlini loop. check opportunity for improvements and build the next phase T2 etc."
 
