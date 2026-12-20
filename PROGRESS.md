@@ -1236,6 +1236,17 @@ The gate then re-runs only the Verification blocks plus string checks.
       - the split_applied finding;
       - questions for the user.
   - **Next:** a red-reviewer gate on each deliverable, then the user's rulings: #148 ingest scope; #88 migration choice (a v3.0-scale data change, so the user decides).
+  - **D198 REPORTED** (`d198-eval`). Foreman tree read (agreement 3): 2 untracked files, eval 578 lines / 49,090 B with sections 0–10; reply draft 63 lines. 0 CR, 0 control bytes, 0 email addresses. "RECORD, dated 2026-12-20, do-not-regenerate" present. **Committed by the foreman as 5ba77f0c** (ls-remote equal; 2 files, +641).
+    - **Recommendation (testimony):** facts+link only; hazards admitted where INCLUSION §1 passes; upstream free text and mappings held out; attach-before-add; build in-house and decline the proposer's adapter PR.
+    - **Testimony findings:**
+      - self-proposal (the issue author made 552/595 commits and is the sole org member);
+      - LICENSE-DATA is CC BY 4.0 with no licensor named, while the API field says Apache-2.0;
+      - id-overlap floor 31/181; a systematic sample gives 13/30 same-event;
+      - upstream OWASP codes are the 2025 edition vs our 2026.
+    - **Disclosed deviations:** a stride-6 systematic sample, NOT the briefed seeded-random one; WebFetch only, so the absence findings are method-suspect; about 14 records partially read; 39 of 40 CVE records read.
+    - **Brief premises corrected (7c):** the dataset licence is CC BY-SA 4.0 since D191; the upstream values are `incident|hazard`.
+    - **Side findings → board:** INC-02434/INC-02435 are a possible duplicate pair (CVE-2025-55284); the NOTICE-DATA and .reuse/dep5 "thirteen" upstream count goes stale on any ingest.
+    - **GATE DISPATCHED** `gate-d198` (detached worktree C:/repos/gi-wt-gate-d198 @5ba77f0c). The brief asks for a raw-curl re-derivation, a seeded-random (198) plus full-181 overlap with a fire-proven matcher, verbatim-run measurement, ID stability across tags, a LICENSE-DATA legal-code diff, and byte checks.
 
 ## 🧭 2026-12-01: USER GOAL (part 4): "hard audit the whole repository, apply carlini loop. check opportunity for improvements and build the next phase T2 etc."
 
