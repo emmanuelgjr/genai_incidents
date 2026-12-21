@@ -1321,6 +1321,27 @@ The gate then re-runs only the Verification blocks plus string checks.
     - **Side finding → board (WS4, not dispatched):** INC-02805 lacks `cve_ids` for the CVE in its own title.
     - Bytes: 0 CR / 0 control. **Changed-lines check sent to `gate-d198`**, with the 21+1 question.
   - **D199:** `gate-d199` has gone idle without its verdict for about 17 h (last message: "waiting on the background test run"). **Re-prompted once (agreement 3);** a second silence means REPLACE it with a fresh gate.
+  - **⛔ D199 BOUNCE #1 (gate-d199 on 052727a8, delivered after the re-prompt).** **The crux HOLDS:** by the gate's own method (`_same_prior` patched to subtract the 18), S1 gives 16,074→16,649 (+575) with 0 of 16,056 unrelated ids absent or changed over full canonical JSON; S3 gives +1,681 with 0/15,471; S4 gives exactly 3 (matching the doc). The comparator fires on in-memory mutations. Defects (verdict text, condensed):
+    1. **Option (c) omits old-ID continuity.** In S1, **9 of the 18 retained ids end up holding a DIFFERENT incident** (the old id goes to whichever constituent comes first): INC-01291 now holds CVE-2023-36258 while the manifest primary CVE-2023-29374 gets a new id; INC-01015 now holds CVE-2025-59528; also 01166, 01348, 01602, 01604, 02984, 08766, 09028. In S3, 19 of 603 retained ids change title. The WS4-T21 precedent needed per-id keep/retire rulings (D28, 92ad1d5b). It is missing from the blockers and from Q3, and "deprecation records for retired ids" misdescribes it (S1 re-points; it retires nothing).
+    2. **INC-14614 is labelled BULLETIN while its json says same_product N**, so it is SPLIT under the doc's own rule. 3-4 becomes 23/6/1. The §2 table, the 183 extrapolation, the BULLETIN list and Q1's 41/54 all move.
+    3. **INC-10279 "11 advisories" is really 10:** GHSA-3gf5 is CVE-2025-71340's own advisory. The "44 GHSA-only" figure includes aliases; 41 is non-alias.
+    4. **"Second rebuild is a fixed point" holds only with the curation bypass:** the unpatched build exits rc=1 at the CVE-2023-29374 references_remove refusal.
+    - **Advisories:**
+      - A1: BULLETIN is not reproducible as written (incomplete-fix chains INC-01489/08363, INC-09882, INC-12145 errata); proposed carve-outs;
+      - A2: evidence nits (INC-05268 same op; INC-01489 shared GHSA; 9 transitive-chain rows);
+      - A3: 187 rows OUTSIDE the 603 carry ≥2 non-alias advisories (INC-10291: 0 CVE / 7 GHSA), proposed as a follow-up;
+      - A4: July narrowing (13,011 = pre-exclusion tree; INC-00004 had 708 CVEs; July pass 1 +563 vs +575 today, assuming 13,574 was pass 1; the divergence was in pass 2); still unexplained;
+      - A5: the precedent was delivered by WS4-T21 (8f74b035, 2026-09-19);
+      - A6: 4/5 out-of-sample rows not GenAI; INC-12145 holds a probable same-flaw pair.
+    - **Evidence:**
+      - independent re-hand-call 12/12 agree (Random(88), 4 per stratum), plus 5 out-of-sample REVIEW rows all distinct flaws;
+      - Wilson / Clopper-Pearson recomputed and matching (183.1, 138.4–212.9; 312.6, 252.9–333.1);
+      - the sampler reproduces;
+      - the split_applied, INC-00004 exclude and 594-CVE sums are confirmed;
+      - scope is the 3 files, no data change, no network imports;
+      - **CI on #157 green** (Validate 50679774194, Windows 50679774292, a11y 50679774317, CodeQL 50679771341);
+      - the local suite is incomplete (pyarrow/numpy env).
+    - **Redispatched to `d199-audit`** (same instance, first bounce). Figures must come from its own rerun and be string-checked; corrections as dated notes.
 
 ## 🧭 2026-12-01: USER GOAL (part 4): "hard audit the whole repository, apply carlini loop. check opportunity for improvements and build the next phase T2 etc."
 
