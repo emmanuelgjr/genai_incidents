@@ -1355,6 +1355,26 @@ The gate then re-runs only the Verification blocks plus string checks.
       - my own Wilson: (23,30) = 0.5907–0.8821; REVIEW 188.87 (144.46–217.07) matches;
       - committed blobs: 0 CR / 0 control bytes.
     - **SCOPED RE-GATE sent to `gate-d199`** (asked to resolve 5-vs-9 and grep for stale 183 / 41-of-54).
+  - **⛔⛔ D199 BOUNCE #2 (gate-d199 scoped re-gate on 73f2ecdc) → ESCALATED TO THE USER (protocol step 6).** Two prose defects; **D1–D4 verified correct [R].** CI on 73f2ecdc was PENDING at verdict time (validate 50834662412, windows 50834662439), which also blocks a PASS under 7e.
+    1. **The banner (md:5) claims every affected passage carries a dated note; 4 do not.**
+       - md:117 option (a) "183 of 244 (138-213)" should be 189 (145-217);
+       - md:136 "14 BULLETIN rows" should be 13;
+       - md:151 Q7 "44 rows" should be 41;
+       - md:119 "(c) fixed point on the second pass" has no bypass note;
+       - and the notes at md:153/155/157 don't name their question (Q7/Q3/Q1), so Q1's 41/54 has no note naming it.
+    2. **md §11.5 misattributes:** the gate cited INC-09882 as the own-advisory case (Fickling GHSA-r7v6 = CVE-2025-67748's advisory, plus PR #108), not as distributor errata. Only INC-12145 is RHSA. Suggested wording: "(the gate cites INC-09882, which shares one constituent's own GHSA-r7v6 and PR #108, and INC-12145, which shares Red Hat RHSA errata)".
+       - **Foreman string check [R]:** INC-09882 (3 CVEs) references GHSA-r7v6-mfhq-g3m2 and fickling/pull/108. In ingest/cve_nvd_expanded.json the CVE-2025-67748 record ("pty.spawn()") cites GHSA-r7v6 as its only CVE, while the other two records also cite 67747/67748. INC-12145 references RHSA-2013-1844 and RHSA-2014-0029 and no GHSA-r7v6. **The wording holds.**
+    - **RESOLVED, 5 vs 9 transitive rows: the gate's 9 was its own mis-sum.** The specialist's 5 (INC-00835, 01883, 07542, 08697, 01277) is correct. §11.6 should carry the note "gate retracted 9; 5 is correct (gate-d199 re-gate, 2026-12-21)".
+    - **Advisories:**
+      - A1: "21 lose their own CVE" holds under exact title match; INC-11119 and INC-12076 differ only by a trailing space; a one-clause caveat is suggested.
+      - A2: the gate's alternative route's 9 extra flags are false positives; no change.
+    - **Verified [R]:**
+      - scope is 1 commit, additions only; original json keys deep-equal;
+      - S1 9 re-pointed ids equal the json; CVE-2023-29374 is only in INC-17626;
+      - S3 19 within the 21; primary_cve 3 of 4;
+      - Wilson / CP recomputed; 41 / 187 / INC-10279 = 10;
+      - 885-of-1,018 GHSA with no alias reproduces;
+      - D4 rc=1 reproduces; §11.5/11.7/11.8 otherwise accurate.
 
 ## 🧭 2026-12-01: USER GOAL (part 4): "hard audit the whole repository, apply carlini loop. check opportunity for improvements and build the next phase T2 etc."
 
