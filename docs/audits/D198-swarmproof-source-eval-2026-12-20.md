@@ -494,7 +494,7 @@ verified and a stripped snapshot committed.
 |---|---|---|
 | A. Ingest in full | Take free text and mappings | **No.** Prose provenance unmeasured, labels wrong-edition and derived, one maintainer. |
 | **B. Facts + link (recommended)** | Structured facts, title, ids, source links; attach to existing rows first; new rows for the rest; hazards admitted per INCLUSION gates; no upstream labels | Matches D159/D160 precedent. Smallest rights claim. |
-| C. Hazards excluded | Realized incidents only | Possible, but INCLUSION s.1 already admits disclosed vulnerabilities and documented techniques; excluding hazards drops mainly CVE rows we largely hold anyway (22 of 39), so the saving is small and it discards the genuinely novel PoC class (cross-agent, ghostjacking, plugin4shell, agentforger in the sample). |
+| C. Hazards excluded | Realized incidents only | Possible, but INCLUSION s.1 already admits disclosed vulnerabilities and documented techniques; excluding hazards drops mainly CVE rows we largely hold anyway (22 of 39) *(Correction 2026-12-20, gate-d198 bounce #2: 22 of 40; see U1. Foreman re-derivation 2026-12-21: 21 of the 40 match a structured corpus `cve_ids`/`source_ids` CVE; the 22nd, CVE-2025-3248 (jadepuffer), is named only in the title of INC-02805, the Langflow CVE-2025-3248 row, which carries no `cve_ids`)*, so the saving is small and it discards the genuinely novel PoC class (cross-agent, ghostjacking, plugin4shell, agentforger in the sample). |
 | D. Decline | Do not ingest | Defensible if the user weighs the single-maintainer/age risk above a ~50% novel yield. A one-line decline reply is in the draft's alternative. |
 
 Operator-side conditions if B: pin a release tag; re-measure that exact asset;
@@ -586,7 +586,7 @@ All measurements below are the gate's, from a full upstream clone (HEAD b5f98dad
 `export/incidents.json` 1,527,410 B, sha256 ef99a78d...), attested [A] by gate-d198
 (gate, 2026-12-20). I have no shell and re-measured none of them.
 
-**U1. Data-shape corrections** are inline at each passage (sections 0, 3, 4, 7, 9).
+**U1. Data-shape corrections** are inline at each passage (sections 0, 3, 4, 7, 8, 9; section 8 added after gate-d198 bounce #2).
 Summary: CVEs are a top-level `cve` list (51 records have the key, 40 non-empty, 48
 distinct ids), `cwe` on 46; `external_ids` only on 10 records (`aiid` 8,
 `oecd_aim` 2); no `ghsa` key; extra fields `timeline` (97), `related_incidents`
@@ -609,7 +609,7 @@ URL with us; 17 of those land on HIAI rows. URL+CVE matching found only 10 of th
 16 overlapping records in the seeded sample, because AIID rows cite only
 `incidentdatabase.ai/cite` URLs: **the ingest must NOT dedupe on URL alone**; it
 needs AIID/OECD id joins and reviewed title matches too. My 31-of-181 "floor"
-stands as a floor; the gate's 72 is the better whole-feed figure.
+stands as a floor; the gate's 72 is the better whole-feed figure. *(Correction 2026-12-20, gate-d198 bounce #2 advisory: this overreads the 72. It is an unadjudicated pointer-overlap count, records sharing a hard id or a normalised source URL with us, including report-level URL shares, and it misses records held only as AIID rows; it is not an overlap rate.)*
 
 **U4. Verbatim runs (replaces PENDING R7).** Measured on 23 records: longest shared
 run 17 words (gym `detection`, Meta `trigger`, both quoted statements); 4 records at
@@ -643,3 +643,12 @@ INCLUSION gates, no upstream labels or prose, attach-before-add dedupe with join
 beyond URL, in-house adapter. The only additions are the explicit decision on the
 two excluded CVEs (U2) and the join requirement (U3). The reply draft no longer
 asserts any of this as our practice (defect 1).
+
+**U10. R3/R4 (gate, 2026-12-20; added after gate-d198 bounce #2).** No `license`,
+`rights`, `attribution`, `quote` or `excerpt` key anywhere in the raw feed, and no
+quote field in any of its 589 sources.
+
+**U11. Ruling (2026-12-21, user, D200; recorded on the board).** Option B: facts +
+links only, built in-house by our pipeline-engineer; the reply goes on #148 after
+the ruling, posted by the user. This record stays an evaluation; the ingest task
+re-measures the pinned asset.

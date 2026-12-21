@@ -22,8 +22,9 @@ What we noted:
   ADR-0009) and the code as Apache-2.0.
 - A meaningful share of the records overlap with entries we already hold, for
   example the ones you cross-reference to the AI Incident Database. If we did
-  proceed, our evaluation suggests the value would mostly be primary-source links
-  and some new events rather than bulk new rows, and that we would keep to
+  proceed, our evaluation suggests the value would be primary-source links for
+  the records we already hold, and possibly new entries for roughly half of the
+  records, which we did not find in our corpus, and that we would keep to
   structured facts and links.
 - Your `mappings` use the 2025 edition of the OWASP LLM Top 10. Ours use the 2026
   edition, so we would not copy those codes across.
@@ -47,8 +48,8 @@ Thank you again for the offer; we will update this issue when there is a decisio
 
 Thanks, @MarouaBoud, for the proposal and for the offer of an adapter. We have
 looked at `swarmproof/agent-postmortems` and, after review, have decided not to add
-it as an upstream source for now, mainly because of overlap with records we already
-hold. This is not a judgement on the quality of your project. We are happy to
+it as an upstream source for now. [Reason: for this repository's maintainer to state;
+the evaluation does not supply one for this body.] This is not a judgement on the quality of your project. We are happy to
 reopen the question if circumstances change.
 
 ---
