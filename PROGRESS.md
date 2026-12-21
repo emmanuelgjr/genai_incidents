@@ -1342,6 +1342,19 @@ The gate then re-runs only the Verification blocks plus string checks.
       - **CI on #157 green** (Validate 50679774194, Windows 50679774292, a11y 50679774317, CodeQL 50679771341);
       - the local suite is incomplete (pyarrow/numpy env).
     - **Redispatched to `d199-audit`** (same instance, first bounce). Figures must come from its own rerun and be string-checked; corrections as dated notes.
+  - **D199 bounce-1 fix REPORTED** (`d199-audit`, head **73f2ecdc**, ls-remote equal; additions only, +765/-0; 9 dated correction markers, md §11 Update, json corrections/annotations).
+    - D1: S1 re-points 9 of the 18 retained ids and retires 0 (INC-01291's primary CVE goes to new id INC-17626). S3: 19 retained ids change title and 21 lose their own CVE. Added to the (c) blockers and Q3.
+    - D2: 3-4 is 23/6/1; REVIEW is 42/54 SPLIT, about 188.9 (144.5–217.0).
+    - D3: 41 non-alias GHSA rows; INC-10279 bridges 10.
+    - D4: the fixed point holds only with the bypass.
+    - A1: carve-outs proposed under Q1 (0 verdicts change if adopted).
+    - A2: 5 transitive rows vs the gate's 9, unreconciled.
+    - A3: 187 outside the 603.
+    - **Foreman checks [R]:**
+      - the original json labels 22/7/1 minus INC-14614 give 23/6/1;
+      - my own Wilson: (23,30) = 0.5907–0.8821; REVIEW 188.87 (144.46–217.07) matches;
+      - committed blobs: 0 CR / 0 control bytes.
+    - **SCOPED RE-GATE sent to `gate-d199`** (asked to resolve 5-vs-9 and grep for stale 183 / 41-of-54).
 
 ## 🧭 2026-12-01: USER GOAL (part 4): "hard audit the whole repository, apply carlini loop. check opportunity for improvements and build the next phase T2 etc."
 
