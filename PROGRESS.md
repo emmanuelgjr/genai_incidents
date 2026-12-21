@@ -1305,6 +1305,22 @@ The gate then re-runs only the Verification blocks plus string checks.
       - the Update omits the R3/R4 results (no licence/rights/attribution/quote/excerpt key anywhere in the raw feed; no quote field in any of 589 sources);
       - gate footprint: a `git fetch` of the branch updated a remote-tracking ref only; HEAD unchanged.
     - **Evidence:** 5ba77f0c..f70a07aa is 2 files, +124/-48 (+717 vs 7958fb38), nothing under data/ingest/scripts. Bytes: eval 55,204 B, reply 3,686 B, 0 control, 0 CR; "Xerberus" absent. A grep for "22 of 39" leaves :497 as the only unmarked one.
+  - **⚖ USER RULINGS D200 (2026-12-21), answering the AskUserQuestion after bounce #2:**
+    - **(1) D198 bounce #2 → "Apply verbatim + check (Recommended)".** The D157/D197 route.
+    - **(2) #148 ingest → "Facts + links, in-house (Recommended)".**
+      - Scope: structured facts and source links only, no upstream free text or labels.
+      - Hazards are admitted where INCLUSION.md §1 passes.
+      - Pin by sha256, and join before adding new rows.
+      - Built by our pipeline-engineer and gated, with the SOURCE_LICENSES row in the same PR (inv 10). The proposer's adapter PR is declined.
+      - The two #88-excluded CVEs (CVE-2025-53773, CVE-2026-42271) need an explicit decision in the ingest spec.
+    - **(3) #148 reply → "After the ruling (Recommended)".** The foreman adapts the gated draft to the ruling and string-checks it. The user posts it.
+  - **D200(1) APPLIED by the foreman as abf7dcab** (one commit on f70a07aa, pushed, ls-remote equal; 2 files, +17/-7).
+    - Changes: the reply overlap clause in the gate's wording; the §8 marker; U1 lists §8; U3's 72 is qualified; U10 R3/R4; U11 the ruling; the Body 2 reason is a placeholder.
+    - **Foreman different-route check [R], one deviation:** my structured CVE index (corpus cve_ids + source_ids vs the feed's top-level `cve`, from the gate's clone; control CVE-1999-99999 absent, CVE-2025-55284 present) gives **21 of 40**. The 22nd (jadepuffer, CVE-2025-3248) matches only the title of **INC-02805** (the Langflow CVE-2025-3248 row, which has **no cve_ids**). The marker records 22 = 21+1.
+    - Also re-derived: 589 sources ✓. "Roughly half not found" matches eval :50 (15/30) and gate :605 (14/30).
+    - **Side finding → board (WS4, not dispatched):** INC-02805 lacks `cve_ids` for the CVE in its own title.
+    - Bytes: 0 CR / 0 control. **Changed-lines check sent to `gate-d198`**, with the 21+1 question.
+  - **D199:** `gate-d199` has gone idle without its verdict for about 17 h (last message: "waiting on the background test run"). **Re-prompted once (agreement 3);** a second silence means REPLACE it with a fresh gate.
 
 ## 🧭 2026-12-01: USER GOAL (part 4): "hard audit the whole repository, apply carlini loop. check opportunity for improvements and build the next phase T2 etc."
 
