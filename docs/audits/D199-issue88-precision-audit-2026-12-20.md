@@ -2,6 +2,8 @@
 
 **Status: RECORD, dated 2026-12-20. DO NOT REGENERATE.** A later pass that overtakes a figure adds a dated update naming which half changed (working agreement 4); it does not edit this text. Machine-readable twin: `docs/audits/D199-issue88-precision-audit-2026-12-20.json` (per-row evidence for all 78 sampled rows). Sampler: `docs/audits/D199-issue88-sampler.py` (read-only, `python -I`).
 
+> **Corrections 2026-12-21 (gate-d199 bounce #1).** Original text below is preserved as written. Each affected passage carries a dated correction note; section 11 (Update 2026-12-21) holds the new measurements, each re-run by the author. Superseded: the INC-14614 label (REVIEW SPLIT 41/54 becomes 42/54, extrapolation 183 becomes 189); "INC-10279 bridges 11 advisories" (10); "44 rows carry GHSA-only ids" (41 after alias removal); the "second normal rebuild is a fixed point" wording (true only with the curation refusal bypassed); option (c)'s blocker list (omitted old-ID continuity); the WS4-T19 delivery date.
+
 **Scope: AUDIT ONLY.** No `data/*.json` was edited, no committed output was rebuilt, the manifest's decisions are untouched. The un-grandfathering builds ran in a throwaway clone outside the repo. Measured at `7958fb38` (= main). Owner: pipeline-engineer (WS4). This document decides nothing; the questions are at the end.
 
 ## 0. Headline
@@ -16,6 +18,8 @@
 | `split_applied: true` | Set in the same commit that says "NOT EXECUTED", read by nothing, and false as a statement: no split from this manifest has been applied |
 
 The two interpretive terms matter and are the user's call (Q1): whether a same-product BULLETIN counts as "one advisory, many CVEs".
+
+> **Correction 2026-12-21, gate-d199 bounce #1:** Row 'REVIEW band': read 42 SPLIT / 11 BULLETIN / 1 AMBIGUOUS (INC-14614 is SPLIT under this record's own definition; section 11.2). Row 'Un-grandfathering': the fixed-point claim holds only with the curation refusal bypassed (11.4), and the measured un-grandfathering moves old ids onto different incidents (9 of 18 in S1, 19 of 603 in S3; 11.1), which the original option (c) text omitted.
 
 ## 1. Method, and what it cannot show
 
@@ -38,11 +42,15 @@ The two interpretive terms matter and are the user's call (Q1): whether a same-p
 
 Extrapolation method: stratum rate times stratum N, summed; the range sums the per-stratum Wilson bounds, so it is wider than a pooled interval. If BULLETIN is counted as wrong too, the rate is 54 of 54 (Wilson lower bound 88.7% for 3-4 and 86.2% for 5-9), i.e. an estimated 215-244 of the 244 rows carry more than one flaw.
 
+> **Correction 2026-12-21, gate-d199 bounce #1:** INC-14614 was labelled BULLETIN although this record's own `same_product` field for it is N (Mulesoft Anypoint Code Builder plus Agentforce Vibes); under the BULLETIN definition (same product) it is SPLIT. Corrected: 3-4 stratum 23 SPLIT / 6 BULLETIN / 1 AMBIGUOUS (SPLIT 76.7%, Wilson 59.1-88.2, Clopper-Pearson 57.7-90.1, est. 132 rows, Wilson range 102-152); 5-9 unchanged; REVIEW total 42 of 54 SPLIT, est. **189** (range 145-217). The lenient reading (54 of 54, est. 215-244) is unchanged. The BULLETIN row list loses INC-14614. A mechanical check of every sampled row against `same_product` found 1 mismatch (INC-14614) and 0 after correction (11.2).
+
 What the 12 BULLETIN rows look like: vendor bulletins (Adobe APSB23-50, APSB20-02; Plone hotfix 20121106; Jenkins core 2014-02; Crafter advisory page; Salesforce article) and research write-ups (SGLang "three RCEs", RANsacked, HiddenLayer ClearML, amossys TeamPass, oss-security Plone). INC-02737 (PyTorch, one reporter gist) is the weakest call and is flagged unverified. Rows: INC-09724, INC-12020, INC-12160, INC-12174, INC-12259, INC-12302, INC-14614 (3-4); INC-02150, INC-02737, INC-11217, INC-11393, INC-12058 (5-9).
 
 The clearest SPLITs are the multi-plugin Jenkins bulletins: one Jenkins advisory lists many plugins, and the row is about one plugin (INC-12029, INC-12086, INC-12091, INC-12115, INC-12326, INC-12473, INC-12507). Others: INC-05096 (SAP BusinessObjects, SAP 3D Visual Enterprise and the SAP Cloud SDK for AI, 2019-2023) and INC-02134 (five different MCP servers).
 
 **n_cve undercounts the bridge.** 44 of the 603 rows also carry GHSA-only ids in `source_ids` that `audit_cve_bridge.py` does not count (INC-01015 carries 24, INC-10279 carries 9 on top of 2 CVEs). INC-10279 is a "2-CVE LIKELY_KEEP" row that actually bridges 11 advisories.
+
+> **Correction 2026-12-21, gate-d199 bounce #1:** After resolving GHSA ids that are the advisory of one of the row's own CVEs, 41 of the 603 rows (not 44) carry a GHSA that is not an alias of their own CVEs, and INC-10279 bridges **10** advisories (2 CVEs plus 8 foreign GHSA), not 11: GHSA-3GF5-CXQ9-W223 is CVE-2025-71340's own advisory (11.3).
 
 **Residual bridging after the 2026-09 split.** INC-14612, INC-14910 and INC-14616 are successors of the WS4-T21 split of INC-01897 and are still multi-CVE rows. INC-14612 (5 CVEs: 3 SQL injections, 2 missing-authorization flaws) is in the sample and is a SPLIT.
 
@@ -53,6 +61,8 @@ n=24: 22 SPLIT (92%, Wilson 74-98%, Clopper-Pearson 73-99%), 2 BULLETIN (INC-121
 Population-wide check for the one signal that could mark a true duplicate (all per-CVE descriptions identical): 10 of the 603 rows qualify. By hand: 1 is the same flaw (INC-11713 FeehiCMS: identical text and the same upstream issue `liufee/cms/issues/45`), 4 are unverifiable templated text (INC-01186, INC-08210, INC-02894 Microsoft Copilot; INC-02763 WP Messiah), 5 are distinct (INC-11326, INC-11331, INC-11537, INC-11974, INC-11983; INC-11983 CoreNLP has identical text but separate bounties and commits, a false positive of the rule). So same-flaw duplicates are at most a few rows (about 1 to 5 of 603 by this signal); a duplicate with differently worded text would not be caught (unverified).
 
 Against the audit script's own labels: LIKELY_SPLIT agrees 18 of 18. LIKELY_KEEP disagrees on its premise in 24 of 24 sampled rows (22 SPLIT plus 2 BULLETIN, none the same flaw). REVIEW carries no verdict to compare.
+
+> **Correction 2026-12-21, gate-d199 bounce #1:** INC-01489's bridge class was recorded as "none" but GHSA-hqr4-h3xv-9m3r is shared by both records (it is one constituent's own advisory). The SPLIT verdict stands. INC-05268's evidence said "different TensorFlow ops": both CVEs are in `SparseCountSparseOutput` (integer overflow with allocation crash vs heap overflow); two distinct flaws in one op, SPLIT stands. 5 rows carry a bridge class although no URL is shared by every record (transitive chains): INC-00835, INC-01883, INC-07542, INC-08697, INC-01277 (11.6).
 
 ## 4. LIKELY_SPLIT 18: re-confirmation on today's data
 
@@ -100,11 +110,15 @@ Control first: in a clone of this branch, `parse_existing.py` then `merge_and_de
 - The real build **refuses** these runs, which I bypassed in the clone only: (i) the WS4-T19 split-guard (18 splits in S1, 596 in S3; it needs an authorized list and a decision marker); (ii) the curation `references_remove` refusal, hit by CVE-2023-29374 and CVE-2024-12704 (S1) plus CVE-2025-5255 and CVE-2024-24426 (S3), because the override names a URL that stays on the primary row and is missing from the freed constituent. (S3: the guard counted 596 splits and my CVE-key count says 597 of the 603 move; the difference of 1 is unreconciled.)
 - Not measured: the AI-relevance re-gate the manifest asks for. The +575 and +1,681 new rows include constituents that are not GenAI (about 40% of sampled rows have a non-GenAI primary product by my flags, a floor), so the net useful row count will be lower than the figures above. I did not run the predicate.
 
+> **Correction 2026-12-21, gate-d199 bounce #1:** The statement in this section's table that a second normal rebuild is a "fixed point" was measured with the curation refusal still bypassed. With the unpatched `merge_and_dedupe.py` on the S1 output the build exits rc=1 at the `CVE-2023-29374` references_remove refusal and writes nothing (11.4).
+
 ### The options
 
 - **(a) Leave everything grandfathered; document a known precision limit.** Zero data change. The limit to state: the 18 LIKELY_SPLIT rows hold 594 distinct CVEs; by the sample, an estimated 183 of 244 REVIEW rows (range 138-213) and 313 of 341 two-CVE rows (range 253-333) are SPLIT in the strict reading (BULLETIN rows count as KEEP). Estimates, not counts.
 - **(b) Trim to primary** for some buckets: keep the primary row, shed the other CVE records, mint no rows. For the manifest's four `review: true` rows still in the tree (INC-04260, INC-06701, INC-02864, INC-09553) that sheds 194 CVE records; the two TensorFlow rows alone shed 160; trimming all 18 sheds 576. Caveat, unverified: shedding needs a suppress or tombstone path for CVE records, and invariant 3 forbids deletion. The existing `exclude_suppress_source_ids` mechanism drops source records before dedupe and writes an `into: null` deprecation, which is a deletion in all but name.
 - **(c) Un-grandfather and mint IDs** (rebuild, mint, deprecate). Measured above: +575 rows for the 18, +1,681 for all 603, 0 unrelated rows move, fixed point on the second pass. Blocked until: the user authorizes the split list (WS4-T19 mechanism, which already delivered an authorized 47-split byte-stably on 2026-09-18, 13,060 to 13,361 rows); the 2 to 4 curation overrides are re-keyed; deprecation records are written for retired ids (the dedupe run writes none); and the AI-relevance re-gate is run. This is a different premise from the manifest's `_split_status` ("not byte-stable ... needs the v3.0 one-way re-baseline"): at least for the CVE-bridge rows, the measured behaviour contradicts the "not byte-stable" half. The tag/release-notes consequence of a +575 or +1,681 row jump is not assessed here.
+
+> **Correction 2026-12-21, gate-d199 bounce #1:** This passage omitted **old-ID continuity**, a measured blocker. S1 retires no id but RE-POINTS ids: 9 of the 18 retained ids end up holding a different incident (INC-01291 now holds CVE-2023-36258 while the manifest primary CVE-2023-29374 gets new id INC-17626; INC-01015 now holds CVE-2025-59528), because the build gives the old id to whichever constituent comes first. In S3, 19 of the 603 retained ids change title. The WS4-T21 precedent needed per-id keep/retire rulings (D28). The "deprecation records for retired ids" blocker misdescribes this: the need is a per-id keep, retire or re-point ruling under invariant 9 (11.1). The WS4-T19/T21 precedent was delivered by the WS4-T21 merge `8f74b035` on 2026-09-19 (authorization D28 dated 2026-09-18), not "2026-09-18".
 
 ## 6. The `split_applied` finding
 
@@ -136,6 +150,12 @@ WS4-T5 asks for 100 hand-verified merge decisions plus 100 near-miss non-merges,
 6. **Corrections to the issue and the manifest text.** Issue #88's comment counts (28, 118, 400+) mix CVE and GHSA ids and predate the exclusions; the manifest's "not byte-stable ... v3.0 re-baseline" no longer matches the measurement for CVE-bridge rows. Update the issue, or leave it as history?
 7. **Scope of this audit's follow-up.** The 3 round-up rows in S4 and the 44 rows with GHSA-only bridged advisories are outside #88's CVE count. Open them as separate items?
 
+> **Correction 2026-12-21, gate-d199 bounce #1:** Own count: 187 rows outside the 603 (n_cve of 0 or 1) carry 2 or more advisories after GHSA alias removal (e.g. INC-10291: 0 CVEs, 7 GHSA). Proposed as a separate follow-up item (11.3).
+
+> **Correction 2026-12-21, gate-d199 bounce #1:** Add a per-id ruling for every retained id the un-grandfathering re-points (9 of 18 in S1, 19 of 603 in S3): keep the old id on the manifest primary, retire it with a `split` deprecation, or accept the re-point; ids are append-only (invariant 9).
+
+> **Correction 2026-12-21, gate-d199 bounce #1:** Counts become 42 of 54 (REVIEW) strict and 22 of 24 (2-CVE); lenient unchanged. See 11.5 for a tightened, consistently applied definition and the carve-outs proposed for this ruling.
+
 ## 10. Verification recipe (for the reviewer)
 
 - Population: `python -I -X utf8 scripts/audit_cve_bridge.py` (expect 603 suspects, 341/172/72/9/8/1, 18/244/341).
@@ -143,3 +163,47 @@ WS4-T5 asks for 100 hand-verified merge decisions plus 100 near-miss non-merges,
 - split_applied: `grep -rn split_applied scripts tests .github Makefile docs MASTER_IMPROVEMENT_PLAN.md` (only the manifest and this record); `git log --oneline -- data/issue88_remediation.json` (one commit, `99cbcd0d`).
 - Cascade: clone the branch outside the repo, run `python -I -X utf8 scripts/parse_existing.py` and `scripts/merge_and_dedupe.py`, `cmp` against `data/incidents.json` (must be identical); then in the clone only, pass an empty or filtered prior map to `dedupe_entries` (merge_and_dedupe.py, the `dedupe_entries(all_entries, prev_id_by_key)` call) and downgrade the split-guard and the curation refusal to log lines. Expect 16,649 rows for the 18 and 17,755 for the 603, with a per-id comparison showing 0 unrelated changes (and 3 for no prior map).
 - Re-hand-call: pick 10 sampled ids from the JSON and check `evidence` against `data/incidents.json` and the ingest records.
+- Update 2026-12-21 items: continuity (11.1): compare title and the CVE whose per-CVE record title equals the row title, per retained id, between `data/incidents.json` and the S1/S3 outputs; alias resolution (11.3): map each GHSA to the CVEs whose ingest records reference it, then count GHSA source ids not mapped to the row's own CVEs (expect 41 rows, INC-10279 = 10, 187 outside the 603); pristine second pass (11.4): unpatched `merge_and_dedupe.py` on the S1 output exits 1.
+
+## 11. Update 2026-12-21 (gate-d199 bounce #1)
+
+Every figure here was re-run by the author on `052727a8` with the commands shown; the gate's values were used only as a prompt and are reported as matching or not. Clone and scratch outputs are outside the repo.
+
+### 11.1 Old-ID continuity under un-grandfathering (new measurement; omitted from section 5)
+
+Method: for each retained id in S1 (the 18) and S3 (the 603), compare the row after the rebuild with the row before: title, and whether the CVE whose own per-CVE record title equals the pre-build row title (the CVE the row "is about") is still in the row.
+
+| scenario | retained ids | title changed | "about" CVE left the row |
+|---|---|---|---|
+| S1 (18) | 18 | **9** | 9 |
+| S3 (603) | 603 | **19** | 21 |
+
+S1 ids that now hold a different incident: INC-01291 (now CVE-2023-36258, title "LangChain and LlamaIndex RCE ..."; the manifest primary CVE-2023-29374 moves to new id INC-17626), INC-01348, INC-01166, INC-02984, INC-08766, INC-01602, INC-01604, INC-09028, INC-01015 (now CVE-2025-59528). Unchanged: INC-01668, INC-02864, INC-13533, INC-08888, INC-08911, INC-14052, INC-09553, INC-04260, INC-06701. Of the 4 manifest `primary_cve` values, 3 keep their id (INC-04260, INC-08888, INC-09553) and 1 does not (INC-01291). S1 and S3 retire no id (all 18 and all 603 ids still exist), so no `split` deprecation is produced; the issue is that published ids change meaning. Consequence for (c): it needs a per-id ruling (keep id on the primary, retire with a `split` deprecation, or accept the re-point), the same shape as WS4-T21's keep_id/retire rulings. S3 changed ids: INC-01291, INC-01295, INC-01348, INC-01723, INC-01166, INC-04300, INC-02984, INC-09732, INC-08766, INC-09015, INC-01602, INC-01604, INC-09028, INC-09202, INC-02815, INC-01015, INC-10284, INC-11119, INC-12076, INC-12338, INC-12347 (21 whose "about" CVE left; 19 of them also changed title). The gate reported 9 and 19: matches.
+
+### 11.2 INC-14614 and the mechanical label check
+
+Rule applied to all 78 rows: BULLETIN if and only if `same_product` is Y, the bridge class is a vendor bulletin or research write-up, and one such URL is shared by every per-CVE record. Mismatches before correction: 1 (INC-14614, labelled BULLETIN with `same_product` N). After: 0. Recount with the corrected label: 3-4 stratum 23 SPLIT / 6 BULLETIN / 1 AMBIGUOUS; 5-9 19 / 5 / 0; 2-CVE 22 / 2 / 0. REVIEW SPLIT 42 of 54, est. 188.9 (Wilson-sum range 144.5-217.0). The audit-script label comparison is unchanged: LIKELY_KEEP 0 of 24 agree on its premise. The pre-classifier cross-tab changes by one cell (`SPLIT_cross_product|BULLETIN` 5 to 4, `SPLIT_cross_product|SPLIT` 18 to 19); it labels 13 BULLETIN rows `SPLIT_*`, not 14.
+
+### 11.3 GHSA alias resolution
+
+A GHSA in a row's `source_ids` is an alias if an ingest record of one of the row's CVEs references it; otherwise it is a separate advisory. Of the 603 rows, 44 carry any GHSA and **41** carry at least one that is not an alias. INC-10279: 2 CVEs, 9 GHSA of which 1 is an alias (GHSA-3GF5-CXQ9-W223), so 10 advisories. Outside the 603: **187** rows with 0 or 1 CVE carry 2 or more advisories after alias removal (largest: INC-10291 with 0 CVEs and 7 GHSA, INC-13765 and INC-11057 with 5). Caveat: 885 GHSA source ids across the corpus have no CVE alias found in the ingest and are counted as distinct advisories; two GHSA ids that alias each other, or a CVE absent from the ingest, would overstate this (unverified). The gate's 41 and 187 match.
+
+### 11.4 Second pass without the bypass
+
+In a clone with pristine scripts and the S1 output as `data/incidents.json`, `python -I -X utf8 scripts/merge_and_dedupe.py` exits **rc=1** at the `CVE-2023-29374` references_remove refusal, writes nothing, and leaves `data/incidents.json` byte-equal to the S1 output. The fixed point (16,649 rows, 0 changed) held only with the curation refusal downgraded to a log line; the S3 fixed point (17,755) likewise.
+
+### 11.5 BULLETIN definition: tightened, with proposed carve-outs
+
+Definition applied consistently (11.2 rule). Two cases fit the literal wording "one advisory, many CVEs" but were called SPLIT: incomplete-fix chains whose records share one constituent's own advisory (INC-01489 shares GHSA-hqr4-h3xv-9m3r; INC-08363 shares Admidio GHSA-rmpj-3x5m-9m5f) and rows bridged by distributor errata (the gate cites INC-09882 and INC-12145, Red Hat RHSA, both outside my sample). Proposed carve-outs for the Q1 ruling: (a) a constituent CVE's own advisory page is not a bulletin; (b) distributor errata and security-tracker pages are aggregate pages. Effect on the 78-row sample: carve-outs (a) and (b) change 0 verdicts (INC-01489 and INC-08363 are already SPLIT; the only other rows sharing a distributor-type page, INC-12326 and INC-12101, are multi-plugin SPLITs; INC-10880 shares webpack's GHSA across two products). Without the carve-outs, INC-01489 and INC-08363 would become BULLETIN, making the 2-CVE stratum 20 SPLIT / 4 BULLETIN (83%). The user decides.
+
+### 11.6 Evidence corrections
+
+INC-05268 and INC-01489: see the notes in section 3. Transitive bridges: rows with a bridge class but no URL shared by every record, by my rule (non-NVD, non-CVE-record URLs): 5 (INC-00835, INC-01883, INC-07542, INC-08697, INC-01277). The gate reported 9; I could not reproduce 9 with this rule, so the gap is unexplained and I label only the 5. The JSON `annotations_2026_12_21` carries `url_shared_by_all_records` for all 78 rows.
+
+### 11.7 The July cascade, narrowed (gate-attributed, spot-verified)
+
+Gate-attributed: the July 13,011 is the pre-exclusion tree; if 13,574 was pass 1, July's pass 1 was +563 against today's +575, so the divergence was in the second pass; a pre-WS4-T10 normalizer A/B is refused by today's guards. Verified by me: the parent of `99cbcd0d` has 13,011 rows and INC-00004 there carries 708 CVEs and 756 source ids. The cascade remains unexplained; the +563 inference is arithmetic on an unrecorded procedure and is a hypothesis.
+
+### 11.8 Out-of-sample note
+
+The gate hand-checked 5 out-of-sample REVIEW rows and found all distinct flaws; 4 of them are not GenAI (phpMyAdmin, Oracle DB, PhpSpreadsheet, Solr). INC-12145 (Apache Solr) has a probable same-flaw pair: CVE-2012-6612 and CVE-2013-6407 both cite SOLR-3895 (string-checked in the per-CVE records), which is the second observed KEEP_SAME_FLAW candidate after INC-11713.

@@ -2367,5 +2367,706 @@
   "is_it_false": "Yes as an English statement. The manifest contradicts itself: split_applied=true vs _split_status \"NOT EXECUTED\", the commit message \"NOT executed here\", and merge_and_dedupe.py comment \"the split is NOT executed here\". Measured today: all 18 split ids still carry their full CVE sets (see likely_split_18), so no split from this manifest has been applied. The 47-split of WS4-T19/T21 was a different list.",
   "likely_meaning": "unverified: probably the manifest-generation script set a flag meaning \"split decisions were recorded/applied to the manifest\" before the author chose not to execute; the commit text does not say.",
   "fix_routing": "not fixed here (audit only; data/*.json is never hand-edited). Needs a ruling plus a build-owned way to change the manifest."
+ },
+ "corrections_2026_12_21": {
+  "_note": "gate-d199 bounce #1. Original keys above are preserved as written (agreement 4); these supersede them where they differ.",
+  "strata": {
+   "3-4": {
+    "counts": {
+     "SPLIT": 23,
+     "BULLETIN": 6,
+     "AMBIGUOUS": 1
+    },
+    "split_rate": {
+     "k": 23,
+     "n": 30,
+     "p": 0.7667,
+     "wilson95": [
+      0.5907,
+      0.8821
+     ],
+     "clopper_pearson95": [
+      0.5772,
+      0.9007
+     ],
+     "pop_est": 131.9,
+     "pop_est_range_wilson": [
+      101.6,
+      151.7
+     ]
+    },
+    "distinct_flaw_rate": {
+     "k": 30,
+     "n": 30,
+     "p": 1.0,
+     "wilson95": [
+      0.8865,
+      1.0
+     ],
+     "clopper_pearson95": [
+      0.8843,
+      1.0
+     ],
+     "pop_est": 172.0,
+     "pop_est_range_wilson": [
+      152.5,
+      172.0
+     ]
+    },
+    "bulletin_rate": {
+     "k": 6,
+     "n": 30,
+     "p": 0.2,
+     "wilson95": [
+      0.0951,
+      0.3731
+     ],
+     "clopper_pearson95": [
+      0.0771,
+      0.3857
+     ],
+     "pop_est": 34.4,
+     "pop_est_range_wilson": [
+      16.3,
+      64.2
+     ]
+    }
+   },
+   "5-9": {
+    "counts": {
+     "SPLIT": 19,
+     "BULLETIN": 5
+    },
+    "split_rate": {
+     "k": 19,
+     "n": 24,
+     "p": 0.7917,
+     "wilson95": [
+      0.5953,
+      0.9076
+     ],
+     "clopper_pearson95": [
+      0.5785,
+      0.9287
+     ],
+     "pop_est": 57.0,
+     "pop_est_range_wilson": [
+      42.9,
+      65.3
+     ]
+    },
+    "distinct_flaw_rate": {
+     "k": 24,
+     "n": 24,
+     "p": 1.0,
+     "wilson95": [
+      0.862,
+      1.0
+     ],
+     "clopper_pearson95": [
+      0.8575,
+      1.0
+     ],
+     "pop_est": 72.0,
+     "pop_est_range_wilson": [
+      62.1,
+      72.0
+     ]
+    },
+    "bulletin_rate": {
+     "k": 5,
+     "n": 24,
+     "p": 0.2083,
+     "wilson95": [
+      0.0924,
+      0.4047
+     ],
+     "clopper_pearson95": [
+      0.0713,
+      0.4215
+     ],
+     "pop_est": 15.0,
+     "pop_est_range_wilson": [
+      6.7,
+      29.1
+     ]
+    }
+   },
+   "2": {
+    "counts": {
+     "SPLIT": 22,
+     "BULLETIN": 2
+    },
+    "split_rate": {
+     "k": 22,
+     "n": 24,
+     "p": 0.9167,
+     "wilson95": [
+      0.7415,
+      0.9768
+     ],
+     "clopper_pearson95": [
+      0.73,
+      0.9897
+     ],
+     "pop_est": 312.6,
+     "pop_est_range_wilson": [
+      252.9,
+      333.1
+     ]
+    },
+    "distinct_flaw_rate": {
+     "k": 24,
+     "n": 24,
+     "p": 1.0,
+     "wilson95": [
+      0.862,
+      1.0
+     ],
+     "clopper_pearson95": [
+      0.8575,
+      1.0
+     ],
+     "pop_est": 341.0,
+     "pop_est_range_wilson": [
+      294.0,
+      341.0
+     ]
+    },
+    "bulletin_rate": {
+     "k": 2,
+     "n": 24,
+     "p": 0.0833,
+     "wilson95": [
+      0.0232,
+      0.2585
+     ],
+     "clopper_pearson95": [
+      0.0103,
+      0.27
+     ],
+     "pop_est": 28.4,
+     "pop_est_range_wilson": [
+      7.9,
+      88.1
+     ]
+    }
+   }
+  },
+  "review_band_total": {
+   "split_rate": {
+    "k": 42,
+    "n": 54,
+    "pop_est": 188.9,
+    "pop_range_sum_of_stratum_wilson": [
+     144.5,
+     217.0
+    ],
+    "N": 244
+   },
+   "distinct_flaw_rate": {
+    "k": 54,
+    "n": 54,
+    "pop_est": 244.0,
+    "pop_range_sum_of_stratum_wilson": [
+     214.6,
+     244.0
+    ],
+    "N": 244
+   }
+  },
+  "pre_classifier_vs_hand": {
+   "CHAIN_candidate_xref|SPLIT": 4,
+   "SPLIT_cross_product|AMBIGUOUS": 1,
+   "SPLIT_cross_product|BULLETIN": 4,
+   "SPLIT_cross_product|SPLIT": 19,
+   "SPLIT_distinct_text|BULLETIN": 9,
+   "SPLIT_distinct_text|SPLIT": 41
+  },
+  "label_check_rule": "BULLETIN iff same_product=Y AND bridge class vendor-bulletin/research-writeup AND a URL shared by every per-CVE record",
+  "label_mismatches_before": 1,
+  "label_mismatches_after": 0,
+  "old_id_continuity": {
+   "S1_retained_ids": 18,
+   "S1_title_changed": 9,
+   "S1_changed_ids": [
+    "INC-01291",
+    "INC-01348",
+    "INC-01166",
+    "INC-02984",
+    "INC-08766",
+    "INC-01602",
+    "INC-01604",
+    "INC-09028",
+    "INC-01015"
+   ],
+   "S1_primary_cve_moves": {
+    "INC-01291": {
+     "primary_cve": "CVE-2023-29374",
+     "new_id": "INC-17626",
+     "retained_id_now_holds": "CVE-2023-36258"
+    }
+   },
+   "S3_retained_ids": 603,
+   "S3_title_changed": 19,
+   "S3_about_cve_left_row": 21,
+   "S3_changed_ids": [
+    "INC-01291",
+    "INC-01295",
+    "INC-01348",
+    "INC-01723",
+    "INC-01166",
+    "INC-04300",
+    "INC-02984",
+    "INC-09732",
+    "INC-08766",
+    "INC-09015",
+    "INC-01602",
+    "INC-01604",
+    "INC-09028",
+    "INC-09202",
+    "INC-02815",
+    "INC-01015",
+    "INC-10284",
+    "INC-11119",
+    "INC-12076",
+    "INC-12338",
+    "INC-12347"
+   ],
+   "ids_retired": 0,
+   "meaning": "ids are re-pointed to a different incident (first constituent wins), not retired; per-id keep/retire/re-point ruling needed (invariant 9)"
+  },
+  "alias_resolution": {
+   "rows_603_with_any_ghsa": 44,
+   "rows_603_with_non_alias_ghsa": 41,
+   "INC-10279": {
+    "cves": 2,
+    "ghsa": 9,
+    "alias": 1,
+    "advisories": 10
+   },
+   "rows_outside_603_with_ge2_advisories": 187,
+   "ghsa_ids_without_cve_alias_found": 885,
+   "caveat": "unmapped GHSA ids counted as distinct advisories; unverified if they alias each other"
+  },
+  "second_pass_without_bypass": {
+   "pristine_script_on_S1_output": "rc=1 at the CVE-2023-29374 references_remove refusal; nothing written; data unchanged",
+   "fixed_point_requires_curation_bypass": true
+  },
+  "bulletin_carve_outs_proposed": {
+   "a": "a constituent CVE's own advisory page is not a bulletin",
+   "b": "distributor errata and security-tracker pages are aggregate pages",
+   "sample_verdict_changes_if_adopted": 0,
+   "if_rejected_INC-01489_and_INC-08363_become_BULLETIN": true
+  },
+  "transitive_bridge_rows_by_author_rule": 5,
+  "gate_reported_transitive": 9,
+  "july_cascade": {
+   "gate_attributed": "13,011 is the pre-exclusion tree; if 13,574 was pass 1, pass 1 was +563 vs today +575, divergence in the second pass; pre-WS4-T10 A/B refused by today's guards",
+   "author_verified": "parent of 99cbcd0d has 13,011 rows; INC-00004 there has 708 CVEs and 756 source ids",
+   "status": "unexplained"
+  },
+  "precedent_date": "WS4-T21 merge 8f74b035 on 2026-09-19 (authorization D28 2026-09-18)",
+  "out_of_sample_note": {
+   "gate_rows_not_genai": "4 of 5 (phpMyAdmin, Oracle DB, PhpSpreadsheet, Solr)",
+   "INC-12145": "CVE-2012-6612 and CVE-2013-6407 both cite SOLR-3895 (string-checked): probable same flaw"
+  }
+ },
+ "annotations_2026_12_21": {
+  "INC-00835": {
+   "url_shared_by_all_records": [],
+   "bridge_note": "transitive: no URL is shared by every per-CVE record"
+  },
+  "INC-00971": {
+   "url_shared_by_all_records": [
+    "github.com/evomap/evolver/releases/tag/v1.69.3"
+   ]
+  },
+  "INC-01883": {
+   "url_shared_by_all_records": [],
+   "bridge_note": "transitive: no URL is shared by every per-CVE record"
+  },
+  "INC-02515": {
+   "url_shared_by_all_records": [
+    "github.com/langgenius/dify/discussions"
+   ]
+  },
+  "INC-02652": {
+   "url_shared_by_all_records": [
+    "github.com/rvc-boss/gpt-sovits/blob/165882d64f474b3563fa91adc1a679436ae9c3b8/webui.py",
+    "securitylab.github.com/advisories/ghsl-2025-045_ghsl-2025-048_rvc-boss_gpt-sovits"
+   ]
+  },
+  "INC-03427": {
+   "url_shared_by_all_records": [
+    "github.com/lightning-ai/pytorch-lightning/commit/330af381de88cff17515418a341cbc1f9f127f9a"
+   ]
+  },
+  "INC-05096": {
+   "url_shared_by_all_records": [
+    "launchpad.support.sap.com"
+   ]
+  },
+  "INC-05282": {
+   "url_shared_by_all_records": [
+    "github.com/tensorflow/tensorflow/blob/a1320ec1eac186da1d03f033109191f715b2b130/tensorflow/core/grappler/costs/op_level_c"
+   ]
+  },
+  "INC-07542": {
+   "url_shared_by_all_records": [],
+   "bridge_note": "transitive: no URL is shared by every per-CVE record"
+  },
+  "INC-08697": {
+   "url_shared_by_all_records": [],
+   "bridge_note": "transitive: no URL is shared by every per-CVE record"
+  },
+  "INC-08708": {
+   "url_shared_by_all_records": [
+    "github.com/lxc/incus/releases/tag/v7.0.0"
+   ]
+  },
+  "INC-08797": {
+   "url_shared_by_all_records": [
+    "github.com/0xjacky/nginx-ui/releases/tag/v2.3.4"
+   ]
+  },
+  "INC-08924": {
+   "url_shared_by_all_records": [
+    "github.com/ci4-cms-erp/ci4ms/releases/tag/0.31.4.0"
+   ]
+  },
+  "INC-09010": {
+   "url_shared_by_all_records": [
+    "github.com/siyuan-note/siyuan/issues/17246",
+    "github.com/siyuan-note/siyuan/releases/tag/v3.6.2"
+   ]
+  },
+  "INC-09380": {
+   "url_shared_by_all_records": [
+    "github.com/dlemstra/magick.net/releases/tag/14.10.3"
+   ]
+  },
+  "INC-09384": {
+   "url_shared_by_all_records": [
+    "github.com/openclaw/openclaw/releases/tag/v2026.2.19"
+   ]
+  },
+  "INC-09724": {
+   "url_shared_by_all_records": [
+    "antiproof.ai/blog/three-rces-in-sglang",
+    "github.com/sgl-project/sglang/tree/main/python/sglang"
+   ]
+  },
+  "INC-10521": {
+   "url_shared_by_all_records": [
+    "jenkins.io/security/advisory/2025-04-02"
+   ]
+  },
+  "INC-11016": {
+   "url_shared_by_all_records": []
+  },
+  "INC-12020": {
+   "url_shared_by_all_records": [
+    "docs.craftercms.org/en/3.0/security/advisory.html"
+   ]
+  },
+  "INC-12029": {
+   "url_shared_by_all_records": [
+    "jenkins.io/security/advisory/2020-09-01",
+    "openwall.com/lists/oss-security/2020/09/01/3"
+   ]
+  },
+  "INC-12086": {
+   "url_shared_by_all_records": [
+    "jenkins.io/security/advisory/2019-08-07",
+    "openwall.com/lists/oss-security/2019/08/07/1"
+   ]
+  },
+  "INC-12091": {
+   "url_shared_by_all_records": [
+    "jenkins.io/security/advisory/2019-07-31",
+    "openwall.com/lists/oss-security/2019/07/31/1"
+   ]
+  },
+  "INC-12126": {
+   "url_shared_by_all_records": []
+  },
+  "INC-12160": {
+   "url_shared_by_all_records": [
+    "github.com/plone/products.cmfplone/blob/4.2.3/docs/changes.txt",
+    "openwall.com/lists/oss-security/2012/11/10/1",
+    "plone.org/products/plone-hotfix/releases/20121106"
+   ]
+  },
+  "INC-12174": {
+   "url_shared_by_all_records": [
+    "wiki.jenkins-ci.org/display/security/jenkins+security+advisory+2014-02-14"
+   ]
+  },
+  "INC-12259": {
+   "url_shared_by_all_records": [
+    "blog.amossys.fr/teampass-multiple-cve-01.html"
+   ]
+  },
+  "INC-12302": {
+   "url_shared_by_all_records": [
+    "openwall.com/lists/oss-security/2016/09/05/4",
+    "packetstormsecurity.com/files/139110/plone-cms-4.3.11-5.0.6-xss-traversal-open-redirection.html",
+    "seclists.org/fulldisclosure/2016/oct/80"
+   ]
+  },
+  "INC-12336": {
+   "url_shared_by_all_records": [
+    "lists.apache.org/thread.html/a859563f05fbe7c31916b3178c2697165bd9bbf5a65d1cf62aef27d2@%3ccommits.activemq.apache.org%3e"
+   ]
+  },
+  "INC-14614": {
+   "url_shared_by_all_records": [
+    "help.salesforce.com/s/articleview?id=005228032&type=1"
+   ],
+   "corrected_verdict": "SPLIT",
+   "reason": "original label BULLETIN contradicted same_product=N under the record's own definition"
+  },
+  "INC-01277": {
+   "url_shared_by_all_records": [],
+   "bridge_note": "transitive: no URL is shared by every per-CVE record"
+  },
+  "INC-01295": {
+   "url_shared_by_all_records": []
+  },
+  "INC-01605": {
+   "url_shared_by_all_records": [
+    "github.com/openclaw/openclaw/releases/tag/v2026.2.15"
+   ]
+  },
+  "INC-02134": {
+   "url_shared_by_all_records": []
+  },
+  "INC-02150": {
+   "url_shared_by_all_records": [
+    "cellularsecurity.org/ransacked"
+   ]
+  },
+  "INC-02737": {
+   "url_shared_by_all_records": [
+    "gist.github.com/shaoyuyoung/4bcefba4004f8271e64b5185c95a248a"
+   ]
+  },
+  "INC-07295": {
+   "url_shared_by_all_records": [
+    "elastic.co/community/security"
+   ]
+  },
+  "INC-08480": {
+   "url_shared_by_all_records": [
+    "github.com/open-telemetry/opentelemetry-ebpf-instrumentation/releases/tag/v0.9.0"
+   ]
+  },
+  "INC-08950": {
+   "url_shared_by_all_records": [
+    "github.com/mervinpraison/praisonai/releases/tag/v4.5.113"
+   ]
+  },
+  "INC-08989": {
+   "url_shared_by_all_records": [
+    "github.com/thorsten/phpmyfaq/releases/tag/4.1.1"
+   ]
+  },
+  "INC-09309": {
+   "url_shared_by_all_records": [
+    "github.com/nocodb/nocodb/releases/tag/0.301.3"
+   ]
+  },
+  "INC-09471": {
+   "url_shared_by_all_records": [
+    "docs.djangoproject.com/en/dev/releases/security",
+    "groups.google.com/g/django-announce"
+   ]
+  },
+  "INC-11217": {
+   "url_shared_by_all_records": [
+    "hiddenlayer.com/research/not-so-clear-how-mlops-solutions-can-muddy-the-waters-of-your-supply-chain"
+   ]
+  },
+  "INC-11393": {
+   "url_shared_by_all_records": [
+    "helpx.adobe.com/security/products/magento/apsb23-50.html"
+   ]
+  },
+  "INC-11668": {
+   "url_shared_by_all_records": [
+    "nifi.apache.org/security.html"
+   ]
+  },
+  "INC-12058": {
+   "url_shared_by_all_records": [
+    "helpx.adobe.com/security/products/magento/apsb20-02.html"
+   ]
+  },
+  "INC-12072": {
+   "url_shared_by_all_records": [
+    "web.archive.org/web/20211209030216/https://magento.com/security/patches/supee-11219"
+   ]
+  },
+  "INC-12115": {
+   "url_shared_by_all_records": [
+    "jenkins.io/security/advisory/2022-05-17"
+   ]
+  },
+  "INC-12326": {
+   "url_shared_by_all_records": [
+    "securityfocus.com/bid/106532"
+   ]
+  },
+  "INC-12328": {
+   "url_shared_by_all_records": [
+    "github.com/croogo/croogo/commit/cafaaabe2cef3d1d83652370e30563e6ad7c4158"
+   ]
+  },
+  "INC-12473": {
+   "url_shared_by_all_records": [
+    "jenkins.io/security/advisory/2022-03-29",
+    "openwall.com/lists/oss-security/2022/03/29/1"
+   ]
+  },
+  "INC-12507": {
+   "url_shared_by_all_records": [
+    "jenkins.io/security/advisory/2022-02-15"
+   ]
+  },
+  "INC-13738": {
+   "url_shared_by_all_records": [
+    "github.com/gogs/gogs/releases/tag/v0.14.3"
+   ]
+  },
+  "INC-14612": {
+   "url_shared_by_all_records": []
+  },
+  "INC-00830": {
+   "url_shared_by_all_records": [
+    "github.com/anthropics/anthropic-sdk-typescript"
+   ]
+  },
+  "INC-01489": {
+   "url_shared_by_all_records": [
+    "github.com/advisories/ghsa-hqr4-h3xv-9m3r"
+   ],
+   "bridge_note": "GHSA-hqr4-h3xv-9m3r is shared by both records (one constituent's own advisory); original bridge_url_class \"none\" superseded; verdict SPLIT unchanged"
+  },
+  "INC-04300": {
+   "url_shared_by_all_records": [
+    "github.com/pytorch/serve/releases/tag/v0.11.0"
+   ]
+  },
+  "INC-05268": {
+   "url_shared_by_all_records": [
+    "github.com/tensorflow/tensorflow/blob/5100e359aef5c8021f2e71c7b986420b85ce7b3d/tensorflow/core/kernels/count_ops.cc"
+   ],
+   "evidence_note": "both CVEs are in SparseCountSparseOutput (integer overflow with allocation crash vs heap overflow); original \"different TensorFlow ops\" superseded; verdict SPLIT unchanged"
+  },
+  "INC-05285": {
+   "url_shared_by_all_records": [
+    "github.com/tensorflow/tensorflow/blob/a1320ec1eac186da1d03f033109191f715b2b130/tensorflow/core/kernels/image/decode_imag"
+   ]
+  },
+  "INC-05883": {
+   "url_shared_by_all_records": [
+    "github.com/tensorflow/tensorflow/commit/69c68ecbb24dff3fa0e46da0d16c821a2dd22d7c"
+   ]
+  },
+  "INC-07708": {
+   "url_shared_by_all_records": [
+    "archives.neohapsis.com/archives/bugtraq/2000-04/0056.html"
+   ]
+  },
+  "INC-08277": {
+   "url_shared_by_all_records": [
+    "github.com/microsoft/apm/releases/tag/v0.13.0"
+   ]
+  },
+  "INC-08363": {
+   "url_shared_by_all_records": [
+    "github.com/admidio/admidio/security/advisories/ghsa-rmpj-3x5m-9m5f"
+   ]
+  },
+  "INC-08401": {
+   "url_shared_by_all_records": [
+    "github.com/getkirby/kirby/releases/tag/4.9.1",
+    "github.com/getkirby/kirby/releases/tag/5.4.1"
+   ]
+  },
+  "INC-08778": {
+   "url_shared_by_all_records": [
+    "github.com/xmldom/xmldom/releases/tag/0.8.13",
+    "github.com/xmldom/xmldom/releases/tag/0.9.10"
+   ]
+  },
+  "INC-08813": {
+   "url_shared_by_all_records": [
+    "github.com/mervinpraison/praisonai/commit/47bff65413beaa3c21bf633c1fae4e684348368c"
+   ]
+  },
+  "INC-09144": {
+   "url_shared_by_all_records": [
+    "github.com/juju/juju/commit/d06919eb03ec68156818bcc304b5fe1c39a8f9e9"
+   ]
+  },
+  "INC-09455": {
+   "url_shared_by_all_records": [
+    "github.com/frangoteam/fuxa/releases/tag/v1.2.10"
+   ]
+  },
+  "INC-10279": {
+   "url_shared_by_all_records": []
+  },
+  "INC-10304": {
+   "url_shared_by_all_records": [
+    "github.com/giacolenzo2109/moonshine_software_pocs",
+    "github.com/moonshine-software/moonshine/commit/f108f4ea5c0d66e8172c2dc397c1d9a6f466d9c6"
+   ]
+  },
+  "INC-10880": {
+   "url_shared_by_all_records": [
+    "github.com/webpack/webpack/security/advisories/ghsa-4vvj-4cpr-p986"
+   ]
+  },
+  "INC-11291": {
+   "url_shared_by_all_records": [
+    "qualys.com/security-advisories"
+   ]
+  },
+  "INC-11380": {
+   "url_shared_by_all_records": [
+    "tiny.cloud/docs/release-notes/release-notes5108",
+    "tiny.cloud/docs/tinymce/6/6.7.1-release-notes"
+   ]
+  },
+  "INC-11623": {
+   "url_shared_by_all_records": [
+    "docs.veracode.com/updates/r/c_all_int",
+    "veracode.com"
+   ]
+  },
+  "INC-12101": {
+   "url_shared_by_all_records": [
+    "jenkins.io/security/advisory/2019-04-30",
+    "openwall.com/lists/oss-security/2019/04/30/5",
+    "web.archive.org/web/20200227073756/http://www.securityfocus.com/bid/108159"
+   ]
+  },
+  "INC-12120": {
+   "url_shared_by_all_records": []
+  },
+  "INC-12172": {
+   "url_shared_by_all_records": [
+    "portals.apache.org/jetspeed-2/security-reports.html"
+   ]
+  },
+  "INC-12288": {
+   "url_shared_by_all_records": [
+    "basercms.net/security/jvn67881316",
+    "jvn.jp/en/jp/jvn67881316/index.html"
+   ]
+  }
  }
 }
