@@ -818,12 +818,29 @@ def is_security_relevant(text: str) -> bool:
     return any(kw in text for kw in SECURITY_KEYWORDS)
 
 
+# R37: a bare "rce" substring matched "source", "force" and "enforcement".
+RCE_RE = re.compile(r"\brce\b|\bcode execution\b")
+
+
+def _keyword_hit(kw: str, text: str) -> bool:
+    return bool(RCE_RE.search(text)) if kw == "rce" else kw in text
+
+
+def severity_for(text: str) -> str:
+    """Keyword severity over lower-cased text; Medium is the default, not a finding."""
+    if any(k in text for k in ("killed", "death", "fatal", "ransom", "billions", "national security")):
+        return "Critical"
+    if any(k in text for k in ("breach", "stolen", "leaked", "exfil", "arrest")) or RCE_RE.search(text):
+        return "High"
+    return "Medium"
+
+
 def map_taxonomy(text: str) -> tuple[list[str], list[str], str]:
     llm: set[str] = set()
     asi: set[str] = set()
     attack_vector = "other"
     for kw, l, a, av in KEYWORD_TO_OWASP:
-        if kw in text:
+        if _keyword_hit(kw, text):
             llm.update(l)
             asi.update(a)
             if attack_vector == "other" and av != "other":
@@ -953,12 +970,7 @@ def normalize_body(body: dict, url: str) -> dict | None:
     llm, asi, attack_vector = map_taxonomy(full_text)
     attack_vector = reclassify_attack_vector_from_narrative(attack_vector, title, narrative_seed)
 
-    # Severity heuristic
-    sev = "Medium"
-    if any(k in full_text for k in ("killed", "death", "fatal", "ransom", "billions", "national security")):
-        sev = "Critical"
-    elif any(k in full_text for k in ("breach", "stolen", "leaked", "exfil", "rce", "arrest")):
-        sev = "High"
+    sev = severity_for(full_text)
 
     # References: page URL + any article URLs.
     references = [{"title": title, "url": url, "type": "report"}]

@@ -7,6 +7,15 @@ ingest expansions, patch bumps for routine refreshes and bug fixes.
 
 ## [Unreleased]
 
+### Fixed - false "remote code execution" labels on 1,825 OECD-sourced entries (audit R37, ruling D214)
+
+- **Cause:** `scripts/ingest_oecd_aim.py` matched the letters `rce` inside words such as "source", "force" and "enforcement". It now matches whole words only.
+- **Effect:** `attack_vector` moves off `rce` on 1,359 entries (1,066 to `other`, 293 to a vector their titles or codes support). `ASI05` is removed from 1,823, `LLM10` from 1,776 and `AML.T0050` from 1,774. Severity goes High to Medium on 1,197.
+- **Unchanged:** entry count, IDs, titles, dates, references, corpus and tier. 13 OECD-only entries are still labelled `rce`: 5 name code execution or ransomware in a title, and 8 were matched by the separate "ransomware" rule on page text, not by this bug.
+- **Limit:** OECD's page text was never kept, so the new labels rest on titles and article titles. Some entries may now be under-labelled.
+- **OECD data stays frozen (D114).** The build accepts this one change by its exact file hashes, and only because nothing but label fields differ.
+- Record: `docs/audits/R37-oecd-rce-relabel-2026-12-23.md`.
+
 ### Fixed - `benchmark_atlas.py --write-baseline --write-docs` left the doc block stale (found in RCF-F2; tooling only)
 
 - In one invocation, the doc block was rendered before the new baseline was written, so `docs/LABEL_QUALITY.md` showed the old baseline's gate table and `--check` failed with "generated block is stale". This is the same command the gate's own failure message tells you to run. A second `--write-docs` was needed. The block is now rendered after the baseline write. Test: `tests/test_benchmark_atlas.py::test_one_pass_rebaseline_leaves_check_green` fails on the old ordering. No benchmark figure changes.
