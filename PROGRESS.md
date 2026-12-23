@@ -1384,6 +1384,16 @@ The gate then re-runs only the Verification blocks plus string checks.
       - Wilson / CP recomputed; 41 / 187 / INC-10279 = 10;
       - 885-of-1,018 GHSA with no alias reproduces;
       - D4 rc=1 reproduces; §11.5/11.7/11.8 otherwise accurate.
+  - **⚖ USER RULING D201 (2026-12-23): D199 bounce #2 → "apply".** The D200 route: apply verbatim plus a string check. (The user's first answer to the question was "save memory"; memory was saved, then the user answered "apply".)
+  - **D201 APPLIED by the foreman as d535c67a** (one commit on 73f2ecdc, pushed, ls-remote equal; md only, additions only).
+    - **Notes added:** 8 dated "Correction 2026-12-23 … D201" notes, at the banner, option (a), option (c), §7, Q7, §11.1 (the A1 trailing-space caveat), §11.5 (attribution) and §11.6 (the gate's retraction of 9); plus [Q7]/[Q3]/[Q1] labels on the bounce-1 notes.
+    - **Foreman checks [R]:**
+      - stripping the 2026-12-23 insertions gives the 73f2ecdc text byte-identical;
+      - 0 CR / 0 control bytes in the staged blob (one autocrlf CR misplaced by the foreman's first edit was caught and fixed before commit);
+      - 13 recounted from the json;
+      - the trailing-space titles of CVE-2024-34392 and CVE-2019-12415 confirmed in ingest.
+    - **One deviation from the gate's wording:** option (a) states 189 with the Wilson-sum range 144.5–217.0, not "189 (145-217)", because 144.46 rounds to 144.
+    - **Changed-lines check sent to `gate-d199`.**
 
 ## 🧭 2026-12-01: USER GOAL (part 4): "hard audit the whole repository, apply carlini loop. check opportunity for improvements and build the next phase T2 etc."
 
