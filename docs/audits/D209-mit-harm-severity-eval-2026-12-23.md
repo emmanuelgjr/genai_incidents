@@ -388,6 +388,7 @@ curly quotes and should be replaced by plain quotes if a byte check objects. *(F
 > set is the intended public release. Question (1) below (does a downloadable
 > dataset or snapshot exist) is now answered by measurement: the snapshot does
 > not carry the ratings.
+> *(Correction 2026-12-23, gate-d209 bounce #2 (applied by the foreman under user ruling D210): question (1) is answered only for the AIID channels measured, the weekly snapshot and the AIID Excel export (`AIID_Excel_Export-20261221.xlsx`, 2,737,510 bytes, gate read 2026-12-23: 1,897 incidents and 59 columns, MIT block of 5 columns, 0 "Catastrophic" and 0 "Arcola"). Whether MIT publishes or provides an export is OPEN: arXiv 2609.16004 used an "export dated 10 June 2026, which contains 1498 incidents" whose source is unknown. Keep question (1) in the email.)*
 
 To: MIT FutureTech / AI Risk Initiative (contact via the form linked on
 airisk.mit.edu) and info@incidentdatabase.ai (AIID's stated address for
@@ -509,7 +510,7 @@ it built, option (a) only, in its revised per-category, per-pathway shape,
 sourced from the API after written confirmation of terms; never (c).**
 Re-derivation: (i) the AIID snapshot, our only sanctioned bulk channel, does
 not contain the ratings, so the "free" licence path is gone. (ii) The data
-is retrievable only from an undocumented, pilot-labelled Vercel API re-synced
+is retrievable only from an undocumented, pilot-labelled Vercel API *(Correction 2026-12-23, gate-d209 bounce #2 (applied by the foreman under user ruling D210): read "of the channels measured, is found only at")* re-synced
 nightly, with no terms and an unreadable robots policy; the AIID Terms'
 bot prohibition covers AIID's site and is not a ruling on this host, but we
 have no permission either, so scraping 1,769 incident URLs without a reply is
@@ -546,3 +547,9 @@ all section 13 figures are the gate's, not mine. New check to name: the
 foreman's string-check of section 13 against the gate's report; it fails if
 any quoted string (the Sheet URL, the API URL, the JSON-LD block, the model
 and promptVersion values) differs by one character.
+
+## 15. Update 2026-12-23 (Correction 2026-12-23, gate-d209 bounce #2 (applied by the foreman under user ruling D210))
+
+AIID Excel export, measured by gate-d209 (reviewer read, not ingest): `AIID_Excel_Export-20261221.xlsx`, 2,737,510 bytes, from the snapshot index's R2 link. Incidents sheet: 1,897 incidents, 59 columns; its MIT block is Risk Domain, Risk Subdomain, Responsible Entity, Intent and Timing; "Catastrophic" and "Arcola" occur 0 times in the Incidents and Data Dictionary sheets (the few "severity" and "Negligible" hits are words in incident text). The AIID Excel channel is negative, like the snapshot. Section 13 item 2's "CSETv0's own Severity field" should read 100 CSETv0 hits plus 1 CSETv1 hit (not a severity field) (gate advisory).
+
+User ruling D210 (2026-12-23), recorded on the board: build now from the pilot API (not this document's DEFER recommendation), in the shape of the 13 direct ratings plus upstream `highestSeverityScore`, as a separate field that never feeds `severity`. This record stays the evaluation; it is not regenerated.
