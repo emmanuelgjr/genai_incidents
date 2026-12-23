@@ -3,11 +3,16 @@
 from __future__ import annotations
 
 import json
+import re
 import xml.etree.ElementTree as ET
+from pathlib import Path
+
+import pytest
 
 import gen_docs_core_data as core
 import gen_site_feeds as feeds
 
+ROOT = Path(__file__).resolve().parents[1]
 ATOM = "{http://www.w3.org/2005/Atom}"
 
 
@@ -51,13 +56,34 @@ def test_core_payload_reports_how_each_label_was_set(tmp_path, monkeypatch):
     ]
     (tmp_path / "min.json").write_text(json.dumps(slim), encoding="utf-8")
     (tmp_path / "full.json").write_text(json.dumps(full), encoding="utf-8")
-    methods = core.load_label_methods(tmp_path / "full.json")
+    full = core.load_full_rows(tmp_path / "full.json")
     monkeypatch.setattr(core, "SRC", tmp_path / "min.json")
     monkeypatch.setattr(core, "DOCS_DATA", tmp_path)
     monkeypatch.setattr(core, "CORE_OUT", tmp_path / "core.json")
     monkeypatch.setattr(core, "DETAIL_DIR", tmp_path / "detail")
-    monkeypatch.setattr(core, "load_label_methods", lambda: methods)
+    monkeypatch.setattr(core, "load_full_rows", lambda: full)
     assert core.main() == 0
     one, two = json.loads((tmp_path / "core.json").read_text(encoding="utf-8"))["incidents"]
     assert (one["severity_basis"], one["vector_basis"]) == ("default", "rule")
     assert "severity_basis" not in two and "vector_basis" not in two
+
+
+@pytest.mark.parametrize("ids, want", [
+    (["AIID-12", "OECD-AIM-2024-01-01-ab12"], "AI Incident Database"),
+    (["CVE-2025-1", "AVID-2025-R1"], "Security advisories"),
+    (["GHSA-aaaa-bbbb-cccc"], "Security advisories"),
+    (["OECD-AIM-2024-01-01-ab12"], "OECD AI Incidents"),
+    (["AIAAIC1953"], "AIAAIC"),
+    (["ATLAS-AML.CS0036"], "Research and other"),
+    ([], "Research and other"),
+])
+def test_each_entry_gets_one_source_group(ids, want):
+    assert core.source_group(ids) == want
+
+
+def test_every_recording_has_a_still_image():
+    page = (ROOT / "docs" / "index.html").read_text(encoding="utf-8")
+    pairs = re.findall(r'<img src="([^"]+)" data-gif="([^"]+)"', page)
+    assert len(pairs) == 4
+    for still, gif in pairs:
+        assert (ROOT / "docs" / still).is_file() and (ROOT / "docs" / gif).is_file()

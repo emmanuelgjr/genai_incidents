@@ -1,4 +1,4 @@
-// Back, Forward and in-page anchors must keep the URL, the filters and the record panel in step.
+// Back, Forward, in-page anchors and the flow chart must keep the URL, the filters and the record panel in step.
 // Usage: node check_history.js [url]
 const puppeteer = require('puppeteer-core');
 const { findChrome } = require('./find_chrome');
@@ -37,6 +37,14 @@ const base = (process.argv[2] || 'http://127.0.0.1:8080/').split('#')[0];
     await expect('a pasted view replaces both', { hash: '#severity=Low', severity: 'Low', record: null });
     await page.evaluate(() => { location.hash = 'use-the-data'; });
     await expect('an in-page anchor changes nothing', { hash: '#use-the-data', severity: 'Low', record: null });
+
+    // The flow chart: Enter on a block filters, keeps focus on it, and Enter again undoes it.
+    const block = '.flow-node[data-key="2:Low"]';
+    await page.evaluate(s => document.querySelector(s).focus(), block);
+    await page.keyboard.press('Enter');
+    await expect('Enter on a selected flow block clears it', { hash: '', severity: '', record: null });
+    await page.keyboard.press('Enter');
+    await expect('Enter again filters, so focus stayed on the block', { hash: '#severity=Low', severity: 'Low', record: null });
   } finally {
     await browser.close();
   }

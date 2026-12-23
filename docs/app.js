@@ -12,7 +12,7 @@ const SEV_VARS = {
   Low: "var(--low)",
   Info: "var(--info)",
 };
-// Redundant shape coding for the severity ramp (Archive redesign, WS6): the
+// Redundant shape coding for the severity ramp : the
 // stacked-bar segments in "Severity composition over time" are the one
 // place severity is shown as an adjacent colour block with no persistent
 // text label of its own (a badge or legend key always pairs colour with
@@ -32,7 +32,7 @@ const SEV_GLYPH = { Critical: "■", High: "▲", Medium: "◆", Low: "●", Inf
 // script's initial guess. Values mirror style.css's --bg exactly; this is
 // the one hex pair duplicated outside style.css, because <meta
 // name="theme-color"> cannot read a CSS custom property.
-const THEME_COLOR = { light: '#f7f4ed', dark: '#14130f' };
+const THEME_COLOR = { light: '#f3f7f7', dark: '#0a171c' };
 function setThemeColorMeta(theme) {
   const meta = document.querySelector('meta[name="theme-color"]');
   if (meta) meta.setAttribute('content', THEME_COLOR[theme] || THEME_COLOR.dark);
@@ -57,6 +57,7 @@ const ASI_NAMES = {
 const els = {
   q: document.getElementById('q'),
   period: document.getElementById('period'),
+  source: document.getElementById('source'),
   tier: document.getElementById('tier'),
   year: document.getElementById('year'),
   severity: document.getElementById('severity'),
@@ -81,9 +82,9 @@ const els = {
   latestList: document.getElementById('latest-list'),
 };
 
-const FILTER_KEYS = ['q','period','tier','year','severity','llm','asi','vector','corpus','quality','cveOnly'];
+const FILTER_KEYS = ['q','period','source','tier','year','severity','llm','asi','vector','corpus','quality','cveOnly'];
 const FILTER_LABEL = {
-  q: 'Search', period: 'Period', tier: 'Tier', year: 'Year', severity: 'Severity',
+  q: 'Search', period: 'Period', source: 'Source', tier: 'Tier', year: 'Year', severity: 'Severity',
   llm: 'OWASP LLM', asi: 'OWASP ASI', vector: 'Vector',
   corpus: 'Corpus', quality: 'Quality', cveOnly: 'CVE',
 };
@@ -294,6 +295,7 @@ function haystack(e) {
 
 function matches(e) {
   if (PERIOD_FROM        && !(String(e.date || '') >= PERIOD_FROM)) return false;
+  if (els.source.value   && e.source_group !== els.source.value) return false;
   if (els.tier.value     && e.tier !== els.tier.value) return false;
   if (els.year.value     && String(e.year) !== els.year.value) return false;
   if (els.severity.value && e.severity !== els.severity.value)  return false;
@@ -375,13 +377,15 @@ function renderChips() {
   });
   const clear = document.getElementById('clear-filters');
   if (clear) {
-    clear.addEventListener('click', () => {
-      for (const k of FILTER_KEYS) setFilter(k, k === 'cveOnly' ? false : '');
-      PAGE = 1;
-      EXPANDED.clear();
-      rerender();
-    });
+    clear.addEventListener('click', clearFilters);
   }
+}
+
+function clearFilters() {
+  for (const k of FILTER_KEYS) setFilter(k, '');
+  PAGE = 1;
+  EXPANDED.clear();
+  rerender();
 }
 
 // ----------------------------- Table -------------------------------------
@@ -761,6 +765,7 @@ function rerender() {
   renderPager(FILTERED.length);
   renderChips();
   updateSortIndicators();
+  renderFlow();
 
   const total = FILTERED.length;
   els.status.textContent = total === 0
@@ -791,7 +796,8 @@ document.body.appendChild(tooltipEl);
 
 function showTip(html, x, y) {
   tooltipEl.innerHTML = html;
-  tooltipEl.style.left = x + 'px';
+  const half = tooltipEl.offsetWidth / 2 + 6;
+  tooltipEl.style.left = Math.min(Math.max(x, half), window.innerWidth - half) + 'px';
   tooltipEl.style.top = y + 'px';
   tooltipEl.classList.add('visible');
 }
@@ -807,7 +813,8 @@ function topN(counts, n) {
     .slice(0, n);
 }
 
-function colorForSeverity(sev) { return SEV_VARS[sev] || 'var(--accent)'; }
+// Chart areas use the --*-fill tokens; SEV_VARS are the text-safe versions.
+function colorForSeverity(sev) { return `var(--${String(sev).toLowerCase()}-fill)`; }
 
 function renderBarChart(containerId, items, onClick, opts = {}) {
   const el = document.getElementById(containerId);
@@ -856,7 +863,11 @@ function renderColumnChart(containerId, items, onClick, opts = {}) {
   const M_LEFT = 40, M_RIGHT = 10, M_TOP = 10, M_BOTTOM = 26;
   const chartW = W - M_LEFT - M_RIGHT;
   const chartH = H - M_TOP - M_BOTTOM;
-  const maxV = Math.max(...items.map(i => i.value));
+  // Round the axis top up so all four gridlines fall on clean numbers.
+  const peak = Math.max(...items.map(i => i.value));
+  const unit = 10 ** Math.floor(Math.log10(peak / 4 || 1));
+  const step = Math.max(1, [1, 2, 2.5, 5, 10].map(m => m * unit).find(s => s * 4 >= peak));
+  const maxV = step * 4;
   const barW = chartW / items.length;
 
   const grid = [];
@@ -976,6 +987,259 @@ function applyChartFilter(patch) {
   document.querySelector('.filters-section').scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
 
+// ----------------------------- Flow (Sankey) -----------------------------
+
+const FLOW_TYPES = 9;               // attack types drawn before the rest are folded together
+const FLOW_REST = 'all other types';
+const vectorLabel = v => (v === 'other' ? 'not classified' : v);
+
+// Three columns that each add up to the same total: source, attack type, severity.
+// It draws FILTERED, so it always shows the same entries as the table.
+function flowData(rows) {
+  const counts = {};
+  for (const e of rows) counts[e.attack_vector || 'other'] = (counts[e.attack_vector || 'other'] || 0) + 1;
+  const named = topN(counts, Infinity).map(([k]) => k).filter(k => k !== 'other');
+  // Fold only when it saves a row: a "rest" of one type is just that type.
+  const shown = new Set(named.length > FLOW_TYPES + 1 ? named.slice(0, FLOW_TYPES) : named);
+  const typeOf = e => {
+    const v = e.attack_vector || 'other';
+    return v === 'other' || shown.has(v) ? v : FLOW_REST;
+  };
+  const links = [new Map(), new Map()];
+  const add = (m, a, b) => {
+    const key = JSON.stringify([a, b]);
+    m.set(key, (m.get(key) || 0) + 1);
+  };
+  const sums = [{}, {}, {}];
+  for (const e of rows) {
+    const path = [e.source_group || 'Research and other', typeOf(e), e.severity || 'Medium'];
+    path.forEach((name, col) => { sums[col][name] = (sums[col][name] || 0) + 1; });
+    add(links[0], path[0], path[1]);
+    add(links[1], path[1], path[2]);
+  }
+  const last = { other: 1, [FLOW_REST]: 0.5 };
+  const byCount = col => Object.entries(sums[col]).sort((a, b) =>
+    (last[a[0]] || 0) - (last[b[0]] || 0) || b[1] - a[1] || a[0].localeCompare(b[0]));
+  const severities = Object.keys(SEV_RANK).filter(s => sums[2][s]).map(s => [s, sums[2][s]]);
+  return {
+    cols: [byCount(0), byCount(1), severities],
+    links: links.map(m => [...m].map(([k, n]) => [...JSON.parse(k), n])),
+  };
+}
+
+function renderFlow() {
+  const el = document.getElementById('flow-chart');
+  if (!el) return;
+  const active = document.activeElement;
+  const focusKey = active && el.contains(active) ? active.dataset.key : null;
+  const total = FILTERED.length;
+  const anyFilter = activeFiltersCount() > 0;
+  document.getElementById('flow-reset').hidden = !anyFilter;
+  const note = document.getElementById('flow-note');
+  if (!total) {
+    el.innerHTML = '<p class="hint">No entries match your filters.</p>';
+    note.textContent = '';
+    document.getElementById('flow-table').innerHTML = '';
+    return;
+  }
+
+  const { cols, links } = flowData(FILTERED);
+  const narrow = isNarrow();
+  const W = narrow ? 700 : 1000, H = 470, TOP = 30, NODE_W = 14, GAP = 6, MIN_SLOT = 24;
+  const X = narrow ? [186, 360, 575] : [185, 520, 860];
+  const room = H - TOP - 6;
+  // One scale for all columns. Small nodes get a slot tall enough for a label, so
+  // shrink the scale until the fullest column fits.
+  let scale = room / total;
+  const need = col => col.reduce((h, [, n]) => h + Math.max(n * scale, MIN_SLOT) + GAP, -GAP);
+  while (Math.max(...cols.map(need)) > room) scale *= 0.97;
+
+  const nodes = cols.map((col, c) => {
+    let y = TOP + (room - need(col)) / 2;
+    const map = new Map();
+    for (const [name, n] of col) {
+      const h = Math.max(n * scale, 1.5);
+      const slot = Math.max(n * scale, MIN_SLOT);
+      map.set(name, { name, n, h, slotY: y, slot, y: y + (slot - h) / 2, x: X[c], out: 0, in: 0 });
+      y += slot + GAP;
+    }
+    return map;
+  });
+
+  const FILTER_OF = ['source', 'vector', 'severity'];
+  const canFilter = name => name !== FLOW_REST;
+  const ribbons = [];
+  links.forEach((list, stage) => {
+    const from = nodes[stage], to = nodes[stage + 1];
+    const order = [[...from.keys()], [...to.keys()]];
+    list.sort((a, b) => order[0].indexOf(a[0]) - order[0].indexOf(b[0]) || order[1].indexOf(a[1]) - order[1].indexOf(b[1]));
+    for (const [a, b, n] of list) {
+      const s = from.get(a), t = to.get(b), h = n * scale;
+      const x0 = s.x + NODE_W, x1 = t.x, mid = (x0 + x1) / 2;
+      const y0 = s.y + s.out, y1 = t.y + t.in;
+      s.out += h; t.in += h;
+      const patch = {};
+      if (canFilter(a)) patch[FILTER_OF[stage]] = a;
+      if (canFilter(b)) patch[FILTER_OF[stage + 1]] = b;
+      const fill = stage ? ` style="fill:${colorForSeverity(b)}"` : '';
+      ribbons.push(`<path class="flow-link stage-${stage + 1}"${fill} data-a="${stage}:${escapeHtml(a)}" data-b="${stage + 1}:${escapeHtml(b)}"
+        data-patch="${escapeHtml(JSON.stringify(patch))}" data-tip="${escapeHtml(`${vectorLabel(a)} → ${vectorLabel(b)}: ${fmtNum(n)}`)}"
+        d="M${x0},${y0}C${mid},${y0} ${mid},${y1} ${x1},${y1}L${x1},${y1 + Math.max(h, 0.6)}C${mid},${y1 + Math.max(h, 0.6)} ${mid},${y0 + Math.max(h, 0.6)} ${x0},${y0 + Math.max(h, 0.6)}Z"/>`);
+    }
+  });
+
+  const marks = nodes.map((map, c) => [...map.values()].map(d => {
+    const on = canFilter(d.name) && els[FILTER_OF[c]].value === d.name;
+    const label = c === 1 ? vectorLabel(d.name) : d.name;
+    const left = c === 0;
+    const tx = left ? d.x - 9 : d.x + NODE_W + 9;
+    const button = canFilter(d.name)
+      ? ` role="button" tabindex="0" aria-pressed="${on}" aria-label="${escapeHtml(`${label}, ${fmtNum(d.n)} entries`)}"` : '';
+    const fill = c === 2 ? colorForSeverity(d.name) : 'var(--accent)';
+    const glyph = c === 2 ? `${SEV_GLYPH[d.name]} ` : '';
+    return `<g class="flow-node" data-key="${c}:${escapeHtml(d.name)}" data-col="${c}" data-name="${escapeHtml(d.name)}"${button}>
+      <rect class="hit" x="${left ? 0 : d.x - 3}" y="${d.slotY}" width="${left ? d.x + NODE_W + 3 : c === 2 ? W - d.x + 3 : 175}" height="${d.slot}" rx="4"/>
+      <rect class="mark" x="${d.x}" y="${d.y}" width="${NODE_W}" height="${d.h}" rx="2" fill="${fill}"/>
+      <text x="${tx}" y="${d.y + d.h / 2 + 4.5}" text-anchor="${left ? 'end' : 'start'}">${glyph}${escapeHtml(label)} <tspan class="n">${fmtNum(d.n)}</tspan></text>
+    </g>`;
+  }).join('')).join('');
+  const heads = [['Source', X[0] + NODE_W, 'end'], ['Attack type', X[1], 'start'], ['Severity', X[2], 'start']]
+    .map(([t, x, a]) => `<text class="flow-head" x="${x}" y="14" text-anchor="${a}">${t}</text>`).join('');
+
+  el.innerHTML = `<svg viewBox="0 0 ${W} ${H}" style="min-width:${narrow ? 640 : 760}px" role="group" aria-label="Flow chart of ${fmtNum(total)} entries">${heads}${ribbons.join('')}${marks}</svg>`;
+  wireFlow(el);
+  if (focusKey) {
+    const again = [...el.querySelectorAll('.flow-node[tabindex]')].find(g => g.dataset.key === focusKey);
+    if (again) again.focus({ preventScroll: true });
+  }
+
+  const none = FILTERED.filter(e => (e.attack_vector || 'other') === 'other').length;
+  note.textContent = `${fmtNum(total)} entries, the same ones the table lists. `
+    + (none ? `${fmtNum(none)} have no attack type. ` : '')
+    + 'Most labels are set by automatic rules, and an entry with several sources is counted once.';
+  document.getElementById('flow-table').innerHTML = `<table class="plain-table">
+    <thead><tr><th scope="col">From</th><th scope="col">To</th><th scope="col">Entries</th></tr></thead>
+    <tbody>${links.flat().map(([a, b, n]) => `<tr><td>${escapeHtml(vectorLabel(a))}</td><td>${escapeHtml(vectorLabel(b))}</td><td>${fmtNum(n)}</td></tr>`).join('')}</tbody></table>`;
+}
+
+function wireFlow(el) {
+  const root = el.querySelector('svg');
+  const paths = [...el.querySelectorAll('.flow-link')];
+  const light = test => {
+    root.classList.add('focus');
+    paths.forEach(p => p.classList.toggle('on', test(p)));
+  };
+  const clear = () => { root.classList.remove('focus'); hideTip(); };
+  // Filters set here redraw this chart in place: no scrolling away from it.
+  const apply = patch => {
+    hideTip();
+    for (const [k, v] of Object.entries(patch)) setFilter(k, v);
+    PAGE = 1;
+    EXPANDED.clear();
+    rerender();
+  };
+  paths.forEach(p => {
+    p.addEventListener('mousemove', ev => { light(q => q === p); showTip(escapeHtml(p.dataset.tip), ev.clientX, ev.clientY); });
+    p.addEventListener('mouseleave', clear);
+    p.addEventListener('click', () => apply(JSON.parse(p.dataset.patch)));
+  });
+  el.querySelectorAll('.flow-node').forEach(g => {
+    const mine = p => p.dataset.a === g.dataset.key || p.dataset.b === g.dataset.key;
+    g.addEventListener('mouseenter', () => light(mine));
+    g.addEventListener('mouseleave', clear);
+    if (!g.hasAttribute('tabindex')) return;
+    g.addEventListener('focus', () => light(mine));
+    g.addEventListener('blur', clear);
+    const toggle = () => {
+      const key = ['source', 'vector', 'severity'][Number(g.dataset.col)];
+      g.focus({ preventScroll: true });
+      apply({ [key]: els[key].value === g.dataset.name ? '' : g.dataset.name });
+    };
+    g.addEventListener('click', toggle);
+    g.addEventListener('keydown', ev => {
+      if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); toggle(); }
+    });
+  });
+}
+
+// ----------------------------- Heatmap -----------------------------------
+
+// A real table, so the numbers are readable without the colour.
+function renderHeatmap(allYears, yearCounts) {
+  const el = document.getElementById('chart-heat');
+  if (!el) return;
+  const years = allYears.slice(isNarrow() ? -5 : -10);
+  const totals = {};
+  const byYear = {};
+  for (const e of DATA) {
+    const v = e.attack_vector || 'other';
+    if (v === 'other' || !years.includes(e.year)) continue;
+    totals[v] = (totals[v] || 0) + 1;
+    byYear[`${v}|${e.year}`] = (byYear[`${v}|${e.year}`] || 0) + 1;
+  }
+  const types = topN(totals, 10).map(([k]) => k);
+  const share = (v, y) => (byYear[`${v}|${y}`] || 0) / yearCounts[y];
+  const max = Math.max(...types.flatMap(v => years.map(y => share(v, y))), 0.0001);
+  el.innerHTML = `<table class="heat">
+    <thead><tr><th scope="col">Attack type</th>${years.map(y => `<th scope="col">${y}</th>`).join('')}</tr></thead>
+    <tbody>${types.map(v => `<tr><th scope="row"><button type="button" data-vector="${escapeHtml(v)}">${escapeHtml(v)}</button></th>${years.map(y => {
+      const n = byYear[`${v}|${y}`] || 0;
+      if (!n) return '<td class="none">–</td>';
+      const pct = 100 * share(v, y);
+      return `<td style="--mix:${(65 * share(v, y) / max).toFixed(1)}%" data-vector="${escapeHtml(v)}" data-year="${y}"
+        data-tip="${escapeHtml(`${v}, ${y}: ${fmtNum(n)} of ${fmtNum(yearCounts[y])} entries`)}">${pct < 1 ? '&lt;1' : pct.toFixed(0)}%</td>`;
+    }).join('')}</tr>`).join('')}</tbody></table>`;
+  el.querySelectorAll('button').forEach(b => b.addEventListener('click', () => applyChartFilter({ vector: b.dataset.vector })));
+  el.querySelectorAll('td[data-tip]').forEach(td => {
+    td.addEventListener('mousemove', ev => showTip(escapeHtml(td.dataset.tip), ev.clientX, ev.clientY));
+    td.addEventListener('mouseleave', hideTip);
+    td.addEventListener('click', () => { hideTip(); applyChartFilter({ vector: td.dataset.vector, year: td.dataset.year }); });
+  });
+}
+
+// ----------------------------- Show me a case ----------------------------
+
+function wireRandomCase() {
+  const btn = document.getElementById('random-case');
+  const pool = DATA.filter(e => e.tier === 'landmark');
+  if (!btn || !pool.length) return;
+  btn.disabled = false;
+  btn.addEventListener('click', () => {
+    let pick;
+    do { pick = pool[Math.floor(Math.random() * pool.length)]; } while (pool.length > 1 && pick.id === RECORD_ID);
+    location.hash = recordHref(pick.id).slice(1);
+  });
+}
+
+// ----------------------------- Recordings --------------------------------
+
+// The page ships still images. A GIF is fetched only when its figure is on screen,
+// can always be paused, and does not start by itself for reduced motion.
+function wireRecordings() {
+  const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.querySelectorAll('.shot img[data-gif]').forEach(img => {
+    const poster = img.getAttribute('src');
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'shot-toggle';
+    const set = playing => {
+      img.src = playing ? img.dataset.gif : poster;
+      btn.textContent = playing ? 'Pause' : 'Play';
+      btn.setAttribute('aria-label', `${playing ? 'Pause' : 'Play'} recording`);
+      btn.dataset.playing = playing ? '1' : '';
+    };
+    set(false);
+    btn.addEventListener('click', () => set(!btn.dataset.playing));
+    img.parentElement.appendChild(btn);
+    if (still || !('IntersectionObserver' in window)) return;
+    new IntersectionObserver((entries, obs) => {
+      if (!entries.some(e => e.isIntersecting)) return;
+      obs.disconnect();
+      set(true);
+    }, { threshold: 0.5 }).observe(img);
+  });
+}
+
 const isNarrow = () => window.innerWidth < 720;
 const CHART_FIRST_YEAR = 2016;
 
@@ -998,6 +1262,8 @@ function renderAllCharts() {
     if (byYearBySev[e.year]) byYearBySev[e.year][e.severity || 'Medium']++;
   }
   renderStackedColumnChart(CHART_ID.severity, sevYears, byYearBySev, applyChartFilter);
+
+  renderHeatmap(years, yearCounts);
 
   // OWASP LLM bar chart
   const llmCounts = {};
@@ -1053,6 +1319,7 @@ window.addEventListener('resize', () => {
   if (n !== _wasNarrow && DATA.length) {
     _wasNarrow = n;
     renderAllCharts();
+    renderFlow();
   }
 }, { passive: true });
 
@@ -1225,6 +1492,7 @@ async function init() {
       uniqSorted(DATA.flatMap(e => e.owasp_llm || [])));
     populateOptions(els.asi,
       uniqSorted(DATA.flatMap(e => e.owasp_asi || [])));
+    populateOptions(els.source, uniqSorted(DATA.map(e => e.source_group).filter(Boolean)));
     populateOptions(els.vector,
       uniqSorted(DATA.map(e => e.attack_vector).filter(Boolean)));
 
@@ -1295,6 +1563,8 @@ async function init() {
     renderBasisSummary();
     renderAllCharts();
     window.addEventListener('hashchange', onHashChange);
+    wireRandomCase();
+    document.getElementById('flow-reset').addEventListener('click', clearFilters);
     document.querySelectorAll('.quick-btn').forEach(btn => btn.addEventListener('click', () => {
       for (const k of FILTER_KEYS) setFilter(k, k === 'cveOnly' ? false : '');
       for (const [k, v] of Object.entries(JSON.parse(btn.dataset.quick))) setFilter(k, v);
@@ -1340,4 +1610,5 @@ async function init() {
   }
 }
 
+wireRecordings();
 init();

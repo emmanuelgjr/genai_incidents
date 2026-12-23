@@ -7,12 +7,7 @@ from the live dataset (incident count + year range). Run at Pages-build time
 (pages.yml), so the shared-link preview always reflects the current dataset.
 Not committed / not drift-checked — it's a build artifact.
 
-Pure Pillow; no network. Mirrors the site's "Archive" palette (paper and
-ink, one rust accent) — updated alongside the WS6 colour-direction redesign
-so a shared link preview never shows the retired "amber threat console"
-look after the page itself has moved on. Renders on the LIGHT (paper)
-surface: it's the primary theme in this direction, and a static image can't
-follow the visitor's stored theme preference the way the page itself does.
+Pure Pillow; no network. Uses the site's header colours (docs/style.css).
 """
 
 from __future__ import annotations
@@ -26,11 +21,11 @@ ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data" / "incidents.min.json"
 OUT = ROOT / "docs" / "og-image.png"
 
-CANVAS = (255, 253, 248)  # --panel (light) #fffdf8 -- outer card surface
-PANEL = (247, 244, 237)   # --bg (light) #f7f4ed -- deeper paper tone, inset rect
-RUST = (154, 52, 18)      # --accent (light) #9a3412
-INK = (27, 26, 23)        # --ink (light) #1b1a17
-MUTED = (93, 90, 82)      # --muted (light) #5d5a52
+CANVAS = (11, 42, 51)      # header band #0b2a33
+PANEL = (18, 60, 70)       # header band, light end #123c46
+ACCENT = (95, 224, 199)    # header --accent #5fe0c7
+INK = (238, 248, 247)      # header --ink #eef8f7
+MUTED = (180, 207, 210)    # header --muted #b4cfd2
 W, H = 1200, 630
 
 
@@ -75,12 +70,12 @@ def main() -> None:
     img = Image.new("RGB", (W, H), CANVAS)
     draw = ImageDraw.Draw(img)
 
-    # Rust top rule + a deeper-paper inset panel for the count.
-    draw.rectangle([0, 0, W, 8], fill=RUST)
+    # Accent top rule + an inset panel for the count.
+    draw.rectangle([0, 0, W, 8], fill=ACCENT)
     draw.rectangle([64, 360, 1136, 566], fill=PANEL)
 
     draw.text((64, 70), "GenAI & Agentic AI", font=_font(72, bold=True), fill=INK)
-    draw.text((64, 150), "Security Incidents", font=_font(72, bold=True), fill=RUST)
+    draw.text((64, 150), "Security Incidents", font=_font(72, bold=True), fill=ACCENT)
 
     # Big number.
     draw.text((64, 384), f"{count:,}", font=_font(132, bold=True), fill=INK)
@@ -108,8 +103,8 @@ def main() -> None:
         raise SystemExit(f"og-image: taxonomy line wraps to {len(lines)} lines: {lines}")
     for i, line in enumerate(lines):
         draw.text((64, 268 + 36 * i), line, font=tax_font, fill=MUTED)
-    draw.text((760, 470), "open data · CC-BY-SA-4.0", font=_font(26), fill=RUST)
-    draw.text((760, 510), "emmanuelgjr.github.io/genai_incidents",
+    draw.text((690, 470), "open data · CC-BY-SA-4.0", font=_font(26), fill=ACCENT)
+    draw.text((690, 510), "emmanuelgjr.github.io/genai_incidents",
               font=_font(24), fill=MUTED)
 
     OUT.parent.mkdir(parents=True, exist_ok=True)
