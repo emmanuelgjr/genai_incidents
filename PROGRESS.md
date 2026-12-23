@@ -1355,6 +1355,15 @@ The gate then re-runs only the Verification blocks plus string checks.
       - my own Wilson: (23,30) = 0.5907–0.8821; REVIEW 188.87 (144.46–217.07) matches;
       - committed blobs: 0 CR / 0 control bytes.
     - **SCOPED RE-GATE sent to `gate-d199`** (asked to resolve 5-vs-9 and grep for stale 183 / 41-of-54).
+  - **✅ D198 changed-lines check PASS (gate-d198 on abf7dcab; diff f70a07aa..abf7dcab).** DEFECTS: none. Verdict as returned (agreement 5), condensed:
+    - The reply clause is applied in the gate's wording ("roughly half" = eval :50 15/30 and the gate's seeded 14/30).
+    - **The §8 marker is accurate.** The gate's 22 counted INC-02805 by title: its index was a regex over each row's full JSON, and INC-02805 has cve_ids null and source_ids ["AVID-2026-R0058"]. The gate re-ran the foreman's structured route and got 21, so 22 = 21+1 is confirmed.
+    - U1, U3, U10 (589 re-derived) and U11 match.
+    - **CI green on abf7dcab:** Validate 50833089570, Windows 50833089824, a11y 50833089631, required-gate, package-compat, CodeQL. Bytes clean.
+    - **CONDITION (foreman premise wrong, 7c):** the brief said "the reply follows the ruling", but the draft still had 3 "no decision has been made" sentences, and Body 2 was moot under D200. D200(3) puts the adaptation on the foreman.
+  - **D200(3) DONE by the foreman as 220afe94** (reply draft only). The draft is adapted to option B: it removes the decline body, drops the free-text question, and lists 8 factual sentences with their sources.
+    - **Foreman string check [R]:** D200 at PROGRESS:1308; eval :50 (15 no match); eval :283 OWASP "(2025)"; DATA_DICTIONARY:45; MASTER_IMPROVEMENT_PLAN invariant 10; eval :442/:462 SHA256SUMS pin; eval :469 structured-facts scope; 8/8 AIID [R].
+    - 0 CR / 0 control bytes. **Changed-lines check sent to `gate-d198`.** #156 merges on its PASS plus green CI.
   - **⛔⛔ D199 BOUNCE #2 (gate-d199 scoped re-gate on 73f2ecdc) → ESCALATED TO THE USER (protocol step 6).** Two prose defects; **D1–D4 verified correct [R].** CI on 73f2ecdc was PENDING at verdict time (validate 50834662412, windows 50834662439), which also blocks a PASS under 7e.
     1. **The banner (md:5) claims every affected passage carries a dated note; 4 do not.**
        - md:117 option (a) "183 of 244 (138-213)" should be 189 (145-217);
