@@ -1,73 +1,65 @@
 # D198 reply DRAFT for issue #148 (NOT POSTED; the user posts)
 
-**Date:** 2026-12-20, revised after gate-d198 bounce #1 · DRAFT, do-not-regenerate
-record. The audit (`docs/audits/D198-swarmproof-source-eval-2026-12-20.md`) leaves
-the decision to ingest, and the choice of option, to the user. This draft
-commits to nothing and states no general claim about this project's ingest
-practice (the first version did, and the gate refuted it). It carries no personal
-details beyond the public repository owner handle. Pick ONE body after ruling.
+**Date:** 2026-12-20; adapted 2026-12-23 to user ruling D200 · DRAFT,
+do-not-regenerate record. Earlier versions (before the ruling) are in git history
+at 5ba77f0c, f70a07aa and abf7dcab; their "no decision has been made" status and
+the decline body no longer apply. The evaluation is
+`docs/audits/D198-swarmproof-source-eval-2026-12-20.md`. This draft carries no
+personal details beyond the public repository owner handle. It commits to no date.
 
 ---
 
-## Body 1 (questions only; no commitment)
+## Reply (adapted to D200: facts + links, built in-house)
 
 Thanks, @MarouaBoud, for the detailed proposal and for the offer of an adapter.
 
-We have read `swarmproof/agent-postmortems`. No decision has been made on whether
-to add it as a source, so this is a set of observations and questions.
+We have reviewed `swarmproof/agent-postmortems` and plan to add it as an upstream
+source, in a limited form: structured facts (identifiers, dates, incident type,
+CVE ids) and links to your records and their cited sources. We will not copy the
+free-text fields or your framework mappings. Your `mappings` use the 2025 edition
+of the OWASP LLM Top 10, and ours use the 2026 edition, so those codes would not
+carry across in any case.
 
-What we noted:
+A meaningful share of your records overlap with entries we already hold (for
+example the ones you cross-reference to the AI Incident Database), so for those
+the main gain is the extra source links. Roughly half we did not find in our
+corpus, and those may become new entries.
 
-- The data licence is stated consistently as CC-BY-4.0 (README, `LICENSE-DATA`,
-  ADR-0009) and the code as Apache-2.0.
-- A meaningful share of the records overlap with entries we already hold, for
-  example the ones you cross-reference to the AI Incident Database. If we did
-  proceed, our evaluation suggests the value would be primary-source links for
-  the records we already hold, and possibly new entries for roughly half of the
-  records, which we did not find in our corpus, and that we would keep to
-  structured facts and links.
-- Your `mappings` use the 2025 edition of the OWASP LLM Top 10. Ours use the 2026
-  edition, so we would not copy those codes across.
+On the adapter: thank you, but we will write it ourselves, so that fetching,
+licence notes and our build stay in one place. The attribution will be recorded in
+our `docs/SOURCE_LICENSES.md` alongside the change that adds the source.
 
-Questions, so that we honour your terms exactly if we proceed:
+Two questions, so that we honour your terms exactly:
 
 1. `LICENSE-DATA` is the unmodified CC BY 4.0 text and names no licensor. What
    attribution string would you like for the data?
-2. For the free-text fields (`summary`, `trigger`, `root_cause`, `detection`,
-   `prevention` and similar): are they in your own words, or can they include text
-   drafted by the optional auto-draft layer, or passages taken from the cited pages?
-3. If we used a tagged release asset (with `SHA256SUMS`) as a pin, is that the copy
-   you would recommend rather than `main`?
+2. We plan to pin a tagged release asset (with `SHA256SUMS`) rather than `main`.
+   Is that the copy you would recommend?
 
-On the adapter: we have not decided anything yet, including who would write one.
-Thank you again for the offer; we will update this issue when there is a decision.
+We will update this issue when the change lands.
 
 ---
 
-## Body 2 (use only if the user rules "decline")
+## Factual sentences in this draft (for the foreman's string-check)
 
-Thanks, @MarouaBoud, for the proposal and for the offer of an adapter. We have
-looked at `swarmproof/agent-postmortems` and, after review, have decided not to add
-it as an upstream source for now. [Reason: for this repository's maintainer to state;
-the evaluation does not supply one for this body.] This is not a judgement on the quality of your project. We are happy to
-reopen the question if circumstances change.
+1. "plan to add it ... structured facts ... and links ... will not copy the
+   free-text fields or your framework mappings": D200(2) on the board (option B:
+   facts + links only, no upstream free text or labels).
+2. "Your `mappings` use the 2025 edition ... ours use the 2026 edition": eval
+   section 0.5 / upstream `schema/framework-mappings.yaml` line 13 "(2025)" (gate);
+   `docs/DATA_DICTIONARY.md` line 45 (`owasp_llm` 2026).
+3. "A meaningful share ... overlap ... for example the ones you cross-reference to
+   the AI Incident Database": 8 of 8 feed AIID ids are corpus source ids (foreman
+   [R], 2026-12-21).
+4. "Roughly half we did not find in our corpus": eval line 50 (15 of 30 no match),
+   gate seeded sample 14 of 30 (U3).
+5. "we will write it ourselves": D200(2), the proposer's adapter PR declined.
+6. "attribution will be recorded in our `docs/SOURCE_LICENSES.md` alongside the
+   change that adds the source": invariant 10 (MASTER_IMPROVEMENT_PLAN.md).
+7. "unmodified CC BY 4.0 text and names no licensor": gate R6 (byte-identical to
+   the CC BY 4.0 legalcode.txt), U5.
+8. "tagged release asset (with `SHA256SUMS`)": eval section 0 / reply questions;
+   pin by sha256 per U6.
 
----
-
-## Factual sentences about OUR repo remaining in this draft (for the foreman's string-check)
-
-1. Body 1: "A meaningful share of the records overlap with entries we already hold,
-   for example the ones you cross-reference to the AI Incident Database." (Eval:
-   8 of 8 cited AIID ids are corpus source ids; gate: 72 of 181 share a hard id or
-   normalised URL.)
-2. Body 1: "Ours [OWASP LLM mappings] use the 2026 edition." (`docs/DATA_DICTIONARY.md`
-   line 45: `owasp_llm` is the 2026 edition, renumbered 2026-08-17.)
-3. Body 1: "No decision has been made on whether to add it as a source" and "we have
-   not decided anything yet, including who would write one." (Status claim; true
-   until the user rules.)
-4. Body 2: "overlap with records we already hold." (Same as 1.)
-
-The conditional sentences ("If we did proceed, our evaluation suggests...", "we
-would keep to structured facts and links", "we would not copy those codes across")
-describe the evaluation's recommendation, not current practice; the foreman should
-confirm the user is content to say even that before posting.
+The free-text provenance question of the earlier draft is dropped: under D200 the
+free-text fields are not ingested, so the answer no longer changes what we do.
