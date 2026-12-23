@@ -1453,6 +1453,18 @@ The gate then re-runs only the Verification blocks plus string checks.
     - `exclude_suppress_source_ids` (1,297 static keys captured in July from the 25 non-GenAI exclude buckets) includes **CVE-2025-53773 (GitHub Copilot RCE)** and **CVE-2026-42271**. Both are GenAI-relevant and are present in ingest (cve_incidents.json, cve_nvd_expanded.json, cisa_kev.json).
     - The suppression drops them BEFORE dedupe, so they are **missing from the corpus as collateral**: they were bridged into a non-GenAI bucket at capture time. No AI-relevance re-gate was applied to exclude-bucket constituents (the manifest asks for one only for splits).
     - **New follow-up D207 (OPEN, WS4; needs the user's ruling before any change):** audit the 1,297 suppressed keys for GenAI-relevant constituents. D200 is briefed to measure this read-only as input.
+  - **D203 REPORTED** (`d203-scribe`; committed by the foreman as **25533c2b**, ls-remote equal; draft PR **#160**). It changes 3 files:
+    - a DATASHEET Limitations bullet "Dedupe precision (multi-CVE merges)";
+    - docs/audits/D203-issue88-update-draft-2026-12-23.md (DRAFT; the user posts);
+    - a D199 dated note at md:47 (the scribe found it at :47, not :45).
+    - **Foreman checks [R]:**
+      - #87 = the #36 guard (merged 2026-07-03), so the scribe's unverified PR number holds;
+      - the INC-00004 exclusion is consistent (99cbcd0d at 2026-07-12 22:33 -0400 = 2026-07-13 UTC; its deprecation record is dated 2026-07-13);
+      - check_stats_drift / render_docs_stats --check / check_live_docs clean (run with `python -s -E`, because `-I` breaks the scripts' sibling imports);
+      - 0 CR / 0 control bytes;
+      - "two data nits" is correct, since the md note is done here.
+    - Scribe's live-surface search: no contradictions (README:351 is accurate for new merges).
+    - **GATE DISPATCHED** `gate-d203` (detached worktree C:/repos/gi-wt-gate-d203 @25533c2b).
   - **DISPATCHED D200 ingest:** pipeline-engineer `d200-ingest`; worktree C:/repos/gi-wt-d200; branch ws4/d200-swarmproof-ingest-2026-12-23 @d2e500f6, pushed. The brief requires:
     - the 2026.11.3 asset pinned by sha256 via ingest/common.py, stripped to the admitted fields;
     - join-before-add on AIID/OECD/CVE + reviewed title, not URL alone, with a fire-proven matcher;
