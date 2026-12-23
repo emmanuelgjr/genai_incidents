@@ -193,10 +193,10 @@ Curator dependency (merge_owasp, legacy_owasp, published): 41 of the 57 have a h
 | system | gated | micro P | micro R | micro F1 | macro F1 | labels | TP | FP | FN | empty preds | mean pred size |
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | merge_text | yes | 0.176 | 0.013 | 0.024 | 0.007 | 155 | 6 | 28 | 451 | 23 | 0.60 |
-| merge_owasp | yes | 0.165 | 0.050 | 0.077 | 0.016 | 156 | 23 | 116 | 434 | 20 | 2.44 |
-| legacy_owasp | yes | 0.161 | 0.127 | 0.142 | 0.039 | 160 | 58 | 303 | 399 | 20 | 6.33 |
+| merge_owasp | yes | 0.164 | 0.050 | 0.077 | 0.016 | 156 | 23 | 117 | 434 | 20 | 2.46 |
+| legacy_owasp | yes | 0.159 | 0.127 | 0.141 | 0.039 | 160 | 58 | 307 | 399 | 20 | 6.40 |
 | merge_as_ingested | no | 0.298 | 0.037 | 0.066 | 0.003 | 154 | 17 | 40 | 440 | 0 | 1.00 |
-| published | no | 0.209 | 0.149 | 0.174 | 0.065 | 159 | 68 | 257 | 389 | 0 | 5.70 |
+| published | no | 0.209 | 0.149 | 0.174 | 0.065 | 159 | 68 | 258 | 389 | 0 | 5.72 |
 | naive_top_k (k=8) | no | 0.235 | 0.234 | 0.234 | 0.020 | 154 | 107 | 349 | 350 | 0 | 8.00 |
 
 naive_top_k techniques (exact): `AML.T0065`, `AML.T0015`, `AML.T0051.001`, `AML.T0053`, `AML.T0047`, `AML.T0048.003`, `AML.T0048.000`, `AML.T0012`
@@ -206,10 +206,10 @@ naive_top_k techniques (exact): `AML.T0065`, `AML.T0015`, `AML.T0051.001`, `AML.
 | system | gated | micro P | micro R | micro F1 | macro F1 | labels | TP | FP | FN | empty preds | mean pred size |
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | merge_text | yes | 0.735 | 0.057 | 0.106 | 0.022 | 101 | 25 | 9 | 413 | 23 | 0.60 |
-| merge_owasp | yes | 0.412 | 0.128 | 0.195 | 0.040 | 101 | 56 | 80 | 382 | 20 | 2.39 |
-| legacy_owasp | yes | 0.299 | 0.178 | 0.223 | 0.068 | 103 | 78 | 183 | 360 | 20 | 4.58 |
+| merge_owasp | yes | 0.409 | 0.128 | 0.195 | 0.040 | 101 | 56 | 81 | 382 | 20 | 2.40 |
+| legacy_owasp | yes | 0.294 | 0.178 | 0.222 | 0.067 | 103 | 78 | 187 | 360 | 20 | 4.65 |
 | merge_as_ingested | no | 0.298 | 0.039 | 0.069 | 0.005 | 101 | 17 | 40 | 421 | 0 | 1.00 |
-| published | no | 0.393 | 0.240 | 0.298 | 0.114 | 102 | 105 | 162 | 333 | 0 | 4.68 |
+| published | no | 0.392 | 0.240 | 0.297 | 0.114 | 102 | 105 | 163 | 333 | 0 | 4.70 |
 | naive_top_k (k=8) | no | 0.309 | 0.322 | 0.315 | 0.037 | 101 | 141 | 315 | 297 | 0 | 8.00 |
 
 naive_top_k techniques (parent): `AML.T0048`, `AML.T0051`, `AML.T0065`, `AML.T0015`, `AML.T0010`, `AML.T0017`, `AML.T0053`, `AML.T0043`
@@ -224,14 +224,14 @@ naive_top_k techniques (parent): `AML.T0048`, `AML.T0051`, `AML.T0065`, `AML.T00
 | merge_text | exact | macro_f1 | 0.0070 | 0.0070 | **no** |
 | merge_text | parent | micro_f1 | 0.1059 | 0.1059 | yes |
 | merge_text | parent | macro_f1 | 0.0219 | 0.0219 | yes |
-| merge_owasp | exact | micro_f1 | 0.0771 | 0.0772 | yes |
+| merge_owasp | exact | micro_f1 | 0.0771 | 0.0771 | yes |
 | merge_owasp | exact | macro_f1 | 0.0159 | 0.0159 | **no** |
-| merge_owasp | parent | micro_f1 | 0.1948 | 0.1951 | yes |
-| merge_owasp | parent | macro_f1 | 0.0399 | 0.0400 | yes |
-| legacy_owasp | exact | micro_f1 | 0.1411 | 0.1418 | yes |
-| legacy_owasp | exact | macro_f1 | 0.0390 | 0.0392 | yes |
-| legacy_owasp | parent | micro_f1 | 0.2219 | 0.2232 | yes |
-| legacy_owasp | parent | macro_f1 | 0.0671 | 0.0676 | yes |
+| merge_owasp | parent | micro_f1 | 0.1948 | 0.1948 | yes |
+| merge_owasp | parent | macro_f1 | 0.0399 | 0.0399 | yes |
+| legacy_owasp | exact | micro_f1 | 0.1411 | 0.1411 | yes |
+| legacy_owasp | exact | macro_f1 | 0.0390 | 0.0390 | yes |
+| legacy_owasp | parent | micro_f1 | 0.2219 | 0.2219 | yes |
+| legacy_owasp | parent | macro_f1 | 0.0671 | 0.0671 | yes |
 
 #### Mapping-table cells
 
@@ -247,12 +247,12 @@ naive_top_k techniques (parent): `AML.T0048`, `AML.T0051`, `AML.T0065`, `AML.T00
 | `merge_and_dedupe.LLM_TO_ATLAS` | LLM06 | AML.T0029 | `AML.T0029` Denial of AI Service | 2 / 2 | 7 | 0 / 0 | 0 | 0 / 0 |
 | `merge_and_dedupe.LLM_TO_ATLAS` | LLM08 | AML.T0056 -> | `AML.T0085.003` System Instructions | 0 / 4 | 2 | 0 / 0 | 0 | 0 / 0 |
 | `merge_and_dedupe.LLM_TO_ATLAS` | LLM09 | AML.T0066 | `AML.T0066` Retrieval Content Crafting | 2 / 2 | 2 | 1 / 1 | 0 | 0 / 0 |
-| `merge_and_dedupe.LLM_TO_ATLAS` | LLM10 | AML.T0050 | `AML.T0050` Command and Scripting Interpreter | 2 / 2 | 13 | 1 / 1 | 4 | 1 / 1 |
+| `merge_and_dedupe.LLM_TO_ATLAS` | LLM10 | AML.T0050 | `AML.T0050` Command and Scripting Interpreter | 2 / 2 | 14 | 1 / 1 | 4 | 1 / 1 |
 | `merge_and_dedupe.ASI_TO_ATLAS` | ASI01 | AML.T0051 | `AML.T0051` LLM Prompt Injection | 1 / 23 | 15 | 1 / 12 | 0 | 0 / 0 |
 | `merge_and_dedupe.ASI_TO_ATLAS` | ASI02 | AML.T0053 | `AML.T0053` AI Agent Tool Invocation | 13 / 13 | 18 | 7 / 7 | 0 | 0 / 0 |
 | `merge_and_dedupe.ASI_TO_ATLAS` | ASI03 | AML.T0012 | `AML.T0012` Valid Accounts | 9 / 9 | 7 | 3 / 3 | 0 | 0 / 0 |
 | `merge_and_dedupe.ASI_TO_ATLAS` | ASI04 | AML.T0010 | `AML.T0010` Supply Chain Compromise | 1 / 15 | 19 | 1 / 12 | 0 | 0 / 0 |
-| `merge_and_dedupe.ASI_TO_ATLAS` | ASI05 | AML.T0050 | `AML.T0050` Command and Scripting Interpreter | 2 / 2 | 11 | 1 / 1 | 0 | 0 / 0 |
+| `merge_and_dedupe.ASI_TO_ATLAS` | ASI05 | AML.T0050 | `AML.T0050` Command and Scripting Interpreter | 2 / 2 | 12 | 1 / 1 | 0 | 0 / 0 |
 | `merge_and_dedupe.ASI_TO_ATLAS` | ASI06 | AML.T0066 | `AML.T0066` Retrieval Content Crafting | 2 / 2 | 9 | 2 / 2 | 0 | 0 / 0 |
 | `merge_and_dedupe.ASI_TO_ATLAS` | ASI07 | AML.T0053 | `AML.T0053` AI Agent Tool Invocation | 13 / 13 | 3 | 1 / 1 | 0 | 0 / 0 |
 | `merge_and_dedupe.ASI_TO_ATLAS` | ASI08 | AML.T0048 | `AML.T0048` External Harms | 4 / 29 | 2 | 0 / 2 | 0 | 0 / 0 |
@@ -282,8 +282,8 @@ naive_top_k techniques (parent): `AML.T0048`, `AML.T0051`, `AML.T0065`, `AML.T00
 | `parse_existing.LLM_TO_ATLAS` | LLM08 | AML.T0067 | `AML.T0067` LLM Response Components Manipulation | 0 / 2 | 2 | 0 / 0 | - | - |
 | `parse_existing.LLM_TO_ATLAS` | LLM09 | AML.T0066 | `AML.T0066` Retrieval Content Crafting | 2 / 2 | 2 | 1 / 1 | - | - |
 | `parse_existing.LLM_TO_ATLAS` | LLM09 | AML.T0070 | `AML.T0070` RAG Poisoning | 3 / 3 | 2 | 2 / 2 | - | - |
-| `parse_existing.LLM_TO_ATLAS` | LLM10 | AML.T0050 | `AML.T0050` Command and Scripting Interpreter | 2 / 2 | 13 | 1 / 1 | - | - |
-| `parse_existing.LLM_TO_ATLAS` | LLM10 | AML.T0060 | `AML.T0060` Publish Hallucinated Entities | 1 / 1 | 13 | 1 / 1 | - | - |
+| `parse_existing.LLM_TO_ATLAS` | LLM10 | AML.T0050 | `AML.T0050` Command and Scripting Interpreter | 2 / 2 | 14 | 1 / 1 | - | - |
+| `parse_existing.LLM_TO_ATLAS` | LLM10 | AML.T0060 | `AML.T0060` Publish Hallucinated Entities | 1 / 1 | 14 | 1 / 1 | - | - |
 | `parse_existing.ASI_TO_ATLAS` | ASI01 | AML.T0051 | `AML.T0051` LLM Prompt Injection | 1 / 23 | 15 | 1 / 12 | - | - |
 | `parse_existing.ASI_TO_ATLAS` | ASI02 | AML.T0053 | `AML.T0053` AI Agent Tool Invocation | 13 / 13 | 18 | 7 / 7 | - | - |
 | `parse_existing.ASI_TO_ATLAS` | ASI02 | AML.T0050 | `AML.T0050` Command and Scripting Interpreter | 2 / 2 | 18 | 1 / 1 | - | - |
@@ -291,9 +291,9 @@ naive_top_k techniques (parent): `AML.T0048`, `AML.T0051`, `AML.T0065`, `AML.T00
 | `parse_existing.ASI_TO_ATLAS` | ASI03 | AML.T0055 | `AML.T0055` Unsecured Credentials | 7 / 7 | 7 | 2 / 2 | - | - |
 | `parse_existing.ASI_TO_ATLAS` | ASI04 | AML.T0010 | `AML.T0010` Supply Chain Compromise | 1 / 15 | 19 | 1 / 12 | - | - |
 | `parse_existing.ASI_TO_ATLAS` | ASI04 | AML.T0010.001 | `AML.T0010.001` Software | 5 / 15 | 19 | 5 / 12 | - | - |
-| `parse_existing.ASI_TO_ATLAS` | ASI05 | AML.T0050 | `AML.T0050` Command and Scripting Interpreter | 2 / 2 | 11 | 1 / 1 | - | - |
-| `parse_existing.ASI_TO_ATLAS` | ASI05 | AML.T0011 | `AML.T0011` User Execution | 2 / 10 | 11 | 1 / 5 | - | - |
-| `parse_existing.ASI_TO_ATLAS` | ASI05 | AML.T0049 | `AML.T0049` Exploit Public-Facing Application | 4 / 4 | 11 | 2 / 2 | - | - |
+| `parse_existing.ASI_TO_ATLAS` | ASI05 | AML.T0050 | `AML.T0050` Command and Scripting Interpreter | 2 / 2 | 12 | 1 / 1 | - | - |
+| `parse_existing.ASI_TO_ATLAS` | ASI05 | AML.T0011 | `AML.T0011` User Execution | 2 / 10 | 12 | 1 / 5 | - | - |
+| `parse_existing.ASI_TO_ATLAS` | ASI05 | AML.T0049 | `AML.T0049` Exploit Public-Facing Application | 4 / 4 | 12 | 2 / 2 | - | - |
 | `parse_existing.ASI_TO_ATLAS` | ASI06 | AML.T0066 | `AML.T0066` Retrieval Content Crafting | 2 / 2 | 9 | 2 / 2 | - | - |
 | `parse_existing.ASI_TO_ATLAS` | ASI06 | AML.T0020 | `AML.T0020` Training Data Poisoning | 3 / 3 | 9 | 1 / 1 | - | - |
 | `parse_existing.ASI_TO_ATLAS` | ASI06 | AML.T0059 | `AML.T0059` Erode Dataset Integrity | 1 / 1 | 9 | 0 / 0 | - | - |
@@ -357,7 +357,7 @@ Columns per system: P / R / F1 (predicted count).
 | `AML.T0010.003` | Model Repository | 4 | 0.000 / 0.000 / 0.000 (0) | 0.000 / 0.000 / 0.000 (0) | 0.211 / 1.000 / 0.348 (19) | 0.000 / 0.000 / 0.000 (5) |
 | `AML.T0017.000` | Adversarial AI Attacks | 4 | 0.000 / 0.000 / 0.000 (0) | 0.000 / 0.000 / 0.000 (0) | 0.000 / 0.000 / 0.000 (0) | 0.000 / 0.000 / 0.000 (0) |
 | `AML.T0048` | External Harms | 4 | 0.000 / 0.000 / 0.000 (0) | 0.000 / 0.000 / 0.000 (4) | 0.000 / 0.000 / 0.000 (17) | 0.000 / 0.000 / 0.000 (17) |
-| `AML.T0049` | Exploit Public-Facing Application | 4 | 0.000 / 0.000 / 0.000 (0) | 0.000 / 0.000 / 0.000 (0) | 0.182 / 0.500 / 0.267 (11) | 0.250 / 0.250 / 0.250 (4) |
+| `AML.T0049` | Exploit Public-Facing Application | 4 | 0.000 / 0.000 / 0.000 (0) | 0.000 / 0.000 / 0.000 (0) | 0.167 / 0.500 / 0.250 (12) | 0.250 / 0.250 / 0.250 (4) |
 | `AML.T0074` | Masquerading | 4 | 0.000 / 0.000 / 0.000 (0) | 0.000 / 0.000 / 0.000 (0) | 0.000 / 0.000 / 0.000 (0) | 0.000 / 0.000 / 0.000 (0) |
 | `AML.T0078` | Drive-by Compromise | 4 | 0.000 / 0.000 / 0.000 (0) | 0.000 / 0.000 / 0.000 (0) | 0.000 / 0.000 / 0.000 (0) | 0.000 / 0.000 / 0.000 (0) |
 | `AML.T0135` | Outputs from AI Models | 4 | 0.000 / 0.000 / 0.000 (0) | 0.000 / 0.000 / 0.000 (0) | 0.000 / 0.000 / 0.000 (0) | 0.000 / 0.000 / 0.000 (0) |
@@ -392,7 +392,7 @@ Columns per system: P / R / F1 (predicted count).
 | `AML.T0008` | Acquire Infrastructure | 2 | 0.000 / 0.000 / 0.000 (0) | 0.000 / 0.000 / 0.000 (0) | 0.000 / 0.000 / 0.000 (0) | 0.000 / 0.000 / 0.000 (2) |
 | `AML.T0008.002` | Domains | 2 | 0.000 / 0.000 / 0.000 (0) | 0.000 / 0.000 / 0.000 (0) | 0.000 / 0.000 / 0.000 (0) | 0.000 / 0.000 / 0.000 (0) |
 | `AML.T0008.005` | AI Service Proxies | 2 | 0.000 / 0.000 / 0.000 (0) | 0.000 / 0.000 / 0.000 (0) | 0.000 / 0.000 / 0.000 (0) | 0.000 / 0.000 / 0.000 (0) |
-| `AML.T0011` | User Execution | 2 | 0.000 / 0.000 / 0.000 (0) | 0.000 / 0.000 / 0.000 (0) | 0.091 / 0.500 / 0.154 (11) | 0.100 / 0.500 / 0.167 (10) |
+| `AML.T0011` | User Execution | 2 | 0.000 / 0.000 / 0.000 (0) | 0.000 / 0.000 / 0.000 (0) | 0.083 / 0.500 / 0.143 (12) | 0.100 / 0.500 / 0.167 (10) |
 | `AML.T0011.000` | Unsafe AI Artifacts | 2 | 0.000 / 0.000 / 0.000 (0) | 0.000 / 0.000 / 0.000 (0) | 0.000 / 0.000 / 0.000 (0) | 0.000 / 0.000 / 0.000 (0) |
 | `AML.T0011.001` | Malicious Package | 2 | 0.000 / 0.000 / 0.000 (0) | 0.000 / 0.000 / 0.000 (0) | 0.000 / 0.000 / 0.000 (0) | 0.000 / 0.000 / 0.000 (0) |
 | `AML.T0018.001` | Modify AI Model Architecture | 2 | 0.000 / 0.000 / 0.000 (0) | 0.000 / 0.000 / 0.000 (0) | 0.000 / 0.000 / 0.000 (0) | 0.000 / 0.000 / 0.000 (0) |
@@ -401,7 +401,7 @@ Columns per system: P / R / F1 (predicted count).
 | `AML.T0043.000` | White-Box Optimization | 2 | 0.000 / 0.000 / 0.000 (0) | 0.000 / 0.000 / 0.000 (0) | 0.000 / 0.000 / 0.000 (0) | 0.000 / 0.000 / 0.000 (1) |
 | `AML.T0043.001` | Black-Box Optimization | 2 | 0.000 / 0.000 / 0.000 (0) | 0.000 / 0.000 / 0.000 (0) | 0.000 / 0.000 / 0.000 (0) | 0.000 / 0.000 / 0.000 (1) |
 | `AML.T0048.001` | Reputational Harm | 2 | 0.000 / 0.000 / 0.000 (0) | 0.000 / 0.000 / 0.000 (0) | 0.143 / 1.000 / 0.250 (14) | 0.000 / 0.000 / 0.000 (1) |
-| `AML.T0050` | Command and Scripting Interpreter | 2 | 0.250 / 0.500 / 0.333 (4) | 0.062 / 0.500 / 0.111 (16) | 0.045 / 0.500 / 0.083 (22) | 0.059 / 0.500 / 0.105 (17) |
+| `AML.T0050` | Command and Scripting Interpreter | 2 | 0.250 / 0.500 / 0.333 (4) | 0.059 / 0.500 / 0.105 (17) | 0.043 / 0.500 / 0.080 (23) | 0.056 / 0.500 / 0.100 (18) |
 | `AML.T0051.002` | Triggered | 2 | 0.000 / 0.000 / 0.000 (0) | 0.000 / 0.000 / 0.000 (0) | 0.000 / 0.000 / 0.000 (0) | 0.000 / 0.000 / 0.000 (0) |
 | `AML.T0052` | Phishing | 2 | 0.000 / 0.000 / 0.000 (0) | 0.000 / 0.000 / 0.000 (0) | 0.000 / 0.000 / 0.000 (0) | 0.000 / 0.000 / 0.000 (0) |
 | `AML.T0063` | Discover AI Model Outputs | 2 | 0.000 / 0.000 / 0.000 (0) | 0.000 / 0.000 / 0.000 (0) | 0.000 / 0.000 / 0.000 (0) | 0.000 / 0.000 / 0.000 (0) |
@@ -444,7 +444,7 @@ Columns per system: P / R / F1 (predicted count).
 | `AML.T0051` | LLM Prompt Injection | 1 | 0.062 / 1.000 / 0.118 (16) | 0.053 / 1.000 / 0.100 (19) | 0.053 / 1.000 / 0.100 (19) | 0.053 / 1.000 / 0.100 (19) |
 | `AML.T0052.000` | Spearphishing via Social Engineering LLM | 1 | 0.000 / 0.000 / 0.000 (0) | 0.000 / 0.000 / 0.000 (0) | 0.000 / 0.000 / 0.000 (0) | 0.000 / 0.000 / 0.000 (0) |
 | `AML.T0059` | Erode Dataset Integrity | 1 | 0.000 / 0.000 / 0.000 (0) | 0.000 / 0.000 / 0.000 (0) | 0.071 / 1.000 / 0.133 (14) | 0.000 / 0.000 / 0.000 (3) |
-| `AML.T0060` | Publish Hallucinated Entities | 1 | 0.000 / 0.000 / 0.000 (0) | 0.000 / 0.000 / 0.000 (0) | 0.077 / 1.000 / 0.143 (13) | 0.000 / 0.000 / 0.000 (3) |
+| `AML.T0060` | Publish Hallucinated Entities | 1 | 0.000 / 0.000 / 0.000 (0) | 0.000 / 0.000 / 0.000 (0) | 0.071 / 1.000 / 0.133 (14) | 0.000 / 0.000 / 0.000 (3) |
 | `AML.T0061` | LLM Prompt Self-Replication | 1 | 0.000 / 0.000 / 0.000 (0) | 0.000 / 0.000 / 0.000 (0) | 0.000 / 0.000 / 0.000 (0) | 0.000 / 0.000 / 0.000 (0) |
 | `AML.T0062` | Discover LLM Hallucinations | 1 | 0.000 / 0.000 / 0.000 (0) | 0.000 / 0.000 / 0.000 (0) | 0.000 / 0.000 / 0.000 (0) | 1.000 / 1.000 / 1.000 (1) |
 | `AML.T0064` | Gather RAG-Indexed Targets | 1 | 0.000 / 0.000 / 0.000 (0) | 0.000 / 0.000 / 0.000 (0) | 0.000 / 0.000 / 0.000 (0) | 0.000 / 0.000 / 0.000 (0) |

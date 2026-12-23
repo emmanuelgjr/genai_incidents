@@ -14,8 +14,8 @@
 <rect x="220" y="102" width="480.0" height="14" fill="#0a58ca" rx="2"><title>Agentic Supply Chain Vulnerabilities: 8,103</title></rect>
 <text x="706.0" y="113" fill="#666">8,103</text>
 <text x="212" y="135" text-anchor="end" fill="#333">ASI05 · Unexpected Code Execution (RCE)</text>
-<rect x="220" y="124" width="230.4" height="14" fill="#0a58ca" rx="2"><title>Unexpected Code Execution (RCE): 3,890</title></rect>
-<text x="456.4" y="135" fill="#666">3,890</text>
+<rect x="220" y="124" width="337.9" height="14" fill="#0a58ca" rx="2"><title>Unexpected Code Execution (RCE): 5,704</title></rect>
+<text x="563.9" y="135" fill="#666">5,704</text>
 <text x="212" y="157" text-anchor="end" fill="#333">ASI06 · Memory &amp; Context Poisoning</text>
 <rect x="220" y="146" width="8.2" height="14" fill="#0a58ca" rx="2"><title>Memory &amp; Context Poisoning: 139</title></rect>
 <text x="234.2" y="157" fill="#666">139</text>
