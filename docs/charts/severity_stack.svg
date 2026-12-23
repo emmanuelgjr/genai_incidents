@@ -19,23 +19,23 @@
 <rect x="195.4" y="201.8" width="39.1" height="1.2" fill="#8a6d00"><title>2018 Medium: 54</title></rect>
 <text x="214.9" y="218" text-anchor="middle" fill="#666">2018</text>
 <rect x="244.2" y="203.4" width="39.1" height="0.6" fill="#b40000"><title>2019 Critical: 27</title></rect>
-<rect x="244.2" y="202.8" width="39.1" height="0.6" fill="#cc4400"><title>2019 High: 26</title></rect>
-<rect x="244.2" y="201.4" width="39.1" height="1.4" fill="#8a6d00"><title>2019 Medium: 63</title></rect>
+<rect x="244.2" y="202.8" width="39.1" height="0.6" fill="#cc4400"><title>2019 High: 25</title></rect>
+<rect x="244.2" y="201.4" width="39.1" height="1.4" fill="#8a6d00"><title>2019 Medium: 64</title></rect>
 <rect x="244.2" y="201.3" width="39.1" height="0.0" fill="#2a7f2a"><title>2019 Low: 2</title></rect>
 <text x="263.8" y="218" text-anchor="middle" fill="#666">2019</text>
 <rect x="293.1" y="199.4" width="39.1" height="4.6" fill="#b40000"><title>2020 Critical: 204</title></rect>
-<rect x="293.1" y="189.8" width="39.1" height="9.6" fill="#cc4400"><title>2020 High: 426</title></rect>
-<rect x="293.1" y="181.8" width="39.1" height="8.0" fill="#8a6d00"><title>2020 Medium: 355</title></rect>
+<rect x="293.1" y="194.6" width="39.1" height="4.8" fill="#cc4400"><title>2020 High: 214</title></rect>
+<rect x="293.1" y="181.8" width="39.1" height="12.8" fill="#8a6d00"><title>2020 Medium: 567</title></rect>
 <rect x="293.1" y="181.7" width="39.1" height="0.0" fill="#2a7f2a"><title>2020 Low: 1</title></rect>
 <text x="312.6" y="218" text-anchor="middle" fill="#666">2020</text>
 <rect x="341.9" y="200.7" width="39.1" height="3.3" fill="#b40000"><title>2021 Critical: 147</title></rect>
-<rect x="341.9" y="194.4" width="39.1" height="6.3" fill="#cc4400"><title>2021 High: 280</title></rect>
-<rect x="341.9" y="186.5" width="39.1" height="7.8" fill="#8a6d00"><title>2021 Medium: 347</title></rect>
+<rect x="341.9" y="196.7" width="39.1" height="4.0" fill="#cc4400"><title>2021 High: 175</title></rect>
+<rect x="341.9" y="186.5" width="39.1" height="10.2" fill="#8a6d00"><title>2021 Medium: 452</title></rect>
 <rect x="341.9" y="184.5" width="39.1" height="2.1" fill="#2a7f2a"><title>2021 Low: 92</title></rect>
 <text x="361.4" y="218" text-anchor="middle" fill="#666">2021</text>
 <rect x="390.7" y="201.1" width="39.1" height="2.9" fill="#b40000"><title>2022 Critical: 130</title></rect>
-<rect x="390.7" y="194.1" width="39.1" height="6.9" fill="#cc4400"><title>2022 High: 307</title></rect>
-<rect x="390.7" y="180.8" width="39.1" height="13.3" fill="#8a6d00"><title>2022 Medium: 589</title></rect>
+<rect x="390.7" y="194.2" width="39.1" height="6.9" fill="#cc4400"><title>2022 High: 306</title></rect>
+<rect x="390.7" y="180.8" width="39.1" height="13.3" fill="#8a6d00"><title>2022 Medium: 590</title></rect>
 <rect x="390.7" y="179.7" width="39.1" height="1.1" fill="#2a7f2a"><title>2022 Low: 49</title></rect>
 <text x="410.3" y="218" text-anchor="middle" fill="#666">2022</text>
 <rect x="439.6" y="200.7" width="39.1" height="3.3" fill="#b40000"><title>2023 Critical: 146</title></rect>
@@ -44,18 +44,18 @@
 <rect x="439.6" y="181.5" width="39.1" height="0.5" fill="#2a7f2a"><title>2023 Low: 23</title></rect>
 <text x="459.1" y="218" text-anchor="middle" fill="#666">2023</text>
 <rect x="488.4" y="197.1" width="39.1" height="6.9" fill="#b40000"><title>2024 Critical: 305</title></rect>
-<rect x="488.4" y="184.2" width="39.1" height="12.9" fill="#cc4400"><title>2024 High: 573</title></rect>
-<rect x="488.4" y="167.0" width="39.1" height="17.2" fill="#8a6d00"><title>2024 Medium: 762</title></rect>
+<rect x="488.4" y="184.2" width="39.1" height="12.9" fill="#cc4400"><title>2024 High: 572</title></rect>
+<rect x="488.4" y="167.0" width="39.1" height="17.2" fill="#8a6d00"><title>2024 Medium: 763</title></rect>
 <rect x="488.4" y="166.0" width="39.1" height="1.0" fill="#2a7f2a"><title>2024 Low: 45</title></rect>
 <text x="507.9" y="218" text-anchor="middle" fill="#666">2024</text>
 <rect x="537.2" y="195.5" width="39.1" height="8.5" fill="#b40000"><title>2025 Critical: 378</title></rect>
-<rect x="537.2" y="178.4" width="39.1" height="17.1" fill="#cc4400"><title>2025 High: 758</title></rect>
-<rect x="537.2" y="157.2" width="39.1" height="21.2" fill="#8a6d00"><title>2025 Medium: 937</title></rect>
+<rect x="537.2" y="178.5" width="39.1" height="17.0" fill="#cc4400"><title>2025 High: 753</title></rect>
+<rect x="537.2" y="157.2" width="39.1" height="21.3" fill="#8a6d00"><title>2025 Medium: 942</title></rect>
 <rect x="537.2" y="155.6" width="39.1" height="1.6" fill="#2a7f2a"><title>2025 Low: 70</title></rect>
 <text x="556.8" y="218" text-anchor="middle" fill="#666">2025</text>
 <rect x="586.1" y="174.7" width="39.1" height="29.3" fill="#b40000"><title>2026 Critical: 1,296</title></rect>
-<rect x="586.1" y="103.2" width="39.1" height="71.5" fill="#cc4400"><title>2026 High: 3,169</title></rect>
-<rect x="586.1" y="34.3" width="39.1" height="68.9" fill="#8a6d00"><title>2026 Medium: 3,053</title></rect>
+<rect x="586.1" y="119.7" width="39.1" height="55.1" fill="#cc4400"><title>2026 High: 2,440</title></rect>
+<rect x="586.1" y="34.3" width="39.1" height="85.4" fill="#8a6d00"><title>2026 Medium: 3,782</title></rect>
 <rect x="586.1" y="30.0" width="39.1" height="4.3" fill="#2a7f2a"><title>2026 Low: 190</title></rect>
 <text x="605.6" y="218" text-anchor="middle" fill="#666">2026</text>
 <rect x="638" y="30" width="12" height="12" fill="#b40000"/>

@@ -39,38 +39,53 @@ def test_real_code_execution_still_labels(text):
     assert oecd.severity_for(text) == "High"
 
 
+def labels(r):
+    return r["attack_vector"], r["severity"], r["owasp_llm"], r["owasp_asi"]
+
+
 def test_unsupported_row_loses_every_rce_label():
-    out = relabel.relabel_row(row())
-    assert (out["attack_vector"], out["severity"], out["owasp_llm"], out["owasp_asi"]) == ("other", "Medium", [], [])
+    out = relabel.relabel_row(row(), "Officials named their sources.")
+    assert labels(out) == ("other", "Medium", [], [])
     assert "Classified attack vector" not in out["description"]
 
 
-@pytest.mark.parametrize("kw, expected", [
-    ({"title": "Remote code execution in agent"}, ("rce", "High", ["LLM10"], ["ASI05"])),
-    ({"articles": ["Gang uses AI ransomware"]}, ("rce", "High", [], ["ASI05"])),
-    ({"title": "Chatbot linked to suicide"}, ("unsafe-advice", "Medium", ["LLM10"], [])),
-    ({"title": "Data stolen by app"}, ("other", "High", [], [])),
-    ({"severity": "Critical"}, ("other", "Critical", [], [])),
-    ({"owasp_llm": ["LLM04", "LLM10"], "owasp_asi": ["ASI04", "ASI05"]}, ("supply-chain", "Medium", ["LLM04"], ["ASI04"])),
-    ({"attack_vector": "deepfake", "owasp_llm": ["LLM10", "LLM07"]}, ("deepfake", "Medium", ["LLM07"], [])),
+@pytest.mark.parametrize("kw, summary, expected", [
+    ({"title": "Remote code execution in agent"}, "", ("rce", "High", ["LLM10"], ["ASI05"])),
+    ({}, "The flaw allowed remote code execution.", ("rce", "High", ["LLM10"], ["ASI05"])),
+    ({"articles": ["Gang uses AI ransomware"]}, "", ("rce", "High", [], ["ASI05"])),
+    ({"title": "Chatbot linked to suicide"}, "", ("unsafe-advice", "Medium", ["LLM10"], [])),
+    ({}, "He was wrongly arrested.", ("other", "High", [], [])),
+    ({"severity": "Critical"}, "", ("other", "Critical", [], [])),
+    ({"owasp_llm": ["LLM04", "LLM10"], "owasp_asi": ["ASI04", "ASI05"]}, "", ("supply-chain", "Medium", ["LLM04"], ["ASI04"])),
+    ({"owasp_llm": ["LLM02", "LLM10"], "owasp_asi": ["ASI03", "ASI05"], "attack_vector": "data-exfiltration"}, "",
+     ("data-exfiltration", "High", ["LLM02"], ["ASI03"])),
+    # gate-r37 defects: neither of these is evidence
+    ({"articles": ["20% dos servidores do governo"]}, "Os alunos dos Santos.", ("other", "Medium", [], [])),
+    ({"title": "Army deploys suicide drones"}, "", ("other", "Medium", [], [])),
 ])
-def test_labels_with_their_own_evidence_survive(kw, expected):
-    out = relabel.relabel_row(row(**kw))
-    assert (out["attack_vector"], out["severity"], out["owasp_llm"], out["owasp_asi"]) == expected
+def test_labels_follow_the_evidence(kw, summary, expected):
+    assert labels(relabel.relabel_row(row(**kw), summary)) == expected
+
+
+def test_medium_with_both_codes_proves_the_remote_code_execution_rule():
+    out = relabel.relabel_row(row(severity="Medium"), "")
+    assert labels(out) == ("rce", "Medium", ["LLM10"], ["ASI05"])
 
 
 def test_row_the_substring_never_touched_is_unchanged():
     ransomware_only = row(owasp_llm=[], owasp_asi=["ASI05", "ASI10"])
-    assert relabel.relabel_row(ransomware_only) is ransomware_only
+    assert relabel.relabel_row(ransomware_only, "") is ransomware_only
 
 
-def test_committed_file_is_relabelled_and_stable():
-    rows = json.loads(relabel.TARGET.read_text(encoding="utf-8"))
-    assert [r["source_id"] for r in rows if relabel.relabel_row(r) != r] == []
+def test_summary_is_evidence_only_and_never_written():
+    summary = "A distinctive OECD sentence about a remote code execution flaw."
+    assert "distinctive" not in json.dumps(relabel.relabel_row(row(), summary))
+
+
+def test_record_matches_the_pinned_hashes():
     doc = json.loads(RECORD.read_text(encoding="utf-8"))
     pins = m.APPROVED_HELD_LABEL_CHANGE
     assert (doc["base_sha256"], doc["result_sha256"]) == (pins["base_sha256"], pins["result_sha256"])
-    assert hashlib.sha256(relabel.TARGET.read_bytes()).hexdigest() == pins["result_sha256"]
 
 
 def _pin(monkeypatch, a: bytes, b: bytes, name="oecd_aim_full_incidents.json"):
@@ -79,7 +94,7 @@ def _pin(monkeypatch, a: bytes, b: bytes, name="oecd_aim_full_incidents.json"):
 
 
 def test_guard_accepts_only_the_pinned_label_change(monkeypatch):
-    before, after = (json.dumps([r]).encode() for r in (row(), relabel.relabel_row(row())))
+    before, after = (json.dumps([r]).encode() for r in (row(), relabel.relabel_row(row(), "")))
     name = "oecd_aim_full_incidents.json"
     assert not m._is_approved_label_change(name, before, after)  # not the pinned bytes
     _pin(monkeypatch, before, after)

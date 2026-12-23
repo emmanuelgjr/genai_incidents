@@ -9,39 +9,48 @@ false "remote code execution" labels. OECD stays held otherwise (D114).
 `attack_vector: rce`, `LLM10`, `ASI05` and at least High severity; the merge then added `AML.T0050`. The rule now matches
 `\brce\b` or "code execution". The AIID copy of this bug was D155.
 
-`scripts/relabel_oecd_rce.py` applies the fix to the committed rows, offline and once. Its docstring gives the rules.
-Evidence is each row's own codes, its title and its article titles, because the page text was never kept.
+`scripts/relabel_oecd_rce.py` applies the fix to the committed rows, once and offline. Its docstring gives the rules.
+
+**Evidence:** the title, the article titles, the row's own codes, and OECD's summary. The summary left the current file on
+2026-07-30 (E21), so it is read from git history at `fe732a14`. As E21 requires, only labels derived from it are written,
+never its text.
 
 ## Effect
 
 | | Before | After |
 |---|---|---|
 | Rows in `data/incidents.json` | 16,074 | 16,074 (same ID set) |
-| OECD-only rows labelled `rce` | 1,372 | 13 |
-| All rows labelled `rce` | 2,177 | 818 |
+| OECD-only rows labelled `rce` | 1,372 | 18 |
+| All rows labelled `rce` | 2,177 | 823 |
 
-1,853 of 4,160 ingest rows changed; they feed 1,825 dataset rows. No other dataset row changed.
+1,849 of 4,160 ingest rows changed; they feed 1,821 dataset rows. No other dataset row changed.
 
 | Field | Rows | Detail |
 |---|---|---|
-| `attack_vector` | 1,359 | all from `rce`: 1,066 to `other`, 131 `privacy-violation`, 45 `misinformation`, 34 `supply-chain`, 83 to ten others |
-| `owasp_asi` | 1,823 | `ASI05` removed |
-| `owasp_llm` | 1,776 | `LLM10` removed; the merge then added `LLM06` on 3 and `LLM07` on 2 |
-| `mitre_atlas` | 1,774 | `AML.T0050` removed; `AML.T0029` added on 3 |
-| `nist_ai_rmf`, `mitre_atlas_tactics` | 1,722 each | follow the codes above |
-| `severity` | 1,197 | all High to Medium |
-| `description` | 1,359 | the template names the vector |
-| `label_method`, `updated`, `last_seen` | 1,825 each | follow the change |
+| `attack_vector` | 1,354 | all from `rce`: 947 to `other`, 201 to `privacy-violation`, 83 to `misinformation`, 35 to `supply-chain`, 88 to 11 others |
+| `owasp_asi` | 1,814 | `ASI05` removed |
+| `owasp_llm` | 1,772 | `LLM10` removed from 1,772; the merge then added `LLM07` on 3 and `LLM04` on 1 |
+| `mitre_atlas` | 1,765 | `AML.T0050` removed from 1,765; `AML.T0015` and `AML.T0010` added on 1 each |
+| `nist_ai_rmf` | 1,713 | follows the codes above |
+| `mitre_atlas_tactics` | 1,715 | follows the codes above |
+| `severity` | 1,054 | all High to Medium |
+| `description` | 1,354 | the template names the vector |
+| `label_method`, `updated`, `last_seen` | 1,821 each | follow the change |
 
 Not changed: titles, dates, references, `added`, `corpus`, `tier`, `status`. 157 changed rows are landmark rows.
 
+## First version withdrawn
+
+The first version (`e05ac7f2`, never merged) used titles alone. Its review found false `dos` labels from the Portuguese and
+Spanish word "dos", real code-execution labels removed, and at least 67 severities lowered against the summary's evidence. It
+also said OECD's text was never kept, which was wrong. This version replaces it.
+
 ## Limits
 
-- An incident whose page text did mention code execution, but whose titles do not, loses the label.
-- Severity went to Medium where no title supports High. Medium is the default, not an assessment.
-- "Ransomware" still maps to `rce` by a separate rule, left alone as in D155. Of the 13 rows still labelled `rce`, 3 name
-  code execution in a title, 2 name ransomware, and 8 carry `ASI05` without `LLM10`, which only the "ransomware" rule
-  produces. Those 8 have no title support, and several look like general cybersecurity news. They are a separate question.
+- The ingest also read OECD's longer "evidences" text, which was never committed. A label that only that text supported is
+  lost, and High drops to Medium where no remaining evidence supports it. Medium is the default, not an assessment.
+- 5 of the 18 rows still labelled `rce` have evidence of code execution. The other 13 come from the separate "ransomware"
+  rule, left alone as in D155; several look like general cybersecurity news.
 - The ingest's relevance filter also contains `rce`. It is an admission filter, not a label, and is unchanged.
 - Earlier corpus values may carry the same bug. They are outside this ruling.
 

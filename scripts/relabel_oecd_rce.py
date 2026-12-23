@@ -3,23 +3,30 @@
 The OECD ingest matched the letters `rce` anywhere, so words like "source",
 "force" and "enforcement" set attack vector `rce`, LLM10, ASI05 and at least High
 severity. The rule is fixed in ingest_oecd_aim.py; this applies the fix to rows
-already committed. OECD data is frozen (D114), and the page text that decided each
-label was never kept, so the evidence here is the row's own codes plus its title
-and article titles.
+already committed. OECD data is frozen (D114), so nothing is fetched.
 
-Touched rows carry both LLM10 and ASI05. ASI05 comes only from the `rce` and
-"ransomware" rules, and the "ransomware" rule does not set LLM10, so ASI05 without
-LLM10 is a real "ransomware" match and the row is left alone. For a touched row:
-  - LLM10 stays only on a code-execution, "self-harm" or "suicide" title term;
-  - ASI05 stays only on a code-execution or "ransomware" title term;
-  - vector `rce` stays only if ASI05 does. Otherwise use the vector of a later rule
-    the row's own codes prove matched (LLM04 supply-chain, LLM05 model-poisoning,
-    LLM02 model-extraction), else the vector the titles support, else `other`;
-  - Critical is unchanged (its rule runs first and never looked at `rce`). High
-    stays only if the titles, or an ASI02 code ("exfil"), support it;
+Evidence for each row:
+  - its title, article titles, and OECD's summary. The summary was removed from the
+    file on 2026-07-30 (E21), so it is read from git history at SUMMARY_COMMIT. Only
+    labels derived from it are written, never the text. The longer "evidences" text the
+    ingest also read was never committed, so a label it alone supported can be lost;
+  - its codes, which prove some matches: ASI05 without LLM10 is the "ransomware" rule;
+    Medium with LLM10 and ASI05 is the "remote code execution" rule, since any `rce`
+    substring forced at least High.
+
+Touched rows carry both LLM10 and ASI05. For each:
+  - LLM10 stays on code execution, "self-harm" or "suicide";
+  - ASI05 stays on code execution or "ransomware", and vector `rce` stays with it.
+    Otherwise use the vector of a later rule the codes prove (LLM04 supply-chain, LLM05
+    model-poisoning, LLM02 model-extraction), else what the ingest's own rules give for
+    the evidence, else `other`;
+  - Critical is unchanged (its rule runs first and never looked at `rce`). High stays if
+    the evidence supports it, or an ASI02 ("exfil") or ASI03 ("data leak", "data
+    breach") code does;
   - `description` is rebuilt, because its template names the vector.
 
-No network, no model call, no id, title, date or reference change. Run once, by hand:
+No network, no model call, no id, title, date or reference change. Needs git history.
+Run once, by hand:
 
     python scripts/relabel_oecd_rce.py [--record docs/audits/....json]
 """
@@ -30,6 +37,8 @@ import argparse
 import copy
 import hashlib
 import json
+import re
+import subprocess
 import sys
 from pathlib import Path
 
@@ -43,35 +52,47 @@ from ingest_oecd_aim import (  # noqa: E402
     severity_for,
 )
 
+SUMMARY_COMMIT = "fe732a14"  # last version of the file with OECD's summary in `description`
 TARGET = ROOT / "ingest" / "oecd_aim_full_incidents.json"
 LABEL_FIELDS = ("attack_vector", "severity", "owasp_llm", "owasp_asi", "description")
 _CODE_PROVES_VECTOR = (("LLM04", "supply-chain"), ("LLM05", "model-poisoning"), ("LLM02", "model-extraction"))
 
 
-def title_text(row: dict) -> str:
-    """The row's title and article titles, lower-cased. references[0] is the OECD page itself."""
-    return " . ".join([row["title"]] + [r.get("title") or "" for r in row["references"][1:]]).lower()
+# Words that trip a keyword rule but mean something else: the weapon "suicide drone", and
+# "dos" ("of the", "two") in Portuguese and Spanish names. "DoS" and "DOS" still count.
+_NOT_EVIDENCE = re.compile(r"\b[Ss]uicide[\s-]+(?=(?:[Dd]rone|[Aa]ttack|[Bb]omb))|\b[Dd]os\b")
 
 
-def relabel_row(row: dict) -> dict:
+def load_summaries() -> dict[str, str]:
+    """source_id -> OECD's summary, from git history. Used as evidence only, never written."""
+    shown = subprocess.run(
+        ["git", "show", f"{SUMMARY_COMMIT}:ingest/{TARGET.name}"], cwd=ROOT, capture_output=True, check=True
+    )
+    return {r["source_id"]: r["description"] for r in json.loads(shown.stdout)}
+
+
+def relabel_row(row: dict, summary: str) -> dict:
     llm, asi = row["owasp_llm"], row["owasp_asi"]
     if "LLM10" not in llm or "ASI05" not in asi:
         return row
     out = copy.deepcopy(row)
-    text = title_text(row)
-    code = bool(RCE_RE.search(text))
+    # references[0] is the OECD page itself
+    title, summary, *articles = (
+        _NOT_EVIDENCE.sub("", t) for t in (row["title"], summary, *(r.get("title") or "" for r in row["references"][1:]))
+    )
+    text = " . ".join([title, summary, *articles]).lower()
+    code = bool(RCE_RE.search(text)) or row["severity"] == "Medium"
     if not (code or "self-harm" in text or "suicide" in text):
         out["owasp_llm"] = [c for c in llm if c != "LLM10"]
-    keep_asi05 = code or "ransomware" in text
-    if not keep_asi05:
+    if not (code or "ransomware" in text):
         out["owasp_asi"] = [c for c in asi if c != "ASI05"]
         if row["attack_vector"] == "rce":
             vector = next((v for c, v in _CODE_PROVES_VECTOR if c in llm), None) or map_taxonomy(text)[2]
-            for source in (row["title"], text):
-                vector = reclassify_attack_vector_from_narrative(vector, source, "")
-            out["attack_vector"] = vector
-    if row["severity"] == "High" and "ASI02" not in asi:
-        out["severity"] = "Medium" if severity_for(text) == "Medium" else "High"
+            # Title and summary only, as the ingest does: article titles are multilingual
+            # and "dos" is a common word in Portuguese and Spanish.
+            out["attack_vector"] = reclassify_attack_vector_from_narrative(vector, title, summary)
+    if row["severity"] == "High" and not {"ASI02", "ASI03"} & set(asi) and severity_for(text) == "Medium":
+        out["severity"] = "Medium"
     out["description"] = build_description(
         row["source_id"], row["date"], row["references"][0]["url"], row["affected"], out["attack_vector"]
     )
@@ -84,7 +105,8 @@ def main(argv: list[str] | None = None) -> int:
     args = ap.parse_args(argv)
     before_bytes = TARGET.read_bytes()
     before = json.loads(before_bytes)
-    after = [relabel_row(r) for r in before]
+    summaries = load_summaries()
+    after = [relabel_row(r, summaries[r["source_id"]]) for r in before]
     after_bytes = (json.dumps(after, indent=2, ensure_ascii=False) + "\n").encode("utf-8")
     TARGET.write_bytes(after_bytes)
     rows = [

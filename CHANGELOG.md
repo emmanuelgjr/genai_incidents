@@ -7,12 +7,12 @@ ingest expansions, patch bumps for routine refreshes and bug fixes.
 
 ## [Unreleased]
 
-### Fixed - false "remote code execution" labels on 1,825 OECD-sourced entries (audit R37, ruling D214)
+### Fixed - false "remote code execution" labels on 1,821 OECD-sourced entries (audit R37, ruling D214)
 
 - **Cause:** `scripts/ingest_oecd_aim.py` matched the letters `rce` inside words such as "source", "force" and "enforcement". It now matches whole words only.
-- **Effect:** `attack_vector` moves off `rce` on 1,359 entries (1,066 to `other`, 293 to a vector their titles or codes support). `ASI05` is removed from 1,823, `LLM10` from 1,776 and `AML.T0050` from 1,774. Severity goes High to Medium on 1,197.
-- **Unchanged:** entry count, IDs, titles, dates, references, corpus and tier. 13 OECD-only entries are still labelled `rce`: 5 name code execution or ransomware in a title, and 8 were matched by the separate "ransomware" rule on page text, not by this bug.
-- **Limit:** OECD's page text was never kept, so the new labels rest on titles and article titles. Some entries may now be under-labelled.
+- **Effect:** `attack_vector` moves off `rce` on 1,354 entries, 947 of them to `other`. `ASI05` is removed from 1,814, `LLM10` from 1,772 and `AML.T0050` from 1,765. Severity goes High to Medium on 1,054.
+- **Unchanged:** entry count, IDs, titles, dates, references, corpus and tier. 18 OECD-only entries are still labelled `rce`: 5 on evidence of code execution, the rest from the separate "ransomware" rule.
+- **Evidence:** titles, article titles, each row's own codes, and OECD's summary as read from this repository's history. Only labels derived from the summary are published, not its text. The longer text the original rule also read was never kept, so some entries may now be under-labelled.
 - **OECD data stays frozen (D114).** The build accepts this one change by its exact file hashes, and only because nothing but label fields differ.
 - Record: `docs/audits/R37-oecd-rce-relabel-2026-12-23.md`.
 
