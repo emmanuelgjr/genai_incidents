@@ -17,7 +17,7 @@ run and the numbered defects. Long evidence goes in `docs/audits/`. Archive this
 | U1 replies | **Done** 2026-12-23: posted on #148 and #88 | - |
 | U2 site | **Done** 2026-12-23: PR #165 merged as `b39fe317` (contains #162) | - |
 | U3 false `rce` labels | **Done** 2026-12-23: PR #164 merged as `bf7b49a1` | - |
-| U4 CVE default codes | Built on `ws2/u4-cve-default-codes-2026-12-23`: 8,037 rows change, same ID set, 2,401 lose every code. First R2 gate on `d05fb9f8`: BOUNCE (79 malware advisories lost their supply-chain codes); fixed | Same reviewer re-checks the changed lines; merge on PASS and green CI |
+| U4 CVE default codes | **Merged** as `2eb8ff35` (#169), all 11 checks green on `38d3066b`. R2 gate: BOUNCE on `d05fb9f8` (3 defects), PASS on `38d3066b`. 8,037 rows changed, same ID set, 2,401 lost every code. Known miss: `grunt-autogen-bemdecl` gets ASI codes from the word "autogen" | Done |
 | U5 release v2.15.0 | Cut prepared on `ws6/v2.15.0-release`: versions, licence metadata, notes, feed withdrawals. The `USER_AGENT` version is the user's edit (privacy guard) | User bumps `USER_AGENT`; release gate; merge; user approves publishing |
 | U6 MIT harm severity | Todo | After U5 |
 | U7 outreach | Todo | Draft after U2 is live |
