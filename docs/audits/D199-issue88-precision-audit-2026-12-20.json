@@ -1,0 +1,3072 @@
+{
+ "_record": "DATED RECORD, 2026-12-20. DO NOT REGENERATE. Later work that overtakes a figure adds a dated update; it does not edit this file (working agreement 4). Human-readable twin: docs/audits/D199-issue88-precision-audit-2026-12-20.md.",
+ "task": "D199",
+ "issue": "https://github.com/emmanuelgjr/genai_incidents/issues/88",
+ "measured_at_head": "7958fb38acf63fda9ea4ae5851a0030ce9493208",
+ "incidents_json_git_blob": "6df03ca73fb31d62d9d6eb6325a442ce64df4d2a",
+ "audit_only": "No data/*.json edited; the unGF builds ran in a throwaway clone outside the repo.",
+ "population": {
+  "rows": 16074,
+  "multi_cve_suspects": 603,
+  "bands": {
+   "2": 341,
+   "3-4": 172,
+   "5-9": 72,
+   "10-24": 9,
+   "25-99": 8,
+   "100+": 1
+  },
+  "classification": {
+   "LIKELY_SPLIT": 18,
+   "REVIEW": 244,
+   "LIKELY_KEEP": 341
+  },
+  "command": "python -I -X utf8 scripts/audit_cve_bridge.py"
+ },
+ "method": {
+  "seed": 20261220,
+  "sampler": "docs/audits/D199-issue88-sampler.py (random.Random(seed).sample over sorted ids per stratum)",
+  "strata": {
+   "3-4": {
+    "N": 172,
+    "n": 30
+   },
+   "5-9": {
+    "N": 72,
+    "n": 24
+   },
+   "2": {
+    "N": 341,
+    "n": 24
+   }
+  },
+  "verdict_definitions": {
+   "SPLIT": ">=2 CVEs in the row are distinct flaws, each with its own advisory record, and the only thing joining them is a weak key (release tag, commit, tracker page, aggregate/index page, multi-product bulletin, or nothing shared by all).",
+   "BULLETIN": "CVEs are distinct flaws (own CVE record, usually own GHSA) but a single vendor bulletin or research write-up of the SAME product appears in every per-CVE record. Counted as SPLIT under the repo own #36 principle (different CVEs are different incidents) and as KEEP under the literal issue wording \"one advisory, many CVEs\". The user rules which. Shared-URL content was NOT fetched; the call rests on URL kind and per-CVE record text.",
+   "AMBIGUOUS": "repo evidence cannot separate the two readings.",
+   "KEEP_SAME_FLAW": "the CVEs describe one flaw (duplicate CVE assignment). Zero rows in the 78-row sample; one confirmed in the population-wide identical-text check."
+  },
+  "evidence_sources": "data/incidents.json row; ingest/cve_nvd_expanded.json, wave12_cvelistv5.json, cve_incidents.json, wave12_avid.json per-CVE records (title, affected, date, description, reference URLs). No network.",
+  "limitations": [
+   "One reviewer; hand verdicts are not independently re-derived by a second party.",
+   "Per-CVE records come from the same ingest files the row was built from, so this is not an upstream (NVD/GHSA) re-fetch.",
+   "Shared-URL page content not fetched (invariant 5); BULLETIN is inferred from URL kind.",
+   "Sample sizes 24-30 per stratum; intervals are wide. Wilson and Clopper-Pearson reported; no finite-population correction (conservative)."
+  ]
+ },
+ "strata": {
+  "3-4": {
+   "population": 172,
+   "n": 30,
+   "counts": {
+    "SPLIT": 22,
+    "BULLETIN": 7,
+    "AMBIGUOUS": 1
+   },
+   "split_rate": {
+    "k": 22,
+    "n": 30,
+    "p": 0.7333,
+    "wilson95": [
+     0.5555,
+     0.8582
+    ],
+    "clopper_pearson95": [
+     0.5411,
+     0.8772
+    ],
+    "pop_est": 126.1,
+    "pop_est_range_wilson": [
+     95.5,
+     147.6
+    ]
+   },
+   "distinct_flaw_rate": {
+    "k": 30,
+    "n": 30,
+    "p": 1.0,
+    "wilson95": [
+     0.8865,
+     1.0
+    ],
+    "clopper_pearson95": [
+     0.8843,
+     1.0
+    ],
+    "pop_est": 172.0,
+    "pop_est_range_wilson": [
+     152.5,
+     172.0
+    ]
+   },
+   "bulletin_rate": {
+    "k": 7,
+    "n": 30,
+    "p": 0.2333,
+    "wilson95": [
+     0.1179,
+     0.4093
+    ],
+    "clopper_pearson95": [
+     0.0993,
+     0.4228
+    ],
+    "pop_est": 40.1,
+    "pop_est_range_wilson": [
+     20.3,
+     70.4
+    ]
+   }
+  },
+  "5-9": {
+   "population": 72,
+   "n": 24,
+   "counts": {
+    "SPLIT": 19,
+    "BULLETIN": 5
+   },
+   "split_rate": {
+    "k": 19,
+    "n": 24,
+    "p": 0.7917,
+    "wilson95": [
+     0.5953,
+     0.9076
+    ],
+    "clopper_pearson95": [
+     0.5785,
+     0.9287
+    ],
+    "pop_est": 57.0,
+    "pop_est_range_wilson": [
+     42.9,
+     65.3
+    ]
+   },
+   "distinct_flaw_rate": {
+    "k": 24,
+    "n": 24,
+    "p": 1.0,
+    "wilson95": [
+     0.862,
+     1.0
+    ],
+    "clopper_pearson95": [
+     0.8575,
+     1.0
+    ],
+    "pop_est": 72.0,
+    "pop_est_range_wilson": [
+     62.1,
+     72.0
+    ]
+   },
+   "bulletin_rate": {
+    "k": 5,
+    "n": 24,
+    "p": 0.2083,
+    "wilson95": [
+     0.0924,
+     0.4047
+    ],
+    "clopper_pearson95": [
+     0.0713,
+     0.4215
+    ],
+    "pop_est": 15.0,
+    "pop_est_range_wilson": [
+     6.7,
+     29.1
+    ]
+   }
+  },
+  "2": {
+   "population": 341,
+   "n": 24,
+   "counts": {
+    "SPLIT": 22,
+    "BULLETIN": 2
+   },
+   "split_rate": {
+    "k": 22,
+    "n": 24,
+    "p": 0.9167,
+    "wilson95": [
+     0.7415,
+     0.9768
+    ],
+    "clopper_pearson95": [
+     0.73,
+     0.9897
+    ],
+    "pop_est": 312.6,
+    "pop_est_range_wilson": [
+     252.9,
+     333.1
+    ]
+   },
+   "distinct_flaw_rate": {
+    "k": 24,
+    "n": 24,
+    "p": 1.0,
+    "wilson95": [
+     0.862,
+     1.0
+    ],
+    "clopper_pearson95": [
+     0.8575,
+     1.0
+    ],
+    "pop_est": 341.0,
+    "pop_est_range_wilson": [
+     294.0,
+     341.0
+    ]
+   },
+   "bulletin_rate": {
+    "k": 2,
+    "n": 24,
+    "p": 0.0833,
+    "wilson95": [
+     0.0232,
+     0.2585
+    ],
+    "clopper_pearson95": [
+     0.0103,
+     0.27
+    ],
+    "pop_est": 28.4,
+    "pop_est_range_wilson": [
+     7.9,
+     88.1
+    ]
+   }
+  }
+ },
+ "review_band_total": {
+  "split_rate": {
+   "k": 41,
+   "n": 54,
+   "pop_est": 183.1,
+   "pop_range_sum_of_stratum_wilson": [
+    138.4,
+    212.9
+   ],
+   "N": 244
+  },
+  "distinct_flaw_rate": {
+   "k": 54,
+   "n": 54,
+   "pop_est": 244.0,
+   "pop_range_sum_of_stratum_wilson": [
+    214.6,
+    244.0
+   ],
+   "N": 244
+  }
+ },
+ "likely_keep_band_test": {
+  "assumption_tested": "LIKELY_KEEP (2 CVEs): frequently a single advisory",
+  "n": 24,
+  "hand_SPLIT": 22,
+  "hand_BULLETIN": 2,
+  "hand_KEEP_SAME_FLAW": 0,
+  "hand_AMBIGUOUS": 0,
+  "verdict": "Not supported in this sample: 0 of 24 are the same flaw; 22 of 24 are distinct flaws with only a weak key in common; 2 of 24 share a same-product bulletin."
+ },
+ "likely_split_18": [
+  {
+   "id": "INC-04260",
+   "product": "TensorFlow",
+   "manifest_n_cve": 137,
+   "july_commit_99cbcd0d_n_cve": 137,
+   "today_n_cve": 137,
+   "cve_set_added_since_july": [],
+   "cve_set_removed_since_july": [],
+   "manifest_review_flag": true,
+   "manifest_tier": "feed",
+   "today_tier": "feed",
+   "distinct_per_cve_titles": 5,
+   "distinct_per_cve_affected": 1,
+   "cve_years": [
+    "2021",
+    "2022",
+    "2023"
+   ],
+   "ghsa_reference_count": 143,
+   "hand_verdict": "SPLIT_confirmed_by_aggregates",
+   "distinct_per_cve_descriptions": 136,
+   "hand_check": "confirmed from per-row aggregates over the per-CVE ingest records (distinct descriptions, distinct affected, years, GHSA refs); the individual CVE records were NOT each read; every row has at least 10 distinct per-CVE descriptions (equal to its CVE count except INC-04260 136 of 137 and INC-13533 14 of 19), so none is one flaw"
+  },
+  {
+   "id": "INC-01015",
+   "product": "Flowise",
+   "manifest_n_cve": 92,
+   "july_commit_99cbcd0d_n_cve": 92,
+   "today_n_cve": 92,
+   "cve_set_added_since_july": [],
+   "cve_set_removed_since_july": [],
+   "manifest_review_flag": false,
+   "manifest_tier": "landmark",
+   "today_tier": "feed",
+   "distinct_per_cve_titles": 43,
+   "distinct_per_cve_affected": 8,
+   "cve_years": [
+    "2024",
+    "2025",
+    "2026"
+   ],
+   "ghsa_reference_count": 95,
+   "hand_verdict": "SPLIT_confirmed_by_aggregates",
+   "distinct_per_cve_descriptions": 92,
+   "hand_check": "confirmed from per-row aggregates over the per-CVE ingest records (distinct descriptions, distinct affected, years, GHSA refs); the individual CVE records were NOT each read; every row has at least 10 distinct per-CVE descriptions (equal to its CVE count except INC-04260 136 of 137 and INC-13533 14 of 19), so none is one flaw"
+  },
+  {
+   "id": "INC-08766",
+   "product": "OpenClaw",
+   "manifest_n_cve": 46,
+   "july_commit_99cbcd0d_n_cve": 46,
+   "today_n_cve": 46,
+   "cve_set_added_since_july": [],
+   "cve_set_removed_since_july": [],
+   "manifest_review_flag": false,
+   "manifest_tier": "feed",
+   "today_tier": "feed",
+   "distinct_per_cve_titles": 46,
+   "distinct_per_cve_affected": 1,
+   "cve_years": [
+    "2026"
+   ],
+   "ghsa_reference_count": 61,
+   "hand_verdict": "SPLIT_confirmed_by_aggregates",
+   "distinct_per_cve_descriptions": 46,
+   "hand_check": "confirmed from per-row aggregates over the per-CVE ingest records (distinct descriptions, distinct affected, years, GHSA refs); the individual CVE records were NOT each read; every row has at least 10 distinct per-CVE descriptions (equal to its CVE count except INC-04260 136 of 137 and INC-13533 14 of 19), so none is one flaw"
+  },
+  {
+   "id": "INC-01602",
+   "product": "OpenClaw",
+   "manifest_n_cve": 33,
+   "july_commit_99cbcd0d_n_cve": 33,
+   "today_n_cve": 33,
+   "cve_set_added_since_july": [],
+   "cve_set_removed_since_july": [],
+   "manifest_review_flag": false,
+   "manifest_tier": "feed",
+   "today_tier": "feed",
+   "distinct_per_cve_titles": 20,
+   "distinct_per_cve_affected": 2,
+   "cve_years": [
+    "2026"
+   ],
+   "ghsa_reference_count": 34,
+   "hand_verdict": "SPLIT_confirmed_by_aggregates",
+   "distinct_per_cve_descriptions": 33,
+   "hand_check": "confirmed from per-row aggregates over the per-CVE ingest records (distinct descriptions, distinct affected, years, GHSA refs); the individual CVE records were NOT each read; every row has at least 10 distinct per-CVE descriptions (equal to its CVE count except INC-04260 136 of 137 and INC-13533 14 of 19), so none is one flaw"
+  },
+  {
+   "id": "INC-08911",
+   "product": "OpenClaw",
+   "manifest_n_cve": 31,
+   "july_commit_99cbcd0d_n_cve": 31,
+   "today_n_cve": 31,
+   "cve_set_added_since_july": [],
+   "cve_set_removed_since_july": [],
+   "manifest_review_flag": false,
+   "manifest_tier": "feed",
+   "today_tier": "feed",
+   "distinct_per_cve_titles": 31,
+   "distinct_per_cve_affected": 1,
+   "cve_years": [
+    "2026"
+   ],
+   "ghsa_reference_count": 43,
+   "hand_verdict": "SPLIT_confirmed_by_aggregates",
+   "distinct_per_cve_descriptions": 31,
+   "hand_check": "confirmed from per-row aggregates over the per-CVE ingest records (distinct descriptions, distinct affected, years, GHSA refs); the individual CVE records were NOT each read; every row has at least 10 distinct per-CVE descriptions (equal to its CVE count except INC-04260 136 of 137 and INC-13533 14 of 19), so none is one flaw"
+  },
+  {
+   "id": "INC-02984",
+   "product": "Open WebUI",
+   "manifest_n_cve": 29,
+   "july_commit_99cbcd0d_n_cve": 29,
+   "today_n_cve": 29,
+   "cve_set_added_since_july": [],
+   "cve_set_removed_since_july": [],
+   "manifest_review_flag": false,
+   "manifest_tier": "feed",
+   "today_tier": "feed",
+   "distinct_per_cve_titles": 5,
+   "distinct_per_cve_affected": 5,
+   "cve_years": [
+    "2024",
+    "2025",
+    "2026"
+   ],
+   "ghsa_reference_count": 31,
+   "hand_verdict": "SPLIT_confirmed_by_aggregates",
+   "distinct_per_cve_descriptions": 29,
+   "hand_check": "confirmed from per-row aggregates over the per-CVE ingest records (distinct descriptions, distinct affected, years, GHSA refs); the individual CVE records were NOT each read; every row has at least 10 distinct per-CVE descriptions (equal to its CVE count except INC-04260 136 of 137 and INC-13533 14 of 19), so none is one flaw"
+  },
+  {
+   "id": "INC-02864",
+   "product": "Mattermost Agents plugin (MCP server)",
+   "manifest_n_cve": 26,
+   "july_commit_99cbcd0d_n_cve": 26,
+   "today_n_cve": 26,
+   "cve_set_added_since_july": [],
+   "cve_set_removed_since_july": [],
+   "manifest_review_flag": true,
+   "manifest_tier": "feed",
+   "today_tier": "feed",
+   "distinct_per_cve_titles": 26,
+   "distinct_per_cve_affected": 16,
+   "cve_years": [
+    "2016",
+    "2017",
+    "2023",
+    "2024",
+    "2025",
+    "2026"
+   ],
+   "ghsa_reference_count": 24,
+   "hand_verdict": "SPLIT_confirmed_by_aggregates",
+   "distinct_per_cve_descriptions": 26,
+   "hand_check": "confirmed from per-row aggregates over the per-CVE ingest records (distinct descriptions, distinct affected, years, GHSA refs); the individual CVE records were NOT each read; every row has at least 10 distinct per-CVE descriptions (equal to its CVE count except INC-04260 136 of 137 and INC-13533 14 of 19), so none is one flaw"
+  },
+  {
+   "id": "INC-01291",
+   "product": "LangChain",
+   "manifest_n_cve": 25,
+   "july_commit_99cbcd0d_n_cve": 25,
+   "today_n_cve": 25,
+   "cve_set_added_since_july": [],
+   "cve_set_removed_since_july": [],
+   "manifest_review_flag": false,
+   "manifest_tier": "landmark",
+   "today_tier": "feed",
+   "distinct_per_cve_titles": 25,
+   "distinct_per_cve_affected": 13,
+   "cve_years": [
+    "2023",
+    "2024",
+    "2026"
+   ],
+   "ghsa_reference_count": 24,
+   "hand_verdict": "SPLIT_confirmed_by_aggregates",
+   "distinct_per_cve_descriptions": 25,
+   "hand_check": "confirmed from per-row aggregates over the per-CVE ingest records (distinct descriptions, distinct affected, years, GHSA refs); the individual CVE records were NOT each read; every row has at least 10 distinct per-CVE descriptions (equal to its CVE count except INC-04260 136 of 137 and INC-13533 14 of 19), so none is one flaw"
+  },
+  {
+   "id": "INC-06701",
+   "product": "TensorFlow",
+   "manifest_n_cve": 25,
+   "july_commit_99cbcd0d_n_cve": 25,
+   "today_n_cve": 25,
+   "cve_set_added_since_july": [],
+   "cve_set_removed_since_july": [],
+   "manifest_review_flag": true,
+   "manifest_tier": "feed",
+   "today_tier": "feed",
+   "distinct_per_cve_titles": 23,
+   "distinct_per_cve_affected": 2,
+   "cve_years": [
+    "2020"
+   ],
+   "ghsa_reference_count": 25,
+   "hand_verdict": "SPLIT_confirmed_by_aggregates",
+   "distinct_per_cve_descriptions": 25,
+   "hand_check": "confirmed from per-row aggregates over the per-CVE ingest records (distinct descriptions, distinct affected, years, GHSA refs); the individual CVE records were NOT each read; every row has at least 10 distinct per-CVE descriptions (equal to its CVE count except INC-04260 136 of 137 and INC-13533 14 of 19), so none is one flaw"
+  },
+  {
+   "id": "INC-01348",
+   "product": "LlamaIndex",
+   "manifest_n_cve": 22,
+   "july_commit_99cbcd0d_n_cve": 22,
+   "today_n_cve": 22,
+   "cve_set_added_since_july": [],
+   "cve_set_removed_since_july": [],
+   "manifest_review_flag": false,
+   "manifest_tier": "feed",
+   "today_tier": "feed",
+   "distinct_per_cve_titles": 22,
+   "distinct_per_cve_affected": 9,
+   "cve_years": [
+    "2024",
+    "2025"
+   ],
+   "ghsa_reference_count": 20,
+   "hand_verdict": "SPLIT_confirmed_by_aggregates",
+   "distinct_per_cve_descriptions": 22,
+   "hand_check": "confirmed from per-row aggregates over the per-CVE ingest records (distinct descriptions, distinct affected, years, GHSA refs); the individual CVE records were NOT each read; every row has at least 10 distinct per-CVE descriptions (equal to its CVE count except INC-04260 136 of 137 and INC-13533 14 of 19), so none is one flaw"
+  },
+  {
+   "id": "INC-01166",
+   "product": "HuggingFace Transformers",
+   "manifest_n_cve": 21,
+   "july_commit_99cbcd0d_n_cve": 21,
+   "today_n_cve": 21,
+   "cve_set_added_since_july": [],
+   "cve_set_removed_since_july": [],
+   "manifest_review_flag": false,
+   "manifest_tier": "feed",
+   "today_tier": "feed",
+   "distinct_per_cve_titles": 20,
+   "distinct_per_cve_affected": 8,
+   "cve_years": [
+    "2023",
+    "2024",
+    "2025",
+    "2026"
+   ],
+   "ghsa_reference_count": 21,
+   "hand_verdict": "SPLIT_confirmed_by_aggregates",
+   "distinct_per_cve_descriptions": 21,
+   "hand_check": "confirmed from per-row aggregates over the per-CVE ingest records (distinct descriptions, distinct affected, years, GHSA refs); the individual CVE records were NOT each read; every row has at least 10 distinct per-CVE descriptions (equal to its CVE count except INC-04260 136 of 137 and INC-13533 14 of 19), so none is one flaw"
+  },
+  {
+   "id": "INC-14052",
+   "product": "OpenClaw",
+   "manifest_n_cve": 20,
+   "july_commit_99cbcd0d_n_cve": 20,
+   "today_n_cve": 20,
+   "cve_set_added_since_july": [],
+   "cve_set_removed_since_july": [],
+   "manifest_review_flag": false,
+   "manifest_tier": "feed",
+   "today_tier": "feed",
+   "distinct_per_cve_titles": 20,
+   "distinct_per_cve_affected": 1,
+   "cve_years": [
+    "2026"
+   ],
+   "ghsa_reference_count": 21,
+   "hand_verdict": "SPLIT_confirmed_by_aggregates",
+   "distinct_per_cve_descriptions": 20,
+   "hand_check": "confirmed from per-row aggregates over the per-CVE ingest records (distinct descriptions, distinct affected, years, GHSA refs); the individual CVE records were NOT each read; every row has at least 10 distinct per-CVE descriptions (equal to its CVE count except INC-04260 136 of 137 and INC-13533 14 of 19), so none is one flaw"
+  },
+  {
+   "id": "INC-01604",
+   "product": "OpenClaw",
+   "manifest_n_cve": 17,
+   "july_commit_99cbcd0d_n_cve": 17,
+   "today_n_cve": 17,
+   "cve_set_added_since_july": [],
+   "cve_set_removed_since_july": [],
+   "manifest_review_flag": false,
+   "manifest_tier": "feed",
+   "today_tier": "feed",
+   "distinct_per_cve_titles": 15,
+   "distinct_per_cve_affected": 1,
+   "cve_years": [
+    "2026"
+   ],
+   "ghsa_reference_count": 20,
+   "hand_verdict": "SPLIT_confirmed_by_aggregates",
+   "distinct_per_cve_descriptions": 17,
+   "hand_check": "confirmed from per-row aggregates over the per-CVE ingest records (distinct descriptions, distinct affected, years, GHSA refs); the individual CVE records were NOT each read; every row has at least 10 distinct per-CVE descriptions (equal to its CVE count except INC-04260 136 of 137 and INC-13533 14 of 19), so none is one flaw"
+  },
+  {
+   "id": "INC-09028",
+   "product": "OpenClaw",
+   "manifest_n_cve": 17,
+   "july_commit_99cbcd0d_n_cve": 17,
+   "today_n_cve": 17,
+   "cve_set_added_since_july": [],
+   "cve_set_removed_since_july": [],
+   "manifest_review_flag": false,
+   "manifest_tier": "feed",
+   "today_tier": "feed",
+   "distinct_per_cve_titles": 17,
+   "distinct_per_cve_affected": 1,
+   "cve_years": [
+    "2026"
+   ],
+   "ghsa_reference_count": 24,
+   "hand_verdict": "SPLIT_confirmed_by_aggregates",
+   "distinct_per_cve_descriptions": 17,
+   "hand_check": "confirmed from per-row aggregates over the per-CVE ingest records (distinct descriptions, distinct affected, years, GHSA refs); the individual CVE records were NOT each read; every row has at least 10 distinct per-CVE descriptions (equal to its CVE count except INC-04260 136 of 137 and INC-13533 14 of 19), so none is one flaw"
+  },
+  {
+   "id": "INC-01668",
+   "product": "PraisonAI",
+   "manifest_n_cve": 14,
+   "july_commit_99cbcd0d_n_cve": 14,
+   "today_n_cve": 14,
+   "cve_set_added_since_july": [],
+   "cve_set_removed_since_july": [],
+   "manifest_review_flag": false,
+   "manifest_tier": "feed",
+   "today_tier": "feed",
+   "distinct_per_cve_titles": 11,
+   "distinct_per_cve_affected": 5,
+   "cve_years": [
+    "2026"
+   ],
+   "ghsa_reference_count": 16,
+   "hand_verdict": "SPLIT_confirmed_by_aggregates",
+   "distinct_per_cve_descriptions": 14,
+   "hand_check": "confirmed from per-row aggregates over the per-CVE ingest records (distinct descriptions, distinct affected, years, GHSA refs); the individual CVE records were NOT each read; every row has at least 10 distinct per-CVE descriptions (equal to its CVE count except INC-04260 136 of 137 and INC-13533 14 of 19), so none is one flaw"
+  },
+  {
+   "id": "INC-01897",
+   "product": "AI Autotagger with OpenAI (WordPress plugin)",
+   "manifest_n_cve": 14,
+   "july_commit_99cbcd0d_n_cve": 14,
+   "today_n_cve": null,
+   "cve_set_added_since_july": null,
+   "cve_set_removed_since_july": null,
+   "manifest_review_flag": true,
+   "manifest_tier": "feed",
+   "today_tier": null,
+   "distinct_per_cve_titles": null,
+   "distinct_per_cve_affected": null,
+   "cve_years": null,
+   "ghsa_reference_count": null,
+   "hand_verdict": "RETIRED_BY_WS4-T21 (D28), id INC-01897 split into 8 rows; not in today tree"
+  },
+  {
+   "id": "INC-08888",
+   "product": "MetaGPT (FoundationAgents)",
+   "manifest_n_cve": 10,
+   "july_commit_99cbcd0d_n_cve": 10,
+   "today_n_cve": 10,
+   "cve_set_added_since_july": [],
+   "cve_set_removed_since_july": [],
+   "manifest_review_flag": false,
+   "manifest_tier": "feed",
+   "today_tier": "feed",
+   "distinct_per_cve_titles": 9,
+   "distinct_per_cve_affected": 2,
+   "cve_years": [
+    "2026"
+   ],
+   "ghsa_reference_count": 8,
+   "hand_verdict": "SPLIT_confirmed_by_aggregates",
+   "distinct_per_cve_descriptions": 10,
+   "hand_check": "confirmed from per-row aggregates over the per-CVE ingest records (distinct descriptions, distinct affected, years, GHSA refs); the individual CVE records were NOT each read; every row has at least 10 distinct per-CVE descriptions (equal to its CVE count except INC-04260 136 of 137 and INC-13533 14 of 19), so none is one flaw"
+  },
+  {
+   "id": "INC-09553",
+   "product": "Label Studio",
+   "manifest_n_cve": 10,
+   "july_commit_99cbcd0d_n_cve": 10,
+   "today_n_cve": 10,
+   "cve_set_added_since_july": [],
+   "cve_set_removed_since_july": [],
+   "manifest_review_flag": true,
+   "manifest_tier": "feed",
+   "today_tier": "feed",
+   "distinct_per_cve_titles": 7,
+   "distinct_per_cve_affected": 1,
+   "cve_years": [
+    "2023",
+    "2024",
+    "2025",
+    "2026"
+   ],
+   "ghsa_reference_count": 10,
+   "hand_verdict": "SPLIT_confirmed_by_aggregates",
+   "distinct_per_cve_descriptions": 10,
+   "hand_check": "confirmed from per-row aggregates over the per-CVE ingest records (distinct descriptions, distinct affected, years, GHSA refs); the individual CVE records were NOT each read; every row has at least 10 distinct per-CVE descriptions (equal to its CVE count except INC-04260 136 of 137 and INC-13533 14 of 19), so none is one flaw"
+  },
+  {
+   "id": "INC-13533",
+   "product": "Microsoft Copilot",
+   "manifest_n_cve": 19,
+   "july_commit_99cbcd0d_n_cve": 19,
+   "today_n_cve": 19,
+   "cve_set_added_since_july": [],
+   "cve_set_removed_since_july": [],
+   "manifest_review_flag": false,
+   "manifest_tier": "feed",
+   "today_tier": "feed",
+   "distinct_per_cve_titles": 14,
+   "distinct_per_cve_affected": 10,
+   "cve_years": [
+    "2025",
+    "2026"
+   ],
+   "ghsa_reference_count": 0,
+   "hand_verdict": "SPLIT_confirmed_by_aggregates",
+   "distinct_per_cve_descriptions": 14,
+   "hand_check": "confirmed from per-row aggregates over the per-CVE ingest records (distinct descriptions, distinct affected, years, GHSA refs); the individual CVE records were NOT each read; every row has at least 10 distinct per-CVE descriptions (equal to its CVE count except INC-04260 136 of 137 and INC-13533 14 of 19), so none is one flaw"
+  }
+ ],
+ "identical_text_candidates_population_check": {
+  "rule": "all per-CVE descriptions normalise to the same string",
+  "candidates": 10,
+  "hand_confirmed_same_flaw": [
+   "INC-11713"
+  ],
+  "hand_unverifiable_templated": [
+   "INC-01186",
+   "INC-08210",
+   "INC-02894",
+   "INC-02763"
+  ],
+  "hand_distinct": [
+   "INC-11326",
+   "INC-11331",
+   "INC-11537",
+   "INC-11974",
+   "INC-11983"
+  ],
+  "note": "INC-11713 FeehiCMS: identical text and the same upstream issue URL (liufee/cms/issues/45). INC-11983 CoreNLP has identical text but separate huntr bounties and commits: a false positive of the rule."
+ },
+ "curated_rows_that_survive_unGF": {
+  "ids": [
+   "INC-00739",
+   "INC-00813",
+   "INC-02546",
+   "INC-00627",
+   "INC-01666",
+   "INC-01769"
+  ],
+  "note": "All carry LEGACY-INC-* curated sources; they keep their named CVE set after un-grandfathering (INC-01769 keeps 3 of 5 and sheds 2 into one new row)."
+ },
+ "sample": [
+  {
+   "id": "INC-00835",
+   "stratum": "3-4",
+   "n_cve": 3,
+   "cves": [
+    "CVE-2026-31861",
+    "CVE-2026-31862",
+    "CVE-2026-31975"
+   ],
+   "title": "Cloud CLI (aka Claude Code UI) is a desktop and mobile UI for Claude Code, Cursor CLI, Codex, and Ge",
+   "audit_script_band_label": "REVIEW",
+   "hand_verdict": "SPLIT",
+   "same_product": "Y",
+   "bridge_url_class": "release-tag",
+   "evidence": "3 distinct command-injection sinks (git-config endpoint, git API endpoints, WebSocket shell); 3 GHSAs",
+   "pre_classifier_label": "SPLIT_distinct_text",
+   "non_genai_flag": false
+  },
+  {
+   "id": "INC-00971",
+   "stratum": "3-4",
+   "n_cve": 3,
+   "cves": [
+    "CVE-2026-42075",
+    "CVE-2026-42076",
+    "CVE-2026-42077"
+   ],
+   "title": "Evolver \u2014 Path Traversal (CVE-2026-42075)",
+   "audit_script_band_label": "REVIEW",
+   "hand_verdict": "SPLIT",
+   "same_product": "Y",
+   "bridge_url_class": "release-tag",
+   "evidence": "path traversal (fetch --out), command injection (_extractLLM), prototype pollution (mailbox store)",
+   "pre_classifier_label": "SPLIT_distinct_text",
+   "non_genai_flag": false
+  },
+  {
+   "id": "INC-01883",
+   "stratum": "3-4",
+   "n_cve": 3,
+   "cves": [
+    "CVE-2025-13378",
+    "CVE-2025-13381",
+    "CVE-2026-1336"
+   ],
+   "title": "The AI ChatBot with ChatGPT and Content Generator by AYS plugin for WordPress is vulnerable to unaut",
+   "audit_script_band_label": "REVIEW",
+   "hand_verdict": "SPLIT",
+   "same_product": "Y",
+   "bridge_url_class": "tracker-changeset",
+   "evidence": "SSRF (pinecone_upsert), missing capability check (save_wp_media), API-key exposure; 2025-11 and 2026-03",
+   "pre_classifier_label": "SPLIT_distinct_text",
+   "non_genai_flag": false
+  },
+  {
+   "id": "INC-02515",
+   "stratum": "3-4",
+   "n_cve": 3,
+   "cves": [
+    "CVE-2025-63386",
+    "CVE-2025-63387",
+    "CVE-2025-63388"
+   ],
+   "title": "Dify Unauthenticated Information Disclosure (CVE-2025-63387)",
+   "audit_script_band_label": "REVIEW",
+   "hand_verdict": "SPLIT",
+   "same_product": "Y",
+   "bridge_url_class": "discussion-index",
+   "evidence": "CORS on /console/api/setup, insecure permissions on system-features, CORS on system-features; row also carries LEGACY-INC-00205",
+   "pre_classifier_label": "SPLIT_distinct_text",
+   "non_genai_flag": false
+  },
+  {
+   "id": "INC-02652",
+   "stratum": "3-4",
+   "n_cve": 3,
+   "cves": [
+    "CVE-2025-49833",
+    "CVE-2025-49834",
+    "CVE-2025-49835"
+   ],
+   "title": "GPT-SoVITS-WebUI \u2014 Command Injection (CVE-2025-49833)",
+   "audit_script_band_label": "REVIEW",
+   "hand_verdict": "SPLIT",
+   "same_product": "Y",
+   "bridge_url_class": "commit",
+   "evidence": "command injection in three different functions (open_slice, open_denoise, open_asr)",
+   "pre_classifier_label": "SPLIT_distinct_text",
+   "non_genai_flag": false
+  },
+  {
+   "id": "INC-03427",
+   "stratum": "3-4",
+   "n_cve": 3,
+   "cves": [
+    "CVE-2024-5452",
+    "CVE-2024-5980",
+    "CVE-2024-8019"
+   ],
+   "title": "PyTorch Lightning path traversal vulnerability",
+   "audit_script_band_label": "REVIEW",
+   "hand_verdict": "SPLIT",
+   "same_product": "Y",
+   "bridge_url_class": "commit",
+   "evidence": "CVE-2024-5452 RCE, CVE-2024-5980 file write via /v1/runs, CVE-2024-8019 path traversal upload_file; 2024-06 vs 2025-03",
+   "pre_classifier_label": "SPLIT_cross_product",
+   "non_genai_flag": false
+  },
+  {
+   "id": "INC-05096",
+   "stratum": "3-4",
+   "n_cve": 4,
+   "cves": [
+    "CVE-2019-0335",
+    "CVE-2022-41183",
+    "CVE-2022-41184",
+    "CVE-2023-25617"
+   ],
+   "title": "SAP Cloud SDK for AI Python has OS Command Injection when Program Objects Execution is Enabled",
+   "audit_script_band_label": "REVIEW",
+   "hand_verdict": "SPLIT",
+   "same_product": "N",
+   "bridge_url_class": "aggregate-page",
+   "evidence": "SAP BusinessObjects (2019), SAP 3D Visual Enterprise cursor-file x2 (2022), SAP Cloud SDK for AI (2023); only the last is AI; 3 of 4 not GenAI",
+   "pre_classifier_label": "SPLIT_cross_product",
+   "non_genai_flag": true
+  },
+  {
+   "id": "INC-05282",
+   "stratum": "3-4",
+   "n_cve": 3,
+   "cves": [
+    "CVE-2022-23575",
+    "CVE-2022-23576",
+    "CVE-2022-23587"
+   ],
+   "title": "Tensorflow \u2014 Vulnerability (CVE-2022-23575)",
+   "audit_script_band_label": "REVIEW",
+   "hand_verdict": "SPLIT",
+   "same_product": "Y",
+   "bridge_url_class": "commit",
+   "evidence": "three TensorFlow integer overflows in different functions (CalculateTensorSize, CalculateOutputSize, crop-and-resize)",
+   "pre_classifier_label": "SPLIT_distinct_text",
+   "non_genai_flag": false
+  },
+  {
+   "id": "INC-07542",
+   "stratum": "3-4",
+   "n_cve": 4,
+   "cves": [
+    "CVE-2014-6577",
+    "CVE-2015-4923",
+    "CVE-2016-0461",
+    "CVE-2016-0472"
+   ],
+   "title": "Unspecified vulnerability in the XML Developer's Kit for C component in Oracle Database Server 11.2.",
+   "audit_script_band_label": "REVIEW",
+   "hand_verdict": "SPLIT",
+   "same_product": "Y",
+   "bridge_url_class": "aggregate-page",
+   "evidence": "Oracle DB XDK-for-C vs XDB components, 2014-2016 CPUs; not GenAI",
+   "pre_classifier_label": "SPLIT_distinct_text",
+   "non_genai_flag": true
+  },
+  {
+   "id": "INC-08697",
+   "stratum": "3-4",
+   "n_cve": 3,
+   "cves": [
+    "CVE-2026-33509",
+    "CVE-2026-35464",
+    "CVE-2026-42313"
+   ],
+   "title": "pyload-ng: non-admin SETTINGS users can redirect all outbound traffic through an attacker-controlled",
+   "audit_script_band_label": "REVIEW",
+   "hand_verdict": "SPLIT",
+   "same_product": "Y",
+   "bridge_url_class": "advisory-page",
+   "evidence": "three pyLoad flaws (reconnect RCE, storage_folder file write, outbound redirect)",
+   "pre_classifier_label": "CHAIN_candidate_xref",
+   "non_genai_flag": false
+  },
+  {
+   "id": "INC-08708",
+   "stratum": "3-4",
+   "n_cve": 3,
+   "cves": [
+    "CVE-2026-41647",
+    "CVE-2026-41648",
+    "CVE-2026-41684"
+   ],
+   "title": "Incus has Nil Dereferences on Restore via Malformed YAML",
+   "audit_script_band_label": "REVIEW",
+   "hand_verdict": "SPLIT",
+   "same_product": "Y",
+   "bridge_url_class": "release-tag",
+   "evidence": "S3 import nil-pointer, unbounded YAML decode, restore nil dereference",
+   "pre_classifier_label": "SPLIT_distinct_text",
+   "non_genai_flag": false
+  },
+  {
+   "id": "INC-08797",
+   "stratum": "3-4",
+   "n_cve": 3,
+   "cves": [
+    "CVE-2026-33026",
+    "CVE-2026-33030",
+    "CVE-2026-33031"
+   ],
+   "title": "Nginx-UI: Disabled users retain full API access through previously issued bearer tokens",
+   "audit_script_band_label": "REVIEW",
+   "hand_verdict": "SPLIT",
+   "same_product": "Y",
+   "bridge_url_class": "release-tag",
+   "evidence": "backup tampering, unencrypted DNS/ACME secrets, disabled-user bearer tokens",
+   "pre_classifier_label": "SPLIT_distinct_text",
+   "non_genai_flag": false
+  },
+  {
+   "id": "INC-08924",
+   "stratum": "3-4",
+   "n_cve": 4,
+   "cves": [
+    "CVE-2026-39390",
+    "CVE-2026-39391",
+    "CVE-2026-39392",
+    "CVE-2026-39394"
+   ],
+   "title": "CI4MS Vulnerable to .env CRLF Injection via Unvalidated `host` Parameter in Install Controller",
+   "audit_script_band_label": "REVIEW",
+   "hand_verdict": "SPLIT",
+   "same_product": "Y",
+   "bridge_url_class": "release-tag",
+   "evidence": "three stored XSS and one .env CRLF injection",
+   "pre_classifier_label": "SPLIT_distinct_text",
+   "non_genai_flag": false
+  },
+  {
+   "id": "INC-09010",
+   "stratum": "3-4",
+   "n_cve": 3,
+   "cves": [
+    "CVE-2026-34448",
+    "CVE-2026-34585",
+    "CVE-2026-34605"
+   ],
+   "title": "SiYuan vulnerable to reflected XSS via SVG namespace prefix bypass in SanitizeSVG (getDynamicIcon, u",
+   "audit_script_band_label": "REVIEW",
+   "hand_verdict": "SPLIT",
+   "same_product": "Y",
+   "bridge_url_class": "release-tag",
+   "evidence": "three XSS vectors in different SiYuan components",
+   "pre_classifier_label": "SPLIT_distinct_text",
+   "non_genai_flag": false
+  },
+  {
+   "id": "INC-09380",
+   "stratum": "3-4",
+   "n_cve": 3,
+   "cves": [
+    "CVE-2026-25797",
+    "CVE-2026-25965",
+    "CVE-2026-25966"
+   ],
+   "title": "ImageMagick's Security Policy Bypass through config/policy-secure.xml via \"fd handler\" leads to stdi",
+   "audit_script_band_label": "REVIEW",
+   "hand_verdict": "SPLIT",
+   "same_product": "Y",
+   "bridge_url_class": "release-tag",
+   "evidence": "PostScript code injection, path-traversal policy bypass, fd-handler policy bypass",
+   "pre_classifier_label": "SPLIT_cross_product",
+   "non_genai_flag": false
+  },
+  {
+   "id": "INC-09384",
+   "stratum": "3-4",
+   "n_cve": 4,
+   "cves": [
+    "CVE-2026-27484",
+    "CVE-2026-27485",
+    "CVE-2026-27488",
+    "CVE-2026-27576"
+   ],
+   "title": "OpenClaw \u2014 Vulnerability (CVE-2026-27484)",
+   "audit_script_band_label": "REVIEW",
+   "hand_verdict": "SPLIT",
+   "same_product": "Y",
+   "bridge_url_class": "release-tag",
+   "evidence": "Discord moderation authz, package_skill symlink, cron webhook SSRF, ACP oversized prompt: four unrelated flaws",
+   "pre_classifier_label": "SPLIT_distinct_text",
+   "non_genai_flag": false
+  },
+  {
+   "id": "INC-09724",
+   "stratum": "3-4",
+   "n_cve": 3,
+   "cves": [
+    "CVE-2026-7301",
+    "CVE-2026-7302",
+    "CVE-2026-7304"
+   ],
+   "title": "SGLangs multimodal generation runtime scheduler's ROUTER socket binds to 0.0.0.0 by default and cont",
+   "audit_script_band_label": "REVIEW",
+   "hand_verdict": "BULLETIN",
+   "same_product": "Y",
+   "bridge_url_class": "research-writeup",
+   "evidence": "antiproof.ai 'three RCEs in SGLang' is in all three records; 3 distinct flaws (pickle ROUTER socket, upload path traversal, dill logit processor)",
+   "pre_classifier_label": "SPLIT_distinct_text",
+   "non_genai_flag": false
+  },
+  {
+   "id": "INC-10521",
+   "stratum": "3-4",
+   "n_cve": 4,
+   "cves": [
+    "CVE-2025-31720",
+    "CVE-2025-31721",
+    "CVE-2025-31727",
+    "CVE-2025-31728"
+   ],
+   "title": "Jenkins AsakusaSatellite Plugin Stores API Keys Unencrypted in Job `config.xml` Files",
+   "audit_script_band_label": "REVIEW",
+   "hand_verdict": "SPLIT",
+   "same_product": "N",
+   "bridge_url_class": "multi-plugin-bulletin",
+   "evidence": "Jenkins 2025-04-02 advisory spans many plugins; CVE-2025-31720/31721 vs AsakusaSatellite 31727/31728",
+   "pre_classifier_label": "SPLIT_cross_product",
+   "non_genai_flag": false
+  },
+  {
+   "id": "INC-11016",
+   "stratum": "3-4",
+   "n_cve": 4,
+   "cves": [
+    "CVE-2012-5657",
+    "CVE-2014-2681",
+    "CVE-2014-2682",
+    "CVE-2014-2683"
+   ],
+   "title": "ZendFramework potential XML eXternal Entity injection vectors",
+   "audit_script_band_label": "REVIEW",
+   "hand_verdict": "SPLIT",
+   "same_product": "Y",
+   "bridge_url_class": "none",
+   "evidence": "Zend Framework CVE-2012-5657 vs ZendService CVE-2014-2681/82/83: 2012 vs 2014, only distro bulletins in common; row also bridges 2 GHSA-only ids",
+   "pre_classifier_label": "CHAIN_candidate_xref",
+   "non_genai_flag": false
+  },
+  {
+   "id": "INC-12020",
+   "stratum": "3-4",
+   "n_cve": 3,
+   "cves": [
+    "CVE-2017-15680",
+    "CVE-2017-15683",
+    "CVE-2017-15685"
+   ],
+   "title": "XML injection in Crafter CMS",
+   "audit_script_band_label": "REVIEW",
+   "hand_verdict": "BULLETIN",
+   "same_product": "Y",
+   "bridge_url_class": "vendor-bulletin",
+   "evidence": "Crafter security-advisory page in all three records; 3 distinct 2017 flaws (missing authz, two XML injections)",
+   "pre_classifier_label": "SPLIT_cross_product",
+   "non_genai_flag": false
+  },
+  {
+   "id": "INC-12029",
+   "stratum": "3-4",
+   "n_cve": 3,
+   "cves": [
+    "CVE-2020-2245",
+    "CVE-2020-2246",
+    "CVE-2020-2247"
+   ],
+   "title": "XXE vulnerability in Jenkins Klocwork Analysis Plugin",
+   "audit_script_band_label": "REVIEW",
+   "hand_verdict": "SPLIT",
+   "same_product": "N",
+   "bridge_url_class": "multi-plugin-bulletin",
+   "evidence": "Jenkins 2020-09-01: Valgrind XXE and XSS plus Klocwork XXE, two plugins",
+   "pre_classifier_label": "SPLIT_cross_product",
+   "non_genai_flag": false
+  },
+  {
+   "id": "INC-12086",
+   "stratum": "3-4",
+   "n_cve": 3,
+   "cves": [
+    "CVE-2019-10374",
+    "CVE-2019-10378",
+    "CVE-2019-10385"
+   ],
+   "title": "Jenkins TestLink Plugin stores credentials in plain text",
+   "audit_script_band_label": "REVIEW",
+   "hand_verdict": "SPLIT",
+   "same_product": "N",
+   "bridge_url_class": "multi-plugin-bulletin",
+   "evidence": "Jenkins 2019-08-07: PegDown, TestLink, eggplant, three plugins",
+   "pre_classifier_label": "SPLIT_cross_product",
+   "non_genai_flag": false
+  },
+  {
+   "id": "INC-12091",
+   "stratum": "3-4",
+   "n_cve": 3,
+   "cves": [
+    "CVE-2019-10343",
+    "CVE-2019-10360",
+    "CVE-2019-10366"
+   ],
+   "title": "Skytap Cloud CI Plugin stored credentials in plain text",
+   "audit_script_band_label": "REVIEW",
+   "hand_verdict": "SPLIT",
+   "same_product": "N",
+   "bridge_url_class": "multi-plugin-bulletin",
+   "evidence": "Jenkins 2019-07-31: Configuration-as-Code, Maven Release, Skytap, three plugins",
+   "pre_classifier_label": "SPLIT_cross_product",
+   "non_genai_flag": false
+  },
+  {
+   "id": "INC-12126",
+   "stratum": "3-4",
+   "n_cve": 3,
+   "cves": [
+    "CVE-2010-1649",
+    "CVE-2011-2509",
+    "CVE-2011-4332"
+   ],
+   "title": "Joomla! vulnerable to Cross-site Scripting",
+   "audit_script_band_label": "REVIEW",
+   "hand_verdict": "SPLIT",
+   "same_product": "Y",
+   "bridge_url_class": "none",
+   "evidence": "Joomla XSS CVE-2010-1649 (1.5.17 back end) vs CVE-2011-2509 vs CVE-2011-4332: three releases, no shared URL; not GenAI",
+   "pre_classifier_label": "SPLIT_distinct_text",
+   "non_genai_flag": true
+  },
+  {
+   "id": "INC-12160",
+   "stratum": "3-4",
+   "n_cve": 4,
+   "cves": [
+    "CVE-2012-5490",
+    "CVE-2012-5494",
+    "CVE-2012-5502",
+    "CVE-2012-5504"
+   ],
+   "title": "Plone Cross-site scripting Vulnerability",
+   "audit_script_band_label": "REVIEW",
+   "hand_verdict": "BULLETIN",
+   "same_product": "Y",
+   "bridge_url_class": "vendor-bulletin",
+   "evidence": "Plone hotfix 20121106 in all four; 4 XSS in 4 different files; not GenAI",
+   "pre_classifier_label": "SPLIT_distinct_text",
+   "non_genai_flag": true
+  },
+  {
+   "id": "INC-12174",
+   "stratum": "3-4",
+   "n_cve": 3,
+   "cves": [
+    "CVE-2014-2061",
+    "CVE-2014-2065",
+    "CVE-2014-2067"
+   ],
+   "title": "Jenkin allows attackers to obtain passwords by reading the HTML source code",
+   "audit_script_band_label": "REVIEW",
+   "hand_verdict": "BULLETIN",
+   "same_product": "Y",
+   "bridge_url_class": "vendor-bulletin",
+   "evidence": "Jenkins core 2014-02 advisory in all three; password-in-HTML plus two XSS; not GenAI",
+   "pre_classifier_label": "SPLIT_distinct_text",
+   "non_genai_flag": true
+  },
+  {
+   "id": "INC-12259",
+   "stratum": "3-4",
+   "n_cve": 3,
+   "cves": [
+    "CVE-2017-15051",
+    "CVE-2017-15052",
+    "CVE-2017-15053"
+   ],
+   "title": "TeamPass stored cross-site scripting (XSS) vulnerability",
+   "audit_script_band_label": "REVIEW",
+   "hand_verdict": "BULLETIN",
+   "same_product": "Y",
+   "bridge_url_class": "research-writeup",
+   "evidence": "amossys write-up in all three; stored XSS plus two privilege-management flaws; not GenAI",
+   "pre_classifier_label": "SPLIT_distinct_text",
+   "non_genai_flag": true
+  },
+  {
+   "id": "INC-12302",
+   "stratum": "3-4",
+   "n_cve": 3,
+   "cves": [
+    "CVE-2016-7138",
+    "CVE-2016-7139",
+    "CVE-2016-7140"
+   ],
+   "title": "Plone Cross-site Scripting (XSS) vulnerability",
+   "audit_script_band_label": "REVIEW",
+   "hand_verdict": "BULLETIN",
+   "same_product": "Y",
+   "bridge_url_class": "research-writeup",
+   "evidence": "oss-security 2016-09-05 in all three; XSS in URL check, page template, ZMI; not GenAI",
+   "pre_classifier_label": "SPLIT_cross_product",
+   "non_genai_flag": true
+  },
+  {
+   "id": "INC-12336",
+   "stratum": "3-4",
+   "n_cve": 3,
+   "cves": [
+    "CVE-2014-3579",
+    "CVE-2014-3600",
+    "CVE-2014-8110"
+   ],
+   "title": "Apache ActiveMQ Apollo XXE Vulnerability",
+   "audit_script_band_label": "REVIEW",
+   "hand_verdict": "AMBIGUOUS",
+   "same_product": "Y",
+   "bridge_url_class": "mailing-list-thread",
+   "evidence": "ActiveMQ Apollo XXE vs ActiveMQ XXE vs ActiveMQ XSS; one apache list thread is in all three but the repo cannot show whether it is one announcement",
+   "pre_classifier_label": "SPLIT_cross_product",
+   "non_genai_flag": false
+  },
+  {
+   "id": "INC-14614",
+   "stratum": "3-4",
+   "n_cve": 4,
+   "cves": [
+    "CVE-2025-10875",
+    "CVE-2025-64318",
+    "CVE-2025-64320",
+    "CVE-2025-64321"
+   ],
+   "title": "Improper Neutralization of Input Used for LLM Prompting vulnerability in Salesforce Mulesoft Anypoin",
+   "audit_script_band_label": "REVIEW",
+   "hand_verdict": "BULLETIN",
+   "same_product": "N",
+   "bridge_url_class": "vendor-bulletin",
+   "evidence": "Salesforce article 005228032 in all four; Mulesoft Anypoint Code Builder and Agentforce Vibes, code injection and config-file manipulation each",
+   "pre_classifier_label": "SPLIT_cross_product",
+   "non_genai_flag": false
+  },
+  {
+   "id": "INC-01277",
+   "stratum": "5-9",
+   "n_cve": 5,
+   "cves": [
+    "CVE-2026-43989",
+    "CVE-2026-43990",
+    "CVE-2026-43991",
+    "CVE-2026-43992",
+    "CVE-2026-43993"
+   ],
+   "title": "JunoClaw \u2014 Vulnerability (CVE-2026-43992)",
+   "audit_script_band_label": "REVIEW",
+   "hand_verdict": "SPLIT",
+   "same_product": "Y",
+   "bridge_url_class": "release-tag",
+   "evidence": "five JunoClaw flaws (upload_wasm path, run_command shell, blocklist bypass, mnemonic in tool-call JSON, WAVS SSRF)",
+   "pre_classifier_label": "SPLIT_distinct_text",
+   "non_genai_flag": false
+  },
+  {
+   "id": "INC-01295",
+   "stratum": "5-9",
+   "n_cve": 5,
+   "cves": [
+    "CVE-2024-7042",
+    "CVE-2024-7774",
+    "CVE-2025-68665",
+    "CVE-2026-26019",
+    "CVE-2026-27795"
+   ],
+   "title": "LangChainJS getFullPath path traversal",
+   "audit_script_band_label": "REVIEW",
+   "hand_verdict": "SPLIT",
+   "same_product": "N",
+   "bridge_url_class": "none",
+   "evidence": "LangChain.js getFullPath, GraphCypherQAChain injection, serialization injection, two LangChain Python 2026 flaws: 2024-2026, no all-shared URL",
+   "pre_classifier_label": "CHAIN_candidate_xref",
+   "non_genai_flag": false
+  },
+  {
+   "id": "INC-01605",
+   "stratum": "5-9",
+   "n_cve": 7,
+   "cves": [
+    "CVE-2026-27001",
+    "CVE-2026-27002",
+    "CVE-2026-27007",
+    "CVE-2026-27008",
+    "CVE-2026-27009",
+    "CVE-2026-28394",
+    "CVE-2026-28479"
+   ],
+   "title": "OpenClaw versions prior to 2026.2.15 contain a denial of service vulnerability in the web_fetch tool",
+   "audit_script_band_label": "REVIEW",
+   "hand_verdict": "SPLIT",
+   "same_product": "Y",
+   "bridge_url_class": "release-tag",
+   "evidence": "7 OpenClaw flaws incl. DoS and SHA-1 cache keys",
+   "pre_classifier_label": "SPLIT_distinct_text",
+   "non_genai_flag": false
+  },
+  {
+   "id": "INC-02134",
+   "stratum": "5-9",
+   "n_cve": 5,
+   "cves": [
+    "CVE-2025-53107",
+    "CVE-2025-53355",
+    "CVE-2025-53372",
+    "CVE-2025-53832",
+    "CVE-2025-54073"
+   ],
+   "title": "mcp-package-docs \u2014 Command Injection (CVE-2025-54073)",
+   "audit_script_band_label": "REVIEW",
+   "hand_verdict": "SPLIT",
+   "same_product": "N",
+   "bridge_url_class": "none",
+   "evidence": "five different MCP servers (git-mcp-server, MCP Server Kubernetes, node-code-sandbox-mcp, Lara Translate MCP, mcp-package-docs)",
+   "pre_classifier_label": "SPLIT_distinct_text",
+   "non_genai_flag": false
+  },
+  {
+   "id": "INC-02150",
+   "stratum": "5-9",
+   "n_cve": 9,
+   "cves": [
+    "CVE-2024-24426",
+    "CVE-2024-24442",
+    "CVE-2024-24443",
+    "CVE-2024-24444",
+    "CVE-2024-24445",
+    "CVE-2024-24446",
+    "CVE-2024-24449",
+    "CVE-2024-24450",
+    "CVE-2024-24451"
+   ],
+   "title": "A NULL pointer dereference in the ngap_app::handle_receive routine of OpenAirInterface CN5G AMF (oai",
+   "audit_script_band_label": "REVIEW",
+   "hand_verdict": "BULLETIN",
+   "same_product": "Y",
+   "bridge_url_class": "research-writeup",
+   "evidence": "RANsacked (cellularsecurity.org) is in all nine; 9 distinct OpenAirInterface AMF memory-safety flaws over two disclosure months; not GenAI",
+   "pre_classifier_label": "SPLIT_distinct_text",
+   "non_genai_flag": true
+  },
+  {
+   "id": "INC-02737",
+   "stratum": "5-9",
+   "n_cve": 5,
+   "cves": [
+    "CVE-2025-46148",
+    "CVE-2025-46149",
+    "CVE-2025-46150",
+    "CVE-2025-46152",
+    "CVE-2025-46153"
+   ],
+   "title": "In PyTorch through 2.6.0, when eager is used, nn.PairwiseDistance(p=2) produces incorrect results.",
+   "audit_script_band_label": "REVIEW",
+   "hand_verdict": "BULLETIN",
+   "same_product": "Y",
+   "bridge_url_class": "research-writeup",
+   "evidence": "one reporter gist in all five; 5 distinct PyTorch operator bugs (mostly correctness, not security); gist not fetched, UNVERIFIED",
+   "pre_classifier_label": "SPLIT_distinct_text",
+   "non_genai_flag": false
+  },
+  {
+   "id": "INC-07295",
+   "stratum": "5-9",
+   "n_cve": 9,
+   "cves": [
+    "CVE-2014-6439",
+    "CVE-2018-17247",
+    "CVE-2018-3823",
+    "CVE-2018-3824",
+    "CVE-2019-7611",
+    "CVE-2019-7615",
+    "CVE-2019-7617",
+    "CVE-2021-22143",
+    "CVE-2021-37942"
+   ],
+   "title": "APM Java Agent Local Privilege Escalation issue",
+   "audit_script_band_label": "REVIEW",
+   "hand_verdict": "SPLIT",
+   "same_product": "N",
+   "bridge_url_class": "aggregate-page",
+   "evidence": "Elasticsearch 2014/2018/2019, X-Pack ML XSS/XXE, APM agents Ruby/Python/.NET/Java 2019-2021; elastic.co/community/security index; not GenAI",
+   "pre_classifier_label": "SPLIT_cross_product",
+   "non_genai_flag": true
+  },
+  {
+   "id": "INC-08480",
+   "stratum": "5-9",
+   "n_cve": 7,
+   "cves": [
+    "CVE-2026-45676",
+    "CVE-2026-45678",
+    "CVE-2026-45680",
+    "CVE-2026-45682",
+    "CVE-2026-45683",
+    "CVE-2026-45685",
+    "CVE-2026-45686"
+   ],
+   "title": "OpenTelemetry eBPF Instrumentation: Memcached payload length overflow can crash OBI",
+   "audit_script_band_label": "REVIEW",
+   "hand_verdict": "SPLIT",
+   "same_product": "Y",
+   "bridge_url_class": "release-tag",
+   "evidence": "7 OBI flaws (ELF parse, Postgres BIND, metrics replay, hash-map leak, ioctl kprobe, MongoDB, memcached)",
+   "pre_classifier_label": "SPLIT_distinct_text",
+   "non_genai_flag": false
+  },
+  {
+   "id": "INC-08950",
+   "stratum": "5-9",
+   "n_cve": 5,
+   "cves": [
+    "CVE-2026-35615",
+    "CVE-2026-39305",
+    "CVE-2026-39306",
+    "CVE-2026-39307",
+    "CVE-2026-39308"
+   ],
+   "title": "PraisonAI Has Path Traversal in FileTools",
+   "audit_script_band_label": "REVIEW",
+   "hand_verdict": "SPLIT",
+   "same_product": "Y",
+   "bridge_url_class": "release-tag",
+   "evidence": "five path-traversal / zip-slip flaws in different PraisonAI components",
+   "pre_classifier_label": "SPLIT_distinct_text",
+   "non_genai_flag": false
+  },
+  {
+   "id": "INC-08989",
+   "stratum": "5-9",
+   "n_cve": 5,
+   "cves": [
+    "CVE-2026-32629",
+    "CVE-2026-34728",
+    "CVE-2026-34729",
+    "CVE-2026-34973",
+    "CVE-2026-34974"
+   ],
+   "title": "phpMyFAQ: SVG Sanitizer Bypass via HTML Entity Encoding Leads to Stored XSS and Privilege Escalation",
+   "audit_script_band_label": "REVIEW",
+   "hand_verdict": "SPLIT",
+   "same_product": "Y",
+   "bridge_url_class": "release-tag",
+   "evidence": "two XSS, path-traversal file deletion, LIKE wildcard injection, SVG sanitizer bypass; not GenAI",
+   "pre_classifier_label": "SPLIT_cross_product",
+   "non_genai_flag": true
+  },
+  {
+   "id": "INC-09309",
+   "stratum": "5-9",
+   "n_cve": 5,
+   "cves": [
+    "CVE-2026-28357",
+    "CVE-2026-28359",
+    "CVE-2026-28361",
+    "CVE-2026-28397",
+    "CVE-2026-28401"
+   ],
+   "title": "NocoDB Vulnerable to Stored Cross-Site Scripting via Rich Text Cells",
+   "audit_script_band_label": "REVIEW",
+   "hand_verdict": "SPLIT",
+   "same_product": "Y",
+   "bridge_url_class": "release-tag",
+   "evidence": "four XSS vectors plus MCP token ownership flaw",
+   "pre_classifier_label": "SPLIT_distinct_text",
+   "non_genai_flag": false
+  },
+  {
+   "id": "INC-09471",
+   "stratum": "5-9",
+   "n_cve": 5,
+   "cves": [
+    "CVE-2024-53907",
+    "CVE-2025-32873",
+    "CVE-2025-64460",
+    "CVE-2026-1285",
+    "CVE-2026-4277"
+   ],
+   "title": "Django vulnerable to privilege abuse in GenericInlineModelAdmin",
+   "audit_script_band_label": "REVIEW",
+   "hand_verdict": "SPLIT",
+   "same_product": "Y",
+   "bridge_url_class": "aggregate-page",
+   "evidence": "Django strip_tags DoS 2024-12 and 2025-05, XML serializer DoS 2025-12, complexity 2026-02, GenericInlineModelAdmin 2026-04; security-release index; not GenAI",
+   "pre_classifier_label": "SPLIT_distinct_text",
+   "non_genai_flag": true
+  },
+  {
+   "id": "INC-11217",
+   "stratum": "5-9",
+   "n_cve": 6,
+   "cves": [
+    "CVE-2024-24590",
+    "CVE-2024-24591",
+    "CVE-2024-24592",
+    "CVE-2024-24593",
+    "CVE-2024-24594",
+    "CVE-2024-24595"
+   ],
+   "title": "Allegro AI\u2019s open-source version of ClearML stores passwords in plaintext within the MongoDB instanc",
+   "audit_script_band_label": "REVIEW",
+   "hand_verdict": "BULLETIN",
+   "same_product": "Y",
+   "bridge_url_class": "research-writeup",
+   "evidence": "HiddenLayer write-up in all six; 6 distinct ClearML flaws (deserialization, path traversal, no auth, CSRF, XSS, plaintext password)",
+   "pre_classifier_label": "SPLIT_distinct_text",
+   "non_genai_flag": false
+  },
+  {
+   "id": "INC-11393",
+   "stratum": "5-9",
+   "n_cve": 9,
+   "cves": [
+    "CVE-2023-26366",
+    "CVE-2023-26367",
+    "CVE-2023-38218",
+    "CVE-2023-38219",
+    "CVE-2023-38220",
+    "CVE-2023-38221",
+    "CVE-2023-38249",
+    "CVE-2023-38250",
+    "CVE-2023-38251"
+   ],
+   "title": "Magento Open Source allows Uncontrolled Resource Consumption",
+   "audit_script_band_label": "REVIEW",
+   "hand_verdict": "BULLETIN",
+   "same_product": "Y",
+   "bridge_url_class": "vendor-bulletin",
+   "evidence": "Adobe APSB23-50 in all nine; 9 distinct Magento flaws; not GenAI",
+   "pre_classifier_label": "SPLIT_distinct_text",
+   "non_genai_flag": true
+  },
+  {
+   "id": "INC-11668",
+   "stratum": "5-9",
+   "n_cve": 6,
+   "cves": [
+    "CVE-2017-12623",
+    "CVE-2018-1309",
+    "CVE-2021-44145",
+    "CVE-2022-29265",
+    "CVE-2022-33140",
+    "CVE-2023-22832"
+   ],
+   "title": "XML External Entity Reference in Apache NiFi",
+   "audit_script_band_label": "REVIEW",
+   "hand_verdict": "SPLIT",
+   "same_product": "Y",
+   "bridge_url_class": "aggregate-page",
+   "evidence": "NiFi security index page; 2017-2023, XXE, info exposure, code injection; not GenAI",
+   "pre_classifier_label": "SPLIT_cross_product",
+   "non_genai_flag": true
+  },
+  {
+   "id": "INC-12058",
+   "stratum": "5-9",
+   "n_cve": 6,
+   "cves": [
+    "CVE-2020-3715",
+    "CVE-2020-3716",
+    "CVE-2020-3717",
+    "CVE-2020-3718",
+    "CVE-2020-3719",
+    "CVE-2020-3758"
+   ],
+   "title": "Magento stored cross-site scripting vulnerability",
+   "audit_script_band_label": "REVIEW",
+   "hand_verdict": "BULLETIN",
+   "same_product": "Y",
+   "bridge_url_class": "vendor-bulletin",
+   "evidence": "Adobe APSB20-02 in all six; 6 distinct Magento flaws; not GenAI",
+   "pre_classifier_label": "SPLIT_cross_product",
+   "non_genai_flag": true
+  },
+  {
+   "id": "INC-12072",
+   "stratum": "5-9",
+   "n_cve": 7,
+   "cves": [
+    "CVE-2019-8114",
+    "CVE-2019-8123",
+    "CVE-2019-8152",
+    "CVE-2019-8227",
+    "CVE-2019-8228",
+    "CVE-2019-8229",
+    "CVE-2019-8232"
+   ],
+   "title": "Magento 2 Community Edition RCE Vulnerability",
+   "audit_script_band_label": "REVIEW",
+   "hand_verdict": "SPLIT",
+   "same_product": "Y",
+   "bridge_url_class": "aggregate-page",
+   "evidence": "magento.com security patches archive page; 7 CVEs of 2019 incl. two 'Withdrawn Advisory' records; not GenAI",
+   "pre_classifier_label": "SPLIT_cross_product",
+   "non_genai_flag": true
+  },
+  {
+   "id": "INC-12115",
+   "stratum": "5-9",
+   "n_cve": 7,
+   "cves": [
+    "CVE-2022-30947",
+    "CVE-2022-30948",
+    "CVE-2022-30949",
+    "CVE-2022-30950",
+    "CVE-2022-30951",
+    "CVE-2022-30971",
+    "CVE-2022-30972"
+   ],
+   "title": "Cross Site Request Forgery in Jenkins Storable Configs Plugin",
+   "audit_script_band_label": "REVIEW",
+   "hand_verdict": "SPLIT",
+   "same_product": "N",
+   "bridge_url_class": "multi-plugin-bulletin",
+   "evidence": "Jenkins 2022-05-17: Git/Mercurial/Repo, WMI Windows Agents, Storable Configs plugins",
+   "pre_classifier_label": "SPLIT_cross_product",
+   "non_genai_flag": false
+  },
+  {
+   "id": "INC-12326",
+   "stratum": "5-9",
+   "n_cve": 5,
+   "cves": [
+    "CVE-2018-1000407",
+    "CVE-2018-1000413",
+    "CVE-2018-1000415",
+    "CVE-2018-1000416",
+    "CVE-2018-1000426"
+   ],
+   "title": "Stored XSS vulnerability in Config File Provider Plugin",
+   "audit_script_band_label": "REVIEW",
+   "hand_verdict": "SPLIT",
+   "same_product": "N",
+   "bridge_url_class": "multi-plugin-bulletin",
+   "evidence": "Jenkins 2018-09-25: five different plugins / core",
+   "pre_classifier_label": "SPLIT_cross_product",
+   "non_genai_flag": false
+  },
+  {
+   "id": "INC-12328",
+   "stratum": "5-9",
+   "n_cve": 5,
+   "cves": [
+    "CVE-2019-7168",
+    "CVE-2019-7169",
+    "CVE-2019-7170",
+    "CVE-2019-7171",
+    "CVE-2019-7173"
+   ],
+   "title": "Croogo vulnerable to XSS in title field",
+   "audit_script_band_label": "REVIEW",
+   "hand_verdict": "SPLIT",
+   "same_product": "Y",
+   "bridge_url_class": "commit",
+   "evidence": "five Croogo XSS in five different admin pages (blog field, menu, vocabulary, block, attachment); one fix commit; not GenAI",
+   "pre_classifier_label": "SPLIT_distinct_text",
+   "non_genai_flag": true
+  },
+  {
+   "id": "INC-12473",
+   "stratum": "5-9",
+   "n_cve": 5,
+   "cves": [
+    "CVE-2022-28140",
+    "CVE-2022-28141",
+    "CVE-2022-28154",
+    "CVE-2022-28155",
+    "CVE-2022-28156"
+   ],
+   "title": "XML External Entity Reference vulnerability in Jenkins Pipeline: Phoenix AutoTest Plugin",
+   "audit_script_band_label": "REVIEW",
+   "hand_verdict": "SPLIT",
+   "same_product": "N",
+   "bridge_url_class": "multi-plugin-bulletin",
+   "evidence": "Jenkins 2022-03-29: Flaky Test Handler, Proxmox, Scatter Plot, Phoenix AutoTest",
+   "pre_classifier_label": "SPLIT_cross_product",
+   "non_genai_flag": false
+  },
+  {
+   "id": "INC-12507",
+   "stratum": "5-9",
+   "n_cve": 7,
+   "cves": [
+    "CVE-2022-25186",
+    "CVE-2022-25191",
+    "CVE-2022-25197",
+    "CVE-2022-25204",
+    "CVE-2022-25207",
+    "CVE-2022-25208",
+    "CVE-2022-25209"
+   ],
+   "title": "Agent-to-controller security bypass in Jenkins HashiCorp Vault Plugin",
+   "audit_script_band_label": "REVIEW",
+   "hand_verdict": "SPLIT",
+   "same_product": "N",
+   "bridge_url_class": "multi-plugin-bulletin",
+   "evidence": "Jenkins 2022-02-15: Vault, Agent Server Parameter, Doktor, Chef Sinatra",
+   "pre_classifier_label": "SPLIT_cross_product",
+   "non_genai_flag": false
+  },
+  {
+   "id": "INC-13738",
+   "stratum": "5-9",
+   "n_cve": 7,
+   "cves": [
+    "CVE-2026-52798",
+    "CVE-2026-52806",
+    "CVE-2026-52807",
+    "CVE-2026-52809",
+    "CVE-2026-52811",
+    "CVE-2026-52812",
+    "CVE-2026-52816"
+   ],
+   "title": "Gogs's Unauthenticated Jupyter Notebook (ipynb) Sanitizer allows arbitrary data: URIs leading to XSS",
+   "audit_script_band_label": "REVIEW",
+   "hand_verdict": "SPLIT",
+   "same_product": "Y",
+   "bridge_url_class": "release-tag",
+   "evidence": "Gogs: two XSS, rebase RCE, reset-token lifetime, symlink write, LFS leak, ipynb sanitizer; not GenAI",
+   "pre_classifier_label": "SPLIT_distinct_text",
+   "non_genai_flag": true
+  },
+  {
+   "id": "INC-14612",
+   "stratum": "5-9",
+   "n_cve": 5,
+   "cves": [
+    "CVE-2025-11972",
+    "CVE-2025-13354",
+    "CVE-2025-13359",
+    "CVE-2025-13922",
+    "CVE-2025-14371"
+   ],
+   "title": "The Tag, Category, and Taxonomy Manager \u2013 AI Autotagger with OpenAI plugin for WordPress is vulnerab",
+   "audit_script_band_label": "REVIEW",
+   "hand_verdict": "SPLIT",
+   "same_product": "Y",
+   "bridge_url_class": "none",
+   "evidence": "AI Autotagger: 3 SQL injections and 2 missing-authorization flaws; this row is a successor of the WS4-T21 split of INC-01897 and still carries 5 CVEs",
+   "pre_classifier_label": "SPLIT_distinct_text",
+   "non_genai_flag": false
+  },
+  {
+   "id": "INC-00830",
+   "stratum": "2",
+   "n_cve": 2,
+   "cves": [
+    "CVE-2026-34451",
+    "CVE-2026-41686"
+   ],
+   "title": "Claude SDK for TypeScript provides access to the Claude API from server-side TypeScript or JavaScrip",
+   "audit_script_band_label": "LIKELY_KEEP",
+   "hand_verdict": "SPLIT",
+   "same_product": "Y",
+   "bridge_url_class": "repo-url",
+   "evidence": "memory-tool path-prefix validation (CVE-2026-34451, 2026-03) vs file modes (CVE-2026-41686, 2026-05)",
+   "pre_classifier_label": "SPLIT_distinct_text",
+   "non_genai_flag": false
+  },
+  {
+   "id": "INC-01489",
+   "stratum": "2",
+   "n_cve": 2,
+   "cves": [
+    "CVE-2026-42232",
+    "CVE-2026-44791"
+   ],
+   "title": "n8n \u2014 Rce (CVE-2026-44791)",
+   "audit_script_band_label": "LIKELY_KEEP",
+   "hand_verdict": "SPLIT",
+   "same_product": "Y",
+   "bridge_url_class": "none",
+   "evidence": "CVE-2026-44791 bypasses the patch of CVE-2026-42232: incomplete-fix chain, distinct advisories",
+   "pre_classifier_label": "CHAIN_candidate_xref",
+   "non_genai_flag": false
+  },
+  {
+   "id": "INC-04300",
+   "stratum": "2",
+   "n_cve": 2,
+   "cves": [
+    "CVE-2024-35198",
+    "CVE-2024-35199"
+   ],
+   "title": "TorchServe gRPC plaintext binding (auth bypass)",
+   "audit_script_band_label": "LIKELY_KEEP",
+   "hand_verdict": "SPLIT",
+   "same_product": "Y",
+   "bridge_url_class": "release-tag",
+   "evidence": "allowed_urls bypass vs gRPC plaintext binding",
+   "pre_classifier_label": "SPLIT_distinct_text",
+   "non_genai_flag": false
+  },
+  {
+   "id": "INC-05268",
+   "stratum": "2",
+   "n_cve": 2,
+   "cves": [
+    "CVE-2022-21738",
+    "CVE-2022-21740"
+   ],
+   "title": "Tensorflow \u2014 Vulnerability (CVE-2022-21738)",
+   "audit_script_band_label": "LIKELY_KEEP",
+   "hand_verdict": "SPLIT",
+   "same_product": "Y",
+   "bridge_url_class": "commit",
+   "evidence": "integer overflow vs heap overflow in different TensorFlow ops",
+   "pre_classifier_label": "SPLIT_distinct_text",
+   "non_genai_flag": false
+  },
+  {
+   "id": "INC-05285",
+   "stratum": "2",
+   "n_cve": 2,
+   "cves": [
+    "CVE-2022-23584",
+    "CVE-2022-23585"
+   ],
+   "title": "Tensorflow \u2014 Vulnerability (CVE-2022-23584)",
+   "audit_script_band_label": "LIKELY_KEEP",
+   "hand_verdict": "SPLIT",
+   "same_product": "Y",
+   "bridge_url_class": "commit",
+   "evidence": "PNG decode use-after-free vs PNG decode memory leak",
+   "pre_classifier_label": "SPLIT_distinct_text",
+   "non_genai_flag": false
+  },
+  {
+   "id": "INC-05883",
+   "stratum": "2",
+   "n_cve": 2,
+   "cves": [
+    "CVE-2021-29523",
+    "CVE-2021-29534"
+   ],
+   "title": "TensorFlow \u2014 Dos (CVE-2021-29523)",
+   "audit_script_band_label": "LIKELY_KEEP",
+   "hand_verdict": "SPLIT",
+   "same_product": "Y",
+   "bridge_url_class": "commit",
+   "evidence": "two different TensorFlow sparse-op DoS flaws",
+   "pre_classifier_label": "SPLIT_distinct_text",
+   "non_genai_flag": false
+  },
+  {
+   "id": "INC-07708",
+   "stratum": "2",
+   "n_cve": 2,
+   "cves": [
+    "CVE-2000-0283",
+    "CVE-2000-1193"
+   ],
+   "title": "Performance Metrics Collector Daemon (PMCD) in Performance Copilot in IRIX 6.x allows remote attacke",
+   "audit_script_band_label": "LIKELY_KEEP",
+   "hand_verdict": "SPLIT",
+   "same_product": "Y",
+   "bridge_url_class": "mailing-list-thread",
+   "evidence": "IRIX pmcd information disclosure 2000 vs DoS 2001; not GenAI",
+   "pre_classifier_label": "SPLIT_distinct_text",
+   "non_genai_flag": true
+  },
+  {
+   "id": "INC-08277",
+   "stratum": "2",
+   "n_cve": 2,
+   "cves": [
+    "CVE-2026-45539",
+    "CVE-2026-46383"
+   ],
+   "title": "Microsoft APM \u2014 Vulnerability (CVE-2026-45539)",
+   "audit_script_band_label": "LIKELY_KEEP",
+   "hand_verdict": "SPLIT",
+   "same_product": "Y",
+   "bridge_url_class": "release-tag",
+   "evidence": "symlink following vs Windows archive extraction",
+   "pre_classifier_label": "SPLIT_distinct_text",
+   "non_genai_flag": false
+  },
+  {
+   "id": "INC-08363",
+   "stratum": "2",
+   "n_cve": 2,
+   "cves": [
+    "CVE-2026-32817",
+    "CVE-2026-47226"
+   ],
+   "title": "Admidio: Authorization bypass in file_delete enables cross-folder file removal by authenticated user",
+   "audit_script_band_label": "LIKELY_KEEP",
+   "hand_verdict": "SPLIT",
+   "same_product": "Y",
+   "bridge_url_class": "advisory-page",
+   "evidence": "Admidio missing authorization on delete (2026-03) vs file_delete cross-folder bypass (2026-05); not GenAI",
+   "pre_classifier_label": "SPLIT_distinct_text",
+   "non_genai_flag": true
+  },
+  {
+   "id": "INC-08401",
+   "stratum": "2",
+   "n_cve": 2,
+   "cves": [
+    "CVE-2026-44175",
+    "CVE-2026-45368"
+   ],
+   "title": "Kirby CMS vulnerable to cross-site scripting (XSS) from links in KirbyTags and image blocks in the s",
+   "audit_script_band_label": "LIKELY_KEEP",
+   "hand_verdict": "SPLIT",
+   "same_product": "Y",
+   "bridge_url_class": "release-tag",
+   "evidence": "Kirby list-field XSS vs link-KirbyTag XSS; not GenAI",
+   "pre_classifier_label": "SPLIT_distinct_text",
+   "non_genai_flag": true
+  },
+  {
+   "id": "INC-08778",
+   "stratum": "2",
+   "n_cve": 2,
+   "cves": [
+    "CVE-2026-41674",
+    "CVE-2026-41675"
+   ],
+   "title": "xmldom has XML injection through unvalidated DocumentType serialization",
+   "audit_script_band_label": "LIKELY_KEEP",
+   "hand_verdict": "SPLIT",
+   "same_product": "Y",
+   "bridge_url_class": "release-tag",
+   "evidence": "DocumentType injection vs processing-instruction injection; not GenAI",
+   "pre_classifier_label": "SPLIT_distinct_text",
+   "non_genai_flag": true
+  },
+  {
+   "id": "INC-08813",
+   "stratum": "2",
+   "n_cve": 2,
+   "cves": [
+    "CVE-2026-34935",
+    "CVE-2026-41497"
+   ],
+   "title": "PraisonAI has an incomplete fix for CVE-2026-34935 - OS Command Injection",
+   "audit_script_band_label": "LIKELY_KEEP",
+   "hand_verdict": "SPLIT",
+   "same_product": "Y",
+   "bridge_url_class": "commit",
+   "evidence": "CVE-2026-41497 is an incomplete fix for CVE-2026-34935: related chain, distinct advisories",
+   "pre_classifier_label": "SPLIT_distinct_text",
+   "non_genai_flag": false
+  },
+  {
+   "id": "INC-09144",
+   "stratum": "2",
+   "n_cve": 2,
+   "cves": [
+    "CVE-2026-32692",
+    "CVE-2026-32693"
+   ],
+   "title": "Juju has unauthorized access to out-of-scope Kubernetes secrets",
+   "audit_script_band_label": "LIKELY_KEEP",
+   "hand_verdict": "SPLIT",
+   "same_product": "Y",
+   "bridge_url_class": "commit",
+   "evidence": "Vault secrets backend vs Kubernetes secrets backend; not GenAI",
+   "pre_classifier_label": "SPLIT_distinct_text",
+   "non_genai_flag": true
+  },
+  {
+   "id": "INC-09455",
+   "stratum": "2",
+   "n_cve": 2,
+   "cves": [
+    "CVE-2026-25751",
+    "CVE-2026-25752"
+   ],
+   "title": "FUXA Unauthenticated Remote Arbitrary Device Tag Write",
+   "audit_script_band_label": "LIKELY_KEEP",
+   "hand_verdict": "SPLIT",
+   "same_product": "Y",
+   "bridge_url_class": "release-tag",
+   "evidence": "database-credential exposure vs device-tag write; SCADA product, not GenAI",
+   "pre_classifier_label": "SPLIT_distinct_text",
+   "non_genai_flag": true
+  },
+  {
+   "id": "INC-10279",
+   "stratum": "2",
+   "n_cve": 2,
+   "cves": [
+    "CVE-2025-71340",
+    "CVE-2025-71344"
+   ],
+   "title": "picklescan through 0.0.26 fails to detect malicious pickle files that invoke idlelib.pyshell.Modifie",
+   "audit_script_band_label": "LIKELY_KEEP",
+   "hand_verdict": "SPLIT",
+   "same_product": "Y",
+   "bridge_url_class": "none",
+   "evidence": "picklescan idlelib bypass (CVE-2025-71340, 2026-06) vs ensurepip bypass (CVE-2025-71344, 2025-08); row also bridges 9 GHSA-only ids, i.e. 11 advisories",
+   "pre_classifier_label": "SPLIT_distinct_text",
+   "non_genai_flag": false
+  },
+  {
+   "id": "INC-10304",
+   "stratum": "2",
+   "n_cve": 2,
+   "cves": [
+    "CVE-2025-51487",
+    "CVE-2025-51488"
+   ],
+   "title": "moonshine Stored Cross-Site Scripting Vulnerability in Create Article",
+   "audit_script_band_label": "LIKELY_KEEP",
+   "hand_verdict": "SPLIT",
+   "same_product": "Y",
+   "bridge_url_class": "commit",
+   "evidence": "stored XSS in Create Article Link param vs Create Admin Name param; not GenAI",
+   "pre_classifier_label": "SPLIT_distinct_text",
+   "non_genai_flag": true
+  },
+  {
+   "id": "INC-10880",
+   "stratum": "2",
+   "n_cve": 2,
+   "cves": [
+    "CVE-2024-43788",
+    "CVE-2024-45389"
+   ],
+   "title": "DOM clobbering could escalate to Cross-site Scripting (XSS)",
+   "audit_script_band_label": "LIKELY_KEEP",
+   "hand_verdict": "SPLIT",
+   "same_product": "N",
+   "bridge_url_class": "advisory-page",
+   "evidence": "webpack DOM clobbering vs pagefind DOM clobbering: different products; not GenAI",
+   "pre_classifier_label": "SPLIT_cross_product",
+   "non_genai_flag": true
+  },
+  {
+   "id": "INC-11291",
+   "stratum": "2",
+   "n_cve": 2,
+   "cves": [
+    "CVE-2023-6147",
+    "CVE-2023-6149"
+   ],
+   "title": "Qualys Jenkins Plugin for WAS XML External Entity vulnerability",
+   "audit_script_band_label": "LIKELY_KEEP",
+   "hand_verdict": "SPLIT",
+   "same_product": "N",
+   "bridge_url_class": "aggregate-page",
+   "evidence": "Qualys Jenkins plugin for Policy Compliance vs plugin for WAS; vendor advisories index; not GenAI",
+   "pre_classifier_label": "SPLIT_cross_product",
+   "non_genai_flag": true
+  },
+  {
+   "id": "INC-11380",
+   "stratum": "2",
+   "n_cve": 2,
+   "cves": [
+    "CVE-2023-45818",
+    "CVE-2023-45819"
+   ],
+   "title": "TinyMCE XSS vulnerability in notificationManager.open API",
+   "audit_script_band_label": "LIKELY_KEEP",
+   "hand_verdict": "SPLIT",
+   "same_product": "Y",
+   "bridge_url_class": "release-tag",
+   "evidence": "TinyMCE mXSS in undo/redo vs notificationManager XSS; not GenAI",
+   "pre_classifier_label": "SPLIT_distinct_text",
+   "non_genai_flag": true
+  },
+  {
+   "id": "INC-11623",
+   "stratum": "2",
+   "n_cve": 2,
+   "cves": [
+    "CVE-2023-25721",
+    "CVE-2023-25722"
+   ],
+   "title": "Veracode Scan Jenkins Plugin vulnerable to information disclosure",
+   "audit_script_band_label": "LIKELY_KEEP",
+   "hand_verdict": "SPLIT",
+   "same_product": "Y",
+   "bridge_url_class": "release-tag",
+   "evidence": "proxy credentials in job logs vs API credentials via process listing; not GenAI",
+   "pre_classifier_label": "SPLIT_distinct_text",
+   "non_genai_flag": true
+  },
+  {
+   "id": "INC-12101",
+   "stratum": "2",
+   "n_cve": 2,
+   "cves": [
+    "CVE-2019-10309",
+    "CVE-2019-10318"
+   ],
+   "title": "Jenkins Azure AD Plugin stored the client secret unencrypted",
+   "audit_script_band_label": "LIKELY_KEEP",
+   "hand_verdict": "SPLIT",
+   "same_product": "N",
+   "bridge_url_class": "multi-plugin-bulletin",
+   "evidence": "Jenkins Swarm plugin XXE vs Azure AD plugin plaintext secret; Jenkins 2019-04-30",
+   "pre_classifier_label": "SPLIT_cross_product",
+   "non_genai_flag": false
+  },
+  {
+   "id": "INC-12120",
+   "stratum": "2",
+   "n_cve": 2,
+   "cves": [
+    "CVE-2010-2958",
+    "CVE-2011-4782"
+   ],
+   "title": "phpMyAdmin Cross-site Scripting vulnerability",
+   "audit_script_band_label": "LIKELY_KEEP",
+   "hand_verdict": "SPLIT",
+   "same_product": "Y",
+   "bridge_url_class": "none",
+   "evidence": "phpMyAdmin CVE-2010-2958 vs CVE-2011-4782: different files and years, no shared URL; not GenAI",
+   "pre_classifier_label": "SPLIT_distinct_text",
+   "non_genai_flag": true
+  },
+  {
+   "id": "INC-12172",
+   "stratum": "2",
+   "n_cve": 2,
+   "cves": [
+    "CVE-2016-0711",
+    "CVE-2016-0712"
+   ],
+   "title": "Apache Jetspeed vulnerable to Cross-site Scripting",
+   "audit_script_band_label": "LIKELY_KEEP",
+   "hand_verdict": "BULLETIN",
+   "same_product": "Y",
+   "bridge_url_class": "vendor-bulletin",
+   "evidence": "Jetspeed security-reports page in both; title-param XSS vs PATH_INFO XSS, fixed in the same release; not GenAI",
+   "pre_classifier_label": "SPLIT_cross_product",
+   "non_genai_flag": true
+  },
+  {
+   "id": "INC-12288",
+   "stratum": "2",
+   "n_cve": 2,
+   "cves": [
+    "CVE-2018-0570",
+    "CVE-2018-0574"
+   ],
+   "title": "XSS in baserCMS",
+   "audit_script_band_label": "LIKELY_KEEP",
+   "hand_verdict": "BULLETIN",
+   "same_product": "Y",
+   "bridge_url_class": "vendor-bulletin",
+   "evidence": "JVN#67881316 in both; two baserCMS XSS with 'unspecified vectors'; not GenAI",
+   "pre_classifier_label": "SPLIT_distinct_text",
+   "non_genai_flag": true
+  }
+ ],
+ "label_vs_hand": {
+  "LIKELY_KEEP_rows_sampled": 24,
+  "hand_SPLIT_among_them": 22,
+  "hand_BULLETIN": 2,
+  "label_says_frequently_single_advisory_but_hand_says_split_rate": 0.9167
+ },
+ "pre_classifier_vs_hand": {
+  "CHAIN_candidate_xref|SPLIT": 4,
+  "SPLIT_cross_product|AMBIGUOUS": 1,
+  "SPLIT_cross_product|BULLETIN": 5,
+  "SPLIT_cross_product|SPLIT": 18,
+  "SPLIT_distinct_text|BULLETIN": 9,
+  "SPLIT_distinct_text|SPLIT": 41
+ },
+ "classifier_proof": {
+  "tool": "pre() in the scratch classifier (labels: KEEP_candidate_identical_text, CHAIN_candidate_xref, SPLIT_cross_product, SPLIT_distinct_text)",
+  "known_split_row": {
+   "INC-05096": "SPLIT_cross_product"
+  },
+  "known_keep_row": {
+   "INC-11713": "KEEP_candidate_identical_text"
+  },
+  "known_false_positive": {
+   "INC-11983": "KEEP_candidate_identical_text (hand: SPLIT)"
+  },
+  "mutation": "INC-00835 per-CVE descriptions overwritten with one text: label flips SPLIT_distinct_text -> KEEP_candidate_identical_text; restored -> SPLIT_distinct_text.",
+  "agreement_on_sample": "pre-classifier never labelled a sampled row KEEP; all 78 hand verdicts are distinct-flaw (SPLIT/BULLETIN/AMBIGUOUS), so agreement on that axis is 78/78 but only because the sample contained no KEEP row; it cannot tell SPLIT from BULLETIN (it labels 14 BULLETIN rows SPLIT_*). Hand-vs-audit_cve_bridge band label: LIKELY_SPLIT 18/18 agree; LIKELY_KEEP 0/24 agree on the premise (22 SPLIT + 2 BULLETIN); REVIEW has no verdict to compare."
+ },
+ "unGF_measurement": {
+  "clone": "git clone of this branch at HEAD, outside the repo; control: python -I -X utf8 scripts/parse_existing.py + scripts/merge_and_dedupe.py reproduced committed data/incidents.json BYTE-IDENTICAL (cmp). Only the dedupe prior map was changed per scenario (D199_DROP_IDS / D199_DROP_ALL patch in the clone). Two guards were downgraded to log lines in the clone only: the curation references_remove refusal and the WS4-T19 split-guard.",
+  "scenarios": {
+   "S1_unGF_18_likely_split": {
+    "rows_before": 16074,
+    "rows_after": 16649,
+    "delta": 575,
+    "ids_minted": "INC-17624..INC-18198 (575)",
+    "unrelated_rows_absent": 0,
+    "unrelated_rows_changed": 0,
+    "unrelated_rows_compared": 16056,
+    "second_pass_normal_rebuild_on_S1": "16649 rows, 0 missing, 0 new, 0 changed (fixed point)",
+    "fan_out_rows_from_18": 593
+   },
+   "S3_unGF_all_603_suspects": {
+    "rows_before": 16074,
+    "rows_after": 17755,
+    "delta": 1681,
+    "ids_minted": "INC-17624..INC-19304 (1681)",
+    "unrelated_rows_absent": 0,
+    "unrelated_rows_changed": 0,
+    "unrelated_rows_compared": 15471,
+    "second_pass_normal_rebuild_on_S3": "17755 rows, 0 missing, 0 new, 0 changed (fixed point)",
+    "fan_out_rows_from_603": 2284,
+    "rows_that_keep_more_than_one_cve": 6,
+    "split_guard_reported": 596,
+    "fan_out_by_band": {
+     "2": {
+      "rows": 341,
+      "rows_after_unGF": 679,
+      "cves": 682,
+      "net_new_rows": 338
+     },
+     "3-4": {
+      "rows": 172,
+      "rows_after_unGF": 567,
+      "cves": 573,
+      "net_new_rows": 395
+     },
+     "5-9": {
+      "rows": 72,
+      "rows_after_unGF": 445,
+      "cves": 448,
+      "net_new_rows": 373
+     },
+     "25-99": {
+      "rows": 8,
+      "rows_after_unGF": 306,
+      "cves": 307,
+      "net_new_rows": 298
+     },
+     "10-24": {
+      "rows": 9,
+      "rows_after_unGF": 150,
+      "cves": 150,
+      "net_new_rows": 141
+     },
+     "100+": {
+      "rows": 1,
+      "rows_after_unGF": 137,
+      "cves": 137,
+      "net_new_rows": 136
+     }
+    }
+   },
+   "S4_unGF_everything_no_prior_map": {
+    "rows_before": 16074,
+    "rows_after": 17770,
+    "delta": 1696,
+    "unrelated_rows_compared": 15471,
+    "unrelated_rows_changed": 3,
+    "unrelated_rows_absent": 0,
+    "changed_unrelated_ids": [
+     "INC-00924",
+     "INC-03233",
+     "INC-02646"
+    ],
+    "extra_new_rows_beyond_S3": 15,
+    "note": "The 3 changed rows are OWASP-GenAI round-up rows (0-1 CVE each) bridged by an aggregate URL and grandfathered; sources 11->6, 3->1, 12->3. Outside the #88 population. Proves the unrelated-row comparator fires."
+   }
+  },
+  "blocking_guards_hit": [
+   {
+    "guard": "curation references_remove refusal (merge_and_dedupe.py _apply_delete_overrides)",
+    "S1": [
+     "CVE-2023-29374",
+     "CVE-2024-12704"
+    ],
+    "S3": [
+     "CVE-2023-29374",
+     "CVE-2025-5255",
+     "CVE-2024-12704",
+     "CVE-2024-24426"
+    ],
+    "meaning": "overrides name a URL that sits on the bridged row but not on the freed constituent; the real build aborts until each override is re-keyed"
+   },
+   {
+    "guard": "WS4-T19 split-guard (needs authorized list + decision marker)",
+    "S1": 18,
+    "S3": 596,
+    "meaning": "by design the build refuses unauthorized splits; the user rules on the list (D25(b))"
+   }
+  ],
+  "july_cascade_claim": "13011->13574->14812 was NOT reproduced: single-pass unGF of the 18 or of all 603 moves 0 unrelated rows and a second normal rebuild is a fixed point. The July procedure is not recorded in the manifest, so why it cascaded then is UNVERIFIED. Two later changes plausibly differ (WS4-T10..T21 split-guard and ID-minting work; D117 aggregate-URL refusal) but that is a hypothesis, not a measurement.",
+  "precedent": "WS4-T19/T21 executed an authorized, byte-stable 47-split on 2026-09-18 (13,060 -> 13,361 rows) through the same machinery; INC-01897 (a manifest split id) was one of its four retirements."
+ },
+ "options": {
+  "a_leave_grandfathered": {
+   "rows_affected": 0,
+   "known_precision_limit": "LIKELY_SPLIT 18 rows (593 distinct CVE advisories in 18 rows) are wrong merges by hand check; REVIEW est. 183 of 244 (range 138-213) strictly wrong; 2-CVE est. 313 of 341 (range 253-333). Population estimates are sample extrapolations.",
+   "needs": "a documented known-limit note; no data change"
+  },
+  "b_trim_to_primary": {
+   "review_flagged_rows_today": [
+    "INC-04260",
+    "INC-06701",
+    "INC-02864",
+    "INC-09553"
+   ],
+   "cve_records_shed_if_trimmed_review4": 194,
+   "cve_records_shed_tensorflow_two_rows": 160,
+   "cve_records_shed_all_18": 576,
+   "rows_minted": 0,
+   "caveat": "Shedding means suppressing ~those CVE records from the corpus (the exclude_suppress_source_ids mechanism) or tombstoning them; invariant 3 says never delete, so each shed CVE needs a status+tombstone path that does not exist for CVE rows today. UNVERIFIED that the suppress mechanism can be used without deprecation records."
+  },
+  "c_unGF_rebase": {
+   "18_rows": {
+    "net_new_rows": 575,
+    "total_after": 16649
+   },
+   "603_rows": {
+    "net_new_rows": 1681,
+    "total_after": 17755
+   },
+   "unrelated_rows_moved": 0,
+   "blocked_until": [
+    "user authorizes the split list (WS4-T19 guard)",
+    "4 curation overrides re-keyed (CVE-2023-29374, CVE-2025-5255, CVE-2024-12704, CVE-2024-24426)",
+    "deprecation records for each retired id (the dedupe run writes none: id_deprecations stayed at 1084 in S1 and S3)",
+    "AI-relevance re-gate of the freed constituents (the manifest asks for it; NOT measured here: the 575/1681 new rows include non-GenAI CVEs)"
+   ]
+  }
+ },
+ "split_applied_finding": {
+  "value_in_manifest": true,
+  "introduced": "99cbcd0d (2026-07-12, #95) in the same commit as _split_status \"CHARACTERIZED, NOT EXECUTED\"; never modified since (git log shows one commit touching the file).",
+  "readers": "none: grep of scripts/ tests/ .github/ for split_applied finds nothing outside the manifest itself (re-run this recipe: grep -rn split_applied scripts tests .github).",
+  "is_it_false": "Yes as an English statement. The manifest contradicts itself: split_applied=true vs _split_status \"NOT EXECUTED\", the commit message \"NOT executed here\", and merge_and_dedupe.py comment \"the split is NOT executed here\". Measured today: all 18 split ids still carry their full CVE sets (see likely_split_18), so no split from this manifest has been applied. The 47-split of WS4-T19/T21 was a different list.",
+  "likely_meaning": "unverified: probably the manifest-generation script set a flag meaning \"split decisions were recorded/applied to the manifest\" before the author chose not to execute; the commit text does not say.",
+  "fix_routing": "not fixed here (audit only; data/*.json is never hand-edited). Needs a ruling plus a build-owned way to change the manifest."
+ },
+ "corrections_2026_12_21": {
+  "_note": "gate-d199 bounce #1. Original keys above are preserved as written (agreement 4); these supersede them where they differ.",
+  "strata": {
+   "3-4": {
+    "counts": {
+     "SPLIT": 23,
+     "BULLETIN": 6,
+     "AMBIGUOUS": 1
+    },
+    "split_rate": {
+     "k": 23,
+     "n": 30,
+     "p": 0.7667,
+     "wilson95": [
+      0.5907,
+      0.8821
+     ],
+     "clopper_pearson95": [
+      0.5772,
+      0.9007
+     ],
+     "pop_est": 131.9,
+     "pop_est_range_wilson": [
+      101.6,
+      151.7
+     ]
+    },
+    "distinct_flaw_rate": {
+     "k": 30,
+     "n": 30,
+     "p": 1.0,
+     "wilson95": [
+      0.8865,
+      1.0
+     ],
+     "clopper_pearson95": [
+      0.8843,
+      1.0
+     ],
+     "pop_est": 172.0,
+     "pop_est_range_wilson": [
+      152.5,
+      172.0
+     ]
+    },
+    "bulletin_rate": {
+     "k": 6,
+     "n": 30,
+     "p": 0.2,
+     "wilson95": [
+      0.0951,
+      0.3731
+     ],
+     "clopper_pearson95": [
+      0.0771,
+      0.3857
+     ],
+     "pop_est": 34.4,
+     "pop_est_range_wilson": [
+      16.3,
+      64.2
+     ]
+    }
+   },
+   "5-9": {
+    "counts": {
+     "SPLIT": 19,
+     "BULLETIN": 5
+    },
+    "split_rate": {
+     "k": 19,
+     "n": 24,
+     "p": 0.7917,
+     "wilson95": [
+      0.5953,
+      0.9076
+     ],
+     "clopper_pearson95": [
+      0.5785,
+      0.9287
+     ],
+     "pop_est": 57.0,
+     "pop_est_range_wilson": [
+      42.9,
+      65.3
+     ]
+    },
+    "distinct_flaw_rate": {
+     "k": 24,
+     "n": 24,
+     "p": 1.0,
+     "wilson95": [
+      0.862,
+      1.0
+     ],
+     "clopper_pearson95": [
+      0.8575,
+      1.0
+     ],
+     "pop_est": 72.0,
+     "pop_est_range_wilson": [
+      62.1,
+      72.0
+     ]
+    },
+    "bulletin_rate": {
+     "k": 5,
+     "n": 24,
+     "p": 0.2083,
+     "wilson95": [
+      0.0924,
+      0.4047
+     ],
+     "clopper_pearson95": [
+      0.0713,
+      0.4215
+     ],
+     "pop_est": 15.0,
+     "pop_est_range_wilson": [
+      6.7,
+      29.1
+     ]
+    }
+   },
+   "2": {
+    "counts": {
+     "SPLIT": 22,
+     "BULLETIN": 2
+    },
+    "split_rate": {
+     "k": 22,
+     "n": 24,
+     "p": 0.9167,
+     "wilson95": [
+      0.7415,
+      0.9768
+     ],
+     "clopper_pearson95": [
+      0.73,
+      0.9897
+     ],
+     "pop_est": 312.6,
+     "pop_est_range_wilson": [
+      252.9,
+      333.1
+     ]
+    },
+    "distinct_flaw_rate": {
+     "k": 24,
+     "n": 24,
+     "p": 1.0,
+     "wilson95": [
+      0.862,
+      1.0
+     ],
+     "clopper_pearson95": [
+      0.8575,
+      1.0
+     ],
+     "pop_est": 341.0,
+     "pop_est_range_wilson": [
+      294.0,
+      341.0
+     ]
+    },
+    "bulletin_rate": {
+     "k": 2,
+     "n": 24,
+     "p": 0.0833,
+     "wilson95": [
+      0.0232,
+      0.2585
+     ],
+     "clopper_pearson95": [
+      0.0103,
+      0.27
+     ],
+     "pop_est": 28.4,
+     "pop_est_range_wilson": [
+      7.9,
+      88.1
+     ]
+    }
+   }
+  },
+  "review_band_total": {
+   "split_rate": {
+    "k": 42,
+    "n": 54,
+    "pop_est": 188.9,
+    "pop_range_sum_of_stratum_wilson": [
+     144.5,
+     217.0
+    ],
+    "N": 244
+   },
+   "distinct_flaw_rate": {
+    "k": 54,
+    "n": 54,
+    "pop_est": 244.0,
+    "pop_range_sum_of_stratum_wilson": [
+     214.6,
+     244.0
+    ],
+    "N": 244
+   }
+  },
+  "pre_classifier_vs_hand": {
+   "CHAIN_candidate_xref|SPLIT": 4,
+   "SPLIT_cross_product|AMBIGUOUS": 1,
+   "SPLIT_cross_product|BULLETIN": 4,
+   "SPLIT_cross_product|SPLIT": 19,
+   "SPLIT_distinct_text|BULLETIN": 9,
+   "SPLIT_distinct_text|SPLIT": 41
+  },
+  "label_check_rule": "BULLETIN iff same_product=Y AND bridge class vendor-bulletin/research-writeup AND a URL shared by every per-CVE record",
+  "label_mismatches_before": 1,
+  "label_mismatches_after": 0,
+  "old_id_continuity": {
+   "S1_retained_ids": 18,
+   "S1_title_changed": 9,
+   "S1_changed_ids": [
+    "INC-01291",
+    "INC-01348",
+    "INC-01166",
+    "INC-02984",
+    "INC-08766",
+    "INC-01602",
+    "INC-01604",
+    "INC-09028",
+    "INC-01015"
+   ],
+   "S1_primary_cve_moves": {
+    "INC-01291": {
+     "primary_cve": "CVE-2023-29374",
+     "new_id": "INC-17626",
+     "retained_id_now_holds": "CVE-2023-36258"
+    }
+   },
+   "S3_retained_ids": 603,
+   "S3_title_changed": 19,
+   "S3_about_cve_left_row": 21,
+   "S3_changed_ids": [
+    "INC-01291",
+    "INC-01295",
+    "INC-01348",
+    "INC-01723",
+    "INC-01166",
+    "INC-04300",
+    "INC-02984",
+    "INC-09732",
+    "INC-08766",
+    "INC-09015",
+    "INC-01602",
+    "INC-01604",
+    "INC-09028",
+    "INC-09202",
+    "INC-02815",
+    "INC-01015",
+    "INC-10284",
+    "INC-11119",
+    "INC-12076",
+    "INC-12338",
+    "INC-12347"
+   ],
+   "ids_retired": 0,
+   "meaning": "ids are re-pointed to a different incident (first constituent wins), not retired; per-id keep/retire/re-point ruling needed (invariant 9)"
+  },
+  "alias_resolution": {
+   "rows_603_with_any_ghsa": 44,
+   "rows_603_with_non_alias_ghsa": 41,
+   "INC-10279": {
+    "cves": 2,
+    "ghsa": 9,
+    "alias": 1,
+    "advisories": 10
+   },
+   "rows_outside_603_with_ge2_advisories": 187,
+   "ghsa_ids_without_cve_alias_found": 885,
+   "caveat": "unmapped GHSA ids counted as distinct advisories; unverified if they alias each other"
+  },
+  "second_pass_without_bypass": {
+   "pristine_script_on_S1_output": "rc=1 at the CVE-2023-29374 references_remove refusal; nothing written; data unchanged",
+   "fixed_point_requires_curation_bypass": true
+  },
+  "bulletin_carve_outs_proposed": {
+   "a": "a constituent CVE's own advisory page is not a bulletin",
+   "b": "distributor errata and security-tracker pages are aggregate pages",
+   "sample_verdict_changes_if_adopted": 0,
+   "if_rejected_INC-01489_and_INC-08363_become_BULLETIN": true
+  },
+  "transitive_bridge_rows_by_author_rule": 5,
+  "gate_reported_transitive": 9,
+  "july_cascade": {
+   "gate_attributed": "13,011 is the pre-exclusion tree; if 13,574 was pass 1, pass 1 was +563 vs today +575, divergence in the second pass; pre-WS4-T10 A/B refused by today's guards",
+   "author_verified": "parent of 99cbcd0d has 13,011 rows; INC-00004 there has 708 CVEs and 756 source ids",
+   "status": "unexplained"
+  },
+  "precedent_date": "WS4-T21 merge 8f74b035 on 2026-09-19 (authorization D28 2026-09-18)",
+  "out_of_sample_note": {
+   "gate_rows_not_genai": "4 of 5 (phpMyAdmin, Oracle DB, PhpSpreadsheet, Solr)",
+   "INC-12145": "CVE-2012-6612 and CVE-2013-6407 both cite SOLR-3895 (string-checked): probable same flaw"
+  }
+ },
+ "annotations_2026_12_21": {
+  "INC-00835": {
+   "url_shared_by_all_records": [],
+   "bridge_note": "transitive: no URL is shared by every per-CVE record"
+  },
+  "INC-00971": {
+   "url_shared_by_all_records": [
+    "github.com/evomap/evolver/releases/tag/v1.69.3"
+   ]
+  },
+  "INC-01883": {
+   "url_shared_by_all_records": [],
+   "bridge_note": "transitive: no URL is shared by every per-CVE record"
+  },
+  "INC-02515": {
+   "url_shared_by_all_records": [
+    "github.com/langgenius/dify/discussions"
+   ]
+  },
+  "INC-02652": {
+   "url_shared_by_all_records": [
+    "github.com/rvc-boss/gpt-sovits/blob/165882d64f474b3563fa91adc1a679436ae9c3b8/webui.py",
+    "securitylab.github.com/advisories/ghsl-2025-045_ghsl-2025-048_rvc-boss_gpt-sovits"
+   ]
+  },
+  "INC-03427": {
+   "url_shared_by_all_records": [
+    "github.com/lightning-ai/pytorch-lightning/commit/330af381de88cff17515418a341cbc1f9f127f9a"
+   ]
+  },
+  "INC-05096": {
+   "url_shared_by_all_records": [
+    "launchpad.support.sap.com"
+   ]
+  },
+  "INC-05282": {
+   "url_shared_by_all_records": [
+    "github.com/tensorflow/tensorflow/blob/a1320ec1eac186da1d03f033109191f715b2b130/tensorflow/core/grappler/costs/op_level_c"
+   ]
+  },
+  "INC-07542": {
+   "url_shared_by_all_records": [],
+   "bridge_note": "transitive: no URL is shared by every per-CVE record"
+  },
+  "INC-08697": {
+   "url_shared_by_all_records": [],
+   "bridge_note": "transitive: no URL is shared by every per-CVE record"
+  },
+  "INC-08708": {
+   "url_shared_by_all_records": [
+    "github.com/lxc/incus/releases/tag/v7.0.0"
+   ]
+  },
+  "INC-08797": {
+   "url_shared_by_all_records": [
+    "github.com/0xjacky/nginx-ui/releases/tag/v2.3.4"
+   ]
+  },
+  "INC-08924": {
+   "url_shared_by_all_records": [
+    "github.com/ci4-cms-erp/ci4ms/releases/tag/0.31.4.0"
+   ]
+  },
+  "INC-09010": {
+   "url_shared_by_all_records": [
+    "github.com/siyuan-note/siyuan/issues/17246",
+    "github.com/siyuan-note/siyuan/releases/tag/v3.6.2"
+   ]
+  },
+  "INC-09380": {
+   "url_shared_by_all_records": [
+    "github.com/dlemstra/magick.net/releases/tag/14.10.3"
+   ]
+  },
+  "INC-09384": {
+   "url_shared_by_all_records": [
+    "github.com/openclaw/openclaw/releases/tag/v2026.2.19"
+   ]
+  },
+  "INC-09724": {
+   "url_shared_by_all_records": [
+    "antiproof.ai/blog/three-rces-in-sglang",
+    "github.com/sgl-project/sglang/tree/main/python/sglang"
+   ]
+  },
+  "INC-10521": {
+   "url_shared_by_all_records": [
+    "jenkins.io/security/advisory/2025-04-02"
+   ]
+  },
+  "INC-11016": {
+   "url_shared_by_all_records": []
+  },
+  "INC-12020": {
+   "url_shared_by_all_records": [
+    "docs.craftercms.org/en/3.0/security/advisory.html"
+   ]
+  },
+  "INC-12029": {
+   "url_shared_by_all_records": [
+    "jenkins.io/security/advisory/2020-09-01",
+    "openwall.com/lists/oss-security/2020/09/01/3"
+   ]
+  },
+  "INC-12086": {
+   "url_shared_by_all_records": [
+    "jenkins.io/security/advisory/2019-08-07",
+    "openwall.com/lists/oss-security/2019/08/07/1"
+   ]
+  },
+  "INC-12091": {
+   "url_shared_by_all_records": [
+    "jenkins.io/security/advisory/2019-07-31",
+    "openwall.com/lists/oss-security/2019/07/31/1"
+   ]
+  },
+  "INC-12126": {
+   "url_shared_by_all_records": []
+  },
+  "INC-12160": {
+   "url_shared_by_all_records": [
+    "github.com/plone/products.cmfplone/blob/4.2.3/docs/changes.txt",
+    "openwall.com/lists/oss-security/2012/11/10/1",
+    "plone.org/products/plone-hotfix/releases/20121106"
+   ]
+  },
+  "INC-12174": {
+   "url_shared_by_all_records": [
+    "wiki.jenkins-ci.org/display/security/jenkins+security+advisory+2014-02-14"
+   ]
+  },
+  "INC-12259": {
+   "url_shared_by_all_records": [
+    "blog.amossys.fr/teampass-multiple-cve-01.html"
+   ]
+  },
+  "INC-12302": {
+   "url_shared_by_all_records": [
+    "openwall.com/lists/oss-security/2016/09/05/4",
+    "packetstormsecurity.com/files/139110/plone-cms-4.3.11-5.0.6-xss-traversal-open-redirection.html",
+    "seclists.org/fulldisclosure/2016/oct/80"
+   ]
+  },
+  "INC-12336": {
+   "url_shared_by_all_records": [
+    "lists.apache.org/thread.html/a859563f05fbe7c31916b3178c2697165bd9bbf5a65d1cf62aef27d2@%3ccommits.activemq.apache.org%3e"
+   ]
+  },
+  "INC-14614": {
+   "url_shared_by_all_records": [
+    "help.salesforce.com/s/articleview?id=005228032&type=1"
+   ],
+   "corrected_verdict": "SPLIT",
+   "reason": "original label BULLETIN contradicted same_product=N under the record's own definition"
+  },
+  "INC-01277": {
+   "url_shared_by_all_records": [],
+   "bridge_note": "transitive: no URL is shared by every per-CVE record"
+  },
+  "INC-01295": {
+   "url_shared_by_all_records": []
+  },
+  "INC-01605": {
+   "url_shared_by_all_records": [
+    "github.com/openclaw/openclaw/releases/tag/v2026.2.15"
+   ]
+  },
+  "INC-02134": {
+   "url_shared_by_all_records": []
+  },
+  "INC-02150": {
+   "url_shared_by_all_records": [
+    "cellularsecurity.org/ransacked"
+   ]
+  },
+  "INC-02737": {
+   "url_shared_by_all_records": [
+    "gist.github.com/shaoyuyoung/4bcefba4004f8271e64b5185c95a248a"
+   ]
+  },
+  "INC-07295": {
+   "url_shared_by_all_records": [
+    "elastic.co/community/security"
+   ]
+  },
+  "INC-08480": {
+   "url_shared_by_all_records": [
+    "github.com/open-telemetry/opentelemetry-ebpf-instrumentation/releases/tag/v0.9.0"
+   ]
+  },
+  "INC-08950": {
+   "url_shared_by_all_records": [
+    "github.com/mervinpraison/praisonai/releases/tag/v4.5.113"
+   ]
+  },
+  "INC-08989": {
+   "url_shared_by_all_records": [
+    "github.com/thorsten/phpmyfaq/releases/tag/4.1.1"
+   ]
+  },
+  "INC-09309": {
+   "url_shared_by_all_records": [
+    "github.com/nocodb/nocodb/releases/tag/0.301.3"
+   ]
+  },
+  "INC-09471": {
+   "url_shared_by_all_records": [
+    "docs.djangoproject.com/en/dev/releases/security",
+    "groups.google.com/g/django-announce"
+   ]
+  },
+  "INC-11217": {
+   "url_shared_by_all_records": [
+    "hiddenlayer.com/research/not-so-clear-how-mlops-solutions-can-muddy-the-waters-of-your-supply-chain"
+   ]
+  },
+  "INC-11393": {
+   "url_shared_by_all_records": [
+    "helpx.adobe.com/security/products/magento/apsb23-50.html"
+   ]
+  },
+  "INC-11668": {
+   "url_shared_by_all_records": [
+    "nifi.apache.org/security.html"
+   ]
+  },
+  "INC-12058": {
+   "url_shared_by_all_records": [
+    "helpx.adobe.com/security/products/magento/apsb20-02.html"
+   ]
+  },
+  "INC-12072": {
+   "url_shared_by_all_records": [
+    "web.archive.org/web/20211209030216/https://magento.com/security/patches/supee-11219"
+   ]
+  },
+  "INC-12115": {
+   "url_shared_by_all_records": [
+    "jenkins.io/security/advisory/2022-05-17"
+   ]
+  },
+  "INC-12326": {
+   "url_shared_by_all_records": [
+    "securityfocus.com/bid/106532"
+   ]
+  },
+  "INC-12328": {
+   "url_shared_by_all_records": [
+    "github.com/croogo/croogo/commit/cafaaabe2cef3d1d83652370e30563e6ad7c4158"
+   ]
+  },
+  "INC-12473": {
+   "url_shared_by_all_records": [
+    "jenkins.io/security/advisory/2022-03-29",
+    "openwall.com/lists/oss-security/2022/03/29/1"
+   ]
+  },
+  "INC-12507": {
+   "url_shared_by_all_records": [
+    "jenkins.io/security/advisory/2022-02-15"
+   ]
+  },
+  "INC-13738": {
+   "url_shared_by_all_records": [
+    "github.com/gogs/gogs/releases/tag/v0.14.3"
+   ]
+  },
+  "INC-14612": {
+   "url_shared_by_all_records": []
+  },
+  "INC-00830": {
+   "url_shared_by_all_records": [
+    "github.com/anthropics/anthropic-sdk-typescript"
+   ]
+  },
+  "INC-01489": {
+   "url_shared_by_all_records": [
+    "github.com/advisories/ghsa-hqr4-h3xv-9m3r"
+   ],
+   "bridge_note": "GHSA-hqr4-h3xv-9m3r is shared by both records (one constituent's own advisory); original bridge_url_class \"none\" superseded; verdict SPLIT unchanged"
+  },
+  "INC-04300": {
+   "url_shared_by_all_records": [
+    "github.com/pytorch/serve/releases/tag/v0.11.0"
+   ]
+  },
+  "INC-05268": {
+   "url_shared_by_all_records": [
+    "github.com/tensorflow/tensorflow/blob/5100e359aef5c8021f2e71c7b986420b85ce7b3d/tensorflow/core/kernels/count_ops.cc"
+   ],
+   "evidence_note": "both CVEs are in SparseCountSparseOutput (integer overflow with allocation crash vs heap overflow); original \"different TensorFlow ops\" superseded; verdict SPLIT unchanged"
+  },
+  "INC-05285": {
+   "url_shared_by_all_records": [
+    "github.com/tensorflow/tensorflow/blob/a1320ec1eac186da1d03f033109191f715b2b130/tensorflow/core/kernels/image/decode_imag"
+   ]
+  },
+  "INC-05883": {
+   "url_shared_by_all_records": [
+    "github.com/tensorflow/tensorflow/commit/69c68ecbb24dff3fa0e46da0d16c821a2dd22d7c"
+   ]
+  },
+  "INC-07708": {
+   "url_shared_by_all_records": [
+    "archives.neohapsis.com/archives/bugtraq/2000-04/0056.html"
+   ]
+  },
+  "INC-08277": {
+   "url_shared_by_all_records": [
+    "github.com/microsoft/apm/releases/tag/v0.13.0"
+   ]
+  },
+  "INC-08363": {
+   "url_shared_by_all_records": [
+    "github.com/admidio/admidio/security/advisories/ghsa-rmpj-3x5m-9m5f"
+   ]
+  },
+  "INC-08401": {
+   "url_shared_by_all_records": [
+    "github.com/getkirby/kirby/releases/tag/4.9.1",
+    "github.com/getkirby/kirby/releases/tag/5.4.1"
+   ]
+  },
+  "INC-08778": {
+   "url_shared_by_all_records": [
+    "github.com/xmldom/xmldom/releases/tag/0.8.13",
+    "github.com/xmldom/xmldom/releases/tag/0.9.10"
+   ]
+  },
+  "INC-08813": {
+   "url_shared_by_all_records": [
+    "github.com/mervinpraison/praisonai/commit/47bff65413beaa3c21bf633c1fae4e684348368c"
+   ]
+  },
+  "INC-09144": {
+   "url_shared_by_all_records": [
+    "github.com/juju/juju/commit/d06919eb03ec68156818bcc304b5fe1c39a8f9e9"
+   ]
+  },
+  "INC-09455": {
+   "url_shared_by_all_records": [
+    "github.com/frangoteam/fuxa/releases/tag/v1.2.10"
+   ]
+  },
+  "INC-10279": {
+   "url_shared_by_all_records": []
+  },
+  "INC-10304": {
+   "url_shared_by_all_records": [
+    "github.com/giacolenzo2109/moonshine_software_pocs",
+    "github.com/moonshine-software/moonshine/commit/f108f4ea5c0d66e8172c2dc397c1d9a6f466d9c6"
+   ]
+  },
+  "INC-10880": {
+   "url_shared_by_all_records": [
+    "github.com/webpack/webpack/security/advisories/ghsa-4vvj-4cpr-p986"
+   ]
+  },
+  "INC-11291": {
+   "url_shared_by_all_records": [
+    "qualys.com/security-advisories"
+   ]
+  },
+  "INC-11380": {
+   "url_shared_by_all_records": [
+    "tiny.cloud/docs/release-notes/release-notes5108",
+    "tiny.cloud/docs/tinymce/6/6.7.1-release-notes"
+   ]
+  },
+  "INC-11623": {
+   "url_shared_by_all_records": [
+    "docs.veracode.com/updates/r/c_all_int",
+    "veracode.com"
+   ]
+  },
+  "INC-12101": {
+   "url_shared_by_all_records": [
+    "jenkins.io/security/advisory/2019-04-30",
+    "openwall.com/lists/oss-security/2019/04/30/5",
+    "web.archive.org/web/20200227073756/http://www.securityfocus.com/bid/108159"
+   ]
+  },
+  "INC-12120": {
+   "url_shared_by_all_records": []
+  },
+  "INC-12172": {
+   "url_shared_by_all_records": [
+    "portals.apache.org/jetspeed-2/security-reports.html"
+   ]
+  },
+  "INC-12288": {
+   "url_shared_by_all_records": [
+    "basercms.net/security/jvn67881316",
+    "jvn.jp/en/jp/jvn67881316/index.html"
+   ]
+  }
+ }
+}
