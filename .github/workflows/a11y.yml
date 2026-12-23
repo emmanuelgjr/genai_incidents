@@ -19,6 +19,7 @@ on:
     branches: [main]
     paths:
       - "docs/**"
+      - "data/incidents.json"
       - "data/incidents.min.json"
       - "scripts/gen_docs_core_data.py"
       - "scripts/gen_data_integrity.py"
@@ -35,6 +36,7 @@ on:
   pull_request:
     paths:
       - "docs/**"
+      - "data/incidents.json"
       - "data/incidents.min.json"
       - "scripts/gen_docs_core_data.py"
       - "scripts/gen_data_integrity.py"
@@ -132,6 +134,12 @@ jobs:
         env:
           CHROME_PATH: ${{ steps.setup-chrome.outputs.chrome-path }}
         run: node check_narrow_viewport.js http://127.0.0.1:8123/
+
+      - name: Back, Forward and entry links keep the page in step with the URL
+        working-directory: tests/a11y
+        env:
+          CHROME_PATH: ${{ steps.setup-chrome.outputs.chrome-path }}
+        run: node check_history.js http://127.0.0.1:8123/
 
       - name: Stop local server
         if: always()

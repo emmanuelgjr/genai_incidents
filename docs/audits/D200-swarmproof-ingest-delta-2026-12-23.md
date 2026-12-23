@@ -341,3 +341,10 @@ python -I docs/audits/D200-swarmproof-ingest-delta-2026-12-23.py --control contr
 python scripts/check_field_delta.py --base-ref d2e500f6
 ```
 
+## Update 2026-12-23: merged with `main` after PR #164
+
+Nothing above is changed. `main` moved to `ec3e73e1`, which holds the D214 label fix, so this branch was merged with it and rebuilt.
+
+- **Same result.** The 82 new rows (INC-17624 to INC-17705) are identical, field for field, to the build in section 3. 0 rows removed. The entry count is still 16,033 to 16,115.
+- **One difference against the new base.** `references` changes on the same 99 rows; `updated` and `last_seen` change on 97 of them. INC-00196 and INC-03034 already carry 2026-12-23 from the D214 fix. The declarations file now lists 97.
+- **Titles (section 11, last bullet).** The title is kept because the option chosen in D200(2) is D198's option B, whose definition includes it. That is the project's reading, recorded here; the user has not ruled on titles separately.

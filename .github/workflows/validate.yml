@@ -242,6 +242,7 @@ jobs:
           cp data/incidents.min.json docs/data/incidents.min.json
           python scripts/export_integrity.py notices --out docs
           python scripts/gen_docs_core_data.py
+          python scripts/gen_site_feeds.py
           python scripts/check_dead_filters.py
           python scripts/export_stix.py
           python scripts/export_taxii.py

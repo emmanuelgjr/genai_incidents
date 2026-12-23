@@ -109,7 +109,6 @@
   {
    "field": "updated",
    "ids": [
-    "INC-00196",
     "INC-00668",
     "INC-00824",
     "INC-00924",
@@ -132,7 +131,6 @@
     "INC-02840",
     "INC-02948",
     "INC-03010",
-    "INC-03034",
     "INC-03368",
     "INC-03529",
     "INC-03631",
@@ -209,12 +207,11 @@
     "INC-17521",
     "INC-17522"
    ],
-   "reason": "D200: `updated` is bumped by _apply_history to the build date because `references` is a content field and changed on exactly these rows"
+   "reason": "D200: `updated` is bumped by _apply_history to the build date because `references` is a content field and changed on these rows; the two other attached rows, INC-00196 and INC-03034, already carry this date"
   },
   {
    "field": "last_seen",
    "ids": [
-    "INC-00196",
     "INC-00668",
     "INC-00824",
     "INC-00924",
@@ -237,7 +234,6 @@
     "INC-02840",
     "INC-02948",
     "INC-03010",
-    "INC-03034",
     "INC-03368",
     "INC-03529",
     "INC-03631",

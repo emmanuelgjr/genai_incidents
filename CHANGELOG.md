@@ -18,9 +18,36 @@ ingest expansions, patch bumps for routine refreshes and bug fixes.
 - **Licence.** `docs/SOURCE_LICENSES.md` section 1.10; `NOTICE-DATA` and `.reuse/dep5` count fourteen upstream sources with an obligation; `README.md`, `docs/DATASHEET.md` and the Hugging Face card text gain the source entry and a CC BY 4.0 attribution bullet. The attribution string is provisional: the operator has not confirmed it.
 - **Tests.** `tests/test_ingest_swarmproof.py` (45 tests: parser contract, field extraction values, admitted fields only, free text and labels absent from every output, the matcher fires on known positives and not on a nonsense control, unreviewed key candidates abort, CVE ownership, fold exemption, the #88 report, the template wording triggers no classifier keyword, the fetch path against the release digest, a byte-for-byte rebuild of the committed outputs). Two existing files change with it: `ingest_hackingincidents.py` no longer dedupes against this wave's rows (re-running it against the new corpus had turned 19 ledger rows into attachments), and `tests/test_notice_distribution.py` counts fourteen sources.
 
+### Fixed - false "remote code execution" labels on 1,820 OECD-sourced entries (audit R37, ruling D214)
+
+- **Cause:** `scripts/ingest_oecd_aim.py` matched the letters `rce` inside words such as "source", "force" and "enforcement". It now matches whole words only.
+- **Effect:** `attack_vector` moves off `rce` on 1,354 entries, 947 of them to `other`. `ASI05` is removed from 1,813, `LLM10` from 1,772 and `AML.T0050` from 1,765. Severity goes High to Medium on 1,053.
+- **Unchanged:** entry count, IDs, titles, dates, references, corpus and tier. 18 OECD-only entries are still labelled `rce`: 6 on evidence of code execution, the rest from the separate "ransomware" rule.
+- **Evidence:** titles, article titles, each row's own codes, and OECD's summary as read from this repository's history. Only labels derived from the summary are published, not its text. The longer text the original rule also read was never kept, so some entries may now be under-labelled.
+- **OECD data stays frozen (D114).** The build accepts this one change by its exact file hashes, and only because nothing but label fields differ.
+- Record: `docs/audits/R37-oecd-rce-relabel-2026-12-23.md`.
+
 ### Fixed - `benchmark_atlas.py --write-baseline --write-docs` left the doc block stale (found in RCF-F2; tooling only)
 
 - In one invocation, the doc block was rendered before the new baseline was written, so `docs/LABEL_QUALITY.md` showed the old baseline's gate table and `--check` failed with "generated block is stale". This is the same command the gate's own failure message tells you to run. A second `--write-docs` was needed. The block is now rendered after the baseline write. Test: `tests/test_benchmark_atlas.py::test_one_pass_rebaseline_leaves_check_green` fails on the old ordering. No benchmark figure changes.
+
+### Changed - site redesign: new colours, a flow chart, a heatmap and recordings (no data change)
+
+- **New look** in light and dark: an ink-teal header, teal accent and new headings. Contrast is measured and listed in `docs/style.css`.
+- **Flow chart (Sankey)** from source to attack type to severity. It draws the entries the table lists; selecting a block filters both. It works from the keyboard and has a table version.
+- **Also new:** a Source filter, attack types by year as a heatmap, and a "Show me a case" button. The site payload gains `source_group`, derived from `source_ids`.
+- **Four short GIFs** of the site in use. Each can be paused, loads only when visible, and stays still for visitors who prefer reduced motion.
+- **README** opens with the flow chart, folds long release notes, and no longer tells contributors to edit `data/incidents.json` by hand.
+
+### Changed - site rebuilt around finding a case (no data change)
+
+- **Find:** the latest landmark cases, one-click views, and new period and tier filters sit above the table. The charts moved below it.
+- **Share:** `#id=INC-...` opens one entry with its mappings, source link, copy-link and copy-citation buttons, and a prefilled error report. Back and Forward restore both the entry and the filters. Table IDs now link there instead of to the per-year page.
+- **Label honesty:** severities and vectors set by a rule or default are marked as automatic. The site payload gains `severity_basis` and `vector_basis`, copied from `label_method`. The page no longer calls itself "curated" or says every entry maps to all four taxonomies.
+- **Charts:** the page says the bars show collection, not how often incidents happen. Severity is drawn as a share of each year.
+- **New files on the site:** `feed.xml` (Atom, the newest landmark entries) and `sitemap.xml`, from `scripts/gen_site_feeds.py`.
+- **CSV export:** gains `Tier`, `Severity Basis` and `Attack Vector Basis`.
+- **Fixed:** an entry dated only to a year or month sorted above exact dates in that same year or month.
 
 ### Changed - MITRE ATLAS pin refreshed 2026.10 -> 2026.11 (no entry re-mapped; benchmark re-baselined)
 

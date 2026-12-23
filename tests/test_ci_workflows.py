@@ -110,7 +110,7 @@ def test_a11y_path_filter_has_not_drifted_from_pages():
     assert _paths(a11y, "push") == _paths(a11y, "pull_request"), "a11y push and PR filters differ"
     # What the a11y job consumes (verify_data_integrity, check_dead_filters, stats, licence
     # notices) must trigger it. Pages-only paths are the ones the a11y job never reads.
-    pages_only = {"data/incidents.json", "scripts/export_stix.py", "scripts/export_taxii.py",
+    pages_only = {"scripts/gen_site_feeds.py", "scripts/export_stix.py", "scripts/export_taxii.py",
                   "scripts/export_misp.py", ".github/workflows/pages.yml"}
     a11y_only = {"scripts/check_dead_filters.py", "scripts/verify_data_integrity.py", "tests/a11y/**",
                  ".github/workflows/a11y.yml"}
@@ -157,7 +157,7 @@ def test_validate_builds_the_pages_trees_and_runs_the_verifier_like_pages():
     """R30: a PR must exercise pages.yml's integrity gate. The command list is derived from
     pages.yml's build job, so the two cannot drift silently."""
     pages = load("pages.yml")["jobs"]["build"]["steps"]
-    wanted = ["export_integrity.py notices", "gen_docs_core_data.py", "check_dead_filters.py",
+    wanted = ["export_integrity.py notices", "gen_docs_core_data.py", "gen_site_feeds.py", "check_dead_filters.py",
               "export_stix.py", "export_taxii.py", "export_misp.py", "gen_data_integrity.py",
               "verify_data_integrity.py --require docs/data,docs/taxii2,docs/misp"]
     page_cmds = [c for st in pages for c in _script_commands(st.get("run") or "")]

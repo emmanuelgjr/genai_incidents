@@ -5,19 +5,19 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <!-- Default before the pre-paint script below runs (must exist in the DOM
        before that script queries it -- meta tags after a synchronous
-       <script> aren't parsed yet). Archive light --bg; the script updates
+       <script> aren't parsed yet). The light --bg; the script updates
        this to match the resolved theme (localStorage / OS preference)
        before first paint, same as it does for data-theme. -->
-  <meta name="theme-color" content="#f7f4ed">
+  <meta name="theme-color" content="#f3f7f7">
   <!-- Set the theme before first paint to avoid a flash of the wrong palette.
        Also updates <meta name="theme-color"> to match, so the browser-chrome
        tint (mobile address bar) is never wrong for a frame -- these two hex
-       values are the "Archive" palette's --bg for each theme (style.css);
+       values are the --bg for each theme (style.css);
        duplicated here only because a <meta> can't read a CSS custom
        property before the stylesheet loads. -->
   <script>
     (function () {
-      var THEME_BG = { light: '#f7f4ed', dark: '#14130f' };
+      var THEME_BG = { light: '#f3f7f7', dark: '#0a171c' };
       try {
         var t = localStorage.getItem('theme');
         if (t !== 'light' && t !== 'dark') {
@@ -47,53 +47,58 @@
   <link rel="preload" href="data/incidents.core.json" as="fetch" type="application/json" crossorigin>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <!-- Three-role type system for the "Archive" direction: Source Serif 4
-       for reading prose (headings, subtitle, table titles, footer copy) --
-       a text serif built for screens, the closest fit to "well-made
-       scientific index" without reaching for a display face; IBM Plex Sans
-       kept for interface chrome (buttons, inputs, nav); IBM Plex Mono kept
-       for data (dates, IDs, stat numerals, table headers, severity badges,
-       CVE/LLM/ASI cells) -- mono for anything that reads as a reference
-       code or a column of numbers, exactly like a card-catalogue index. -->
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&family=Source+Serif+4:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <!-- Bricolage Grotesque for headings, IBM Plex Sans for text, IBM Plex Mono for IDs and codes. -->
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&family=Bricolage+Grotesque:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="alternate" type="application/atom+xml" title="New landmark entries" href="feed.xml">
+  <link rel="canonical" href="https://emmanuelgjr.github.io/genai_incidents/">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <header class="masthead">
     <div class="wrap">
-      <div class="title-row">
-        <div class="title-block">
-          <p class="kicker">Open Security Research Index</p>
+      <p class="links">
+        <button type="button" id="theme-toggle" class="theme-toggle" aria-label="Toggle light/dark theme">
+          <svg class="ico ico-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+          <svg class="ico ico-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+          <span class="theme-label">Theme</span>
+        </button>
+        <a href="https://github.com/emmanuelgjr/genai_incidents">GitHub</a>
+        <a href="https://pypi.org/project/genai-incidents/"><code>pip install genai-incidents</code></a>
+        <a href="https://doi.org/10.5281/zenodo.20248675">DOI</a>
+        <a href="#use-the-data">Use the data</a>
+        <a href="feed.xml">Feed</a>
+        <a href="data/SHA256SUMS" title="SHA-256 checksums for every data file this site serves">Checksums</a>
+      </p>
+      <div class="hero">
+        <div>
+          <p class="kicker">Open security research index</p>
           <h1>GenAI &amp; Agentic AI Security Incidents</h1>
+          <p class="subtitle">
+            Find real cases of AI systems being attacked, misused or failing, and open the original source for each one.
+            Entries are mapped, mostly by automatic rules, to the
+            <a href="https://genai.owasp.org/resource/owasp-genai-llm-top-10-2026/">OWASP LLM Top 10</a>,
+            <a href="https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications-for-2026/">OWASP Top 10 for Agentic Applications</a>,
+            <a href="https://www.nist.gov/itl/ai-risk-management-framework">NIST AI RMF</a> and
+            <a href="https://atlas.mitre.org/">MITRE ATLAS</a>.
+          </p>
+          <p class="hero-actions">
+            <a class="btn-hero" href="#incidents-table">Browse the cases</a>
+            <button type="button" class="btn-hero ghost" id="random-case" disabled>Show me a case</button>
+          </p>
+          <p class="trust-strip">
+            <span>CC BY-SA 4.0 data (<a href="NOTICE-DATA">exceptions</a>)</span><span class="dot" aria-hidden="true">·</span>
+            <span>Apache-2.0 code</span><span class="dot" aria-hidden="true">·</span>
+            <span>SHA-256 checksums published</span><span class="dot" aria-hidden="true">·</span>
+            <span>every entry carries a source reference</span>
+          </p>
         </div>
-        <p class="links">
-          <button type="button" id="theme-toggle" class="theme-toggle" aria-label="Toggle light/dark theme">
-            <svg class="ico ico-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
-            <svg class="ico ico-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
-            <span class="theme-label">Theme</span>
-          </button>
-          <a href="https://github.com/emmanuelgjr/genai_incidents">GitHub</a>
-          <a href="https://pypi.org/project/genai-incidents/"><code>pip install genai-incidents</code></a>
-          <a href="https://doi.org/10.5281/zenodo.20248675">DOI</a>
-          <a href="data/incidents.min.json">JSON</a>
-          <a href="data/SHA256SUMS" title="SHA-256 checksums for every data file this site serves">Verify ↗</a>
-        </p>
+        <figure class="shot">
+          <div class="shot-frame">
+            <img src="assets/tour/find.png" data-gif="assets/tour/find.gif" width="800" height="525"
+              alt="Recording of this site: typing a product name in the search box, opening one entry, and reading its severity, labels and link to the source.">
+          </div>
+        </figure>
       </div>
-      <p class="subtitle">
-        Curated index of publicly disclosed GenAI &amp; agentic-AI security incidents.
-        Every entry is cross-mapped to four core taxonomies —
-        <a href="https://genai.owasp.org/resource/owasp-genai-llm-top-10-2026/">OWASP LLM Top 10</a>,
-        <a href="https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications-for-2026/">OWASP Top 10 for Agentic Applications</a>,
-        <a href="https://www.nist.gov/itl/ai-risk-management-framework">NIST AI RMF</a>, and
-        <a href="https://atlas.mitre.org/">MITRE ATLAS</a> —
-        plus a companion MAESTRO architectural-layer mapping and an experimental VERIS 1.4.1 crosswalk.
-      </p>
-      <p class="trust-strip">
-        <span>CC BY-SA 4.0 data (<a href="NOTICE-DATA">exceptions</a>)</span><span class="dot" aria-hidden="true">·</span>
-        <span>Apache-2.0 code</span><span class="dot" aria-hidden="true">·</span>
-        <span>SHA-256 checksums published</span><span class="dot" aria-hidden="true">·</span>
-        <span>every entry carries a source reference</span>
-      </p>
     </div>
   </header>
 
@@ -103,49 +108,31 @@
       <!-- populated by JS -->
     </section>
 
-    <div class="sev-legend" aria-label="severity colors">
-      <span class="sev-key sev-Critical"><span class="dot" aria-hidden="true">&#9632;</span>Critical</span>
-      <span class="sev-key sev-High"><span class="dot" aria-hidden="true">&#9650;</span>High</span>
-      <span class="sev-key sev-Medium"><span class="dot" aria-hidden="true">&#9670;</span>Medium</span>
-      <span class="sev-key sev-Low"><span class="dot" aria-hidden="true">&#9679;</span>Low</span>
-      <span class="sev-key sev-Info"><span class="dot" aria-hidden="true">&#9675;</span>Info</span>
-    </div>
+    <section class="record" id="record" aria-labelledby="record-title" hidden></section>
 
-    <div class="cta-row">
-      <a class="cta" href="#incidents-table">Browse the full table ↓</a>
-      <span class="cta-hint"><span id="hero-count"><!-- stats:incident_count -->16,115<!-- /stats:incident_count --></span> incidents (of which <span id="hero-disputed"><!-- stats:disputed_count -->22<!-- /stats:disputed_count --></span> CVE-disputed, still counted), fully filterable. Charts below let you click any bar to drill in.</span>
-    </div>
-
-    <section class="charts-section" aria-label="trends">
+    <section class="latest" id="latest" aria-label="latest landmark cases" hidden>
       <div class="section-head">
-        <h2>Trends</h2>
-        <p class="hint">Click any bar to filter the table below. Hover for exact counts.</p>
+        <h2>Latest landmark cases</h2>
+        <p class="hint">Catalogued by an incident database or added by hand. <a href="feed.xml">Follow the feed</a></p>
       </div>
-      <div class="chart-grid">
-        <figure class="chart-card chart-wide">
-          <figcaption>Incidents per year</figcaption>
-          <div class="chart" id="chart-year"></div>
-        </figure>
-        <figure class="chart-card chart-wide">
-          <figcaption>Severity composition over time</figcaption>
-          <div class="chart" id="chart-severity-stack"></div>
-        </figure>
-        <figure class="chart-card">
-          <figcaption>OWASP LLM Top 10 (2026)</figcaption>
-          <div class="chart" id="chart-owasp-llm"></div>
-        </figure>
-        <figure class="chart-card">
-          <figcaption>OWASP Top 10 for Agentic Applications (ASI)</figcaption>
-          <div class="chart" id="chart-owasp-asi"></div>
-        </figure>
-        <figure class="chart-card chart-secondary">
-          <figcaption>Top attack vectors</figcaption>
-          <div class="chart" id="chart-vectors"></div>
-        </figure>
-        <figure class="chart-card chart-secondary">
-          <figcaption>Most-targeted vendors / products</figcaption>
-          <div class="chart" id="chart-vendors"></div>
-        </figure>
+      <ol class="latest-list" id="latest-list"></ol>
+    </section>
+
+    <section class="flow" id="flow" aria-labelledby="flow-title">
+      <div class="section-head">
+        <h2 id="flow-title">Where cases come from, and how severe they are</h2>
+        <p class="hint">Select a block to filter this chart and the table. <span class="swipe">Swipe sideways to see it all.</span></p>
+      </div>
+      <div class="flow-card">
+        <div class="flow-scroll" id="flow-chart" tabindex="0" role="region" aria-label="Flow of entries from source to attack type to severity"></div>
+        <div class="flow-foot">
+          <p class="hint" id="flow-note"></p>
+          <button type="button" class="btn-secondary" id="flow-reset" hidden>Clear filters</button>
+        </div>
+        <details>
+          <summary>Show these numbers as a table</summary>
+          <div class="flow-table" id="flow-table" tabindex="0" role="region" aria-label="Flow numbers"></div>
+        </details>
       </div>
     </section>
 
@@ -158,10 +145,36 @@
         </div>
       </div>
 
-      <div class="filters" aria-label="filters">
+      <div class="quick" role="group" aria-label="quick views">
+        <button type="button" class="quick-btn" data-quick='{"tier":"landmark"}'>Landmark cases</button>
+        <button type="button" class="quick-btn" data-quick='{"period":"90"}'>Last 90 days</button>
+        <button type="button" class="quick-btn" data-quick='{"severity":"Critical"}'>Critical</button>
+        <button type="button" class="quick-btn" data-quick='{"vector":"prompt-injection"}'>Prompt injection</button>
+        <button type="button" class="quick-btn" data-quick='{"vector":"supply-chain"}'>Supply chain</button>
+        <button type="button" class="quick-btn" data-quick='{"vector":"data-exfiltration"}'>Data theft</button>
+      </div>
+
+      <div class="filters" role="group" aria-label="filters">
         <div class="filter filter-search">
           <label for="q">Search</label>
           <input id="q" type="search" placeholder="vendor, CVE, keyword, INC-…" autocomplete="off" spellcheck="false">
+        </div>
+        <div class="filter">
+          <label for="period">Period</label>
+          <!-- options filled by app.js; counted back from the dataset's own date -->
+          <select id="period" data-filter-field="date"><option value="">all</option></select>
+        </div>
+        <div class="filter">
+          <label for="source">Source</label>
+          <select id="source" data-filter-field="source_group"><option value="">all</option></select>
+        </div>
+        <div class="filter">
+          <label for="tier">Tier</label>
+          <select id="tier" data-filter-field="tier">
+            <option value="">all</option>
+            <option value="landmark">landmark</option>
+            <option value="feed">feed</option>
+          </select>
         </div>
         <div class="filter">
           <label for="year">Year</label>
@@ -225,10 +238,10 @@
         <table id="incidents" class="incidents">
           <thead>
             <tr>
-              <th data-sort="date" class="sortable">Date <span class="caret"></span></th>
+              <th data-sort="date" class="sortable"><button type="button" class="th-sort">Date</button><span class="caret" aria-hidden="true"></span></th>
               <th>ID</th>
               <th>Title</th>
-              <th data-sort="severity" class="sortable">Severity <span class="caret"></span></th>
+              <th data-sort="severity" class="sortable"><button type="button" class="th-sort">Severity</button><span class="caret" aria-hidden="true"></span></th>
               <th class="col-llm">LLM</th>
               <th class="col-asi">ASI</th>
               <th class="col-cves">CVE</th>
@@ -239,6 +252,117 @@
       </div>
 
       <nav class="pager" id="pager" aria-label="pagination"></nav>
+    </section>
+
+    <div class="sev-legend" aria-label="severity colors">
+      <span class="sev-key sev-Critical"><span class="dot" aria-hidden="true">&#9632;</span>Critical</span>
+      <span class="sev-key sev-High"><span class="dot" aria-hidden="true">&#9650;</span>High</span>
+      <span class="sev-key sev-Medium"><span class="dot" aria-hidden="true">&#9670;</span>Medium</span>
+      <span class="sev-key sev-Low"><span class="dot" aria-hidden="true">&#9679;</span>Low</span>
+      <span class="sev-key sev-Info"><span class="dot" aria-hidden="true">&#9675;</span>Info</span>
+    </div>
+    <p class="basis-note"><span class="basis-mark" aria-hidden="true">*</span> Set by an automatic rule or a default, not by the source. <span id="basis-summary"></span> <a href="https://github.com/emmanuelgjr/genai_incidents/blob/main/docs/LABEL_QUALITY.md">How labels are measured</a></p>
+
+    <section class="charts-section" aria-label="trends">
+      <div class="section-head">
+        <h2>Trends</h2>
+        <p class="hint">Click any bar to filter the table above.</p>
+      </div>
+      <p class="caveat">Bars show how many entries this index has collected for each year. They do not measure how often incidents happen. <span id="year-note"></span></p>
+      <div class="chart-grid">
+        <figure class="chart-card chart-wide">
+          <figcaption>Entries collected, by year</figcaption>
+          <div class="chart" id="chart-year"></div>
+        </figure>
+        <figure class="chart-card chart-wide">
+          <figcaption>Severity mix, share of each year</figcaption>
+          <div class="chart" id="chart-severity-stack"></div>
+        </figure>
+        <figure class="chart-card chart-wide">
+          <figcaption>Attack types over time, share of each year's entries</figcaption>
+          <div class="heat-scroll" id="chart-heat" tabindex="0" role="region" aria-label="Attack types by year"></div>
+        </figure>
+        <figure class="chart-card">
+          <figcaption>OWASP LLM Top 10 (2026), automatic labels</figcaption>
+          <div class="chart" id="chart-owasp-llm"></div>
+        </figure>
+        <figure class="chart-card">
+          <figcaption>OWASP Top 10 for Agentic Applications (ASI), automatic labels</figcaption>
+          <div class="chart" id="chart-owasp-asi"></div>
+        </figure>
+        <figure class="chart-card chart-secondary">
+          <figcaption>Top attack vectors</figcaption>
+          <div class="chart" id="chart-vectors"></div>
+        </figure>
+        <figure class="chart-card chart-secondary">
+          <figcaption>Most-listed vendors / products</figcaption>
+          <div class="chart" id="chart-vendors"></div>
+        </figure>
+      </div>
+    </section>
+
+    <section class="tour" aria-labelledby="tour-title">
+      <div class="section-head">
+        <h2 id="tour-title">Three things to try</h2>
+        <p class="hint">Recordings of this site, made on 23 December 2026.</p>
+      </div>
+      <div class="tour-grid">
+        <figure class="shot">
+          <div class="shot-frame">
+            <img src="assets/tour/flow.png" data-gif="assets/tour/flow.gif" width="800" height="525" loading="lazy"
+              alt="Recording: selecting one attack type in the flow chart redraws it for that type only.">
+          </div>
+          <figcaption><strong>Follow the flow</strong> Select a source, an attack type or a severity to see only those cases.</figcaption>
+        </figure>
+        <figure class="shot">
+          <div class="shot-frame">
+            <img src="assets/tour/views.png" data-gif="assets/tour/views.gif" width="800" height="525" loading="lazy"
+              alt="Recording: pressing the one-click views above the table changes which entries it lists.">
+          </div>
+          <figcaption><strong>Use a one-click view</strong> Jump to landmark cases, the last 90 days or one kind of attack.</figcaption>
+        </figure>
+        <figure class="shot">
+          <div class="shot-frame">
+            <img src="assets/tour/years.png" data-gif="assets/tour/years.gif" width="800" height="525" loading="lazy"
+              alt="Recording: the attack types over time table, with the pointer moving across its cells.">
+          </div>
+          <figcaption><strong>Compare the years</strong> See which attack types make up more of the entries each year.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="use" id="use-the-data" aria-label="use the data">
+      <div class="section-head">
+        <h2>Use the data</h2>
+        <p class="hint"><span id="hero-count"><!-- stats:incident_count -->16,115<!-- /stats:incident_count --></span> incidents (of which <span id="hero-disputed"><!-- stats:disputed_count -->22<!-- /stats:disputed_count --></span> CVE-disputed, still counted).</p>
+      </div>
+      <div class="use-grid">
+        <div class="use-card">
+          <h3>Python</h3>
+          <pre tabindex="0"><code>pip install genai-incidents
+
+from genai_incidents import load_incidents
+rows = load_incidents()</code></pre>
+        </div>
+        <div class="use-card">
+          <h3>Download</h3>
+          <ul>
+            <li><a href="data/incidents.min.json">JSON, every entry</a></li>
+            <li><a href="data/incidents.stix.json">STIX 2.1 bundle</a></li>
+            <li><a href="misp/manifest.json">MISP feed manifest</a></li>
+            <li><a href="https://huggingface.co/datasets/emmanuelgjr/genai-incidents">Hugging Face dataset</a></li>
+            <li><a href="data/SHA256SUMS">SHA-256 checksums</a></li>
+          </ul>
+        </div>
+        <div class="use-card">
+          <h3>Improve it</h3>
+          <ul>
+            <li><a href="https://github.com/emmanuelgjr/genai_incidents/issues/new?template=new_incident.yml">Report a missing incident</a></li>
+            <li><a href="https://github.com/emmanuelgjr/genai_incidents/issues/new?template=data_correction.yml">Correct an entry</a></li>
+            <li><a href="https://github.com/emmanuelgjr/genai_incidents/blob/main/docs/DATASHEET.md">Read the known limits</a></li>
+          </ul>
+        </div>
+      </div>
     </section>
   </main>
 
@@ -255,7 +379,7 @@
         Cite with DOI <a href="https://doi.org/10.5281/zenodo.20248675"><code>10.5281/zenodo.20248675</code></a>.
       </p>
       <p class="meta" id="dataset-meta"></p>
-      <p class="meta" id="integrity-note" aria-label="data integrity"></p>
+      <p class="meta" id="integrity-note"></p>
     </div>
   </footer>
 

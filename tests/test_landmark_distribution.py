@@ -436,13 +436,8 @@ REGISTERED_PRODUCERS = {
     "export_taxii.py": "INHERITS (imports build_bundle from export_stix; asserted structurally by test_taxii_mirror_inherits_the_stix_bundle)",
     "export_misp.py": "CARRIES (genai-incidents:tier tag)",
     # -- a distributed variant still missing the field --
-    "app.js": (
-        "PENDING (the site's CSV export: CSV_COLUMNS is a hardcoded list and "
-        "has no `tier` row. Deferred to WS6 and sequenced AFTER the first "
-        "post-freeze rebuild -- adding the column now would ship a blank "
-        "column, because the payload it reads will not carry the field until "
-        "then. Held open by test_site_csv_export_carries_tier below.)"
-    ),
+    "app.js": "CARRIES (the site's CSV export: `tier` in CSV_COLUMNS)",
+    "gen_site_feeds.py": "CARRIES (feed.xml lists only tier == landmark rows; titles and links, no other row fields)",
     # -- read the corpus, distribute nothing derived from it --
     "validate.py": "INTERNAL (schema + landmark-label gate)",
     "id_contract.py": "INTERNAL (published-ID contract guard; reads ids and identity keys, writes only the high-water mark via merge_and_dedupe)",
@@ -453,6 +448,7 @@ REGISTERED_PRODUCERS = {
     "sample_w6_r32.py": "INTERNAL (W6/R32 seeded annotation sample; prints a review table, distributes nothing)",
     "make_og_image.py": "INTERNAL (renders counts into an image, no per-row fields)",
     "parse_existing.py": "INTERNAL (build input)",
+    "relabel_oecd_rce.py": "INTERNAL (D214 one-time relabel of the held OECD input; writes ingest/ and an audit record, distributes nothing)",
     "label_provenance.py": "INTERNAL (C1 label_method attribution, imported by merge_and_dedupe; matched only because it names ingest/*_incidents.json files, it never reads the corpus)",
     "benchmark_atlas.py": "INTERNAL (WS2-T1 ATLAS benchmark; writes metrics to docs/LABEL_QUALITY.md, no per-row fields)",
     "ingest_aiaaic_sheet.py": "INTERNAL (ingest, reads the corpus for cross-reference)",
@@ -545,7 +541,7 @@ _COMPOUND_TIER_RE = re.compile(r"\b(?:quality|x)_tier\b")
 
 
 def _names_tier_standalone(src: str) -> bool:
-    return '"tier"' in _COMPOUND_TIER_RE.sub("", src)
+    return re.search(r"""(["'])tier\1""", _COMPOUND_TIER_RE.sub("", src)) is not None
 
 
 def test_every_carrying_producer_actually_names_the_tier_field():
@@ -555,7 +551,8 @@ def test_every_carrying_producer_actually_names_the_tier_field():
     for name, disposition in REGISTERED_PRODUCERS.items():
         if not disposition.startswith("CARRIES"):
             continue
-        src = (ROOT / "scripts" / name).read_text(encoding="utf-8")
+        folder = "docs" if name.endswith(".js") else "scripts"
+        src = (ROOT / folder / name).read_text(encoding="utf-8")
         assert _names_tier_standalone(src), (
             f"{name} is registered as CARRIES but names no standalone `tier` "
             f"field -- `quality_tier` does not count, it is a different axis"
@@ -574,7 +571,7 @@ def test_the_carries_check_is_not_satisfied_by_quality_tier():
 
 
 # ---------------------------------------------------------------------------
-# 3b. The site's CSV export -- a distributed variant, still PENDING
+# 3b. The site's CSV export -- a distributed variant
 # ---------------------------------------------------------------------------
 
 _APP_JS = ROOT / "docs" / "app.js"
@@ -594,16 +591,6 @@ def test_csv_columns_parse_is_not_vacuous():
     assert len(cols) > 10 and "id" in cols and "quality_tier" in cols
 
 
-@pytest.mark.xfail(
-    strict=True,
-    reason="WS6-T9 defect 3: docs/app.js CSV_COLUMNS has no `tier` row, so the "
-           "file a site visitor downloads would be the one distributed variant "
-           "without the selector. Deferred to WS6 and sequenced AFTER the first "
-           "post-freeze rebuild -- adding the column before the payload carries "
-           "the field ships a blank column. When WS6 adds it this XPASSes and "
-           "the marker must go (see "
-           "docs/specs/WS6-T9-landmark-distribution-2026-09-18.md sec 5).",
-)
 def test_site_csv_export_carries_tier():
     assert "tier" in _csv_columns()
 
@@ -612,11 +599,10 @@ def test_csv_columns_cover_every_core_field_that_is_a_filter_selector():
     """Consistency check between the payload and the CSV built from it.
 
     A selector the site can filter on but cannot export is a silent gap of
-    the same family as the original defect. `tier` is the known exception
-    while it is PENDING above; anything else is a new one.
+    the same family as the original defect.
     """
     cols = set(_csv_columns())
-    selectors = {"severity", "attack_vector", "corpus", "quality_tier", "year"}
+    selectors = {"severity", "attack_vector", "corpus", "quality_tier", "tier", "year"}
     missing = (selectors & set(core.CORE_FIELDS)) - cols
     assert not missing, f"filterable core fields absent from CSV_COLUMNS: {sorted(missing)}"
 
@@ -625,7 +611,7 @@ def test_csv_columns_reference_no_field_the_payload_cannot_supply():
     """The other direction: a CSV column naming a field that is in neither
     CORE_FIELDS nor DETAIL_FIELDS exports blank cells forever -- the dead-
     filter defect wearing a different hat."""
-    known = set(core.CORE_FIELDS) | set(core.DETAIL_FIELDS)
+    known = set(core.CORE_FIELDS) | set(core.DETAIL_FIELDS) | set(core.BASIS_FIELDS)
     orphans = [c for c in _csv_columns() if c not in known]
     assert not orphans, f"CSV columns with no field in the served payload: {orphans}"
 
