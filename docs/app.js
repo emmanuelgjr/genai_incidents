@@ -642,18 +642,29 @@ function closeRecord() {
   (link || els.q).focus();
 }
 
-// Only `#id=` links change the hash without going through writeFiltersToUrl()
-// (replaceState fires no hashchange), so this handles clicks, Back and pastes.
+// writeFiltersToUrl() uses replaceState, which fires no hashchange, so this runs
+// only for link clicks, Back / Forward and pasted URLs.
 function onHashChange() {
-  const id = new URLSearchParams(location.hash.slice(1)).get('id');
-  if (id) {
-    RECORD_ID = id.toUpperCase();
-    renderRecord(true);
-    writeFiltersToUrl();
-  } else if (RECORD_ID && !location.hash) {
-    RECORD_ID = null;
-    renderRecord(false);
+  const raw = location.hash.slice(1);
+  if (raw && !raw.includes('=')) return;  // an in-page anchor such as #use-the-data
+  const p = new URLSearchParams(raw);
+  const id = p.get('id');
+  p.delete('id');
+  // A bare #id= link opens a record over the current filters. Any other URL is a
+  // saved view, so the filters must match it.
+  if (!id || [...p.keys()].length) {
+    for (const k of FILTER_KEYS) setFilter(k, '');
+    SORT_BY = 'date';
+    SORT_DIR = 'desc';
+    PAGE = 1;
+    PAGE_SIZE = PAGE_SIZE_DEFAULT;
+    readFiltersFromUrl();
+    if (els.pageSize) els.pageSize.value = String(PAGE_SIZE);
+    EXPANDED.clear();
   }
+  RECORD_ID = id ? id.toUpperCase() : null;
+  rerender();
+  renderRecord(!!id);
 }
 
 // ----------------------------- Latest cases ------------------------------

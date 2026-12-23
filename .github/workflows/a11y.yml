@@ -135,6 +135,12 @@ jobs:
           CHROME_PATH: ${{ steps.setup-chrome.outputs.chrome-path }}
         run: node check_narrow_viewport.js http://127.0.0.1:8123/
 
+      - name: Back, Forward and entry links keep the page in step with the URL
+        working-directory: tests/a11y
+        env:
+          CHROME_PATH: ${{ steps.setup-chrome.outputs.chrome-path }}
+        run: node check_history.js http://127.0.0.1:8123/
+
       - name: Stop local server
         if: always()
         run: kill "$(cat /tmp/http-server.pid)" 2>/dev/null || true

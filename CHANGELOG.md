@@ -10,7 +10,7 @@ ingest expansions, patch bumps for routine refreshes and bug fixes.
 ### Changed - site rebuilt around finding a case (no data change)
 
 - **Find:** the latest landmark cases, one-click views, and new period and tier filters sit above the table. The charts moved below it.
-- **Share:** `#id=INC-...` opens one entry with its mappings, source link, copy-link and copy-citation buttons, and a prefilled error report. Table IDs now link there instead of to the per-year page.
+- **Share:** `#id=INC-...` opens one entry with its mappings, source link, copy-link and copy-citation buttons, and a prefilled error report. Back and Forward restore both the entry and the filters. Table IDs now link there instead of to the per-year page.
 - **Label honesty:** severities and vectors set by a rule or default are marked as automatic. The site payload gains `severity_basis` and `vector_basis`, copied from `label_method`. The page no longer calls itself "curated" or says every entry maps to all four taxonomies.
 - **Charts:** the page says the bars show collection, not how often incidents happen. Severity is drawn as a share of each year.
 - **New files on the site:** `feed.xml` (Atom, the newest landmark entries) and `sitemap.xml`, from `scripts/gen_site_feeds.py`.
