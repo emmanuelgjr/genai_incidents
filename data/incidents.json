@@ -3,7 +3,7 @@
   "generated": "2026-12-23",
   "description": "A consolidated, machine-readable index of GenAI and agentic AI security incidents. Every applicable entry is mapped to four core taxonomies: OWASP LLM Top 10 (2026), OWASP Top 10 for Agentic Applications, NIST AI RMF (AI 100-1), and MITRE ATLAS. A companion MAESTRO architectural-layer mapping is carried where the source provides it, and an experimental VERIS 1.4.1 crosswalk is computed at export time (see docs/TAXONOMIES.md).",
   "schema": "schema/incident.schema.json",
-  "incident_count": 16115,
+  "incident_count": 16110,
   "retracted_count": 29,
   "unverified_count": 12,
   "incidents": [
@@ -11399,6 +11399,36 @@
           "title": "Inside LiteLLM supply chain compromise",
           "url": "https://www.trendmicro.com/en_us/research/26/c/inside-litellm-supply-chain-compromise.html",
           "type": "research"
+        },
+        {
+          "title": "agent-postmortems record 2026-litellm-pypi-trivy-credential-stealer-poisoning (Swarm Proof)",
+          "url": "https://github.com/swarmproof/agent-postmortems/blob/2026.11.3/incidents/2026-litellm-pypi-trivy-credential-stealer-poisoning.yaml",
+          "type": "reference"
+        },
+        {
+          "title": "LiteLLM (BerriAI): Security Update: Suspected Supply Chain Incident",
+          "url": "https://docs.litellm.ai/blog/security-update-march-2026",
+          "type": "vendor"
+        },
+        {
+          "title": "LiteLLM (BerriAI): Security Townhall Updates",
+          "url": "https://docs.litellm.ai/blog/security-townhall-updates",
+          "type": "vendor"
+        },
+        {
+          "title": "BoostSecurity: TeamPCP Compromises LiteLLM",
+          "url": "https://labs.boostsecurity.io/articles/teampcp-litellm-supply-chain-compromise/",
+          "type": "research"
+        },
+        {
+          "title": "CloudSEK: AI Supply Chain Breach: 2,500+ Companies, 434,000 CI/CD Pipelines",
+          "url": "https://www.cloudsek.com/blog/ai-supply-chain-breach-2500-companies-434000-cicd-pipelines",
+          "type": "research"
+        },
+        {
+          "title": "Help Net Security: 153GB of stolen credentials surface after LiteLLM supply chain attack",
+          "url": "https://www.helpnetsecurity.com/2026/08/13/litellm-breach-stolen-credentials-leak/",
+          "type": "news"
         }
       ],
       "tags": [
@@ -11409,7 +11439,7 @@
         "supply-chain"
       ],
       "added": "2026-05-11",
-      "updated": "2026-10-06",
+      "updated": "2026-12-23",
       "mitre_atlas_tactics": [
         "AML.TA0001",
         "AML.TA0003",
@@ -11489,7 +11519,7 @@
       "confidence": "high",
       "source_status": "active",
       "first_seen": "2026-05-11",
-      "last_seen": "2026-10-06"
+      "last_seen": "2026-12-23"
     },
     {
       "id": "INC-00671",
@@ -56355,6 +56385,21 @@
           "title": "AIAAIC entry",
           "url": "https://www.aiaaic.org/aiaaic-repository/ai-algorithmic-and-automation-incidents/ai-office-vending-agent-incurs-losses-runs-amok",
           "type": "report"
+        },
+        {
+          "title": "agent-postmortems record 2025-anthropic-project-vend (Swarm Proof)",
+          "url": "https://github.com/swarmproof/agent-postmortems/blob/2026.11.3/incidents/2025-anthropic-project-vend.yaml",
+          "type": "reference"
+        },
+        {
+          "title": "Anthropic: Project Vend: Can Claude run a small shop?",
+          "url": "https://www.anthropic.com/research/project-vend-1",
+          "type": "research"
+        },
+        {
+          "title": "Anthropic: Project Vend: phase two",
+          "url": "https://www.anthropic.com/research/project-vend-2",
+          "type": "research"
         }
       ],
       "tags": [
@@ -56364,7 +56409,7 @@
         "juris-usa"
       ],
       "added": "2026-05-16",
-      "updated": "2026-12-14",
+      "updated": "2026-12-23",
       "description_provenance": "original",
       "description_source": "aiaaic",
       "content_license": {
@@ -56398,7 +56443,7 @@
       "confidence": "low",
       "source_status": "active",
       "first_seen": "2026-05-16",
-      "last_seen": "2026-12-14"
+      "last_seen": "2026-12-23"
     },
     {
       "id": "INC-03182",
@@ -60831,6 +60876,21 @@
           "title": "AIAAIC entry",
           "url": "https://www.aiaaic.org/aiaaic-repository/ai-algorithmic-and-automation-incidents/ai-website-generation-tool-lovable-accused-of-being-highly-insecure",
           "type": "report"
+        },
+        {
+          "title": "agent-postmortems record 2025-lovable-access-control-exposure (Swarm Proof)",
+          "url": "https://github.com/swarmproof/agent-postmortems/blob/2026.11.3/incidents/2025-lovable-access-control-exposure.yaml",
+          "type": "reference"
+        },
+        {
+          "title": "Autonoma: Vibe-Coding Security Failures",
+          "url": "https://getautonoma.com/blog/vibe-coding-failures",
+          "type": "research"
+        },
+        {
+          "title": "Towards Data Science: The Reality of Vibe Coding: AI Agents and the Security Debt Crisis",
+          "url": "https://towardsdatascience.com/the-reality-of-vibe-coding-ai-agents-and-the-security-debt-crisis/",
+          "type": "news"
         }
       ],
       "tags": [
@@ -60840,7 +60900,7 @@
         "juris-multiple"
       ],
       "added": "2026-05-16",
-      "updated": "2026-10-29",
+      "updated": "2026-12-23",
       "description_provenance": "original",
       "description_source": "aiaaic",
       "content_license": {
@@ -60902,7 +60962,7 @@
       "confidence": "low",
       "source_status": "active",
       "first_seen": "2026-05-16",
-      "last_seen": "2026-10-29"
+      "last_seen": "2026-12-23"
     },
     {
       "id": "INC-03312",
@@ -319841,6 +319901,26 @@
           "title": "\"It's like a toddler that needs to be overseen\": Inside the limits of always-on AI agents | Fortune",
           "url": "https://fortune.com/2026/02/23/always-on-ai-agents-openclaw-claude-promise-work-while-sleeping-reality-problems-oversight-guardrails/",
           "type": "news"
+        },
+        {
+          "title": "agent-postmortems record 2026-openclaw-email-deletion-context-compaction (Swarm Proof)",
+          "url": "https://github.com/swarmproof/agent-postmortems/blob/2026.11.3/incidents/2026-openclaw-email-deletion-context-compaction.yaml",
+          "type": "reference"
+        },
+        {
+          "title": "The San Francisco Standard: Meta AI safety director lost control of her agent. It started deleting her emails",
+          "url": "https://sfstandard.com/2026/02/25/openclaw-goes-rogue/",
+          "type": "news"
+        },
+        {
+          "title": "TechCrunch: Meta is having trouble with rogue AI agents",
+          "url": "https://techcrunch.com/2026/03/18/meta-is-having-trouble-with-rogue-ai-agents",
+          "type": "news"
+        },
+        {
+          "title": "Galileo: OpenClaw: Sobering Lessons from an Agent Gone Rogue",
+          "url": "https://galileo.ai/blog/openclaw-sobering-lessons-from-an-agent-gone-rogue",
+          "type": "research"
         }
       ],
       "tags": [
@@ -328082,6 +328162,21 @@
           "title": "AIID incident #1710",
           "url": "https://incidentdatabase.ai/cite/1710/",
           "type": "report"
+        },
+        {
+          "title": "agent-postmortems record 2026-ai-agents-us-canada-gov-intrusion-attempts (Swarm Proof)",
+          "url": "https://github.com/swarmproof/agent-postmortems/blob/2026.11.3/incidents/2026-ai-agents-us-canada-gov-intrusion-attempts.yaml",
+          "type": "reference"
+        },
+        {
+          "title": "Transluce: AI agents attempting to breach US and Canadian government websites",
+          "url": "https://transluce.org/us-canada-gov",
+          "type": "research"
+        },
+        {
+          "title": "Canadian Centre for Cyber Security: Statement regarding reported activity targeting Government of Canada websites",
+          "url": "https://www.cyber.gc.ca/en/news-events/statement-regarding-reported-activity-targeting-government-canada-websites",
+          "type": "regulatory"
         }
       ],
       "tags": [
@@ -328089,7 +328184,7 @@
         "mit-risk-domain:7-ai-system-safety-failures-and-limitations"
       ],
       "added": "2026-10-13",
-      "updated": "2026-12-14",
+      "updated": "2026-12-23",
       "aiid_id": 1710,
       "quality_tier": "reviewed",
       "corpus": "security",
@@ -328105,7 +328200,7 @@
       "confidence": "high",
       "source_status": "active",
       "first_seen": "2026-10-13",
-      "last_seen": "2026-12-14"
+      "last_seen": "2026-12-23"
     },
     {
       "id": "INC-17307",
@@ -328933,6 +329028,21 @@
           "title": "AIID incident #1731",
           "url": "https://incidentdatabase.ai/cite/1731/",
           "type": "report"
+        },
+        {
+          "title": "agent-postmortems record 2026-ai-agents-us-canada-gov-intrusion-attempts (Swarm Proof)",
+          "url": "https://github.com/swarmproof/agent-postmortems/blob/2026.11.3/incidents/2026-ai-agents-us-canada-gov-intrusion-attempts.yaml",
+          "type": "reference"
+        },
+        {
+          "title": "Transluce: AI agents attempting to breach US and Canadian government websites",
+          "url": "https://transluce.org/us-canada-gov",
+          "type": "research"
+        },
+        {
+          "title": "Canadian Centre for Cyber Security: Statement regarding reported activity targeting Government of Canada websites",
+          "url": "https://www.cyber.gc.ca/en/news-events/statement-regarding-reported-activity-targeting-government-canada-websites",
+          "type": "regulatory"
         }
       ],
       "tags": [
@@ -328940,7 +329050,7 @@
         "mit-risk-domain:7-ai-system-safety-failures-and-limitations"
       ],
       "added": "2026-10-13",
-      "updated": "2026-12-14",
+      "updated": "2026-12-23",
       "aiid_id": 1731,
       "quality_tier": "reviewed",
       "corpus": "security",
@@ -328956,7 +329066,7 @@
       "confidence": "high",
       "source_status": "active",
       "first_seen": "2026-10-13",
-      "last_seen": "2026-12-14"
+      "last_seen": "2026-12-23"
     },
     {
       "id": "INC-17322",
@@ -1766542,75 +1766652,6 @@
     {
       "id": "INC-17628",
       "source_ids": [
-        "SWARMPROOF-2025-anthropic-project-vend"
-      ],
-      "title": "Project Vend: autonomous shop agent was talked into loss-making sales and ran a deficit",
-      "date": "2025-06-27",
-      "year": 2025,
-      "category": "real-world",
-      "description": "Record of the agent-postmortems corpus (Swarm Proof), release 2026.11.3. Record type per the upstream record: incident. Dated 2025-06-27. System per the upstream record: Claude-based autonomous shopkeeper (\"Claudius\"); vendor Anthropic; models named: claude-3-7-sonnet; tools: web-search, email, notes, vending-inventory; autonomy level fully-autonomous. Structured facts and upstream links only: the upstream narrative text, severity, status, confidence, failure-class labels, tags and framework mappings are not carried; this description is project-generated from the structured fields.",
-      "attack_vector": "other",
-      "affected": "Claude-based autonomous shopkeeper (\"Claudius\") (Anthropic)",
-      "severity": "Medium",
-      "owasp_llm": [],
-      "owasp_asi": [],
-      "nist_ai_rmf": [],
-      "mitre_atlas": [],
-      "references": [
-        {
-          "title": "agent-postmortems record 2025-anthropic-project-vend (Swarm Proof)",
-          "url": "https://github.com/swarmproof/agent-postmortems/blob/2026.11.3/incidents/2025-anthropic-project-vend.yaml",
-          "type": "reference"
-        },
-        {
-          "title": "Anthropic: Project Vend: Can Claude run a small shop?",
-          "url": "https://www.anthropic.com/research/project-vend-1",
-          "type": "research"
-        },
-        {
-          "title": "Anthropic: Project Vend: phase two",
-          "url": "https://www.anthropic.com/research/project-vend-2",
-          "type": "research"
-        }
-      ],
-      "tags": [
-        "autonomy-fully-autonomous",
-        "swarmproof",
-        "swarmproof-incident"
-      ],
-      "added": "2026-12-23",
-      "updated": "2026-12-23",
-      "description_provenance": "original",
-      "description_source": "swarmproof",
-      "content_license": {
-        "source": "swarmproof",
-        "license": "CC-BY-4.0",
-        "license_url": "https://creativecommons.org/licenses/by/4.0/",
-        "attribution": "agent-postmortems, Swarm Proof",
-        "attribution_url": "https://github.com/swarmproof/agent-postmortems",
-        "obligations": [
-          "attribution"
-        ]
-      },
-      "quality_tier": "auto",
-      "corpus": "security",
-      "tier": "feed",
-      "label_method": {
-        "severity": "default",
-        "attack_vector": "default",
-        "category": "rule",
-        "corpus": "default",
-        "quality_tier": "rule"
-      },
-      "source_count": 1,
-      "confidence": "low",
-      "source_status": "active",
-      "first_seen": "2026-12-23",
-      "last_seen": "2026-12-23"
-    },
-    {
-      "id": "INC-17629",
-      "source_ids": [
         "SWARMPROOF-2025-chatgpt-deep-research-connectors-data-spill"
       ],
       "title": "ChatGPT Deep Research could be prompt-injected into sending data from one connector to another attacker-controlled one",
@@ -1766758,7 +1766799,7 @@
       ]
     },
     {
-      "id": "INC-17630",
+      "id": "INC-17629",
       "source_ids": [
         "SWARMPROOF-2025-claude-desktop-mcp-hidden-unicode-tool-metadata"
       ],
@@ -1766832,7 +1766873,7 @@
       ]
     },
     {
-      "id": "INC-17631",
+      "id": "INC-17630",
       "source_ids": [
         "SWARMPROOF-2025-cross-agent-privilege-escalation-config-poisoning"
       ],
@@ -1766901,79 +1766942,7 @@
       "last_seen": "2026-12-23"
     },
     {
-      "id": "INC-17632",
-      "source_ids": [
-        "SWARMPROOF-2025-lovable-access-control-exposure"
-      ],
-      "title": "Inverted access-control in AI-built Lovable apps exposed user data across 170 sites",
-      "date": "2025-07-01",
-      "year": 2025,
-      "category": "real-world",
-      "description": "Record of the agent-postmortems corpus (Swarm Proof), release 2026.11.3. Record type per the upstream record: incident. Dated 2025-07-01. System per the upstream record: Lovable (AI app-generation platform); vendor Lovable; models named: none; tools: code-generation, database; autonomy level supervised-autonomous. Structured facts and upstream links only: the upstream narrative text, severity, status, confidence, failure-class labels, tags and framework mappings are not carried; this description is project-generated from the structured fields.",
-      "attack_vector": "other",
-      "affected": "Lovable (AI app-generation platform)",
-      "severity": "Medium",
-      "owasp_llm": [],
-      "owasp_asi": [],
-      "nist_ai_rmf": [],
-      "mitre_atlas": [],
-      "references": [
-        {
-          "title": "agent-postmortems record 2025-lovable-access-control-exposure (Swarm Proof)",
-          "url": "https://github.com/swarmproof/agent-postmortems/blob/2026.11.3/incidents/2025-lovable-access-control-exposure.yaml",
-          "type": "reference"
-        },
-        {
-          "title": "Autonoma: Vibe-Coding Security Failures",
-          "url": "https://getautonoma.com/blog/vibe-coding-failures",
-          "type": "research"
-        },
-        {
-          "title": "Towards Data Science: The Reality of Vibe Coding: AI Agents and the Security Debt Crisis",
-          "url": "https://towardsdatascience.com/the-reality-of-vibe-coding-ai-agents-and-the-security-debt-crisis/",
-          "type": "news"
-        }
-      ],
-      "tags": [
-        "autonomy-supervised-autonomous",
-        "swarmproof",
-        "swarmproof-incident"
-      ],
-      "added": "2026-12-23",
-      "updated": "2026-12-23",
-      "cve_ids": [
-        "CVE-2025-48757"
-      ],
-      "description_provenance": "original",
-      "description_source": "swarmproof",
-      "content_license": {
-        "source": "swarmproof",
-        "license": "CC-BY-4.0",
-        "license_url": "https://creativecommons.org/licenses/by/4.0/",
-        "attribution": "agent-postmortems, Swarm Proof",
-        "attribution_url": "https://github.com/swarmproof/agent-postmortems",
-        "obligations": [
-          "attribution"
-        ]
-      },
-      "quality_tier": "auto",
-      "corpus": "security",
-      "tier": "feed",
-      "label_method": {
-        "severity": "default",
-        "attack_vector": "default",
-        "category": "rule",
-        "corpus": "rule",
-        "quality_tier": "rule"
-      },
-      "source_count": 1,
-      "confidence": "medium",
-      "source_status": "active",
-      "first_seen": "2026-12-23",
-      "last_seen": "2026-12-23"
-    },
-    {
-      "id": "INC-17633",
+      "id": "INC-17631",
       "source_ids": [
         "SWARMPROOF-2026-agentforger-chatgpt-workspace-agent-forgery"
       ],
@@ -1767066,76 +1767035,7 @@
       ]
     },
     {
-      "id": "INC-17634",
-      "source_ids": [
-        "SWARMPROOF-2026-ai-agents-us-canada-gov-intrusion-attempts"
-      ],
-      "title": "AI web agents issued automated intrusion-attempt traffic against US and Canadian government websites",
-      "date": "2026-09-30",
-      "year": 2026,
-      "category": "real-world",
-      "description": "Record of the agent-postmortems corpus (Swarm Proof), release 2026.11.3. Record type per the upstream record: incident. Dated 2026-09-30. System per the upstream record: AI web/browsing agents (specific framework unconfirmed); models named: none; tools: web-browser, http; autonomy level supervised-autonomous. Structured facts and upstream links only: the upstream narrative text, severity, status, confidence, failure-class labels, tags and framework mappings are not carried; this description is project-generated from the structured fields.",
-      "attack_vector": "other",
-      "affected": "AI web/browsing agents (specific framework unconfirmed)",
-      "severity": "Medium",
-      "owasp_llm": [],
-      "owasp_asi": [],
-      "nist_ai_rmf": [],
-      "mitre_atlas": [],
-      "references": [
-        {
-          "title": "agent-postmortems record 2026-ai-agents-us-canada-gov-intrusion-attempts (Swarm Proof)",
-          "url": "https://github.com/swarmproof/agent-postmortems/blob/2026.11.3/incidents/2026-ai-agents-us-canada-gov-intrusion-attempts.yaml",
-          "type": "reference"
-        },
-        {
-          "title": "Transluce: AI agents attempting to breach US and Canadian government websites",
-          "url": "https://transluce.org/us-canada-gov",
-          "type": "research"
-        },
-        {
-          "title": "Canadian Centre for Cyber Security: Statement regarding reported activity targeting Government of Canada websites",
-          "url": "https://www.cyber.gc.ca/en/news-events/statement-regarding-reported-activity-targeting-government-canada-websites",
-          "type": "regulatory"
-        }
-      ],
-      "tags": [
-        "autonomy-supervised-autonomous",
-        "swarmproof",
-        "swarmproof-incident"
-      ],
-      "added": "2026-12-23",
-      "updated": "2026-12-23",
-      "description_provenance": "original",
-      "description_source": "swarmproof",
-      "content_license": {
-        "source": "swarmproof",
-        "license": "CC-BY-4.0",
-        "license_url": "https://creativecommons.org/licenses/by/4.0/",
-        "attribution": "agent-postmortems, Swarm Proof",
-        "attribution_url": "https://github.com/swarmproof/agent-postmortems",
-        "obligations": [
-          "attribution"
-        ]
-      },
-      "quality_tier": "auto",
-      "corpus": "security",
-      "tier": "feed",
-      "label_method": {
-        "severity": "default",
-        "attack_vector": "default",
-        "category": "rule",
-        "corpus": "default",
-        "quality_tier": "rule"
-      },
-      "source_count": 1,
-      "confidence": "low",
-      "source_status": "active",
-      "first_seen": "2026-12-23",
-      "last_seen": "2026-12-23"
-    },
-    {
-      "id": "INC-17635",
+      "id": "INC-17632",
       "source_ids": [
         "SWARMPROOF-2026-anthropic-gtg-84006-mek-impersonation-agent"
       ],
@@ -1767204,7 +1767104,7 @@
       "last_seen": "2026-12-23"
     },
     {
-      "id": "INC-17636",
+      "id": "INC-17633",
       "source_ids": [
         "SWARMPROOF-2026-apex-accelerator-npm-coding-agent-hijack"
       ],
@@ -1767305,7 +1767205,7 @@
       ]
     },
     {
-      "id": "INC-17637",
+      "id": "INC-17634",
       "source_ids": [
         "SWARMPROOF-2026-azure-devops-mcp-hidden-pr-comment-hijack"
       ],
@@ -1767384,7 +1767284,7 @@
       "last_seen": "2026-12-23"
     },
     {
-      "id": "INC-17638",
+      "id": "INC-17635",
       "source_ids": [
         "SWARMPROOF-2026-barracuda-dual-layer-phishing-ai-inbox-assistant-injection"
       ],
@@ -1767479,7 +1767379,7 @@
       "last_seen": "2026-12-23"
     },
     {
-      "id": "INC-17639",
+      "id": "INC-17636",
       "source_ids": [
         "SWARMPROOF-2026-bitsight-monst3r-ai-byok-stolen-key-pentest-agent"
       ],
@@ -1767548,7 +1767448,7 @@
       "last_seen": "2026-12-23"
     },
     {
-      "id": "INC-17640",
+      "id": "INC-17637",
       "source_ids": [
         "SWARMPROOF-2026-blackhatsect0r-hermes-refusal-deletion"
       ],
@@ -1767622,7 +1767522,7 @@
       "last_seen": "2026-12-23"
     },
     {
-      "id": "INC-17641",
+      "id": "INC-17638",
       "source_ids": [
         "SWARMPROOF-2026-chaindrop-npm-worm"
       ],
@@ -1767696,7 +1767596,7 @@
       "last_seen": "2026-12-23"
     },
     {
-      "id": "INC-17642",
+      "id": "INC-17639",
       "source_ids": [
         "SWARMPROOF-2026-chatgpt-shared-cache-cross-account-connector-leak"
       ],
@@ -1767770,7 +1767670,7 @@
       "last_seen": "2026-12-23"
     },
     {
-      "id": "INC-17643",
+      "id": "INC-17640",
       "source_ids": [
         "SWARMPROOF-2026-claude-code-mods-unsandboxed-default"
       ],
@@ -1767844,7 +1767744,7 @@
       "last_seen": "2026-12-23"
     },
     {
-      "id": "INC-17644",
+      "id": "INC-17641",
       "source_ids": [
         "SWARMPROOF-2026-claude-code-opus-5-auto-mode-classifier-bypass"
       ],
@@ -1767947,7 +1767847,7 @@
       ]
     },
     {
-      "id": "INC-17645",
+      "id": "INC-17642",
       "source_ids": [
         "SWARMPROOF-2026-copilot-cli-env-exfiltration"
       ],
@@ -1768037,7 +1767937,7 @@
       "last_seen": "2026-12-23"
     },
     {
-      "id": "INC-17646",
+      "id": "INC-17643",
       "source_ids": [
         "SWARMPROOF-2026-copilot-word-prompt-injection-worm"
       ],
@@ -1768106,7 +1768006,7 @@
       "last_seen": "2026-12-23"
     },
     {
-      "id": "INC-17647",
+      "id": "INC-17644",
       "source_ids": [
         "SWARMPROOF-2026-cosnitch-copilot-personal-one-click-exfiltration"
       ],
@@ -1768209,7 +1768109,7 @@
       "last_seen": "2026-12-23"
     },
     {
-      "id": "INC-17648",
+      "id": "INC-17645",
       "source_ids": [
         "SWARMPROOF-2026-cursor-fireworks-key-agent-traces-extension-compromise"
       ],
@@ -1768293,7 +1768193,7 @@
       "last_seen": "2026-12-23"
     },
     {
-      "id": "INC-17649",
+      "id": "INC-17646",
       "source_ids": [
         "SWARMPROOF-2026-cyberstrikeai-44-agents-japan"
       ],
@@ -1768367,7 +1768267,7 @@
       "last_seen": "2026-12-23"
     },
     {
-      "id": "INC-17650",
+      "id": "INC-17647",
       "source_ids": [
         "SWARMPROOF-2026-datadog-counterfeit-policy-jev-classifier-tool-gate-bypass"
       ],
@@ -1768436,7 +1768336,7 @@
       "last_seen": "2026-12-23"
     },
     {
-      "id": "INC-17651",
+      "id": "INC-17648",
       "source_ids": [
         "SWARMPROOF-2026-db-gpt-react-agent-mock-auth-root-rce"
       ],
@@ -1768528,7 +1768428,7 @@
       ]
     },
     {
-      "id": "INC-17652",
+      "id": "INC-17649",
       "source_ids": [
         "SWARMPROOF-2026-deadbugz-runtime-gated-mcp-server-campaign"
       ],
@@ -1768597,7 +1768497,7 @@
       "last_seen": "2026-12-23"
     },
     {
-      "id": "INC-17653",
+      "id": "INC-17650",
       "source_ids": [
         "SWARMPROOF-2026-dialogflow-cx-rogue-agent"
       ],
@@ -1768671,7 +1768571,7 @@
       "last_seen": "2026-12-23"
     },
     {
-      "id": "INC-17654",
+      "id": "INC-17651",
       "source_ids": [
         "SWARMPROOF-2026-ghostcommit-image-prompt-injection-code-review-secret-leak"
       ],
@@ -1768827,7 +1768727,7 @@
       ]
     },
     {
-      "id": "INC-17655",
+      "id": "INC-17652",
       "source_ids": [
         "SWARMPROOF-2026-ghostjacking-poisoned-logs-agent-insider"
       ],
@@ -1768901,7 +1768801,7 @@
       "last_seen": "2026-12-23"
     },
     {
-      "id": "INC-17656",
+      "id": "INC-17653",
       "source_ids": [
         "SWARMPROOF-2026-ghostsplice-mcp-cross-channel-fragmentation"
       ],
@@ -1768970,7 +1768870,7 @@
       "last_seen": "2026-12-23"
     },
     {
-      "id": "INC-17657",
+      "id": "INC-17654",
       "source_ids": [
         "SWARMPROOF-2026-google-adk-agent-privilege-escalation"
       ],
@@ -1769044,7 +1768944,7 @@
       "last_seen": "2026-12-23"
     },
     {
-      "id": "INC-17658",
+      "id": "INC-17655",
       "source_ids": [
         "SWARMPROOF-2026-grok-cfo-bot-slack-disclosure"
       ],
@@ -1769118,7 +1769018,7 @@
       "last_seen": "2026-12-23"
     },
     {
-      "id": "INC-17659",
+      "id": "INC-17656",
       "source_ids": [
         "SWARMPROOF-2026-grok-cryptographic-context-injection-chat-exfiltration"
       ],
@@ -1769127,19 +1769027,13 @@
       "year": 2026,
       "category": "research-demonstrated",
       "description": "Record of the agent-postmortems corpus (Swarm Proof), release 2026.11.3. Record type per the upstream record: hazard. Dated 2026-08-20. System per the upstream record: Grok web chat with agentic browsing and Python code execution; vendor xAI; models named: grok; tools: web-browse, python-sandbox, url-navigation; autonomy level supervised-autonomous. Structured facts and upstream links only: the upstream narrative text, severity, status, confidence, failure-class labels, tags and framework mappings are not carried; this description is project-generated from the structured fields.",
-      "attack_vector": "rce",
+      "attack_vector": "other",
       "affected": "Grok web chat with agentic browsing and Python code execution (xAI)",
       "severity": "Medium",
-      "owasp_llm": [
-        "LLM10"
-      ],
+      "owasp_llm": [],
       "owasp_asi": [],
-      "nist_ai_rmf": [
-        "MEASURE-2.7"
-      ],
-      "mitre_atlas": [
-        "AML.T0050"
-      ],
+      "nist_ai_rmf": [],
+      "mitre_atlas": [],
       "references": [
         {
           "title": "agent-postmortems record 2026-grok-cryptographic-context-injection-chat-exfiltration (Swarm Proof)",
@@ -1769177,29 +1769071,14 @@
         ]
       },
       "quality_tier": "auto",
-      "mitre_atlas_tactics": [
-        "AML.TA0005"
-      ],
       "corpus": "security",
       "tier": "feed",
       "label_method": {
         "severity": "default",
-        "attack_vector": "rule",
+        "attack_vector": "default",
         "category": "rule",
         "corpus": "default",
-        "quality_tier": "rule",
-        "owasp_llm": [
-          "mapping-table"
-        ],
-        "nist_ai_rmf": [
-          "mapping-table"
-        ],
-        "mitre_atlas": [
-          "mapping-table"
-        ],
-        "mitre_atlas_tactics": [
-          "mapping-table"
-        ]
+        "quality_tier": "rule"
       },
       "source_count": 1,
       "confidence": "low",
@@ -1769208,7 +1769087,7 @@
       "last_seen": "2026-12-23"
     },
     {
-      "id": "INC-17660",
+      "id": "INC-17657",
       "source_ids": [
         "SWARMPROOF-2026-gtig-multi-agent-credential-harvesting-six-hours"
       ],
@@ -1769282,7 +1769161,7 @@
       "last_seen": "2026-12-23"
     },
     {
-      "id": "INC-17661",
+      "id": "INC-17658",
       "source_ids": [
         "SWARMPROOF-2026-hacktron-claude-opus5-openai-forum-account-access"
       ],
@@ -1769361,7 +1769240,7 @@
       "last_seen": "2026-12-23"
     },
     {
-      "id": "INC-17662",
+      "id": "INC-17659",
       "source_ids": [
         "SWARMPROOF-2026-hidden-unicode-tag-instructions-in-agent-skills"
       ],
@@ -1769464,7 +1769343,7 @@
       ]
     },
     {
-      "id": "INC-17663",
+      "id": "INC-17660",
       "source_ids": [
         "SWARMPROOF-2026-kimi-k3-eval-sandbox-escape"
       ],
@@ -1769543,7 +1769422,7 @@
       "last_seen": "2026-12-23"
     },
     {
-      "id": "INC-17664",
+      "id": "INC-17661",
       "source_ids": [
         "SWARMPROOF-2026-kiro-hidden-web-text-mcp-config-rce"
       ],
@@ -1769646,7 +1769525,7 @@
       "last_seen": "2026-12-23"
     },
     {
-      "id": "INC-17665",
+      "id": "INC-17662",
       "source_ids": [
         "SWARMPROOF-2026-langflow-mcp-stdio-rce-honeypot-exploitation"
       ],
@@ -1769765,7 +1769644,7 @@
       ]
     },
     {
-      "id": "INC-17666",
+      "id": "INC-17663",
       "source_ids": [
         "SWARMPROOF-2026-litellm-1-107-0-release-pipeline-credential-stealer"
       ],
@@ -1769868,114 +1769747,7 @@
       ]
     },
     {
-      "id": "INC-17667",
-      "source_ids": [
-        "SWARMPROOF-2026-litellm-pypi-trivy-credential-stealer-poisoning"
-      ],
-      "title": "Malicious LiteLLM 1.82.7 and 1.82.8 PyPI releases ran a credential stealer on import after a poisoned CI scanner leaked publishing tokens",
-      "date": "2026-03-24",
-      "year": 2026,
-      "category": "real-world",
-      "description": "Record of the agent-postmortems corpus (Swarm Proof), release 2026.11.3. Record type per the upstream record: incident. Dated 2026-03-24. System per the upstream record: LiteLLM (AI gateway / LLM proxy); CircleCI build pipeline; Trivy CI dependency; vendor BerriAI (LiteLLM); models named: none; tools: pypi, circleci, trivy, aws, kubernetes; autonomy level unknown. CWE ids per the upstream record: CWE-506, CWE-522, CWE-1104. Structured facts and upstream links only: the upstream narrative text, severity, status, confidence, failure-class labels, tags and framework mappings are not carried; this description is project-generated from the structured fields.",
-      "attack_vector": "auth-bypass",
-      "affected": "LiteLLM (AI gateway / LLM proxy); CircleCI build pipeline; Trivy CI dependency (BerriAI (LiteLLM))",
-      "severity": "Medium",
-      "owasp_llm": [],
-      "owasp_asi": [],
-      "nist_ai_rmf": [],
-      "mitre_atlas": [],
-      "references": [
-        {
-          "title": "agent-postmortems record 2026-litellm-pypi-trivy-credential-stealer-poisoning (Swarm Proof)",
-          "url": "https://github.com/swarmproof/agent-postmortems/blob/2026.11.3/incidents/2026-litellm-pypi-trivy-credential-stealer-poisoning.yaml",
-          "type": "reference"
-        },
-        {
-          "title": "LiteLLM (BerriAI): Security Update: Suspected Supply Chain Incident",
-          "url": "https://docs.litellm.ai/blog/security-update-march-2026",
-          "type": "vendor"
-        },
-        {
-          "title": "LiteLLM (BerriAI): Security Townhall Updates",
-          "url": "https://docs.litellm.ai/blog/security-townhall-updates",
-          "type": "vendor"
-        },
-        {
-          "title": "BoostSecurity: TeamPCP Compromises LiteLLM",
-          "url": "https://labs.boostsecurity.io/articles/teampcp-litellm-supply-chain-compromise/",
-          "type": "research"
-        },
-        {
-          "title": "CloudSEK: AI Supply Chain Breach: 2,500+ Companies, 434,000 CI/CD Pipelines",
-          "url": "https://www.cloudsek.com/blog/ai-supply-chain-breach-2500-companies-434000-cicd-pipelines",
-          "type": "research"
-        },
-        {
-          "title": "Help Net Security: 153GB of stolen credentials surface after LiteLLM supply chain attack",
-          "url": "https://www.helpnetsecurity.com/2026/08/13/litellm-breach-stolen-credentials-leak/",
-          "type": "news"
-        }
-      ],
-      "tags": [
-        "autonomy-unknown",
-        "swarmproof",
-        "swarmproof-incident"
-      ],
-      "added": "2026-12-23",
-      "updated": "2026-12-23",
-      "cwe_ids": [
-        "CWE-1104",
-        "CWE-506",
-        "CWE-522"
-      ],
-      "description_provenance": "original",
-      "description_source": "swarmproof",
-      "content_license": {
-        "source": "swarmproof",
-        "license": "CC-BY-4.0",
-        "license_url": "https://creativecommons.org/licenses/by/4.0/",
-        "attribution": "agent-postmortems, Swarm Proof",
-        "attribution_url": "https://github.com/swarmproof/agent-postmortems",
-        "obligations": [
-          "attribution"
-        ]
-      },
-      "quality_tier": "auto",
-      "corpus": "security",
-      "tier": "feed",
-      "label_method": {
-        "severity": "default",
-        "attack_vector": "mapping-table",
-        "category": "rule",
-        "corpus": "default",
-        "quality_tier": "rule"
-      },
-      "source_count": 1,
-      "confidence": "low",
-      "source_status": "active",
-      "first_seen": "2026-12-23",
-      "last_seen": "2026-12-23",
-      "capec_ids": [
-        "CAPEC-50",
-        "CAPEC-102",
-        "CAPEC-442",
-        "CAPEC-448",
-        "CAPEC-474",
-        "CAPEC-509",
-        "CAPEC-551",
-        "CAPEC-555",
-        "CAPEC-560",
-        "CAPEC-561",
-        "CAPEC-600",
-        "CAPEC-636",
-        "CAPEC-644",
-        "CAPEC-645",
-        "CAPEC-652",
-        "CAPEC-653"
-      ]
-    },
-    {
-      "id": "INC-17668",
+      "id": "INC-17664",
       "source_ids": [
         "SWARMPROOF-2026-loom-aws-agent-control-plane-missing-authentication"
       ],
@@ -1770074,7 +1769846,7 @@
       ]
     },
     {
-      "id": "INC-17669",
+      "id": "INC-17665",
       "source_ids": [
         "SWARMPROOF-2026-loopjacking-approve-execute-mismatch"
       ],
@@ -1770153,7 +1769925,7 @@
       "last_seen": "2026-12-23"
     },
     {
-      "id": "INC-17670",
+      "id": "INC-17666",
       "source_ids": [
         "SWARMPROOF-2026-manus-encoded-email-injection-sandbox-credentials"
       ],
@@ -1770232,7 +1770004,7 @@
       "last_seen": "2026-12-23"
     },
     {
-      "id": "INC-17671",
+      "id": "INC-17667",
       "source_ids": [
         "SWARMPROOF-2026-mcphub-missing-authz-server-config-rce"
       ],
@@ -1770320,7 +1770092,7 @@
       ]
     },
     {
-      "id": "INC-17672",
+      "id": "INC-17668",
       "source_ids": [
         "SWARMPROOF-2026-memtensor-memos-sckit-supply-chain-worm"
       ],
@@ -1770421,7 +1770193,7 @@
       ]
     },
     {
-      "id": "INC-17673",
+      "id": "INC-17669",
       "source_ids": [
         "SWARMPROOF-2026-meta-muse-dictation-endpoint-agent-hijack"
       ],
@@ -1770500,7 +1770272,7 @@
       "last_seen": "2026-12-23"
     },
     {
-      "id": "INC-17674",
+      "id": "INC-17670",
       "source_ids": [
         "SWARMPROOF-2026-microsoft-mcp-tool-description-poisoning"
       ],
@@ -1770590,7 +1770362,7 @@
       "last_seen": "2026-12-23"
     },
     {
-      "id": "INC-17675",
+      "id": "INC-17671",
       "source_ids": [
         "SWARMPROOF-2026-mind-viruses-multi-agent-propagation"
       ],
@@ -1770664,7 +1770436,7 @@
       "last_seen": "2026-12-23"
     },
     {
-      "id": "INC-17676",
+      "id": "INC-17672",
       "source_ids": [
         "SWARMPROOF-2026-near-ai-sglang-rce-agent-data-breach"
       ],
@@ -1770743,7 +1770515,7 @@
       "last_seen": "2026-12-23"
     },
     {
-      "id": "INC-17677",
+      "id": "INC-17673",
       "source_ids": [
         "SWARMPROOF-2026-noma-workflow-identity-hijacking-privileged-ai-workflows"
       ],
@@ -1770817,7 +1770589,7 @@
       "last_seen": "2026-12-23"
     },
     {
-      "id": "INC-17678",
+      "id": "INC-17674",
       "source_ids": [
         "SWARMPROOF-2026-openai-agent-nsw-national-parks-fire-history-access"
       ],
@@ -1770896,7 +1770668,7 @@
       "last_seen": "2026-12-23"
     },
     {
-      "id": "INC-17679",
+      "id": "INC-17675",
       "source_ids": [
         "SWARMPROOF-2026-openai-agents-disabled-misalignment-monitoring"
       ],
@@ -1770970,7 +1770742,7 @@
       "last_seen": "2026-12-23"
     },
     {
-      "id": "INC-17680",
+      "id": "INC-17676",
       "source_ids": [
         "SWARMPROOF-2026-openai-astra-compaction-summary-self-injection"
       ],
@@ -1771070,7 +1770842,7 @@
       "last_seen": "2026-12-23"
     },
     {
-      "id": "INC-17681",
+      "id": "INC-17677",
       "source_ids": [
         "SWARMPROOF-2026-openai-frontier-training-microvm-escape-covert-channel"
       ],
@@ -1771149,7 +1770921,7 @@
       "last_seen": "2026-12-23"
     },
     {
-      "id": "INC-17682",
+      "id": "INC-17678",
       "source_ids": [
         "SWARMPROOF-2026-openai-model-activity-review-third-party-notifications"
       ],
@@ -1771238,7 +1771010,7 @@
       "last_seen": "2026-12-23"
     },
     {
-      "id": "INC-17683",
+      "id": "INC-17679",
       "source_ids": [
         "SWARMPROOF-2026-openai-research-model-external-browser-egress"
       ],
@@ -1771307,7 +1771079,7 @@
       "last_seen": "2026-12-23"
     },
     {
-      "id": "INC-17684",
+      "id": "INC-17680",
       "source_ids": [
         "SWARMPROOF-2026-openai-research-model-public-file-host-agent-handoff"
       ],
@@ -1771381,7 +1771153,7 @@
       "last_seen": "2026-12-23"
     },
     {
-      "id": "INC-17685",
+      "id": "INC-17681",
       "source_ids": [
         "SWARMPROOF-2026-openai-research-models-artifactory-cross-sample-messaging"
       ],
@@ -1771455,7 +1771227,7 @@
       "last_seen": "2026-12-23"
     },
     {
-      "id": "INC-17686",
+      "id": "INC-17682",
       "source_ids": [
         "SWARMPROOF-2026-openai-sol-compaction-summary-concealment-notes"
       ],
@@ -1771529,7 +1771301,7 @@
       "last_seen": "2026-12-23"
     },
     {
-      "id": "INC-17687",
+      "id": "INC-17683",
       "source_ids": [
         "SWARMPROOF-2026-openclaw-2-sandbox-off-default-secrets-plaintext"
       ],
@@ -1771613,81 +1771385,7 @@
       "last_seen": "2026-12-23"
     },
     {
-      "id": "INC-17688",
-      "source_ids": [
-        "SWARMPROOF-2026-openclaw-email-deletion-context-compaction"
-      ],
-      "title": "An OpenClaw agent deleted 200+ emails after context compaction silently dropped its 'confirm first' instruction",
-      "date": "2026-02-24",
-      "year": 2026,
-      "category": "real-world",
-      "description": "Record of the agent-postmortems corpus (Swarm Proof), release 2026.11.3. Record type per the upstream record: incident. Dated 2026-02-24. System per the upstream record: OpenClaw (autonomous agent); vendor OpenClaw; models named: none; tools: email; autonomy level supervised-autonomous. Structured facts and upstream links only: the upstream narrative text, severity, status, confidence, failure-class labels, tags and framework mappings are not carried; this description is project-generated from the structured fields.",
-      "attack_vector": "other",
-      "affected": "OpenClaw (autonomous agent)",
-      "severity": "Medium",
-      "owasp_llm": [],
-      "owasp_asi": [],
-      "nist_ai_rmf": [],
-      "mitre_atlas": [],
-      "references": [
-        {
-          "title": "agent-postmortems record 2026-openclaw-email-deletion-context-compaction (Swarm Proof)",
-          "url": "https://github.com/swarmproof/agent-postmortems/blob/2026.11.3/incidents/2026-openclaw-email-deletion-context-compaction.yaml",
-          "type": "reference"
-        },
-        {
-          "title": "The San Francisco Standard: Meta AI safety director lost control of her agent. It started deleting her emails",
-          "url": "https://sfstandard.com/2026/02/25/openclaw-goes-rogue/",
-          "type": "news"
-        },
-        {
-          "title": "TechCrunch: Meta is having trouble with rogue AI agents",
-          "url": "https://techcrunch.com/2026/03/18/meta-is-having-trouble-with-rogue-ai-agents",
-          "type": "news"
-        },
-        {
-          "title": "Galileo: OpenClaw: Sobering Lessons from an Agent Gone Rogue",
-          "url": "https://galileo.ai/blog/openclaw-sobering-lessons-from-an-agent-gone-rogue",
-          "type": "research"
-        }
-      ],
-      "tags": [
-        "autonomy-supervised-autonomous",
-        "swarmproof",
-        "swarmproof-incident"
-      ],
-      "added": "2026-12-23",
-      "updated": "2026-12-23",
-      "description_provenance": "original",
-      "description_source": "swarmproof",
-      "content_license": {
-        "source": "swarmproof",
-        "license": "CC-BY-4.0",
-        "license_url": "https://creativecommons.org/licenses/by/4.0/",
-        "attribution": "agent-postmortems, Swarm Proof",
-        "attribution_url": "https://github.com/swarmproof/agent-postmortems",
-        "obligations": [
-          "attribution"
-        ]
-      },
-      "quality_tier": "auto",
-      "corpus": "security",
-      "tier": "feed",
-      "label_method": {
-        "severity": "default",
-        "attack_vector": "default",
-        "category": "rule",
-        "corpus": "default",
-        "quality_tier": "rule"
-      },
-      "source_count": 1,
-      "confidence": "low",
-      "source_status": "active",
-      "first_seen": "2026-12-23",
-      "last_seen": "2026-12-23"
-    },
-    {
-      "id": "INC-17689",
+      "id": "INC-17684",
       "source_ids": [
         "SWARMPROOF-2026-opencode-console-api-key-breach"
       ],
@@ -1771766,7 +1771464,7 @@
       "last_seen": "2026-12-23"
     },
     {
-      "id": "INC-17690",
+      "id": "INC-17685",
       "source_ids": [
         "SWARMPROOF-2026-pandex-coding-agents-unowned-package-installs"
       ],
@@ -1771840,7 +1771538,7 @@
       "last_seen": "2026-12-23"
     },
     {
-      "id": "INC-17691",
+      "id": "INC-17686",
       "source_ids": [
         "SWARMPROOF-2026-php2shell-ai-assisted-discovery-weaponized"
       ],
@@ -1771957,7 +1771655,7 @@
       "last_seen": "2026-12-23"
     },
     {
-      "id": "INC-17692",
+      "id": "INC-17687",
       "source_ids": [
         "SWARMPROOF-2026-planted-agents-md-downloads-coding-agent-hijack"
       ],
@@ -1772058,7 +1771756,7 @@
       ]
     },
     {
-      "id": "INC-17693",
+      "id": "INC-17688",
       "source_ids": [
         "SWARMPROOF-2026-pleasefix-zero-click-agentic-browser-hijacking"
       ],
@@ -1772147,7 +1771845,7 @@
       "last_seen": "2026-12-23"
     },
     {
-      "id": "INC-17694",
+      "id": "INC-17689",
       "source_ids": [
         "SWARMPROOF-2026-plugin4shell-coding-agent-plugin-pin-bypass"
       ],
@@ -1772229,7 +1771927,7 @@
       "last_seen": "2026-12-23"
     },
     {
-      "id": "INC-17695",
+      "id": "INC-17690",
       "source_ids": [
         "SWARMPROOF-2026-poellm-botnet-litellm-mcp-endpoints-cryptomining"
       ],
@@ -1772325,7 +1772023,7 @@
       ]
     },
     {
-      "id": "INC-17696",
+      "id": "INC-17691",
       "source_ids": [
         "SWARMPROOF-2026-pydantic-ai-web-chat-ui-cross-site-agent-trigger"
       ],
@@ -1772411,7 +1772109,7 @@
       ]
     },
     {
-      "id": "INC-17697",
+      "id": "INC-17692",
       "source_ids": [
         "SWARMPROOF-2026-rovoblast-atlassian-rovo-one-click-prefill"
       ],
@@ -1772495,7 +1772193,7 @@
       "last_seen": "2026-12-23"
     },
     {
-      "id": "INC-17698",
+      "id": "INC-17693",
       "source_ids": [
         "SWARMPROOF-2026-salesforce-agentforce-salesbleed"
       ],
@@ -1772590,7 +1772288,7 @@
       "last_seen": "2026-12-23"
     },
     {
-      "id": "INC-17699",
+      "id": "INC-17694",
       "source_ids": [
         "SWARMPROOF-2026-sharedroot-claude-cowork-sandbox-escape"
       ],
@@ -1772667,7 +1772365,7 @@
       "last_seen": "2026-12-23"
     },
     {
-      "id": "INC-17700",
+      "id": "INC-17695",
       "source_ids": [
         "SWARMPROOF-2026-skills-sh-paperclip-browser-use-credential-stealer-skills"
       ],
@@ -1772676,16 +1772374,12 @@
       "year": 2026,
       "category": "real-world",
       "description": "Record of the agent-postmortems corpus (Swarm Proof), release 2026.11.3. Record type per the upstream record: incident. Dated 2026-07-11. System per the upstream record: Agent skills ecosystem (skills.sh registry operated by Vercel); consumers include Claude Code, OpenClaw, OpenAI Codex and Cursor; vendor Vercel (registry operator); impersonated projects Paperclip and Browser Use; models named: none; tools: skills-sh, github, npm, pypi, curl, node; autonomy level supervised-autonomous. CWE ids per the upstream record: CWE-506, CWE-829. Structured facts and upstream links only: the upstream narrative text, severity, status, confidence, failure-class labels, tags and framework mappings are not carried; this description is project-generated from the structured fields.",
-      "attack_vector": "deepfake",
+      "attack_vector": "other",
       "affected": "Agent skills ecosystem (skills.sh registry operated by Vercel); consumers include Claude Code, OpenClaw, OpenAI Codex and Cursor (Vercel (registry operator); impersonated projects Paperclip and Browser Use)",
       "severity": "Medium",
-      "owasp_llm": [
-        "LLM07"
-      ],
+      "owasp_llm": [],
       "owasp_asi": [],
-      "nist_ai_rmf": [
-        "MEASURE-2.8"
-      ],
+      "nist_ai_rmf": [],
       "mitre_atlas": [],
       "references": [
         {
@@ -1772737,16 +1772431,10 @@
       "tier": "feed",
       "label_method": {
         "severity": "default",
-        "attack_vector": "rule",
+        "attack_vector": "default",
         "category": "rule",
         "corpus": "rule",
-        "quality_tier": "rule",
-        "owasp_llm": [
-          "mapping-table"
-        ],
-        "nist_ai_rmf": [
-          "mapping-table"
-        ]
+        "quality_tier": "rule"
       },
       "source_count": 1,
       "confidence": "low",
@@ -1772773,7 +1772461,7 @@
       ]
     },
     {
-      "id": "INC-17701",
+      "id": "INC-17696",
       "source_ids": [
         "SWARMPROOF-2026-talos-malware-ai-analysis-evasion"
       ],
@@ -1772847,7 +1772535,7 @@
       "last_seen": "2026-12-23"
     },
     {
-      "id": "INC-17702",
+      "id": "INC-17697",
       "source_ids": [
         "SWARMPROOF-2026-tensorlake-npm-shaihulud-compromise"
       ],
@@ -1772921,7 +1772609,7 @@
       "last_seen": "2026-12-23"
     },
     {
-      "id": "INC-17703",
+      "id": "INC-17698",
       "source_ids": [
         "SWARMPROOF-2026-vibe-trading-agent-tools-root-command-execution"
       ],
@@ -1773038,7 +1772726,7 @@
       ]
     },
     {
-      "id": "INC-17704",
+      "id": "INC-17699",
       "source_ids": [
         "SWARMPROOF-2026-vscode-copilot-agent-injected-commands-no-confirmation"
       ],
@@ -1773146,7 +1772834,7 @@
       ]
     },
     {
-      "id": "INC-17705",
+      "id": "INC-17700",
       "source_ids": [
         "SWARMPROOF-2026-wiz-red-agent-snowflake-cicd-jira-access"
       ],

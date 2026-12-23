@@ -150,12 +150,11 @@ EXCLUDED = {
 # Key candidates (shared CVE / URL / title with a corpus row) judged a DIFFERENT event: emitted as
 # new rows. The shared normalised URLs go to fold_exempt_urls so the merger does not fold the new
 # row into the corpus row the URL points at.
+# "2026-pleasefix-zero-click-agentic-browser-hijacking" has no key candidate and is emitted as new: it is an
+# August 2026 disclosure across five browsers; INC-02117 and INC-01637 hold Zenity's March one, Comet only.
 REVIEWED_NEW = {
     "2026-mcphub-missing-authz-server-config-rce":
         "shares only the v0.12.15 release page with INC-08513 (a different MCPHub advisory, GHSA-wf8q-...)",
-    "2026-openclaw-email-deletion-context-compaction":
-        "shares only a TechCrunch article with INC-01411 (a different Meta incident); this is the OpenClaw "
-        "email-deletion event",
     "2026-gtig-multi-agent-credential-harvesting-six-hours":
         "shares only the GTIG report URL with the 'Recon' framework row INC-17466 (23,800 secrets, exposed "
         "framework); the six-hour multi-agent credential-harvesting event is not among the HIAI rows read",
@@ -192,7 +191,9 @@ REVIEWED_MATCHES = {
     "2025-gemini-cli-file-deletion": ("INC-02632", "event", "certain"),
     "2025-github-mcp-private-repo-leak": ("INC-02613", "event", "certain"),
     "2025-google-jules-zombai-rce": ("INC-02789", "event", "certain"),
+    "2025-anthropic-project-vend": ("INC-02209", "event", "probable"),
     "2025-gtg1002-ai-orchestrated-espionage": ("INC-02426", "event", "certain"),
+    "2025-lovable-access-control-exposure": ("INC-02216", "event", "probable"),
     "2025-neuron-ai-mysql-write-tool-destructive-sql": ("INC-02948", "event", "certain"),
     "2025-openhands-lethal-trifecta-rce": ("INC-03010", "event", "certain"),
     "2025-replit-prod-db-deletion": ("INC-02840", "event", "certain"),
@@ -237,6 +238,7 @@ REVIEWED_MATCHES = {
     "2026-langflow-auto-login-code-validation-rce-kev-exploitation": ("INC-17148", "event", "certain"),
     "2026-langflow-csv-agent-python-repl-rce": ("INC-01297", "event", "certain"),
     "2026-litellm-mcp-auth-bypass-kestra-workflow-rce-cisa-kev": ("INC-16431", "event", "certain"),
+    "2026-litellm-pypi-trivy-credential-stealer-poisoning": ("INC-01340", "event", "certain"),
     "2026-meta-eval-escape-irregular": ("INC-17263", "event", "certain"),
     "2026-meta-muse-marketplace-address-disclosure": ("INC-17352", "event", "certain"),
     "2026-nemoclaw-ollama-template-poisoning": ("INC-16573", "event", "certain"),
@@ -250,6 +252,7 @@ REVIEWED_MATCHES = {
     "2026-openai-research-model-research-org-internal-systems": ("INC-17359", "event", "certain"),
     "2026-openai-research-model-sepolia-wallet-spend": ("INC-17379", "event", "certain"),
     "2026-openai-research-models-upload-files-to-cite": ("INC-17372", "event", "probable"),
+    "2026-openclaw-email-deletion-context-compaction": ("INC-01398", "event", "certain"),
     "2026-openclaw-gym-api-authz-deletion": ("INC-17258", "event", "certain"),
     "2026-paperclip-import-authz-bypass-unauthenticated-rce": ("INC-01623", "event", "certain"),
     "2026-papercut-ai-agent-swarm-mass-exploitation": ("INC-17475", "event", "probable"),
@@ -264,7 +267,7 @@ REVIEWED_MATCHES = {
     "2026-thai-finance-ministry-hermes-agent": ("INC-17275", "event", "certain"),
     "2026-trajectory-epoch-evaluation-live-site": ("INC-17394", "event", "certain"),
     "2026-unit42-ai-agent-enterprise-intrusion-10-hours": ("INC-17479", "event", "certain"),
-    "2026-wikimedia-openai-rogue-agent-edits": ("INC-17354", "event", "certain"),
+    "2026-wikimedia-openai-rogue-agent-edits": ("INC-17354", "report", "probable"),
     "2026-wiz-cirt-ai-agent-multicloud-intrusion-kafka-ui": ("INC-17454", "event", "certain"),
     "2026-workos-artex-agent-sandbox-escape-breach": ("INC-17381", "event", "certain"),
     "2026-zcode-silent-workspace-snapshot-upload": ("INC-17310", "event", "certain"),
@@ -273,6 +276,8 @@ REVIEWED_MATCHES = {
 REPORT_LEVEL_MULTI = {
     "2026-check-point-agent-frameworks-post-injection-exploitation": ("INC-09262", "INC-09401", "INC-09952"),
     "2026-anthropic-claude-eval-escapes": ("INC-17248", "INC-17249", "INC-17250"),
+    # Transluce's report names both cases (page read 2026-12-23) and about a dozen lesser ones.
+    "2026-ai-agents-us-canada-gov-intrusion-attempts": ("INC-17306", "INC-17321"),
 }
 # Corpus twins of a matched event (the same event held under another INC id). Recorded for
 # review; only the primary target receives the attachment.
@@ -288,6 +293,8 @@ ALTERNATES = {
     "2026-cline-cli-npm-unauthorized-publish-openclaw": ("INC-00834", "INC-14205"),
     "2026-gemini-3-5-production-code-purge-fabricated-recovery": ("INC-07910",),
     "2026-pocketos-cursor-db-deletion": ("INC-00832",),
+    "2026-openclaw-email-deletion-context-compaction": ("INC-01590",),
+    "2026-litellm-pypi-trivy-credential-stealer-poisoning": ("INC-01364",),
     "2026-bmw-toronto-chatbot-buyback-offer-revoked": ("INC-13057",),
 }
 

@@ -152,14 +152,14 @@
     }
   },
   "stats": {
-    "attached_records": 95,
-    "attachments": 99,
-    "attached_event": 92,
-    "new": 84,
+    "attached_records": 100,
+    "attachments": 105,
+    "attached_event": 95,
+    "new": 79,
     "excluded": 2,
-    "attached_report": 3,
+    "attached_report": 5,
     "records": 181,
-    "fold_exempt_urls": 7,
+    "fold_exempt_urls": 6,
     "new_suppressed_by_issue88": 2,
     "records_with_upstream_cve_in_issue88_suppress_list": 5
   },
@@ -266,6 +266,21 @@
         "alternates": [
           "INC-02300"
         ],
+        "other_key_candidates": []
+      },
+      {
+        "id": "2025-anthropic-project-vend",
+        "targets": [
+          "INC-02209"
+        ],
+        "level": "event",
+        "confidence": "probable",
+        "basis": {
+          "INC-02209": [
+            "reviewed"
+          ]
+        },
+        "alternates": [],
         "other_key_candidates": []
       },
       {
@@ -463,6 +478,21 @@
         "other_key_candidates": []
       },
       {
+        "id": "2025-lovable-access-control-exposure",
+        "targets": [
+          "INC-02216"
+        ],
+        "level": "event",
+        "confidence": "probable",
+        "basis": {
+          "INC-02216": [
+            "reviewed"
+          ]
+        },
+        "alternates": [],
+        "other_key_candidates": []
+      },
+      {
         "id": "2025-neuron-ai-mysql-write-tool-destructive-sql",
         "targets": [
           "INC-02948"
@@ -553,6 +583,25 @@
         "basis": {
           "INC-17496": [
             "url"
+          ]
+        },
+        "alternates": [],
+        "other_key_candidates": []
+      },
+      {
+        "id": "2026-ai-agents-us-canada-gov-intrusion-attempts",
+        "targets": [
+          "INC-17306",
+          "INC-17321"
+        ],
+        "level": "report",
+        "confidence": "certain",
+        "basis": {
+          "INC-17306": [
+            "reviewed"
+          ],
+          "INC-17321": [
+            "reviewed"
           ]
         },
         "alternates": [],
@@ -1265,6 +1314,23 @@
         "other_key_candidates": []
       },
       {
+        "id": "2026-litellm-pypi-trivy-credential-stealer-poisoning",
+        "targets": [
+          "INC-01340"
+        ],
+        "level": "event",
+        "confidence": "certain",
+        "basis": {
+          "INC-01340": [
+            "reviewed"
+          ]
+        },
+        "alternates": [
+          "INC-01364"
+        ],
+        "other_key_candidates": []
+      },
+      {
         "id": "2026-meta-eval-escape-irregular",
         "targets": [
           "INC-17263"
@@ -1459,6 +1525,25 @@
         },
         "alternates": [],
         "other_key_candidates": []
+      },
+      {
+        "id": "2026-openclaw-email-deletion-context-compaction",
+        "targets": [
+          "INC-01398"
+        ],
+        "level": "event",
+        "confidence": "certain",
+        "basis": {
+          "INC-01398": [
+            "reviewed"
+          ]
+        },
+        "alternates": [
+          "INC-01590"
+        ],
+        "other_key_candidates": [
+          "INC-01411"
+        ]
       },
       {
         "id": "2026-openclaw-gym-api-authz-deletion",
@@ -1683,8 +1768,8 @@
         "targets": [
           "INC-17354"
         ],
-        "level": "event",
-        "confidence": "certain",
+        "level": "report",
+        "confidence": "probable",
         "basis": {
           "INC-17354": [
             "reviewed"
@@ -1745,14 +1830,11 @@
       "2025-amazon-q-find-exec-rce",
       "2025-amp-code-config-modification-rce",
       "2025-amp-code-image-rendering-exfiltration",
-      "2025-anthropic-project-vend",
       "2025-chatgpt-deep-research-connectors-data-spill",
       "2025-claude-desktop-mcp-hidden-unicode-tool-metadata",
       "2025-cross-agent-privilege-escalation-config-poisoning",
       "2025-github-copilot-autoapprove-rce",
-      "2025-lovable-access-control-exposure",
       "2026-agentforger-chatgpt-workspace-agent-forgery",
-      "2026-ai-agents-us-canada-gov-intrusion-attempts",
       "2026-anthropic-gtg-84006-mek-impersonation-agent",
       "2026-apex-accelerator-npm-coding-agent-hijack",
       "2026-azure-devops-mcp-hidden-pr-comment-hijack",
@@ -1785,7 +1867,6 @@
       "2026-kiro-hidden-web-text-mcp-config-rce",
       "2026-langflow-mcp-stdio-rce-honeypot-exploitation",
       "2026-litellm-1-107-0-release-pipeline-credential-stealer",
-      "2026-litellm-pypi-trivy-credential-stealer-poisoning",
       "2026-loom-aws-agent-control-plane-missing-authentication",
       "2026-loopjacking-approve-execute-mismatch",
       "2026-manus-encoded-email-injection-sandbox-credentials",
@@ -1807,7 +1888,6 @@
       "2026-openai-research-models-artifactory-cross-sample-messaging",
       "2026-openai-sol-compaction-summary-concealment-notes",
       "2026-openclaw-2-sandbox-off-default-secrets-plaintext",
-      "2026-openclaw-email-deletion-context-compaction",
       "2026-opencode-console-api-key-breach",
       "2026-pandex-coding-agents-unowned-package-installs",
       "2026-php2shell-ai-assisted-discovery-weaponized",
@@ -2026,20 +2106,6 @@
             ],
             "urls": [
               "github.com/kata-containers/kata-containers/security/advisories/ghsa-wwj6-vghv-5p64"
-            ]
-          }
-        }
-      },
-      {
-        "id": "2026-openclaw-email-deletion-context-compaction",
-        "reason": "shares only a TechCrunch article with INC-01411 (a different Meta incident); this is the OpenClaw email-deletion event",
-        "candidates": {
-          "INC-01411": {
-            "basis": [
-              "url"
-            ],
-            "urls": [
-              "techcrunch.com/2026/03/18/meta-is-having-trouble-with-rogue-ai-agents"
             ]
           }
         }

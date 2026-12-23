@@ -172,6 +172,36 @@
       ]
     },
     {
+      "from": "SWARMPROOF-2025-anthropic-project-vend",
+      "target": {
+        "inc_id": "INC-02209",
+        "source_ids": [
+          "AIAAIC2053"
+        ]
+      },
+      "level": "event",
+      "basis": [
+        "reviewed"
+      ],
+      "references": [
+        {
+          "title": "agent-postmortems record 2025-anthropic-project-vend (Swarm Proof)",
+          "url": "https://github.com/swarmproof/agent-postmortems/blob/2026.11.3/incidents/2025-anthropic-project-vend.yaml",
+          "type": "reference"
+        },
+        {
+          "title": "Anthropic: Project Vend: Can Claude run a small shop?",
+          "url": "https://www.anthropic.com/research/project-vend-1",
+          "type": "research"
+        },
+        {
+          "title": "Anthropic: Project Vend: phase two",
+          "url": "https://www.anthropic.com/research/project-vend-2",
+          "type": "research"
+        }
+      ]
+    },
+    {
       "from": "SWARMPROOF-2025-anthropic-slack-mcp-exfiltration",
       "target": {
         "inc_id": "INC-02141",
@@ -500,6 +530,36 @@
       ]
     },
     {
+      "from": "SWARMPROOF-2025-lovable-access-control-exposure",
+      "target": {
+        "inc_id": "INC-02216",
+        "source_ids": [
+          "AIAAIC2005"
+        ]
+      },
+      "level": "event",
+      "basis": [
+        "reviewed"
+      ],
+      "references": [
+        {
+          "title": "agent-postmortems record 2025-lovable-access-control-exposure (Swarm Proof)",
+          "url": "https://github.com/swarmproof/agent-postmortems/blob/2026.11.3/incidents/2025-lovable-access-control-exposure.yaml",
+          "type": "reference"
+        },
+        {
+          "title": "Autonoma: Vibe-Coding Security Failures",
+          "url": "https://getautonoma.com/blog/vibe-coding-failures",
+          "type": "research"
+        },
+        {
+          "title": "Towards Data Science: The Reality of Vibe Coding: AI Agents and the Security Debt Crisis",
+          "url": "https://towardsdatascience.com/the-reality-of-vibe-coding-ai-agents-and-the-security-debt-crisis/",
+          "type": "news"
+        }
+      ]
+    },
+    {
       "from": "SWARMPROOF-2025-neuron-ai-mysql-write-tool-destructive-sql",
       "target": {
         "inc_id": "INC-02948",
@@ -670,6 +730,66 @@
           "title": "BleepingComputer: Malicious AI agents steal 600K credit cards, infect 100+ sites with skimmers",
           "url": "https://www.bleepingcomputer.com/news/security/malicious-ai-agents-steal-600k-credit-cards-infect-100-plus-sites-with-skimmers/",
           "type": "news"
+        }
+      ]
+    },
+    {
+      "from": "SWARMPROOF-2026-ai-agents-us-canada-gov-intrusion-attempts",
+      "target": {
+        "inc_id": "INC-17306",
+        "source_ids": [
+          "AIID-1710"
+        ]
+      },
+      "level": "report",
+      "basis": [
+        "reviewed"
+      ],
+      "references": [
+        {
+          "title": "agent-postmortems record 2026-ai-agents-us-canada-gov-intrusion-attempts (Swarm Proof)",
+          "url": "https://github.com/swarmproof/agent-postmortems/blob/2026.11.3/incidents/2026-ai-agents-us-canada-gov-intrusion-attempts.yaml",
+          "type": "reference"
+        },
+        {
+          "title": "Transluce: AI agents attempting to breach US and Canadian government websites",
+          "url": "https://transluce.org/us-canada-gov",
+          "type": "research"
+        },
+        {
+          "title": "Canadian Centre for Cyber Security: Statement regarding reported activity targeting Government of Canada websites",
+          "url": "https://www.cyber.gc.ca/en/news-events/statement-regarding-reported-activity-targeting-government-canada-websites",
+          "type": "regulatory"
+        }
+      ]
+    },
+    {
+      "from": "SWARMPROOF-2026-ai-agents-us-canada-gov-intrusion-attempts",
+      "target": {
+        "inc_id": "INC-17321",
+        "source_ids": [
+          "AIID-1731"
+        ]
+      },
+      "level": "report",
+      "basis": [
+        "reviewed"
+      ],
+      "references": [
+        {
+          "title": "agent-postmortems record 2026-ai-agents-us-canada-gov-intrusion-attempts (Swarm Proof)",
+          "url": "https://github.com/swarmproof/agent-postmortems/blob/2026.11.3/incidents/2026-ai-agents-us-canada-gov-intrusion-attempts.yaml",
+          "type": "reference"
+        },
+        {
+          "title": "Transluce: AI agents attempting to breach US and Canadian government websites",
+          "url": "https://transluce.org/us-canada-gov",
+          "type": "research"
+        },
+        {
+          "title": "Canadian Centre for Cyber Security: Statement regarding reported activity targeting Government of Canada websites",
+          "url": "https://www.cyber.gc.ca/en/news-events/statement-regarding-reported-activity-targeting-government-canada-websites",
+          "type": "regulatory"
         }
       ]
     },
@@ -2191,6 +2311,52 @@
       ]
     },
     {
+      "from": "SWARMPROOF-2026-litellm-pypi-trivy-credential-stealer-poisoning",
+      "target": {
+        "inc_id": "INC-01340",
+        "source_ids": [
+          "INC-093",
+          "LEGACY-INC-00167"
+        ]
+      },
+      "level": "event",
+      "basis": [
+        "reviewed"
+      ],
+      "references": [
+        {
+          "title": "agent-postmortems record 2026-litellm-pypi-trivy-credential-stealer-poisoning (Swarm Proof)",
+          "url": "https://github.com/swarmproof/agent-postmortems/blob/2026.11.3/incidents/2026-litellm-pypi-trivy-credential-stealer-poisoning.yaml",
+          "type": "reference"
+        },
+        {
+          "title": "LiteLLM (BerriAI): Security Update: Suspected Supply Chain Incident",
+          "url": "https://docs.litellm.ai/blog/security-update-march-2026",
+          "type": "vendor"
+        },
+        {
+          "title": "LiteLLM (BerriAI): Security Townhall Updates",
+          "url": "https://docs.litellm.ai/blog/security-townhall-updates",
+          "type": "vendor"
+        },
+        {
+          "title": "BoostSecurity: TeamPCP Compromises LiteLLM",
+          "url": "https://labs.boostsecurity.io/articles/teampcp-litellm-supply-chain-compromise/",
+          "type": "research"
+        },
+        {
+          "title": "CloudSEK: AI Supply Chain Breach: 2,500+ Companies, 434,000 CI/CD Pipelines",
+          "url": "https://www.cloudsek.com/blog/ai-supply-chain-breach-2500-companies-434000-cicd-pipelines",
+          "type": "research"
+        },
+        {
+          "title": "Help Net Security: 153GB of stolen credentials surface after LiteLLM supply chain attack",
+          "url": "https://www.helpnetsecurity.com/2026/08/13/litellm-breach-stolen-credentials-leak/",
+          "type": "news"
+        }
+      ]
+    },
+    {
       "from": "SWARMPROOF-2026-meta-eval-escape-irregular",
       "target": {
         "inc_id": "INC-17263",
@@ -2672,6 +2838,42 @@
       ]
     },
     {
+      "from": "SWARMPROOF-2026-openclaw-email-deletion-context-compaction",
+      "target": {
+        "inc_id": "INC-01398",
+        "source_ids": [
+          "AIID-1542",
+          "OECD-AIM-2026-02-23-d55b"
+        ]
+      },
+      "level": "event",
+      "basis": [
+        "reviewed"
+      ],
+      "references": [
+        {
+          "title": "agent-postmortems record 2026-openclaw-email-deletion-context-compaction (Swarm Proof)",
+          "url": "https://github.com/swarmproof/agent-postmortems/blob/2026.11.3/incidents/2026-openclaw-email-deletion-context-compaction.yaml",
+          "type": "reference"
+        },
+        {
+          "title": "The San Francisco Standard: Meta AI safety director lost control of her agent. It started deleting her emails",
+          "url": "https://sfstandard.com/2026/02/25/openclaw-goes-rogue/",
+          "type": "news"
+        },
+        {
+          "title": "TechCrunch: Meta is having trouble with rogue AI agents",
+          "url": "https://techcrunch.com/2026/03/18/meta-is-having-trouble-with-rogue-ai-agents",
+          "type": "news"
+        },
+        {
+          "title": "Galileo: OpenClaw: Sobering Lessons from an Agent Gone Rogue",
+          "url": "https://galileo.ai/blog/openclaw-sobering-lessons-from-an-agent-gone-rogue",
+          "type": "research"
+        }
+      ]
+    },
+    {
       "from": "SWARMPROOF-2026-openclaw-gym-api-authz-deletion",
       "target": {
         "inc_id": "INC-17258",
@@ -3142,7 +3344,7 @@
           "AIID-1779"
         ]
       },
-      "level": "event",
+      "level": "report",
       "basis": [
         "reviewed"
       ],
@@ -3287,7 +3489,6 @@
     "cloud.google.com/blog/topics/threat-intelligence/from-prompting-to-autonomy-the-evolution-of-adversarial-ai",
     "github.com/kata-containers/kata-containers/security/advisories/ghsa-wwj6-vghv-5p64",
     "github.com/samanhappy/mcphub/releases/tag/v0.12.15",
-    "techcrunch.com/2026/03/18/meta-is-having-trouble-with-rogue-ai-agents",
     "theregister.com/a/5297016"
   ]
 }

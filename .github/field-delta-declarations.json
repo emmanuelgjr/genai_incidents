@@ -11,8 +11,12 @@
     "INC-00990",
     "INC-01063",
     "INC-01297",
+    "INC-01340",
+    "INC-01398",
     "INC-01623",
     "INC-02141",
+    "INC-02209",
+    "INC-02216",
     "INC-02285",
     "INC-02327",
     "INC-02373",
@@ -64,8 +68,10 @@
     "INC-17294",
     "INC-17299",
     "INC-17305",
+    "INC-17306",
     "INC-17310",
     "INC-17314",
+    "INC-17321",
     "INC-17323",
     "INC-17336",
     "INC-17344",
@@ -115,8 +121,11 @@
     "INC-00990",
     "INC-01063",
     "INC-01297",
+    "INC-01340",
     "INC-01623",
     "INC-02141",
+    "INC-02209",
+    "INC-02216",
     "INC-02285",
     "INC-02327",
     "INC-02373",
@@ -167,8 +176,10 @@
     "INC-17294",
     "INC-17299",
     "INC-17305",
+    "INC-17306",
     "INC-17310",
     "INC-17314",
+    "INC-17321",
     "INC-17323",
     "INC-17336",
     "INC-17344",
@@ -207,7 +218,7 @@
     "INC-17521",
     "INC-17522"
    ],
-   "reason": "D200: `updated` is bumped by _apply_history to the build date because `references` is a content field and changed on these rows; the two other attached rows, INC-00196 and INC-03034, already carry this date"
+   "reason": "D200: `updated` is bumped by _apply_history to the build date because `references` is a content field and changed on these rows; the three other attached rows, INC-00196, INC-01398 and INC-03034, already carry this date"
   },
   {
    "field": "last_seen",
@@ -218,8 +229,11 @@
     "INC-00990",
     "INC-01063",
     "INC-01297",
+    "INC-01340",
     "INC-01623",
     "INC-02141",
+    "INC-02209",
+    "INC-02216",
     "INC-02285",
     "INC-02327",
     "INC-02373",
@@ -270,8 +284,10 @@
     "INC-17294",
     "INC-17299",
     "INC-17305",
+    "INC-17306",
     "INC-17310",
     "INC-17314",
+    "INC-17321",
     "INC-17323",
     "INC-17336",
     "INC-17344",
@@ -314,8 +330,8 @@
   },
   {
    "field": "@added",
-   "count": 82,
-   "reason": "D200 swarmproof ingest: 84 new rows are emitted, 82 reach the corpus (2 carry a CVE id the #88 exclude_suppress_source_ids list drops before dedupe); ids appended after the base high-water mark INC-17623"
+   "count": 77,
+   "reason": "D200 swarmproof ingest: 79 new rows are emitted, 77 reach the corpus (2 carry a CVE id the #88 exclude_suppress_source_ids list drops before dedupe); ids appended after the base high-water mark INC-17623"
   }
  ]
 }
