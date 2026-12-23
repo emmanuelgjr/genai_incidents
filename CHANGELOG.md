@@ -10,9 +10,9 @@ ingest expansions, patch bumps for routine refreshes and bug fixes.
 ### Fixed - default taxonomy codes on CVE-type entries (plan U4, rulings RU-02 and RU-03)
 
 - **Cause:** the CVE ingest gave every entry supply-chain codes, and most entries code-execution and agentic codes, whatever the text said.
-- **Now:** a code needs a reason in the entry's text, attack vector or CVSS. ASI codes need an AI agent, supply-chain codes need a supply-chain attack, and `AML.T0049` marks applications that can be exploited over the network.
-- **Effect on active entries:** `LLM04` 8,272 to 488, `ASI04` 8,082 to 267, `LLM10` 4,973 to 1,368, `ASI05` 3,877 to 693, `AML.T0010` 8,311 to 539, `AML.T0049` 577 to 4,416.
-- **2,429 entries now have no taxonomy code.** Most are flaws in general-purpose libraries, and their earlier codes were placeholders. If you filter by code, expect far fewer results.
+- **Now:** a code needs a reason in the entry's text, attack vector, CVSS or malware tag. ASI codes need an AI agent, supply-chain codes need a supply-chain attack, and `AML.T0049` marks applications that can be exploited over the network.
+- **Effect on active entries:** `LLM04` 8,272 to 569, `ASI04` 8,082 to 320, `LLM10` 4,973 to 1,368, `ASI05` 3,877 to 697, `AML.T0010` 8,311 to 620, `AML.T0049` 577 to 4,407.
+- **2,401 entries lose every taxonomy code.** 4,450 of 16,088 active entries now have none, up from 2,057. Most are flaws in general-purpose libraries, and their earlier codes were placeholders. If you filter by code, expect far fewer results.
 - **Unchanged:** entry count, IDs, titles, descriptions, dates, references, severity, `attack_vector`, corpus and tier.
 - Record: `docs/audits/U4-cve-default-codes-2026-12-23.md`.
 
@@ -25,7 +25,7 @@ ingest expansions, patch bumps for routine refreshes and bug fixes.
 - **Existing rows changed: 105, in three fields only** (`references`, `updated`, `last_seen`); the other 15,969 base rows are byte-identical, 0 removed, `id_deprecations.json` untouched. Full field-level delta, built from a control rebuild of the base tree: `docs/audits/D200-swarmproof-ingest-delta-2026-12-23.md`.
 - **#88 interaction, reported not changed.** 2 of the 79 new rows carry a CVE id that `data/issue88_remediation.json` `exclude_suppress_source_ids` lists, so the merger drops them before dedupe (77 reach the corpus). The suppress list is unchanged; its overlap with AI-relevant CVE records is measured in the delta record as input for D207.
 - **Licence.** `docs/SOURCE_LICENSES.md` section 1.10; `NOTICE-DATA` and `.reuse/dep5` count fourteen upstream sources with an obligation; `README.md`, `docs/DATASHEET.md` and the Hugging Face card text gain the source entry and a CC BY 4.0 attribution bullet. The attribution string is provisional: the operator has not confirmed it.
-- **Tests.** `tests/test_ingest_swarmproof.py` (45 tests: parser contract, field extraction values, admitted fields only, free text and labels absent from every output, the matcher fires on known positives and not on a nonsense control, unreviewed key candidates abort, CVE ownership, fold exemption, the #88 report, the template wording triggers no classifier keyword, the fetch path against the release digest, a byte-for-byte rebuild of the committed outputs). Two existing files change with it: `ingest_hackingincidents.py` no longer dedupes against this wave's rows (re-running it against the new corpus had turned 19 ledger rows into attachments), and `tests/test_notice_distribution.py` counts fourteen sources.
+- **Tests.** `tests/test_ingest_swarmproof.py` (47 tests: parser contract, field extraction values, admitted fields only, free text and labels absent from every output, the matcher fires on known positives and not on a nonsense control, unreviewed key candidates abort, CVE ownership, fold exemption, the #88 report, the template wording triggers no classifier keyword, the fetch path against the release digest, a byte-for-byte rebuild of the committed outputs). Two existing files change with it: `ingest_hackingincidents.py` no longer dedupes against this wave's rows (re-running it against the new corpus had turned 19 ledger rows into attachments), and `tests/test_notice_distribution.py` counts fourteen sources.
 
 ### Fixed - false "remote code execution" labels on 1,820 OECD-sourced entries (audit R37, ruling D214)
 

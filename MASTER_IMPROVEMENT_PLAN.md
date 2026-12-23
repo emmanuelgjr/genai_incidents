@@ -27,7 +27,8 @@ Review levels (R0 to R2) are defined in `CLAUDE.md`.
 
 ### U1 · Ship what is finished (R0 and R2, small)
 - Merge PR #161 (MIT harm-severity evaluation). Documents only, CI green.
-- Gate and merge the swarmproof import: branch `ws4/d200-swarmproof-ingest-2026-12-23`, 82 new entries.
+- Gate and merge the swarmproof import: branch `ws4/d200-swarmproof-ingest-2026-12-23`, 77 new entries (82 before its
+  review; 5 were events already held).
 - The two drafted replies on #148 and #88: posted 2026-12-23.
 - **Done when:** both branches are merged and both issues have a reply.
 

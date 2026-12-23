@@ -82,7 +82,7 @@ Auto-generated from the current dataset. SVGs live under [`docs/charts/`](docs/c
 | LLM01 | Prompt Injection | 562 |
 | LLM02 | Sensitive Information Disclosure | 1,087 |
 | LLM03 | Excessive Agency | 794 |
-| LLM04 | Supply Chain | 488 |
+| LLM04 | Supply Chain | 569 |
 | LLM05 | Data and Model Poisoning | 186 |
 | LLM06 | Unbounded Consumption | 43 |
 | LLM07 | Misinformation | 2,579 |
@@ -94,11 +94,11 @@ Auto-generated from the current dataset. SVGs live under [`docs/charts/`](docs/c
 
 | Code | Name | Count |
 |---|---|---:|
-| ASI01 | Agent Goal Hijack | 422 |
-| ASI02 | Tool Misuse & Exploitation | 531 |
-| ASI03 | Identity & Privilege Abuse | 1,507 |
-| ASI04 | Agentic Supply Chain Vulnerabilities | 268 |
-| ASI05 | Unexpected Code Execution (RCE) | 696 |
+| ASI01 | Agent Goal Hijack | 427 |
+| ASI02 | Tool Misuse & Exploitation | 532 |
+| ASI03 | Identity & Privilege Abuse | 1,512 |
+| ASI04 | Agentic Supply Chain Vulnerabilities | 321 |
+| ASI05 | Unexpected Code Execution (RCE) | 700 |
 | ASI06 | Memory & Context Poisoning | 139 |
 | ASI07 | Insecure Inter-Agent Communication | 25 |
 | ASI08 | Cascading Failures | 783 |
@@ -109,16 +109,16 @@ Auto-generated from the current dataset. SVGs live under [`docs/charts/`](docs/c
 
 | Technique | Count |
 |---|---:|
-| `AML.T0049` | 4,429 |
+| `AML.T0049` | 4,420 |
 | `AML.T0050` | 2,880 |
 | `AML.T0048.003` | 2,760 |
 | `AML.T0048` | 1,963 |
-| `AML.T0012` | 1,507 |
-| `AML.T0053` | 1,203 |
+| `AML.T0012` | 1,512 |
+| `AML.T0053` | 1,204 |
 | `AML.T0085.002` | 1,091 |
 | `AML.T0085.003` | 732 |
 | `AML.T0051` | 651 |
-| `AML.T0010` | 540 |
+| `AML.T0010` | 621 |
 | `AML.T0024` | 364 |
 | `AML.T0020` | 190 |
 | `AML.T0066` | 149 |
@@ -1275,7 +1275,7 @@ All **16,110** incidents in a single table, newest-first. Each `INC-*****` link 
 | 1,142 | 2026-08 | [`INC-16309`](docs/incidents/2026.md#inc-16309) | PraisonAI: Webhook SSRF via DNS fail-open in `JobSubmitRequest.validate_webhook_url()` — bypass of CVE-2026-4… | High |  |  | `CVE-2026-55537` |
 | 1,143 | 2026-08 | [`INC-16300`](docs/incidents/2026.md#inc-16300) | praisonaiagents: AgentServer declares auth_token but never enforces it on any route (CWE-862) | High |  | ASI03 | `CVE-2026-55528` |
 | 1,144 | 2026-08 | [`INC-16168`](docs/incidents/2026.md#inc-16168) | Predictable cache directory location allows local ONNX model substitution in Spring AI | High |  |  | `CVE-2026-47852` |
-| 1,145 | 2026-08 | [`INC-15929`](docs/incidents/2026.md#inc-15929) | Prompt injection bypasses shell tool consent gate in Strands Agents Tools | High | LLM01 |  | `CVE-2026-18733` |
+| 1,145 | 2026-08 | [`INC-15929`](docs/incidents/2026.md#inc-15929) | Prompt injection bypasses shell tool consent gate in Strands Agents Tools | High | LLM01 | ASI01 | `CVE-2026-18733` |
 | 1,146 | 2026-08 | [`INC-16027`](docs/incidents/2026.md#inc-16027) | Protection mechanism failure for some Intel Extension for TensorFlow software before version 2.15.0.3 within… | Medium |  |  | `CVE-2026-20728` |
 | 1,147 | 2026-08 | [`INC-16030`](docs/incidents/2026.md#inc-16030) | Protection mechanism failure for some Intel(R) LLM Library for PyTorch within Ring 3: User Applications may a… | Medium |  |  | `CVE-2026-21387` |
 | 1,148 | 2026-08 | [`INC-16057`](docs/incidents/2026.md#inc-16057) | Protection mechanism failure for some Intel(R) oneCCL Bindings for PyTorch before version v2.8.0 within Ring… | Medium |  |  | `CVE-2026-24693` |
@@ -1784,10 +1784,10 @@ All **16,110** incidents in a single table, newest-first. Each `INC-*****` link 
 | 1,651 | 2026-07 | [`INC-15816`](docs/incidents/2026.md#inc-15816) | Langflow is affected by remote code execution, denial of service, path traversal, and exposed credentials due… | High |  | ASI05 | `CVE-2026-13448` |
 | 1,652 | 2026-07 | [`INC-15820`](docs/incidents/2026.md#inc-15820) | Langflow is affected by remote code execution, denial of service, path traversal, and exposed credentials due… | High |  | ASI05 | `CVE-2026-14499` |
 | 1,653 | 2026-07 | [`INC-16274`](docs/incidents/2026.md#inc-16274) | Langroid: handle_message() executes user-supplied tool JSON without sender verification | High |  |  | `CVE-2026-54771` |
-| 1,654 | 2026-07 | [`INC-16324`](docs/incidents/2026.md#inc-16324) | Langroid: Neo4jChatAgent executes LLM-generated Cypher without validation (prompt-to-Cypher injection; config… | Critical | LLM01, LLM10 |  | `CVE-2026-55615` |
+| 1,654 | 2026-07 | [`INC-16324`](docs/incidents/2026.md#inc-16324) | Langroid: Neo4jChatAgent executes LLM-generated Cypher without validation (prompt-to-Cypher injection; config… | Critical | LLM01, LLM10 | ASI01, ASI05 | `CVE-2026-55615` |
 | 1,655 | 2026-07 | [`INC-16193`](docs/incidents/2026.md#inc-16193) | Langroid: Path traversal in the file tools allows read/write outside configured current directory | High |  | ASI03 | `CVE-2026-50181` |
-| 1,656 | 2026-07 | [`INC-16273`](docs/incidents/2026.md#inc-16273) | Langroid: Sandbox Escape to Remote Code Execution via Incomplete `eval()` Mitigation in TableChatAgent | Critical | LLM10 |  | `CVE-2026-54769` |
-| 1,657 | 2026-07 | [`INC-16192`](docs/incidents/2026.md#inc-16192) | Langroid: SQLChatAgent _validate_query blocklist misses pg_read_file family enabling arbitrary file read | High | LLM01 |  | `CVE-2026-50180` |
+| 1,656 | 2026-07 | [`INC-16273`](docs/incidents/2026.md#inc-16273) | Langroid: Sandbox Escape to Remote Code Execution via Incomplete `eval()` Mitigation in TableChatAgent | Critical | LLM10 | ASI05 | `CVE-2026-54769` |
+| 1,657 | 2026-07 | [`INC-16192`](docs/incidents/2026.md#inc-16192) | Langroid: SQLChatAgent _validate_query blocklist misses pg_read_file family enabling arbitrary file read | High | LLM01 | ASI01 | `CVE-2026-50180` |
 | 1,658 | 2026-07 | [`INC-16272`](docs/incidents/2026.md#inc-16272) | Langroid: SQLChatAgent dangerous-function blocklist can be bypassed with quoted or schema-qualified pg_read_f… | Critical |  |  | `CVE-2026-54760` |
 | 1,659 | 2026-07 | [`INC-16486`](docs/incidents/2026.md#inc-16486) | LightRAG: Authentication bypass: hardcoded DEFAULT_TOKEN_SECRET and public /auth-status defeat LIGHTRAG_API_K… | Critical |  |  | `CVE-2026-61740` |
 | 1,660 | 2026-07 | [`INC-16485`](docs/incidents/2026.md#inc-16485) | LightRAG: CORS Wildcard + Credentials Enables Any-Origin Credentialed Requests | Critical |  |  | `CVE-2026-61736` |
@@ -3063,18 +3063,18 @@ All **16,110** incidents in a single table, newest-first. Each `INC-*****` link 
 | 2,930 | 2026-06 | [`INC-16252`](docs/incidents/2026.md#inc-16252) | LobeHub: Unauthenticated SSRF in `/webapi/proxy` | Critical |  |  | `CVE-2026-54157` |
 | 2,931 | 2026-06 | [`INC-13771`](docs/incidents/2026.md#inc-13771) | Mailpit: Incomplete SSRF protection in Link Check API via IPv6 transition mechanisms | Medium |  |  | `CVE-2026-55187` |
 | 2,932 | 2026-06 | [`INC-08253`](docs/incidents/2026.md#inc-08253) | malla: Stored XSS via Meshtastic node names in multiple frontend pages | Medium |  |  | `CVE-2026-43980` |
-| 2,933 | 2026-06 | [`INC-13978`](docs/incidents/2026.md#inc-13978) | Malware in @mastra/mcp | Critical |  | ASI03 |  |
-| 2,934 | 2026-06 | [`INC-13977`](docs/incidents/2026.md#inc-13977) | Malware in @mastra/mcp-docs-server | Critical |  | ASI03 |  |
-| 2,935 | 2026-06 | [`INC-13975`](docs/incidents/2026.md#inc-13975) | Malware in @mastra/mcp-registry-registry | Critical |  | ASI03 |  |
-| 2,936 | 2026-06 | [`INC-13976`](docs/incidents/2026.md#inc-13976) | Malware in @mastra/qdrant | Critical |  |  |  |
-| 2,937 | 2026-06 | [`INC-13973`](docs/incidents/2026.md#inc-13973) | Malware in @mastra/voice-openai | Critical |  |  |  |
-| 2,938 | 2026-06 | [`INC-13974`](docs/incidents/2026.md#inc-13974) | Malware in @mastra/voice-openai-realtime | Critical |  |  |  |
-| 2,939 | 2026-06 | [`INC-09716`](docs/incidents/2026.md#inc-09716) | Malware in @redhat-cloud-services/hcc-feo-mcp | Critical |  | ASI03 |  |
-| 2,940 | 2026-06 | [`INC-13971`](docs/incidents/2026.md#inc-13971) | Malware in ai-sdk-ollama | Critical |  |  |  |
-| 2,941 | 2026-06 | [`INC-13970`](docs/incidents/2026.md#inc-13970) | Malware in autotel-mcp | Critical |  | ASI03 |  |
-| 2,942 | 2026-06 | [`INC-13969`](docs/incidents/2026.md#inc-13969) | Malware in autotel-mcp-instrumentation | Critical |  | ASI03 |  |
-| 2,943 | 2026-06 | [`INC-13972`](docs/incidents/2026.md#inc-13972) | Malware in free-anthropic-claude | Critical |  |  |  |
-| 2,944 | 2026-06 | [`INC-13979`](docs/incidents/2026.md#inc-13979) | Malware in sp-api-dev-assistant-mcp-server | Critical |  | ASI03 |  |
+| 2,933 | 2026-06 | [`INC-13978`](docs/incidents/2026.md#inc-13978) | Malware in @mastra/mcp | Critical | LLM04 | ASI03, ASI04 |  |
+| 2,934 | 2026-06 | [`INC-13977`](docs/incidents/2026.md#inc-13977) | Malware in @mastra/mcp-docs-server | Critical | LLM04 | ASI03, ASI04 |  |
+| 2,935 | 2026-06 | [`INC-13975`](docs/incidents/2026.md#inc-13975) | Malware in @mastra/mcp-registry-registry | Critical | LLM04 | ASI03, ASI04 |  |
+| 2,936 | 2026-06 | [`INC-13976`](docs/incidents/2026.md#inc-13976) | Malware in @mastra/qdrant | Critical | LLM04 |  |  |
+| 2,937 | 2026-06 | [`INC-13973`](docs/incidents/2026.md#inc-13973) | Malware in @mastra/voice-openai | Critical | LLM04 |  |  |
+| 2,938 | 2026-06 | [`INC-13974`](docs/incidents/2026.md#inc-13974) | Malware in @mastra/voice-openai-realtime | Critical | LLM04 |  |  |
+| 2,939 | 2026-06 | [`INC-09716`](docs/incidents/2026.md#inc-09716) | Malware in @redhat-cloud-services/hcc-feo-mcp | Critical | LLM04 | ASI03, ASI04 |  |
+| 2,940 | 2026-06 | [`INC-13971`](docs/incidents/2026.md#inc-13971) | Malware in ai-sdk-ollama | Critical | LLM04 |  |  |
+| 2,941 | 2026-06 | [`INC-13970`](docs/incidents/2026.md#inc-13970) | Malware in autotel-mcp | Critical | LLM04 | ASI03, ASI04 |  |
+| 2,942 | 2026-06 | [`INC-13969`](docs/incidents/2026.md#inc-13969) | Malware in autotel-mcp-instrumentation | Critical | LLM04 | ASI03, ASI04 |  |
+| 2,943 | 2026-06 | [`INC-13972`](docs/incidents/2026.md#inc-13972) | Malware in free-anthropic-claude | Critical | LLM04 |  |  |
+| 2,944 | 2026-06 | [`INC-13979`](docs/incidents/2026.md#inc-13979) | Malware in sp-api-dev-assistant-mcp-server | Critical | LLM04 | ASI03, ASI04 |  |
 | 2,945 | 2026-06 | [`INC-02864`](docs/incidents/2026.md#inc-02864) | Mattermost versions 10.11.x <= 10.11.18, 11.6.x <= 11.6.3, 11.5.x <= 11.5.6 fail to validate attachment URLs… | High | LLM01 |  | `CVE-2016-11077` (+25) |
 | 2,946 | 2026-06 | [`INC-16361`](docs/incidents/2026.md#inc-16361) | MaxKB < 2.10.0 - Server-Side Request Forgery via downloadCallbackUrl and download_url Parameters | Medium |  |  | `CVE-2026-56779` |
 | 2,947 | 2026-06 | [`INC-08237`](docs/incidents/2026.md#inc-08237) | MCP-for-Stata: Command injection via log_file_name parameter in Stata command wrapper | Critical |  | ASI05 | `CVE-2026-47708` |
@@ -3389,7 +3389,7 @@ All **16,110** incidents in a single table, newest-first. Each `INC-*****` link 
 | 3,256 | 2026-06 | [`INC-13747`](docs/incidents/2026.md#inc-13747) | scimPatch vulnerable to prototype pollution via unfiltered keys in patch | Critical |  |  | `CVE-2026-48170` |
 | 3,257 | 2026-06 | [`INC-13763`](docs/incidents/2026.md#inc-13763) | SearXNG MCP Server: DNS-resolved Private Hostname SSRF in `web_url_read` | High | LLM01 | ASI01 |  |
 | 3,258 | 2026-06 | [`INC-13764`](docs/incidents/2026.md#inc-13764) | SearXNG MCP Server: Unbounded Response Body Read Bypasses URL Size Limit in `web_url_read` | High | LLM01 | ASI01 |  |
-| 3,259 | 2026-06 | [`INC-13707`](docs/incidents/2026.md#inc-13707) | semantic-router exposed to compromised litellm wheel (CVE-2026-42208) via unbounded transitive pin | Critical |  |  |  |
+| 3,259 | 2026-06 | [`INC-13707`](docs/incidents/2026.md#inc-13707) | semantic-router exposed to compromised litellm wheel (CVE-2026-42208) via unbounded transitive pin | Critical | LLM04 |  |  |
 | 3,260 | 2026-06 | [`INC-08227`](docs/incidents/2026.md#inc-08227) | Shopper: Multiple data integrity and disclosure issues in admin Livewire components | High |  |  | `CVE-2026-47743` |
 | 3,261 | 2026-06 | [`INC-08238`](docs/incidents/2026.md#inc-08238) | Shopware: Admin API ACL Bypass in Order State Transition Endpoints | Medium |  |  | `CVE-2026-48012`, `CVE-2026-48014` |
 | 3,262 | 2026-06 | [`INC-08228`](docs/incidents/2026.md#inc-08228) | skillctl: argument injection, path traversal in --dest, FIFO/device DoS, hardlink exfiltration, and commit-tr… | High |  | ASI05 |  |
@@ -4399,21 +4399,21 @@ All **16,110** incidents in a single table, newest-first. Each `INC-*****` link 
 | 4,266 | 2026-05 | [`INC-08465`](docs/incidents/2026.md#inc-08465) | Mailpit: Path traversal & arbitrary file write in mailpit dump --http via attacker-controlled message IDs | Medium | LLM04 |  | `CVE-2026-45711` |
 | 4,267 | 2026-05 | [`INC-08450`](docs/incidents/2026.md#inc-08450) | Malicious code in @beproduct/nestjs-auth (0.1.2 through 0.1.19) — Mini Shai-Hulud worm | Critical | LLM04 |  | `CVE-2026-46412` |
 | 4,268 | 2026-05 | [`INC-04143`](docs/incidents/2026.md#inc-04143) | Malicious code in guardrails-ai 0.10.1 (supply chain compromise) | Critical | LLM04 |  | `CVE-2024-45858` (+3) |
-| 4,269 | 2026-05 | [`INC-09764`](docs/incidents/2026.md#inc-09764) | Malware in @antv/mcp-server-chart | Critical |  | ASI03 |  |
-| 4,270 | 2026-05 | [`INC-09778`](docs/incidents/2026.md#inc-09778) | Malware in @mistralai/mistralai | Critical |  |  |  |
-| 4,271 | 2026-05 | [`INC-09776`](docs/incidents/2026.md#inc-09776) | Malware in @mistralai/mistralai-azure | Critical |  |  |  |
-| 4,272 | 2026-05 | [`INC-09775`](docs/incidents/2026.md#inc-09775) | Malware in @mistralai/mistralai-gcp | Critical |  |  |  |
-| 4,273 | 2026-05 | [`INC-14047`](docs/incidents/2026.md#inc-14047) | Malware in @openclaw-cn/cli | Critical |  | ASI03 |  |
-| 4,274 | 2026-05 | [`INC-14048`](docs/incidents/2026.md#inc-14048) | Malware in @openclaw-cn/feishu | Critical |  | ASI03 |  |
-| 4,275 | 2026-05 | [`INC-14045`](docs/incidents/2026.md#inc-14045) | Malware in @openclaw-cn/libsignal | Critical |  | ASI03 |  |
-| 4,276 | 2026-05 | [`INC-14046`](docs/incidents/2026.md#inc-14046) | Malware in @openclaw-cn/toutiao-ops | Critical |  | ASI03 |  |
-| 4,277 | 2026-05 | [`INC-09777`](docs/incidents/2026.md#inc-09777) | Malware in @squawk/mcp | Critical |  | ASI03 |  |
-| 4,278 | 2026-05 | [`INC-09769`](docs/incidents/2026.md#inc-09769) | Malware in cmux-agent-mcp | Critical |  | ASI03 |  |
-| 4,279 | 2026-05 | [`INC-09749`](docs/incidents/2026.md#inc-09749) | Malware in explorhub-mcp-server | Critical |  | ASI03 |  |
-| 4,280 | 2026-05 | [`INC-09752`](docs/incidents/2026.md#inc-09752) | Malware in mcp-dashboards-shared | Critical |  | ASI03 |  |
-| 4,281 | 2026-05 | [`INC-09768`](docs/incidents/2026.md#inc-09768) | Malware in nextmove-mcp | Critical |  | ASI03 |  |
-| 4,282 | 2026-05 | [`INC-14049`](docs/incidents/2026.md#inc-14049) | Malware in openclaw-cn | Critical |  | ASI03 |  |
-| 4,283 | 2026-05 | [`INC-09779`](docs/incidents/2026.md#inc-09779) | Malware in pi-exa-mcp | Critical |  | ASI03 |  |
+| 4,269 | 2026-05 | [`INC-09764`](docs/incidents/2026.md#inc-09764) | Malware in @antv/mcp-server-chart | Critical | LLM04 | ASI03, ASI04 |  |
+| 4,270 | 2026-05 | [`INC-09778`](docs/incidents/2026.md#inc-09778) | Malware in @mistralai/mistralai | Critical | LLM04 |  |  |
+| 4,271 | 2026-05 | [`INC-09776`](docs/incidents/2026.md#inc-09776) | Malware in @mistralai/mistralai-azure | Critical | LLM04 |  |  |
+| 4,272 | 2026-05 | [`INC-09775`](docs/incidents/2026.md#inc-09775) | Malware in @mistralai/mistralai-gcp | Critical | LLM04 |  |  |
+| 4,273 | 2026-05 | [`INC-14047`](docs/incidents/2026.md#inc-14047) | Malware in @openclaw-cn/cli | Critical | LLM04 | ASI03, ASI04 |  |
+| 4,274 | 2026-05 | [`INC-14048`](docs/incidents/2026.md#inc-14048) | Malware in @openclaw-cn/feishu | Critical | LLM04 | ASI03, ASI04 |  |
+| 4,275 | 2026-05 | [`INC-14045`](docs/incidents/2026.md#inc-14045) | Malware in @openclaw-cn/libsignal | Critical | LLM04 | ASI03, ASI04 |  |
+| 4,276 | 2026-05 | [`INC-14046`](docs/incidents/2026.md#inc-14046) | Malware in @openclaw-cn/toutiao-ops | Critical | LLM04 | ASI03, ASI04 |  |
+| 4,277 | 2026-05 | [`INC-09777`](docs/incidents/2026.md#inc-09777) | Malware in @squawk/mcp | Critical | LLM04 | ASI03, ASI04 |  |
+| 4,278 | 2026-05 | [`INC-09769`](docs/incidents/2026.md#inc-09769) | Malware in cmux-agent-mcp | Critical | LLM04 | ASI03, ASI04 |  |
+| 4,279 | 2026-05 | [`INC-09749`](docs/incidents/2026.md#inc-09749) | Malware in explorhub-mcp-server | Critical | LLM04 | ASI03, ASI04 |  |
+| 4,280 | 2026-05 | [`INC-09752`](docs/incidents/2026.md#inc-09752) | Malware in mcp-dashboards-shared | Critical | LLM04 | ASI03, ASI04 |  |
+| 4,281 | 2026-05 | [`INC-09768`](docs/incidents/2026.md#inc-09768) | Malware in nextmove-mcp | Critical | LLM04 | ASI03, ASI04 |  |
+| 4,282 | 2026-05 | [`INC-14049`](docs/incidents/2026.md#inc-14049) | Malware in openclaw-cn | Critical | LLM04 | ASI03, ASI04 |  |
+| 4,283 | 2026-05 | [`INC-09779`](docs/incidents/2026.md#inc-09779) | Malware in pi-exa-mcp | Critical | LLM04 | ASI03, ASI04 |  |
 | 4,284 | 2026-05 | [`INC-16112`](docs/incidents/2026.md#inc-16112) | MaxKB: Broken Access Control in MaxKB OSS URL Fetch API | Medium |  |  | `CVE-2026-42337` |
 | 4,285 | 2026-05 | [`INC-16110`](docs/incidents/2026.md#inc-16110) | MaxKB: SSRF Bypass in MaxKB OSS URL Fetch due to URL Parsing Discrepancy | Medium |  |  | `CVE-2026-42335` |
 | 4,286 | 2026-05 | [`INC-16111`](docs/incidents/2026.md#inc-16111) | MaxKB: SSRF Bypass via DNS Rebinding in MaxKB OSS URL Fetch | Medium |  |  | `CVE-2026-42336` |
@@ -5436,7 +5436,7 @@ All **16,110** incidents in a single table, newest-first. Each `INC-*****` link 
 | 5,303 | 2026-04 | [`INC-08795`](docs/incidents/2026.md#inc-08795) | Glances: Cross-Origin Information Disclosure via Unauthenticated REST API (/api/4) due to Permissive CORS | High | LLM02 |  | `CVE-2026-34839` |
 | 5,304 | 2026-04 | [`INC-08732`](docs/incidents/2026.md#inc-08732) | GoBGP has Remote Denial of Service (Panic) in UpdatePathAttrs4ByteAs via Malformed BGP UPDATE | High |  |  | `CVE-2026-41643` |
 | 5,305 | 2026-04 | [`INC-08822`](docs/incidents/2026.md#inc-08822) | goldmark vulnerable to Cross-site Scripting (XSS) | Medium |  |  | `CVE-2026-5160` |
-| 5,306 | 2026-04 | [`INC-08887`](docs/incidents/2026.md#inc-08887) | Google Agent Development Kit (ADK) has a Code Injection and Missing Authentication vulnerability | Critical |  |  | `CVE-2026-4810` |
+| 5,306 | 2026-04 | [`INC-08887`](docs/incidents/2026.md#inc-08887) | Google Agent Development Kit (ADK) has a Code Injection and Missing Authentication vulnerability | Critical |  | ASI03 | `CVE-2026-4810` |
 | 5,307 | 2026-04 | [`INC-08873`](docs/incidents/2026.md#inc-08873) | goshs has an empty-username SFTP password authentication bypass | Critical |  |  | `CVE-2026-40884` |
 | 5,308 | 2026-04 | [`INC-08872`](docs/incidents/2026.md#inc-08872) | goshs has CSRF in state-changing GET routes enables authenticated file deletion and directory creation | Medium |  |  | `CVE-2026-40883` |
 | 5,309 | 2026-04 | [`INC-08727`](docs/incidents/2026.md#inc-08727) | Gotenberg has ExifTool stdin argument injection via metadata value newlines (bypass of key sanitization fix) | Critical |  |  | `CVE-2026-27018` (+2) |
@@ -5517,8 +5517,8 @@ All **16,110** incidents in a single table, newest-first. Each `INC-*****` link 
 | 5,384 | 2026-04 | [`INC-08903`](docs/incidents/2026.md#inc-08903) | LXD: Importing a crafted backup leads to project restriction bypass | Critical |  |  | `CVE-2026-34178` |
 | 5,385 | 2026-04 | [`INC-08902`](docs/incidents/2026.md#inc-08902) | LXD: VM lowlevel restriction bypass via raw.apparmor and raw.qemu.conf | Critical |  |  | `CVE-2026-34177` |
 | 5,386 | 2026-04 | [`INC-08790`](docs/incidents/2026.md#inc-08790) | lxml: Default configuration of iterparse() and ETCompatXMLParser() allows XXE to local files | High |  |  | `CVE-2026-41066` |
-| 5,387 | 2026-04 | [`INC-09801`](docs/incidents/2026.md#inc-09801) | Malware in claudcode-mcp | Critical |  | ASI03 |  |
-| 5,388 | 2026-04 | [`INC-09806`](docs/incidents/2026.md#inc-09806) | Malware in mcp-server-todo | Critical |  | ASI03 |  |
+| 5,387 | 2026-04 | [`INC-09801`](docs/incidents/2026.md#inc-09801) | Malware in claudcode-mcp | Critical | LLM04 | ASI03, ASI04 |  |
+| 5,388 | 2026-04 | [`INC-09806`](docs/incidents/2026.md#inc-09806) | Malware in mcp-server-todo | Critical | LLM04 | ASI03, ASI04 |  |
 | 5,389 | 2026-04 | [`INC-01370`](docs/incidents/2026.md#inc-01370) | Marimo Pre-Auth RCE (CVE-2026-39987) | Critical | LLM10 | ASI03, ASI05 | `CVE-2026-39987` |
 | 5,390 | 2026-04 | [`INC-08781`](docs/incidents/2026.md#inc-08781) | Marko: XSS via case-insensitive script/style closing tag bypass in runtime HTML escaping | Medium |  |  | `CVE-2026-41591` |
 | 5,391 | 2026-04 | [`INC-16098`](docs/incidents/2026.md#inc-16098) | MaxKB has CSV Injection in its Application Chat Export Functionality | Medium | LLM05 |  | `CVE-2026-39424` |
@@ -5669,12 +5669,12 @@ All **16,110** incidents in a single table, newest-first. Each `INC-*****` link 
 | 5,536 | 2026-04 | [`INC-08827`](docs/incidents/2026.md#inc-08827) | Paperclip: Approval decision attribution spoofing via client-controlled `decidedByUserId` in paperclip server | Medium |  |  |  |
 | 5,537 | 2026-04 | [`INC-08833`](docs/incidents/2026.md#inc-08833) | Paperclip: Arbitrary File Read via Agent-Controlled adapterConfig.instructionsFilePath | Medium |  | ASI03 |  |
 | 5,538 | 2026-04 | [`INC-08830`](docs/incidents/2026.md#inc-08830) | Paperclip: codex_local inherited ChatGPT/OpenAI-connected Gmail and was able to send real email | High |  | ASI05 |  |
-| 5,539 | 2026-04 | [`INC-08825`](docs/incidents/2026.md#inc-08825) | Paperclip: Cross-tenant agent API key IDOR in `/agents/:id/keys` routes allows full victim-company compromise | Critical |  |  |  |
-| 5,540 | 2026-04 | [`INC-08828`](docs/incidents/2026.md#inc-08828) | Paperclip: Cross-tenant agent API token minting via missing assertCompanyAccess on /api/agents/:id/keys | Critical |  |  |  |
-| 5,541 | 2026-04 | [`INC-08832`](docs/incidents/2026.md#inc-08832) | Paperclip: Malicious skills able to exfiltrate and destroy all user data | High |  |  |  |
+| 5,539 | 2026-04 | [`INC-08825`](docs/incidents/2026.md#inc-08825) | Paperclip: Cross-tenant agent API key IDOR in `/agents/:id/keys` routes allows full victim-company compromise | Critical |  | ASI03 |  |
+| 5,540 | 2026-04 | [`INC-08828`](docs/incidents/2026.md#inc-08828) | Paperclip: Cross-tenant agent API token minting via missing assertCompanyAccess on /api/agents/:id/keys | Critical |  | ASI03 |  |
+| 5,541 | 2026-04 | [`INC-08832`](docs/incidents/2026.md#inc-08832) | Paperclip: Malicious skills able to exfiltrate and destroy all user data | High |  | ASI03, ASI05 |  |
 | 5,542 | 2026-04 | [`INC-08829`](docs/incidents/2026.md#inc-08829) | Paperclip: OS Command Injection via Execution Workspace cleanupCommand | Critical |  |  |  |
 | 5,543 | 2026-04 | [`INC-08826`](docs/incidents/2026.md#inc-08826) | Paperclip: Stored XSS via javascript: URLs in MarkdownBody — urlTransform override disables react-markdown sa… | Medium |  |  |  |
-| 5,544 | 2026-04 | [`INC-08831`](docs/incidents/2026.md#inc-08831) | Paperclip: Unauthenticated Access to Multiple API Endpoints in Authenticated Mode | High |  |  |  |
+| 5,544 | 2026-04 | [`INC-08831`](docs/incidents/2026.md#inc-08831) | Paperclip: Unauthenticated Access to Multiple API Endpoints in Authenticated Mode | High |  | ASI03 |  |
 | 5,545 | 2026-04 | [`INC-08931`](docs/incidents/2026.md#inc-08931) | parisneo/lollms has an insufficient session expiration vulnerability | Medium |  |  | `CVE-2026-1163` |
 | 5,546 | 2026-04 | [`INC-08908`](docs/incidents/2026.md#inc-08908) | parisneo/lollms vulnerable to stored XSS in the social feature | Critical |  |  | `CVE-2026-1115` |
 | 5,547 | 2026-04 | [`INC-16340`](docs/incidents/2026.md#inc-16340) | Path Traversal in mintplex-labs/anything-llm | Critical |  |  | `CVE-2026-5627` |
@@ -5712,7 +5712,7 @@ All **16,110** incidents in a single table, newest-first. Each `INC-*****` link 
 | 5,579 | 2026-04 | [`INC-01676`](docs/incidents/2026.md#inc-01676) | PraisonAIAgents — Prompt Injection (CVE-2026-40150) | High | LLM01 | ASI01 | `CVE-2026-40150` |
 | 5,580 | 2026-04 | [`INC-01677`](docs/incidents/2026.md#inc-01677) | PraisonAIAgents — Vulnerability (CVE-2026-40160) | Medium |  |  | `CVE-2026-40160` |
 | 5,581 | 2026-04 | [`INC-08899`](docs/incidents/2026.md#inc-08899) | PraisonAIAgents: Environment Variable Secret Exfiltration via os.path.expandvars() Bypassing shell=False in S… | High | LLM01 | ASI01, ASI03 | `CVE-2026-40153` |
-| 5,582 | 2026-04 | [`INC-08898`](docs/incidents/2026.md#inc-08898) | PraisonAIAgents: Path Traversal via Unvalidated Glob Pattern in list_files Bypasses Workspace Boundary | Medium | LLM01 |  | `CVE-2026-40152` |
+| 5,582 | 2026-04 | [`INC-08898`](docs/incidents/2026.md#inc-08898) | PraisonAIAgents: Path Traversal via Unvalidated Glob Pattern in list_files Bypasses Workspace Boundary | Medium | LLM01 | ASI01 | `CVE-2026-40152` |
 | 5,583 | 2026-04 | [`INC-08807`](docs/incidents/2026.md#inc-08807) | pretalx mail templates vulnerable to email injection via unescaped user-controlled placeholders | Medium |  |  | `CVE-2026-41426` |
 | 5,584 | 2026-04 | [`INC-08806`](docs/incidents/2026.md#inc-08806) | pretalx vulnerable to stored cross-site scripting in organizer search typeahead | High |  |  | `CVE-2026-41241` |
 | 5,585 | 2026-04 | [`INC-17523`](docs/incidents/2026.md#inc-17523) | prt-scan: AI-powered GitHub Actions supply-chain attack | Medium | LLM04 |  |  |
@@ -6414,7 +6414,7 @@ All **16,110** incidents in a single table, newest-first. Each `INC-*****` link 
 | 6,281 | 2026-03 | [`INC-09102`](docs/incidents/2026.md#inc-09102) | @grackle-ai/powerline Runs Without Authentication by Default | Medium |  |  |  |
 | 6,282 | 2026-03 | [`INC-09104`](docs/incidents/2026.md#inc-09104) | @grackle-ai/server: Unescaped Error String in renderPairingPage() HTML Template | Low |  |  |  |
 | 6,283 | 2026-03 | [`INC-09045`](docs/incidents/2026.md#inc-09045) | @tinacms/graphql has Path Traversal that leads to overwrite of arbitrary files | High |  |  | `CVE-2026-33949` |
-| 6,284 | 2026-03 | [`INC-00007`](docs/incidents/2026.md#inc-00007) | A command injection vulnerability in ModelScope's ms-agent versions v1.6.0rc1 and earlier exists, allowing an… | Medium |  |  | `CVE-2026-2256` |
+| 6,284 | 2026-03 | [`INC-00007`](docs/incidents/2026.md#inc-00007) | A command injection vulnerability in ModelScope's ms-agent versions v1.6.0rc1 and earlier exists, allowing an… | Medium |  | ASI05 | `CVE-2026-2256` |
 | 6,285 | 2026-03 | [`INC-15561`](docs/incidents/2026.md#inc-15561) | A command injection vulnerability in the minimal_wrapper.py component of kubectl-mcp-server v1.2.0 allows att… | Critical |  | ASI05 | `CVE-2025-69902` |
 | 6,286 | 2026-03 | [`INC-00008`](docs/incidents/2026.md#inc-00008) | A cross-session information disclosure vulnerability exists in the awesome-llm-apps project in commit e46690f… | High | LLM02 | ASI02, ASI03 | `CVE-2026-29872` |
 | 6,287 | 2026-03 | [`INC-00009`](docs/incidents/2026.md#inc-00009) | A directory traversal vulnerability in the agentic-context-engine project versions up to 0.7.1 allows arbitra… | High |  |  | `CVE-2026-29870` |
@@ -6656,9 +6656,9 @@ All **16,110** incidents in a single table, newest-first. Each `INC-*****` link 
 | 6,523 | 2026-03 | [`INC-09073`](docs/incidents/2026.md#inc-09073) | Loofah has improper detection of disallowed URIs via `allowed_uri?` | Low |  |  |  |
 | 6,524 | 2026-03 | [`INC-09334`](docs/incidents/2026.md#inc-09334) | lxml-html-clean has <base> tag injection through default Cleaner configuration | Medium |  |  | `CVE-2026-28350` |
 | 6,525 | 2026-03 | [`INC-09335`](docs/incidents/2026.md#inc-09335) | lxml-html-clean has CSS @import Filter Bypass via Unicode Escapes | Medium |  |  | `CVE-2026-28348` |
-| 6,526 | 2026-03 | [`INC-09825`](docs/incidents/2026.md#inc-09825) | Malware in @iflow-mcp/watercrawl-watercrawl-mcp | Critical |  | ASI03 |  |
-| 6,527 | 2026-03 | [`INC-13427`](docs/incidents/2026.md#inc-13427) | Malware in @openclaw-ai/openclawai | Critical |  | ASI03 |  |
-| 6,528 | 2026-03 | [`INC-14202`](docs/incidents/2026.md#inc-14202) | Malware in openclaw-droid | Critical |  | ASI03 |  |
+| 6,526 | 2026-03 | [`INC-09825`](docs/incidents/2026.md#inc-09825) | Malware in @iflow-mcp/watercrawl-watercrawl-mcp | Critical | LLM04 | ASI03, ASI04 |  |
+| 6,527 | 2026-03 | [`INC-13427`](docs/incidents/2026.md#inc-13427) | Malware in @openclaw-ai/openclawai | Critical | LLM04 | ASI03, ASI04 |  |
+| 6,528 | 2026-03 | [`INC-14202`](docs/incidents/2026.md#inc-14202) | Malware in openclaw-droid | Critical | LLM04 | ASI03, ASI04 |  |
 | 6,529 | 2026-03 | [`INC-01376`](docs/incidents/2026.md#inc-01376) | MCP Atlassian — Rce (CVE-2026-27825) | Critical |  | ASI05 | `CVE-2026-27825` |
 | 6,530 | 2026-03 | [`INC-01377`](docs/incidents/2026.md#inc-01377) | MCP Atlassian — Vulnerability (CVE-2026-27826) | High |  | ASI03 | `CVE-2026-27826` |
 | 6,531 | 2026-03 | [`INC-09149`](docs/incidents/2026.md#inc-09149) | MCP Connect has unauthenticated remote OS command execution via /bridge endpoint | Critical |  | ASI03, ASI05 |  |
@@ -6956,7 +6956,7 @@ All **16,110** incidents in a single table, newest-first. Each `INC-*****` link 
 | 6,823 | 2026-03 | [`INC-09211`](docs/incidents/2026.md#inc-09211) | TinaCMS CLI Dev Server Vulnerable to Cross-Origin File Exfiltration via CORS Misconfiguration + Path Traversa… | Critical |  |  | `CVE-2026-28792` |
 | 6,824 | 2026-03 | [`INC-09057`](docs/incidents/2026.md#inc-09057) | Traefik Vulnerable to BasicAuth/DigestAuth Identity Spoofing via Non-Canonical headerField | High |  |  | `CVE-2026-32305`, `CVE-2026-33433` |
 | 6,825 | 2026-03 | [`INC-15169`](docs/incidents/2026.md#inc-15169) | Trivy ecosystem supply chain briefly compromised (CVE-2026-33634) | Critical | LLM04 |  | `CVE-2026-33634` |
-| 6,826 | 2026-03 | [`INC-01912`](docs/incidents/2026.md#inc-01912) | Trivy Vulnerability Scanner — Info Disclosure (CVE-2026-28353) | Medium | LLM02 | ASI02, ASI03 | `CVE-2026-28353` |
+| 6,826 | 2026-03 | [`INC-01912`](docs/incidents/2026.md#inc-01912) | Trivy Vulnerability Scanner — Info Disclosure (CVE-2026-28353) | Medium | LLM02, LLM04 | ASI02, ASI03, ASI04 | `CVE-2026-28353` |
 | 6,827 | 2026-03 | [`INC-09213`](docs/incidents/2026.md#inc-09213) | Trix has a Stored XSS vulnerability through serialized attributes | Medium |  |  |  |
 | 6,828 | 2026-03 | [`INC-09053`](docs/incidents/2026.md#inc-09053) | Trix is vulnerable to XSS through JSON deserialization bypass in drag-and-drop (Level0InputController) | Low |  |  |  |
 | 6,829 | 2026-03 | [`INC-09224`](docs/incidents/2026.md#inc-09224) | Umbraco Affected by Vertical Privilege Escalation via Missing Authorization Checks | High |  |  | `CVE-2026-31834` |
@@ -7391,7 +7391,7 @@ All **16,110** incidents in a single table, newest-first. Each `INC-*****` link 
 | 7,258 | 2026-02 | [`INC-01292`](docs/incidents/2026.md#inc-01292) | LangChain — Ssrf (CVE-2026-26013) | Low |  |  | `CVE-2026-26013` |
 | 7,259 | 2026-02 | [`INC-01297`](docs/incidents/2026.md#inc-01297) | Langflow CSV Agent RCE via Prompt Injection (CVE-2026-27966) | Critical | LLM01, LLM10 | ASI01, ASI02, ASI05 | `CVE-2026-27966` |
 | 7,260 | 2026-02 | [`INC-09359`](docs/incidents/2026.md#inc-09359) | LangGraph Checkpoint defines the base interface for LangGraph checkpointers. | Medium |  | ASI05 | `CVE-2026-27794` |
-| 7,261 | 2026-02 | [`INC-02815`](docs/incidents/2026.md#inc-02815) | Langroid has WAF Bypass Leading to RCE in TableChatAgent | Critical | LLM01, LLM10 | ASI05 | `CVE-2025-46724` (+3) |
+| 7,261 | 2026-02 | [`INC-02815`](docs/incidents/2026.md#inc-02815) | Langroid has WAF Bypass Leading to RCE in TableChatAgent | Critical | LLM01, LLM10 | ASI01, ASI05 | `CVE-2025-46724` (+3) |
 | 7,262 | 2026-02 | [`INC-09392`](docs/incidents/2026.md#inc-09392) | Leaf-kit html escaping does not work on characters that are part of extended grapheme cluster | Medium |  |  | `CVE-2026-27120` |
 | 7,263 | 2026-02 | [`INC-09426`](docs/incidents/2026.md#inc-09426) | Leaky JWTs in OpenMetadata exposing highly-privileged bot users | High | LLM02 |  | `CVE-2026-26010` |
 | 7,264 | 2026-02 | [`INC-01328`](docs/incidents/2026.md#inc-01328) | LibreChat MCP credential placeholder substitution -> OAuth token exfiltration | High | LLM02, LLM03 | ASI03, ASI04, ASI07, ASI09 | `CVE-2026-31951` |
@@ -7759,13 +7759,13 @@ All **16,110** incidents in a single table, newest-first. Each `INC-*****` link 
 | 7,626 | 2026-01 | [`INC-09531`](docs/incidents/2026.md#inc-09531) | Lobe Chat has IDOR in Knowledge Base File Removal that Allows Cross User File Deletion | Low |  |  | `CVE-2026-23522` |
 | 7,627 | 2026-01 | [`INC-09522`](docs/incidents/2026.md#inc-09522) | Mailpit has a Server-Side Request Forgery (SSRF) via HTML Check API | Medium |  |  | `CVE-2026-23829`, `CVE-2026-23845` |
 | 7,628 | 2026-01 | [`INC-09877`](docs/incidents/2026.md#inc-09877) | Mailpit is vulnerable to Cross-Site WebSocket Hijacking (CSWSH) allowing unauthenticated access to emails | Medium | LLM02 |  | `CVE-2026-22689` |
-| 7,629 | 2026-01 | [`INC-09927`](docs/incidents/2026.md#inc-09927) | Malware in anthropic-sdk | Critical |  |  |  |
-| 7,630 | 2026-01 | [`INC-09942`](docs/incidents/2026.md#inc-09942) | Malware in huggingface-js | Critical |  |  |  |
-| 7,631 | 2026-01 | [`INC-09939`](docs/incidents/2026.md#inc-09939) | Malware in llamaindex-js | Critical |  |  |  |
-| 7,632 | 2026-01 | [`INC-09940`](docs/incidents/2026.md#inc-09940) | Malware in milvus-js | Critical |  |  |  |
-| 7,633 | 2026-01 | [`INC-09908`](docs/incidents/2026.md#inc-09908) | Malware in n8n-nodes-comfyui-illu | Critical |  |  |  |
-| 7,634 | 2026-01 | [`INC-09926`](docs/incidents/2026.md#inc-09926) | Malware in qdrant-js | Critical |  |  |  |
-| 7,635 | 2026-01 | [`INC-09925`](docs/incidents/2026.md#inc-09925) | Malware in weaviate-js | Critical |  |  |  |
+| 7,629 | 2026-01 | [`INC-09927`](docs/incidents/2026.md#inc-09927) | Malware in anthropic-sdk | Critical | LLM04 |  |  |
+| 7,630 | 2026-01 | [`INC-09942`](docs/incidents/2026.md#inc-09942) | Malware in huggingface-js | Critical | LLM04 |  |  |
+| 7,631 | 2026-01 | [`INC-09939`](docs/incidents/2026.md#inc-09939) | Malware in llamaindex-js | Critical | LLM04 |  |  |
+| 7,632 | 2026-01 | [`INC-09940`](docs/incidents/2026.md#inc-09940) | Malware in milvus-js | Critical | LLM04 |  |  |
+| 7,633 | 2026-01 | [`INC-09908`](docs/incidents/2026.md#inc-09908) | Malware in n8n-nodes-comfyui-illu | Critical | LLM04 |  |  |
+| 7,634 | 2026-01 | [`INC-09926`](docs/incidents/2026.md#inc-09926) | Malware in qdrant-js | Critical | LLM04 |  |  |
+| 7,635 | 2026-01 | [`INC-09925`](docs/incidents/2026.md#inc-09925) | Malware in weaviate-js | Critical | LLM04 |  |  |
 | 7,636 | 2026-01 | [`INC-01378`](docs/incidents/2026.md#inc-01378) | MCP fURI -- Microsoft MarkItDown MCP SSRF | Medium |  | ASI02, ASI03 |  |
 | 7,637 | 2026-01 | [`INC-01381`](docs/incidents/2026.md#inc-01381) | MCP Manager for Claude Desktop execute-command Command Injection Sandbox Escape Vulnerability. | High |  | ASI05 | `CVE-2026-0757` |
 | 7,638 | 2026-01 | [`INC-15599`](docs/incidents/2026.md#inc-15599) | mcp-server-siri-shortcuts shortcutName Command Injection Privilege Escalation Vulnerability | High |  | ASI05 | `CVE-2026-0758` |
@@ -8035,9 +8035,9 @@ All **16,110** incidents in a single table, newest-first. Each `INC-*****` link 
 | 7,902 | 2025-12 | [`INC-09963`](docs/incidents/2025.md#inc-09963) | libxmljs has segmentation fault, potentially leading to a denial-of-service (DoS) | High |  |  | `CVE-2025-25341` |
 | 7,903 | 2025-12 | [`INC-02842`](docs/incidents/2025.md#inc-02842) | LMDeploy — Deserialization (CVE-2025-67729) | High |  |  | `CVE-2025-67729` |
 | 7,904 | 2025-12 | [`INC-09967`](docs/incidents/2025.md#inc-09967) | Local Deep Research is Vulnerable to Server-Side Request Forgery (SSRF) in Download Service | Medium |  |  | `CVE-2025-67743` |
-| 7,905 | 2025-12 | [`INC-10021`](docs/incidents/2025.md#inc-10021) | Malware in excluder-mcp | Critical |  | ASI03 |  |
-| 7,906 | 2025-12 | [`INC-10020`](docs/incidents/2025.md#inc-10020) | Malware in excluder-mcp-package | Critical |  | ASI03 |  |
-| 7,907 | 2025-12 | [`INC-10017`](docs/incidents/2025.md#inc-10017) | Malware in vscode-azure-mcp-server | Critical |  | ASI03 |  |
+| 7,905 | 2025-12 | [`INC-10021`](docs/incidents/2025.md#inc-10021) | Malware in excluder-mcp | Critical | LLM04 | ASI03, ASI04 |  |
+| 7,906 | 2025-12 | [`INC-10020`](docs/incidents/2025.md#inc-10020) | Malware in excluder-mcp-package | Critical | LLM04 | ASI03, ASI04 |  |
+| 7,907 | 2025-12 | [`INC-10017`](docs/incidents/2025.md#inc-10017) | Malware in vscode-azure-mcp-server | Critical | LLM04 | ASI03, ASI04 |  |
 | 7,908 | 2025-12 | [`INC-15553`](docs/incidents/2025.md#inc-15553) | MaxKB has a Python sandbox LD_PRELOAD bypass | High |  |  | `CVE-2025-66446` |
 | 7,909 | 2025-12 | [`INC-15552`](docs/incidents/2025.md#inc-15552) | MaxKB vulnerable to privilege escalation through sandbox bypass | High |  |  | `CVE-2025-66419` |
 | 7,910 | 2025-12 | [`INC-02872`](docs/incidents/2025.md#inc-02872) | MCP Server Kubernetes — Prompt Injection (CVE-2025-66404) | Medium | LLM01 | ASI01 | `CVE-2025-66404` |
@@ -8191,16 +8191,16 @@ All **16,110** incidents in a single table, newest-first. Each `INC-*****` link 
 | 8,058 | 2025-11 | [`INC-02823`](docs/incidents/2025.md#inc-02823) | LibreChat — Ssrf (CVE-2025-66201) | High |  |  | `CVE-2025-66201` |
 | 8,059 | 2025-11 | [`INC-10053`](docs/incidents/2025.md#inc-10053) | LibreNMS is vulnerable to SQL Injection (Boolean-Based Blind) in hostname parameter in ajax_output.php endpoi… | Medium |  |  | `CVE-2025-65093` |
 | 8,060 | 2025-11 | [`INC-14921`](docs/incidents/2025.md#inc-14921) | LoopLLM: Transferable Energy-Latency Attacks in LLMs via Repetitive Generation | Medium |  |  |  |
-| 8,061 | 2025-11 | [`INC-10084`](docs/incidents/2025.md#inc-10084) | Malware in @browserbasehq/mcp | Critical |  | ASI03 |  |
-| 8,062 | 2025-11 | [`INC-10091`](docs/incidents/2025.md#inc-10091) | Malware in @relyt/claude-context-mcp | Critical |  | ASI03 |  |
-| 8,063 | 2025-11 | [`INC-10090`](docs/incidents/2025.md#inc-10090) | Malware in @relyt/mcp-server-relytone | Critical |  | ASI03 |  |
-| 8,064 | 2025-11 | [`INC-10089`](docs/incidents/2025.md#inc-10089) | Malware in @seezo/sdr-mcp-server | Critical |  | ASI03 |  |
-| 8,065 | 2025-11 | [`INC-10092`](docs/incidents/2025.md#inc-10092) | Malware in ids-enterprise-mcp-server | Critical |  | ASI03 |  |
-| 8,066 | 2025-11 | [`INC-10117`](docs/incidents/2025.md#inc-10117) | Malware in kubeflow | Critical |  |  |  |
-| 8,067 | 2025-11 | [`INC-10099`](docs/incidents/2025.md#inc-10099) | Malware in lite-serper-mcp-server | Critical |  | ASI03 |  |
-| 8,068 | 2025-11 | [`INC-10083`](docs/incidents/2025.md#inc-10083) | Malware in mcp-polymarket | Critical |  | ASI03 |  |
-| 8,069 | 2025-11 | [`INC-10114`](docs/incidents/2025.md#inc-10114) | Malware in rce-poc-test-honor-mcp | Critical |  | ASI03, ASI05 |  |
-| 8,070 | 2025-11 | [`INC-10097`](docs/incidents/2025.md#inc-10097) | Malware in web-scraper-mcp | Critical |  | ASI03 |  |
+| 8,061 | 2025-11 | [`INC-10084`](docs/incidents/2025.md#inc-10084) | Malware in @browserbasehq/mcp | Critical | LLM04 | ASI03, ASI04 |  |
+| 8,062 | 2025-11 | [`INC-10091`](docs/incidents/2025.md#inc-10091) | Malware in @relyt/claude-context-mcp | Critical | LLM04 | ASI03, ASI04 |  |
+| 8,063 | 2025-11 | [`INC-10090`](docs/incidents/2025.md#inc-10090) | Malware in @relyt/mcp-server-relytone | Critical | LLM04 | ASI03, ASI04 |  |
+| 8,064 | 2025-11 | [`INC-10089`](docs/incidents/2025.md#inc-10089) | Malware in @seezo/sdr-mcp-server | Critical | LLM04 | ASI03, ASI04 |  |
+| 8,065 | 2025-11 | [`INC-10092`](docs/incidents/2025.md#inc-10092) | Malware in ids-enterprise-mcp-server | Critical | LLM04 | ASI03, ASI04 |  |
+| 8,066 | 2025-11 | [`INC-10117`](docs/incidents/2025.md#inc-10117) | Malware in kubeflow | Critical | LLM04 |  |  |
+| 8,067 | 2025-11 | [`INC-10099`](docs/incidents/2025.md#inc-10099) | Malware in lite-serper-mcp-server | Critical | LLM04 | ASI03, ASI04 |  |
+| 8,068 | 2025-11 | [`INC-10083`](docs/incidents/2025.md#inc-10083) | Malware in mcp-polymarket | Critical | LLM04 | ASI03, ASI04 |  |
+| 8,069 | 2025-11 | [`INC-10114`](docs/incidents/2025.md#inc-10114) | Malware in rce-poc-test-honor-mcp | Critical | LLM04 | ASI03, ASI04, ASI05 |  |
+| 8,070 | 2025-11 | [`INC-10097`](docs/incidents/2025.md#inc-10097) | Malware in web-scraper-mcp | Critical | LLM04 | ASI03, ASI04 |  |
 | 8,071 | 2025-11 | [`INC-15548`](docs/incidents/2025.md#inc-15548) | MaxKB has Information Leak in sandbox | Medium | LLM02 |  | `CVE-2025-64703` |
 | 8,072 | 2025-11 | [`INC-15547`](docs/incidents/2025.md#inc-15547) | MaxKB has SSRF in sandbox | High |  |  | `CVE-2025-64511` |
 | 8,073 | 2025-11 | [`INC-10058`](docs/incidents/2025.md#inc-10058) | Memos' Access Tokens Stay Valid after User Password Change | High |  |  | `CVE-2024-21635` |
@@ -8378,10 +8378,10 @@ All **16,110** incidents in a single table, newest-first. Each `INC-*****` link 
 | 8,245 | 2025-10 | [`INC-10159`](docs/incidents/2025.md#inc-10159) | Magento allows incorrect authorization | High |  |  | `CVE-2025-54263` (+4) |
 | 8,246 | 2025-10 | [`INC-10154`](docs/incidents/2025.md#inc-10154) | Mailgen has HTML Injection and XSS Filter Bypass in Plaintext Emails | Low |  |  | `CVE-2025-62366`, `CVE-2025-62380` |
 | 8,247 | 2025-10 | [`INC-02848`](docs/incidents/2025.md#inc-02848) | Malicious MCP server backdoor on npm — dual reverse shells in mcp-runcommand-server | Critical | LLM04 | ASI03, ASI04, ASI05 |  |
-| 8,248 | 2025-10 | [`INC-10207`](docs/incidents/2025.md#inc-10207) | Malware in @lanyer640/mcp-runcommand-server | Critical |  | ASI03 |  |
-| 8,249 | 2025-10 | [`INC-10202`](docs/incidents/2025.md#inc-10202) | Malware in langflow-api-chat | Critical |  | ASI03 |  |
-| 8,250 | 2025-10 | [`INC-10205`](docs/incidents/2025.md#inc-10205) | Malware in mcp-server-fixthis | Critical |  | ASI03 |  |
-| 8,251 | 2025-10 | [`INC-10193`](docs/incidents/2025.md#inc-10193) | Malware in shiprocket-mcp | Critical |  | ASI03 |  |
+| 8,248 | 2025-10 | [`INC-10207`](docs/incidents/2025.md#inc-10207) | Malware in @lanyer640/mcp-runcommand-server | Critical | LLM04 | ASI03, ASI04 |  |
+| 8,249 | 2025-10 | [`INC-10202`](docs/incidents/2025.md#inc-10202) | Malware in langflow-api-chat | Critical | LLM04 | ASI03, ASI04 |  |
+| 8,250 | 2025-10 | [`INC-10205`](docs/incidents/2025.md#inc-10205) | Malware in mcp-server-fixthis | Critical | LLM04 | ASI03, ASI04 |  |
+| 8,251 | 2025-10 | [`INC-10193`](docs/incidents/2025.md#inc-10193) | Malware in shiprocket-mcp | Critical | LLM04 | ASI03, ASI04 |  |
 | 8,252 | 2025-10 | [`INC-10147`](docs/incidents/2025.md#inc-10147) | Mammoth is vulnerable to Directory Traversal | Medium |  |  | `CVE-2025-11849` |
 | 8,253 | 2025-10 | [`INC-02862`](docs/incidents/2025.md#inc-02862) | Mastra — Path Traversal (CVE-2025-61685) | Medium |  |  | `CVE-2025-61685` |
 | 8,254 | 2025-10 | [`INC-02871`](docs/incidents/2025.md#inc-02871) | MCP OAuth Response Exploit | High | LLM05 | ASI05, ASI07 | `CVE-2025-61591` |
@@ -8550,11 +8550,11 @@ All **16,110** incidents in a single table, newest-first. Each `INC-*****` link 
 | 8,417 | 2025-09 | [`INC-15537`](docs/incidents/2025.md#inc-15537) | lobe-chat has an Open Redirect | Medium |  |  | `CVE-2025-59426` |
 | 8,418 | 2025-09 | [`INC-10225`](docs/incidents/2025.md#inc-10225) | Mailgen: HTML injection vulnerability in plaintext e-mails | Medium |  |  | `CVE-2025-59526` |
 | 8,419 | 2025-09 | [`INC-02849`](docs/incidents/2025.md#inc-02849) | Malicious MCP Server Impersonating Postmark | Medium | LLM04 | ASI02, ASI04, ASI07 |  |
-| 8,420 | 2025-09 | [`INC-10265`](docs/incidents/2025.md#inc-10265) | Malware in mcp-chat-client | Critical |  | ASI03 |  |
-| 8,421 | 2025-09 | [`INC-10262`](docs/incidents/2025.md#inc-10262) | Malware in mcp-knowledge-base | Critical |  | ASI03 |  |
-| 8,422 | 2025-09 | [`INC-10261`](docs/incidents/2025.md#inc-10261) | Malware in mcp-knowledge-graph | Critical |  | ASI03 |  |
-| 8,423 | 2025-09 | [`INC-10268`](docs/incidents/2025.md#inc-10268) | Malware in mcp-lumin | Critical |  | ASI03 |  |
-| 8,424 | 2025-09 | [`INC-10264`](docs/incidents/2025.md#inc-10264) | Malware in mcp-server-everything | Critical |  | ASI03 |  |
+| 8,420 | 2025-09 | [`INC-10265`](docs/incidents/2025.md#inc-10265) | Malware in mcp-chat-client | Critical | LLM04 | ASI03, ASI04 |  |
+| 8,421 | 2025-09 | [`INC-10262`](docs/incidents/2025.md#inc-10262) | Malware in mcp-knowledge-base | Critical | LLM04 | ASI03, ASI04 |  |
+| 8,422 | 2025-09 | [`INC-10261`](docs/incidents/2025.md#inc-10261) | Malware in mcp-knowledge-graph | Critical | LLM04 | ASI03, ASI04 |  |
+| 8,423 | 2025-09 | [`INC-10268`](docs/incidents/2025.md#inc-10268) | Malware in mcp-lumin | Critical | LLM04 | ASI03, ASI04 |  |
+| 8,424 | 2025-09 | [`INC-10264`](docs/incidents/2025.md#inc-10264) | Malware in mcp-server-everything | Critical | LLM04 | ASI03, ASI04 |  |
 | 8,425 | 2025-09 | [`INC-02858`](docs/incidents/2025.md#inc-02858) | Markdownify — Command Injection (CVE-2025-58358) | High |  | ASI05 | `CVE-2025-58358` |
 | 8,426 | 2025-09 | [`INC-15563`](docs/incidents/2025.md#inc-15563) | Mass Assignment in danny-avila/librechat | Medium |  |  | `CVE-2025-7104` |
 | 8,427 | 2025-09 | [`INC-10254`](docs/incidents/2025.md#inc-10254) | Mautic vulnerable to SSRF via webhook function | Low |  |  | `CVE-2025-9821` |
@@ -8832,10 +8832,10 @@ All **16,110** incidents in a single table, newest-first. Each `INC-*****` link 
 | 8,699 | 2025-07 | [`INC-10374`](docs/incidents/2025.md#inc-10374) | LlamaIndex has an XML Entity Expansion vulnerability in its sitemap parser | High |  |  | `CVE-2025-3225` |
 | 8,700 | 2025-07 | [`INC-10372`](docs/incidents/2025.md#inc-10372) | LlamaIndex vulnerability in its ObsidianReader class can lead to Path Traversal exploit | Medium |  |  | `CVE-2025-6210` |
 | 8,701 | 2025-07 | [`INC-10373`](docs/incidents/2025.md#inc-10373) | Lord of Large Language Models vulnerable to Observable Discrepancy attack via authenticate_user function | High |  |  | `CVE-2025-6386` |
-| 8,702 | 2025-07 | [`INC-10382`](docs/incidents/2025.md#inc-10382) | Malware in @jaswanthlanka/mcp-proxy | Critical |  | ASI03 |  |
-| 8,703 | 2025-07 | [`INC-10384`](docs/incidents/2025.md#inc-10384) | Malware in glean-mcp-server | Critical |  | ASI03 |  |
-| 8,704 | 2025-07 | [`INC-10381`](docs/incidents/2025.md#inc-10381) | Malware in openai-fm | Critical |  |  |  |
-| 8,705 | 2025-07 | [`INC-10380`](docs/incidents/2025.md#inc-10380) | Malware in paypal-examples-langchain | Critical |  |  |  |
+| 8,702 | 2025-07 | [`INC-10382`](docs/incidents/2025.md#inc-10382) | Malware in @jaswanthlanka/mcp-proxy | Critical | LLM04 | ASI03, ASI04 |  |
+| 8,703 | 2025-07 | [`INC-10384`](docs/incidents/2025.md#inc-10384) | Malware in glean-mcp-server | Critical | LLM04 | ASI03, ASI04 |  |
+| 8,704 | 2025-07 | [`INC-10381`](docs/incidents/2025.md#inc-10381) | Malware in openai-fm | Critical | LLM04 |  |  |
+| 8,705 | 2025-07 | [`INC-10380`](docs/incidents/2025.md#inc-10380) | Malware in paypal-examples-langchain | Critical | LLM04 |  |  |
 | 8,706 | 2025-07 | [`INC-10331`](docs/incidents/2025.md#inc-10331) | MaterialX Lack of MTLX Import Depth Limit Leads to DoS (Denial-Of-Service) Via Stack Exhaustion | Medium |  |  | `CVE-2025-53012` |
 | 8,707 | 2025-07 | [`INC-10332`](docs/incidents/2025.md#inc-10332) | MaterialX Stack Overflow via Lack of MTLX XML Parsing Recursion Limit | Medium |  |  | `CVE-2025-53009` |
 | 8,708 | 2025-07 | [`INC-15527`](docs/incidents/2025.md#inc-15527) | MaxKB has RCE in MCP call | Medium |  | ASI05 | `CVE-2025-53928` |
@@ -8982,8 +8982,8 @@ All **16,110** incidents in a single table, newest-first. Each `INC-*****` link 
 | 8,849 | 2025-06 | [`INC-02835`](docs/incidents/2025.md#inc-02835) | llama.cpp — Rce (CVE-2025-49847) | High |  |  | `CVE-2025-49847` |
 | 8,850 | 2025-06 | [`INC-02836`](docs/incidents/2025.md#inc-02836) | llama.cpp — Vulnerability (CVE-2025-52566) | High |  |  | `CVE-2025-52566` |
 | 8,851 | 2025-06 | [`INC-10408`](docs/incidents/2025.md#inc-10408) | Magento Security feature bypass | Critical |  |  | `CVE-2025-27206` (+4) |
-| 8,852 | 2025-06 | [`INC-10436`](docs/incidents/2025.md#inc-10436) | Malware in rush-mcp-example-plugin | Critical |  | ASI03 |  |
-| 8,853 | 2025-06 | [`INC-10445`](docs/incidents/2025.md#inc-10445) | Malware in yaml-mcp-wrapper | Critical |  | ASI03 |  |
+| 8,852 | 2025-06 | [`INC-10436`](docs/incidents/2025.md#inc-10436) | Malware in rush-mcp-example-plugin | Critical | LLM04 | ASI03, ASI04 |  |
+| 8,853 | 2025-06 | [`INC-10445`](docs/incidents/2025.md#inc-10445) | Malware in yaml-mcp-wrapper | Critical | LLM04 | ASI03, ASI04 |  |
 | 8,854 | 2025-06 | [`INC-10419`](docs/incidents/2025.md#inc-10419) | matrix-sdk-crypto vulnerable to sender of encrypted events being spoofed by homeserver administrator | Medium |  |  | `CVE-2025-48937` |
 | 8,855 | 2025-06 | [`INC-15508`](docs/incidents/2025.md#inc-15508) | MaxKB Python Sandbox Bypass in Function Library | Medium |  |  | `CVE-2025-48950` |
 | 8,856 | 2025-06 | [`INC-02932`](docs/incidents/2025.md#inc-02932) | n8n — Info Disclosure (CVE-2025-49592) | Medium | LLM02 |  | `CVE-2025-49592` |
@@ -9069,11 +9069,11 @@ All **16,110** incidents in a single table, newest-first. Each `INC-*****` link 
 | 8,936 | 2025-05 | [`INC-10469`](docs/incidents/2025.md#inc-10469) | Graylog Allows Session Takeover via Insufficient HTML Sanitization | High |  |  | `CVE-2025-46827` |
 | 8,937 | 2025-05 | [`INC-10447`](docs/incidents/2025.md#inc-10447) | In the Linux kernel, the following vulnerability has been resolved: net: vlan: don't propagate flags on open… | Medium |  |  | `CVE-2025-23163` |
 | 8,938 | 2025-05 | [`INC-02756`](docs/incidents/2025.md#inc-02756) | Incorrect JSON input stringification in Google's Tensorflow serving versions up to 2.18.0 allows for potentia… | High |  |  | `CVE-2025-0649` |
-| 8,939 | 2025-05 | [`INC-02814`](docs/incidents/2025.md#inc-02814) | Langroid — Info Disclosure (CVE-2025-46726) | Critical | LLM02 |  | `CVE-2025-46726` |
+| 8,939 | 2025-05 | [`INC-02814`](docs/incidents/2025.md#inc-02814) | Langroid — Info Disclosure (CVE-2025-46726) | Critical | LLM02 | ASI02 | `CVE-2025-46726` |
 | 8,940 | 2025-05 | [`INC-10471`](docs/incidents/2025.md#inc-10471) | league/commonmark contains a XSS vulnerability in Attributes extension | Medium |  |  | `CVE-2025-46734` |
 | 8,941 | 2025-05 | [`INC-02829`](docs/incidents/2025.md#inc-02829) | LLama Factory enables fine-tuning of large language models. | High |  |  | `CVE-2024-52803`, `CVE-2025-46567` |
 | 8,942 | 2025-05 | [`INC-02834`](docs/incidents/2025.md#inc-02834) | LLama-Index CLI version v0.12.20 contains an OS command injection vulnerability. | High |  |  | `CVE-2025-1753` |
-| 8,943 | 2025-05 | [`INC-10483`](docs/incidents/2025.md#inc-10483) | Malware in grunt-autogen-bemdecl | Critical |  | ASI03 |  |
+| 8,943 | 2025-05 | [`INC-10483`](docs/incidents/2025.md#inc-10483) | Malware in grunt-autogen-bemdecl | Critical | LLM04 | ASI03, ASI04 |  |
 | 8,944 | 2025-05 | [`INC-10456`](docs/incidents/2025.md#inc-10456) | Marked allows Regular Expression Denial of Service (ReDoS) attacks | Medium |  |  | `CVE-2018-25110` |
 | 8,945 | 2025-05 | [`INC-10453`](docs/incidents/2025.md#inc-10453) | Mautic does not shield .env files from web traffic | Medium | LLM02 |  | `CVE-2024-47056` |
 | 8,946 | 2025-05 | [`INC-10466`](docs/incidents/2025.md#inc-10466) | Microsoft.Build.Tasks.Core .NET Spoofing Vulnerability | High |  |  | `CVE-2025-26646` |
@@ -9204,8 +9204,8 @@ All **16,110** incidents in a single table, newest-first. Each `INC-*****` link 
 | 9,071 | 2025-04 | [`INC-10497`](docs/incidents/2025.md#inc-10497) | Laravel Starter Cross Site Scripting (XSS) | Medium |  |  | `CVE-2025-26159` |
 | 9,072 | 2025-04 | [`INC-15502`](docs/incidents/2025.md#inc-15502) | lm-sys fastchat apply_delta.py apply_delta_low_cpu_mem deserialization | Medium |  |  | `CVE-2025-3677` |
 | 9,073 | 2025-04 | [`INC-10513`](docs/incidents/2025.md#inc-10513) | Magento Improper Access Control leads to Security feature bypass | Medium |  |  | `CVE-2025-27188` (+3) |
-| 9,074 | 2025-04 | [`INC-10529`](docs/incidents/2025.md#inc-10529) | Malware in @reserach_org_jfhalsdhfkslsfds/openai-client-gadfjgfsf | Critical |  |  |  |
-| 9,075 | 2025-04 | [`INC-10530`](docs/incidents/2025.md#inc-10530) | Malware in @reserach_org_jfhalsdhfkslsfds/openai-server-skfghdg | Critical |  |  |  |
+| 9,074 | 2025-04 | [`INC-10529`](docs/incidents/2025.md#inc-10529) | Malware in @reserach_org_jfhalsdhfkslsfds/openai-client-gadfjgfsf | Critical | LLM04 |  |  |
+| 9,075 | 2025-04 | [`INC-10530`](docs/incidents/2025.md#inc-10530) | Malware in @reserach_org_jfhalsdhfkslsfds/openai-server-skfghdg | Critical | LLM04 |  |  |
 | 9,076 | 2025-04 | [`INC-02854`](docs/incidents/2025.md#inc-02854) | Mandiant M-Trends 2025 — AI used by financially-motivated and state-sponsored actors | High | LLM03, LLM10 | ASI02, ASI06 |  |
 | 9,077 | 2025-04 | [`INC-02855`](docs/incidents/2025.md#inc-02855) | Mandiant M-Trends 2025: AI Adoption by Threat Actors | High | LLM06 | ASI02 |  |
 | 9,078 | 2025-04 | [`INC-02857`](docs/incidents/2025.md#inc-02857) | Manipulating Multimodal Agents via Cross-Modal Prompt Injection | High | LLM01 | ASI01 |  |
@@ -9471,8 +9471,8 @@ All **16,110** incidents in a single table, newest-first. Each `INC-*****` link 
 | 9,338 | 2025-03 | [`INC-15235`](docs/incidents/2025.md#inc-15235) | Logs Debug Injection in danny-avila/librechat | Medium |  |  | `CVE-2024-12580` |
 | 9,339 | 2025-03 | [`INC-10573`](docs/incidents/2025.md#inc-10573) | LoLLMS Code Injection vulnerability | High |  |  | `CVE-2024-6982` |
 | 9,340 | 2025-03 | [`INC-10609`](docs/incidents/2025.md#inc-10609) | Magento LTS vulnerable to stored XSS in theme config fields | Low |  |  | `CVE-2025-27400` |
-| 9,341 | 2025-03 | [`INC-10623`](docs/incidents/2025.md#inc-10623) | Malware in auth0-langgraph-state-rag-js | Critical |  | ASI03 |  |
-| 9,342 | 2025-03 | [`INC-10618`](docs/incidents/2025.md#inc-10618) | Malware in node-llama-cpp-project | Critical |  |  |  |
+| 9,341 | 2025-03 | [`INC-10623`](docs/incidents/2025.md#inc-10623) | Malware in auth0-langgraph-state-rag-js | Critical | LLM04 | ASI03, ASI04 |  |
+| 9,342 | 2025-03 | [`INC-10618`](docs/incidents/2025.md#inc-10618) | Malware in node-llama-cpp-project | Critical | LLM04 |  |  |
 | 9,343 | 2025-03 | [`INC-15192`](docs/incidents/2025.md#inc-15192) | Mass Assignment in Preset Creation Allows User ID Manipulation in danny-avila/librechat | Medium |  |  | `CVE-2024-10359` |
 | 9,344 | 2025-03 | [`INC-10610`](docs/incidents/2025.md#inc-10610) | mavo DOM Clobbering vulnerability | Medium |  |  | `CVE-2024-53388` |
 | 9,345 | 2025-03 | [`INC-02879`](docs/incidents/2025.md#inc-02879) | MemoryGraft: Practical Memory Injection Attack against LLM Agents | High | LLM05, LLM09 | ASI02, ASI06 |  |
@@ -9644,9 +9644,9 @@ All **16,110** incidents in a single table, newest-first. Each `INC-*****` link 
 | 9,511 | 2025-02 | [`INC-02775`](docs/incidents/2025.md#inc-02775) | JailbreakEdit: Injecting Universal Jailbreak Backdoors via Model Editing | High | LLM04, LLM05 | ASI02 |  |
 | 9,512 | 2025-02 | [`INC-10626`](docs/incidents/2025.md#inc-10626) | Label Studio — Path Traversal (CVE-2025-25295) | Medium |  |  | `CVE-2025-25295` |
 | 9,513 | 2025-02 | [`INC-15148`](docs/incidents/2025.md#inc-15148) | Local File Inclusion (LFI) in modelscope/agentscope (CVE-2024-8550) | High |  | ASI03 | `CVE-2024-8550` |
-| 9,514 | 2025-02 | [`INC-10663`](docs/incidents/2025.md#inc-10663) | Malware in auth0-langchain-rag-js | Critical |  |  |  |
-| 9,515 | 2025-02 | [`INC-10659`](docs/incidents/2025.md#inc-10659) | Malware in autogen_studio | Critical |  | ASI03 |  |
-| 9,516 | 2025-02 | [`INC-10658`](docs/incidents/2025.md#inc-10658) | Malware in openai-realtime-console | Critical |  |  |  |
+| 9,514 | 2025-02 | [`INC-10663`](docs/incidents/2025.md#inc-10663) | Malware in auth0-langchain-rag-js | Critical | LLM04 |  |  |
+| 9,515 | 2025-02 | [`INC-10659`](docs/incidents/2025.md#inc-10659) | Malware in autogen_studio | Critical | LLM04 | ASI03, ASI04 |  |
+| 9,516 | 2025-02 | [`INC-10658`](docs/incidents/2025.md#inc-10658) | Malware in openai-realtime-console | Critical | LLM04 |  |  |
 | 9,517 | 2025-02 | [`INC-02902`](docs/incidents/2025.md#inc-02902) | Microsoft — Storm-2139 hijacked Azure OpenAI accounts and sold jailbroken access | Critical | LLM02, LLM10 | ASI02, ASI06 |  |
 | 9,518 | 2025-02 | [`INC-10654`](docs/incidents/2025.md#inc-10654) | MobSF Partial Denial of Service (DoS) | High |  |  | `CVE-2025-24803`, `CVE-2025-24804` |
 | 9,519 | 2025-02 | [`INC-10633`](docs/incidents/2025.md#inc-10633) | Navidrome allows an authentication bypass in Subsonic API with non-existent username | Medium |  |  | `CVE-2025-27112` |
@@ -9749,7 +9749,7 @@ All **16,110** incidents in a single table, newest-first. Each `INC-*****` link 
 | 9,616 | 2025-01 | [`INC-02803`](docs/incidents/2025.md#inc-02803) | LangChain4j-AIDeepin — Vulnerability (CVE-2025-21604) | Medium |  |  | `CVE-2025-21604` |
 | 9,617 | 2025-01 | [`INC-10680`](docs/incidents/2025.md#inc-10680) | LibreNMS Misc Section Stored Cross-site Scripting vulnerability | Medium |  |  | `CVE-2025-23200` |
 | 9,618 | 2025-01 | [`INC-02827`](docs/incidents/2025.md#inc-02827) | LibVNCServer 0.9.12 release and earlier contains heap buffer overflow vulnerability within the HandleCursorSh… | High |  |  | `CVE-2019-15690` |
-| 9,619 | 2025-01 | [`INC-10703`](docs/incidents/2025.md#inc-10703) | Malware in kubeflow-pipelines | Critical |  |  |  |
+| 9,619 | 2025-01 | [`INC-10703`](docs/incidents/2025.md#inc-10703) | Malware in kubeflow-pipelines | Critical | LLM04 |  |  |
 | 9,620 | 2025-01 | [`INC-02867`](docs/incidents/2025.md#inc-02867) | MaxKB, which stands for Max Knowledge Base, is an open source knowledge base question-answering system based… | Medium |  |  | `CVE-2024-56137` |
 | 9,621 | 2025-01 | [`INC-10686`](docs/incidents/2025.md#inc-10686) | Microsoft Security Advisory CVE-2025-21171 \| .NET Remote Code Execution Vulnerability | High |  |  | `CVE-2025-21171` |
 | 9,622 | 2025-01 | [`INC-10685`](docs/incidents/2025.md#inc-10685) | Microsoft Security Advisory CVE-2025-21172 \| .NET and Visual Studio Remote Code Execution Vulnerability | High |  |  | `CVE-2025-21172` |
@@ -10294,8 +10294,8 @@ All **16,110** incidents in a single table, newest-first. Each `INC-*****` link 
 | 10,161 | 2024-10 | [`INC-10807`](docs/incidents/2024.md#inc-10807) | Lord of Large Language Models (LoLLMs) path traversal vulnerability in the api open_personality_folder endpoi… | Medium |  |  | `CVE-2024-6985` |
 | 10,162 | 2024-10 | [`INC-10809`](docs/incidents/2024.md#inc-10809) | Lord of Large Language Models (LoLLMs) Server path traversal vulnerability in lollms_file_system.py | Low |  |  | `CVE-2024-6971` |
 | 10,163 | 2024-10 | [`INC-03958`](docs/incidents/2024.md#inc-03958) | Lunary IDOR and SAML Access Control (CVE-2024-7474, CVE-2024-7475) | Critical | LLM10 | ASI03 |  |
-| 10,164 | 2024-10 | [`INC-10838`](docs/incidents/2024.md#inc-10838) | Malware in openai-bun-test | Critical |  |  |  |
-| 10,165 | 2024-10 | [`INC-10837`](docs/incidents/2024.md#inc-10837) | Malware in openai-examples | Critical |  |  |  |
+| 10,164 | 2024-10 | [`INC-10838`](docs/incidents/2024.md#inc-10838) | Malware in openai-bun-test | Critical | LLM04 |  |  |
+| 10,165 | 2024-10 | [`INC-10837`](docs/incidents/2024.md#inc-10837) | Malware in openai-examples | Critical | LLM04 |  |  |
 | 10,166 | 2024-10 | [`INC-03972`](docs/incidents/2024.md#inc-03972) | MathPrompt: symbolic mathematics jailbreak attack | Critical | LLM01, LLM03 | ASI01 |  |
 | 10,167 | 2024-10 | [`INC-04002`](docs/incidents/2024.md#inc-04002) | Microsoft DeepSpeed command injection | High | LLM04, LLM10 | ASI04, ASI05 | `CVE-2024-43497` |
 | 10,168 | 2024-10 | [`INC-10820`](docs/incidents/2024.md#inc-10820) | Microsoft Security Advisory CVE-2024-38229 \| .NET Remote Code Execution Vulnerability | High |  |  | `CVE-2024-38229` |
@@ -12990,7 +12990,7 @@ All **16,110** incidents in a single table, newest-first. Each `INC-*****` link 
 | 12,857 | 2022-06 | [`INC-11893`](docs/incidents/2022.md#inc-11893) | Incorrect Authorization in thinkcmf | Medium |  |  | `CVE-2021-40616` |
 | 12,858 | 2022-06 | [`INC-11884`](docs/incidents/2022.md#inc-11884) | Insufficient HTML Sanitization | High |  |  |  |
 | 12,859 | 2022-06 | [`INC-05146`](docs/incidents/2022.md#inc-05146) | Jupyter Server provides the backend (i.e. | High |  |  | `CVE-2022-29241` |
-| 12,860 | 2022-06 | [`INC-11940`](docs/incidents/2022.md#inc-11940) | Malware in tensorflow-js-website | Critical |  |  |  |
+| 12,860 | 2022-06 | [`INC-11940`](docs/incidents/2022.md#inc-11940) | Malware in tensorflow-js-website | Critical | LLM04 |  |  |
 | 12,861 | 2022-06 | [`INC-11899`](docs/incidents/2022.md#inc-11899) | Neos CMS vulnerable to XSS in various backend modules | Medium |  |  | `CVE-2022-30429` |
 | 12,862 | 2022-06 | [`INC-11891`](docs/incidents/2022.md#inc-11891) | Octokit gem published with world-writable files | Low |  |  | `CVE-2022-31072` |
 | 12,863 | 2022-06 | [`INC-11892`](docs/incidents/2022.md#inc-11892) | Octopoller gem published with world-writable files | Low |  |  | `CVE-2022-31071` |

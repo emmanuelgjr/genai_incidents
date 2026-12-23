@@ -384,3 +384,10 @@ the corpus, and 2 excluded.
 - **Remaining risk.** The interval on 3 of 45 is about 2% to 18%. The reviewer also ran two searches over all 82 rows and found
   no other clear duplicate. A few may remain.
 - The `.json` beside this record describes the first build and is not regenerated.
+
+## Update 2026-12-23 (3): notes from the re-check
+
+- **CVE-2025-48757 (Lovable) is not searchable in the dataset.** Attachments add links only, and the new row that carried the id
+  became an attachment on INC-02216. `main` never held the id, so nothing published is lost.
+- **Vector source.** "The title alone decides" in the update above applies to the text rules. 9 of the 77 rows get their vector
+  from the CWE mapping table.
