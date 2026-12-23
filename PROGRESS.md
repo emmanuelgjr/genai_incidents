@@ -1473,6 +1473,10 @@ The gate then re-runs only the Verification blocks plus string checks.
     - a full per-entity field delta against a control rebuild;
     - the SOURCE_LICENSES row plus the NOTICE-DATA/dep5 "thirteen" updates;
     - tests, the full suite in a numpy≥2 venv, and the benchmark --check.
+  - **D200 BLOCKER (specialist, correctly escalated):** the pinned-snapshot fetch cannot run under an agent, because the privacy guard refuses it.
+    - This is the same mechanic as the v2.14.0 cut precedent: the user runs that command with `!`.
+    - **Foreman decision:** no edit to the shared fetch helper and no workaround. The specialist builds `scripts/ingest_swarmproof.py --fetch` and develops offline against the gate's scratch copy of the feed (untrusted, not committed).
+    - It then sends the exact one-liner for **the user to run with `!`** from C:/repos/gi-wt-d200. The snapshot-dependent steps (counts, delta, licence cells) wait on that fetch.
 
 ## 🧭 2026-12-01: USER GOAL (part 4): "hard audit the whole repository, apply carlini loop. check opportunity for improvements and build the next phase T2 etc."
 
