@@ -1493,6 +1493,20 @@ The gate then re-runs only the Verification blocks plus string checks.
     - **The foreman filled 2 draft source-table cells with its own [R] evidence:** the #87 row (`gh pr view 87`), and the INC-00004 date (99cbcd0d at 2026-07-12 22:33 -0400 = 2026-07-13 UTC, the same as the deprecation record).
     - Foreman checks: drift / live-docs / render clean; 0 CR / 0 control bytes.
     - **SCOPED RE-GATE sent to `gate-d203`.**
+  - **✅ D203 DONE: gate-d203 re-gate PASS on 9fea00a6, MERGED → 7ae74791 (#160).** Verdict as returned (agreement 5), condensed:
+    - **DEFECTS: none.** D1–D5 and A2/A3/A4/A6/A8 are fixed, each checked against the audit and the issue text.
+    - The foreman's 2 cells are verified true by the gate's own route.
+    - The D199 change is additions-only: difflib shows 2 inserts (154 B at §2 md:47 and 329 B at §4 note (1)), 0 deletes or replaces.
+    - **CI green on 9fea00a6:** Validate 51364443095 (3.12, 3.13, package-compat, required-gate), Windows 51364442107, a11y 51364443347, CodeQL 51364426910.
+    - **Advisories, not applied (no re-gate needed; foreman's discretion):**
+      - A1: "not the scope precision measured above" could read as claiming a figure exists; safer wording is "…in Measured precision above". Carried to the next DATASHEET touch.
+      - A2: one 125-char line (cosmetic).
+      - A3: README:351 grandfather clause (follow-up).
+      - A4: the split task must define "the incident it has always named" for the 14 rows without primary_cve (taken to the user with that task).
+    - The gate's local suite is tainted (a numpy/pyarrow env problem, plus the gate moved its scratch clone mid-run); CI is the authority.
+    - **Foreman pre-PASS checks:** porcelain empty (main tree, gi-wt-d203); merge-tree clean.
+    - **The #88 update comment is ready for the user to post** (docs/audits/D203-issue88-update-draft-2026-12-23.md, "Comment text"; post after #160, which is now merged). Closing #88 is the user's choice.
+  - **Process change (foreman, 2026-12-23, after the user asked why it is slow):** for docs-only and audit-only tasks, gates rely on CI for the test suite instead of a local full run. The local runs never complete on this machine (numpy 1.26 vs pyarrow), so they duplicated CI at about 30 min each. 7e is unchanged: CI must be green on the head.
   - **DISPATCHED D200 ingest:** pipeline-engineer `d200-ingest`; worktree C:/repos/gi-wt-d200; branch ws4/d200-swarmproof-ingest-2026-12-23 @d2e500f6, pushed. The brief requires:
     - the 2026.11.3 asset pinned by sha256 via ingest/common.py, stripped to the admitted fields;
     - join-before-add on AIID/OECD/CVE + reviewed title, not URL alone, with a fire-proven matcher;
