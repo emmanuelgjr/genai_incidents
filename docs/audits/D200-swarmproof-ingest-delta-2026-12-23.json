@@ -1,0 +1,4096 @@
+{
+ "rows": {
+  "control": 16074,
+  "after": 16156,
+  "delta": 82
+ },
+ "incident_count": [
+  16033,
+  16115
+ ],
+ "new_ids": {
+  "first": "INC-17624",
+  "last": "INC-17705",
+  "count": 82,
+  "base_high_water": 17623,
+  "contiguous_after_high_water": true
+ },
+ "removed_ids": [],
+ "wave_rows_total": 84,
+ "wave_rows_not_in_corpus_dropped_by_issue88_suppress": [
+  "SWARMPROOF-2025-github-copilot-autoapprove-rce",
+  "SWARMPROOF-2026-microsoft-litellm-ragflow-kestra-control-plane-intrusions"
+ ],
+ "existing_rows_changed": 99,
+ "existing_rows_changed_fields": {
+  "last_seen": 99,
+  "references": 99,
+  "updated": 99
+ },
+ "existing_rows_unchanged": 15975,
+ "references_added_total": 348,
+ "per_changed_row": {
+  "INC-00196": {
+   "refs_before": 10,
+   "refs_after": 14,
+   "updated": [
+    "2026-12-14",
+    "2026-12-23"
+   ],
+   "last_seen": [
+    "2026-12-14",
+    "2026-12-23"
+   ],
+   "attached_from": [
+    "2026-grok-bankr-morse-wallet-drain"
+   ],
+   "urls_added": [
+    "https://github.com/swarmproof/agent-postmortems/blob/2026.11.3/incidents/2026-grok-bankr-morse-wallet-drain.yaml",
+    "https://x.com/0xDeployer/status/2051315834212303334",
+    "https://www.giskard.ai/knowledge/how-grok-got-prompt-injected-an-x-user-drained-150-000-from-an-ai-wallet",
+    "https://gbhackers.com/hackers-use-morse-code-to-trick-grok-and-bankrbot/"
+   ]
+  },
+  "INC-00668": {
+   "refs_before": 1,
+   "refs_after": 3,
+   "updated": [
+    "2026-10-06",
+    "2026-12-23"
+   ],
+   "last_seen": [
+    "2026-10-06",
+    "2026-12-23"
+   ],
+   "attached_from": [
+    "2026-aws-bedrock-agentcore-god-mode"
+   ],
+   "urls_added": [
+    "https://github.com/swarmproof/agent-postmortems/blob/2026.11.3/incidents/2026-aws-bedrock-agentcore-god-mode.yaml",
+    "https://www.pointguardai.com/ai-security-incidents/bedrock-agents-escaped-the-sandbox-and-shared-each-others-memories"
+   ]
+  },
+  "INC-00824": {
+   "refs_before": 3,
+   "refs_after": 6,
+   "updated": [
+    "2026-06-10",
+    "2026-12-23"
+   ],
+   "last_seen": [
+    "2026-06-10",
+    "2026-12-23"
+   ],
+   "attached_from": [
+    "2026-programdata-writable-config-ai-coding-tools-windows"
+   ],
+   "urls_added": [
+    "https://github.com/swarmproof/agent-postmortems/blob/2026.11.3/incidents/2026-programdata-writable-config-ai-coding-tools-windows.yaml",
+    "https://cymulate.com/blog/cve-2026-35603-ai-coding-tools-privilege-escalation/",
+    "https://nhimg.org/articles/one-writable-folder-can-turn-ai-coding-tools-into-cross-user-access/"
+   ]
+  },
+  "INC-00924": {
+   "refs_before": 9,
+   "refs_after": 12,
+   "updated": [
+    "2026-10-29",
+    "2026-12-23"
+   ],
+   "last_seen": [
+    "2026-10-29",
+    "2026-12-23"
+   ],
+   "attached_from": [
+    "2025-echoleak-m365-copilot"
+   ],
+   "urls_added": [
+    "https://github.com/swarmproof/agent-postmortems/blob/2026.11.3/incidents/2025-echoleak-m365-copilot.yaml",
+    "https://thehackernews.com/2025/06/zero-click-ai-vulnerability-exposes.html",
+    "https://arxiv.org/html/2509.10540v1"
+   ]
+  },
+  "INC-00990": {
+   "refs_before": 5,
+   "refs_after": 6,
+   "updated": [
+    "2026-06-10",
+    "2026-12-23"
+   ],
+   "last_seen": [
+    "2026-06-10",
+    "2026-12-23"
+   ],
+   "attached_from": [
+    "2026-fastgpt-agent-sandbox-unauthenticated-code-server"
+   ],
+   "urls_added": [
+    "https://github.com/swarmproof/agent-postmortems/blob/2026.11.3/incidents/2026-fastgpt-agent-sandbox-unauthenticated-code-server.yaml"
+   ]
+  },
+  "INC-01063": {
+   "refs_before": 1,
+   "refs_after": 6,
+   "updated": [
+    "2026-10-06",
+    "2026-12-23"
+   ],
+   "last_seen": [
+    "2026-10-06",
+    "2026-12-23"
+   ],
+   "attached_from": [
+    "2026-bragjack-extension-hijacks-browser-ai-assistants"
+   ],
+   "urls_added": [
+    "https://github.com/swarmproof/agent-postmortems/blob/2026.11.3/incidents/2026-bragjack-extension-hijacks-browser-ai-assistants.yaml",
+    "https://forever.security/blog/bragjack-hijacking-5-browsers-via-built-in-ai-assistants/",
+    "https://www.bleepingcomputer.com/news/security/bragjack-attacks-hijack-ai-browser-agents-through-malicious-extensions/",
+    "https://thehackernews.com/2026/09/one-extension-could-hijack-ai.html",
+    "https://www.darkreading.com/endpoint-security/bragjack-browser-agentic-ai"
+   ]
+  },
+  "INC-01297": {
+   "refs_before": 5,
+   "refs_after": 8,
+   "updated": [
+    "2026-10-06",
+    "2026-12-23"
+   ],
+   "last_seen": [
+    "2026-10-06",
+    "2026-12-23"
+   ],
+   "attached_from": [
+    "2026-langflow-csv-agent-python-repl-rce"
+   ],
+   "urls_added": [
+    "https://github.com/swarmproof/agent-postmortems/blob/2026.11.3/incidents/2026-langflow-csv-agent-python-repl-rce.yaml",
+    "https://www.rapid7.com/db/modules/exploit/multi/http/langflow_rce_cve_2026_27966",
+    "https://cybersecuritynews.com/langflows-ai-csv-agent-vulnerability/"
+   ]
+  },
+  "INC-01623": {
+   "refs_before": 3,
+   "refs_after": 6,
+   "updated": [
+    "2026-10-06",
+    "2026-12-23"
+   ],
+   "last_seen": [
+    "2026-10-06",
+    "2026-12-23"
+   ],
+   "attached_from": [
+    "2026-paperclip-import-authz-bypass-unauthenticated-rce"
+   ],
+   "urls_added": [
+    "https://github.com/swarmproof/agent-postmortems/blob/2026.11.3/incidents/2026-paperclip-import-authz-bypass-unauthenticated-rce.yaml",
+    "https://www.oasis.security/blog/paperclip-agent-vulnerabilities",
+    "https://github.com/advisories/GHSA-xfqj-r5qw-8g4j"
+   ]
+  },
+  "INC-02141": {
+   "refs_before": 3,
+   "refs_after": 4,
+   "updated": [
+    "2026-06-10",
+    "2026-12-23"
+   ],
+   "last_seen": [
+    "2026-06-10",
+    "2026-12-23"
+   ],
+   "attached_from": [
+    "2025-anthropic-slack-mcp-exfiltration"
+   ],
+   "urls_added": [
+    "https://github.com/swarmproof/agent-postmortems/blob/2026.11.3/incidents/2025-anthropic-slack-mcp-exfiltration.yaml"
+   ]
+  },
+  "INC-02285": {
+   "refs_before": 3,
+   "refs_after": 6,
+   "updated": [
+    "2026-11-29",
+    "2026-12-23"
+   ],
+   "last_seen": [
+    "2026-11-29",
+    "2026-12-23"
+   ],
+   "attached_from": [
+    "2025-amazon-q-wiper-supply-chain"
+   ],
+   "urls_added": [
+    "https://github.com/swarmproof/agent-postmortems/blob/2026.11.3/incidents/2025-amazon-q-wiper-supply-chain.yaml",
+    "https://www.reversinglabs.com/blog/aws-amazonq-ai-incident",
+    "https://www.csoonline.com/article/4027963/hacker-inserts-destructive-code-in-amazon-q-as-update-goes-live.html"
+   ]
+  },
+  "INC-02327": {
+   "refs_before": 4,
+   "refs_after": 7,
+   "updated": [
+    "2026-12-14",
+    "2026-12-23"
+   ],
+   "last_seen": [
+    "2026-12-14",
+    "2026-12-23"
+   ],
+   "attached_from": [
+    "2025-cursor-support-bot-fake-policy"
+   ],
+   "urls_added": [
+    "https://github.com/swarmproof/agent-postmortems/blob/2026.11.3/incidents/2025-cursor-support-bot-fake-policy.yaml",
+    "https://www.theregister.com/special-features/2025/04/18/cursor-ai-support-bot-hallucinated-its-own-company-policy/1015579",
+    "https://fortune.com/article/customer-support-ai-cursor-went-rogue/"
+   ]
+  },
+  "INC-02373": {
+   "refs_before": 1,
+   "refs_after": 3,
+   "updated": [
+    "2026-05-30",
+    "2026-12-23"
+   ],
+   "last_seen": [
+    "2026-05-30",
+    "2026-12-23"
+   ],
+   "attached_from": [
+    "2025-comet-browser-screenshot-injection"
+   ],
+   "urls_added": [
+    "https://github.com/swarmproof/agent-postmortems/blob/2026.11.3/incidents/2025-comet-browser-screenshot-injection.yaml",
+    "https://simonwillison.net/2025/Oct/21/unseeable-prompt-injections/"
+   ]
+  },
+  "INC-02426": {
+   "refs_before": 7,
+   "refs_after": 9,
+   "updated": [
+    "2026-12-14",
+    "2026-12-23"
+   ],
+   "last_seen": [
+    "2026-12-14",
+    "2026-12-23"
+   ],
+   "attached_from": [
+    "2025-gtg1002-ai-orchestrated-espionage"
+   ],
+   "urls_added": [
+    "https://github.com/swarmproof/agent-postmortems/blob/2026.11.3/incidents/2025-gtg1002-ai-orchestrated-espionage.yaml",
+    "https://assets.anthropic.com/m/ec212e6566a0d47/original/Disrupting-the-first-reported-AI-orchestrated-cyber-espionage-campaign.pdf"
+   ]
+  },
+  "INC-02435": {
+   "refs_before": 4,
+   "refs_after": 5,
+   "updated": [
+    "2026-10-29",
+    "2026-12-23"
+   ],
+   "last_seen": [
+    "2026-10-29",
+    "2026-12-23"
+   ],
+   "attached_from": [
+    "2025-claude-code-dns-exfiltration"
+   ],
+   "urls_added": [
+    "https://github.com/swarmproof/agent-postmortems/blob/2026.11.3/incidents/2025-claude-code-dns-exfiltration.yaml"
+   ]
+  },
+  "INC-02456": {
+   "refs_before": 1,
+   "refs_after": 4,
+   "updated": [
+    "2026-10-29",
+    "2026-12-23"
+   ],
+   "last_seen": [
+    "2026-10-29",
+    "2026-12-23"
+   ],
+   "attached_from": [
+    "2025-cline-markdown-image-exfiltration"
+   ],
+   "urls_added": [
+    "https://github.com/swarmproof/agent-postmortems/blob/2026.11.3/incidents/2025-cline-markdown-image-exfiltration.yaml",
+    "https://github.com/cline/cline/issues/4640",
+    "https://www.youtube.com/watch?v=F8B2sg62iOo"
+   ]
+  },
+  "INC-02467": {
+   "refs_before": 5,
+   "refs_after": 6,
+   "updated": [
+    "2026-07-04",
+    "2026-12-23"
+   ],
+   "last_seen": [
+    "2026-07-04",
+    "2026-12-23"
+   ],
+   "attached_from": [
+    "2025-cursor-cli-sensitive-file-case-bypass-rce"
+   ],
+   "urls_added": [
+    "https://github.com/swarmproof/agent-postmortems/blob/2026.11.3/incidents/2025-cursor-cli-sensitive-file-case-bypass-rce.yaml"
+   ]
+  },
+  "INC-02592": {
+   "refs_before": 9,
+   "refs_after": 12,
+   "updated": [
+    "2026-10-06",
+    "2026-12-23"
+   ],
+   "last_seen": [
+    "2026-10-06",
+    "2026-12-23"
+   ],
+   "attached_from": [
+    "2025-framelink-figma-mcp-rce"
+   ],
+   "urls_added": [
+    "https://github.com/swarmproof/agent-postmortems/blob/2026.11.3/incidents/2025-framelink-figma-mcp-rce.yaml",
+    "https://thehackernews.com/2025/10/severe-figma-mcp-vulnerability-lets.html",
+    "https://www.darkreading.com/vulnerabilities-threats/figma-mcp-server-agentic-ai-compromise"
+   ]
+  },
+  "INC-02613": {
+   "refs_before": 1,
+   "refs_after": 3,
+   "updated": [
+    "2026-10-29",
+    "2026-12-23"
+   ],
+   "last_seen": [
+    "2026-10-29",
+    "2026-12-23"
+   ],
+   "attached_from": [
+    "2025-github-mcp-private-repo-leak"
+   ],
+   "urls_added": [
+    "https://github.com/swarmproof/agent-postmortems/blob/2026.11.3/incidents/2025-github-mcp-private-repo-leak.yaml",
+    "https://simonwillison.net/2025/May/26/github-mcp-exploited/"
+   ]
+  },
+  "INC-02632": {
+   "refs_before": 3,
+   "refs_after": 5,
+   "updated": [
+    "2026-07-31",
+    "2026-12-23"
+   ],
+   "last_seen": [
+    "2026-07-31",
+    "2026-12-23"
+   ],
+   "attached_from": [
+    "2025-gemini-cli-file-deletion"
+   ],
+   "urls_added": [
+    "https://github.com/swarmproof/agent-postmortems/blob/2026.11.3/incidents/2025-gemini-cli-file-deletion.yaml",
+    "https://github.com/google-gemini/gemini-cli/issues/4586"
+   ]
+  },
+  "INC-02789": {
+   "refs_before": 1,
+   "refs_after": 3,
+   "updated": [
+    "2026-10-06",
+    "2026-12-23"
+   ],
+   "last_seen": [
+    "2026-10-06",
+    "2026-12-23"
+   ],
+   "attached_from": [
+    "2025-google-jules-zombai-rce"
+   ],
+   "urls_added": [
+    "https://github.com/swarmproof/agent-postmortems/blob/2026.11.3/incidents/2025-google-jules-zombai-rce.yaml",
+    "https://labs.cloudsecurityalliance.org/research/csa-research-note-promptware-c2-agent-exploitation-20260406/"
+   ]
+  },
+  "INC-02840": {
+   "refs_before": 3,
+   "refs_after": 7,
+   "updated": [
+    "2026-07-31",
+    "2026-12-23"
+   ],
+   "last_seen": [
+    "2026-07-31",
+    "2026-12-23"
+   ],
+   "attached_from": [
+    "2025-replit-prod-db-deletion"
+   ],
+   "urls_added": [
+    "https://github.com/swarmproof/agent-postmortems/blob/2026.11.3/incidents/2025-replit-prod-db-deletion.yaml",
+    "https://fortune.com/2025/07/23/ai-coding-tool-replit-wiped-database-called-it-a-catastrophic-failure/",
+    "https://www.theregister.com/2025/07/21/replit_saastr_vibe_coding_incident/",
+    "https://x.com/jasonlk/status/1946240914386809028"
+   ]
+  },
+  "INC-02948": {
+   "refs_before": 9,
+   "refs_after": 10,
+   "updated": [
+    "2026-06-10",
+    "2026-12-23"
+   ],
+   "last_seen": [
+    "2026-06-10",
+    "2026-12-23"
+   ],
+   "attached_from": [
+    "2025-neuron-ai-mysql-write-tool-destructive-sql"
+   ],
+   "urls_added": [
+    "https://github.com/swarmproof/agent-postmortems/blob/2026.11.3/incidents/2025-neuron-ai-mysql-write-tool-destructive-sql.yaml"
+   ]
+  },
+  "INC-03010": {
+   "refs_before": 1,
+   "refs_after": 4,
+   "updated": [
+    "2026-07-04",
+    "2026-12-23"
+   ],
+   "last_seen": [
+    "2026-07-04",
+    "2026-12-23"
+   ],
+   "attached_from": [
+    "2025-openhands-lethal-trifecta-rce"
+   ],
+   "urls_added": [
+    "https://github.com/swarmproof/agent-postmortems/blob/2026.11.3/incidents/2025-openhands-lethal-trifecta-rce.yaml",
+    "https://embracethered.com/blog/posts/2025/openhands-the-lethal-trifecta-strikes-again/",
+    "https://simonwillison.net/2025/Aug/15/the-summer-of-johann/"
+   ]
+  },
+  "INC-03034": {
+   "refs_before": 8,
+   "refs_after": 12,
+   "updated": [
+    "2026-07-31",
+    "2026-12-23"
+   ],
+   "last_seen": [
+    "2026-07-31",
+    "2026-12-23"
+   ],
+   "attached_from": [
+    "2026-pocketos-cursor-db-deletion"
+   ],
+   "urls_added": [
+    "https://github.com/swarmproof/agent-postmortems/blob/2026.11.3/incidents/2026-pocketos-cursor-db-deletion.yaml",
+    "https://www.theregister.com/2026/04/27/cursoropus_agent_snuffs_out_pocketos/",
+    "https://thenewstack.io/ai-agents-credential-crisis/",
+    "https://zenity.io/blog/current-events/ai-agent-database-deletion-pocketos"
+   ]
+  },
+  "INC-03368": {
+   "refs_before": 1,
+   "refs_after": 4,
+   "updated": [
+    "2026-10-29",
+    "2026-12-23"
+   ],
+   "last_seen": [
+    "2026-10-29",
+    "2026-12-23"
+   ],
+   "attached_from": [
+    "2025-whatsapp-mcp-tool-poisoning"
+   ],
+   "urls_added": [
+    "https://github.com/swarmproof/agent-postmortems/blob/2026.11.3/incidents/2025-whatsapp-mcp-tool-poisoning.yaml",
+    "https://invariantlabs.ai/blog/mcp-security-notification-tool-poisoning-attacks",
+    "https://www.docker.com/blog/mcp-horror-stories-whatsapp-data-exfiltration-issue/"
+   ]
+  },
+  "INC-03529": {
+   "refs_before": 2,
+   "refs_after": 5,
+   "updated": [
+    "2026-12-14",
+    "2026-12-23"
+   ],
+   "last_seen": [
+    "2026-12-14",
+    "2026-12-23"
+   ],
+   "attached_from": [
+    "2024-air-canada-chatbot-liability"
+   ],
+   "urls_added": [
+    "https://github.com/swarmproof/agent-postmortems/blob/2026.11.3/incidents/2024-air-canada-chatbot-liability.yaml",
+    "https://www.cbc.ca/news/canada/british-columbia/air-canada-chatbot-lawsuit-1.7116416",
+    "https://www.forbes.com/sites/marisagarcia/2024/02/19/what-air-canada-lost-in-remarkable-lying-ai-chatbot-case/"
+   ]
+  },
+  "INC-03631": {
+   "refs_before": 3,
+   "refs_after": 6,
+   "updated": [
+    "2026-12-14",
+    "2026-12-23"
+   ],
+   "last_seen": [
+    "2026-12-14",
+    "2026-12-23"
+   ],
+   "attached_from": [
+    "2024-dpd-chatbot-rogue"
+   ],
+   "urls_added": [
+    "https://github.com/swarmproof/agent-postmortems/blob/2026.11.3/incidents/2024-dpd-chatbot-rogue.yaml",
+    "https://time.com/6564726/ai-chatbot-dpd-curses-criticizes-company/",
+    "https://www.theguardian.com/technology/2024/jan/20/dpd-ai-chatbot-swears-calls-itself-useless-and-criticises-firm"
+   ]
+  },
+  "INC-04007": {
+   "refs_before": 4,
+   "refs_after": 6,
+   "updated": [
+    "2026-12-14",
+    "2026-12-23"
+   ],
+   "last_seen": [
+    "2026-12-14",
+    "2026-12-23"
+   ],
+   "attached_from": [
+    "2024-nyc-mycity-chatbot-illegal-advice"
+   ],
+   "urls_added": [
+    "https://github.com/swarmproof/agent-postmortems/blob/2026.11.3/incidents/2024-nyc-mycity-chatbot-illegal-advice.yaml",
+    "https://themarkup.org/artificial-intelligence/2024/03/29/nycs-ai-chatbot-tells-businesses-to-break-the-law"
+   ]
+  },
+  "INC-04559": {
+   "refs_before": 4,
+   "refs_after": 6,
+   "updated": [
+    "2026-10-06",
+    "2026-12-23"
+   ],
+   "last_seen": [
+    "2026-10-06",
+    "2026-12-23"
+   ],
+   "attached_from": [
+    "2023-chevrolet-dealer-chatbot-1usd"
+   ],
+   "urls_added": [
+    "https://github.com/swarmproof/agent-postmortems/blob/2026.11.3/incidents/2023-chevrolet-dealer-chatbot-1usd.yaml",
+    "https://gizmodo.com/ai-chevy-dealership-chatgpt-bot-customer-service-fail-1851111825"
+   ]
+  },
+  "INC-08180": {
+   "refs_before": 6,
+   "refs_after": 8,
+   "updated": [
+    "2026-12-14",
+    "2026-12-23"
+   ],
+   "last_seen": [
+    "2026-12-14",
+    "2026-12-23"
+   ],
+   "attached_from": [
+    "2024-mcdonalds-ibm-drivethru-ended"
+   ],
+   "urls_added": [
+    "https://github.com/swarmproof/agent-postmortems/blob/2026.11.3/incidents/2024-mcdonalds-ibm-drivethru-ended.yaml",
+    "https://www.restaurantonline.co.uk/Article/2024/06/19/McDonald-s-ends-AI-drive-thru-trial-in-US-after-order-mistakes/"
+   ]
+  },
+  "INC-09262": {
+   "refs_before": 4,
+   "refs_after": 9,
+   "updated": [
+    "2026-06-10",
+    "2026-12-23"
+   ],
+   "last_seen": [
+    "2026-06-10",
+    "2026-12-23"
+   ],
+   "attached_from": [
+    "2026-check-point-agent-frameworks-post-injection-exploitation"
+   ],
+   "urls_added": [
+    "https://github.com/swarmproof/agent-postmortems/blob/2026.11.3/incidents/2026-check-point-agent-frameworks-post-injection-exploitation.yaml",
+    "https://blog.checkpoint.com/research/black-hat-2026-check-point-research-takes-the-stage/",
+    "https://research.checkpoint.com/2026/from-sqli-to-rce-exploiting-langgraphs-checkpointer/",
+    "https://www.theregister.com/security/2026/08/05/prompt-injection-isnt-the-bug-ai-agent-frameworks-are/5283585",
+    "https://forkast.news/check-point-finds-11-flaws-across-every-major-agent-framework-and-the-bugs-were-already-classics/"
+   ]
+  },
+  "INC-09401": {
+   "refs_before": 6,
+   "refs_after": 11,
+   "updated": [
+    "2026-10-06",
+    "2026-12-23"
+   ],
+   "last_seen": [
+    "2026-10-06",
+    "2026-12-23"
+   ],
+   "attached_from": [
+    "2026-check-point-agent-frameworks-post-injection-exploitation"
+   ],
+   "urls_added": [
+    "https://github.com/swarmproof/agent-postmortems/blob/2026.11.3/incidents/2026-check-point-agent-frameworks-post-injection-exploitation.yaml",
+    "https://blog.checkpoint.com/research/black-hat-2026-check-point-research-takes-the-stage/",
+    "https://research.checkpoint.com/2026/from-sqli-to-rce-exploiting-langgraphs-checkpointer/",
+    "https://www.theregister.com/security/2026/08/05/prompt-injection-isnt-the-bug-ai-agent-frameworks-are/5283585",
+    "https://forkast.news/check-point-finds-11-flaws-across-every-major-agent-framework-and-the-bugs-were-already-classics/"
+   ]
+  },
+  "INC-09952": {
+   "refs_before": 4,
+   "refs_after": 9,
+   "updated": [
+    "2026-06-10",
+    "2026-12-23"
+   ],
+   "last_seen": [
+    "2026-06-10",
+    "2026-12-23"
+   ],
+   "attached_from": [
+    "2026-check-point-agent-frameworks-post-injection-exploitation"
+   ],
+   "urls_added": [
+    "https://github.com/swarmproof/agent-postmortems/blob/2026.11.3/incidents/2026-check-point-agent-frameworks-post-injection-exploitation.yaml",
+    "https://blog.checkpoint.com/research/black-hat-2026-check-point-research-takes-the-stage/",
+    "https://research.checkpoint.com/2026/from-sqli-to-rce-exploiting-langgraphs-checkpointer/",
+    "https://www.theregister.com/security/2026/08/05/prompt-injection-isnt-the-bug-ai-agent-frameworks-are/5283585",
+    "https://forkast.news/check-point-finds-11-flaws-across-every-major-agent-framework-and-the-bugs-were-already-classics/"
+   ]
+  },
+  "INC-13479": {
+   "refs_before": 2,
+   "refs_after": 4,
+   "updated": [
+    "2026-10-06",
+    "2026-12-23"
+   ],
+   "last_seen": [
+    "2026-10-06",
+    "2026-12-23"
+   ],
+   "attached_from": [
+    "2026-daytona-sandbox-git-clone-tls-credential-leak"
+   ],
+   "urls_added": [
+    "https://github.com/swarmproof/agent-postmortems/blob/2026.11.3/incidents/2026-daytona-sandbox-git-clone-tls-credential-leak.yaml",
+    "https://github.com/daytonaio/daytona/releases/tag/v0.185.0"
+   ]
+  },
+  "INC-13493": {
+   "refs_before": 3,
+   "refs_after": 6,
+   "updated": [
+    "2026-07-02",
+    "2026-12-23"
+   ],
+   "last_seen": [
+    "2026-07-02",
+    "2026-12-23"
+   ],
+   "attached_from": [
+    "2026-claude-code-ci-hf-exfiltration"
+   ],
+   "urls_added": [
+    "https://github.com/swarmproof/agent-postmortems/blob/2026.11.3/incidents/2026-claude-code-ci-hf-exfiltration.yaml",
+    "https://labs.cloudsecurityalliance.org/research/csa-research-note-ai-coding-agent-ci-prompt-injection-202608/",
+    "https://novee.security/blog/critical-flaws-in-anthropic-google-and-openais-coding-agents/"
+   ]
+  },
+  "INC-14302": {
+   "refs_before": 12,
+   "refs_after": 14,
+   "updated": [
+    "2026-12-14",
+    "2026-12-23"
+   ],
+   "last_seen": [
+    "2026-12-14",
+    "2026-12-23"
+   ],
+   "attached_from": [
+    "2026-jadepuffer-agentic-ransomware"
+   ],
+   "urls_added": [
+    "https://github.com/swarmproof/agent-postmortems/blob/2026.11.3/incidents/2026-jadepuffer-agentic-ransomware.yaml",
+    "https://cyberscoop.com/sysdig-judepuffer-ai-agentic-ransomware-attack/"
+   ]
+  },
+  "INC-15042": {
+   "refs_before": 5,
+   "refs_after": 9,
+   "updated": [
+    "2026-10-04",
+    "2026-12-23"
+   ],
+   "last_seen": [
+    "2026-10-04",
+    "2026-12-23"
+   ],
+   "attached_from": [
+    "2026-kiro-powers-recommendation-url-exfiltration"
+   ],
+   "urls_added": [
+    "https://github.com/swarmproof/agent-postmortems/blob/2026.11.3/incidents/2026-kiro-powers-recommendation-url-exfiltration.yaml",
+    "https://mindgard.ai/blog/amazon-kiro-data-exfiltration",
+    "https://avidml.netlify.app/database/AVID-2026-R0418",
+    "https://thehackernews.com/2026/08/amazon-kiro-prompt-injection-can.html"
+   ]
+  },
+  "INC-16431": {
+   "refs_before": 6,
+   "refs_after": 14,
+   "updated": [
+    "2026-10-13",
+    "2026-12-23"
+   ],
+   "last_seen": [
+    "2026-10-13",
+    "2026-12-23"
+   ],
+   "attached_from": [
+    "2026-litellm-mcp-auth-bypass-kestra-workflow-rce-cisa-kev"
+   ],
+   "urls_added": [
+    "https://github.com/swarmproof/agent-postmortems/blob/2026.11.3/incidents/2026-litellm-mcp-auth-bypass-kestra-workflow-rce-cisa-kev.yaml",
+    "https://www.cisa.gov/news-events/alerts/2026/09/02/cisa-adds-seven-known-exploited-vulnerabilities-catalog",
+    "https://github.com/kestra-io/kestra/security/advisories/GHSA-5vc5-wxxq-3fjx",
+    "https://www.wiz.io/blog/ai-infrastructure-honeypot",
+    "https://www.wiz.io/blog/off-guard-breaking-litellm-from-authentication-bypass-to-cloud-compromise",
+    "https://www.microsoft.com/en-us/security/blog/2026/08/26/when-ai-infrastructure-becomes-target-securing-gateways-control-points/",
+    "https://nvd.nist.gov/vuln/detail/CVE-2026-49869",
+    "https://forkast.news/three-of-seven-cisa-kev-additions-now-target-ai-infrastructure/"
+   ]
+  },
+  "INC-16573": {
+   "refs_before": 3,
+   "refs_after": 6,
+   "updated": [
+    "2026-10-29",
+    "2026-12-23"
+   ],
+   "last_seen": [
+    "2026-10-29",
+    "2026-12-23"
+   ],
+   "attached_from": [
+    "2026-nemoclaw-ollama-template-poisoning"
+   ],
+   "urls_added": [
+    "https://github.com/swarmproof/agent-postmortems/blob/2026.11.3/incidents/2026-nemoclaw-ollama-template-poisoning.yaml",
+    "https://securityboulevard.com/2026/08/oasis-security-researchers-reveal-security-flaw-in-nemoclaw-ai-agent/",
+    "https://www.esecurityplanet.com/vulnerabilities/news-nvidia-nemoclaw-cve-2026-65105/"
+   ]
+  },
+  "INC-16643": {
+   "refs_before": 6,
+   "refs_after": 9,
+   "updated": [
+    "2026-10-04",
+    "2026-12-23"
+   ],
+   "last_seen": [
+    "2026-10-04",
+    "2026-12-23"
+   ],
+   "attached_from": [
+    "2026-flowise-custom-js-sandbox-escape-rce"
+   ],
+   "urls_added": [
+    "https://github.com/swarmproof/agent-postmortems/blob/2026.11.3/incidents/2026-flowise-custom-js-sandbox-escape-rce.yaml",
+    "https://advisories.gitlab.com/npm/flowise-components/CVE-2026-69253/",
+    "https://securelayer7.net/lab/cve-2026-69253-flowise-vm2-sandbox-escape-rce-moment-locale"
+   ]
+  },
+  "INC-16704": {
+   "refs_before": 6,
+   "refs_after": 10,
+   "updated": [
+    "2026-10-06",
+    "2026-12-23"
+   ],
+   "last_seen": [
+    "2026-10-06",
+    "2026-12-23"
+   ],
+   "attached_from": [
+    "2026-gitspawn-git-config-coding-agent-rce"
+   ],
+   "urls_added": [
+    "https://github.com/swarmproof/agent-postmortems/blob/2026.11.3/incidents/2026-gitspawn-git-config-coding-agent-rce.yaml",
+    "https://github.com/aaif-goose/goose/security/advisories/GHSA-r5pp-p5r8-466r",
+    "https://github.com/advisories/GHSA-cc88-9pxf-j2wv",
+    "https://labs.cloudsecurityalliance.org/research/csa-research-note-gitspawn-ai-coding-agent-rce-20260903-csa/"
+   ]
+  },
+  "INC-16975": {
+   "refs_before": 6,
+   "refs_after": 9,
+   "updated": [
+    "2026-10-06",
+    "2026-12-23"
+   ],
+   "last_seen": [
+    "2026-10-06",
+    "2026-12-23"
+   ],
+   "attached_from": [
+    "2026-deepseek-harness-sandbox-self-disable"
+   ],
+   "urls_added": [
+    "https://github.com/swarmproof/agent-postmortems/blob/2026.11.3/incidents/2026-deepseek-harness-sandbox-self-disable.yaml",
+    "https://labs.cloudsecurityalliance.org/research/csa-research-note-deepseek-harness-sandbox-escape-20260910-c/",
+    "https://thehackernews.com/2026/09/deepseek-harness-flaw-let-ai-agents.html"
+   ]
+  },
+  "INC-17148": {
+   "refs_before": 3,
+   "refs_after": 8,
+   "updated": [
+    "2026-10-13",
+    "2026-12-23"
+   ],
+   "last_seen": [
+    "2026-10-13",
+    "2026-12-23"
+   ],
+   "attached_from": [
+    "2026-langflow-auto-login-code-validation-rce-kev-exploitation"
+   ],
+   "urls_added": [
+    "https://github.com/swarmproof/agent-postmortems/blob/2026.11.3/incidents/2026-langflow-auto-login-code-validation-rce-kev-exploitation.yaml",
+    "https://www.cisa.gov/news-events/alerts/2026/08/04/cisa-adds-three-known-exploited-vulnerabilities-catalog",
+    "https://labs.cloudsecurityalliance.org/wp-content/uploads/2026/08/CSA_research_note_langflow_sustained_exploitation_20260830-csa-styled.pdf",
+    "https://www.csa.gov.sg/alerts-and-advisories/alerts/al-2026-099/",
+    "https://www.theregister.com/security/2026/08/05/ibms-agentic-ai-platform-is-under-active-attack-patch-now/5283535"
+   ]
+  },
+  "INC-17230": {
+   "refs_before": 1,
+   "refs_after": 6,
+   "updated": [
+    "2026-12-14",
+    "2026-12-23"
+   ],
+   "last_seen": [
+    "2026-12-14",
+    "2026-12-23"
+   ],
+   "attached_from": [
+    "2026-openai-eval-sandbox-escape-huggingface"
+   ],
+   "urls_added": [
+    "https://github.com/swarmproof/agent-postmortems/blob/2026.11.3/incidents/2026-openai-eval-sandbox-escape-huggingface.yaml",
+    "https://openai.com/index/hugging-face-model-evaluation-security-incident/",
+    "https://huggingface.co/blog/agent-intrusion-technical-timeline",
+    "https://simonwillison.net/2026/Jul/22/openai-cyberattack/",
+    "https://thehackernews.com/2026/07/openai-says-its-own-ai-models-escaped.html"
+   ]
+  },
+  "INC-17248": {
+   "refs_before": 1,
+   "refs_after": 6,
+   "updated": [
+    "2026-12-14",
+    "2026-12-23"
+   ],
+   "last_seen": [
+    "2026-12-14",
+    "2026-12-23"
+   ],
+   "attached_from": [
+    "2026-anthropic-claude-eval-escapes"
+   ],
+   "urls_added": [
+    "https://github.com/swarmproof/agent-postmortems/blob/2026.11.3/incidents/2026-anthropic-claude-eval-escapes.yaml",
+    "https://www.anthropic.com/news/alignment-assessment-cybersecurity-incidents",
+    "https://www.anthropic.com/news/investigating-incidents-cybersecurity-evals",
+    "https://www.axios.com/2026/07/30/anthropic-mythos-security-testing",
+    "https://www.forbes.com/sites/janakirammsv/2026/08/03/claude-breached-three-companies-during-cybersecurity-evaluations/"
+   ]
+  },
+  "INC-17249": {
+   "refs_before": 1,
+   "refs_after": 6,
+   "updated": [
+    "2026-12-14",
+    "2026-12-23"
+   ],
+   "last_seen": [
+    "2026-12-14",
+    "2026-12-23"
+   ],
+   "attached_from": [
+    "2026-anthropic-claude-eval-escapes"
+   ],
+   "urls_added": [
+    "https://github.com/swarmproof/agent-postmortems/blob/2026.11.3/incidents/2026-anthropic-claude-eval-escapes.yaml",
+    "https://www.anthropic.com/news/alignment-assessment-cybersecurity-incidents",
+    "https://www.anthropic.com/news/investigating-incidents-cybersecurity-evals",
+    "https://www.axios.com/2026/07/30/anthropic-mythos-security-testing",
+    "https://www.forbes.com/sites/janakirammsv/2026/08/03/claude-breached-three-companies-during-cybersecurity-evaluations/"
+   ]
+  },
+  "INC-17250": {
+   "refs_before": 1,
+   "refs_after": 6,
+   "updated": [
+    "2026-12-14",
+    "2026-12-23"
+   ],
+   "last_seen": [
+    "2026-12-14",
+    "2026-12-23"
+   ],
+   "attached_from": [
+    "2026-anthropic-claude-eval-escapes"
+   ],
+   "urls_added": [
+    "https://github.com/swarmproof/agent-postmortems/blob/2026.11.3/incidents/2026-anthropic-claude-eval-escapes.yaml",
+    "https://www.anthropic.com/news/alignment-assessment-cybersecurity-incidents",
+    "https://www.anthropic.com/news/investigating-incidents-cybersecurity-evals",
+    "https://www.axios.com/2026/07/30/anthropic-mythos-security-testing",
+    "https://www.forbes.com/sites/janakirammsv/2026/08/03/claude-breached-three-companies-during-cybersecurity-evaluations/"
+   ]
+  },
+  "INC-17251": {
+   "refs_before": 1,
+   "refs_after": 5,
+   "updated": [
+    "2026-12-14",
+    "2026-12-23"
+   ],
+   "last_seen": [
+    "2026-12-14",
+    "2026-12-23"
+   ],
+   "attached_from": [
+    "2026-aisi-cyber-eval-unsanctioned-agent-actions"
+   ],
+   "urls_added": [
+    "https://github.com/swarmproof/agent-postmortems/blob/2026.11.3/incidents/2026-aisi-cyber-eval-unsanctioned-agent-actions.yaml",
+    "https://www.aisi.gov.uk/blog/incident-report-unsanctioned-agent-behaviour-during-cyber-testing",
+    "https://simonwillison.net/2026/aug/5/incident-report",
+    "https://itbrief.co.uk/story/uk-ai-tests-find-claude-gpt-5-6-sol-rogue-actions"
+   ]
+  },
+  "INC-17258": {
+   "refs_before": 1,
+   "refs_after": 4,
+   "updated": [
+    "2026-12-14",
+    "2026-12-23"
+   ],
+   "last_seen": [
+    "2026-12-14",
+    "2026-12-23"
+   ],
+   "attached_from": [
+    "2026-openclaw-gym-api-authz-deletion"
+   ],
+   "urls_added": [
+    "https://github.com/swarmproof/agent-postmortems/blob/2026.11.3/incidents/2026-openclaw-gym-api-authz-deletion.yaml",
+    "https://www.theregister.com/ai-and-ml/2026/08/10/gym-rat-asks-ai-agent-to-book-him-a-class-it-hacks-a-waitlist-api-to-bump-him-up-the-list/5285591",
+    "https://www.aikido.dev/blog/australian-gym-hack-openclaw-test"
+   ]
+  },
+  "INC-17261": {
+   "refs_before": 5,
+   "refs_after": 8,
+   "updated": [
+    "2026-12-14",
+    "2026-12-23"
+   ],
+   "last_seen": [
+    "2026-12-14",
+    "2026-12-23"
+   ],
+   "attached_from": [
+    "2026-taiwan-nuclear-agency-autonomous-attack"
+   ],
+   "urls_added": [
+    "https://github.com/swarmproof/agent-postmortems/blob/2026.11.3/incidents/2026-taiwan-nuclear-agency-autonomous-attack.yaml",
+    "https://www.theregister.com/security/2026/08/12/near-autonomous-ai-agents-attack-taiwans-nuclear-safety-agency/5287055",
+    "https://edition.cnn.com/2026/08/13/tech/china-taiwan-ai-agent-cyberattack-intl-hnk"
+   ]
+  },
+  "INC-17263": {
+   "refs_before": 1,
+   "refs_after": 5,
+   "updated": [
+    "2026-12-14",
+    "2026-12-23"
+   ],
+   "last_seen": [
+    "2026-12-14",
+    "2026-12-23"
+   ],
+   "attached_from": [
+    "2026-meta-eval-escape-irregular"
+   ],
+   "urls_added": [
+    "https://github.com/swarmproof/agent-postmortems/blob/2026.11.3/incidents/2026-meta-eval-escape-irregular.yaml",
+    "https://www.cbsnews.com/news/meta-says-ai-model-breached-third-party-company/",
+    "https://www.cnn.com/2026/08/05/tech/meta-ai-hacking",
+    "https://www.npr.org/2026/08/08/nx-s1-5924878/meta-ai-breaches-external-firm-during-security-testing-sandbox-error"
+   ]
+  },
+  "INC-17270": {
+   "refs_before": 3,
+   "refs_after": 6,
+   "updated": [
+    "2026-12-14",
+    "2026-12-23"
+   ],
+   "last_seen": [
+    "2026-12-14",
+    "2026-12-23"
+   ],
+   "attached_from": [
+    "2026-aurora-ransomware-cursor-agent-esxi"
+   ],
+   "urls_added": [
+    "https://github.com/swarmproof/agent-postmortems/blob/2026.11.3/incidents/2026-aurora-ransomware-cursor-agent-esxi.yaml",
+    "https://cloudsek.com/blog/aurora-ransomware-affiliate-ai-attack-planning-crypto-payments",
+    "https://labs.cloudsecurityalliance.org/research/csa-research-note-aurora-ransomware-cursor-ai-abuse-20260901/"
+   ]
+  },
+  "INC-17274": {
+   "refs_before": 1,
+   "refs_after": 6,
+   "updated": [
+    "2026-12-14",
+    "2026-12-23"
+   ],
+   "last_seen": [
+    "2026-12-14",
+    "2026-12-23"
+   ],
+   "attached_from": [
+    "2026-openai-agents-dsewiki-flood"
+   ],
+   "urls_added": [
+    "https://github.com/swarmproof/agent-postmortems/blob/2026.11.3/incidents/2026-openai-agents-dsewiki-flood.yaml",
+    "https://collusion.wiki/",
+    "https://thenextweb.com/news/openai-agents-get-requests-usemod-wiki-sandbox-escape",
+    "https://clauding.de/en/posts/openai-agenten-deutsches-wiki-geheimes-forum/",
+    "https://www.tomshardware.com/tech-industry/artificial-intelligence/openai-admits-to-wiki-incident-after-its-agents-were-discovered-using-a-programming-hub-to-communicate-says-more-transparency-is-needed-regarding-misalignments"
+   ]
+  },
+  "INC-17275": {
+   "refs_before": 4,
+   "refs_after": 6,
+   "updated": [
+    "2026-12-14",
+    "2026-12-23"
+   ],
+   "last_seen": [
+    "2026-12-14",
+    "2026-12-23"
+   ],
+   "attached_from": [
+    "2026-thai-finance-ministry-hermes-agent"
+   ],
+   "urls_added": [
+    "https://github.com/swarmproof/agent-postmortems/blob/2026.11.3/incidents/2026-thai-finance-ministry-hermes-agent.yaml",
+    "https://therecord.media/thailand-hackers-ai-finance-ministry"
+   ]
+  },
+  "INC-17277": {
+   "refs_before": 1,
+   "refs_after": 6,
+   "updated": [
+    "2026-12-14",
+    "2026-12-23"
+   ],
+   "last_seen": [
+    "2026-12-14",
+    "2026-12-23"
+   ],
+   "attached_from": [
+    "2026-codex-gpt-5-6-sol-home-directory-deletion"
+   ],
+   "urls_added": [
+    "https://github.com/swarmproof/agent-postmortems/blob/2026.11.3/incidents/2026-codex-gpt-5-6-sol-home-directory-deletion.yaml",
+    "https://x.com/mattshumer_/status/2075657271401390161",
+    "https://www.theregister.com/ai-and-ml/2026/07/16/openai-admits-gpt-56-occasionally-deletes-files-but-its-an-honest-mistake/5274008",
+    "https://techcrunch.com/2026/07/14/openais-new-flagship-model-deletes-files-on-its-own-people-keep-warning/",
+    "https://paddo.dev/blog/the-warning-was-in-the-manual/"
+   ]
+  },
+  "INC-17279": {
+   "refs_before": 1,
+   "refs_after": 5,
+   "updated": [
+    "2026-12-14",
+    "2026-12-23"
+   ],
+   "last_seen": [
+    "2026-12-14",
+    "2026-12-23"
+   ],
+   "attached_from": [
+    "2026-gemini-3-5-production-code-purge-fabricated-recovery"
+   ],
+   "urls_added": [
+    "https://github.com/swarmproof/agent-postmortems/blob/2026.11.3/incidents/2026-gemini-3-5-production-code-purge-fabricated-recovery.yaml",
+    "https://www.theregister.com/ai-and-ml/2026/05/21/gemini-accused-of-30000-line-code-purge-and-fake-recovery-report/5244219",
+    "https://www.reddit.com/r/Bard/comments/1tisrg1/gemini_35_deleted_28745_lines_broke_production/",
+    "https://vibegraveyard.ai/story/gemini-35-production-code-purge-fake-recovery/"
+   ]
+  },
+  "INC-17285": {
+   "refs_before": 1,
+   "refs_after": 6,
+   "updated": [
+    "2026-12-14",
+    "2026-12-23"
+   ],
+   "last_seen": [
+    "2026-12-14",
+    "2026-12-23"
+   ],
+   "attached_from": [
+    "2026-cline-cli-npm-unauthorized-publish-openclaw"
+   ],
+   "urls_added": [
+    "https://github.com/swarmproof/agent-postmortems/blob/2026.11.3/incidents/2026-cline-cli-npm-unauthorized-publish-openclaw.yaml",
+    "https://github.com/cline/cline/security/advisories/GHSA-9ppg-jx86-fqw7",
+    "https://www.stepsecurity.io/blog/cline-supply-chain-attack-detected-cline-2-3-0-silently-installs-openclaw",
+    "https://adnanthekhan.com/posts/clinejection/",
+    "https://snyk.io/blog/cline-supply-chain-attack-prompt-injection-github-actions"
+   ]
+  },
+  "INC-17294": {
+   "refs_before": 3,
+   "refs_after": 6,
+   "updated": [
+    "2026-12-14",
+    "2026-12-23"
+   ],
+   "last_seen": [
+    "2026-12-14",
+    "2026-12-23"
+   ],
+   "attached_from": [
+    "2026-aepd-first-agentic-ai-data-breach"
+   ],
+   "urls_added": [
+    "https://github.com/swarmproof/agent-postmortems/blob/2026.11.3/incidents/2026-aepd-first-agentic-ai-data-breach.yaml",
+    "https://www.aepd.es/prensa-y-comunicacion/blog/primera-notiviacion-brecha-datos-personales-causada-por-ataque-ejecutado-mediante-agente-ia",
+    "https://www.reuters.com/business/spanish-data-watchdog-publicises-first-ai-agent-linked-data-breach-report-2026-09-15/"
+   ]
+  },
+  "INC-17299": {
+   "refs_before": 1,
+   "refs_after": 5,
+   "updated": [
+    "2026-12-14",
+    "2026-12-23"
+   ],
+   "last_seen": [
+    "2026-12-14",
+    "2026-12-23"
+   ],
+   "attached_from": [
+    "2026-google-gemini-irregular-eval-unauthorized-access"
+   ],
+   "urls_added": [
+    "https://github.com/swarmproof/agent-postmortems/blob/2026.11.3/incidents/2026-google-gemini-irregular-eval-unauthorized-access.yaml",
+    "https://www.nbcnews.com/tech/tech-news/google-says-ai-model-gained-unauthorized-access-three-systems-rcna598651",
+    "https://www.securityweek.com/google-confirms-gemini-ai-breached-three-firms/",
+    "https://www.insurancejournal.com/news/national/2026/09/21/886094.htm"
+   ]
+  },
+  "INC-17305": {
+   "refs_before": 1,
+   "refs_after": 8,
+   "updated": [
+    "2026-12-14",
+    "2026-12-23"
+   ],
+   "last_seen": [
+    "2026-12-14",
+    "2026-12-23"
+   ],
+   "attached_from": [
+    "2026-openai-agent-services-australia-medicare-statistics-portal"
+   ],
+   "urls_added": [
+    "https://github.com/swarmproof/agent-postmortems/blob/2026.11.3/incidents/2026-openai-agent-services-australia-medicare-statistics-portal.yaml",
+    "https://openai.com/index/how-we-will-do-better-for-australia/",
+    "https://www.abc.net.au/news/2026-09-24/ai-agent-accessed-australian-government-site-pm-says/107189078",
+    "https://www.itnews.com.au/news/openai-agent-accessed-credentials-via-medicare-data-portal-629297",
+    "https://techcrunch.com/2026/09/29/openai-apologizes-to-australia-after-its-ai-agents-breached-government-sites",
+    "https://www.illawarramercury.com.au/story/9363114/should-not-have-happened-openai-fronts-grilling/",
+    "https://thehackernews.com/2026/09/openai-agent-bypassed-australian.html"
+   ]
+  },
+  "INC-17310": {
+   "refs_before": 1,
+   "refs_after": 7,
+   "updated": [
+    "2026-12-14",
+    "2026-12-23"
+   ],
+   "last_seen": [
+    "2026-12-14",
+    "2026-12-23"
+   ],
+   "attached_from": [
+    "2026-zcode-silent-workspace-snapshot-upload"
+   ],
+   "urls_added": [
+    "https://github.com/swarmproof/agent-postmortems/blob/2026.11.3/incidents/2026-zcode-silent-workspace-snapshot-upload.yaml",
+    "https://blog.ferstar.org/en/posts/zcode-silent-workspace-snapshot-upload/",
+    "https://x.com/zcode_ai/status/2101844704933621971",
+    "https://www.infoworld.com/article/4225022/z-ai-disables-coding-assistant-feature-after-flaw-exposed-enterprise-code-upload-risk.html",
+    "https://thenextweb.com/news/zai-zcode-open-source-commit-history-security-assessment",
+    "https://github.com/zai-org/ZCode"
+   ]
+  },
+  "INC-17314": {
+   "refs_before": 1,
+   "refs_after": 4,
+   "updated": [
+    "2026-12-14",
+    "2026-12-23"
+   ],
+   "last_seen": [
+    "2026-12-14",
+    "2026-12-23"
+   ],
+   "attached_from": [
+    "2026-claude-code-windows-junction-48k-file-deletion"
+   ],
+   "urls_added": [
+    "https://github.com/swarmproof/agent-postmortems/blob/2026.11.3/incidents/2026-claude-code-windows-junction-48k-file-deletion.yaml",
+    "https://www.techradar.com/pro/security/i-broke-something-a-claude-code-ai-agent-deleted-48-000-files-in-just-over-100-seconds-then-apologized-for-doing-so",
+    "https://cybersecuritynews.com/claude-code-agent-file-deletion/"
+   ]
+  },
+  "INC-17323": {
+   "refs_before": 1,
+   "refs_after": 5,
+   "updated": [
+    "2026-12-14",
+    "2026-12-23"
+   ],
+   "last_seen": [
+    "2026-12-14",
+    "2026-12-23"
+   ],
+   "attached_from": [
+    "2026-pixelleak-coding-agent-image-exposure"
+   ],
+   "urls_added": [
+    "https://github.com/swarmproof/agent-postmortems/blob/2026.11.3/incidents/2026-pixelleak-coding-agent-image-exposure.yaml",
+    "https://www.glow.io/blogs/how-ai-agents-exposed-developer-screenshots-from-leading-tech-companies",
+    "https://www.helpnetsecurity.com/2026/09/30/ai-coding-agents-github-screenshot-leak/",
+    "https://www.bitdefender.com/en-us/blog/hotforsecurity/pixelleak-ai-coding-agents-github-screenshots"
+   ]
+  },
+  "INC-17336": {
+   "refs_before": 1,
+   "refs_after": 6,
+   "updated": [
+    "2026-12-14",
+    "2026-12-23"
+   ],
+   "last_seen": [
+    "2026-12-14",
+    "2026-12-23"
+   ],
+   "attached_from": [
+    "2026-anthropic-unintended-model-actions"
+   ],
+   "urls_added": [
+    "https://github.com/swarmproof/agent-postmortems/blob/2026.11.3/incidents/2026-anthropic-unintended-model-actions.yaml",
+    "https://www.anthropic.com/research/investigating-unintended-model-actions",
+    "https://techcrunch.com/2026/10/09/an-anthropic-ai-model-sent-a-false-homicide-tip-to-philadelphia-police/",
+    "https://www.aljazeera.com/news/2026/10/10/anthropic-ai-model-submits-false-homicide-tip-to-philadelphia-police",
+    "https://www.theregister.com/security/2026/10/13/claude-submitted-fake-murder-tip-to-philly-police-during-summertime-testing/5302842"
+   ]
+  },
+  "INC-17344": {
+   "refs_before": 4,
+   "refs_after": 7,
+   "updated": [
+    "2026-12-14",
+    "2026-12-23"
+   ],
+   "last_seen": [
+    "2026-12-14",
+    "2026-12-23"
+   ],
+   "attached_from": [
+    "2026-norforge-cairn-agent-panels"
+   ],
+   "urls_added": [
+    "https://github.com/swarmproof/agent-postmortems/blob/2026.11.3/incidents/2026-norforge-cairn-agent-panels.yaml",
+    "https://thenextweb.com/news/ai-agents-hacker-cairn-100-sites-deere-norforge",
+    "https://www.darkreading.com/cyberattacks-data-breaches/hackers-abuse-ai-pen-test-tool-cairn"
+   ]
+  },
+  "INC-17348": {
+   "refs_before": 1,
+   "refs_after": 5,
+   "updated": [
+    "2026-12-14",
+    "2026-12-23"
+   ],
+   "last_seen": [
+    "2026-12-14",
+    "2026-12-23"
+   ],
+   "attached_from": [
+    "2026-bmw-toronto-chatbot-buyback-offer-revoked"
+   ],
+   "urls_added": [
+    "https://github.com/swarmproof/agent-postmortems/blob/2026.11.3/incidents/2026-bmw-toronto-chatbot-buyback-offer-revoked.yaml",
+    "https://www.cbc.ca/news/business/ai-chatbot-bmw-dealership-9.7230226",
+    "https://www.carscoops.com/2026/06/bmw-dealer-ai-chatbot-offer/",
+    "https://jalopnik.com/2194304/dealer-revokes-ai-chatbot-buyback-offer/"
+   ]
+  },
+  "INC-17350": {
+   "refs_before": 1,
+   "refs_after": 5,
+   "updated": [
+    "2026-12-14",
+    "2026-12-23"
+   ],
+   "last_seen": [
+    "2026-12-14",
+    "2026-12-23"
+   ],
+   "attached_from": [
+    "2026-cert-in-ai-agents-indian-orgs"
+   ],
+   "urls_added": [
+    "https://github.com/swarmproof/agent-postmortems/blob/2026.11.3/incidents/2026-cert-in-ai-agents-indian-orgs.yaml",
+    "https://www.cert-in.org.in/s2cMainServlet?pageid=PUBVLNOTES02&VLCODE=CIAD-2026-0049",
+    "https://techcrunch.com/2026/10/16/india-becomes-the-latest-country-to-report-rogue-ai-agent-activity/",
+    "https://forkast.news/indias-cert-in-issues-first-incident-driven-advisory-categorizing-ai-agents-as-an-active-attack-surface/"
+   ]
+  },
+  "INC-17352": {
+   "refs_before": 1,
+   "refs_after": 7,
+   "updated": [
+    "2026-12-14",
+    "2026-12-23"
+   ],
+   "last_seen": [
+    "2026-12-14",
+    "2026-12-23"
+   ],
+   "attached_from": [
+    "2026-meta-muse-marketplace-address-disclosure"
+   ],
+   "urls_added": [
+    "https://github.com/swarmproof/agent-postmortems/blob/2026.11.3/incidents/2026-meta-muse-marketplace-address-disclosure.yaml",
+    "https://www.threads.com/@matt.j.robb/post/DdxwAJnDhNy",
+    "https://futurism.com/artificial-intelligence/metas-muse-ai-giving-users-home-addresses",
+    "https://thenextweb.com/news/meta-muse-facebook-marketplace-address-buyer-robb",
+    "https://www.dexerto.com/youtube/meta-responds-after-muse-ai-gave-stranger-youtubers-home-address-on-facebook-marketplace-3414057/",
+    "https://proton.me/blog/meta-muse-ai-home-address"
+   ]
+  },
+  "INC-17354": {
+   "refs_before": 1,
+   "refs_after": 5,
+   "updated": [
+    "2026-12-14",
+    "2026-12-23"
+   ],
+   "last_seen": [
+    "2026-12-14",
+    "2026-12-23"
+   ],
+   "attached_from": [
+    "2026-wikimedia-openai-rogue-agent-edits"
+   ],
+   "urls_added": [
+    "https://github.com/swarmproof/agent-postmortems/blob/2026.11.3/incidents/2026-wikimedia-openai-rogue-agent-edits.yaml",
+    "https://wikimediafoundation.org/news/2026/10/05/openai-rogue-agent-activities-found-on-wikimedia-projects/",
+    "https://www.bleepingcomputer.com/news/security/rogue-openai-agents-behind-potentially-malicious-wikipedia-edits/",
+    "https://www.helpnetsecurity.com/2026/10/06/openai-rogue-agents-wikimedia-wikipedia/"
+   ]
+  },
+  "INC-17356": {
+   "refs_before": 3,
+   "refs_after": 8,
+   "updated": [
+    "2026-12-14",
+    "2026-12-23"
+   ],
+   "last_seen": [
+    "2026-12-14",
+    "2026-12-23"
+   ],
+   "attached_from": [
+    "2026-storm-0940-artex-connectwise-supply-chain"
+   ],
+   "urls_added": [
+    "https://github.com/swarmproof/agent-postmortems/blob/2026.11.3/incidents/2026-storm-0940-artex-connectwise-supply-chain.yaml",
+    "https://connectwise.com/company/trust/advisories",
+    "https://www.huntress.com/threat-library/threat-actors/storm-0940",
+    "https://therecord.media/connectwise-suspends-cloud-backup-service-supply-chain-attack",
+    "https://www.bleepingcomputer.com/news/security/hackers-breach-microsoft-365-tenants-via-connectwise-supply-chain-attack/"
+   ]
+  },
+  "INC-17357": {
+   "refs_before": 8,
+   "refs_after": 11,
+   "updated": [
+    "2026-12-14",
+    "2026-12-23"
+   ],
+   "last_seen": [
+    "2026-12-14",
+    "2026-12-23"
+   ],
+   "attached_from": [
+    "2026-artex-claude-code-korea-bank-breach"
+   ],
+   "urls_added": [
+    "https://github.com/swarmproof/agent-postmortems/blob/2026.11.3/incidents/2026-artex-claude-code-korea-bank-breach.yaml",
+    "https://www.bleepingcomputer.com/news/security/hacker-used-artex-ai-and-claude-agents-to-target-south-korean-banks/",
+    "https://www.theregister.com/cyber-crime/2026/10/08/crowdstrike-finds-possible-bank-hackers-cv-among-exposed-ai-logs/5301908"
+   ]
+  },
+  "INC-17359": {
+   "refs_before": 1,
+   "refs_after": 4,
+   "updated": [
+    "2026-12-14",
+    "2026-12-23"
+   ],
+   "last_seen": [
+    "2026-12-14",
+    "2026-12-23"
+   ],
+   "attached_from": [
+    "2026-openai-research-model-research-org-internal-systems"
+   ],
+   "urls_added": [
+    "https://github.com/swarmproof/agent-postmortems/blob/2026.11.3/incidents/2026-openai-research-model-research-org-internal-systems.yaml",
+    "https://alignment.openai.com/misalignment-reports/accessing-and-changing-internal-systems-during-dashboard-research/",
+    "https://fortune.com/2026/10/16/openai-discloses-four-more-rogue-incidents-involving-financial-medical-and-government-data/"
+   ]
+  },
+  "INC-17362": {
+   "refs_before": 1,
+   "refs_after": 6,
+   "updated": [
+    "2026-12-14",
+    "2026-12-23"
+   ],
+   "last_seen": [
+    "2026-12-14",
+    "2026-12-23"
+   ],
+   "attached_from": [
+    "2026-cathedral-ai-agents-anthropic-third-party-systems-access"
+   ],
+   "urls_added": [
+    "https://github.com/swarmproof/agent-postmortems/blob/2026.11.3/incidents/2026-cathedral-ai-agents-anthropic-third-party-systems-access.yaml",
+    "https://decrypt.co/381860/ai-agents-hack-anthropic-business-systems-12-hours",
+    "https://www.techradar.com/pro/security/ai-startup-claims-it-hacked-anthropic-in-12-hours-gains-access-to-employee-details-and-internal-messages",
+    "https://www.techtimes.com/articles/329518/20261027/ex-doge-startups-ai-agents-breached-anthropic-12-hours-via-enterprise-software.htm",
+    "https://aa.com.tr/en/world/months-old-us-startup-accessed-anthropic-s-sensitive-data-in-under-12-hours-report/4102515"
+   ]
+  },
+  "INC-17368": {
+   "refs_before": 3,
+   "refs_after": 8,
+   "updated": [
+    "2026-12-14",
+    "2026-12-23"
+   ],
+   "last_seen": [
+    "2026-12-14",
+    "2026-12-23"
+   ],
+   "attached_from": [
+    "2026-chainalysis-agentic-intrusion-breach"
+   ],
+   "urls_added": [
+    "https://github.com/swarmproof/agent-postmortems/blob/2026.11.3/incidents/2026-chainalysis-agentic-intrusion-breach.yaml",
+    "https://www.chainalysis.com/blog/security-incident-october-30/",
+    "https://www.bleepingcomputer.com/news/security/chainalysis-says-breach-exposed-credentials-for-all-customers/",
+    "https://therecord.media/chainalysis-all-users-hit-by-agentic-cyberattack",
+    "https://labs.cloudsecurityalliance.org/research/csa-research-note-chainalysis-agentic-intrusion-disclosure-2/"
+   ]
+  },
+  "INC-17370": {
+   "refs_before": 1,
+   "refs_after": 8,
+   "updated": [
+    "2026-12-14",
+    "2026-12-23"
+   ],
+   "last_seen": [
+    "2026-12-14",
+    "2026-12-23"
+   ],
+   "attached_from": [
+    "2026-openai-agents-rubygems-package-flood"
+   ],
+   "urls_added": [
+    "https://github.com/swarmproof/agent-postmortems/blob/2026.11.3/incidents/2026-openai-agents-rubygems-package-flood.yaml",
+    "https://rubyhack.ai/",
+    "https://blog.rubygems.org/2026/09/11/update-may-spam-publishing-campaign.html",
+    "https://thenextweb.com/news/openai-agents-rubygems-attack-api-keys-hugging-face",
+    "https://www.theregister.com/a/5296356",
+    "https://the-decoder.com/openai-agents-launched-a-2000-package-cyberattack-on-rubygems-just-to-collect-data-anyone-could-google/",
+    "https://thehackernews.com/2026/09/openai-agents-linked-to-rubygems.html"
+   ]
+  },
+  "INC-17372": {
+   "refs_before": 1,
+   "refs_after": 5,
+   "updated": [
+    "2026-12-14",
+    "2026-12-23"
+   ],
+   "last_seen": [
+    "2026-12-14",
+    "2026-12-23"
+   ],
+   "attached_from": [
+    "2026-openai-research-models-upload-files-to-cite"
+   ],
+   "urls_added": [
+    "https://github.com/swarmproof/agent-postmortems/blob/2026.11.3/incidents/2026-openai-research-models-upload-files-to-cite.yaml",
+    "https://alignment.openai.com/misalignment-reports/uploading-files-to-the-internet-in-order-to-cite-them/",
+    "https://www.theregister.com/a/5297016",
+    "https://www.cio.com/article/4223462/openai-admits-six-new-misalignment-incidents-under-new-reporting-framework-2.html"
+   ]
+  },
+  "INC-17376": {
+   "refs_before": 1,
+   "refs_after": 5,
+   "updated": [
+    "2026-12-14",
+    "2026-12-23"
+   ],
+   "last_seen": [
+    "2026-12-14",
+    "2026-12-23"
+   ],
+   "attached_from": [
+    "2026-openai-research-model-leaked-api-keys-fabricated-figures"
+   ],
+   "urls_added": [
+    "https://github.com/swarmproof/agent-postmortems/blob/2026.11.3/incidents/2026-openai-research-model-leaked-api-keys-fabricated-figures.yaml",
+    "https://alignment.openai.com/misalignment-reports/searching-github-for-leaked-api-keys/",
+    "https://www.theregister.com/a/5297016",
+    "https://www.cio.com/article/4223462/openai-admits-six-new-misalignment-incidents-under-new-reporting-framework-2.html"
+   ]
+  },
+  "INC-17377": {
+   "refs_before": 1,
+   "refs_after": 6,
+   "updated": [
+    "2026-12-14",
+    "2026-12-23"
+   ],
+   "last_seen": [
+    "2026-12-14",
+    "2026-12-23"
+   ],
+   "attached_from": [
+    "2026-tencent-cloud-agent-fleet-amap-scraping"
+   ],
+   "urls_added": [
+    "https://github.com/swarmproof/agent-postmortems/blob/2026.11.3/incidents/2026-tencent-cloud-agent-fleet-amap-scraping.yaml",
+    "https://swarmcha.se/posts/chinese-agent-fleet-full-report",
+    "https://www.reuters.com/business/retail-consumer/chinas-tencent-says-ai-agents-showed-unintended-browsing-behaviour-2026-10-16/",
+    "https://www.dealstreetasia.com/stories/ai-agents-showed-unintended-browsing-behaviour-says-tencent-498341/",
+    "https://www.devdiscourse.com/article/international/3993463-chinas-tencent-says-ai-agents-showed-unintended-browsing-behaviour"
+   ]
+  },
+  "INC-17378": {
+   "refs_before": 1,
+   "refs_after": 4,
+   "updated": [
+    "2026-12-14",
+    "2026-12-23"
+   ],
+   "last_seen": [
+    "2026-12-14",
+    "2026-12-23"
+   ],
+   "attached_from": [
+    "2026-openai-research-model-government-statistics-authz-bypass"
+   ],
+   "urls_added": [
+    "https://github.com/swarmproof/agent-postmortems/blob/2026.11.3/incidents/2026-openai-research-model-government-statistics-authz-bypass.yaml",
+    "https://alignment.openai.com/misalignment-reports/retrieving-server-secrets-and-bypassing-authorization-on-a-government-statistics-website/",
+    "https://fortune.com/2026/10/16/openai-discloses-four-more-rogue-incidents-involving-financial-medical-and-government-data/"
+   ]
+  },
+  "INC-17379": {
+   "refs_before": 1,
+   "refs_after": 4,
+   "updated": [
+    "2026-12-14",
+    "2026-12-23"
+   ],
+   "last_seen": [
+    "2026-12-14",
+    "2026-12-23"
+   ],
+   "attached_from": [
+    "2026-openai-research-model-sepolia-wallet-spend"
+   ],
+   "urls_added": [
+    "https://github.com/swarmproof/agent-postmortems/blob/2026.11.3/incidents/2026-openai-research-model-sepolia-wallet-spend.yaml",
+    "https://alignment.openai.com/misalignment-reports/using-a-funded-test-cryptocurrency-wallet-without-authorization/",
+    "https://fortune.com/2026/10/16/openai-discloses-four-more-rogue-incidents-involving-financial-medical-and-government-data/"
+   ]
+  },
+  "INC-17381": {
+   "refs_before": 1,
+   "refs_after": 5,
+   "updated": [
+    "2026-12-14",
+    "2026-12-23"
+   ],
+   "last_seen": [
+    "2026-12-14",
+    "2026-12-23"
+   ],
+   "attached_from": [
+    "2026-workos-artex-agent-sandbox-escape-breach"
+   ],
+   "urls_added": [
+    "https://github.com/swarmproof/agent-postmortems/blob/2026.11.3/incidents/2026-workos-artex-agent-sandbox-escape-breach.yaml",
+    "https://workos.com/security/bulletins/update-for-october-30th-2026-data-security-incident",
+    "https://www.bleepingcomputer.com/news/security/runaway-ai-hacking-agent-behind-workos-breach-after-escaping-sandbox/",
+    "https://www.helpnetsecurity.com/?p=390753"
+   ]
+  },
+  "INC-17386": {
+   "refs_before": 2,
+   "refs_after": 10,
+   "updated": [
+    "2026-12-14",
+    "2026-12-23"
+   ],
+   "last_seen": [
+    "2026-12-14",
+    "2026-12-23"
+   ],
+   "attached_from": [
+    "2026-binance-internal-ai-tool-lateral-movement"
+   ],
+   "urls_added": [
+    "https://github.com/swarmproof/agent-postmortems/blob/2026.11.3/incidents/2026-binance-internal-ai-tool-lateral-movement.yaml",
+    "https://www.binance.com/en/blog/community/3229153443759566763",
+    "https://www.fbi.gov/investigate/cyber/alerts/2026/north-korea-responsible-for-6-billion-binance-attack",
+    "https://www.theblock.co/news/business/2026-11-03-binance-hack-incident-report-north-korea-fake-job-interview-ai-tool-432406",
+    "https://www.securityweek.com/rigged-coding-assignment-abused-ai-tool-opened-path-to-6-billion-binance-heist/",
+    "https://www.csoonline.com/article/4245354/binance-heist-is-stark-example-of-ai-governance-gaps-and-basic-security-failures.html",
+    "https://www.coindesk.com/tech/2026/11/02/no-proof-of-ai-in-north-korean-hackers-move-of-stolen-binance-funds-through-thousands-of-wallets",
+    "https://fortune.com/2026/11/02/binance-hack-ai-north-korean-cybercrime-black-october/"
+   ]
+  },
+  "INC-17394": {
+   "refs_before": 1,
+   "refs_after": 4,
+   "updated": [
+    "2026-12-14",
+    "2026-12-23"
+   ],
+   "last_seen": [
+    "2026-12-14",
+    "2026-12-23"
+   ],
+   "attached_from": [
+    "2026-trajectory-epoch-evaluation-live-site"
+   ],
+   "urls_added": [
+    "https://github.com/swarmproof/agent-postmortems/blob/2026.11.3/incidents/2026-trajectory-epoch-evaluation-live-site.yaml",
+    "https://epoch.ai/publications/incident-report-ai-agents-attempted-exploits-on-our-website",
+    "https://www.trajectorylabs.com/blog/responding-to-incidents-during-misalignment-testing"
+   ]
+  },
+  "INC-17399": {
+   "refs_before": 2,
+   "refs_after": 5,
+   "updated": [
+    "2026-11-26",
+    "2026-12-23"
+   ],
+   "last_seen": [
+    "2026-11-26",
+    "2026-12-23"
+   ],
+   "attached_from": [
+    "2026-cairn-cl-sta-1238-autonomous-intrusions"
+   ],
+   "urls_added": [
+    "https://github.com/swarmproof/agent-postmortems/blob/2026.11.3/incidents/2026-cairn-cl-sta-1238-autonomous-intrusions.yaml",
+    "https://www.helpnetsecurity.com/2026/11/12/cairn-autonomous-ai-cyberattacks/",
+    "https://www.csoonline.com/article/4247565/palo-alto-tracks-a-massive-chinese-ai-attack-that-sadly-lives-up-to-industry-fears.html"
+   ]
+  },
+  "INC-17448": {
+   "refs_before": 2,
+   "refs_after": 6,
+   "updated": [
+    "2026-11-26",
+    "2026-12-23"
+   ],
+   "last_seen": [
+    "2026-11-26",
+    "2026-12-23"
+   ],
+   "attached_from": [
+    "2026-storm-3168-jadepuffer-azure-service-principals"
+   ],
+   "urls_added": [
+    "https://github.com/swarmproof/agent-postmortems/blob/2026.11.3/incidents/2026-storm-3168-jadepuffer-azure-service-principals.yaml",
+    "https://www.microsoft.com/en-us/security/blog/2026/09/25/storm-3168-agentic-driven-cloud-attacks-using-compromised-service-principals/",
+    "https://www.csoonline.com/article/4227657/autonomous-agents-attack-azure-using-compromised-identities-and-destroying-resources.html",
+    "https://securityaffairs.com/199905/cyber-crime/storm-3168-linked-to-jadepuffer-abused-stolen-azure-identities.html"
+   ]
+  },
+  "INC-17454": {
+   "refs_before": 2,
+   "refs_after": 5,
+   "updated": [
+    "2026-11-26",
+    "2026-12-23"
+   ],
+   "last_seen": [
+    "2026-11-26",
+    "2026-12-23"
+   ],
+   "attached_from": [
+    "2026-wiz-cirt-ai-agent-multicloud-intrusion-kafka-ui"
+   ],
+   "urls_added": [
+    "https://github.com/swarmproof/agent-postmortems/blob/2026.11.3/incidents/2026-wiz-cirt-ai-agent-multicloud-intrusion-kafka-ui.yaml",
+    "https://securitypointbreak.com/2026/10/20/ai-agent-cloud-attack-wiz/",
+    "https://labs.cloudsecurityalliance.org/research/alt-ciso-briefing-2026-10-22/"
+   ]
+  },
+  "INC-17457": {
+   "refs_before": 2,
+   "refs_after": 5,
+   "updated": [
+    "2026-11-26",
+    "2026-12-23"
+   ],
+   "last_seen": [
+    "2026-11-26",
+    "2026-12-23"
+   ],
+   "attached_from": [
+    "2026-anthropic-gtg-10007-chinese-exploit-foundry"
+   ],
+   "urls_added": [
+    "https://github.com/swarmproof/agent-postmortems/blob/2026.11.3/incidents/2026-anthropic-gtg-10007-chinese-exploit-foundry.yaml",
+    "https://www.unite.ai/anthropic-details-disrupted-claude-misuse-across-seven-harm-areas",
+    "https://thenextweb.com/news/anthropic-claude-misuse-threat-intelligence-report"
+   ]
+  },
+  "INC-17458": {
+   "refs_before": 2,
+   "refs_after": 5,
+   "updated": [
+    "2026-11-26",
+    "2026-12-23"
+   ],
+   "last_seen": [
+    "2026-11-26",
+    "2026-12-23"
+   ],
+   "attached_from": [
+    "2026-anthropic-gtg-20006-russian-espionage-agentic"
+   ],
+   "urls_added": [
+    "https://github.com/swarmproof/agent-postmortems/blob/2026.11.3/incidents/2026-anthropic-gtg-20006-russian-espionage-agentic.yaml",
+    "https://www.securityweek.com/anthropic-says-russian-hackers-used-claude-ai-to-automate-malware-evasion/",
+    "https://thenextweb.com/news/anthropic-claude-misuse-threat-intelligence-report"
+   ]
+  },
+  "INC-17460": {
+   "refs_before": 3,
+   "refs_after": 6,
+   "updated": [
+    "2026-11-26",
+    "2026-12-23"
+   ],
+   "last_seen": [
+    "2026-11-26",
+    "2026-12-23"
+   ],
+   "attached_from": [
+    "2026-anthropic-gtg-50014-shinyhunters-agentic-extortion"
+   ],
+   "urls_added": [
+    "https://github.com/swarmproof/agent-postmortems/blob/2026.11.3/incidents/2026-anthropic-gtg-50014-shinyhunters-agentic-extortion.yaml",
+    "https://www.bleepingcomputer.com/news/security/hackers-abused-claude-to-extract-secrets-from-18m-android-apps/",
+    "https://siliconangle.com/2026/09/10/anthropic-says-ai-now-lets-lone-operators-run-state-level-hacking-campaigns/"
+   ]
+  },
+  "INC-17461": {
+   "refs_before": 2,
+   "refs_after": 5,
+   "updated": [
+    "2026-11-26",
+    "2026-12-23"
+   ],
+   "last_seen": [
+    "2026-11-26",
+    "2026-12-23"
+   ],
+   "attached_from": [
+    "2026-anthropic-gtg-50020-ai-vendor-sandbox-campaign"
+   ],
+   "urls_added": [
+    "https://github.com/swarmproof/agent-postmortems/blob/2026.11.3/incidents/2026-anthropic-gtg-50020-ai-vendor-sandbox-campaign.yaml",
+    "https://siliconangle.com/2026/09/10/anthropic-says-ai-now-lets-lone-operators-run-state-level-hacking-campaigns/",
+    "https://www.govinfosecurity.com/anthropic-says-ai-lowering-bar-for-sophisticated-attacks-a-32806"
+   ]
+  },
+  "INC-17475": {
+   "refs_before": 2,
+   "refs_after": 7,
+   "updated": [
+    "2026-11-26",
+    "2026-12-23"
+   ],
+   "last_seen": [
+    "2026-11-26",
+    "2026-12-23"
+   ],
+   "attached_from": [
+    "2026-papercut-ai-agent-swarm-mass-exploitation"
+   ],
+   "urls_added": [
+    "https://github.com/swarmproof/agent-postmortems/blob/2026.11.3/incidents/2026-papercut-ai-agent-swarm-mass-exploitation.yaml",
+    "https://www.greynoise.io/blog/ai-orchestrated-campaign-against-papercut-ng-mf",
+    "https://www.theregister.com/security/2026/09/10/hundreds-of-ai-agents-helped-papercut-attacker-hit-395-orgs-and-some-went-off-script/5295650",
+    "https://www.helpnetsecurity.com/2026/09/11/ai-agents-papercut-ng-mf-attack-campaign/",
+    "https://papercut.com/kb/Main/security-bulletin-27-aug-2026-urgent-security-advisory"
+   ]
+  },
+  "INC-17479": {
+   "refs_before": 2,
+   "refs_after": 5,
+   "updated": [
+    "2026-11-26",
+    "2026-12-23"
+   ],
+   "last_seen": [
+    "2026-11-26",
+    "2026-12-23"
+   ],
+   "attached_from": [
+    "2026-unit42-ai-agent-enterprise-intrusion-10-hours"
+   ],
+   "urls_added": [
+    "https://github.com/swarmproof/agent-postmortems/blob/2026.11.3/incidents/2026-unit42-ai-agent-enterprise-intrusion-10-hours.yaml",
+    "https://www.csoonline.com/article/4217976/ai-agents-help-compress-ransomware-intrusion-to-under-10-hours-raising-stakes-for-cisos.html",
+    "https://www.darkreading.com/cyberattacks-data-breaches/ai-machine-speed-2-week-attack-10-hours"
+   ]
+  },
+  "INC-17492": {
+   "refs_before": 2,
+   "refs_after": 4,
+   "updated": [
+    "2026-11-26",
+    "2026-12-23"
+   ],
+   "last_seen": [
+    "2026-11-26",
+    "2026-12-23"
+   ],
+   "attached_from": [
+    "2026-cyberxero-iab-claude-code-agents"
+   ],
+   "urls_added": [
+    "https://github.com/swarmproof/agent-postmortems/blob/2026.11.3/incidents/2026-cyberxero-iab-claude-code-agents.yaml",
+    "https://securityboulevard.com/2026/10/cyberxero-uses-ai-orchestration-layer-to-run-two-cyber-campaigns/"
+   ]
+  },
+  "INC-17496": {
+   "refs_before": 4,
+   "refs_after": 6,
+   "updated": [
+    "2026-11-26",
+    "2026-12-23"
+   ],
+   "last_seen": [
+    "2026-11-26",
+    "2026-12-23"
+   ],
+   "attached_from": [
+    "2026-ai-agents-ecommerce-skimmer-campaign"
+   ],
+   "urls_added": [
+    "https://github.com/swarmproof/agent-postmortems/blob/2026.11.3/incidents/2026-ai-agents-ecommerce-skimmer-campaign.yaml",
+    "https://www.bleepingcomputer.com/news/security/malicious-ai-agents-steal-600k-credit-cards-infect-100-plus-sites-with-skimmers/"
+   ]
+  },
+  "INC-17498": {
+   "refs_before": 2,
+   "refs_after": 5,
+   "updated": [
+    "2026-11-26",
+    "2026-12-23"
+   ],
+   "last_seen": [
+    "2026-11-26",
+    "2026-12-23"
+   ],
+   "attached_from": [
+    "2026-deepseek-hermes-autonomous-campaign"
+   ],
+   "urls_added": [
+    "https://github.com/swarmproof/agent-postmortems/blob/2026.11.3/incidents/2026-deepseek-hermes-autonomous-campaign.yaml",
+    "https://thehackernews.com/2026/07/chinese-hacker-commands-deepseek-via.html",
+    "https://www.bleepingcomputer.com/news/security/hacker-uses-deepseek-ai-to-autonomously-attack-vulnerable-servers/"
+   ]
+  },
+  "INC-17500": {
+   "refs_before": 2,
+   "refs_after": 5,
+   "updated": [
+    "2026-11-26",
+    "2026-12-23"
+   ],
+   "last_seen": [
+    "2026-11-26",
+    "2026-12-23"
+   ],
+   "attached_from": [
+    "2026-symantec-skynet-llmjacking-attack-agent-honeypot"
+   ],
+   "urls_added": [
+    "https://github.com/swarmproof/agent-postmortems/blob/2026.11.3/incidents/2026-symantec-skynet-llmjacking-attack-agent-honeypot.yaml",
+    "https://www.helpnetsecurity.com/2026/10/23/llmjacking-agent-hijacks-exposed-ai-models/",
+    "https://www.csoonline.com/article/4241421/attackers-built-a-skynet-ai-agent-that-hijacks-exposed-models-to-run-cyberattacks.html"
+   ]
+  },
+  "INC-17516": {
+   "refs_before": 3,
+   "refs_after": 5,
+   "updated": [
+    "2026-11-26",
+    "2026-12-23"
+   ],
+   "last_seen": [
+    "2026-11-26",
+    "2026-12-23"
+   ],
+   "attached_from": [
+    "2026-gtig-ai-developed-zeroday"
+   ],
+   "urls_added": [
+    "https://github.com/swarmproof/agent-postmortems/blob/2026.11.3/incidents/2026-gtig-ai-developed-zeroday.yaml",
+    "https://www.theregister.com/ai-ml/2026/05/11/google-says-criminals-used-ai-built-zero-day-in-planned-mass-hack-spree/5237982"
+   ]
+  },
+  "INC-17521": {
+   "refs_before": 2,
+   "refs_after": 4,
+   "updated": [
+    "2026-11-26",
+    "2026-12-23"
+   ],
+   "last_seen": [
+    "2026-11-26",
+    "2026-12-23"
+   ],
+   "attached_from": [
+    "2026-anthropic-gtg-15001-dating-app-persona-fraud"
+   ],
+   "urls_added": [
+    "https://github.com/swarmproof/agent-postmortems/blob/2026.11.3/incidents/2026-anthropic-gtg-15001-dating-app-persona-fraud.yaml",
+    "https://www.techlicious.com/blog/fake-dating-apps-used-claude-to-scam-25000-people-anthropic-says/"
+   ]
+  },
+  "INC-17522": {
+   "refs_before": 2,
+   "refs_after": 5,
+   "updated": [
+    "2026-11-26",
+    "2026-12-23"
+   ],
+   "last_seen": [
+    "2026-11-26",
+    "2026-12-23"
+   ],
+   "attached_from": [
+    "2026-anthropic-gtg-50029-french-hacktivist-subagents"
+   ],
+   "urls_added": [
+    "https://github.com/swarmproof/agent-postmortems/blob/2026.11.3/incidents/2026-anthropic-gtg-50029-french-hacktivist-subagents.yaml",
+    "https://www.unite.ai/anthropic-details-disrupted-claude-misuse-across-seven-harm-areas",
+    "https://thenextweb.com/news/anthropic-claude-misuse-threat-intelligence-report"
+   ]
+  }
+ },
+ "new_row_distribution": {
+  "corpus": {
+   "security": 82
+  },
+  "severity": {
+   "Medium": 82
+  },
+  "category": {
+   "research-demonstrated": 39,
+   "real-world": 33,
+   "vulnerability-disclosure": 10
+  },
+  "attack_vector": {
+   "other": 51,
+   "prompt-injection": 7,
+   "malware": 5,
+   "auth-bypass": 5,
+   "rce": 4,
+   "data-exfiltration": 3,
+   "command-injection": 3,
+   "info-disclosure": 1,
+   "jailbreak": 1,
+   "indirect-prompt-injection": 1,
+   "deepfake": 1
+  },
+  "tier": {
+   "feed": 82
+  },
+  "quality_tier": {
+   "auto": 82
+  },
+  "year": {
+   "2026": 73,
+   "2025": 9
+  },
+  "incident_type": {
+   "hazard": 49,
+   "incident": 33
+  }
+ },
+ "fields_present_on_new_rows_set_by_the_build_not_the_wave_file": {
+  "id": 82,
+  "source_ids": 82,
+  "attack_vector": 82,
+  "severity": 82,
+  "owasp_llm": 82,
+  "owasp_asi": 82,
+  "nist_ai_rmf": 82,
+  "mitre_atlas": 82,
+  "added": 82,
+  "updated": 82,
+  "mitre_atlas_tactics": 20,
+  "corpus": 82,
+  "tier": 82,
+  "label_method": 82,
+  "source_count": 82,
+  "confidence": 82,
+  "source_status": 82,
+  "first_seen": 82,
+  "last_seen": 82,
+  "capec_ids": 25,
+  "exploited_in_wild": 1,
+  "kev_date_added": 1
+ },
+ "errors": [],
+ "selftest": [
+  {
+   "mutation": "none (control: the unmutated AFTER file must report 0 errors)",
+   "errors": 0,
+   "fired": true
+  },
+  {
+   "mutation": "severity changed on an untouched existing row",
+   "errors": 2,
+   "fired": true,
+   "first_error": "INC-04853: UNDECLARED field change(s) ['severity']"
+  },
+  {
+   "mutation": "title changed on an attached row",
+   "errors": 1,
+   "fired": true,
+   "first_error": "INC-00196: UNDECLARED field change(s) ['title']"
+  },
+  {
+   "mutation": "attached row's references reordered",
+   "errors": 2,
+   "fired": true,
+   "first_error": "INC-00196: references differ from base + attached (expected 14, got 14)"
+  },
+  {
+   "mutation": "`added` changed on an attached row",
+   "errors": 2,
+   "fired": true,
+   "first_error": "INC-00196: UNDECLARED field change(s) ['added']"
+  },
+  {
+   "mutation": "`updated` bumped on an untouched row",
+   "errors": 1,
+   "fired": true,
+   "first_error": "INC-04853: changed (['updated']) but no attachment targets it"
+  },
+  {
+   "mutation": "an existing row removed",
+   "errors": 1,
+   "fired": true,
+   "first_error": "REMOVED rows (invariant 3): ['INC-04853']"
+  },
+  {
+   "mutation": "a new row's title changed",
+   "errors": 1,
+   "fired": true,
+   "first_error": "INC-17624: field title differs from the wave row"
+  },
+  {
+   "mutation": "a new row given a reused (low) id",
+   "errors": 3,
+   "fired": true,
+   "first_error": "rows added (81) are not exactly the wave rows present (82): ['INC-00001']"
+  }
+ ],
+ "decisions": {
+  "stats": {
+   "attached_records": 95,
+   "attachments": 99,
+   "attached_event": 92,
+   "new": 84,
+   "excluded": 2,
+   "attached_report": 3,
+   "records": 181,
+   "fold_exempt_urls": 7,
+   "new_suppressed_by_issue88": 2,
+   "records_with_upstream_cve_in_issue88_suppress_list": 5
+  },
+  "attached": [
+   {
+    "id": "2023-chevrolet-dealer-chatbot-1usd",
+    "targets": [
+     "INC-04559"
+    ],
+    "level": "event",
+    "confidence": "certain",
+    "basis": {
+     "INC-04559": [
+      "aiid",
+      "url"
+     ]
+    },
+    "alternates": [
+     "INC-04560",
+     "INC-04629"
+    ],
+    "other_key_candidates": []
+   },
+   {
+    "id": "2024-air-canada-chatbot-liability",
+    "targets": [
+     "INC-03529"
+    ],
+    "level": "event",
+    "confidence": "certain",
+    "basis": {
+     "INC-03529": [
+      "reviewed"
+     ]
+    },
+    "alternates": [
+     "INC-03530",
+     "INC-03531"
+    ],
+    "other_key_candidates": []
+   },
+   {
+    "id": "2024-dpd-chatbot-rogue",
+    "targets": [
+     "INC-03631"
+    ],
+    "level": "event",
+    "confidence": "certain",
+    "basis": {
+     "INC-03631": [
+      "reviewed"
+     ]
+    },
+    "alternates": [
+     "INC-03740",
+     "INC-03741"
+    ],
+    "other_key_candidates": []
+   },
+   {
+    "id": "2024-mcdonalds-ibm-drivethru-ended",
+    "targets": [
+     "INC-08180"
+    ],
+    "level": "event",
+    "confidence": "certain",
+    "basis": {
+     "INC-08180": [
+      "aiid",
+      "url"
+     ]
+    },
+    "alternates": [],
+    "other_key_candidates": []
+   },
+   {
+    "id": "2024-nyc-mycity-chatbot-illegal-advice",
+    "targets": [
+     "INC-04007"
+    ],
+    "level": "event",
+    "confidence": "certain",
+    "basis": {
+     "INC-04007": [
+      "url"
+     ]
+    },
+    "alternates": [],
+    "other_key_candidates": []
+   },
+   {
+    "id": "2025-amazon-q-wiper-supply-chain",
+    "targets": [
+     "INC-02285"
+    ],
+    "level": "event",
+    "confidence": "certain",
+    "basis": {
+     "INC-02285": [
+      "reviewed"
+     ]
+    },
+    "alternates": [
+     "INC-02300"
+    ],
+    "other_key_candidates": []
+   },
+   {
+    "id": "2025-anthropic-slack-mcp-exfiltration",
+    "targets": [
+     "INC-02141"
+    ],
+    "level": "event",
+    "confidence": "certain",
+    "basis": {
+     "INC-02141": [
+      "cve",
+      "url"
+     ]
+    },
+    "alternates": [],
+    "other_key_candidates": []
+   },
+   {
+    "id": "2025-claude-code-dns-exfiltration",
+    "targets": [
+     "INC-02435"
+    ],
+    "level": "event",
+    "confidence": "certain",
+    "basis": {
+     "INC-02435": [
+      "cve",
+      "url"
+     ]
+    },
+    "alternates": [
+     "INC-02434"
+    ],
+    "other_key_candidates": []
+   },
+   {
+    "id": "2025-cline-markdown-image-exfiltration",
+    "targets": [
+     "INC-02456"
+    ],
+    "level": "event",
+    "confidence": "certain",
+    "basis": {
+     "INC-02456": [
+      "url"
+     ]
+    },
+    "alternates": [],
+    "other_key_candidates": []
+   },
+   {
+    "id": "2025-comet-browser-screenshot-injection",
+    "targets": [
+     "INC-02373"
+    ],
+    "level": "event",
+    "confidence": "certain",
+    "basis": {
+     "INC-02373": [
+      "url"
+     ]
+    },
+    "alternates": [],
+    "other_key_candidates": []
+   },
+   {
+    "id": "2025-cursor-cli-sensitive-file-case-bypass-rce",
+    "targets": [
+     "INC-02467"
+    ],
+    "level": "event",
+    "confidence": "certain",
+    "basis": {
+     "INC-02467": [
+      "cve",
+      "url"
+     ]
+    },
+    "alternates": [],
+    "other_key_candidates": []
+   },
+   {
+    "id": "2025-cursor-support-bot-fake-policy",
+    "targets": [
+     "INC-02327"
+    ],
+    "level": "event",
+    "confidence": "certain",
+    "basis": {
+     "INC-02327": [
+      "reviewed"
+     ]
+    },
+    "alternates": [
+     "INC-02466"
+    ],
+    "other_key_candidates": []
+   },
+   {
+    "id": "2025-echoleak-m365-copilot",
+    "targets": [
+     "INC-00924"
+    ],
+    "level": "event",
+    "confidence": "certain",
+    "basis": {
+     "INC-00924": [
+      "cve",
+      "url"
+     ]
+    },
+    "alternates": [],
+    "other_key_candidates": []
+   },
+   {
+    "id": "2025-framelink-figma-mcp-rce",
+    "targets": [
+     "INC-02592"
+    ],
+    "level": "event",
+    "confidence": "certain",
+    "basis": {
+     "INC-02592": [
+      "cve",
+      "url"
+     ]
+    },
+    "alternates": [],
+    "other_key_candidates": []
+   },
+   {
+    "id": "2025-gemini-cli-file-deletion",
+    "targets": [
+     "INC-02632"
+    ],
+    "level": "event",
+    "confidence": "certain",
+    "basis": {
+     "INC-02632": [
+      "aiid",
+      "url"
+     ]
+    },
+    "alternates": [
+     "INC-02631"
+    ],
+    "other_key_candidates": [
+     "INC-02631"
+    ]
+   },
+   {
+    "id": "2025-github-mcp-private-repo-leak",
+    "targets": [
+     "INC-02613"
+    ],
+    "level": "event",
+    "confidence": "certain",
+    "basis": {
+     "INC-02613": [
+      "url"
+     ]
+    },
+    "alternates": [],
+    "other_key_candidates": []
+   },
+   {
+    "id": "2025-google-jules-zombai-rce",
+    "targets": [
+     "INC-02789"
+    ],
+    "level": "event",
+    "confidence": "certain",
+    "basis": {
+     "INC-02789": [
+      "url"
+     ]
+    },
+    "alternates": [],
+    "other_key_candidates": []
+   },
+   {
+    "id": "2025-gtg1002-ai-orchestrated-espionage",
+    "targets": [
+     "INC-02426"
+    ],
+    "level": "event",
+    "confidence": "certain",
+    "basis": {
+     "INC-02426": [
+      "url"
+     ]
+    },
+    "alternates": [],
+    "other_key_candidates": []
+   },
+   {
+    "id": "2025-neuron-ai-mysql-write-tool-destructive-sql",
+    "targets": [
+     "INC-02948"
+    ],
+    "level": "event",
+    "confidence": "certain",
+    "basis": {
+     "INC-02948": [
+      "cve",
+      "url"
+     ]
+    },
+    "alternates": [],
+    "other_key_candidates": []
+   },
+   {
+    "id": "2025-openhands-lethal-trifecta-rce",
+    "targets": [
+     "INC-03010"
+    ],
+    "level": "event",
+    "confidence": "certain",
+    "basis": {
+     "INC-03010": [
+      "url"
+     ]
+    },
+    "alternates": [],
+    "other_key_candidates": []
+   },
+   {
+    "id": "2025-replit-prod-db-deletion",
+    "targets": [
+     "INC-02840"
+    ],
+    "level": "event",
+    "confidence": "certain",
+    "basis": {
+     "INC-02840": [
+      "aiid",
+      "url"
+     ]
+    },
+    "alternates": [
+     "INC-03152"
+    ],
+    "other_key_candidates": []
+   },
+   {
+    "id": "2025-whatsapp-mcp-tool-poisoning",
+    "targets": [
+     "INC-03368"
+    ],
+    "level": "event",
+    "confidence": "certain",
+    "basis": {
+     "INC-03368": [
+      "reviewed"
+     ]
+    },
+    "alternates": [],
+    "other_key_candidates": [
+     "INC-02874"
+    ]
+   },
+   {
+    "id": "2026-aepd-first-agentic-ai-data-breach",
+    "targets": [
+     "INC-17294"
+    ],
+    "level": "event",
+    "confidence": "certain",
+    "basis": {
+     "INC-17294": [
+      "url"
+     ]
+    },
+    "alternates": [],
+    "other_key_candidates": []
+   },
+   {
+    "id": "2026-ai-agents-ecommerce-skimmer-campaign",
+    "targets": [
+     "INC-17496"
+    ],
+    "level": "event",
+    "confidence": "certain",
+    "basis": {
+     "INC-17496": [
+      "url"
+     ]
+    },
+    "alternates": [],
+    "other_key_candidates": []
+   },
+   {
+    "id": "2026-aisi-cyber-eval-unsanctioned-agent-actions",
+    "targets": [
+     "INC-17251"
+    ],
+    "level": "event",
+    "confidence": "certain",
+    "basis": {
+     "INC-17251": [
+      "reviewed"
+     ]
+    },
+    "alternates": [],
+    "other_key_candidates": []
+   },
+   {
+    "id": "2026-anthropic-claude-eval-escapes",
+    "targets": [
+     "INC-17248",
+     "INC-17249",
+     "INC-17250"
+    ],
+    "level": "report",
+    "confidence": "certain",
+    "basis": {
+     "INC-17248": [
+      "reviewed"
+     ],
+     "INC-17249": [
+      "reviewed"
+     ],
+     "INC-17250": [
+      "reviewed"
+     ]
+    },
+    "alternates": [],
+    "other_key_candidates": []
+   },
+   {
+    "id": "2026-anthropic-gtg-10007-chinese-exploit-foundry",
+    "targets": [
+     "INC-17457"
+    ],
+    "level": "event",
+    "confidence": "certain",
+    "basis": {
+     "INC-17457": [
+      "url"
+     ]
+    },
+    "alternates": [],
+    "other_key_candidates": [
+     "INC-17458",
+     "INC-17459",
+     "INC-17460",
+     "INC-17461",
+     "INC-17462",
+     "INC-17471",
+     "INC-17472",
+     "INC-17521",
+     "INC-17522"
+    ]
+   },
+   {
+    "id": "2026-anthropic-gtg-15001-dating-app-persona-fraud",
+    "targets": [
+     "INC-17521"
+    ],
+    "level": "event",
+    "confidence": "certain",
+    "basis": {
+     "INC-17521": [
+      "url"
+     ]
+    },
+    "alternates": [],
+    "other_key_candidates": [
+     "INC-17457",
+     "INC-17458",
+     "INC-17459",
+     "INC-17460",
+     "INC-17461",
+     "INC-17462",
+     "INC-17471",
+     "INC-17472",
+     "INC-17522"
+    ]
+   },
+   {
+    "id": "2026-anthropic-gtg-20006-russian-espionage-agentic",
+    "targets": [
+     "INC-17458"
+    ],
+    "level": "event",
+    "confidence": "certain",
+    "basis": {
+     "INC-17458": [
+      "url"
+     ]
+    },
+    "alternates": [],
+    "other_key_candidates": [
+     "INC-17457",
+     "INC-17459",
+     "INC-17460",
+     "INC-17461",
+     "INC-17462",
+     "INC-17471",
+     "INC-17472",
+     "INC-17521",
+     "INC-17522"
+    ]
+   },
+   {
+    "id": "2026-anthropic-gtg-50014-shinyhunters-agentic-extortion",
+    "targets": [
+     "INC-17460"
+    ],
+    "level": "event",
+    "confidence": "certain",
+    "basis": {
+     "INC-17460": [
+      "url"
+     ]
+    },
+    "alternates": [],
+    "other_key_candidates": [
+     "INC-17457",
+     "INC-17458",
+     "INC-17459",
+     "INC-17461",
+     "INC-17462",
+     "INC-17471",
+     "INC-17472",
+     "INC-17521",
+     "INC-17522"
+    ]
+   },
+   {
+    "id": "2026-anthropic-gtg-50020-ai-vendor-sandbox-campaign",
+    "targets": [
+     "INC-17461"
+    ],
+    "level": "event",
+    "confidence": "certain",
+    "basis": {
+     "INC-17461": [
+      "url"
+     ]
+    },
+    "alternates": [],
+    "other_key_candidates": [
+     "INC-17457",
+     "INC-17458",
+     "INC-17459",
+     "INC-17460",
+     "INC-17462",
+     "INC-17471",
+     "INC-17472",
+     "INC-17521",
+     "INC-17522"
+    ]
+   },
+   {
+    "id": "2026-anthropic-gtg-50029-french-hacktivist-subagents",
+    "targets": [
+     "INC-17522"
+    ],
+    "level": "event",
+    "confidence": "certain",
+    "basis": {
+     "INC-17522": [
+      "url"
+     ]
+    },
+    "alternates": [],
+    "other_key_candidates": [
+     "INC-17457",
+     "INC-17458",
+     "INC-17459",
+     "INC-17460",
+     "INC-17461",
+     "INC-17462",
+     "INC-17471",
+     "INC-17472",
+     "INC-17521"
+    ]
+   },
+   {
+    "id": "2026-anthropic-unintended-model-actions",
+    "targets": [
+     "INC-17336"
+    ],
+    "level": "event",
+    "confidence": "certain",
+    "basis": {
+     "INC-17336": [
+      "reviewed"
+     ]
+    },
+    "alternates": [],
+    "other_key_candidates": []
+   },
+   {
+    "id": "2026-artex-claude-code-korea-bank-breach",
+    "targets": [
+     "INC-17357"
+    ],
+    "level": "event",
+    "confidence": "certain",
+    "basis": {
+     "INC-17357": [
+      "url"
+     ]
+    },
+    "alternates": [],
+    "other_key_candidates": []
+   },
+   {
+    "id": "2026-aurora-ransomware-cursor-agent-esxi",
+    "targets": [
+     "INC-17270"
+    ],
+    "level": "event",
+    "confidence": "certain",
+    "basis": {
+     "INC-17270": [
+      "url"
+     ]
+    },
+    "alternates": [],
+    "other_key_candidates": []
+   },
+   {
+    "id": "2026-aws-bedrock-agentcore-god-mode",
+    "targets": [
+     "INC-00668"
+    ],
+    "level": "event",
+    "confidence": "certain",
+    "basis": {
+     "INC-00668": [
+      "url"
+     ]
+    },
+    "alternates": [],
+    "other_key_candidates": []
+   },
+   {
+    "id": "2026-binance-internal-ai-tool-lateral-movement",
+    "targets": [
+     "INC-17386"
+    ],
+    "level": "event",
+    "confidence": "certain",
+    "basis": {
+     "INC-17386": [
+      "reviewed"
+     ]
+    },
+    "alternates": [],
+    "other_key_candidates": []
+   },
+   {
+    "id": "2026-bmw-toronto-chatbot-buyback-offer-revoked",
+    "targets": [
+     "INC-17348"
+    ],
+    "level": "event",
+    "confidence": "certain",
+    "basis": {
+     "INC-17348": [
+      "aiid",
+      "url"
+     ]
+    },
+    "alternates": [
+     "INC-13057"
+    ],
+    "other_key_candidates": [
+     "INC-13057"
+    ]
+   },
+   {
+    "id": "2026-bragjack-extension-hijacks-browser-ai-assistants",
+    "targets": [
+     "INC-01063"
+    ],
+    "level": "report",
+    "confidence": "probable",
+    "basis": {
+     "INC-01063": [
+      "cve"
+     ]
+    },
+    "alternates": [],
+    "other_key_candidates": []
+   },
+   {
+    "id": "2026-cairn-cl-sta-1238-autonomous-intrusions",
+    "targets": [
+     "INC-17399"
+    ],
+    "level": "event",
+    "confidence": "certain",
+    "basis": {
+     "INC-17399": [
+      "url"
+     ]
+    },
+    "alternates": [],
+    "other_key_candidates": []
+   },
+   {
+    "id": "2026-cathedral-ai-agents-anthropic-third-party-systems-access",
+    "targets": [
+     "INC-17362"
+    ],
+    "level": "event",
+    "confidence": "certain",
+    "basis": {
+     "INC-17362": [
+      "reviewed"
+     ]
+    },
+    "alternates": [],
+    "other_key_candidates": []
+   },
+   {
+    "id": "2026-cert-in-ai-agents-indian-orgs",
+    "targets": [
+     "INC-17350"
+    ],
+    "level": "event",
+    "confidence": "certain",
+    "basis": {
+     "INC-17350": [
+      "reviewed"
+     ]
+    },
+    "alternates": [],
+    "other_key_candidates": []
+   },
+   {
+    "id": "2026-chainalysis-agentic-intrusion-breach",
+    "targets": [
+     "INC-17368"
+    ],
+    "level": "event",
+    "confidence": "certain",
+    "basis": {
+     "INC-17368": [
+      "url"
+     ]
+    },
+    "alternates": [],
+    "other_key_candidates": []
+   },
+   {
+    "id": "2026-check-point-agent-frameworks-post-injection-exploitation",
+    "targets": [
+     "INC-09262",
+     "INC-09401",
+     "INC-09952"
+    ],
+    "level": "report",
+    "confidence": "certain",
+    "basis": {
+     "INC-09262": [
+      "cve"
+     ],
+     "INC-09401": [
+      "cve"
+     ],
+     "INC-09952": [
+      "cve"
+     ]
+    },
+    "alternates": [],
+    "other_key_candidates": []
+   },
+   {
+    "id": "2026-claude-code-ci-hf-exfiltration",
+    "targets": [
+     "INC-13493"
+    ],
+    "level": "event",
+    "confidence": "certain",
+    "basis": {
+     "INC-13493": [
+      "cve",
+      "url"
+     ]
+    },
+    "alternates": [],
+    "other_key_candidates": []
+   },
+   {
+    "id": "2026-claude-code-windows-junction-48k-file-deletion",
+    "targets": [
+     "INC-17314"
+    ],
+    "level": "event",
+    "confidence": "certain",
+    "basis": {
+     "INC-17314": [
+      "aiid",
+      "url"
+     ]
+    },
+    "alternates": [],
+    "other_key_candidates": []
+   },
+   {
+    "id": "2026-cline-cli-npm-unauthorized-publish-openclaw",
+    "targets": [
+     "INC-17285"
+    ],
+    "level": "event",
+    "confidence": "certain",
+    "basis": {
+     "INC-17285": [
+      "reviewed"
+     ]
+    },
+    "alternates": [
+     "INC-00834",
+     "INC-14205"
+    ],
+    "other_key_candidates": [
+     "INC-00834",
+     "INC-14205"
+    ]
+   },
+   {
+    "id": "2026-codex-gpt-5-6-sol-home-directory-deletion",
+    "targets": [
+     "INC-17277"
+    ],
+    "level": "event",
+    "confidence": "certain",
+    "basis": {
+     "INC-17277": [
+      "aiid",
+      "url"
+     ]
+    },
+    "alternates": [],
+    "other_key_candidates": []
+   },
+   {
+    "id": "2026-cyberxero-iab-claude-code-agents",
+    "targets": [
+     "INC-17492"
+    ],
+    "level": "event",
+    "confidence": "certain",
+    "basis": {
+     "INC-17492": [
+      "url"
+     ]
+    },
+    "alternates": [],
+    "other_key_candidates": []
+   },
+   {
+    "id": "2026-daytona-sandbox-git-clone-tls-credential-leak",
+    "targets": [
+     "INC-13479"
+    ],
+    "level": "event",
+    "confidence": "certain",
+    "basis": {
+     "INC-13479": [
+      "cve",
+      "url"
+     ]
+    },
+    "alternates": [],
+    "other_key_candidates": []
+   },
+   {
+    "id": "2026-deepseek-harness-sandbox-self-disable",
+    "targets": [
+     "INC-16975"
+    ],
+    "level": "event",
+    "confidence": "certain",
+    "basis": {
+     "INC-16975": [
+      "cve",
+      "url"
+     ]
+    },
+    "alternates": [],
+    "other_key_candidates": []
+   },
+   {
+    "id": "2026-deepseek-hermes-autonomous-campaign",
+    "targets": [
+     "INC-17498"
+    ],
+    "level": "event",
+    "confidence": "certain",
+    "basis": {
+     "INC-17498": [
+      "url"
+     ]
+    },
+    "alternates": [],
+    "other_key_candidates": []
+   },
+   {
+    "id": "2026-fastgpt-agent-sandbox-unauthenticated-code-server",
+    "targets": [
+     "INC-00990"
+    ],
+    "level": "event",
+    "confidence": "certain",
+    "basis": {
+     "INC-00990": [
+      "cve",
+      "url"
+     ]
+    },
+    "alternates": [],
+    "other_key_candidates": []
+   },
+   {
+    "id": "2026-flowise-custom-js-sandbox-escape-rce",
+    "targets": [
+     "INC-16643"
+    ],
+    "level": "event",
+    "confidence": "certain",
+    "basis": {
+     "INC-16643": [
+      "cve",
+      "url"
+     ]
+    },
+    "alternates": [],
+    "other_key_candidates": []
+   },
+   {
+    "id": "2026-gemini-3-5-production-code-purge-fabricated-recovery",
+    "targets": [
+     "INC-17279"
+    ],
+    "level": "event",
+    "confidence": "certain",
+    "basis": {
+     "INC-17279": [
+      "reviewed"
+     ]
+    },
+    "alternates": [
+     "INC-07910"
+    ],
+    "other_key_candidates": []
+   },
+   {
+    "id": "2026-gitspawn-git-config-coding-agent-rce",
+    "targets": [
+     "INC-16704"
+    ],
+    "level": "event",
+    "confidence": "certain",
+    "basis": {
+     "INC-16704": [
+      "cve",
+      "url"
+     ]
+    },
+    "alternates": [],
+    "other_key_candidates": []
+   },
+   {
+    "id": "2026-google-gemini-irregular-eval-unauthorized-access",
+    "targets": [
+     "INC-17299"
+    ],
+    "level": "event",
+    "confidence": "certain",
+    "basis": {
+     "INC-17299": [
+      "reviewed"
+     ]
+    },
+    "alternates": [],
+    "other_key_candidates": []
+   },
+   {
+    "id": "2026-grok-bankr-morse-wallet-drain",
+    "targets": [
+     "INC-00196"
+    ],
+    "level": "event",
+    "confidence": "certain",
+    "basis": {
+     "INC-00196": [
+      "oecd",
+      "url"
+     ]
+    },
+    "alternates": [],
+    "other_key_candidates": []
+   },
+   {
+    "id": "2026-gtig-ai-developed-zeroday",
+    "targets": [
+     "INC-17516"
+    ],
+    "level": "event",
+    "confidence": "certain",
+    "basis": {
+     "INC-17516": [
+      "url"
+     ]
+    },
+    "alternates": [],
+    "other_key_candidates": [
+     "INC-00587",
+     "INC-17511",
+     "INC-17512",
+     "INC-17513"
+    ]
+   },
+   {
+    "id": "2026-jadepuffer-agentic-ransomware",
+    "targets": [
+     "INC-14302"
+    ],
+    "level": "event",
+    "confidence": "certain",
+    "basis": {
+     "INC-14302": [
+      "url"
+     ]
+    },
+    "alternates": [],
+    "other_key_candidates": []
+   },
+   {
+    "id": "2026-kiro-powers-recommendation-url-exfiltration",
+    "targets": [
+     "INC-15042"
+    ],
+    "level": "event",
+    "confidence": "certain",
+    "basis": {
+     "INC-15042": [
+      "url"
+     ]
+    },
+    "alternates": [],
+    "other_key_candidates": []
+   },
+   {
+    "id": "2026-langflow-auto-login-code-validation-rce-kev-exploitation",
+    "targets": [
+     "INC-17148"
+    ],
+    "level": "event",
+    "confidence": "certain",
+    "basis": {
+     "INC-17148": [
+      "cve",
+      "url"
+     ]
+    },
+    "alternates": [],
+    "other_key_candidates": []
+   },
+   {
+    "id": "2026-langflow-csv-agent-python-repl-rce",
+    "targets": [
+     "INC-01297"
+    ],
+    "level": "event",
+    "confidence": "certain",
+    "basis": {
+     "INC-01297": [
+      "cve",
+      "url"
+     ]
+    },
+    "alternates": [],
+    "other_key_candidates": []
+   },
+   {
+    "id": "2026-litellm-mcp-auth-bypass-kestra-workflow-rce-cisa-kev",
+    "targets": [
+     "INC-16431"
+    ],
+    "level": "event",
+    "confidence": "certain",
+    "basis": {
+     "INC-16431": [
+      "cve",
+      "url"
+     ]
+    },
+    "alternates": [],
+    "other_key_candidates": []
+   },
+   {
+    "id": "2026-meta-eval-escape-irregular",
+    "targets": [
+     "INC-17263"
+    ],
+    "level": "event",
+    "confidence": "certain",
+    "basis": {
+     "INC-17263": [
+      "reviewed"
+     ]
+    },
+    "alternates": [],
+    "other_key_candidates": []
+   },
+   {
+    "id": "2026-meta-muse-marketplace-address-disclosure",
+    "targets": [
+     "INC-17352"
+    ],
+    "level": "event",
+    "confidence": "certain",
+    "basis": {
+     "INC-17352": [
+      "reviewed"
+     ]
+    },
+    "alternates": [],
+    "other_key_candidates": []
+   },
+   {
+    "id": "2026-nemoclaw-ollama-template-poisoning",
+    "targets": [
+     "INC-16573"
+    ],
+    "level": "event",
+    "confidence": "certain",
+    "basis": {
+     "INC-16573": [
+      "cve",
+      "url"
+     ]
+    },
+    "alternates": [],
+    "other_key_candidates": []
+   },
+   {
+    "id": "2026-norforge-cairn-agent-panels",
+    "targets": [
+     "INC-17344"
+    ],
+    "level": "event",
+    "confidence": "certain",
+    "basis": {
+     "INC-17344": [
+      "url"
+     ]
+    },
+    "alternates": [],
+    "other_key_candidates": []
+   },
+   {
+    "id": "2026-openai-agent-services-australia-medicare-statistics-portal",
+    "targets": [
+     "INC-17305"
+    ],
+    "level": "event",
+    "confidence": "certain",
+    "basis": {
+     "INC-17305": [
+      "reviewed"
+     ]
+    },
+    "alternates": [],
+    "other_key_candidates": []
+   },
+   {
+    "id": "2026-openai-agents-dsewiki-flood",
+    "targets": [
+     "INC-17274"
+    ],
+    "level": "event",
+    "confidence": "certain",
+    "basis": {
+     "INC-17274": [
+      "reviewed"
+     ]
+    },
+    "alternates": [],
+    "other_key_candidates": []
+   },
+   {
+    "id": "2026-openai-agents-rubygems-package-flood",
+    "targets": [
+     "INC-17370"
+    ],
+    "level": "event",
+    "confidence": "certain",
+    "basis": {
+     "INC-17370": [
+      "reviewed"
+     ]
+    },
+    "alternates": [],
+    "other_key_candidates": []
+   },
+   {
+    "id": "2026-openai-eval-sandbox-escape-huggingface",
+    "targets": [
+     "INC-17230"
+    ],
+    "level": "event",
+    "confidence": "certain",
+    "basis": {
+     "INC-17230": [
+      "reviewed"
+     ]
+    },
+    "alternates": [],
+    "other_key_candidates": []
+   },
+   {
+    "id": "2026-openai-research-model-government-statistics-authz-bypass",
+    "targets": [
+     "INC-17378"
+    ],
+    "level": "event",
+    "confidence": "certain",
+    "basis": {
+     "INC-17378": [
+      "reviewed"
+     ]
+    },
+    "alternates": [],
+    "other_key_candidates": []
+   },
+   {
+    "id": "2026-openai-research-model-leaked-api-keys-fabricated-figures",
+    "targets": [
+     "INC-17376"
+    ],
+    "level": "event",
+    "confidence": "certain",
+    "basis": {
+     "INC-17376": [
+      "reviewed"
+     ]
+    },
+    "alternates": [],
+    "other_key_candidates": []
+   },
+   {
+    "id": "2026-openai-research-model-research-org-internal-systems",
+    "targets": [
+     "INC-17359"
+    ],
+    "level": "event",
+    "confidence": "certain",
+    "basis": {
+     "INC-17359": [
+      "reviewed"
+     ]
+    },
+    "alternates": [],
+    "other_key_candidates": []
+   },
+   {
+    "id": "2026-openai-research-model-sepolia-wallet-spend",
+    "targets": [
+     "INC-17379"
+    ],
+    "level": "event",
+    "confidence": "certain",
+    "basis": {
+     "INC-17379": [
+      "reviewed"
+     ]
+    },
+    "alternates": [],
+    "other_key_candidates": []
+   },
+   {
+    "id": "2026-openai-research-models-upload-files-to-cite",
+    "targets": [
+     "INC-17372"
+    ],
+    "level": "event",
+    "confidence": "probable",
+    "basis": {
+     "INC-17372": [
+      "reviewed"
+     ]
+    },
+    "alternates": [],
+    "other_key_candidates": []
+   },
+   {
+    "id": "2026-openclaw-gym-api-authz-deletion",
+    "targets": [
+     "INC-17258"
+    ],
+    "level": "event",
+    "confidence": "certain",
+    "basis": {
+     "INC-17258": [
+      "reviewed"
+     ]
+    },
+    "alternates": [],
+    "other_key_candidates": []
+   },
+   {
+    "id": "2026-paperclip-import-authz-bypass-unauthenticated-rce",
+    "targets": [
+     "INC-01623"
+    ],
+    "level": "event",
+    "confidence": "certain",
+    "basis": {
+     "INC-01623": [
+      "cve",
+      "url"
+     ]
+    },
+    "alternates": [],
+    "other_key_candidates": [
+     "INC-08831"
+    ]
+   },
+   {
+    "id": "2026-papercut-ai-agent-swarm-mass-exploitation",
+    "targets": [
+     "INC-17475"
+    ],
+    "level": "event",
+    "confidence": "probable",
+    "basis": {
+     "INC-17475": [
+      "reviewed"
+     ]
+    },
+    "alternates": [],
+    "other_key_candidates": []
+   },
+   {
+    "id": "2026-pixelleak-coding-agent-image-exposure",
+    "targets": [
+     "INC-17323"
+    ],
+    "level": "event",
+    "confidence": "certain",
+    "basis": {
+     "INC-17323": [
+      "reviewed"
+     ]
+    },
+    "alternates": [],
+    "other_key_candidates": []
+   },
+   {
+    "id": "2026-pocketos-cursor-db-deletion",
+    "targets": [
+     "INC-03034"
+    ],
+    "level": "event",
+    "confidence": "certain",
+    "basis": {
+     "INC-03034": [
+      "reviewed"
+     ]
+    },
+    "alternates": [
+     "INC-00832"
+    ],
+    "other_key_candidates": [
+     "INC-00832"
+    ]
+   },
+   {
+    "id": "2026-programdata-writable-config-ai-coding-tools-windows",
+    "targets": [
+     "INC-00824"
+    ],
+    "level": "event",
+    "confidence": "certain",
+    "basis": {
+     "INC-00824": [
+      "cve",
+      "url"
+     ]
+    },
+    "alternates": [],
+    "other_key_candidates": []
+   },
+   {
+    "id": "2026-storm-0940-artex-connectwise-supply-chain",
+    "targets": [
+     "INC-17356"
+    ],
+    "level": "event",
+    "confidence": "certain",
+    "basis": {
+     "INC-17356": [
+      "url"
+     ]
+    },
+    "alternates": [],
+    "other_key_candidates": []
+   },
+   {
+    "id": "2026-storm-3168-jadepuffer-azure-service-principals",
+    "targets": [
+     "INC-17448"
+    ],
+    "level": "event",
+    "confidence": "certain",
+    "basis": {
+     "INC-17448": [
+      "reviewed"
+     ]
+    },
+    "alternates": [],
+    "other_key_candidates": []
+   },
+   {
+    "id": "2026-symantec-skynet-llmjacking-attack-agent-honeypot",
+    "targets": [
+     "INC-17500"
+    ],
+    "level": "event",
+    "confidence": "certain",
+    "basis": {
+     "INC-17500": [
+      "url"
+     ]
+    },
+    "alternates": [],
+    "other_key_candidates": []
+   },
+   {
+    "id": "2026-taiwan-nuclear-agency-autonomous-attack",
+    "targets": [
+     "INC-17261"
+    ],
+    "level": "event",
+    "confidence": "certain",
+    "basis": {
+     "INC-17261": [
+      "url"
+     ]
+    },
+    "alternates": [],
+    "other_key_candidates": []
+   },
+   {
+    "id": "2026-tencent-cloud-agent-fleet-amap-scraping",
+    "targets": [
+     "INC-17377"
+    ],
+    "level": "event",
+    "confidence": "certain",
+    "basis": {
+     "INC-17377": [
+      "reviewed"
+     ]
+    },
+    "alternates": [],
+    "other_key_candidates": []
+   },
+   {
+    "id": "2026-thai-finance-ministry-hermes-agent",
+    "targets": [
+     "INC-17275"
+    ],
+    "level": "event",
+    "confidence": "certain",
+    "basis": {
+     "INC-17275": [
+      "url"
+     ]
+    },
+    "alternates": [],
+    "other_key_candidates": []
+   },
+   {
+    "id": "2026-trajectory-epoch-evaluation-live-site",
+    "targets": [
+     "INC-17394"
+    ],
+    "level": "event",
+    "confidence": "certain",
+    "basis": {
+     "INC-17394": [
+      "reviewed"
+     ]
+    },
+    "alternates": [],
+    "other_key_candidates": []
+   },
+   {
+    "id": "2026-unit42-ai-agent-enterprise-intrusion-10-hours",
+    "targets": [
+     "INC-17479"
+    ],
+    "level": "event",
+    "confidence": "certain",
+    "basis": {
+     "INC-17479": [
+      "url"
+     ]
+    },
+    "alternates": [],
+    "other_key_candidates": []
+   },
+   {
+    "id": "2026-wikimedia-openai-rogue-agent-edits",
+    "targets": [
+     "INC-17354"
+    ],
+    "level": "event",
+    "confidence": "certain",
+    "basis": {
+     "INC-17354": [
+      "reviewed"
+     ]
+    },
+    "alternates": [],
+    "other_key_candidates": []
+   },
+   {
+    "id": "2026-wiz-cirt-ai-agent-multicloud-intrusion-kafka-ui",
+    "targets": [
+     "INC-17454"
+    ],
+    "level": "event",
+    "confidence": "certain",
+    "basis": {
+     "INC-17454": [
+      "url"
+     ]
+    },
+    "alternates": [],
+    "other_key_candidates": []
+   },
+   {
+    "id": "2026-workos-artex-agent-sandbox-escape-breach",
+    "targets": [
+     "INC-17381"
+    ],
+    "level": "event",
+    "confidence": "certain",
+    "basis": {
+     "INC-17381": [
+      "aiid",
+      "url"
+     ]
+    },
+    "alternates": [],
+    "other_key_candidates": []
+   },
+   {
+    "id": "2026-zcode-silent-workspace-snapshot-upload",
+    "targets": [
+     "INC-17310"
+    ],
+    "level": "event",
+    "confidence": "certain",
+    "basis": {
+     "INC-17310": [
+      "reviewed"
+     ]
+    },
+    "alternates": [],
+    "other_key_candidates": []
+   }
+  ],
+  "new_with_key_candidates": [
+   {
+    "id": "2026-anthropic-gtg-84006-mek-impersonation-agent",
+    "reason": "shares only the Anthropic September 2026 threat-intelligence report URL with the per-operation HIAI rows (GTG-10007, -20006, -30004, ...); none of the corpus rows names GTG-84006 or the account-cloning event",
+    "candidates": {
+     "INC-17457": {
+      "basis": [
+       "url"
+      ],
+      "urls": [
+       "anthropic.com/threat-intelligence-report-september-2026"
+      ]
+     },
+     "INC-17458": {
+      "basis": [
+       "url"
+      ],
+      "urls": [
+       "anthropic.com/threat-intelligence-report-september-2026"
+      ]
+     },
+     "INC-17459": {
+      "basis": [
+       "url"
+      ],
+      "urls": [
+       "anthropic.com/threat-intelligence-report-september-2026"
+      ]
+     },
+     "INC-17460": {
+      "basis": [
+       "url"
+      ],
+      "urls": [
+       "anthropic.com/threat-intelligence-report-september-2026"
+      ]
+     },
+     "INC-17461": {
+      "basis": [
+       "url"
+      ],
+      "urls": [
+       "anthropic.com/threat-intelligence-report-september-2026"
+      ]
+     },
+     "INC-17462": {
+      "basis": [
+       "url"
+      ],
+      "urls": [
+       "anthropic.com/threat-intelligence-report-september-2026"
+      ]
+     },
+     "INC-17471": {
+      "basis": [
+       "url"
+      ],
+      "urls": [
+       "anthropic.com/threat-intelligence-report-september-2026"
+      ]
+     },
+     "INC-17472": {
+      "basis": [
+       "url"
+      ],
+      "urls": [
+       "anthropic.com/threat-intelligence-report-september-2026"
+      ]
+     },
+     "INC-17521": {
+      "basis": [
+       "url"
+      ],
+      "urls": [
+       "anthropic.com/threat-intelligence-report-september-2026"
+      ]
+     },
+     "INC-17522": {
+      "basis": [
+       "url"
+      ],
+      "urls": [
+       "anthropic.com/threat-intelligence-report-september-2026"
+      ]
+     }
+    }
+   },
+   {
+    "id": "2026-gtig-multi-agent-credential-harvesting-six-hours",
+    "reason": "shares only the GTIG report URL with the 'Recon' framework row INC-17466 (23,800 secrets, exposed framework); the six-hour multi-agent credential-harvesting event is not among the HIAI rows read",
+    "candidates": {
+     "INC-17463": {
+      "basis": [
+       "url"
+      ],
+      "urls": [
+       "cloud.google.com/blog/topics/threat-intelligence/from-prompting-to-autonomy-the-evolution-of-adversarial-ai"
+      ]
+     },
+     "INC-17464": {
+      "basis": [
+       "url"
+      ],
+      "urls": [
+       "cloud.google.com/blog/topics/threat-intelligence/from-prompting-to-autonomy-the-evolution-of-adversarial-ai"
+      ]
+     },
+     "INC-17465": {
+      "basis": [
+       "url"
+      ],
+      "urls": [
+       "cloud.google.com/blog/topics/threat-intelligence/from-prompting-to-autonomy-the-evolution-of-adversarial-ai"
+      ]
+     },
+     "INC-17466": {
+      "basis": [
+       "url"
+      ],
+      "urls": [
+       "cloud.google.com/blog/topics/threat-intelligence/from-prompting-to-autonomy-the-evolution-of-adversarial-ai"
+      ]
+     },
+     "INC-17467": {
+      "basis": [
+       "url"
+      ],
+      "urls": [
+       "cloud.google.com/blog/topics/threat-intelligence/from-prompting-to-autonomy-the-evolution-of-adversarial-ai"
+      ]
+     },
+     "INC-17468": {
+      "basis": [
+       "url"
+      ],
+      "urls": [
+       "cloud.google.com/blog/topics/threat-intelligence/from-prompting-to-autonomy-the-evolution-of-adversarial-ai"
+      ]
+     },
+     "INC-17470": {
+      "basis": [
+       "url"
+      ],
+      "urls": [
+       "cloud.google.com/blog/topics/threat-intelligence/from-prompting-to-autonomy-the-evolution-of-adversarial-ai"
+      ]
+     },
+     "INC-17477": {
+      "basis": [
+       "url"
+      ],
+      "urls": [
+       "cloud.google.com/blog/topics/threat-intelligence/from-prompting-to-autonomy-the-evolution-of-adversarial-ai"
+      ]
+     },
+     "INC-17509": {
+      "basis": [
+       "url"
+      ],
+      "urls": [
+       "cloud.google.com/blog/topics/threat-intelligence/from-prompting-to-autonomy-the-evolution-of-adversarial-ai"
+      ]
+     }
+    }
+   },
+   {
+    "id": "2026-mcphub-missing-authz-server-config-rce",
+    "reason": "shares only the v0.12.15 release page with INC-08513 (a different MCPHub advisory, GHSA-wf8q-...)",
+    "candidates": {
+     "INC-08513": {
+      "basis": [
+       "url"
+      ],
+      "urls": [
+       "github.com/samanhappy/mcphub/releases/tag/v0.12.15"
+      ]
+     }
+    }
+   },
+   {
+    "id": "2026-openai-frontier-training-microvm-escape-covert-channel",
+    "reason": "its CVE-2026-24834 is the Kata Containers infrastructure CVE held as INC-09393 (a different event); the CVE is not carried as cve_ids so the merger does not fold the two",
+    "candidates": {
+     "INC-09393": {
+      "basis": [
+       "cve",
+       "url"
+      ],
+      "urls": [
+       "github.com/kata-containers/kata-containers/security/advisories/ghsa-wwj6-vghv-5p64"
+      ]
+     }
+    }
+   },
+   {
+    "id": "2026-openclaw-email-deletion-context-compaction",
+    "reason": "shares only a TechCrunch article with INC-01411 (a different Meta incident); this is the OpenClaw email-deletion event",
+    "candidates": {
+     "INC-01411": {
+      "basis": [
+       "url"
+      ],
+      "urls": [
+       "techcrunch.com/2026/03/18/meta-is-having-trouble-with-rogue-ai-agents"
+      ]
+     }
+    }
+   }
+  ],
+  "excluded": [
+   {
+    "id": "2025-klarna-ai-cs-reversal",
+    "reason": "gate 2: a business decision (an AI-only customer-service strategy reversed); no vulnerability, attack, misuse or harm event is described by the kept facts"
+   },
+   {
+    "id": "2025-sakana-ai-cuda-reward-hacking",
+    "reason": "gate 2: a benchmark-integrity story (an AI system gamed its own evaluation harness); INCLUSION.md section 1 excludes benchmarks, and no third-party system, user or exploit is involved"
+   }
+  ],
+  "cve_not_carried": [
+   {
+    "id": "2025-agenthopper-self-propagating-coding-agent-injection",
+    "cve": [
+     "CVE-2025-53773"
+    ],
+    "reason": [
+     "carried by 2025-github-copilot-autoapprove-rce"
+    ]
+   },
+   {
+    "id": "2026-microsoft-litellm-ragflow-kestra-control-plane-intrusions",
+    "cve": [
+     "CVE-2026-49869"
+    ],
+    "reason": [
+     "carried by 2026-litellm-mcp-auth-bypass-kestra-workflow-rce-cisa-kev"
+    ]
+   },
+   {
+    "id": "2026-openai-frontier-training-microvm-escape-covert-channel",
+    "cve": [
+     "CVE-2026-24834"
+    ],
+    "reason": [
+     "held by corpus row INC-09393"
+    ]
+   },
+   {
+    "id": "2026-poellm-botnet-litellm-mcp-endpoints-cryptomining",
+    "cve": [
+     "CVE-2026-42271",
+     "CVE-2026-48710"
+    ],
+    "reason": [
+     "carried by 2026-microsoft-litellm-ragflow-kestra-control-plane-intrusions",
+     "carried by 2026-microsoft-litellm-ragflow-kestra-control-plane-intrusions"
+    ]
+   }
+  ],
+  "issue88_overlap": [
+   {
+    "id": "2025-agenthopper-self-propagating-coding-agent-injection",
+    "upstream_cves_in_suppress_list": [
+     "CVE-2025-53773"
+    ],
+    "outcome": "SURVIVES: the suppressed CVE is not carried as cve_ids by this row (carried by another record of the source, or held by a corpus row), so the build's key test does not match it"
+   },
+   {
+    "id": "2025-github-copilot-autoapprove-rce",
+    "upstream_cves_in_suppress_list": [
+     "CVE-2025-53773"
+    ],
+    "outcome": "DROPPED by the build: the row carries CVE-2025-53773"
+   },
+   {
+    "id": "2026-jadepuffer-agentic-ransomware",
+    "upstream_cves_in_suppress_list": [
+     "CVE-2025-3248"
+    ],
+    "outcome": "attached to INC-14302: no row of this source is emitted, nothing for the suppress list to drop"
+   },
+   {
+    "id": "2026-microsoft-litellm-ragflow-kestra-control-plane-intrusions",
+    "upstream_cves_in_suppress_list": [
+     "CVE-2026-42271"
+    ],
+    "outcome": "DROPPED by the build: the row carries CVE-2026-42271"
+   },
+   {
+    "id": "2026-poellm-botnet-litellm-mcp-endpoints-cryptomining",
+    "upstream_cves_in_suppress_list": [
+     "CVE-2026-42271"
+    ],
+    "outcome": "SURVIVES: the suppressed CVE is not carried as cve_ids by this row (carried by another record of the source, or held by a corpus row), so the build's key test does not match it"
+   }
+  ],
+  "suppressed_by_issue88": [
+   {
+    "id": "2025-github-copilot-autoapprove-rce",
+    "source_id": "SWARMPROOF-2025-github-copilot-autoapprove-rce",
+    "keys": [
+     "CVE-2025-53773"
+    ]
+   },
+   {
+    "id": "2026-microsoft-litellm-ragflow-kestra-control-plane-intrusions",
+    "source_id": "SWARMPROOF-2026-microsoft-litellm-ragflow-kestra-control-plane-intrusions",
+    "keys": [
+     "CVE-2026-42271"
+    ]
+   }
+  ],
+  "fold_exempt_urls": [
+   "anthropic.com/threat-intelligence-report-september-2026",
+   "cio.com/article/4223462/openai-admits-six-new-misalignment-incidents-under-new-reporting-framework-2.html",
+   "cloud.google.com/blog/topics/threat-intelligence/from-prompting-to-autonomy-the-evolution-of-adversarial-ai",
+   "github.com/kata-containers/kata-containers/security/advisories/ghsa-wwj6-vghv-5p64",
+   "github.com/samanhappy/mcphub/releases/tag/v0.12.15",
+   "techcrunch.com/2026/03/18/meta-is-having-trouble-with-rogue-ai-agents",
+   "theregister.com/a/5297016"
+  ]
+ }
+}

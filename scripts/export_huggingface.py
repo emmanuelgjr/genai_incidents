@@ -192,7 +192,8 @@ which is authoritative; this is a summary of it.
 ## Sources & provenance
 
 Aggregated and de-duplicated from AIID, OECD AI Incidents and Hazards Monitor, AIAAIC, MITRE ATLAS,
-AVID, the hackingincidents.ai ledger of AI-assisted cyberattacks, MIT AIRI Navigator
+AVID, the hackingincidents.ai ledger of AI-assisted cyberattacks, the swarmproof/agent-postmortems
+records of agent incidents and hazards, MIT AIRI Navigator
 (retired 2026-10-13; its rows are kept and marked stale), NVD / GitHub Security Advisories / OSV, garak,
 promptfoo, red-team benchmark catalogues, and researcher blogs / vendor threat reports.
 
@@ -242,14 +243,24 @@ gained ledger references (references only, no row-level marker), carry facts and
 reproduced. The operator publishes the data under the MIT licence (Copyright (c) 2025 Daniel
 Miessler) and asks for the citation "hackingincidents.ai, Unsupervised Learning, accessed
 `<date>`". See `NOTICE-DATA` (shipped in this repository) and `docs/SOURCE_LICENSES.md` §1.9 in the source repository.
+
+Rows sourced from the **swarmproof/agent-postmortems** records (Swarm Proof) carry a CC BY 4.0
+attribution obligation: rows whose `source_id` starts with `SWARMPROOF-` (these carry a
+row-level `content_license` source `swarmproof`), and existing rows that gained swarmproof
+references (references only, no row-level marker), carry structured facts and source links
+only; the operator's narrative text, severity and other labels, and framework mappings are not
+reproduced. The operator publishes the data under CC BY 4.0; the attribution string is
+provisional ("agent-postmortems, Swarm Proof (github.com/swarmproof/agent-postmortems), CC BY
+4.0") and the operator has not confirmed it. See `NOTICE-DATA` (shipped in this repository)
+and `docs/SOURCE_LICENSES.md` §1.10 in the source repository.
 **AVID**'s MIT copyright and permission notice (`NOTICE-DATA`; `docs/SOURCE_LICENSES.md`
 §6.1) must likewise accompany copies of AVID-derived content.
 
 `NOTICE-DATA`, `LICENSE-DATA`, `LICENSES/Apache-2.0.txt` and `LICENSES/CC-BY-4.0.txt` ship in this repository beside
 `incidents.jsonl`, byte-identical to the source repository's files and listed in
 `SHA256SUMS`. They carry the MITRE CVE Terms of Use notice, the AVID MIT notice, the
-hackingincidents.ai MIT notice, the Apache-2.0 notices for MITRE ATLAS and garak text,
-and the NVD API and GitHub Advisory Database (CC BY 4.0) notices, which must accompany any
+hackingincidents.ai MIT notice, the swarmproof/agent-postmortems CC BY 4.0 notice, the Apache-2.0
+notices for MITRE ATLAS and garak text, and the NVD API and GitHub Advisory Database (CC BY 4.0) notices, which must accompany any
 copy of the rows they cover. Row-level `content_license` markers are a convenience, not
 the mechanism: rows carrying NVD, GitHub Advisory Database or OSV text may carry none.
 
@@ -273,7 +284,7 @@ repository keep their own upstream terms and are not shipped here. `NOTICE-DATA`
 - **Build provenance:** `build_manifest.json` (commit, build time, counts, taxonomy versions), `SHA256SUMS` (`sha256sum -c`) and the licence notice files `NOTICE-DATA`, `LICENSE-DATA`, `LICENSES/Apache-2.0.txt` and `LICENSES/CC-BY-4.0.txt` ship beside `incidents.jsonl` in this repository
 - **Citation:** [`CITATION.cff`](https://github.com/emmanuelgjr/genai_incidents/blob/main/CITATION.cff) · DOI [10.5281/zenodo.20248675](https://doi.org/10.5281/zenodo.20248675) (Zenodo concept DOI, always resolves to the latest release)
 
-**Licence:** data **CC-BY-SA-4.0**. AIAAIC-derived rows are under the same licence as the dataset and keep their attribution obligation to AIAAIC (row-level `content_license`). Terms that travel with other specific rows or files: rows or text derived from the CVE Program (CVE Terms of Use), AVID (MIT), the hackingincidents.ai ledger (MIT) and MITRE ATLAS and garak (Apache-2.0) carry upstream copyright and permission notices, reproduced in `NOTICE-DATA`, which ships in this repository with `LICENSE-DATA`, `LICENSES/Apache-2.0.txt` and `LICENSES/CC-BY-4.0.txt`; the OWASP mapping files (CC BY-SA 4.0, not part of this dataset) are in the source repository. See Licensing above. Code Apache-2.0.
+**Licence:** data **CC-BY-SA-4.0**. AIAAIC-derived rows are under the same licence as the dataset and keep their attribution obligation to AIAAIC (row-level `content_license`). Terms that travel with other specific rows or files: rows or text derived from the CVE Program (CVE Terms of Use), AVID (MIT), the hackingincidents.ai ledger (MIT), the swarmproof/agent-postmortems records (CC BY 4.0) and MITRE ATLAS and garak (Apache-2.0) carry upstream copyright and permission notices, reproduced in `NOTICE-DATA`, which ships in this repository with `LICENSE-DATA`, `LICENSES/Apache-2.0.txt` and `LICENSES/CC-BY-4.0.txt`; the OWASP mapping files (CC BY-SA 4.0, not part of this dataset) are in the source repository. See Licensing above. Code Apache-2.0.
 """
 
 

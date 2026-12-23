@@ -66,32 +66,33 @@ Comment: This dataset aggregates entries from many upstream sources, each
  framing, and docs/audits/E23-aiid-marking-ruling-2026-07-30.md for
  the full reasoning.
  The OECD AI Incidents and Hazards Monitor (AIM) is the last of the
- thirteen sources NOTICE-DATA names as carrying an obligation. With AIAAIC and AIID, it is one of the three
+ fourteen sources NOTICE-DATA names as carrying an obligation. With AIAAIC and AIID, it is one of the three
  whose row text this project could not simply carry under the source's
  own licence grant. For each of the three, the text was either reduced
  to structural facts and a link, or its retained title was analysed as
  a separate copyright question (open for AIAAIC and AIM; resolved for
- AIID). For nine of the other ten named there (MITRE ATLAS, garak, the
+ AIID). For ten of the other eleven named there (MITRE ATLAS, garak, the
  CVE Program, the GitHub Advisory Database, AVID, the OWASP Top 10 for Agentic Applications, OWASP
  GenAI Data Security Risks and Mitigations, the OWASP Top 10 for LLM
- Applications and the hackingincidents.ai ledger), the grant (for the five OWASP
+ Applications, the hackingincidents.ai ledger and the swarmproof/agent-postmortems records), the grant (for the five OWASP
  mapping files, the attribution stanzas below) covers the material reproduced, and the obligation is attribution or a notice that accompanies copies.
  Some rows also carry a row-level content_license marker as a
  convenience: rows whose surviving text came from the CVE Program's
  records through the cvelistV5 ingest or through AVID's CVE-class
  records (source cve), rows whose text came from AVID's records through
- the AVID ingest (source avid), and the HIAI- rows from the ledger
- (source hackingincidents). The marker is not the mechanism that
+ the AVID ingest (source avid), the HIAI- rows from the ledger
+ (source hackingincidents), and the SWARMPROOF- rows (source swarmproof).
+ The marker is not the mechanism that
  discharges the obligation, and its absence does not mean a row is
  unencumbered. These rows carry no marker: rows built by
  scripts/ingest_cve_nvd_expanded.py from the NVD API, the GitHub
  Advisory Database or OSV; the AVID- rows of
  ingest/avid_owasp_incidents.json; and the other rows that cite the
- ledger, which carry no hackingincidents marker (some carry another
- source's marker). The upstream licence of the origin applies to them.
+ ledger or the swarmproof records, which carry no hackingincidents or
+ swarmproof marker (some carry another source's marker). The upstream licence of the origin applies to them.
  The notice duty is met only for copies that carry the notices in NOTICE-DATA.
  Copies built by this project's tooling from this change on include
- NOTICE-DATA, LICENSE-DATA and LICENSES/Apache-2.0.txt. The tenth, the OWASP Gen AI incident round-ups, is an
+ NOTICE-DATA, LICENSE-DATA and LICENSES/Apache-2.0.txt. The eleventh, the OWASP Gen AI incident round-ups, is an
  exception: two shipped entries (INC-02646, INC-03233) carried CC BY-SA 4.0
  round-up text up to and including v2.13.0 and were rewritten from their
  primary sources on 2026-10-13 (decision D97); see NOTICE-DATA and docs/SOURCE_LICENSES.md section 1.6.
@@ -143,6 +144,19 @@ Comment: This dataset aggregates entries from many upstream sources, each
  ledger's quote and summary text, which remain under their publishers'
  terms, are not reproduced in the dataset. See docs/SOURCE_LICENSES.md
  section 1.9.
+ .
+ swarmproof/agent-postmortems content (rows with a SWARMPROOF- source_id,
+ and the swarmproof references attached to other rows) is used under the
+ Creative Commons Attribution 4.0 International licence
+ (https://creativecommons.org/licenses/by/4.0/) as stated by the operator
+ in its README and LICENSE-DATA, which names no licensor; the provisional
+ attribution is "agent-postmortems, Swarm Proof
+ (github.com/swarmproof/agent-postmortems), CC BY 4.0" and the operator
+ has not confirmed it; the notice is in NOTICE-DATA and the legal code in
+ LICENSES/CC-BY-4.0.txt. The grant covers the operator's own fields only:
+ the operator's narrative text, labels and framework mappings are not
+ reproduced in the dataset, and the sources the records link to keep their
+ own terms. See docs/SOURCE_LICENSES.md section 1.10.
 
 Files: mappings/owasp_asi_top10.json
 Copyright: OWASP Gen AI Security Project (risk codes and names)

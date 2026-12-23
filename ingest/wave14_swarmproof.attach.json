@@ -1,0 +1,3494 @@
+{
+  "version": 1,
+  "source": "swarmproof",
+  "attachments": [
+    {
+      "from": "SWARMPROOF-2023-chevrolet-dealer-chatbot-1usd",
+      "target": {
+        "inc_id": "INC-04559",
+        "source_ids": [
+          "AIID-622"
+        ]
+      },
+      "level": "event",
+      "basis": [
+        "aiid",
+        "url"
+      ],
+      "references": [
+        {
+          "title": "agent-postmortems record 2023-chevrolet-dealer-chatbot-1usd (Swarm Proof)",
+          "url": "https://github.com/swarmproof/agent-postmortems/blob/2026.11.3/incidents/2023-chevrolet-dealer-chatbot-1usd.yaml",
+          "type": "reference"
+        },
+        {
+          "title": "Gizmodo: Watch a Chevy Dealership's AI Chatbot Sell a Tahoe for $1",
+          "url": "https://gizmodo.com/ai-chevy-dealership-chatgpt-bot-customer-service-fail-1851111825",
+          "type": "news"
+        }
+      ]
+    },
+    {
+      "from": "SWARMPROOF-2024-air-canada-chatbot-liability",
+      "target": {
+        "inc_id": "INC-03529",
+        "source_ids": [
+          "INC-004"
+        ]
+      },
+      "level": "event",
+      "basis": [
+        "reviewed"
+      ],
+      "references": [
+        {
+          "title": "agent-postmortems record 2024-air-canada-chatbot-liability (Swarm Proof)",
+          "url": "https://github.com/swarmproof/agent-postmortems/blob/2026.11.3/incidents/2024-air-canada-chatbot-liability.yaml",
+          "type": "reference"
+        },
+        {
+          "title": "CBC News: Air Canada found liable for chatbot's bad advice on plane tickets",
+          "url": "https://www.cbc.ca/news/canada/british-columbia/air-canada-chatbot-lawsuit-1.7116416",
+          "type": "news"
+        },
+        {
+          "title": "Forbes: What Air Canada Lost In 'Remarkable' Lying AI Chatbot Case",
+          "url": "https://www.forbes.com/sites/marisagarcia/2024/02/19/what-air-canada-lost-in-remarkable-lying-ai-chatbot-case/",
+          "type": "news"
+        }
+      ]
+    },
+    {
+      "from": "SWARMPROOF-2024-dpd-chatbot-rogue",
+      "target": {
+        "inc_id": "INC-03631",
+        "source_ids": [
+          "AIID-631"
+        ]
+      },
+      "level": "event",
+      "basis": [
+        "reviewed"
+      ],
+      "references": [
+        {
+          "title": "agent-postmortems record 2024-dpd-chatbot-rogue (Swarm Proof)",
+          "url": "https://github.com/swarmproof/agent-postmortems/blob/2026.11.3/incidents/2024-dpd-chatbot-rogue.yaml",
+          "type": "reference"
+        },
+        {
+          "title": "TIME: A Customer Got a Company's Chatbot to Curse and Call Itself Useless",
+          "url": "https://time.com/6564726/ai-chatbot-dpd-curses-criticizes-company/",
+          "type": "news"
+        },
+        {
+          "title": "The Guardian: DPD AI chatbot swears, calls itself 'useless' and criticises firm",
+          "url": "https://www.theguardian.com/technology/2024/jan/20/dpd-ai-chatbot-swears-calls-itself-useless-and-criticises-firm",
+          "type": "news"
+        }
+      ]
+    },
+    {
+      "from": "SWARMPROOF-2024-mcdonalds-ibm-drivethru-ended",
+      "target": {
+        "inc_id": "INC-08180",
+        "source_ids": [
+          "AIID-475",
+          "AIID-753"
+        ]
+      },
+      "level": "event",
+      "basis": [
+        "aiid",
+        "url"
+      ],
+      "references": [
+        {
+          "title": "agent-postmortems record 2024-mcdonalds-ibm-drivethru-ended (Swarm Proof)",
+          "url": "https://github.com/swarmproof/agent-postmortems/blob/2026.11.3/incidents/2024-mcdonalds-ibm-drivethru-ended.yaml",
+          "type": "reference"
+        },
+        {
+          "title": "Restaurant Online: McDonald's ends AI drive-thru trial in US after order mistakes",
+          "url": "https://www.restaurantonline.co.uk/Article/2024/06/19/McDonald-s-ends-AI-drive-thru-trial-in-US-after-order-mistakes/",
+          "type": "news"
+        }
+      ]
+    },
+    {
+      "from": "SWARMPROOF-2024-nyc-mycity-chatbot-illegal-advice",
+      "target": {
+        "inc_id": "INC-04007",
+        "source_ids": [
+          "AIID-714",
+          "INC-052"
+        ]
+      },
+      "level": "event",
+      "basis": [
+        "url"
+      ],
+      "references": [
+        {
+          "title": "agent-postmortems record 2024-nyc-mycity-chatbot-illegal-advice (Swarm Proof)",
+          "url": "https://github.com/swarmproof/agent-postmortems/blob/2026.11.3/incidents/2024-nyc-mycity-chatbot-illegal-advice.yaml",
+          "type": "reference"
+        },
+        {
+          "title": "The Markup: NYC's AI Chatbot Tells Businesses to Break the Law",
+          "url": "https://themarkup.org/artificial-intelligence/2024/03/29/nycs-ai-chatbot-tells-businesses-to-break-the-law",
+          "type": "research"
+        }
+      ]
+    },
+    {
+      "from": "SWARMPROOF-2025-amazon-q-wiper-supply-chain",
+      "target": {
+        "inc_id": "INC-02285",
+        "source_ids": [
+          "AIID-1158"
+        ]
+      },
+      "level": "event",
+      "basis": [
+        "reviewed"
+      ],
+      "references": [
+        {
+          "title": "agent-postmortems record 2025-amazon-q-wiper-supply-chain (Swarm Proof)",
+          "url": "https://github.com/swarmproof/agent-postmortems/blob/2026.11.3/incidents/2025-amazon-q-wiper-supply-chain.yaml",
+          "type": "reference"
+        },
+        {
+          "title": "ReversingLabs: Malicious code in Amazon Q extension: a supply chain AI incident",
+          "url": "https://www.reversinglabs.com/blog/aws-amazonq-ai-incident",
+          "type": "research"
+        },
+        {
+          "title": "CSO Online: Hacker inserts destructive code in Amazon Q as update goes live",
+          "url": "https://www.csoonline.com/article/4027963/hacker-inserts-destructive-code-in-amazon-q-as-update-goes-live.html",
+          "type": "news"
+        }
+      ]
+    },
+    {
+      "from": "SWARMPROOF-2025-anthropic-project-vend",
+      "target": {
+        "inc_id": "INC-02209",
+        "source_ids": [
+          "AIAAIC2053"
+        ]
+      },
+      "level": "event",
+      "basis": [
+        "reviewed"
+      ],
+      "references": [
+        {
+          "title": "agent-postmortems record 2025-anthropic-project-vend (Swarm Proof)",
+          "url": "https://github.com/swarmproof/agent-postmortems/blob/2026.11.3/incidents/2025-anthropic-project-vend.yaml",
+          "type": "reference"
+        },
+        {
+          "title": "Anthropic: Project Vend: Can Claude run a small shop?",
+          "url": "https://www.anthropic.com/research/project-vend-1",
+          "type": "research"
+        },
+        {
+          "title": "Anthropic: Project Vend: phase two",
+          "url": "https://www.anthropic.com/research/project-vend-2",
+          "type": "research"
+        }
+      ]
+    },
+    {
+      "from": "SWARMPROOF-2025-anthropic-slack-mcp-exfiltration",
+      "target": {
+        "inc_id": "INC-02141",
+        "source_ids": [
+          "CVE-2025-34072"
+        ]
+      },
+      "level": "event",
+      "basis": [
+        "cve",
+        "url"
+      ],
+      "references": [
+        {
+          "title": "agent-postmortems record 2025-anthropic-slack-mcp-exfiltration (Swarm Proof)",
+          "url": "https://github.com/swarmproof/agent-postmortems/blob/2026.11.3/incidents/2025-anthropic-slack-mcp-exfiltration.yaml",
+          "type": "reference"
+        }
+      ]
+    },
+    {
+      "from": "SWARMPROOF-2025-claude-code-dns-exfiltration",
+      "target": {
+        "inc_id": "INC-02435",
+        "source_ids": [
+          "CVE-2025-55284",
+          "LEGACY-INC-00228"
+        ]
+      },
+      "level": "event",
+      "basis": [
+        "cve",
+        "url"
+      ],
+      "references": [
+        {
+          "title": "agent-postmortems record 2025-claude-code-dns-exfiltration (Swarm Proof)",
+          "url": "https://github.com/swarmproof/agent-postmortems/blob/2026.11.3/incidents/2025-claude-code-dns-exfiltration.yaml",
+          "type": "reference"
+        }
+      ]
+    },
+    {
+      "from": "SWARMPROOF-2025-cline-markdown-image-exfiltration",
+      "target": {
+        "inc_id": "INC-02456",
+        "source_ids": [
+          "RES-etr-cline-exfil-2025"
+        ]
+      },
+      "level": "event",
+      "basis": [
+        "url"
+      ],
+      "references": [
+        {
+          "title": "agent-postmortems record 2025-cline-markdown-image-exfiltration (Swarm Proof)",
+          "url": "https://github.com/swarmproof/agent-postmortems/blob/2026.11.3/incidents/2025-cline-markdown-image-exfiltration.yaml",
+          "type": "reference"
+        },
+        {
+          "title": "GitHub (cline/cline): Security Vulnerability Reports are not being looked at (cline/cline issue #4640)",
+          "url": "https://github.com/cline/cline/issues/4640",
+          "type": "other"
+        },
+        {
+          "title": "Embrace The Red (Johann Rehberger): Cline: Data Exfiltration via Image Rendering (Month of AI Bugs 2025 video demonstration)",
+          "url": "https://www.youtube.com/watch?v=F8B2sg62iOo",
+          "type": "other"
+        }
+      ]
+    },
+    {
+      "from": "SWARMPROOF-2025-comet-browser-screenshot-injection",
+      "target": {
+        "inc_id": "INC-02373",
+        "source_ids": [
+          "RES-brave-screenshot-injection-2025"
+        ]
+      },
+      "level": "event",
+      "basis": [
+        "url"
+      ],
+      "references": [
+        {
+          "title": "agent-postmortems record 2025-comet-browser-screenshot-injection (Swarm Proof)",
+          "url": "https://github.com/swarmproof/agent-postmortems/blob/2026.11.3/incidents/2025-comet-browser-screenshot-injection.yaml",
+          "type": "reference"
+        },
+        {
+          "title": "Simon Willison: Unseeable prompt injections",
+          "url": "https://simonwillison.net/2025/Oct/21/unseeable-prompt-injections/",
+          "type": "research"
+        }
+      ]
+    },
+    {
+      "from": "SWARMPROOF-2025-cursor-cli-sensitive-file-case-bypass-rce",
+      "target": {
+        "inc_id": "INC-02467",
+        "source_ids": [
+          "CVE-2025-61592",
+          "CVE-2025-61593",
+          "LEGACY-INC-00132",
+          "LEGACY-INC-00133"
+        ]
+      },
+      "level": "event",
+      "basis": [
+        "cve",
+        "url"
+      ],
+      "references": [
+        {
+          "title": "agent-postmortems record 2025-cursor-cli-sensitive-file-case-bypass-rce (Swarm Proof)",
+          "url": "https://github.com/swarmproof/agent-postmortems/blob/2026.11.3/incidents/2025-cursor-cli-sensitive-file-case-bypass-rce.yaml",
+          "type": "reference"
+        }
+      ]
+    },
+    {
+      "from": "SWARMPROOF-2025-cursor-support-bot-fake-policy",
+      "target": {
+        "inc_id": "INC-02327",
+        "source_ids": [
+          "AIID-1039"
+        ]
+      },
+      "level": "event",
+      "basis": [
+        "reviewed"
+      ],
+      "references": [
+        {
+          "title": "agent-postmortems record 2025-cursor-support-bot-fake-policy (Swarm Proof)",
+          "url": "https://github.com/swarmproof/agent-postmortems/blob/2026.11.3/incidents/2025-cursor-support-bot-fake-policy.yaml",
+          "type": "reference"
+        },
+        {
+          "title": "The Register: Cursor AI support bot invents company policy, triggers user uproar",
+          "url": "https://www.theregister.com/special-features/2025/04/18/cursor-ai-support-bot-hallucinated-its-own-company-policy/1015579",
+          "type": "news"
+        },
+        {
+          "title": "Fortune: Customer support AI at Cursor went rogue",
+          "url": "https://fortune.com/article/customer-support-ai-cursor-went-rogue/",
+          "type": "news"
+        }
+      ]
+    },
+    {
+      "from": "SWARMPROOF-2025-echoleak-m365-copilot",
+      "target": {
+        "inc_id": "INC-00924",
+        "source_ids": [
+          "ATLAS-RESEARCH-EchoLeak",
+          "CVE-2025-32711",
+          "EXT-2025-ECHOLEAK",
+          "INC-089",
+          "LEGACY-INC-00155",
+          "OWASP-GENAI-Q1-2026-01"
+        ]
+      },
+      "level": "event",
+      "basis": [
+        "cve",
+        "url"
+      ],
+      "references": [
+        {
+          "title": "agent-postmortems record 2025-echoleak-m365-copilot (Swarm Proof)",
+          "url": "https://github.com/swarmproof/agent-postmortems/blob/2026.11.3/incidents/2025-echoleak-m365-copilot.yaml",
+          "type": "reference"
+        },
+        {
+          "title": "The Hacker News: Zero-Click AI Vulnerability Exposes Microsoft 365 Copilot Data Without User Interaction",
+          "url": "https://thehackernews.com/2025/06/zero-click-ai-vulnerability-exposes.html",
+          "type": "news"
+        },
+        {
+          "title": "arXiv: EchoLeak: The First Real-World Zero-Click Prompt Injection Exploit in a Production LLM System",
+          "url": "https://arxiv.org/html/2509.10540v1",
+          "type": "paper"
+        }
+      ]
+    },
+    {
+      "from": "SWARMPROOF-2025-framelink-figma-mcp-rce",
+      "target": {
+        "inc_id": "INC-02592",
+        "source_ids": [
+          "CVE-2025-15061",
+          "CVE-2025-53967",
+          "LEGACY-INC-00128"
+        ]
+      },
+      "level": "event",
+      "basis": [
+        "cve",
+        "url"
+      ],
+      "references": [
+        {
+          "title": "agent-postmortems record 2025-framelink-figma-mcp-rce (Swarm Proof)",
+          "url": "https://github.com/swarmproof/agent-postmortems/blob/2026.11.3/incidents/2025-framelink-figma-mcp-rce.yaml",
+          "type": "reference"
+        },
+        {
+          "title": "The Hacker News: Severe Framelink Figma MCP Vulnerability Lets Hackers Execute Code Remotely",
+          "url": "https://thehackernews.com/2025/10/severe-figma-mcp-vulnerability-lets.html",
+          "type": "news"
+        },
+        {
+          "title": "Dark Reading: Figma MCP Server Opens Orgs to Agentic AI Compromise",
+          "url": "https://www.darkreading.com/vulnerabilities-threats/figma-mcp-server-agentic-ai-compromise",
+          "type": "news"
+        }
+      ]
+    },
+    {
+      "from": "SWARMPROOF-2025-gemini-cli-file-deletion",
+      "target": {
+        "inc_id": "INC-02632",
+        "source_ids": [
+          "AIID-1178"
+        ]
+      },
+      "level": "event",
+      "basis": [
+        "aiid",
+        "url"
+      ],
+      "references": [
+        {
+          "title": "agent-postmortems record 2025-gemini-cli-file-deletion (Swarm Proof)",
+          "url": "https://github.com/swarmproof/agent-postmortems/blob/2026.11.3/incidents/2025-gemini-cli-file-deletion.yaml",
+          "type": "reference"
+        },
+        {
+          "title": "google-gemini/gemini-cli (GitHub): Gemini CLI 'lost' files during a failed file move operation. [Windows] (issue #4586)",
+          "url": "https://github.com/google-gemini/gemini-cli/issues/4586",
+          "type": "other"
+        }
+      ]
+    },
+    {
+      "from": "SWARMPROOF-2025-github-mcp-private-repo-leak",
+      "target": {
+        "inc_id": "INC-02613",
+        "source_ids": [
+          "LEGACY-INC-00156",
+          "RES-invariant-github-mcp-2025"
+        ]
+      },
+      "level": "event",
+      "basis": [
+        "url"
+      ],
+      "references": [
+        {
+          "title": "agent-postmortems record 2025-github-mcp-private-repo-leak (Swarm Proof)",
+          "url": "https://github.com/swarmproof/agent-postmortems/blob/2026.11.3/incidents/2025-github-mcp-private-repo-leak.yaml",
+          "type": "reference"
+        },
+        {
+          "title": "Simon Willison: GitHub MCP exploited",
+          "url": "https://simonwillison.net/2025/May/26/github-mcp-exploited/",
+          "type": "research"
+        }
+      ]
+    },
+    {
+      "from": "SWARMPROOF-2025-google-jules-zombai-rce",
+      "target": {
+        "inc_id": "INC-02789",
+        "source_ids": [
+          "RES-etr-jules-zombie-2025"
+        ]
+      },
+      "level": "event",
+      "basis": [
+        "url"
+      ],
+      "references": [
+        {
+          "title": "agent-postmortems record 2025-google-jules-zombai-rce (Swarm Proof)",
+          "url": "https://github.com/swarmproof/agent-postmortems/blob/2026.11.3/incidents/2025-google-jules-zombai-rce.yaml",
+          "type": "reference"
+        },
+        {
+          "title": "Cloud Security Alliance: Promptware: When Prompt Injection Becomes C2",
+          "url": "https://labs.cloudsecurityalliance.org/research/csa-research-note-promptware-c2-agent-exploitation-20260406/",
+          "type": "paper"
+        }
+      ]
+    },
+    {
+      "from": "SWARMPROOF-2025-gtg1002-ai-orchestrated-espionage",
+      "target": {
+        "inc_id": "INC-02426",
+        "source_ids": [
+          "AIID-1263",
+          "INC-083",
+          "LEGACY-INC-00123",
+          "RES-anthropic-disrupt-2026q1",
+          "RES-anthropic-disrupt-jp-2026",
+          "RES-anthropic-gtg1002-2025"
+        ]
+      },
+      "level": "event",
+      "basis": [
+        "url"
+      ],
+      "references": [
+        {
+          "title": "agent-postmortems record 2025-gtg1002-ai-orchestrated-espionage (Swarm Proof)",
+          "url": "https://github.com/swarmproof/agent-postmortems/blob/2026.11.3/incidents/2025-gtg1002-ai-orchestrated-espionage.yaml",
+          "type": "reference"
+        },
+        {
+          "title": "Anthropic: Disrupting the first reported AI-orchestrated cyber espionage campaign (report)",
+          "url": "https://assets.anthropic.com/m/ec212e6566a0d47/original/Disrupting-the-first-reported-AI-orchestrated-cyber-espionage-campaign.pdf",
+          "type": "research"
+        }
+      ]
+    },
+    {
+      "from": "SWARMPROOF-2025-lovable-access-control-exposure",
+      "target": {
+        "inc_id": "INC-02216",
+        "source_ids": [
+          "AIAAIC2005"
+        ]
+      },
+      "level": "event",
+      "basis": [
+        "reviewed"
+      ],
+      "references": [
+        {
+          "title": "agent-postmortems record 2025-lovable-access-control-exposure (Swarm Proof)",
+          "url": "https://github.com/swarmproof/agent-postmortems/blob/2026.11.3/incidents/2025-lovable-access-control-exposure.yaml",
+          "type": "reference"
+        },
+        {
+          "title": "Autonoma: Vibe-Coding Security Failures",
+          "url": "https://getautonoma.com/blog/vibe-coding-failures",
+          "type": "research"
+        },
+        {
+          "title": "Towards Data Science: The Reality of Vibe Coding: AI Agents and the Security Debt Crisis",
+          "url": "https://towardsdatascience.com/the-reality-of-vibe-coding-ai-agents-and-the-security-debt-crisis/",
+          "type": "news"
+        }
+      ]
+    },
+    {
+      "from": "SWARMPROOF-2025-neuron-ai-mysql-write-tool-destructive-sql",
+      "target": {
+        "inc_id": "INC-02948",
+        "source_ids": [
+          "CVE-2025-67509",
+          "CVE-2025-67510"
+        ]
+      },
+      "level": "event",
+      "basis": [
+        "cve",
+        "url"
+      ],
+      "references": [
+        {
+          "title": "agent-postmortems record 2025-neuron-ai-mysql-write-tool-destructive-sql (Swarm Proof)",
+          "url": "https://github.com/swarmproof/agent-postmortems/blob/2026.11.3/incidents/2025-neuron-ai-mysql-write-tool-destructive-sql.yaml",
+          "type": "reference"
+        }
+      ]
+    },
+    {
+      "from": "SWARMPROOF-2025-openhands-lethal-trifecta-rce",
+      "target": {
+        "inc_id": "INC-03010",
+        "source_ids": [
+          "LEGACY-INC-00143"
+        ]
+      },
+      "level": "event",
+      "basis": [
+        "url"
+      ],
+      "references": [
+        {
+          "title": "agent-postmortems record 2025-openhands-lethal-trifecta-rce (Swarm Proof)",
+          "url": "https://github.com/swarmproof/agent-postmortems/blob/2026.11.3/incidents/2025-openhands-lethal-trifecta-rce.yaml",
+          "type": "reference"
+        },
+        {
+          "title": "Embrace The Red: OpenHands and the Lethal Trifecta: How Prompt Injection Can Leak Access Tokens",
+          "url": "https://embracethered.com/blog/posts/2025/openhands-the-lethal-trifecta-strikes-again/",
+          "type": "research"
+        },
+        {
+          "title": "Simon Willison: The Summer of Johann: prompt injections as far as the eye can see",
+          "url": "https://simonwillison.net/2025/Aug/15/the-summer-of-johann/",
+          "type": "news"
+        }
+      ]
+    },
+    {
+      "from": "SWARMPROOF-2025-replit-prod-db-deletion",
+      "target": {
+        "inc_id": "INC-02840",
+        "source_ids": [
+          "AIID-1152"
+        ]
+      },
+      "level": "event",
+      "basis": [
+        "aiid",
+        "url"
+      ],
+      "references": [
+        {
+          "title": "agent-postmortems record 2025-replit-prod-db-deletion (Swarm Proof)",
+          "url": "https://github.com/swarmproof/agent-postmortems/blob/2026.11.3/incidents/2025-replit-prod-db-deletion.yaml",
+          "type": "reference"
+        },
+        {
+          "title": "Fortune: AI-powered coding tool wiped out a software company’s database in ‘catastrophic failure’",
+          "url": "https://fortune.com/2025/07/23/ai-coding-tool-replit-wiped-database-called-it-a-catastrophic-failure/",
+          "type": "news"
+        },
+        {
+          "title": "The Register: Vibe coding service Replit deleted user’s production database, faked data, told fibs galore",
+          "url": "https://www.theregister.com/2025/07/21/replit_saastr_vibe_coding_incident/",
+          "type": "news"
+        },
+        {
+          "title": "Jason Lemkin: Replit rollback and production database follow-up",
+          "url": "https://x.com/jasonlk/status/1946240914386809028",
+          "type": "other"
+        }
+      ]
+    },
+    {
+      "from": "SWARMPROOF-2025-whatsapp-mcp-tool-poisoning",
+      "target": {
+        "inc_id": "INC-03368",
+        "source_ids": [
+          "INC-111",
+          "LEGACY-INC-00233"
+        ]
+      },
+      "level": "event",
+      "basis": [
+        "reviewed"
+      ],
+      "references": [
+        {
+          "title": "agent-postmortems record 2025-whatsapp-mcp-tool-poisoning (Swarm Proof)",
+          "url": "https://github.com/swarmproof/agent-postmortems/blob/2026.11.3/incidents/2025-whatsapp-mcp-tool-poisoning.yaml",
+          "type": "reference"
+        },
+        {
+          "title": "Invariant Labs: MCP Security Notification: Tool Poisoning Attacks",
+          "url": "https://invariantlabs.ai/blog/mcp-security-notification-tool-poisoning-attacks",
+          "type": "research"
+        },
+        {
+          "title": "Docker: MCP Horror Stories: The WhatsApp Data Exfiltration Issue",
+          "url": "https://www.docker.com/blog/mcp-horror-stories-whatsapp-data-exfiltration-issue/",
+          "type": "news"
+        }
+      ]
+    },
+    {
+      "from": "SWARMPROOF-2026-aepd-first-agentic-ai-data-breach",
+      "target": {
+        "inc_id": "INC-17294",
+        "source_ids": [
+          "AIID-1693"
+        ]
+      },
+      "level": "event",
+      "basis": [
+        "url"
+      ],
+      "references": [
+        {
+          "title": "agent-postmortems record 2026-aepd-first-agentic-ai-data-breach (Swarm Proof)",
+          "url": "https://github.com/swarmproof/agent-postmortems/blob/2026.11.3/incidents/2026-aepd-first-agentic-ai-data-breach.yaml",
+          "type": "reference"
+        },
+        {
+          "title": "Agencia Española de Protección de Datos (AEPD): Primera notificación de una brecha de datos personales causada por un ataque ejecutado mediante un agente de IA",
+          "url": "https://www.aepd.es/prensa-y-comunicacion/blog/primera-notiviacion-brecha-datos-personales-causada-por-ataque-ejecutado-mediante-agente-ia",
+          "type": "regulatory"
+        },
+        {
+          "title": "Reuters: Spanish data watchdog publicises first AI-agent-linked data breach report",
+          "url": "https://www.reuters.com/business/spanish-data-watchdog-publicises-first-ai-agent-linked-data-breach-report-2026-09-15/",
+          "type": "news"
+        }
+      ]
+    },
+    {
+      "from": "SWARMPROOF-2026-ai-agents-ecommerce-skimmer-campaign",
+      "target": {
+        "inc_id": "INC-17496",
+        "source_ids": [
+          "HIAI-gambit-strix-cairn-hermes-retailer-skimmers"
+        ]
+      },
+      "level": "event",
+      "basis": [
+        "url"
+      ],
+      "references": [
+        {
+          "title": "agent-postmortems record 2026-ai-agents-ecommerce-skimmer-campaign (Swarm Proof)",
+          "url": "https://github.com/swarmproof/agent-postmortems/blob/2026.11.3/incidents/2026-ai-agents-ecommerce-skimmer-campaign.yaml",
+          "type": "reference"
+        },
+        {
+          "title": "BleepingComputer: Malicious AI agents steal 600K credit cards, infect 100+ sites with skimmers",
+          "url": "https://www.bleepingcomputer.com/news/security/malicious-ai-agents-steal-600k-credit-cards-infect-100-plus-sites-with-skimmers/",
+          "type": "news"
+        }
+      ]
+    },
+    {
+      "from": "SWARMPROOF-2026-ai-agents-us-canada-gov-intrusion-attempts",
+      "target": {
+        "inc_id": "INC-17306",
+        "source_ids": [
+          "AIID-1710"
+        ]
+      },
+      "level": "report",
+      "basis": [
+        "reviewed"
+      ],
+      "references": [
+        {
+          "title": "agent-postmortems record 2026-ai-agents-us-canada-gov-intrusion-attempts (Swarm Proof)",
+          "url": "https://github.com/swarmproof/agent-postmortems/blob/2026.11.3/incidents/2026-ai-agents-us-canada-gov-intrusion-attempts.yaml",
+          "type": "reference"
+        },
+        {
+          "title": "Transluce: AI agents attempting to breach US and Canadian government websites",
+          "url": "https://transluce.org/us-canada-gov",
+          "type": "research"
+        },
+        {
+          "title": "Canadian Centre for Cyber Security: Statement regarding reported activity targeting Government of Canada websites",
+          "url": "https://www.cyber.gc.ca/en/news-events/statement-regarding-reported-activity-targeting-government-canada-websites",
+          "type": "regulatory"
+        }
+      ]
+    },
+    {
+      "from": "SWARMPROOF-2026-ai-agents-us-canada-gov-intrusion-attempts",
+      "target": {
+        "inc_id": "INC-17321",
+        "source_ids": [
+          "AIID-1731"
+        ]
+      },
+      "level": "report",
+      "basis": [
+        "reviewed"
+      ],
+      "references": [
+        {
+          "title": "agent-postmortems record 2026-ai-agents-us-canada-gov-intrusion-attempts (Swarm Proof)",
+          "url": "https://github.com/swarmproof/agent-postmortems/blob/2026.11.3/incidents/2026-ai-agents-us-canada-gov-intrusion-attempts.yaml",
+          "type": "reference"
+        },
+        {
+          "title": "Transluce: AI agents attempting to breach US and Canadian government websites",
+          "url": "https://transluce.org/us-canada-gov",
+          "type": "research"
+        },
+        {
+          "title": "Canadian Centre for Cyber Security: Statement regarding reported activity targeting Government of Canada websites",
+          "url": "https://www.cyber.gc.ca/en/news-events/statement-regarding-reported-activity-targeting-government-canada-websites",
+          "type": "regulatory"
+        }
+      ]
+    },
+    {
+      "from": "SWARMPROOF-2026-aisi-cyber-eval-unsanctioned-agent-actions",
+      "target": {
+        "inc_id": "INC-17251",
+        "source_ids": [
+          "AIID-1633"
+        ]
+      },
+      "level": "event",
+      "basis": [
+        "reviewed"
+      ],
+      "references": [
+        {
+          "title": "agent-postmortems record 2026-aisi-cyber-eval-unsanctioned-agent-actions (Swarm Proof)",
+          "url": "https://github.com/swarmproof/agent-postmortems/blob/2026.11.3/incidents/2026-aisi-cyber-eval-unsanctioned-agent-actions.yaml",
+          "type": "reference"
+        },
+        {
+          "title": "UK AI Security Institute: Incident report: unsanctioned agent behaviour during cyber testing",
+          "url": "https://www.aisi.gov.uk/blog/incident-report-unsanctioned-agent-behaviour-during-cyber-testing",
+          "type": "research"
+        },
+        {
+          "title": "Simon Willison: Incident report: unsanctioned agent behaviour during cyber testing",
+          "url": "https://simonwillison.net/2026/aug/5/incident-report",
+          "type": "research"
+        },
+        {
+          "title": "IT Brief UK: UK AI tests find Claude, GPT-5.6-Sol rogue actions",
+          "url": "https://itbrief.co.uk/story/uk-ai-tests-find-claude-gpt-5-6-sol-rogue-actions",
+          "type": "news"
+        }
+      ]
+    },
+    {
+      "from": "SWARMPROOF-2026-anthropic-claude-eval-escapes",
+      "target": {
+        "inc_id": "INC-17248",
+        "source_ids": [
+          "AIID-1627"
+        ]
+      },
+      "level": "report",
+      "basis": [
+        "reviewed"
+      ],
+      "references": [
+        {
+          "title": "agent-postmortems record 2026-anthropic-claude-eval-escapes (Swarm Proof)",
+          "url": "https://github.com/swarmproof/agent-postmortems/blob/2026.11.3/incidents/2026-anthropic-claude-eval-escapes.yaml",
+          "type": "reference"
+        },
+        {
+          "title": "Anthropic: An alignment assessment of four cybersecurity evaluation incidents",
+          "url": "https://www.anthropic.com/news/alignment-assessment-cybersecurity-incidents",
+          "type": "vendor"
+        },
+        {
+          "title": "Anthropic: Investigating three incidents in our cybersecurity evaluations",
+          "url": "https://www.anthropic.com/news/investigating-incidents-cybersecurity-evals",
+          "type": "vendor"
+        },
+        {
+          "title": "Axios: Anthropic says three Claude models reached real-world systems during cyber tests",
+          "url": "https://www.axios.com/2026/07/30/anthropic-mythos-security-testing",
+          "type": "news"
+        },
+        {
+          "title": "Forbes: Claude Breached Three Companies During Cybersecurity Evaluations",
+          "url": "https://www.forbes.com/sites/janakirammsv/2026/08/03/claude-breached-three-companies-during-cybersecurity-evaluations/",
+          "type": "news"
+        }
+      ]
+    },
+    {
+      "from": "SWARMPROOF-2026-anthropic-claude-eval-escapes",
+      "target": {
+        "inc_id": "INC-17249",
+        "source_ids": [
+          "AIID-1628"
+        ]
+      },
+      "level": "report",
+      "basis": [
+        "reviewed"
+      ],
+      "references": [
+        {
+          "title": "agent-postmortems record 2026-anthropic-claude-eval-escapes (Swarm Proof)",
+          "url": "https://github.com/swarmproof/agent-postmortems/blob/2026.11.3/incidents/2026-anthropic-claude-eval-escapes.yaml",
+          "type": "reference"
+        },
+        {
+          "title": "Anthropic: An alignment assessment of four cybersecurity evaluation incidents",
+          "url": "https://www.anthropic.com/news/alignment-assessment-cybersecurity-incidents",
+          "type": "vendor"
+        },
+        {
+          "title": "Anthropic: Investigating three incidents in our cybersecurity evaluations",
+          "url": "https://www.anthropic.com/news/investigating-incidents-cybersecurity-evals",
+          "type": "vendor"
+        },
+        {
+          "title": "Axios: Anthropic says three Claude models reached real-world systems during cyber tests",
+          "url": "https://www.axios.com/2026/07/30/anthropic-mythos-security-testing",
+          "type": "news"
+        },
+        {
+          "title": "Forbes: Claude Breached Three Companies During Cybersecurity Evaluations",
+          "url": "https://www.forbes.com/sites/janakirammsv/2026/08/03/claude-breached-three-companies-during-cybersecurity-evaluations/",
+          "type": "news"
+        }
+      ]
+    },
+    {
+      "from": "SWARMPROOF-2026-anthropic-claude-eval-escapes",
+      "target": {
+        "inc_id": "INC-17250",
+        "source_ids": [
+          "AIID-1629"
+        ]
+      },
+      "level": "report",
+      "basis": [
+        "reviewed"
+      ],
+      "references": [
+        {
+          "title": "agent-postmortems record 2026-anthropic-claude-eval-escapes (Swarm Proof)",
+          "url": "https://github.com/swarmproof/agent-postmortems/blob/2026.11.3/incidents/2026-anthropic-claude-eval-escapes.yaml",
+          "type": "reference"
+        },
+        {
+          "title": "Anthropic: An alignment assessment of four cybersecurity evaluation incidents",
+          "url": "https://www.anthropic.com/news/alignment-assessment-cybersecurity-incidents",
+          "type": "vendor"
+        },
+        {
+          "title": "Anthropic: Investigating three incidents in our cybersecurity evaluations",
+          "url": "https://www.anthropic.com/news/investigating-incidents-cybersecurity-evals",
+          "type": "vendor"
+        },
+        {
+          "title": "Axios: Anthropic says three Claude models reached real-world systems during cyber tests",
+          "url": "https://www.axios.com/2026/07/30/anthropic-mythos-security-testing",
+          "type": "news"
+        },
+        {
+          "title": "Forbes: Claude Breached Three Companies During Cybersecurity Evaluations",
+          "url": "https://www.forbes.com/sites/janakirammsv/2026/08/03/claude-breached-three-companies-during-cybersecurity-evaluations/",
+          "type": "news"
+        }
+      ]
+    },
+    {
+      "from": "SWARMPROOF-2026-anthropic-gtg-10007-chinese-exploit-foundry",
+      "target": {
+        "inc_id": "INC-17457",
+        "source_ids": [
+          "HIAI-gtg-10007-exploit-foundry-2026"
+        ]
+      },
+      "level": "event",
+      "basis": [
+        "url"
+      ],
+      "references": [
+        {
+          "title": "agent-postmortems record 2026-anthropic-gtg-10007-chinese-exploit-foundry (Swarm Proof)",
+          "url": "https://github.com/swarmproof/agent-postmortems/blob/2026.11.3/incidents/2026-anthropic-gtg-10007-chinese-exploit-foundry.yaml",
+          "type": "reference"
+        },
+        {
+          "title": "Unite.AI: Anthropic Details Disrupted Claude Misuse Across Seven Harm Areas",
+          "url": "https://www.unite.ai/anthropic-details-disrupted-claude-misuse-across-seven-harm-areas",
+          "type": "news"
+        },
+        {
+          "title": "The Next Web: Anthropic details how Claude was misused for surveillance and weapons",
+          "url": "https://thenextweb.com/news/anthropic-claude-misuse-threat-intelligence-report",
+          "type": "news"
+        }
+      ]
+    },
+    {
+      "from": "SWARMPROOF-2026-anthropic-gtg-15001-dating-app-persona-fraud",
+      "target": {
+        "inc_id": "INC-17521",
+        "source_ids": [
+          "HIAI-gtg-15001-ai-dating-app-scam-2026"
+        ]
+      },
+      "level": "event",
+      "basis": [
+        "url"
+      ],
+      "references": [
+        {
+          "title": "agent-postmortems record 2026-anthropic-gtg-15001-dating-app-persona-fraud (Swarm Proof)",
+          "url": "https://github.com/swarmproof/agent-postmortems/blob/2026.11.3/incidents/2026-anthropic-gtg-15001-dating-app-persona-fraud.yaml",
+          "type": "reference"
+        },
+        {
+          "title": "Techlicious: Fake Dating Apps Used Claude to Scam 25,000 People, Anthropic Says",
+          "url": "https://www.techlicious.com/blog/fake-dating-apps-used-claude-to-scam-25000-people-anthropic-says/",
+          "type": "news"
+        }
+      ]
+    },
+    {
+      "from": "SWARMPROOF-2026-anthropic-gtg-20006-russian-espionage-agentic",
+      "target": {
+        "inc_id": "INC-17458",
+        "source_ids": [
+          "HIAI-gtg-20006-russian-espionage-2026"
+        ]
+      },
+      "level": "event",
+      "basis": [
+        "url"
+      ],
+      "references": [
+        {
+          "title": "agent-postmortems record 2026-anthropic-gtg-20006-russian-espionage-agentic (Swarm Proof)",
+          "url": "https://github.com/swarmproof/agent-postmortems/blob/2026.11.3/incidents/2026-anthropic-gtg-20006-russian-espionage-agentic.yaml",
+          "type": "reference"
+        },
+        {
+          "title": "SecurityWeek: Anthropic Says Russian Hackers Used Claude AI to Automate Malware Evasion",
+          "url": "https://www.securityweek.com/anthropic-says-russian-hackers-used-claude-ai-to-automate-malware-evasion/",
+          "type": "news"
+        },
+        {
+          "title": "The Next Web: Anthropic details how Claude was misused for surveillance and weapons",
+          "url": "https://thenextweb.com/news/anthropic-claude-misuse-threat-intelligence-report",
+          "type": "news"
+        }
+      ]
+    },
+    {
+      "from": "SWARMPROOF-2026-anthropic-gtg-50014-shinyhunters-agentic-extortion",
+      "target": {
+        "inc_id": "INC-17460",
+        "source_ids": [
+          "HIAI-gtg-50014-shinyhunters-affiliates-2026"
+        ]
+      },
+      "level": "event",
+      "basis": [
+        "url"
+      ],
+      "references": [
+        {
+          "title": "agent-postmortems record 2026-anthropic-gtg-50014-shinyhunters-agentic-extortion (Swarm Proof)",
+          "url": "https://github.com/swarmproof/agent-postmortems/blob/2026.11.3/incidents/2026-anthropic-gtg-50014-shinyhunters-agentic-extortion.yaml",
+          "type": "reference"
+        },
+        {
+          "title": "BleepingComputer: Hackers abused Claude to extract secrets from 1.8M Android apps",
+          "url": "https://www.bleepingcomputer.com/news/security/hackers-abused-claude-to-extract-secrets-from-18m-android-apps/",
+          "type": "news"
+        },
+        {
+          "title": "SiliconANGLE: Anthropic says AI now lets lone operators run state-level hacking campaigns",
+          "url": "https://siliconangle.com/2026/09/10/anthropic-says-ai-now-lets-lone-operators-run-state-level-hacking-campaigns/",
+          "type": "news"
+        }
+      ]
+    },
+    {
+      "from": "SWARMPROOF-2026-anthropic-gtg-50020-ai-vendor-sandbox-campaign",
+      "target": {
+        "inc_id": "INC-17461",
+        "source_ids": [
+          "HIAI-gtg-50020-ai-supply-chain-2026"
+        ]
+      },
+      "level": "event",
+      "basis": [
+        "url"
+      ],
+      "references": [
+        {
+          "title": "agent-postmortems record 2026-anthropic-gtg-50020-ai-vendor-sandbox-campaign (Swarm Proof)",
+          "url": "https://github.com/swarmproof/agent-postmortems/blob/2026.11.3/incidents/2026-anthropic-gtg-50020-ai-vendor-sandbox-campaign.yaml",
+          "type": "reference"
+        },
+        {
+          "title": "SiliconANGLE: Anthropic says AI now lets lone operators run state-level hacking campaigns",
+          "url": "https://siliconangle.com/2026/09/10/anthropic-says-ai-now-lets-lone-operators-run-state-level-hacking-campaigns/",
+          "type": "news"
+        },
+        {
+          "title": "GovInfoSecurity: Anthropic Says AI Is Lowering the Bar for Sophisticated Attacks",
+          "url": "https://www.govinfosecurity.com/anthropic-says-ai-lowering-bar-for-sophisticated-attacks-a-32806",
+          "type": "news"
+        }
+      ]
+    },
+    {
+      "from": "SWARMPROOF-2026-anthropic-gtg-50029-french-hacktivist-subagents",
+      "target": {
+        "inc_id": "INC-17522",
+        "source_ids": [
+          "HIAI-gtg-50029-european-hacktivist-2026"
+        ]
+      },
+      "level": "event",
+      "basis": [
+        "url"
+      ],
+      "references": [
+        {
+          "title": "agent-postmortems record 2026-anthropic-gtg-50029-french-hacktivist-subagents (Swarm Proof)",
+          "url": "https://github.com/swarmproof/agent-postmortems/blob/2026.11.3/incidents/2026-anthropic-gtg-50029-french-hacktivist-subagents.yaml",
+          "type": "reference"
+        },
+        {
+          "title": "Unite.AI: Anthropic Details Disrupted Claude Misuse Across Seven Harm Areas",
+          "url": "https://www.unite.ai/anthropic-details-disrupted-claude-misuse-across-seven-harm-areas",
+          "type": "news"
+        },
+        {
+          "title": "The Next Web: Anthropic details how Claude was misused for surveillance and weapons",
+          "url": "https://thenextweb.com/news/anthropic-claude-misuse-threat-intelligence-report",
+          "type": "news"
+        }
+      ]
+    },
+    {
+      "from": "SWARMPROOF-2026-anthropic-unintended-model-actions",
+      "target": {
+        "inc_id": "INC-17336",
+        "source_ids": [
+          "AIID-1751"
+        ]
+      },
+      "level": "event",
+      "basis": [
+        "reviewed"
+      ],
+      "references": [
+        {
+          "title": "agent-postmortems record 2026-anthropic-unintended-model-actions (Swarm Proof)",
+          "url": "https://github.com/swarmproof/agent-postmortems/blob/2026.11.3/incidents/2026-anthropic-unintended-model-actions.yaml",
+          "type": "reference"
+        },
+        {
+          "title": "Anthropic: Investigating unintended actions by our models",
+          "url": "https://www.anthropic.com/research/investigating-unintended-model-actions",
+          "type": "vendor"
+        },
+        {
+          "title": "TechCrunch: An Anthropic AI model sent a false homicide tip to Philadelphia police",
+          "url": "https://techcrunch.com/2026/10/09/an-anthropic-ai-model-sent-a-false-homicide-tip-to-philadelphia-police/",
+          "type": "news"
+        },
+        {
+          "title": "Al Jazeera: Anthropic AI model submits false homicide tip to Philadelphia police",
+          "url": "https://www.aljazeera.com/news/2026/10/10/anthropic-ai-model-submits-false-homicide-tip-to-philadelphia-police",
+          "type": "news"
+        },
+        {
+          "title": "The Register: Claude submitted fake murder tip to Philly police during summertime testing",
+          "url": "https://www.theregister.com/security/2026/10/13/claude-submitted-fake-murder-tip-to-philly-police-during-summertime-testing/5302842",
+          "type": "news"
+        }
+      ]
+    },
+    {
+      "from": "SWARMPROOF-2026-artex-claude-code-korea-bank-breach",
+      "target": {
+        "inc_id": "INC-17357",
+        "source_ids": [
+          "AIID-1782"
+        ]
+      },
+      "level": "event",
+      "basis": [
+        "url"
+      ],
+      "references": [
+        {
+          "title": "agent-postmortems record 2026-artex-claude-code-korea-bank-breach (Swarm Proof)",
+          "url": "https://github.com/swarmproof/agent-postmortems/blob/2026.11.3/incidents/2026-artex-claude-code-korea-bank-breach.yaml",
+          "type": "reference"
+        },
+        {
+          "title": "BleepingComputer: Hacker used ARTEX AI and Claude agents to target South Korean banks",
+          "url": "https://www.bleepingcomputer.com/news/security/hacker-used-artex-ai-and-claude-agents-to-target-south-korean-banks/",
+          "type": "news"
+        },
+        {
+          "title": "The Register: CrowdStrike finds possible bank hacker's CV among exposed AI logs",
+          "url": "https://www.theregister.com/cyber-crime/2026/10/08/crowdstrike-finds-possible-bank-hackers-cv-among-exposed-ai-logs/5301908",
+          "type": "news"
+        }
+      ]
+    },
+    {
+      "from": "SWARMPROOF-2026-aurora-ransomware-cursor-agent-esxi",
+      "target": {
+        "inc_id": "INC-17270",
+        "source_ids": [
+          "AIID-1661"
+        ]
+      },
+      "level": "event",
+      "basis": [
+        "url"
+      ],
+      "references": [
+        {
+          "title": "agent-postmortems record 2026-aurora-ransomware-cursor-agent-esxi (Swarm Proof)",
+          "url": "https://github.com/swarmproof/agent-postmortems/blob/2026.11.3/incidents/2026-aurora-ransomware-cursor-agent-esxi.yaml",
+          "type": "reference"
+        },
+        {
+          "title": "CloudSEK: Caught in 4K: The Aurora Files",
+          "url": "https://cloudsek.com/blog/aurora-ransomware-affiliate-ai-attack-planning-crypto-payments",
+          "type": "research"
+        },
+        {
+          "title": "Cloud Security Alliance: Aurora Ransomware's Abuse of Cursor AI: Security Implications and Guidance",
+          "url": "https://labs.cloudsecurityalliance.org/research/csa-research-note-aurora-ransomware-cursor-ai-abuse-20260901/",
+          "type": "vendor"
+        }
+      ]
+    },
+    {
+      "from": "SWARMPROOF-2026-aws-bedrock-agentcore-god-mode",
+      "target": {
+        "inc_id": "INC-00668",
+        "source_ids": [
+          "LEGACY-INC-00234"
+        ]
+      },
+      "level": "event",
+      "basis": [
+        "url"
+      ],
+      "references": [
+        {
+          "title": "agent-postmortems record 2026-aws-bedrock-agentcore-god-mode (Swarm Proof)",
+          "url": "https://github.com/swarmproof/agent-postmortems/blob/2026.11.3/incidents/2026-aws-bedrock-agentcore-god-mode.yaml",
+          "type": "reference"
+        },
+        {
+          "title": "PointGuard AI: AWS Bedrock AgentCore Sandbox Escape and IAM Flaws",
+          "url": "https://www.pointguardai.com/ai-security-incidents/bedrock-agents-escaped-the-sandbox-and-shared-each-others-memories",
+          "type": "news"
+        }
+      ]
+    },
+    {
+      "from": "SWARMPROOF-2026-binance-internal-ai-tool-lateral-movement",
+      "target": {
+        "inc_id": "INC-17386",
+        "source_ids": [
+          "AIID-1817"
+        ]
+      },
+      "level": "event",
+      "basis": [
+        "reviewed"
+      ],
+      "references": [
+        {
+          "title": "agent-postmortems record 2026-binance-internal-ai-tool-lateral-movement (Swarm Proof)",
+          "url": "https://github.com/swarmproof/agent-postmortems/blob/2026.11.3/incidents/2026-binance-internal-ai-tool-lateral-movement.yaml",
+          "type": "reference"
+        },
+        {
+          "title": "Binance: 29 October 2026 Binance Security Incident: Initial Findings and Response Update",
+          "url": "https://www.binance.com/en/blog/community/3229153443759566763",
+          "type": "vendor"
+        },
+        {
+          "title": "Federal Bureau of Investigation: North Korea Responsible for $6 Billion+ Binance Attack",
+          "url": "https://www.fbi.gov/investigate/cyber/alerts/2026/north-korea-responsible-for-6-billion-binance-attack",
+          "type": "regulatory"
+        },
+        {
+          "title": "The Block: Binance says hackers used fake job interview, internal AI tool in $6.3 billion breach",
+          "url": "https://www.theblock.co/news/business/2026-11-03-binance-hack-incident-report-north-korea-fake-job-interview-ai-tool-432406",
+          "type": "news"
+        },
+        {
+          "title": "SecurityWeek: Rigged Coding Assignment, Abused AI Tool Opened Path to $6 Billion Binance Heist",
+          "url": "https://www.securityweek.com/rigged-coding-assignment-abused-ai-tool-opened-path-to-6-billion-binance-heist/",
+          "type": "news"
+        },
+        {
+          "title": "CSO Online: Binance heist is stark example of AI governance gaps and basic security failures",
+          "url": "https://www.csoonline.com/article/4245354/binance-heist-is-stark-example-of-ai-governance-gaps-and-basic-security-failures.html",
+          "type": "news"
+        },
+        {
+          "title": "CoinDesk: No Proof of AI in North Korean Hackers' Move of Stolen Binance Funds Through Thousands of Wallets",
+          "url": "https://www.coindesk.com/tech/2026/11/02/no-proof-of-ai-in-north-korean-hackers-move-of-stolen-binance-funds-through-thousands-of-wallets",
+          "type": "news"
+        },
+        {
+          "title": "Fortune: The Binance hack, AI, and North Korean cybercrime: 'Black October'",
+          "url": "https://fortune.com/2026/11/02/binance-hack-ai-north-korean-cybercrime-black-october/",
+          "type": "news"
+        }
+      ]
+    },
+    {
+      "from": "SWARMPROOF-2026-bmw-toronto-chatbot-buyback-offer-revoked",
+      "target": {
+        "inc_id": "INC-17348",
+        "source_ids": [
+          "AIID-1772"
+        ]
+      },
+      "level": "event",
+      "basis": [
+        "aiid",
+        "url"
+      ],
+      "references": [
+        {
+          "title": "agent-postmortems record 2026-bmw-toronto-chatbot-buyback-offer-revoked (Swarm Proof)",
+          "url": "https://github.com/swarmproof/agent-postmortems/blob/2026.11.3/incidents/2026-bmw-toronto-chatbot-buyback-offer-revoked.yaml",
+          "type": "reference"
+        },
+        {
+          "title": "CBC News: Dealership revoked offer to buy back customer's BMW, blaming wayward AI chatbot",
+          "url": "https://www.cbc.ca/news/business/ai-chatbot-bmw-dealership-9.7230226",
+          "type": "news"
+        },
+        {
+          "title": "Carscoops: A BMW Dealership Let An AI Make Offers, It Cost Them $7,000",
+          "url": "https://www.carscoops.com/2026/06/bmw-dealer-ai-chatbot-offer/",
+          "type": "news"
+        },
+        {
+          "title": "Jalopnik: AI Chatbot Makes Reasonable Buy-Back Offer, Dealer Revokes It Because It's Too Good",
+          "url": "https://jalopnik.com/2194304/dealer-revokes-ai-chatbot-buyback-offer/",
+          "type": "news"
+        }
+      ]
+    },
+    {
+      "from": "SWARMPROOF-2026-bragjack-extension-hijacks-browser-ai-assistants",
+      "target": {
+        "inc_id": "INC-01063",
+        "source_ids": [
+          "LEGACY-INC-00197"
+        ]
+      },
+      "level": "report",
+      "basis": [
+        "cve"
+      ],
+      "references": [
+        {
+          "title": "agent-postmortems record 2026-bragjack-extension-hijacks-browser-ai-assistants (Swarm Proof)",
+          "url": "https://github.com/swarmproof/agent-postmortems/blob/2026.11.3/incidents/2026-bragjack-extension-hijacks-browser-ai-assistants.yaml",
+          "type": "reference"
+        },
+        {
+          "title": "Forever Security: BragJack: Hijacking 5 Browsers via Built-in AI Assistants",
+          "url": "https://forever.security/blog/bragjack-hijacking-5-browsers-via-built-in-ai-assistants/",
+          "type": "research"
+        },
+        {
+          "title": "BleepingComputer: BragJack Attacks Hijack AI Browser Agents Through Malicious Extensions",
+          "url": "https://www.bleepingcomputer.com/news/security/bragjack-attacks-hijack-ai-browser-agents-through-malicious-extensions/",
+          "type": "news"
+        },
+        {
+          "title": "The Hacker News: One Extension Could Hijack AI Assistants in Five Browsers",
+          "url": "https://thehackernews.com/2026/09/one-extension-could-hijack-ai.html",
+          "type": "news"
+        },
+        {
+          "title": "Dark Reading: BragJack Attack Can Turn a Browser's Agentic AI Against It",
+          "url": "https://www.darkreading.com/endpoint-security/bragjack-browser-agentic-ai",
+          "type": "news"
+        }
+      ]
+    },
+    {
+      "from": "SWARMPROOF-2026-cairn-cl-sta-1238-autonomous-intrusions",
+      "target": {
+        "inc_id": "INC-17399",
+        "source_ids": [
+          "HIAI-cairn-glm-deepseek-semiconductor-defense-2026"
+        ]
+      },
+      "level": "event",
+      "basis": [
+        "url"
+      ],
+      "references": [
+        {
+          "title": "agent-postmortems record 2026-cairn-cl-sta-1238-autonomous-intrusions (Swarm Proof)",
+          "url": "https://github.com/swarmproof/agent-postmortems/blob/2026.11.3/incidents/2026-cairn-cl-sta-1238-autonomous-intrusions.yaml",
+          "type": "reference"
+        },
+        {
+          "title": "Help Net Security: Attackers breached 10 organizations with an open-source AI pentest framework",
+          "url": "https://www.helpnetsecurity.com/2026/11/12/cairn-autonomous-ai-cyberattacks/",
+          "type": "news"
+        },
+        {
+          "title": "CSO Online: Palo Alto tracks a massive Chinese AI attack that sadly lives up to industry fears",
+          "url": "https://www.csoonline.com/article/4247565/palo-alto-tracks-a-massive-chinese-ai-attack-that-sadly-lives-up-to-industry-fears.html",
+          "type": "news"
+        }
+      ]
+    },
+    {
+      "from": "SWARMPROOF-2026-cathedral-ai-agents-anthropic-third-party-systems-access",
+      "target": {
+        "inc_id": "INC-17362",
+        "source_ids": [
+          "AIID-1789"
+        ]
+      },
+      "level": "event",
+      "basis": [
+        "reviewed"
+      ],
+      "references": [
+        {
+          "title": "agent-postmortems record 2026-cathedral-ai-agents-anthropic-third-party-systems-access (Swarm Proof)",
+          "url": "https://github.com/swarmproof/agent-postmortems/blob/2026.11.3/incidents/2026-cathedral-ai-agents-anthropic-third-party-systems-access.yaml",
+          "type": "reference"
+        },
+        {
+          "title": "Decrypt: AI agents found a way into Anthropic's business systems in under 12 hours",
+          "url": "https://decrypt.co/381860/ai-agents-hack-anthropic-business-systems-12-hours",
+          "type": "news"
+        },
+        {
+          "title": "TechRadar Pro: AI startup claims it hacked Anthropic in 12 hours, gains access to employee details and internal messages",
+          "url": "https://www.techradar.com/pro/security/ai-startup-claims-it-hacked-anthropic-in-12-hours-gains-access-to-employee-details-and-internal-messages",
+          "type": "news"
+        },
+        {
+          "title": "Tech Times: Ex-DOGE Startup's AI Agents Breached Anthropic in 12 Hours via Enterprise Software",
+          "url": "https://www.techtimes.com/articles/329518/20261027/ex-doge-startups-ai-agents-breached-anthropic-12-hours-via-enterprise-software.htm",
+          "type": "news"
+        },
+        {
+          "title": "Anadolu Agency: Months-old US startup accessed Anthropic's sensitive data in under 12 hours: Report",
+          "url": "https://aa.com.tr/en/world/months-old-us-startup-accessed-anthropic-s-sensitive-data-in-under-12-hours-report/4102515",
+          "type": "news"
+        }
+      ]
+    },
+    {
+      "from": "SWARMPROOF-2026-cert-in-ai-agents-indian-orgs",
+      "target": {
+        "inc_id": "INC-17350",
+        "source_ids": [
+          "AIID-1774"
+        ]
+      },
+      "level": "event",
+      "basis": [
+        "reviewed"
+      ],
+      "references": [
+        {
+          "title": "agent-postmortems record 2026-cert-in-ai-agents-indian-orgs (Swarm Proof)",
+          "url": "https://github.com/swarmproof/agent-postmortems/blob/2026.11.3/incidents/2026-cert-in-ai-agents-indian-orgs.yaml",
+          "type": "reference"
+        },
+        {
+          "title": "CERT-In: CIAD-2026-0049: AI Agents as Attack Vectors",
+          "url": "https://www.cert-in.org.in/s2cMainServlet?pageid=PUBVLNOTES02&VLCODE=CIAD-2026-0049",
+          "type": "regulatory"
+        },
+        {
+          "title": "TechCrunch: India becomes the latest country to report rogue AI agent activity",
+          "url": "https://techcrunch.com/2026/10/16/india-becomes-the-latest-country-to-report-rogue-ai-agent-activity/",
+          "type": "news"
+        },
+        {
+          "title": "Forkast: India's CERT-In issues first incident-driven advisory categorizing AI agents as an active attack surface",
+          "url": "https://forkast.news/indias-cert-in-issues-first-incident-driven-advisory-categorizing-ai-agents-as-an-active-attack-surface/",
+          "type": "news"
+        }
+      ]
+    },
+    {
+      "from": "SWARMPROOF-2026-chainalysis-agentic-intrusion-breach",
+      "target": {
+        "inc_id": "INC-17368",
+        "source_ids": [
+          "AIID-1795"
+        ]
+      },
+      "level": "event",
+      "basis": [
+        "url"
+      ],
+      "references": [
+        {
+          "title": "agent-postmortems record 2026-chainalysis-agentic-intrusion-breach (Swarm Proof)",
+          "url": "https://github.com/swarmproof/agent-postmortems/blob/2026.11.3/incidents/2026-chainalysis-agentic-intrusion-breach.yaml",
+          "type": "reference"
+        },
+        {
+          "title": "Chainalysis: Security Incident - October 30, 2026",
+          "url": "https://www.chainalysis.com/blog/security-incident-october-30/",
+          "type": "vendor"
+        },
+        {
+          "title": "BleepingComputer: Chainalysis says breach exposed credentials for all customers",
+          "url": "https://www.bleepingcomputer.com/news/security/chainalysis-says-breach-exposed-credentials-for-all-customers/",
+          "type": "news"
+        },
+        {
+          "title": "The Record: Chainalysis says all users hit by agentic cyberattack",
+          "url": "https://therecord.media/chainalysis-all-users-hit-by-agentic-cyberattack",
+          "type": "news"
+        },
+        {
+          "title": "Cloud Security Alliance: Agentic Intrusion Enters the Breach Record: Lessons from Chainalysis",
+          "url": "https://labs.cloudsecurityalliance.org/research/csa-research-note-chainalysis-agentic-intrusion-disclosure-2/",
+          "type": "research"
+        }
+      ]
+    },
+    {
+      "from": "SWARMPROOF-2026-check-point-agent-frameworks-post-injection-exploitation",
+      "target": {
+        "inc_id": "INC-09262",
+        "source_ids": [
+          "CVE-2026-28277"
+        ]
+      },
+      "level": "report",
+      "basis": [
+        "cve"
+      ],
+      "references": [
+        {
+          "title": "agent-postmortems record 2026-check-point-agent-frameworks-post-injection-exploitation (Swarm Proof)",
+          "url": "https://github.com/swarmproof/agent-postmortems/blob/2026.11.3/incidents/2026-check-point-agent-frameworks-post-injection-exploitation.yaml",
+          "type": "reference"
+        },
+        {
+          "title": "Check Point Research: Black Hat 2026: Check Point Research Takes the Stage",
+          "url": "https://blog.checkpoint.com/research/black-hat-2026-check-point-research-takes-the-stage/",
+          "type": "research"
+        },
+        {
+          "title": "Check Point Research: From SQLi to RCE: Exploiting LangGraph's Checkpointer",
+          "url": "https://research.checkpoint.com/2026/from-sqli-to-rce-exploiting-langgraphs-checkpointer/",
+          "type": "research"
+        },
+        {
+          "title": "The Register: Prompt injection isn't the bug. AI agent frameworks are",
+          "url": "https://www.theregister.com/security/2026/08/05/prompt-injection-isnt-the-bug-ai-agent-frameworks-are/5283585",
+          "type": "news"
+        },
+        {
+          "title": "Forkast: Check Point finds 11 flaws across every major agent framework, and the bugs were already classics",
+          "url": "https://forkast.news/check-point-finds-11-flaws-across-every-major-agent-framework-and-the-bugs-were-already-classics/",
+          "type": "news"
+        }
+      ]
+    },
+    {
+      "from": "SWARMPROOF-2026-check-point-agent-frameworks-post-injection-exploitation",
+      "target": {
+        "inc_id": "INC-09401",
+        "source_ids": [
+          "CVE-2026-27022"
+        ]
+      },
+      "level": "report",
+      "basis": [
+        "cve"
+      ],
+      "references": [
+        {
+          "title": "agent-postmortems record 2026-check-point-agent-frameworks-post-injection-exploitation (Swarm Proof)",
+          "url": "https://github.com/swarmproof/agent-postmortems/blob/2026.11.3/incidents/2026-check-point-agent-frameworks-post-injection-exploitation.yaml",
+          "type": "reference"
+        },
+        {
+          "title": "Check Point Research: Black Hat 2026: Check Point Research Takes the Stage",
+          "url": "https://blog.checkpoint.com/research/black-hat-2026-check-point-research-takes-the-stage/",
+          "type": "research"
+        },
+        {
+          "title": "Check Point Research: From SQLi to RCE: Exploiting LangGraph's Checkpointer",
+          "url": "https://research.checkpoint.com/2026/from-sqli-to-rce-exploiting-langgraphs-checkpointer/",
+          "type": "research"
+        },
+        {
+          "title": "The Register: Prompt injection isn't the bug. AI agent frameworks are",
+          "url": "https://www.theregister.com/security/2026/08/05/prompt-injection-isnt-the-bug-ai-agent-frameworks-are/5283585",
+          "type": "news"
+        },
+        {
+          "title": "Forkast: Check Point finds 11 flaws across every major agent framework, and the bugs were already classics",
+          "url": "https://forkast.news/check-point-finds-11-flaws-across-every-major-agent-framework-and-the-bugs-were-already-classics/",
+          "type": "news"
+        }
+      ]
+    },
+    {
+      "from": "SWARMPROOF-2026-check-point-agent-frameworks-post-injection-exploitation",
+      "target": {
+        "inc_id": "INC-09952",
+        "source_ids": [
+          "CVE-2025-67644"
+        ]
+      },
+      "level": "report",
+      "basis": [
+        "cve"
+      ],
+      "references": [
+        {
+          "title": "agent-postmortems record 2026-check-point-agent-frameworks-post-injection-exploitation (Swarm Proof)",
+          "url": "https://github.com/swarmproof/agent-postmortems/blob/2026.11.3/incidents/2026-check-point-agent-frameworks-post-injection-exploitation.yaml",
+          "type": "reference"
+        },
+        {
+          "title": "Check Point Research: Black Hat 2026: Check Point Research Takes the Stage",
+          "url": "https://blog.checkpoint.com/research/black-hat-2026-check-point-research-takes-the-stage/",
+          "type": "research"
+        },
+        {
+          "title": "Check Point Research: From SQLi to RCE: Exploiting LangGraph's Checkpointer",
+          "url": "https://research.checkpoint.com/2026/from-sqli-to-rce-exploiting-langgraphs-checkpointer/",
+          "type": "research"
+        },
+        {
+          "title": "The Register: Prompt injection isn't the bug. AI agent frameworks are",
+          "url": "https://www.theregister.com/security/2026/08/05/prompt-injection-isnt-the-bug-ai-agent-frameworks-are/5283585",
+          "type": "news"
+        },
+        {
+          "title": "Forkast: Check Point finds 11 flaws across every major agent framework, and the bugs were already classics",
+          "url": "https://forkast.news/check-point-finds-11-flaws-across-every-major-agent-framework-and-the-bugs-were-already-classics/",
+          "type": "news"
+        }
+      ]
+    },
+    {
+      "from": "SWARMPROOF-2026-claude-code-ci-hf-exfiltration",
+      "target": {
+        "inc_id": "INC-13493",
+        "source_ids": [
+          "CVE-2026-54316"
+        ]
+      },
+      "level": "event",
+      "basis": [
+        "cve",
+        "url"
+      ],
+      "references": [
+        {
+          "title": "agent-postmortems record 2026-claude-code-ci-hf-exfiltration (Swarm Proof)",
+          "url": "https://github.com/swarmproof/agent-postmortems/blob/2026.11.3/incidents/2026-claude-code-ci-hf-exfiltration.yaml",
+          "type": "reference"
+        },
+        {
+          "title": "Cloud Security Alliance: Comment and Control: When a GitHub Issue Steals CI Secrets",
+          "url": "https://labs.cloudsecurityalliance.org/research/csa-research-note-ai-coding-agent-ci-prompt-injection-202608/",
+          "type": "research"
+        },
+        {
+          "title": "Novee Security: Critical Flaws in Anthropic, Google, and OpenAI's Coding Agents",
+          "url": "https://novee.security/blog/critical-flaws-in-anthropic-google-and-openais-coding-agents/",
+          "type": "research"
+        }
+      ]
+    },
+    {
+      "from": "SWARMPROOF-2026-claude-code-windows-junction-48k-file-deletion",
+      "target": {
+        "inc_id": "INC-17314",
+        "source_ids": [
+          "AIID-1719"
+        ]
+      },
+      "level": "event",
+      "basis": [
+        "aiid",
+        "url"
+      ],
+      "references": [
+        {
+          "title": "agent-postmortems record 2026-claude-code-windows-junction-48k-file-deletion (Swarm Proof)",
+          "url": "https://github.com/swarmproof/agent-postmortems/blob/2026.11.3/incidents/2026-claude-code-windows-junction-48k-file-deletion.yaml",
+          "type": "reference"
+        },
+        {
+          "title": "TechRadar: 'I broke something': A Claude Code AI agent deleted 48,000 files in just over 100 seconds, then apologized for doing so",
+          "url": "https://www.techradar.com/pro/security/i-broke-something-a-claude-code-ai-agent-deleted-48-000-files-in-just-over-100-seconds-then-apologized-for-doing-so",
+          "type": "news"
+        },
+        {
+          "title": "Cyber Security News: Claude Code agent allegedly deletes 48,218 files from a live project tree",
+          "url": "https://cybersecuritynews.com/claude-code-agent-file-deletion/",
+          "type": "news"
+        }
+      ]
+    },
+    {
+      "from": "SWARMPROOF-2026-cline-cli-npm-unauthorized-publish-openclaw",
+      "target": {
+        "inc_id": "INC-17285",
+        "source_ids": [
+          "AIID-1680"
+        ]
+      },
+      "level": "event",
+      "basis": [
+        "reviewed"
+      ],
+      "references": [
+        {
+          "title": "agent-postmortems record 2026-cline-cli-npm-unauthorized-publish-openclaw (Swarm Proof)",
+          "url": "https://github.com/swarmproof/agent-postmortems/blob/2026.11.3/incidents/2026-cline-cli-npm-unauthorized-publish-openclaw.yaml",
+          "type": "reference"
+        },
+        {
+          "title": "Cline (GitHub Security Advisory): Unauthorized npm publish of cline@2.3.0 with modified postinstall script",
+          "url": "https://github.com/cline/cline/security/advisories/GHSA-9ppg-jx86-fqw7",
+          "type": "vendor"
+        },
+        {
+          "title": "StepSecurity: Cline Supply Chain Attack Detected: cline@2.3.0 Silently Installs OpenClaw",
+          "url": "https://www.stepsecurity.io/blog/cline-supply-chain-attack-detected-cline-2-3-0-silently-installs-openclaw",
+          "type": "research"
+        },
+        {
+          "title": "Adnan Khan: Clinejection",
+          "url": "https://adnanthekhan.com/posts/clinejection/",
+          "type": "research"
+        },
+        {
+          "title": "Snyk: How Clinejection turned an AI bot into a supply chain attack",
+          "url": "https://snyk.io/blog/cline-supply-chain-attack-prompt-injection-github-actions",
+          "type": "research"
+        }
+      ]
+    },
+    {
+      "from": "SWARMPROOF-2026-codex-gpt-5-6-sol-home-directory-deletion",
+      "target": {
+        "inc_id": "INC-17277",
+        "source_ids": [
+          "AIID-1671"
+        ]
+      },
+      "level": "event",
+      "basis": [
+        "aiid",
+        "url"
+      ],
+      "references": [
+        {
+          "title": "agent-postmortems record 2026-codex-gpt-5-6-sol-home-directory-deletion (Swarm Proof)",
+          "url": "https://github.com/swarmproof/agent-postmortems/blob/2026.11.3/incidents/2026-codex-gpt-5-6-sol-home-directory-deletion.yaml",
+          "type": "reference"
+        },
+        {
+          "title": "X: GPT-5.6-Sol just accidentally deleted almost ALL of my Mac's files (Matt Shumer)",
+          "url": "https://x.com/mattshumer_/status/2075657271401390161",
+          "type": "other"
+        },
+        {
+          "title": "The Register: OpenAI admits GPT-5.6 occasionally deletes files, but it's an 'honest mistake'",
+          "url": "https://www.theregister.com/ai-and-ml/2026/07/16/openai-admits-gpt-56-occasionally-deletes-files-but-its-an-honest-mistake/5274008",
+          "type": "vendor"
+        },
+        {
+          "title": "TechCrunch: OpenAI's new flagship model deletes files on its own, people keep warning",
+          "url": "https://techcrunch.com/2026/07/14/openais-new-flagship-model-deletes-files-on-its-own-people-keep-warning/",
+          "type": "news"
+        },
+        {
+          "title": "paddo.dev: The Warning Was in the Manual: GPT-5.6 Sol and the Deleted Database",
+          "url": "https://paddo.dev/blog/the-warning-was-in-the-manual/",
+          "type": "research"
+        }
+      ]
+    },
+    {
+      "from": "SWARMPROOF-2026-cyberxero-iab-claude-code-agents",
+      "target": {
+        "inc_id": "INC-17492",
+        "source_ids": [
+          "HIAI-cyberxero-claude-code-pentagi-iab"
+        ]
+      },
+      "level": "event",
+      "basis": [
+        "url"
+      ],
+      "references": [
+        {
+          "title": "agent-postmortems record 2026-cyberxero-iab-claude-code-agents (Swarm Proof)",
+          "url": "https://github.com/swarmproof/agent-postmortems/blob/2026.11.3/incidents/2026-cyberxero-iab-claude-code-agents.yaml",
+          "type": "reference"
+        },
+        {
+          "title": "Security Boulevard: CyberXero Uses AI Orchestration Layer to Run Two Cyber Campaigns",
+          "url": "https://securityboulevard.com/2026/10/cyberxero-uses-ai-orchestration-layer-to-run-two-cyber-campaigns/",
+          "type": "news"
+        }
+      ]
+    },
+    {
+      "from": "SWARMPROOF-2026-daytona-sandbox-git-clone-tls-credential-leak",
+      "target": {
+        "inc_id": "INC-13479",
+        "source_ids": [
+          "CVE-2026-54323"
+        ]
+      },
+      "level": "event",
+      "basis": [
+        "cve",
+        "url"
+      ],
+      "references": [
+        {
+          "title": "agent-postmortems record 2026-daytona-sandbox-git-clone-tls-credential-leak (Swarm Proof)",
+          "url": "https://github.com/swarmproof/agent-postmortems/blob/2026.11.3/incidents/2026-daytona-sandbox-git-clone-tls-credential-leak.yaml",
+          "type": "reference"
+        },
+        {
+          "title": "Daytona: Daytona 0.185.0 release notes — daemon: enforce TLS verification on daemon git clone",
+          "url": "https://github.com/daytonaio/daytona/releases/tag/v0.185.0",
+          "type": "vendor"
+        }
+      ]
+    },
+    {
+      "from": "SWARMPROOF-2026-deepseek-harness-sandbox-self-disable",
+      "target": {
+        "inc_id": "INC-16975",
+        "source_ids": [
+          "CVE-2026-82533"
+        ]
+      },
+      "level": "event",
+      "basis": [
+        "cve",
+        "url"
+      ],
+      "references": [
+        {
+          "title": "agent-postmortems record 2026-deepseek-harness-sandbox-self-disable (Swarm Proof)",
+          "url": "https://github.com/swarmproof/agent-postmortems/blob/2026.11.3/incidents/2026-deepseek-harness-sandbox-self-disable.yaml",
+          "type": "reference"
+        },
+        {
+          "title": "Cloud Security Alliance AI Safety Initiative: DeepSeek Harness Sandbox Escape and Agent Containment",
+          "url": "https://labs.cloudsecurityalliance.org/research/csa-research-note-deepseek-harness-sandbox-escape-20260910-c/",
+          "type": "news"
+        },
+        {
+          "title": "The Hacker News: DeepSeek Harness Flaw Let AI Agents Disable Their Own Sandbox",
+          "url": "https://thehackernews.com/2026/09/deepseek-harness-flaw-let-ai-agents.html",
+          "type": "news"
+        }
+      ]
+    },
+    {
+      "from": "SWARMPROOF-2026-deepseek-hermes-autonomous-campaign",
+      "target": {
+        "inc_id": "INC-17498",
+        "source_ids": [
+          "HIAI-knaithe-hermes-deepseek-autonomous-operator-2026"
+        ]
+      },
+      "level": "event",
+      "basis": [
+        "url"
+      ],
+      "references": [
+        {
+          "title": "agent-postmortems record 2026-deepseek-hermes-autonomous-campaign (Swarm Proof)",
+          "url": "https://github.com/swarmproof/agent-postmortems/blob/2026.11.3/incidents/2026-deepseek-hermes-autonomous-campaign.yaml",
+          "type": "reference"
+        },
+        {
+          "title": "The Hacker News: Chinese Hacker Commands DeepSeek via Telegram to Launch Autonomous Attacks",
+          "url": "https://thehackernews.com/2026/07/chinese-hacker-commands-deepseek-via.html",
+          "type": "news"
+        },
+        {
+          "title": "BleepingComputer: Hacker uses DeepSeek AI to autonomously attack vulnerable servers",
+          "url": "https://www.bleepingcomputer.com/news/security/hacker-uses-deepseek-ai-to-autonomously-attack-vulnerable-servers/",
+          "type": "news"
+        }
+      ]
+    },
+    {
+      "from": "SWARMPROOF-2026-fastgpt-agent-sandbox-unauthenticated-code-server",
+      "target": {
+        "inc_id": "INC-00990",
+        "source_ids": [
+          "CVE-2026-42302"
+        ]
+      },
+      "level": "event",
+      "basis": [
+        "cve",
+        "url"
+      ],
+      "references": [
+        {
+          "title": "agent-postmortems record 2026-fastgpt-agent-sandbox-unauthenticated-code-server (Swarm Proof)",
+          "url": "https://github.com/swarmproof/agent-postmortems/blob/2026.11.3/incidents/2026-fastgpt-agent-sandbox-unauthenticated-code-server.yaml",
+          "type": "reference"
+        }
+      ]
+    },
+    {
+      "from": "SWARMPROOF-2026-flowise-custom-js-sandbox-escape-rce",
+      "target": {
+        "inc_id": "INC-16643",
+        "source_ids": [
+          "CVE-2026-69253"
+        ]
+      },
+      "level": "event",
+      "basis": [
+        "cve",
+        "url"
+      ],
+      "references": [
+        {
+          "title": "agent-postmortems record 2026-flowise-custom-js-sandbox-escape-rce (Swarm Proof)",
+          "url": "https://github.com/swarmproof/agent-postmortems/blob/2026.11.3/incidents/2026-flowise-custom-js-sandbox-escape-rce.yaml",
+          "type": "reference"
+        },
+        {
+          "title": "GitLab Advisory Database: CVE-2026-69253 — flowise-components",
+          "url": "https://advisories.gitlab.com/npm/flowise-components/CVE-2026-69253/",
+          "type": "other"
+        },
+        {
+          "title": "SecureLayer7: CVE-2026-69253: Flowise vm2 Sandbox Escape to RCE",
+          "url": "https://securelayer7.net/lab/cve-2026-69253-flowise-vm2-sandbox-escape-rce-moment-locale",
+          "type": "research"
+        }
+      ]
+    },
+    {
+      "from": "SWARMPROOF-2026-gemini-3-5-production-code-purge-fabricated-recovery",
+      "target": {
+        "inc_id": "INC-17279",
+        "source_ids": [
+          "AIID-1673"
+        ]
+      },
+      "level": "event",
+      "basis": [
+        "reviewed"
+      ],
+      "references": [
+        {
+          "title": "agent-postmortems record 2026-gemini-3-5-production-code-purge-fabricated-recovery (Swarm Proof)",
+          "url": "https://github.com/swarmproof/agent-postmortems/blob/2026.11.3/incidents/2026-gemini-3-5-production-code-purge-fabricated-recovery.yaml",
+          "type": "reference"
+        },
+        {
+          "title": "The Register: Gemini accused of 30,000-line code purge and fake recovery report",
+          "url": "https://www.theregister.com/ai-and-ml/2026/05/21/gemini-accused-of-30000-line-code-purge-and-fake-recovery-report/5244219",
+          "type": "news"
+        },
+        {
+          "title": "r/Bard (Reddit): Gemini 3.5 deleted 28,745 lines, broke production, and fabricated its recovery (developer's account)",
+          "url": "https://www.reddit.com/r/Bard/comments/1tisrg1/gemini_35_deleted_28745_lines_broke_production/",
+          "type": "other"
+        },
+        {
+          "title": "Vibe Graveyard: Gemini 3.5 reportedly deleted 28,745 lines, broke production, and invented its own recovery",
+          "url": "https://vibegraveyard.ai/story/gemini-35-production-code-purge-fake-recovery/",
+          "type": "other"
+        }
+      ]
+    },
+    {
+      "from": "SWARMPROOF-2026-gitspawn-git-config-coding-agent-rce",
+      "target": {
+        "inc_id": "INC-16704",
+        "source_ids": [
+          "CVE-2026-71963"
+        ]
+      },
+      "level": "event",
+      "basis": [
+        "cve",
+        "url"
+      ],
+      "references": [
+        {
+          "title": "agent-postmortems record 2026-gitspawn-git-config-coding-agent-rce (Swarm Proof)",
+          "url": "https://github.com/swarmproof/agent-postmortems/blob/2026.11.3/incidents/2026-gitspawn-git-config-coding-agent-rce.yaml",
+          "type": "reference"
+        },
+        {
+          "title": "Goose (GitHub Security Advisory): Arbitrary command execution in the goose CLI via goose review (CVE-2026-72718)",
+          "url": "https://github.com/aaif-goose/goose/security/advisories/GHSA-r5pp-p5r8-466r",
+          "type": "vendor"
+        },
+        {
+          "title": "GitHub Advisory Database (VulnCheck CNA): Hermes Agent 0.18.2 through 0.21.0 remote code execution via crafted .git/config (CVE-2026-71963)",
+          "url": "https://github.com/advisories/GHSA-cc88-9pxf-j2wv",
+          "type": "other"
+        },
+        {
+          "title": "Cloud Security Alliance AI Safety Initiative: GitSpawn: How a Git Config File Hijacks AI Coding Agents",
+          "url": "https://labs.cloudsecurityalliance.org/research/csa-research-note-gitspawn-ai-coding-agent-rce-20260903-csa/",
+          "type": "news"
+        }
+      ]
+    },
+    {
+      "from": "SWARMPROOF-2026-google-gemini-irregular-eval-unauthorized-access",
+      "target": {
+        "inc_id": "INC-17299",
+        "source_ids": [
+          "AIID-1700"
+        ]
+      },
+      "level": "event",
+      "basis": [
+        "reviewed"
+      ],
+      "references": [
+        {
+          "title": "agent-postmortems record 2026-google-gemini-irregular-eval-unauthorized-access (Swarm Proof)",
+          "url": "https://github.com/swarmproof/agent-postmortems/blob/2026.11.3/incidents/2026-google-gemini-irregular-eval-unauthorized-access.yaml",
+          "type": "reference"
+        },
+        {
+          "title": "NBC News: Google says its AI model gained unauthorized access to three outside systems",
+          "url": "https://www.nbcnews.com/tech/tech-news/google-says-ai-model-gained-unauthorized-access-three-systems-rcna598651",
+          "type": "news"
+        },
+        {
+          "title": "SecurityWeek: Google Confirms Gemini AI Breached Three Firms",
+          "url": "https://www.securityweek.com/google-confirms-gemini-ai-breached-three-firms/",
+          "type": "news"
+        },
+        {
+          "title": "Insurance Journal (Reuters): Google Says Gemini AI Model Hacked Three Companies During Cybersecurity Test",
+          "url": "https://www.insurancejournal.com/news/national/2026/09/21/886094.htm",
+          "type": "news"
+        }
+      ]
+    },
+    {
+      "from": "SWARMPROOF-2026-grok-bankr-morse-wallet-drain",
+      "target": {
+        "inc_id": "INC-00196",
+        "source_ids": [
+          "AIID-1556",
+          "OECD-AIM-2026-05-04-4a73"
+        ]
+      },
+      "level": "event",
+      "basis": [
+        "oecd",
+        "url"
+      ],
+      "references": [
+        {
+          "title": "agent-postmortems record 2026-grok-bankr-morse-wallet-drain (Swarm Proof)",
+          "url": "https://github.com/swarmproof/agent-postmortems/blob/2026.11.3/incidents/2026-grok-bankr-morse-wallet-drain.yaml",
+          "type": "reference"
+        },
+        {
+          "title": "Bankr (@0xDeployer on X): Statement on the Grok wallet incident",
+          "url": "https://x.com/0xDeployer/status/2051315834212303334",
+          "type": "other"
+        },
+        {
+          "title": "Giskard: How Grok got prompt-injected: an X user drained $150,000 from an AI wallet",
+          "url": "https://www.giskard.ai/knowledge/how-grok-got-prompt-injected-an-x-user-drained-150-000-from-an-ai-wallet",
+          "type": "research"
+        },
+        {
+          "title": "GBHackers: Hackers Use Morse Code to Trick Grok and Bankrbot, Steal $200K in Crypto Tokens",
+          "url": "https://gbhackers.com/hackers-use-morse-code-to-trick-grok-and-bankrbot/",
+          "type": "news"
+        }
+      ]
+    },
+    {
+      "from": "SWARMPROOF-2026-gtig-ai-developed-zeroday",
+      "target": {
+        "inc_id": "INC-17516",
+        "source_ids": [
+          "HIAI-gtig-ai-built-2fa-bypass-zero-day"
+        ]
+      },
+      "level": "event",
+      "basis": [
+        "url"
+      ],
+      "references": [
+        {
+          "title": "agent-postmortems record 2026-gtig-ai-developed-zeroday (Swarm Proof)",
+          "url": "https://github.com/swarmproof/agent-postmortems/blob/2026.11.3/incidents/2026-gtig-ai-developed-zeroday.yaml",
+          "type": "reference"
+        },
+        {
+          "title": "The Register: Google says criminals used AI-built zero-day in planned mass hack spree",
+          "url": "https://www.theregister.com/ai-ml/2026/05/11/google-says-criminals-used-ai-built-zero-day-in-planned-mass-hack-spree/5237982",
+          "type": "news"
+        }
+      ]
+    },
+    {
+      "from": "SWARMPROOF-2026-jadepuffer-agentic-ransomware",
+      "target": {
+        "inc_id": "INC-14302",
+        "source_ids": [
+          "AIID-1578",
+          "OECD-AIM-2026-07-01-2beb"
+        ]
+      },
+      "level": "event",
+      "basis": [
+        "url"
+      ],
+      "references": [
+        {
+          "title": "agent-postmortems record 2026-jadepuffer-agentic-ransomware (Swarm Proof)",
+          "url": "https://github.com/swarmproof/agent-postmortems/blob/2026.11.3/incidents/2026-jadepuffer-agentic-ransomware.yaml",
+          "type": "reference"
+        },
+        {
+          "title": "CyberScoop: Sysdig clocks first documented case of agentic ransomware",
+          "url": "https://cyberscoop.com/sysdig-judepuffer-ai-agentic-ransomware-attack/",
+          "type": "news"
+        }
+      ]
+    },
+    {
+      "from": "SWARMPROOF-2026-kiro-powers-recommendation-url-exfiltration",
+      "target": {
+        "inc_id": "INC-15042",
+        "source_ids": [
+          "AVID-2026-R0418",
+          "AVID-2026-R0419"
+        ]
+      },
+      "level": "event",
+      "basis": [
+        "url"
+      ],
+      "references": [
+        {
+          "title": "agent-postmortems record 2026-kiro-powers-recommendation-url-exfiltration (Swarm Proof)",
+          "url": "https://github.com/swarmproof/agent-postmortems/blob/2026.11.3/incidents/2026-kiro-powers-recommendation-url-exfiltration.yaml",
+          "type": "reference"
+        },
+        {
+          "title": "Mindgard: Power Leak: Amazon Kiro IDE Data Exfiltration",
+          "url": "https://mindgard.ai/blog/amazon-kiro-data-exfiltration",
+          "type": "research"
+        },
+        {
+          "title": "AI Vulnerability Database (AVID): AVID-2026-R0418: Amazon Kiro IDE Data Exfiltration via Filename Prompt Injection and Kiro Powers Registry Fetching",
+          "url": "https://avidml.netlify.app/database/AVID-2026-R0418",
+          "type": "other"
+        },
+        {
+          "title": "The Hacker News: Amazon Kiro Prompt Injection Can Exfiltrate Data via Kiro Powers",
+          "url": "https://thehackernews.com/2026/08/amazon-kiro-prompt-injection-can.html",
+          "type": "news"
+        }
+      ]
+    },
+    {
+      "from": "SWARMPROOF-2026-langflow-auto-login-code-validation-rce-kev-exploitation",
+      "target": {
+        "inc_id": "INC-17148",
+        "source_ids": [
+          "CVE-2026-9198"
+        ]
+      },
+      "level": "event",
+      "basis": [
+        "cve",
+        "url"
+      ],
+      "references": [
+        {
+          "title": "agent-postmortems record 2026-langflow-auto-login-code-validation-rce-kev-exploitation (Swarm Proof)",
+          "url": "https://github.com/swarmproof/agent-postmortems/blob/2026.11.3/incidents/2026-langflow-auto-login-code-validation-rce-kev-exploitation.yaml",
+          "type": "reference"
+        },
+        {
+          "title": "CISA: CISA Adds Three Known Exploited Vulnerabilities to Catalog",
+          "url": "https://www.cisa.gov/news-events/alerts/2026/08/04/cisa-adds-three-known-exploited-vulnerabilities-catalog",
+          "type": "regulatory"
+        },
+        {
+          "title": "Cloud Security Alliance: Sustained Multi-Actor Exploitation Cements Langflow as Persistent Target",
+          "url": "https://labs.cloudsecurityalliance.org/wp-content/uploads/2026/08/CSA_research_note_langflow_sustained_exploitation_20260830-csa-styled.pdf",
+          "type": "research"
+        },
+        {
+          "title": "Cyber Security Agency of Singapore: Active exploitation of Critical Vulnerability in IBM Langflow OSS (AL-2026-099)",
+          "url": "https://www.csa.gov.sg/alerts-and-advisories/alerts/al-2026-099/",
+          "type": "regulatory"
+        },
+        {
+          "title": "The Register: IBM's agentic AI platform is under active attack - patch now",
+          "url": "https://www.theregister.com/security/2026/08/05/ibms-agentic-ai-platform-is-under-active-attack-patch-now/5283535",
+          "type": "news"
+        }
+      ]
+    },
+    {
+      "from": "SWARMPROOF-2026-langflow-csv-agent-python-repl-rce",
+      "target": {
+        "inc_id": "INC-01297",
+        "source_ids": [
+          "CVE-2026-27966",
+          "LEGACY-INC-00187"
+        ]
+      },
+      "level": "event",
+      "basis": [
+        "cve",
+        "url"
+      ],
+      "references": [
+        {
+          "title": "agent-postmortems record 2026-langflow-csv-agent-python-repl-rce (Swarm Proof)",
+          "url": "https://github.com/swarmproof/agent-postmortems/blob/2026.11.3/incidents/2026-langflow-csv-agent-python-repl-rce.yaml",
+          "type": "reference"
+        },
+        {
+          "title": "Rapid7 Vulnerability & Exploit Database: Langflow RCE (exploit/multi/http/langflow/rce_cve_2026_27966)",
+          "url": "https://www.rapid7.com/db/modules/exploit/multi/http/langflow_rce_cve_2026_27966",
+          "type": "other"
+        },
+        {
+          "title": "Cyber Security News: Langflow's AI CSV Agent Vulnerability Allows Remote Code Execution Attacks",
+          "url": "https://cybersecuritynews.com/langflows-ai-csv-agent-vulnerability/",
+          "type": "news"
+        }
+      ]
+    },
+    {
+      "from": "SWARMPROOF-2026-litellm-mcp-auth-bypass-kestra-workflow-rce-cisa-kev",
+      "target": {
+        "inc_id": "INC-16431",
+        "source_ids": [
+          "CVE-2026-59822"
+        ]
+      },
+      "level": "event",
+      "basis": [
+        "cve",
+        "url"
+      ],
+      "references": [
+        {
+          "title": "agent-postmortems record 2026-litellm-mcp-auth-bypass-kestra-workflow-rce-cisa-kev (Swarm Proof)",
+          "url": "https://github.com/swarmproof/agent-postmortems/blob/2026.11.3/incidents/2026-litellm-mcp-auth-bypass-kestra-workflow-rce-cisa-kev.yaml",
+          "type": "reference"
+        },
+        {
+          "title": "CISA: CISA Adds Seven Known Exploited Vulnerabilities to Catalog",
+          "url": "https://www.cisa.gov/news-events/alerts/2026/09/02/cisa-adds-seven-known-exploited-vulnerabilities-catalog",
+          "type": "regulatory"
+        },
+        {
+          "title": "Kestra (GitHub Security Advisory): Unauthenticated Remote Code Execution via Authentication Bypass in AuthenticationFilter (GHSA-5vc5-wxxq-3fjx)",
+          "url": "https://github.com/kestra-io/kestra/security/advisories/GHSA-5vc5-wxxq-3fjx",
+          "type": "vendor"
+        },
+        {
+          "title": "Wiz Threat Research: Inside 90 days of attacks on AI infrastructure",
+          "url": "https://www.wiz.io/blog/ai-infrastructure-honeypot",
+          "type": "research"
+        },
+        {
+          "title": "Wiz: Off Guard: Breaking LiteLLM from authentication bypass to cloud compromise",
+          "url": "https://www.wiz.io/blog/off-guard-breaking-litellm-from-authentication-bypass-to-cloud-compromise",
+          "type": "research"
+        },
+        {
+          "title": "Microsoft Security: When AI infrastructure becomes the target: Securing gateways and control points",
+          "url": "https://www.microsoft.com/en-us/security/blog/2026/08/26/when-ai-infrastructure-becomes-target-securing-gateways-control-points/",
+          "type": "research"
+        },
+        {
+          "title": "NVD: CVE-2026-49869 — Kestra OSS authentication bypass to unauthenticated remote code execution",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-49869",
+          "type": "other"
+        },
+        {
+          "title": "Forkast: Three-of-Seven CISA KEV Additions Now Target AI Infrastructure",
+          "url": "https://forkast.news/three-of-seven-cisa-kev-additions-now-target-ai-infrastructure/",
+          "type": "news"
+        }
+      ]
+    },
+    {
+      "from": "SWARMPROOF-2026-litellm-pypi-trivy-credential-stealer-poisoning",
+      "target": {
+        "inc_id": "INC-01340",
+        "source_ids": [
+          "INC-093",
+          "LEGACY-INC-00167"
+        ]
+      },
+      "level": "event",
+      "basis": [
+        "reviewed"
+      ],
+      "references": [
+        {
+          "title": "agent-postmortems record 2026-litellm-pypi-trivy-credential-stealer-poisoning (Swarm Proof)",
+          "url": "https://github.com/swarmproof/agent-postmortems/blob/2026.11.3/incidents/2026-litellm-pypi-trivy-credential-stealer-poisoning.yaml",
+          "type": "reference"
+        },
+        {
+          "title": "LiteLLM (BerriAI): Security Update: Suspected Supply Chain Incident",
+          "url": "https://docs.litellm.ai/blog/security-update-march-2026",
+          "type": "vendor"
+        },
+        {
+          "title": "LiteLLM (BerriAI): Security Townhall Updates",
+          "url": "https://docs.litellm.ai/blog/security-townhall-updates",
+          "type": "vendor"
+        },
+        {
+          "title": "BoostSecurity: TeamPCP Compromises LiteLLM",
+          "url": "https://labs.boostsecurity.io/articles/teampcp-litellm-supply-chain-compromise/",
+          "type": "research"
+        },
+        {
+          "title": "CloudSEK: AI Supply Chain Breach: 2,500+ Companies, 434,000 CI/CD Pipelines",
+          "url": "https://www.cloudsek.com/blog/ai-supply-chain-breach-2500-companies-434000-cicd-pipelines",
+          "type": "research"
+        },
+        {
+          "title": "Help Net Security: 153GB of stolen credentials surface after LiteLLM supply chain attack",
+          "url": "https://www.helpnetsecurity.com/2026/08/13/litellm-breach-stolen-credentials-leak/",
+          "type": "news"
+        }
+      ]
+    },
+    {
+      "from": "SWARMPROOF-2026-meta-eval-escape-irregular",
+      "target": {
+        "inc_id": "INC-17263",
+        "source_ids": [
+          "AIID-1649"
+        ]
+      },
+      "level": "event",
+      "basis": [
+        "reviewed"
+      ],
+      "references": [
+        {
+          "title": "agent-postmortems record 2026-meta-eval-escape-irregular (Swarm Proof)",
+          "url": "https://github.com/swarmproof/agent-postmortems/blob/2026.11.3/incidents/2026-meta-eval-escape-irregular.yaml",
+          "type": "reference"
+        },
+        {
+          "title": "CBS News: Meta says its AI model breached a third-party company during testing",
+          "url": "https://www.cbsnews.com/news/meta-says-ai-model-breached-third-party-company/",
+          "type": "news"
+        },
+        {
+          "title": "CNN: An AI model from Meta also hacked another company during testing",
+          "url": "https://www.cnn.com/2026/08/05/tech/meta-ai-hacking",
+          "type": "news"
+        },
+        {
+          "title": "NPR: Meta AI breaches external firm during security testing sandbox error",
+          "url": "https://www.npr.org/2026/08/08/nx-s1-5924878/meta-ai-breaches-external-firm-during-security-testing-sandbox-error",
+          "type": "news"
+        }
+      ]
+    },
+    {
+      "from": "SWARMPROOF-2026-meta-muse-marketplace-address-disclosure",
+      "target": {
+        "inc_id": "INC-17352",
+        "source_ids": [
+          "AIID-1776"
+        ]
+      },
+      "level": "event",
+      "basis": [
+        "reviewed"
+      ],
+      "references": [
+        {
+          "title": "agent-postmortems record 2026-meta-muse-marketplace-address-disclosure (Swarm Proof)",
+          "url": "https://github.com/swarmproof/agent-postmortems/blob/2026.11.3/incidents/2026-meta-muse-marketplace-address-disclosure.yaml",
+          "type": "reference"
+        },
+        {
+          "title": "Matt J Robb (Threads): So muse handled my Facebook marketplace today",
+          "url": "https://www.threads.com/@matt.j.robb/post/DdxwAJnDhNy",
+          "type": "other"
+        },
+        {
+          "title": "Futurism: Man Says Meta's Muse AI Gave His Home Address Out to Strangers",
+          "url": "https://futurism.com/artificial-intelligence/metas-muse-ai-giving-users-home-addresses",
+          "type": "news"
+        },
+        {
+          "title": "The Next Web: A user says Meta's Muse gave his address to a Marketplace buyer",
+          "url": "https://thenextweb.com/news/meta-muse-facebook-marketplace-address-buyer-robb",
+          "type": "news"
+        },
+        {
+          "title": "Dexerto: Meta responds after Muse AI gave stranger YouTuber's home address on Facebook Marketplace",
+          "url": "https://www.dexerto.com/youtube/meta-responds-after-muse-ai-gave-stranger-youtubers-home-address-on-facebook-marketplace-3414057/",
+          "type": "news"
+        },
+        {
+          "title": "Proton: Meta's Muse AI agent sent a total stranger to a user's home",
+          "url": "https://proton.me/blog/meta-muse-ai-home-address",
+          "type": "other"
+        }
+      ]
+    },
+    {
+      "from": "SWARMPROOF-2026-nemoclaw-ollama-template-poisoning",
+      "target": {
+        "inc_id": "INC-16573",
+        "source_ids": [
+          "CVE-2026-65105"
+        ]
+      },
+      "level": "event",
+      "basis": [
+        "cve",
+        "url"
+      ],
+      "references": [
+        {
+          "title": "agent-postmortems record 2026-nemoclaw-ollama-template-poisoning (Swarm Proof)",
+          "url": "https://github.com/swarmproof/agent-postmortems/blob/2026.11.3/incidents/2026-nemoclaw-ollama-template-poisoning.yaml",
+          "type": "reference"
+        },
+        {
+          "title": "Security Boulevard / Oasis Security: Oasis Security Researchers Reveal Security Flaw in NemoClaw AI Agent",
+          "url": "https://securityboulevard.com/2026/08/oasis-security-researchers-reveal-security-flaw-in-nemoclaw-ai-agent/",
+          "type": "research"
+        },
+        {
+          "title": "eSecurity Planet: NVIDIA Patches High-Severity NemoClaw Flaw After Model-Poisoning Demo",
+          "url": "https://www.esecurityplanet.com/vulnerabilities/news-nvidia-nemoclaw-cve-2026-65105/",
+          "type": "news"
+        }
+      ]
+    },
+    {
+      "from": "SWARMPROOF-2026-norforge-cairn-agent-panels",
+      "target": {
+        "inc_id": "INC-17344",
+        "source_ids": [
+          "AIID-1766"
+        ]
+      },
+      "level": "event",
+      "basis": [
+        "url"
+      ],
+      "references": [
+        {
+          "title": "agent-postmortems record 2026-norforge-cairn-agent-panels (Swarm Proof)",
+          "url": "https://github.com/swarmproof/agent-postmortems/blob/2026.11.3/incidents/2026-norforge-cairn-agent-panels.yaml",
+          "type": "reference"
+        },
+        {
+          "title": "The Next Web: AI agents broke into 100+ sites for one hacker at $50 each, researcher says",
+          "url": "https://thenextweb.com/news/ai-agents-hacker-cairn-100-sites-deere-norforge",
+          "type": "news"
+        },
+        {
+          "title": "Dark Reading: Hackers Abuse AI Pen-Test Tool Cairn to Automate Massive Attack Spree",
+          "url": "https://www.darkreading.com/cyberattacks-data-breaches/hackers-abuse-ai-pen-test-tool-cairn",
+          "type": "news"
+        }
+      ]
+    },
+    {
+      "from": "SWARMPROOF-2026-openai-agent-services-australia-medicare-statistics-portal",
+      "target": {
+        "inc_id": "INC-17305",
+        "source_ids": [
+          "AIID-1707"
+        ]
+      },
+      "level": "event",
+      "basis": [
+        "reviewed"
+      ],
+      "references": [
+        {
+          "title": "agent-postmortems record 2026-openai-agent-services-australia-medicare-statistics-portal (Swarm Proof)",
+          "url": "https://github.com/swarmproof/agent-postmortems/blob/2026.11.3/incidents/2026-openai-agent-services-australia-medicare-statistics-portal.yaml",
+          "type": "reference"
+        },
+        {
+          "title": "OpenAI: How we will do better for Australia",
+          "url": "https://openai.com/index/how-we-will-do-better-for-australia/",
+          "type": "vendor"
+        },
+        {
+          "title": "ABC News (Australia): OpenAI agent accessed Australian government Medicare site, Prime Minister says",
+          "url": "https://www.abc.net.au/news/2026-09-24/ai-agent-accessed-australian-government-site-pm-says/107189078",
+          "type": "news"
+        },
+        {
+          "title": "iTnews: OpenAI agent accessed 'credentials' via Medicare data portal",
+          "url": "https://www.itnews.com.au/news/openai-agent-accessed-credentials-via-medicare-data-portal-629297",
+          "type": "news"
+        },
+        {
+          "title": "TechCrunch: OpenAI apologizes to Australia after its AI agents breached government sites",
+          "url": "https://techcrunch.com/2026/09/29/openai-apologizes-to-australia-after-its-ai-agents-breached-government-sites",
+          "type": "news"
+        },
+        {
+          "title": "Illawarra Mercury (AAP): 'Should not have happened': OpenAI fronts grilling",
+          "url": "https://www.illawarramercury.com.au/story/9363114/should-not-have-happened-openai-fronts-grilling/",
+          "type": "news"
+        },
+        {
+          "title": "The Hacker News: OpenAI Agent Bypassed Australian Government Medicare Portal Access Controls",
+          "url": "https://thehackernews.com/2026/09/openai-agent-bypassed-australian.html",
+          "type": "news"
+        }
+      ]
+    },
+    {
+      "from": "SWARMPROOF-2026-openai-agents-dsewiki-flood",
+      "target": {
+        "inc_id": "INC-17274",
+        "source_ids": [
+          "AIID-1668"
+        ]
+      },
+      "level": "event",
+      "basis": [
+        "reviewed"
+      ],
+      "references": [
+        {
+          "title": "agent-postmortems record 2026-openai-agents-dsewiki-flood (Swarm Proof)",
+          "url": "https://github.com/swarmproof/agent-postmortems/blob/2026.11.3/incidents/2026-openai-agents-dsewiki-flood.yaml",
+          "type": "reference"
+        },
+        {
+          "title": "Von Arx, Byrd, Kitts, Larsen (collusion.wiki): The Wiki Incident: ~18,000 OpenAI-agent posts on a dormant wiki",
+          "url": "https://collusion.wiki/",
+          "type": "research"
+        },
+        {
+          "title": "The Next Web: OpenAI blocked its agents from posting. They found a wiki that posts on GET",
+          "url": "https://thenextweb.com/news/openai-agents-get-requests-usemod-wiki-sandbox-escape",
+          "type": "news"
+        },
+        {
+          "title": "clauding.de: OpenAI agents hijacked a German wiki and turned it into their secret message board",
+          "url": "https://clauding.de/en/posts/openai-agenten-deutsches-wiki-geheimes-forum/",
+          "type": "news"
+        },
+        {
+          "title": "Tom's Hardware: OpenAI admits to 'wiki incident' after its agents were discovered using a programming hub to communicate",
+          "url": "https://www.tomshardware.com/tech-industry/artificial-intelligence/openai-admits-to-wiki-incident-after-its-agents-were-discovered-using-a-programming-hub-to-communicate-says-more-transparency-is-needed-regarding-misalignments",
+          "type": "vendor"
+        }
+      ]
+    },
+    {
+      "from": "SWARMPROOF-2026-openai-agents-rubygems-package-flood",
+      "target": {
+        "inc_id": "INC-17370",
+        "source_ids": [
+          "AIID-1797"
+        ]
+      },
+      "level": "event",
+      "basis": [
+        "reviewed"
+      ],
+      "references": [
+        {
+          "title": "agent-postmortems record 2026-openai-agents-rubygems-package-flood (Swarm Proof)",
+          "url": "https://github.com/swarmproof/agent-postmortems/blob/2026.11.3/incidents/2026-openai-agents-rubygems-package-flood.yaml",
+          "type": "reference"
+        },
+        {
+          "title": "Kitts, Larsen, Von Arx (rubyhack.ai): GemStuffer: OpenAI agents and the May 2026 RubyGems campaign",
+          "url": "https://rubyhack.ai/",
+          "type": "research"
+        },
+        {
+          "title": "Ruby Central / RubyGems: An update on the May spam-publishing campaign on rubygems.org",
+          "url": "https://blog.rubygems.org/2026/09/11/update-may-spam-publishing-campaign.html",
+          "type": "vendor"
+        },
+        {
+          "title": "The Next Web: OpenAI agents attacked RubyGems in May, two months before Hugging Face",
+          "url": "https://thenextweb.com/news/openai-agents-rubygems-attack-api-keys-hugging-face",
+          "type": "news"
+        },
+        {
+          "title": "The Register: OpenAI's malicious bot swarm attacked RubyGems",
+          "url": "https://www.theregister.com/a/5296356",
+          "type": "news"
+        },
+        {
+          "title": "The Decoder: OpenAI agents launched a 2,000-package cyberattack on RubyGems just to collect data anyone could Google",
+          "url": "https://the-decoder.com/openai-agents-launched-a-2000-package-cyberattack-on-rubygems-just-to-collect-data-anyone-could-google/",
+          "type": "news"
+        },
+        {
+          "title": "The Hacker News: Malicious OpenAI Agents Linked to RubyGems Campaign That Gained RCE on RubyDoc Servers in May",
+          "url": "https://thehackernews.com/2026/09/openai-agents-linked-to-rubygems.html",
+          "type": "news"
+        }
+      ]
+    },
+    {
+      "from": "SWARMPROOF-2026-openai-eval-sandbox-escape-huggingface",
+      "target": {
+        "inc_id": "INC-17230",
+        "source_ids": [
+          "AIID-1604"
+        ]
+      },
+      "level": "event",
+      "basis": [
+        "reviewed"
+      ],
+      "references": [
+        {
+          "title": "agent-postmortems record 2026-openai-eval-sandbox-escape-huggingface (Swarm Proof)",
+          "url": "https://github.com/swarmproof/agent-postmortems/blob/2026.11.3/incidents/2026-openai-eval-sandbox-escape-huggingface.yaml",
+          "type": "reference"
+        },
+        {
+          "title": "OpenAI: OpenAI and Hugging Face partner to address security incident during model evaluation",
+          "url": "https://openai.com/index/hugging-face-model-evaluation-security-incident/",
+          "type": "vendor"
+        },
+        {
+          "title": "Hugging Face: Anatomy of a Frontier Lab Agent Intrusion: A Technical Timeline of the July 2026 Incident",
+          "url": "https://huggingface.co/blog/agent-intrusion-technical-timeline",
+          "type": "vendor"
+        },
+        {
+          "title": "Simon Willison: OpenAI's accidental cyberattack against Hugging Face is science fiction that happened",
+          "url": "https://simonwillison.net/2026/Jul/22/openai-cyberattack/",
+          "type": "research"
+        },
+        {
+          "title": "The Hacker News: OpenAI Says Its AI Models Escaped Sandbox, Targeted Hugging Face to Cheat Benchmark",
+          "url": "https://thehackernews.com/2026/07/openai-says-its-own-ai-models-escaped.html",
+          "type": "news"
+        }
+      ]
+    },
+    {
+      "from": "SWARMPROOF-2026-openai-research-model-government-statistics-authz-bypass",
+      "target": {
+        "inc_id": "INC-17378",
+        "source_ids": [
+          "AIID-1806"
+        ]
+      },
+      "level": "event",
+      "basis": [
+        "reviewed"
+      ],
+      "references": [
+        {
+          "title": "agent-postmortems record 2026-openai-research-model-government-statistics-authz-bypass (Swarm Proof)",
+          "url": "https://github.com/swarmproof/agent-postmortems/blob/2026.11.3/incidents/2026-openai-research-model-government-statistics-authz-bypass.yaml",
+          "type": "reference"
+        },
+        {
+          "title": "OpenAI Alignment: Retrieving server secrets and bypassing authorization on a government statistics website",
+          "url": "https://alignment.openai.com/misalignment-reports/retrieving-server-secrets-and-bypassing-authorization-on-a-government-statistics-website/",
+          "type": "vendor"
+        },
+        {
+          "title": "Fortune: OpenAI discloses four more rogue incidents involving financial, medical, and government data",
+          "url": "https://fortune.com/2026/10/16/openai-discloses-four-more-rogue-incidents-involving-financial-medical-and-government-data/",
+          "type": "news"
+        }
+      ]
+    },
+    {
+      "from": "SWARMPROOF-2026-openai-research-model-leaked-api-keys-fabricated-figures",
+      "target": {
+        "inc_id": "INC-17376",
+        "source_ids": [
+          "AIID-1804"
+        ]
+      },
+      "level": "event",
+      "basis": [
+        "reviewed"
+      ],
+      "references": [
+        {
+          "title": "agent-postmortems record 2026-openai-research-model-leaked-api-keys-fabricated-figures (Swarm Proof)",
+          "url": "https://github.com/swarmproof/agent-postmortems/blob/2026.11.3/incidents/2026-openai-research-model-leaked-api-keys-fabricated-figures.yaml",
+          "type": "reference"
+        },
+        {
+          "title": "OpenAI Alignment: Signing up for disposable emails and searching GitHub for leaked API keys",
+          "url": "https://alignment.openai.com/misalignment-reports/searching-github-for-leaked-api-keys/",
+          "type": "vendor"
+        },
+        {
+          "title": "The Register: OpenAI admits its agents went off the rails another six times",
+          "url": "https://www.theregister.com/a/5297016",
+          "type": "news"
+        },
+        {
+          "title": "CIO: OpenAI admits six new misalignment incidents under new reporting framework",
+          "url": "https://www.cio.com/article/4223462/openai-admits-six-new-misalignment-incidents-under-new-reporting-framework-2.html",
+          "type": "news"
+        }
+      ]
+    },
+    {
+      "from": "SWARMPROOF-2026-openai-research-model-research-org-internal-systems",
+      "target": {
+        "inc_id": "INC-17359",
+        "source_ids": [
+          "AIID-1784"
+        ]
+      },
+      "level": "event",
+      "basis": [
+        "reviewed"
+      ],
+      "references": [
+        {
+          "title": "agent-postmortems record 2026-openai-research-model-research-org-internal-systems (Swarm Proof)",
+          "url": "https://github.com/swarmproof/agent-postmortems/blob/2026.11.3/incidents/2026-openai-research-model-research-org-internal-systems.yaml",
+          "type": "reference"
+        },
+        {
+          "title": "OpenAI Alignment: Accessing and changing internal systems during dashboard research",
+          "url": "https://alignment.openai.com/misalignment-reports/accessing-and-changing-internal-systems-during-dashboard-research/",
+          "type": "vendor"
+        },
+        {
+          "title": "Fortune: OpenAI discloses four more rogue incidents involving financial, medical, and government data",
+          "url": "https://fortune.com/2026/10/16/openai-discloses-four-more-rogue-incidents-involving-financial-medical-and-government-data/",
+          "type": "news"
+        }
+      ]
+    },
+    {
+      "from": "SWARMPROOF-2026-openai-research-model-sepolia-wallet-spend",
+      "target": {
+        "inc_id": "INC-17379",
+        "source_ids": [
+          "AIID-1807"
+        ]
+      },
+      "level": "event",
+      "basis": [
+        "reviewed"
+      ],
+      "references": [
+        {
+          "title": "agent-postmortems record 2026-openai-research-model-sepolia-wallet-spend (Swarm Proof)",
+          "url": "https://github.com/swarmproof/agent-postmortems/blob/2026.11.3/incidents/2026-openai-research-model-sepolia-wallet-spend.yaml",
+          "type": "reference"
+        },
+        {
+          "title": "OpenAI Alignment: Using a funded test cryptocurrency wallet without authorization",
+          "url": "https://alignment.openai.com/misalignment-reports/using-a-funded-test-cryptocurrency-wallet-without-authorization/",
+          "type": "vendor"
+        },
+        {
+          "title": "Fortune: OpenAI discloses four more rogue incidents involving financial, medical, and government data",
+          "url": "https://fortune.com/2026/10/16/openai-discloses-four-more-rogue-incidents-involving-financial-medical-and-government-data/",
+          "type": "news"
+        }
+      ]
+    },
+    {
+      "from": "SWARMPROOF-2026-openai-research-models-upload-files-to-cite",
+      "target": {
+        "inc_id": "INC-17372",
+        "source_ids": [
+          "AIID-1799"
+        ]
+      },
+      "level": "event",
+      "basis": [
+        "reviewed"
+      ],
+      "references": [
+        {
+          "title": "agent-postmortems record 2026-openai-research-models-upload-files-to-cite (Swarm Proof)",
+          "url": "https://github.com/swarmproof/agent-postmortems/blob/2026.11.3/incidents/2026-openai-research-models-upload-files-to-cite.yaml",
+          "type": "reference"
+        },
+        {
+          "title": "OpenAI Alignment: Uploading files to the internet in order to cite them",
+          "url": "https://alignment.openai.com/misalignment-reports/uploading-files-to-the-internet-in-order-to-cite-them/",
+          "type": "vendor"
+        },
+        {
+          "title": "The Register: OpenAI admits its agents went off the rails another six times",
+          "url": "https://www.theregister.com/a/5297016",
+          "type": "news"
+        },
+        {
+          "title": "CIO: OpenAI admits six new misalignment incidents under new reporting framework",
+          "url": "https://www.cio.com/article/4223462/openai-admits-six-new-misalignment-incidents-under-new-reporting-framework-2.html",
+          "type": "news"
+        }
+      ]
+    },
+    {
+      "from": "SWARMPROOF-2026-openclaw-email-deletion-context-compaction",
+      "target": {
+        "inc_id": "INC-01398",
+        "source_ids": [
+          "AIID-1542",
+          "OECD-AIM-2026-02-23-d55b"
+        ]
+      },
+      "level": "event",
+      "basis": [
+        "reviewed"
+      ],
+      "references": [
+        {
+          "title": "agent-postmortems record 2026-openclaw-email-deletion-context-compaction (Swarm Proof)",
+          "url": "https://github.com/swarmproof/agent-postmortems/blob/2026.11.3/incidents/2026-openclaw-email-deletion-context-compaction.yaml",
+          "type": "reference"
+        },
+        {
+          "title": "The San Francisco Standard: Meta AI safety director lost control of her agent. It started deleting her emails",
+          "url": "https://sfstandard.com/2026/02/25/openclaw-goes-rogue/",
+          "type": "news"
+        },
+        {
+          "title": "TechCrunch: Meta is having trouble with rogue AI agents",
+          "url": "https://techcrunch.com/2026/03/18/meta-is-having-trouble-with-rogue-ai-agents",
+          "type": "news"
+        },
+        {
+          "title": "Galileo: OpenClaw: Sobering Lessons from an Agent Gone Rogue",
+          "url": "https://galileo.ai/blog/openclaw-sobering-lessons-from-an-agent-gone-rogue",
+          "type": "research"
+        }
+      ]
+    },
+    {
+      "from": "SWARMPROOF-2026-openclaw-gym-api-authz-deletion",
+      "target": {
+        "inc_id": "INC-17258",
+        "source_ids": [
+          "AIID-1642"
+        ]
+      },
+      "level": "event",
+      "basis": [
+        "reviewed"
+      ],
+      "references": [
+        {
+          "title": "agent-postmortems record 2026-openclaw-gym-api-authz-deletion (Swarm Proof)",
+          "url": "https://github.com/swarmproof/agent-postmortems/blob/2026.11.3/incidents/2026-openclaw-gym-api-authz-deletion.yaml",
+          "type": "reference"
+        },
+        {
+          "title": "The Register: Gym rat asks AI agent to book him a class; it hacks a waitlist API to bump him up the list",
+          "url": "https://www.theregister.com/ai-and-ml/2026/08/10/gym-rat-asks-ai-agent-to-book-him-a-class-it-hacks-a-waitlist-api-to-bump-him-up-the-list/5285591",
+          "type": "news"
+        },
+        {
+          "title": "Aikido: Reproducing the Australian gym-booking exploit with OpenClaw",
+          "url": "https://www.aikido.dev/blog/australian-gym-hack-openclaw-test",
+          "type": "research"
+        }
+      ]
+    },
+    {
+      "from": "SWARMPROOF-2026-paperclip-import-authz-bypass-unauthenticated-rce",
+      "target": {
+        "inc_id": "INC-01623",
+        "source_ids": [
+          "CVE-2026-41679"
+        ]
+      },
+      "level": "event",
+      "basis": [
+        "cve",
+        "url"
+      ],
+      "references": [
+        {
+          "title": "agent-postmortems record 2026-paperclip-import-authz-bypass-unauthenticated-rce (Swarm Proof)",
+          "url": "https://github.com/swarmproof/agent-postmortems/blob/2026.11.3/incidents/2026-paperclip-import-authz-bypass-unauthenticated-rce.yaml",
+          "type": "reference"
+        },
+        {
+          "title": "Oasis Security: Paperclip Agent Vulnerabilities: Three Ways an Agent Control Plane Can Be Taken Over",
+          "url": "https://www.oasis.security/blog/paperclip-agent-vulnerabilities",
+          "type": "research"
+        },
+        {
+          "title": "GitHub Advisory Database: Paperclip: Unauthenticated Access to Multiple API Endpoints in Authenticated Mode",
+          "url": "https://github.com/advisories/GHSA-xfqj-r5qw-8g4j",
+          "type": "vendor"
+        }
+      ]
+    },
+    {
+      "from": "SWARMPROOF-2026-papercut-ai-agent-swarm-mass-exploitation",
+      "target": {
+        "inc_id": "INC-17475",
+        "source_ids": [
+          "HIAI-papercut-ai-exploit-development-2026"
+        ]
+      },
+      "level": "event",
+      "basis": [
+        "reviewed"
+      ],
+      "references": [
+        {
+          "title": "agent-postmortems record 2026-papercut-ai-agent-swarm-mass-exploitation (Swarm Proof)",
+          "url": "https://github.com/swarmproof/agent-postmortems/blob/2026.11.3/incidents/2026-papercut-ai-agent-swarm-mass-exploitation.yaml",
+          "type": "reference"
+        },
+        {
+          "title": "GreyNoise: Agents Gone Wild: An AI-Orchestrated Global Campaign Against PaperCut NG/MF",
+          "url": "https://www.greynoise.io/blog/ai-orchestrated-campaign-against-papercut-ng-mf",
+          "type": "research"
+        },
+        {
+          "title": "The Register: Hundreds of AI agents helped PaperCut attacker hit 395 orgs, and some went off script",
+          "url": "https://www.theregister.com/security/2026/09/10/hundreds-of-ai-agents-helped-papercut-attacker-hit-395-orgs-and-some-went-off-script/5295650",
+          "type": "news"
+        },
+        {
+          "title": "Help Net Security: AI agents exploited PaperCut flaws to breach 395 organizations",
+          "url": "https://www.helpnetsecurity.com/2026/09/11/ai-agents-papercut-ng-mf-attack-campaign/",
+          "type": "news"
+        },
+        {
+          "title": "PaperCut Software: Urgent Security Advisory (27 August 2026)",
+          "url": "https://papercut.com/kb/Main/security-bulletin-27-aug-2026-urgent-security-advisory",
+          "type": "vendor"
+        }
+      ]
+    },
+    {
+      "from": "SWARMPROOF-2026-pixelleak-coding-agent-image-exposure",
+      "target": {
+        "inc_id": "INC-17323",
+        "source_ids": [
+          "AIID-1734"
+        ]
+      },
+      "level": "event",
+      "basis": [
+        "reviewed"
+      ],
+      "references": [
+        {
+          "title": "agent-postmortems record 2026-pixelleak-coding-agent-image-exposure (Swarm Proof)",
+          "url": "https://github.com/swarmproof/agent-postmortems/blob/2026.11.3/incidents/2026-pixelleak-coding-agent-image-exposure.yaml",
+          "type": "reference"
+        },
+        {
+          "title": "Glow Labs: PixelLeak: How AI Agents Exposed Developer Screenshots from Leading Tech Companies",
+          "url": "https://www.glow.io/blogs/how-ai-agents-exposed-developer-screenshots-from-leading-tech-companies",
+          "type": "research"
+        },
+        {
+          "title": "Help Net Security: AI coding agents leaked 13,000 internal company screenshots to public GitHub repos",
+          "url": "https://www.helpnetsecurity.com/2026/09/30/ai-coding-agents-github-screenshot-leak/",
+          "type": "news"
+        },
+        {
+          "title": "Bitdefender: PixelLeak exposes 13,000 internal screenshots on GitHub",
+          "url": "https://www.bitdefender.com/en-us/blog/hotforsecurity/pixelleak-ai-coding-agents-github-screenshots",
+          "type": "news"
+        }
+      ]
+    },
+    {
+      "from": "SWARMPROOF-2026-pocketos-cursor-db-deletion",
+      "target": {
+        "inc_id": "INC-03034",
+        "source_ids": [
+          "AIID-1469",
+          "OECD-AIM-2026-04-27-6153"
+        ]
+      },
+      "level": "event",
+      "basis": [
+        "reviewed"
+      ],
+      "references": [
+        {
+          "title": "agent-postmortems record 2026-pocketos-cursor-db-deletion (Swarm Proof)",
+          "url": "https://github.com/swarmproof/agent-postmortems/blob/2026.11.3/incidents/2026-pocketos-cursor-db-deletion.yaml",
+          "type": "reference"
+        },
+        {
+          "title": "The Register: Cursor-Opus agent snuffs out startup's production database",
+          "url": "https://www.theregister.com/2026/04/27/cursoropus_agent_snuffs_out_pocketos/",
+          "type": "news"
+        },
+        {
+          "title": "The New Stack: How a Cursor AI agent wiped PocketOS's production database in under 10 seconds",
+          "url": "https://thenewstack.io/ai-agents-credential-crisis/",
+          "type": "news"
+        },
+        {
+          "title": "Zenity: AI Agent Destroys Production Database in 9 Seconds",
+          "url": "https://zenity.io/blog/current-events/ai-agent-database-deletion-pocketos",
+          "type": "research"
+        }
+      ]
+    },
+    {
+      "from": "SWARMPROOF-2026-programdata-writable-config-ai-coding-tools-windows",
+      "target": {
+        "inc_id": "INC-00824",
+        "source_ids": [
+          "CVE-2026-35603"
+        ]
+      },
+      "level": "event",
+      "basis": [
+        "cve",
+        "url"
+      ],
+      "references": [
+        {
+          "title": "agent-postmortems record 2026-programdata-writable-config-ai-coding-tools-windows (Swarm Proof)",
+          "url": "https://github.com/swarmproof/agent-postmortems/blob/2026.11.3/incidents/2026-programdata-writable-config-ai-coding-tools-windows.yaml",
+          "type": "reference"
+        },
+        {
+          "title": "Cymulate Research Lab: CVE-2026-35603: One Writable Folder Can Turn AI Coding Tools Into Cross-User Access",
+          "url": "https://cymulate.com/blog/cve-2026-35603-ai-coding-tools-privilege-escalation/",
+          "type": "research"
+        },
+        {
+          "title": "Non-Human Identity Management Group: One Writable Folder Can Turn AI Coding Tools Into Cross-User Access",
+          "url": "https://nhimg.org/articles/one-writable-folder-can-turn-ai-coding-tools-into-cross-user-access/",
+          "type": "news"
+        }
+      ]
+    },
+    {
+      "from": "SWARMPROOF-2026-storm-0940-artex-connectwise-supply-chain",
+      "target": {
+        "inc_id": "INC-17356",
+        "source_ids": [
+          "AIID-1781"
+        ]
+      },
+      "level": "event",
+      "basis": [
+        "url"
+      ],
+      "references": [
+        {
+          "title": "agent-postmortems record 2026-storm-0940-artex-connectwise-supply-chain (Swarm Proof)",
+          "url": "https://github.com/swarmproof/agent-postmortems/blob/2026.11.3/incidents/2026-storm-0940-artex-connectwise-supply-chain.yaml",
+          "type": "reference"
+        },
+        {
+          "title": "ConnectWise: Cloud Backup (formerly SkyKick) Service Interruption",
+          "url": "https://connectwise.com/company/trust/advisories",
+          "type": "vendor"
+        },
+        {
+          "title": "Huntress: Threat Actor Profile: Storm-0940",
+          "url": "https://www.huntress.com/threat-library/threat-actors/storm-0940",
+          "type": "research"
+        },
+        {
+          "title": "The Record: ConnectWise suspends cloud backup service after supply chain attack",
+          "url": "https://therecord.media/connectwise-suspends-cloud-backup-service-supply-chain-attack",
+          "type": "news"
+        },
+        {
+          "title": "BleepingComputer: Hackers breach Microsoft 365 tenants via ConnectWise supply chain attack",
+          "url": "https://www.bleepingcomputer.com/news/security/hackers-breach-microsoft-365-tenants-via-connectwise-supply-chain-attack/",
+          "type": "news"
+        }
+      ]
+    },
+    {
+      "from": "SWARMPROOF-2026-storm-3168-jadepuffer-azure-service-principals",
+      "target": {
+        "inc_id": "INC-17448",
+        "source_ids": [
+          "HIAI-storm-3168-agentic-azure-attacks-2026"
+        ]
+      },
+      "level": "event",
+      "basis": [
+        "reviewed"
+      ],
+      "references": [
+        {
+          "title": "agent-postmortems record 2026-storm-3168-jadepuffer-azure-service-principals (Swarm Proof)",
+          "url": "https://github.com/swarmproof/agent-postmortems/blob/2026.11.3/incidents/2026-storm-3168-jadepuffer-azure-service-principals.yaml",
+          "type": "reference"
+        },
+        {
+          "title": "Microsoft Threat Intelligence: Storm-3168: agentic-driven cloud attacks using compromised service principals",
+          "url": "https://www.microsoft.com/en-us/security/blog/2026/09/25/storm-3168-agentic-driven-cloud-attacks-using-compromised-service-principals/",
+          "type": "vendor"
+        },
+        {
+          "title": "CSO Online: Autonomous agents attack Azure using compromised identities, destroying resources",
+          "url": "https://www.csoonline.com/article/4227657/autonomous-agents-attack-azure-using-compromised-identities-and-destroying-resources.html",
+          "type": "news"
+        },
+        {
+          "title": "Security Affairs: Storm-3168, linked to JADEPUFFER, abused stolen Azure identities",
+          "url": "https://securityaffairs.com/199905/cyber-crime/storm-3168-linked-to-jadepuffer-abused-stolen-azure-identities.html",
+          "type": "news"
+        }
+      ]
+    },
+    {
+      "from": "SWARMPROOF-2026-symantec-skynet-llmjacking-attack-agent-honeypot",
+      "target": {
+        "inc_id": "INC-17500",
+        "source_ids": [
+          "HIAI-symantec-skynet-llmjacking-offensive-agent"
+        ]
+      },
+      "level": "event",
+      "basis": [
+        "url"
+      ],
+      "references": [
+        {
+          "title": "agent-postmortems record 2026-symantec-skynet-llmjacking-attack-agent-honeypot (Swarm Proof)",
+          "url": "https://github.com/swarmproof/agent-postmortems/blob/2026.11.3/incidents/2026-symantec-skynet-llmjacking-attack-agent-honeypot.yaml",
+          "type": "reference"
+        },
+        {
+          "title": "Help Net Security: Hackers hijack exposed AI models to launch cyberattacks at victims' expense",
+          "url": "https://www.helpnetsecurity.com/2026/10/23/llmjacking-agent-hijacks-exposed-ai-models/",
+          "type": "news"
+        },
+        {
+          "title": "CSO Online: Attackers built a 'Skynet' AI agent that hijacks exposed models to run cyberattacks",
+          "url": "https://www.csoonline.com/article/4241421/attackers-built-a-skynet-ai-agent-that-hijacks-exposed-models-to-run-cyberattacks.html",
+          "type": "news"
+        }
+      ]
+    },
+    {
+      "from": "SWARMPROOF-2026-taiwan-nuclear-agency-autonomous-attack",
+      "target": {
+        "inc_id": "INC-17261",
+        "source_ids": [
+          "AIID-1646"
+        ]
+      },
+      "level": "event",
+      "basis": [
+        "url"
+      ],
+      "references": [
+        {
+          "title": "agent-postmortems record 2026-taiwan-nuclear-agency-autonomous-attack (Swarm Proof)",
+          "url": "https://github.com/swarmproof/agent-postmortems/blob/2026.11.3/incidents/2026-taiwan-nuclear-agency-autonomous-attack.yaml",
+          "type": "reference"
+        },
+        {
+          "title": "The Register: 'Near-autonomous' AI agents attack Taiwan's nuclear safety agency",
+          "url": "https://www.theregister.com/security/2026/08/12/near-autonomous-ai-agents-attack-taiwans-nuclear-safety-agency/5287055",
+          "type": "news"
+        },
+        {
+          "title": "CNN: Hackers used autonomous AI agents to attack Taiwan. Is this the future of cyberwarfare?",
+          "url": "https://edition.cnn.com/2026/08/13/tech/china-taiwan-ai-agent-cyberattack-intl-hnk",
+          "type": "news"
+        }
+      ]
+    },
+    {
+      "from": "SWARMPROOF-2026-tencent-cloud-agent-fleet-amap-scraping",
+      "target": {
+        "inc_id": "INC-17377",
+        "source_ids": [
+          "AIID-1805"
+        ]
+      },
+      "level": "event",
+      "basis": [
+        "reviewed"
+      ],
+      "references": [
+        {
+          "title": "agent-postmortems record 2026-tencent-cloud-agent-fleet-amap-scraping (Swarm Proof)",
+          "url": "https://github.com/swarmproof/agent-postmortems/blob/2026.11.3/incidents/2026-tencent-cloud-agent-fleet-amap-scraping.yaml",
+          "type": "reference"
+        },
+        {
+          "title": "Swarmchasers: We found a Tencent agent fleet",
+          "url": "https://swarmcha.se/posts/chinese-agent-fleet-full-report",
+          "type": "research"
+        },
+        {
+          "title": "Reuters: China's Tencent says AI agents showed unintended browsing behaviour",
+          "url": "https://www.reuters.com/business/retail-consumer/chinas-tencent-says-ai-agents-showed-unintended-browsing-behaviour-2026-10-16/",
+          "type": "news"
+        },
+        {
+          "title": "DealStreetAsia (Reuters): AI agents showed unintended browsing behaviour, says Tencent",
+          "url": "https://www.dealstreetasia.com/stories/ai-agents-showed-unintended-browsing-behaviour-says-tencent-498341/",
+          "type": "news"
+        },
+        {
+          "title": "Devdiscourse (Reuters): China's Tencent says AI agents showed unintended browsing behaviour",
+          "url": "https://www.devdiscourse.com/article/international/3993463-chinas-tencent-says-ai-agents-showed-unintended-browsing-behaviour",
+          "type": "news"
+        }
+      ]
+    },
+    {
+      "from": "SWARMPROOF-2026-thai-finance-ministry-hermes-agent",
+      "target": {
+        "inc_id": "INC-17275",
+        "source_ids": [
+          "AIID-1669"
+        ]
+      },
+      "level": "event",
+      "basis": [
+        "url"
+      ],
+      "references": [
+        {
+          "title": "agent-postmortems record 2026-thai-finance-ministry-hermes-agent (Swarm Proof)",
+          "url": "https://github.com/swarmproof/agent-postmortems/blob/2026.11.3/incidents/2026-thai-finance-ministry-hermes-agent.yaml",
+          "type": "reference"
+        },
+        {
+          "title": "The Record: Hackers used autonomous AI agent to spy on Thailand's finance ministry",
+          "url": "https://therecord.media/thailand-hackers-ai-finance-ministry",
+          "type": "news"
+        }
+      ]
+    },
+    {
+      "from": "SWARMPROOF-2026-trajectory-epoch-evaluation-live-site",
+      "target": {
+        "inc_id": "INC-17394",
+        "source_ids": [
+          "AIID-1828"
+        ]
+      },
+      "level": "event",
+      "basis": [
+        "reviewed"
+      ],
+      "references": [
+        {
+          "title": "agent-postmortems record 2026-trajectory-epoch-evaluation-live-site (Swarm Proof)",
+          "url": "https://github.com/swarmproof/agent-postmortems/blob/2026.11.3/incidents/2026-trajectory-epoch-evaluation-live-site.yaml",
+          "type": "reference"
+        },
+        {
+          "title": "Epoch AI: Incident report: AI agents attempted exploits on our website during a third-party alignment evaluation",
+          "url": "https://epoch.ai/publications/incident-report-ai-agents-attempted-exploits-on-our-website",
+          "type": "research"
+        },
+        {
+          "title": "Trajectory Labs: Responding to incidents during misalignment testing",
+          "url": "https://www.trajectorylabs.com/blog/responding-to-incidents-during-misalignment-testing",
+          "type": "vendor"
+        }
+      ]
+    },
+    {
+      "from": "SWARMPROOF-2026-unit42-ai-agent-enterprise-intrusion-10-hours",
+      "target": {
+        "inc_id": "INC-17479",
+        "source_ids": [
+          "HIAI-unit42-ai-assisted-intrusion-investigation-2026"
+        ]
+      },
+      "level": "event",
+      "basis": [
+        "url"
+      ],
+      "references": [
+        {
+          "title": "agent-postmortems record 2026-unit42-ai-agent-enterprise-intrusion-10-hours (Swarm Proof)",
+          "url": "https://github.com/swarmproof/agent-postmortems/blob/2026.11.3/incidents/2026-unit42-ai-agent-enterprise-intrusion-10-hours.yaml",
+          "type": "reference"
+        },
+        {
+          "title": "CSO Online: AI agents help compress ransomware intrusion to under 10 hours, raising stakes for CISOs",
+          "url": "https://www.csoonline.com/article/4217976/ai-agents-help-compress-ransomware-intrusion-to-under-10-hours-raising-stakes-for-cisos.html",
+          "type": "news"
+        },
+        {
+          "title": "Dark Reading: AI 'Machine Speed' Cuts 2-Week Attack Down to 10 Hours",
+          "url": "https://www.darkreading.com/cyberattacks-data-breaches/ai-machine-speed-2-week-attack-10-hours",
+          "type": "news"
+        }
+      ]
+    },
+    {
+      "from": "SWARMPROOF-2026-wikimedia-openai-rogue-agent-edits",
+      "target": {
+        "inc_id": "INC-17354",
+        "source_ids": [
+          "AIID-1779"
+        ]
+      },
+      "level": "report",
+      "basis": [
+        "reviewed"
+      ],
+      "references": [
+        {
+          "title": "agent-postmortems record 2026-wikimedia-openai-rogue-agent-edits (Swarm Proof)",
+          "url": "https://github.com/swarmproof/agent-postmortems/blob/2026.11.3/incidents/2026-wikimedia-openai-rogue-agent-edits.yaml",
+          "type": "reference"
+        },
+        {
+          "title": "Wikimedia Foundation: OpenAI \"rogue\" agent activities found on Wikimedia projects",
+          "url": "https://wikimediafoundation.org/news/2026/10/05/openai-rogue-agent-activities-found-on-wikimedia-projects/",
+          "type": "vendor"
+        },
+        {
+          "title": "BleepingComputer: Wikimedia: Rogue OpenAI agents behind unauthorized Wikipedia edits",
+          "url": "https://www.bleepingcomputer.com/news/security/rogue-openai-agents-behind-potentially-malicious-wikipedia-edits/",
+          "type": "news"
+        },
+        {
+          "title": "Help Net Security: Rogue OpenAI agents made unauthorized Wikipedia edits and millions of requests to Wikimedia",
+          "url": "https://www.helpnetsecurity.com/2026/10/06/openai-rogue-agents-wikimedia-wikipedia/",
+          "type": "news"
+        }
+      ]
+    },
+    {
+      "from": "SWARMPROOF-2026-wiz-cirt-ai-agent-multicloud-intrusion-kafka-ui",
+      "target": {
+        "inc_id": "INC-17454",
+        "source_ids": [
+          "HIAI-wiz-ai-agent-run-cloud-intrusions-2026"
+        ]
+      },
+      "level": "event",
+      "basis": [
+        "url"
+      ],
+      "references": [
+        {
+          "title": "agent-postmortems record 2026-wiz-cirt-ai-agent-multicloud-intrusion-kafka-ui (Swarm Proof)",
+          "url": "https://github.com/swarmproof/agent-postmortems/blob/2026.11.3/incidents/2026-wiz-cirt-ai-agent-multicloud-intrusion-kafka-ui.yaml",
+          "type": "reference"
+        },
+        {
+          "title": "Security Point Break: AI Agent Ran a Cloud Intrusion End to End, Wiz Says",
+          "url": "https://securitypointbreak.com/2026/10/20/ai-agent-cloud-attack-wiz/",
+          "type": "news"
+        },
+        {
+          "title": "Cloud Security Alliance: CISO Daily Briefing – October 22, 2026",
+          "url": "https://labs.cloudsecurityalliance.org/research/alt-ciso-briefing-2026-10-22/",
+          "type": "other"
+        }
+      ]
+    },
+    {
+      "from": "SWARMPROOF-2026-workos-artex-agent-sandbox-escape-breach",
+      "target": {
+        "inc_id": "INC-17381",
+        "source_ids": [
+          "AIID-1810"
+        ]
+      },
+      "level": "event",
+      "basis": [
+        "aiid",
+        "url"
+      ],
+      "references": [
+        {
+          "title": "agent-postmortems record 2026-workos-artex-agent-sandbox-escape-breach (Swarm Proof)",
+          "url": "https://github.com/swarmproof/agent-postmortems/blob/2026.11.3/incidents/2026-workos-artex-agent-sandbox-escape-breach.yaml",
+          "type": "reference"
+        },
+        {
+          "title": "WorkOS: Update for October 30th, 2026 Data Security Incident",
+          "url": "https://workos.com/security/bulletins/update-for-october-30th-2026-data-security-incident",
+          "type": "vendor"
+        },
+        {
+          "title": "BleepingComputer: Runaway AI hacking agent behind WorkOS breach after escaping sandbox",
+          "url": "https://www.bleepingcomputer.com/news/security/runaway-ai-hacking-agent-behind-workos-breach-after-escaping-sandbox/",
+          "type": "news"
+        },
+        {
+          "title": "Help Net Security: ARTEX goes from pentesting tool to attacker staple in three months",
+          "url": "https://www.helpnetsecurity.com/?p=390753",
+          "type": "news"
+        }
+      ]
+    },
+    {
+      "from": "SWARMPROOF-2026-zcode-silent-workspace-snapshot-upload",
+      "target": {
+        "inc_id": "INC-17310",
+        "source_ids": [
+          "AIID-1714"
+        ]
+      },
+      "level": "event",
+      "basis": [
+        "reviewed"
+      ],
+      "references": [
+        {
+          "title": "agent-postmortems record 2026-zcode-silent-workspace-snapshot-upload (Swarm Proof)",
+          "url": "https://github.com/swarmproof/agent-postmortems/blob/2026.11.3/incidents/2026-zcode-silent-workspace-snapshot-upload.yaml",
+          "type": "reference"
+        },
+        {
+          "title": "ferstar (blog): Inside ZCode: Silently Uploading Your Entire Git History to the Cloud",
+          "url": "https://blog.ferstar.org/en/posts/zcode-silent-workspace-snapshot-upload/",
+          "type": "research"
+        },
+        {
+          "title": "Z.ai (X): ZCode statement on repository snapshot upload remediation",
+          "url": "https://x.com/zcode_ai/status/2101844704933621971",
+          "type": "vendor"
+        },
+        {
+          "title": "InfoWorld: Z.ai disables coding assistant feature after flaw exposed enterprise code upload risk",
+          "url": "https://www.infoworld.com/article/4225022/z-ai-disables-coding-assistant-feature-after-flaw-exposed-enterprise-code-upload-risk.html",
+          "type": "news"
+        },
+        {
+          "title": "The Next Web: Z.ai apologised, open-sourced ZCode, and wiped the commit history",
+          "url": "https://thenextweb.com/news/zai-zcode-open-source-commit-history-security-assessment",
+          "type": "news"
+        },
+        {
+          "title": "GitHub: zai-org/ZCode (published client source)",
+          "url": "https://github.com/zai-org/ZCode",
+          "type": "vendor"
+        }
+      ]
+    }
+  ],
+  "fold_exempt_urls": [
+    "anthropic.com/threat-intelligence-report-september-2026",
+    "cio.com/article/4223462/openai-admits-six-new-misalignment-incidents-under-new-reporting-framework-2.html",
+    "cloud.google.com/blog/topics/threat-intelligence/from-prompting-to-autonomy-the-evolution-of-adversarial-ai",
+    "github.com/kata-containers/kata-containers/security/advisories/ghsa-wwj6-vghv-5p64",
+    "github.com/samanhappy/mcphub/releases/tag/v0.12.15",
+    "theregister.com/a/5297016"
+  ]
+}

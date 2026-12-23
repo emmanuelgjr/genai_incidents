@@ -298,6 +298,7 @@ ingest file missing from this table fails `tests/test_label_method.py`):
 | `airi_navigator_incidents.json` | `ingest_airi_navigator.py` `SUBDOMAIN_MAP` / `SEVERITY_MAP` | codes and vector `mapping-table`; `severity` `source-provided`, Medium `default` |
 | `aiaaic_sheet_incidents.json` | `ingest_aiaaic_sheet.py` ethical-issue tables, headline keywords, consequence table | codes `mapping-table` or `rule` per value; `severity` Critical/High `mapping-table`, Medium `default`; vector, category `rule` |
 | `wave13_hackingincidents.json` | `ingest_hackingincidents.py` `ROLE_VECTOR` | vector `mapping-table`; corpus, `quality_tier`, category `rule` |
+| `wave14_swarmproof.json` | `ingest_swarmproof.py` (`incident_type` to category) | category and `quality_tier` `rule`; `severity` `default` (Medium); vector and corpus from the merger's own classifiers, no OWASP / ATLAS / NIST code is emitted by the ingest (a row that carries one aborts the build: no attribution) |
 | `garak_probes.json`, `promptfoo_plugins.json` | `ingest_external.py` probe/plugin name rules | codes, vector, category `rule`; `severity` `default` |
 | `atlas_full.json` | `ingest_external.py::ingest_atlas` | techniques, tactics, category `source-provided`; OWASP `mapping-table`; `severity` High `default`, Critical `rule`; vector `mapping-table` from the techniques, else `default` |
 | `redteam_benchmarks.json` | `ingest_redteam_benchmarks.py` hand table | codes and vector `source-provided`; `severity` `default`; category `rule` |

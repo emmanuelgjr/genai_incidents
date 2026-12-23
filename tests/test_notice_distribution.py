@@ -276,7 +276,7 @@ def _count_enumerated_sources(notice: str) -> int:
     string-matched: strip parentheticals, protect the two names that contain
     'and', split on commas and 'and'."""
     flat = " ".join(notice.split())
-    m = re.search(r"obligation detailed in full below: (.*?)\(MIT, attribution; facts and links only\)", flat)
+    m = re.search(r"obligation detailed in full below: (.*?)\(CC BY 4\.0, attribution; facts and links only\)", flat)
     assert m, "enumeration not found"
     seg = re.sub(r"\([^)]*\)", "", m.group(1))
     seg = seg.replace("Risks and Mitigations", "Risks_and_Mitigations").replace("Incidents and Hazards", "Incidents_and_Hazards")
@@ -321,7 +321,7 @@ def _count_errors(notice: str, dep5: str) -> list[str]:
 def test_source_counts_are_arithmetically_consistent():
     notice = (ROOT / "NOTICE-DATA").read_text(encoding="utf-8")
     dep5 = (ROOT / ".reuse" / "dep5").read_text(encoding="utf-8")
-    assert _count_enumerated_sources(notice) == 13
+    assert _count_enumerated_sources(notice) == 14
     assert _count_errors(notice, dep5) == []
     assert "twelve" not in " ".join(notice.split()).lower()
 
@@ -331,11 +331,11 @@ def test_source_count_check_fires_when_a_source_is_dropped_from_the_list():
     dep5 = (ROOT / ".reuse" / "dep5").read_text(encoding="utf-8")
     flat_drop = notice.replace("the GitHub Advisory Database (CC BY 4.0 notice and credit),", "")
     assert flat_drop != notice
-    assert _count_enumerated_sources(flat_drop) == 12
-    assert any("says thirteen but the enumeration has 12" in e for e in _count_errors(flat_drop, dep5))
+    assert _count_enumerated_sources(flat_drop) == 13
+    assert any("says fourteen but the enumeration has 13" in e for e in _count_errors(flat_drop, dep5))
     # adding an item without updating the words fires too
-    added = notice.replace("and the hackingincidents.ai ledger", "the Example Source, and the hackingincidents.ai ledger")
-    assert added != notice and _count_enumerated_sources(added) == 14
+    added = notice.replace("and the swarmproof/agent-postmortems", "the Example Source, and the swarmproof/agent-postmortems")
+    assert added != notice and _count_enumerated_sources(added) == 15
     assert _count_errors(added, dep5)
     # the group word: three -> four must fire in NOTICE-DATA and in dep5
     four = notice.replace("it is one of the three", "it is one of the four")
@@ -344,8 +344,8 @@ def test_source_count_check_fires_when_a_source_is_dropped_from_the_list():
     assert four_d != dep5 and any("dep5: 'one of the' group word says 4" in e for e in _count_errors(notice, four_d))
     wrong_name = notice.replace("With AIAAIC and AIID, it is", "With AIAAIC and OECD, it is")
     assert wrong_name != notice and any("AIM group names" in e for e in _count_errors(wrong_name, dep5))
-    # and dropping one of the three breaks the "other ten" arithmetic
-    assert any("the other" in e for e in _count_errors(notice.replace("For nine of the other ten", "For nine of the other nine"), dep5))
+    # and dropping one of the three breaks the "other eleven" arithmetic
+    assert any("the other" in e for e in _count_errors(notice.replace("For ten of the other eleven", "For ten of the other ten"), dep5))
 
 
 STALE_REWRITE_PHRASES = ("next release", "scheduled to be rewritten as the", "has not happened yet",

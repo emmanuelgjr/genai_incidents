@@ -2,11 +2,11 @@
 <rect x="0" y="0" width="100%" height="100%" fill="white"/>
 <text x="12" y="18" font-weight="600">OWASP LLM Top 10 (2026) — incident coverage</text>
 <text x="212" y="47" text-anchor="end" fill="#333">LLM01 · Prompt Injection</text>
-<rect x="220" y="36" width="31.4" height="14" fill="#0a58ca" rx="2"><title>Prompt Injection: 543</title></rect>
-<text x="257.4" y="47" fill="#666">543</text>
+<rect x="220" y="36" width="32.0" height="14" fill="#0a58ca" rx="2"><title>Prompt Injection: 552</title></rect>
+<text x="258.0" y="47" fill="#666">552</text>
 <text x="212" y="69" text-anchor="end" fill="#333">LLM02 · Sensitive Information Disclosure</text>
-<rect x="220" y="58" width="62.7" height="14" fill="#0a58ca" rx="2"><title>Sensitive Information Disclosure: 1,083</title></rect>
-<text x="288.7" y="69" fill="#666">1,083</text>
+<rect x="220" y="58" width="62.9" height="14" fill="#0a58ca" rx="2"><title>Sensitive Information Disclosure: 1,087</title></rect>
+<text x="288.9" y="69" fill="#666">1,087</text>
 <text x="212" y="91" text-anchor="end" fill="#333">LLM03 · Excessive Agency</text>
 <rect x="220" y="80" width="46.0" height="14" fill="#0a58ca" rx="2"><title>Excessive Agency: 794</title></rect>
 <text x="272.0" y="91" fill="#666">794</text>
@@ -29,6 +29,6 @@
 <rect x="220" y="212" width="1.3" height="14" fill="#0a58ca" rx="2"><title>Vector and Embedding Weaknesses: 22</title></rect>
 <text x="227.3" y="223" fill="#666">22</text>
 <text x="212" y="245" text-anchor="end" fill="#333">LLM10 · Improper Output Handling</text>
-<rect x="220" y="234" width="288.3" height="14" fill="#0a58ca" rx="2"><title>Improper Output Handling: 4,980</title></rect>
-<text x="514.3" y="245" fill="#666">4,980</text>
+<rect x="220" y="234" width="288.6" height="14" fill="#0a58ca" rx="2"><title>Improper Output Handling: 4,986</title></rect>
+<text x="514.6" y="245" fill="#666">4,986</text>
 </svg>
