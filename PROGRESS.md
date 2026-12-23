@@ -1507,6 +1507,24 @@ The gate then re-runs only the Verification blocks plus string checks.
     - **Foreman pre-PASS checks:** porcelain empty (main tree, gi-wt-d203); merge-tree clean.
     - **The #88 update comment is ready for the user to post** (docs/audits/D203-issue88-update-draft-2026-12-23.md, "Comment text"; post after #160, which is now merged). Closing #88 is the user's choice.
   - **Process change (foreman, 2026-12-23, after the user asked why it is slow):** for docs-only and audit-only tasks, gates rely on CI for the test suite instead of a local full run. The local runs never complete on this machine (numpy 1.26 vs pyarrow), so they duplicated CI at about 30 min each. 7e is unchanged: CI must be green on the head.
+- **🧭 2026-12-23: USER: "please add the incident ranking based on https://airisk.mit.edu/ai-incident-tracker/harm-taxonomy, has this been added?"**
+  - **Answer (foreman [R]): NOT added.**
+    - What the dataset does have: `mit-risk-domain:*` tags (the MIT AI Risk Repository's 7 DOMAINS, from AIID's `classifications_MIT.csv`) on 1,687 of 1,688 AIID-linked rows, and our own heuristic/source-provided `severity` (Medium 6,874 / High 5,996 / Critical 2,728 / Low 476).
+    - What it lacks: no field holds the Incident Tracker's harm-severity ratings.
+  - **What the page says (web-fetch, testimony):**
+    - 13 harm categories × 5 levels, Negligible…Catastrophic. 10 are CSET-based; Psychological, Epistemic and CSEA were added.
+    - It rates AIID incidents through an LLM pipeline run by Arcola AI, with no model or prompt version and the validation article "forthcoming".
+    - No download URL on the pages. Licence: the "AI Risk Initiative data CC BY 4.0" footer, and "most outputs" on About, so it is not explicit for this dataset.
+  - **DISPATCHED D209 evaluation** (license-auditor `d209-eval`; worktree C:/repos/gi-wt-d209; branch ws0/d209-mit-harm-severity-eval-2026-12-23 @7fc1d915, pushed; no Bash, so the foreman commits). It covers:
+    - the full taxonomy;
+    - where per-incident ratings are published (the AIID snapshot or dashboards only);
+    - the licence, including the CSET lineage vs SOURCE_LICENSES §3.2 "UNKNOWN";
+    - LLM-label provenance and the D189-F1 risk;
+    - coverage (AIID rows only, at most 1,688 of 16,074);
+    - representation options: a separate sourced field / max-level ranking / map into `severity` (flagged) / decline;
+    - a draft SOURCE_LICENSES row;
+    - questions for the user.
+    - Then a gate, the user's ruling, and a WS3 schema-architect plus pipeline-engineer build.
   - **DISPATCHED D200 ingest:** pipeline-engineer `d200-ingest`; worktree C:/repos/gi-wt-d200; branch ws4/d200-swarmproof-ingest-2026-12-23 @d2e500f6, pushed. The brief requires:
     - the 2026.11.3 asset pinned by sha256 via ingest/common.py, stripped to the admitted fields;
     - join-before-add on AIID/OECD/CVE + reviewed title, not URL alone, with a fire-proven matcher;
