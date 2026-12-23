@@ -96,6 +96,7 @@ docs-data:
 	mkdir -p docs/data
 	cp data/incidents.min.json docs/data/incidents.min.json
 	python scripts/gen_docs_core_data.py
+	python scripts/gen_site_feeds.py
 	python scripts/gen_data_integrity.py
 
 # CI gate: every served tree's SHA256SUMS must match the files it lists and

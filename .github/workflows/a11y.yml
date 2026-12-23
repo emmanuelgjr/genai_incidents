@@ -19,6 +19,7 @@ on:
     branches: [main]
     paths:
       - "docs/**"
+      - "data/incidents.json"
       - "data/incidents.min.json"
       - "scripts/gen_docs_core_data.py"
       - "scripts/gen_data_integrity.py"
@@ -35,6 +36,7 @@ on:
   pull_request:
     paths:
       - "docs/**"
+      - "data/incidents.json"
       - "data/incidents.min.json"
       - "scripts/gen_docs_core_data.py"
       - "scripts/gen_data_integrity.py"

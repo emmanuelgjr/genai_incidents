@@ -11,6 +11,7 @@ on:
       - "scripts/export_taxii.py"
       - "scripts/export_misp.py"
       - "scripts/gen_docs_core_data.py"
+      - "scripts/gen_site_feeds.py"
       - "scripts/gen_data_integrity.py"
       - "scripts/export_integrity.py"
       - "schema/build_manifest.schema.json"
@@ -77,6 +78,8 @@ jobs:
         run: python scripts/export_integrity.py notices --out docs
       - name: Split into a trimmed core payload + lazy per-year detail shards (WS6-T5, scale)
         run: python scripts/gen_docs_core_data.py
+      - name: Generate the Atom feed and the sitemap
+        run: python scripts/gen_site_feeds.py
       # D132 re-gate A6: gate the served core payload BEFORE it is uploaded.
       # check_dead_filters is chosen over check_stats_drift because it reads only
       # what this job has built (core.json, stats.json, index.html) and is the
