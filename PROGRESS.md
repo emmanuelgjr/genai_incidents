@@ -1394,6 +1394,29 @@ The gate then re-runs only the Verification blocks plus string checks.
       - the trailing-space titles of CVE-2024-34392 and CVE-2019-12415 confirmed in ingest.
     - **One deviation from the gate's wording:** option (a) states 189 with the Wilson-sum range 144.5–217.0, not "189 (145-217)", because 144.46 rounds to 144.
     - **Changed-lines check sent to `gate-d199`.**
+  - **✅ D199 DONE: gate-d199 changed-lines PASS on d535c67a, MERGED → 5b333962 (#157).** Verdict as returned (agreement 5), condensed:
+    - **The content PASSES with 0 defects.** The PASS was held until CI went green (7e). The foreman's watcher saw all checks pass on d535c67a: validate 3.12/3.13, package-compat 3.10/3.11, required-gate, windows, a11y, CodeQL.
+    - **Deviation CONFIRMED:** "the foreman is right and I was wrong". 144.46 rounds to 144, and 144.5–217.0 is correct.
+    - **Each note checked:**
+      - option (a) matches json review_band_total (188.9, [144.5, 217.0]);
+      - option (c) rc=1 matches the gate's own unpatched rerun;
+      - §7's 13 = SPLIT_cross_product|BULLETIN 4 + SPLIT_distinct_text|BULLETIN 9;
+      - Q7's 44/41 is correct;
+      - the labels match their notes;
+      - §11.1's direction is correct (the kept CVE carries the trailing space);
+      - §11.5 and §11.6 are accurate.
+    - **The banner is now true:** every superseded passage has a note.
+    - **Evidence:** a different-route regex strip of the d535c67a blob equals the 73f2ecdc blob byte for byte; 0 CR / 0 control bytes; 8 notes + 3 labels.
+    - **Advisory, outside the diff (NOT fixed; carry to any future touch of the doc):** the bounce-1 note at md:45 says "est. 189 (range 145-217)", the same rounding slip. It should be 144.5–217.0.
+    - **Foreman pre-PASS checks:** porcelain empty on the main tree and gi-wt-d199; merge-tree vs origin/main clean.
+    - **#88 stays OPEN.** Next: the user rules on the audit's §9 questions:
+      - Q1: BULLETIN keep or split, plus the proposed carve-outs;
+      - Q2: the option and its population;
+      - Q3: split-list authorization plus a per-id keep/retire/re-point ruling for the 9 (S1) / 19 (S3) re-pointed ids (inv 9);
+      - Q4: trim vs inv 3;
+      - Q5: split_applied;
+      - Q6: issue/manifest text;
+      - Q7: the round-up rows plus the 187 outside-population rows.
 
 ## 🧭 2026-12-01: USER GOAL (part 4): "hard audit the whole repository, apply carlini loop. check opportunity for improvements and build the next phase T2 etc."
 
