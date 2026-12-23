@@ -3023,6 +3023,34 @@ _PAIR_INPUT_FILES = (
 )
 
 
+# D214 (user ruling 2026-12-23, RU-06): ONE label-only change to the frozen OECD
+# file, made by scripts/relabel_oecd_rce.py (audit R37). It is not an OECD lift: no
+# row, id, title, date or reference may move, so it cannot drive the merges that the
+# D114 suppression precondition guards against. Valid only for these exact bytes on
+# both sides, so it expires by itself once committed.
+APPROVED_HELD_LABEL_CHANGE = {
+    "file": "oecd_aim_full_incidents.json",
+    "base_sha256": "835600e07ee38b659f263993fa0e5b47962148512353a928368938c7ae8fc715",
+    "result_sha256": "cd37381aa22d33624ea42f31a1de2b3b95b63e94550a8e67bc904ac66e358f54",
+}
+_HELD_LABEL_FIELDS = {"attack_vector", "severity", "owasp_llm", "owasp_asi", "description"}
+
+
+def _is_approved_label_change(name: str, committed: bytes, working: bytes) -> bool:
+    """True only for the D214 change: pinned bytes AND nothing but label fields differ."""
+    ok = APPROVED_HELD_LABEL_CHANGE
+    if (name, hashlib.sha256(committed).hexdigest(), hashlib.sha256(working).hexdigest()) != (
+        ok["file"], ok["base_sha256"], ok["result_sha256"]
+    ):
+        return False
+    a, b = json.loads(committed), json.loads(working)
+
+    def fixed(rows: list[dict]) -> list[dict]:
+        return [{k: v for k, v in r.items() if k not in _HELD_LABEL_FIELDS} for r in rows]
+
+    return fixed(a) == fixed(b)
+
+
 def _pair_inputs_changed(root: Path | None = None) -> bool:
     """True if any OECD/AIID ingest file differs from its git HEAD version, or
     if that cannot be determined (no git, unreadable): conservative = True."""
@@ -3037,7 +3065,10 @@ def _pair_inputs_changed(root: Path | None = None) -> bool:
             if path.exists():
                 return True  # new file, or HEAD unreadable
             continue
-        if not path.exists() or path.read_bytes() != shown.stdout:
+        if not path.exists():
+            return True
+        working = path.read_bytes()
+        if working != shown.stdout and not _is_approved_label_change(name, shown.stdout, working):
             return True
     return False
 

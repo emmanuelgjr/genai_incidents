@@ -1,4 +1,60 @@
 {
   "schema": 1,
-  "declarations": []
+  "declarations": [
+    {
+      "field": "attack_vector",
+      "count": 1354,
+      "reason": "R37 / D214: labels set by `rce` matching inside other words are removed from OECD-sourced rows"
+    },
+    {
+      "field": "description",
+      "count": 1354,
+      "reason": "R37 / D214: labels set by `rce` matching inside other words are removed from OECD-sourced rows"
+    },
+    {
+      "field": "label_method",
+      "count": 1820,
+      "reason": "R37 / D214: labels set by `rce` matching inside other words are removed from OECD-sourced rows"
+    },
+    {
+      "field": "last_seen",
+      "count": 1820,
+      "reason": "R37 / D214: labels set by `rce` matching inside other words are removed from OECD-sourced rows"
+    },
+    {
+      "field": "mitre_atlas",
+      "count": 1765,
+      "reason": "R37 / D214: labels set by `rce` matching inside other words are removed from OECD-sourced rows"
+    },
+    {
+      "field": "mitre_atlas_tactics",
+      "count": 1715,
+      "reason": "R37 / D214: labels set by `rce` matching inside other words are removed from OECD-sourced rows"
+    },
+    {
+      "field": "nist_ai_rmf",
+      "count": 1713,
+      "reason": "R37 / D214: labels set by `rce` matching inside other words are removed from OECD-sourced rows"
+    },
+    {
+      "field": "owasp_asi",
+      "count": 1813,
+      "reason": "R37 / D214: labels set by `rce` matching inside other words are removed from OECD-sourced rows"
+    },
+    {
+      "field": "owasp_llm",
+      "count": 1772,
+      "reason": "R37 / D214: labels set by `rce` matching inside other words are removed from OECD-sourced rows"
+    },
+    {
+      "field": "severity",
+      "count": 1053,
+      "reason": "R37 / D214: labels set by `rce` matching inside other words are removed from OECD-sourced rows"
+    },
+    {
+      "field": "updated",
+      "count": 1820,
+      "reason": "R37 / D214: labels set by `rce` matching inside other words are removed from OECD-sourced rows"
+    }
+  ]
 }
