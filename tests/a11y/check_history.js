@@ -45,6 +45,16 @@ const base = (process.argv[2] || 'http://127.0.0.1:8080/').split('#')[0];
     await expect('Enter on a selected flow block clears it', { hash: '', severity: '', record: null });
     await page.keyboard.press('Enter');
     await expect('Enter again filters, so focus stayed on the block', { hash: '#severity=Low', severity: 'Low', record: null });
+
+    // Tooltip text comes from the data, so markup in it must stay text.
+    const markup = await page.evaluate(() => {
+      const bar = document.querySelector('#chart-vendors .bar');
+      bar.dataset.tip = '<img src=x>';
+      bar.dispatchEvent(new MouseEvent('mousemove', { clientX: 200, clientY: 200 }));
+      return document.querySelectorAll('.chart-tooltip *').length;
+    });
+    if (markup) failed += 1;
+    console.log(`[history] ${markup ? 'FAIL' : 'ok  '} tooltip text is never parsed as HTML`);
   } finally {
     await browser.close();
   }

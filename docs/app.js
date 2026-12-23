@@ -794,8 +794,8 @@ const tooltipEl = document.createElement('div');
 tooltipEl.className = 'chart-tooltip';
 document.body.appendChild(tooltipEl);
 
-function showTip(html, x, y) {
-  tooltipEl.innerHTML = html;
+function showTip(text, x, y) {
+  tooltipEl.textContent = text;
   const half = tooltipEl.offsetWidth / 2 + 6;
   tooltipEl.style.left = Math.min(Math.max(x, half), window.innerWidth - half) + 'px';
   tooltipEl.style.top = y + 'px';
@@ -1114,8 +1114,8 @@ function renderFlow() {
   }
 
   const none = FILTERED.filter(e => (e.attack_vector || 'other') === 'other').length;
-  note.textContent = `${fmtNum(total)} entries, the same ones the table lists. `
-    + (none ? `${fmtNum(none)} have no attack type. ` : '')
+  note.textContent = `${fmtNum(total)} ${total === 1 ? 'entry' : 'entries'}, the same as in the table. `
+    + (none ? `${fmtNum(none)} with no attack type. ` : '')
     + 'Most labels are set by automatic rules, and an entry with several sources is counted once.';
   document.getElementById('flow-table').innerHTML = `<table class="plain-table">
     <thead><tr><th scope="col">From</th><th scope="col">To</th><th scope="col">Entries</th></tr></thead>
@@ -1139,7 +1139,7 @@ function wireFlow(el) {
     rerender();
   };
   paths.forEach(p => {
-    p.addEventListener('mousemove', ev => { light(q => q === p); showTip(escapeHtml(p.dataset.tip), ev.clientX, ev.clientY); });
+    p.addEventListener('mousemove', ev => { light(q => q === p); showTip(p.dataset.tip, ev.clientX, ev.clientY); });
     p.addEventListener('mouseleave', clear);
     p.addEventListener('click', () => apply(JSON.parse(p.dataset.patch)));
   });
@@ -1191,7 +1191,7 @@ function renderHeatmap(allYears, yearCounts) {
     }).join('')}</tr>`).join('')}</tbody></table>`;
   el.querySelectorAll('button').forEach(b => b.addEventListener('click', () => applyChartFilter({ vector: b.dataset.vector })));
   el.querySelectorAll('td[data-tip]').forEach(td => {
-    td.addEventListener('mousemove', ev => showTip(escapeHtml(td.dataset.tip), ev.clientX, ev.clientY));
+    td.addEventListener('mousemove', ev => showTip(td.dataset.tip, ev.clientX, ev.clientY));
     td.addEventListener('mouseleave', hideTip);
     td.addEventListener('click', () => { hideTip(); applyChartFilter({ vector: td.dataset.vector, year: td.dataset.year }); });
   });
