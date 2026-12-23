@@ -33,7 +33,7 @@ def test_rce_inside_a_word_sets_no_label(word):
     assert oecd.severity_for(f"a story about {word} and ai") == "Medium"
 
 
-@pytest.mark.parametrize("text", ["an rce flaw", "remote code execution in x", "rce: patch now"])
+@pytest.mark.parametrize("text", ["an rce flaw", "remote code execution in x", "rce: patch now", "runs arbitrary code"])
 def test_real_code_execution_still_labels(text):
     assert oecd.map_taxonomy(text) == (["LLM10"], ["ASI05"], "rce")
     assert oecd.severity_for(text) == "High"

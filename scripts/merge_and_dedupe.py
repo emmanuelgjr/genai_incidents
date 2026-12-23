@@ -3031,7 +3031,7 @@ _PAIR_INPUT_FILES = (
 APPROVED_HELD_LABEL_CHANGE = {
     "file": "oecd_aim_full_incidents.json",
     "base_sha256": "835600e07ee38b659f263993fa0e5b47962148512353a928368938c7ae8fc715",
-    "result_sha256": "503e5a6ff953eefff14d621510acf74353e03d44464631d7e7e71a88fec95007",
+    "result_sha256": "cd37381aa22d33624ea42f31a1de2b3b95b63e94550a8e67bc904ac66e358f54",
 }
 _HELD_LABEL_FIELDS = {"attack_vector", "severity", "owasp_llm", "owasp_asi", "description"}
 

@@ -819,7 +819,7 @@ def is_security_relevant(text: str) -> bool:
 
 
 # R37: a bare "rce" substring matched "source", "force" and "enforcement".
-RCE_RE = re.compile(r"\brce\b|\bcode execution\b")
+RCE_RE = re.compile(r"\brce\b|\bcode execution\b|\barbitrary (?:code|command)")
 
 
 def _keyword_hit(kw: str, text: str) -> bool:

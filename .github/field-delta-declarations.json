@@ -13,12 +13,12 @@
     },
     {
       "field": "label_method",
-      "count": 1821,
+      "count": 1820,
       "reason": "R37 / D214: labels set by `rce` matching inside other words are removed from OECD-sourced rows"
     },
     {
       "field": "last_seen",
-      "count": 1821,
+      "count": 1820,
       "reason": "R37 / D214: labels set by `rce` matching inside other words are removed from OECD-sourced rows"
     },
     {
@@ -38,7 +38,7 @@
     },
     {
       "field": "owasp_asi",
-      "count": 1814,
+      "count": 1813,
       "reason": "R37 / D214: labels set by `rce` matching inside other words are removed from OECD-sourced rows"
     },
     {
@@ -48,12 +48,12 @@
     },
     {
       "field": "severity",
-      "count": 1054,
+      "count": 1053,
       "reason": "R37 / D214: labels set by `rce` matching inside other words are removed from OECD-sourced rows"
     },
     {
       "field": "updated",
-      "count": 1821,
+      "count": 1820,
       "reason": "R37 / D214: labels set by `rce` matching inside other words are removed from OECD-sourced rows"
     }
   ]
