@@ -1525,6 +1525,16 @@ The gate then re-runs only the Verification blocks plus string checks.
     - a draft SOURCE_LICENSES row;
     - questions for the user.
     - Then a gate, the user's ruling, and a WS3 schema-architect plus pipeline-engineer build.
+  - **D209 REPORTED** (`d209-eval`; committed by the foreman as **36fd6a62**, ls-remote equal; draft PR **#161**). The foreman replaced 3 literal `\u` escape texts with real characters, noted inline. 0 CR / 0 control bytes. The only email is AIID's public institutional address.
+    - **Testimony:**
+      - ratings were found only as airisk.mit.edu dashboards;
+      - AIID's MIT taxonomy page lists no severity field (Arcola-refreshed classifier);
+      - the licence for the classification data is UNKNOWN. AIID Terms license "classifications" CC BY-SA IF the snapshot carries the ratings, and CSET is all rights reserved, which would reopen §3.2;
+      - coverage is about 10%;
+      - **recommendation: DEFER, then (a) a separate sourced field after one verification, never (c) mapping into `severity`**;
+      - an arXiv 2609.16004 conflict (10 categories, 0-5) is unread;
+      - 6 questions for the user; outreach drafted and unsent.
+    - **GATE DISPATCHED** `gate-d209` (detached worktree C:/repos/gi-wt-gate-d209 @36fd6a62). The crux check, by a different route: download the current AIID snapshot (a reviewer read), list its classifications_* CSV headers, and look for harm-severity columns. Also raw curl of the tracker pages and the arXiv text. The gate runs no local suite (process change); CI covers it.
   - **DISPATCHED D200 ingest:** pipeline-engineer `d200-ingest`; worktree C:/repos/gi-wt-d200; branch ws4/d200-swarmproof-ingest-2026-12-23 @d2e500f6, pushed. The brief requires:
     - the 2026.11.3 asset pinned by sha256 via ingest/common.py, stripped to the admitted fields;
     - join-before-add on AIID/OECD/CVE + reviewed title, not URL alone, with a fire-proven matcher;
