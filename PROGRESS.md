@@ -1417,6 +1417,19 @@ The gate then re-runs only the Verification blocks plus string checks.
       - Q5: split_applied;
       - Q6: issue/manifest text;
       - Q7: the round-up rows plus the 187 outside-population rows.
+  - **⚖ USER RULINGS D202 (2026-12-23), on the D199 §9 questions (#88):**
+    - **(Q1) BULLETIN → "Keep, with carve-outs (Recommended)".** A same-product vendor bulletin or write-up listing several distinct CVEs stays ONE row. Carve-outs: (a) one constituent CVE's own advisory is not a bulletin; (b) distributor errata and tracker pages are aggregate pages. (Adopting them changes 0 of the 78 sample verdicts.)
+    - **(Q2) → "Document now, split 18 later (Recommended)".**
+      - First, publish the measured precision limit, with estimates labelled as estimates: about 189 of 244 three-to-nine-CVE rows (144.5–217.0) and 313 of 341 two-CVE rows (253–333) are wrong merges in the strict reading.
+      - THEN a separate gated task splits the 18 LIKELY_SPLIT buckets (+575 before the AI-relevance filter), with a full field delta (agreement 2) and the user's per-id authorization of the split list (D25(b)).
+      - Not ruled now: splitting the other 585.
+    - **(Q3) → "Old ID stays on primary (Recommended)".** Each old id keeps the incident it has always named (the manifest primary CVE), and only freed advisories mint new ids (inv 9). This needs a build change so the primary keeps the id. It is the opposite of the D28 "no survivor keeps the old id" precedent, so the split task must state the difference.
+    - **(Housekeeping) all four queued:**
+      - (i) fix the `split_applied` flag via a sanctioned, gated manifest route;
+      - (ii) draft an issue #88 update comment (the user posts) that corrects the stale 28/118/400+ counts;
+      - (iii) audit the 187 multi-advisory rows outside the 603 plus the 3 OWASP round-up over-merges;
+      - (iv) data nits: INC-02805 missing cve_ids; the INC-02434/02435 duplicate pair; the D199 md:45 "145-217" rounding note.
+    - Q4 (trim vs inv 3) is moot, since trim was not chosen. Q5 is answered by (i), Q6 by (ii), Q7 by (iii).
 
 ## 🧭 2026-12-01: USER GOAL (part 4): "hard audit the whole repository, apply carlini loop. check opportunity for improvements and build the next phase T2 etc."
 
