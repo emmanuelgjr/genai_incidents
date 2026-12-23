@@ -124,20 +124,22 @@ review, and the Heuristic labels bullet below for known gaps.
   references. Where sourcing matters, prefer `quality_tier` `reviewed` or `curated`
   rows, check `status`, and open the cited references rather than trusting the row
   text alone.
-- **Dedupe precision (multi-CVE merges):** historical "weak-key" merges (rows
+- **Dedupe correctness (multi-CVE merges):** historical "weak-key" merges (rows
   joined by a shared reference URL or a templated title) were grandfathered when
   the #36 guard landed (PR #87), so some published rows bundle several distinct
-  CVE advisories. A hand-labelled, seeded sample (audit
-  [`D199`](audits/D199-issue88-precision-audit-2026-12-20.md), measured at commit
-  `7958fb38`, with dated corrections) estimates the extent. Counting a same-product
-  vendor bulletin or write-up as one incident (the D202 ruling), the audit found
-  603 rows carrying two or more distinct CVE ids; 18 of them, with 10 or more
-  CVEs each, are multi-advisory merges on re-confirmation; of the 244 rows with 3
-  to 9 CVEs, an estimated 189 (Wilson-sum range 144.5-217.0, from a sample of 54)
-  are wrong merges; of the 341 rows with 2 CVEs, an estimated 313 (range
-  253-333, from a sample of 24). These are estimates from small samples, not
-  counts, and they are not the corpus-wide false-merge rate. None of the 78
-  sampled rows was a single flaw. The rule since PR #87 blocks new weak merges
+  CVE advisories. This is about whether merges were right, not the scope
+  precision measured above. The audit
+  ([`D199`](audits/D199-issue88-precision-audit-2026-12-20.md); measured at commit
+  `7958fb38`, corrected figures re-run at `052727a8`) found 603 rows carrying two
+  or more distinct CVE ids, a count. Of those, 18 rows with 10 or more CVEs each
+  were re-confirmed as multi-advisory merges from per-row aggregates (not
+  sampled, and not read record by record). For the other rows the audit hand-labelled
+  seeded samples; counting a same-product vendor bulletin or write-up as one
+  incident (the D202 ruling), it estimates that of the 244 rows with 3 to 9 CVEs,
+  about 189 (Wilson-sum range 144.5-217.0, from a sample of 54) are wrong merges,
+  and of the 341 rows with 2 CVEs, about 313 (range 253-333, from a sample of
+  24). These are estimates from small samples, not counts, and not the
+  corpus-wide wrong-merge rate. None of the 78 sampled rows was a single flaw. The rule since PR #87 blocks new weak merges
   across disjoint CVE sets. Treat the `cve_ids` of a multi-CVE row as possibly
   unrelated advisories and key on individual CVE ids. A gated split of the 18
   largest buckets is planned (D202); each old id will stay on the incident it has
