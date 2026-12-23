@@ -113,9 +113,5 @@
     "group:13,000": 1,
     "phrase:+main": 10,
     "phrase:next release": 1
-  },
-  "docs/releases/v2.14.0.md": {
-    "bare:15999": 1,
-    "phrase:next release": 3
   }
 }

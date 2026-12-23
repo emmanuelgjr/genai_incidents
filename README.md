@@ -53,7 +53,7 @@
 <td align="center"><b><!-- stats:landmark_count -->2,123<!-- /stats:landmark_count --></b><br><sub><code>tier: landmark</code></sub></td>
 <td align="center"><b><!-- stats:year_min -->1983<!-- /stats:year_min -->–<!-- stats:year_max -->2026<!-- /stats:year_max --></b><br><sub>coverage</sub></td>
 <td align="center"><b>6</b><br><sub>taxonomies (4 core)</sub></td>
-<td align="center"><b>v<!-- stats:version -->2.14.0+main<!-- /stats:version --></b><br><sub>built <!-- stats:generated -->2026-12-23<!-- /stats:generated --></sub></td>
+<td align="center"><b>v<!-- stats:version -->2.15.0<!-- /stats:version --></b><br><sub>built <!-- stats:generated -->2026-12-23<!-- /stats:generated --></sub></td>
 </tr>
 </table>
 
@@ -158,7 +158,7 @@ Every distribution channel ships from the same corpus, but not necessarily the s
 
 ## 🚨 Latest release
 
-**<!-- stats:release_version -->2.14.0<!-- /stats:release_version --> — released <!-- stats:release_date -->2026-11-30<!-- /stats:release_date -->.** More honest labels, new entries, a new licence and a rebuilt website. As of the release: <!-- stats:release_incident_count -->15,999<!-- /stats:release_incident_count --> incidents that stand, <!-- stats:release_retracted_count -->29<!-- /stats:release_retracted_count --> retracted, <!-- stats:release_landmark_count -->2,089<!-- /stats:release_landmark_count --> landmark; the headline counts at the top of this page are the release's.
+**<!-- stats:release_version -->2.15.0<!-- /stats:release_version --> — released <!-- stats:release_date -->2026-12-24<!-- /stats:release_date -->.** More honest labels, new entries, a new licence and a rebuilt website. As of the release: <!-- stats:release_incident_count -->16,110<!-- /stats:release_incident_count --> incidents that stand, <!-- stats:release_retracted_count -->29<!-- /stats:release_retracted_count --> retracted, <!-- stats:release_landmark_count -->2,123<!-- /stats:release_landmark_count --> landmark; the headline counts at the top of this page are the release's.
 
 - **Taxonomy filters return far fewer entries.** Codes that had been set by default or by a faulty rule are gone, so many CVE entries now have none.
 - **New licence:** CC BY-SA 4.0 for the data and Apache-2.0 for the code. Earlier releases keep their CC BY 4.0 and MIT terms.

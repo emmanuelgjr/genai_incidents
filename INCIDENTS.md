@@ -3,7 +3,7 @@
 A consolidated, machine-readable index of GenAI and agentic AI security incidents.
 Every applicable entry is mapped to four core taxonomies — **OWASP LLM Top 10 (2026)**, **OWASP Top 10 for Agentic Applications**, **NIST AI RMF**, and **MITRE ATLAS** — plus a companion **MAESTRO** mapping where the source provides it and an experimental **VERIS 1.4.1** crosswalk computed at export time. See docs/TAXONOMIES.md for the full picture.
 
-- **Version:** 2.14.0+main
+- **Version:** 2.15.0
 - **Generated:** 2026-12-23
 - **Total incidents:** **16,110**
   - of which CVE-disputed (counted; confidence lowered): 22
