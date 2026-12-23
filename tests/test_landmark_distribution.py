@@ -453,6 +453,7 @@ REGISTERED_PRODUCERS = {
     "sample_w6_r32.py": "INTERNAL (W6/R32 seeded annotation sample; prints a review table, distributes nothing)",
     "make_og_image.py": "INTERNAL (renders counts into an image, no per-row fields)",
     "parse_existing.py": "INTERNAL (build input)",
+    "relabel_oecd_rce.py": "INTERNAL (D214 one-time relabel of the held OECD input; writes ingest/ and an audit record, distributes nothing)",
     "label_provenance.py": "INTERNAL (C1 label_method attribution, imported by merge_and_dedupe; matched only because it names ingest/*_incidents.json files, it never reads the corpus)",
     "benchmark_atlas.py": "INTERNAL (WS2-T1 ATLAS benchmark; writes metrics to docs/LABEL_QUALITY.md, no per-row fields)",
     "ingest_aiaaic_sheet.py": "INTERNAL (ingest, reads the corpus for cross-reference)",
