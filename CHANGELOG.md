@@ -7,6 +7,15 @@ ingest expansions, patch bumps for routine refreshes and bug fixes.
 
 ## [Unreleased]
 
+### Fixed - default taxonomy codes on CVE-type entries (plan U4, rulings RU-02 and RU-03)
+
+- **Cause:** the CVE ingest gave every entry supply-chain codes, and most entries code-execution and agentic codes, whatever the text said.
+- **Now:** a code needs a reason in the entry's text, attack vector or CVSS. ASI codes need an AI agent, supply-chain codes need a supply-chain attack, and `AML.T0049` marks applications that can be exploited over the network.
+- **Effect on active entries:** `LLM04` 8,272 to 488, `ASI04` 8,082 to 267, `LLM10` 4,974 to 1,369, `ASI05` 3,877 to 693, `AML.T0010` 8,311 to 539, `AML.T0049` 577 to 4,416.
+- **2,429 entries now have no taxonomy code.** Most are flaws in general-purpose libraries, and their earlier codes were placeholders. If you filter by code, expect far fewer results.
+- **Unchanged:** entry count, IDs, titles, descriptions, dates, references, severity, `attack_vector`, corpus and tier.
+- Record: `docs/audits/U4-cve-default-codes-2026-12-23.md`.
+
 ### Added - swarmproof/agent-postmortems as a source (D198 evaluation, D200 ruling "facts and source links only"): 82 new rows, 95 upstream records attached to existing rows as references
 
 - **What.** The Swarm Proof ledger of agent incidents and hazards (CC BY 4.0 as stated by the operator; release 2026.11.3, 181 records) is ingested from a pinned snapshot (`ingest/snapshots/swarmproof/`; tag, commit, sha256, fetch time in UTC and licence string in `ingest/wave14_swarmproof.provenance.json`) by `scripts/ingest_swarmproof.py` (`make ingest-swarmproof`, offline; `--fetch` is the only network path, writes the raw bytes outside the repository, and is not scheduled). `incident_count` 16,033 -> 16,115; rows 16,074 -> 16,156 (+82, INC-17624 to INC-17705). Built in-house; the proposer's adapter PR is declined.

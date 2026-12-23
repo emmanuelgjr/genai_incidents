@@ -264,7 +264,8 @@ def to_row(rec: dict, rel_path: str) -> dict | None:
     vec = infer_attack_vector(f"{title} {description}")
     llm, asi, atlas = ([], [], [])
     if cls == CLASS_CVE:
-        llm, asi, atlas = map_owasp_and_atlas(description, vec)
+        llm, asi, atlas = map_owasp_and_atlas(
+            description, vec, f"{title} {affected_string(rec)}", cvss.get("vectorString"))
 
     refs = [{"title": aid, "url": avid_url(aid), "type": "advisory"}]
     seen = {refs[0]["url"]}

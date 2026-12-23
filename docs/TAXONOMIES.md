@@ -2,6 +2,8 @@
 
 This dataset maps incidents to six taxonomies: four core (OWASP LLM Top 10 2026, OWASP Top 10 for Agentic Applications, NIST AI RMF, MITRE ATLAS), a companion MAESTRO architectural-layer mapping, and an experimental VERIS 1.4.1 crosswalk. A further companion code set, OWASP GenAI Data Security Risks and Mitigations 2026 (`owasp_dsgai`), is carried in the data but is not counted among the six. They don't compete — they describe **different facets** of the same incident.
 
+An entry has a code only where something in it supports one. Many CVE entries, such as a flaw in a general-purpose library, have none.
+
 ## Quick chooser
 
 | Question | Use |

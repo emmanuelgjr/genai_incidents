@@ -202,6 +202,8 @@ Full field reference: [`docs/DATA_DICTIONARY.md`](https://github.com/emmanuelgjr
 
 ### 🧭 Taxonomies mapped
 
+An entry has a code only where something in it supports one. Many CVE entries, such as a flaw in a general-purpose library, have none.
+
 | Taxonomy | Codes | Status |
 |---|---|---|
 | **OWASP Top 10 for LLM Applications (2026)** | `LLM01`–`LLM10` | core |

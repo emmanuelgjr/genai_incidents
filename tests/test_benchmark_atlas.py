@@ -116,9 +116,10 @@ def test_gate_fires_when_one_merge_cell_is_dropped(baseline):
 # LLM_TO_ATLAS alone drops merge_owasp parent micro F1 by 1.88 points, BELOW the
 # 2-point tolerance (on the 2026.10 trees it was 2.33, 0.1969 -> 0.1736, so the old
 # version of this test asserted merge_owasp fired). The +/-0.05 pin catches a TP
-# change (~0.3 pt) but not a single FP or FN (~0.03 pt). Detection of "the LLM table is gone" now rests
+# change (~0.3 pt) but not a single FP or FN (~0.03 pt). Re-pinned 1.88 -> 1.81 on 2026-12-23
+# (plan U4: one benchmark row lost a default LLM04). Detection of "the LLM table is gone" now rests
 # on merge_text; merge_owasp still fires when both OWASP->ATLAS tables are emptied.
-_SINGLE_TABLE_MERGE_OWASP_DROP_PT = 1.88
+_SINGLE_TABLE_MERGE_OWASP_DROP_PT = 1.81
 
 
 def _emptied(baseline, *tables):

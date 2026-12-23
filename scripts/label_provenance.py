@@ -25,7 +25,7 @@ THE SIX METHODS (schema/incident.schema.json `$defs.label_method_value`; DATA_DI
   default          the pipeline cannot show that any source, rule or table chose the value:
                    a fallback branch ("Medium", "other", corpus "security" when no keyword fired) or an
                    unconditional placeholder that fires on every row regardless of content
-                   (the CVE ingest's LLM04/ASI04, a per-source constant severity).
+                   (a per-source constant severity).
   override         set by data/curation_overrides.json (a durable human decision).
   assisted         reserved for model-proposed labels applied through the override path
                    (plan C4). NO code path emits it yet.
@@ -33,8 +33,8 @@ THE SIX METHODS (schema/incident.schema.json `$defs.label_method_value`; DATA_DI
 GRANULARITY. Scalars (severity, attack_vector, category, corpus, quality_tier) carry one
 method. List fields carry one method PER VALUE, as an array index-aligned with the field's
 own array (`label_method.owasp_llm[i]` is the method of `owasp_llm[i]`). Per value, because
-the rows mix paths inside one list (a CVE row's LLM04 is a default, its LLM10 comes from
-the attack_vector table); an aligned array rather than a {code: method} map, because a map
+the rows mix paths inside one list (a CVE row's AML.T0049 comes from the attack_vector
+table, its AML.T0010 from a rule over the text); an aligned array rather than a {code: method} map, because a map
 keyed by code values is a struct with one column per distinct code in Arrow/HF/SQL.
 
 ASSIGNMENT SEMANTICS.
@@ -135,6 +135,8 @@ def merge_tracks(target: dict, src: dict, severity_from_src: bool, severity_equa
     if not (active(target) and active(src)):
         return
     t, s = target[TRACK], src[TRACK]
+    if "_cve_coded" in s:
+        t["_cve_coded"] = s["_cve_coded"]
     for f in LIST_FIELDS:
         sv = s.get(f) or {}
         tv = t.setdefault(f, {})
@@ -244,30 +246,19 @@ except ImportError:  # pragma: no cover - script path fallback
     import ingest_aiaaic_sheet as _aiaaic
 
 _CVE_FIELDS = ("owasp_llm", "owasp_asi", "mitre_atlas")
-# Text that fires every keyword branch of map_owasp_and_atlas (credential / training data /
-# model+poison), measured against a vector that drops the defaults so ASI04's keyword
-# branch is visible too.
-_CVE_KEYWORD_PROBE = "credential training data model poison"
-_CVE_NO_VECTOR = "__no-vector__"
+# Set by merge_and_dedupe.rederive_cve_codes(): the vector the codes were derived from, which
+# differs from the stored one where the build reclassified an "other" row.
+CODE_VECTOR_KEY = "_code_vector"
 
 
-def _cve_split(vec: str) -> dict[str, tuple[set, set, set]]:
-    """Per field: (defaults surviving for this vector, vector-cell values, keyword values)."""
-    hit = _CVE_SPLIT_CACHE.get(vec)
-    if hit is None:
-        none_base = dict(zip(_CVE_FIELDS, _cve.map_owasp_and_atlas("", _CVE_NO_VECTOR)))
-        base = dict(zip(_CVE_FIELDS, _cve.map_owasp_and_atlas("", vec)))
-        pi_base = dict(zip(_CVE_FIELDS, _cve.map_owasp_and_atlas("", "prompt-injection")))
-        pi_kw = dict(zip(_CVE_FIELDS, _cve.map_owasp_and_atlas(_CVE_KEYWORD_PROBE, "prompt-injection")))
-        hit = {}
-        for f in _CVE_FIELDS:
-            defaults = set(none_base[f]) & set(base[f])
-            hit[f] = (defaults, set(base[f]) - defaults, set(pi_kw[f]) - set(pi_base[f]))
-        _CVE_SPLIT_CACHE[vec] = hit
-    return hit
+def mark_cve_coded(entry: dict) -> None:
+    """The row's codes, including "none", were decided by the CVE rule."""
+    if active(entry):
+        entry[TRACK]["_cve_coded"] = "rule"
 
 
-_CVE_SPLIT_CACHE: dict = {}
+def cve_coded(entry: dict) -> bool:
+    return bool((entry.get(TRACK) or {}).get("_cve_coded"))
 
 
 def _aiaaic_ethical_table() -> dict[str, tuple[tuple, tuple]]:
@@ -310,13 +301,15 @@ class _Unexplained(Exception):
 
 
 def _cve_list(field: str, value: str, raw: dict) -> str:
-    vec = (raw.get("attack_vector") or "other").strip().lower()
-    defaults, cells, keywords = _cve_split(vec)[field]
-    if value in defaults:
-        return "default"
-    if value in cells:
+    """A code the attack vector alone gives is a table lookup; one that also needed the
+    row's text is a rule. Nothing here is a default any more (plan U4)."""
+    vec = raw.get(CODE_VECTOR_KEY) or (raw.get("attack_vector") or "other").strip().lower()
+    k = _CVE_FIELDS.index(field)
+    cvss = raw.get("cvss_vector")
+    if value in _cve.map_owasp_and_atlas("", vec, "", cvss)[k]:
         return "mapping-table"
-    if value in keywords:
+    context = f"{raw.get('title') or ''} {raw.get('affected') or ''}"
+    if value in _cve.map_owasp_and_atlas(raw.get("description") or "", vec, context, cvss)[k]:
         return "rule"
     raise _Unexplained(f"{field}={value!r} (attack_vector {vec!r})")
 

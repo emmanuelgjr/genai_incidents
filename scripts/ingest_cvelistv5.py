@@ -237,7 +237,8 @@ def to_row(rec: dict, why: dict) -> dict | None:
     year = int(published[:4]) if published[:4].isdigit() else int(cve_id.split("-")[1])
 
     vec = infer_attack_vector(desc)
-    llm, asi, atlas = map_owasp_and_atlas(desc, vec)
+    llm, asi, atlas = map_owasp_and_atlas(
+        desc, vec, f"{title} {affected_string(rec)}", cvss_of(rec).get("vector"))
     huntr = is_huntr(rec)
 
     refs = [{"title": "NVD", "url": f"https://nvd.nist.gov/vuln/detail/{cve_id}", "type": "advisory"},
