@@ -20,6 +20,24 @@ ingest expansions, patch bumps for routine refreshes and bug fixes.
 
 - In one invocation, the doc block was rendered before the new baseline was written, so `docs/LABEL_QUALITY.md` showed the old baseline's gate table and `--check` failed with "generated block is stale". This is the same command the gate's own failure message tells you to run. A second `--write-docs` was needed. The block is now rendered after the baseline write. Test: `tests/test_benchmark_atlas.py::test_one_pass_rebaseline_leaves_check_green` fails on the old ordering. No benchmark figure changes.
 
+### Changed - site redesign: new colours, a flow chart, a heatmap and recordings (no data change)
+
+- **New look** in light and dark: an ink-teal header, teal accent and new headings. Contrast is measured and listed in `docs/style.css`.
+- **Flow chart (Sankey)** from source to attack type to severity. It draws the entries the table lists; selecting a block filters both. It works from the keyboard and has a table version.
+- **Also new:** a Source filter, attack types by year as a heatmap, and a "Show me a case" button. The site payload gains `source_group`, derived from `source_ids`.
+- **Four short GIFs** of the site in use. Each can be paused, loads only when visible, and stays still for visitors who prefer reduced motion.
+- **README** opens with the flow chart, folds long release notes, and no longer tells contributors to edit `data/incidents.json` by hand.
+
+### Changed - site rebuilt around finding a case (no data change)
+
+- **Find:** the latest landmark cases, one-click views, and new period and tier filters sit above the table. The charts moved below it.
+- **Share:** `#id=INC-...` opens one entry with its mappings, source link, copy-link and copy-citation buttons, and a prefilled error report. Back and Forward restore both the entry and the filters. Table IDs now link there instead of to the per-year page.
+- **Label honesty:** severities and vectors set by a rule or default are marked as automatic. The site payload gains `severity_basis` and `vector_basis`, copied from `label_method`. The page no longer calls itself "curated" or says every entry maps to all four taxonomies.
+- **Charts:** the page says the bars show collection, not how often incidents happen. Severity is drawn as a share of each year.
+- **New files on the site:** `feed.xml` (Atom, the newest landmark entries) and `sitemap.xml`, from `scripts/gen_site_feeds.py`.
+- **CSV export:** gains `Tier`, `Severity Basis` and `Attack Vector Basis`.
+- **Fixed:** an entry dated only to a year or month sorted above exact dates in that same year or month.
+
 ### Changed - MITRE ATLAS pin refreshed 2026.10 -> 2026.11 (no entry re-mapped; benchmark re-baselined)
 
 - **ATLAS pin: 2026.10 -> 2026.11** (`collection.version`, released 2026-11-27, format 6.2.0). The pointer chain is `dist/ATLAS-latest.yaml` -> `dist/v6/ATLAS-2026.11.yaml`, and the sha256 `e35c866d...00d3ce` is recorded in `ingest/atlas/ATLAS.provenance.json`. Release diff (`docs/audits/atlas-refresh-2026.11-release-diff.md`, checked by a second parse of both YAMLs):

@@ -22,6 +22,11 @@ below for the measured core-payload size with it included -- but a search
 box that gives different answers to the same query depending on invisible
 prior clicks is not an acceptable trade for those bytes.
 
+Three fields are NOT taken from min.json but from data/incidents.json:
+`severity_basis` and `vector_basis` (from `label_method`) let the site say which
+labels a source supplied and which a rule or a default set, and `source_group`
+(from `source_ids`) says where an entry came from.
+
 This script is READ-ONLY against data/incidents.min.json (never writes
 under data/, per the merge freeze) and writes two NEW derived artifacts
 under docs/data/, alongside the untouched full mirror that pages.yml
@@ -49,12 +54,14 @@ Run: python scripts/gen_docs_core_data.py
 from __future__ import annotations
 
 import json
+import re
 from pathlib import Path
 
 from entry_status import stands
 
 ROOT = Path(__file__).resolve().parents[1]
 SRC = ROOT / "data" / "incidents.min.json"
+FULL = ROOT / "data" / "incidents.json"
 DOCS_DATA = ROOT / "docs" / "data"
 CORE_OUT = DOCS_DATA / "incidents.core.json"
 DETAIL_DIR = DOCS_DATA / "detail"
@@ -85,6 +92,32 @@ CORE_FIELDS = [
     "status",
 ]
 
+# core field -> the label whose `label_method` it reports. Joined by id from the
+# full file, because min.json does not carry label_method.
+BASIS_FIELDS = {"severity_basis": "severity", "vector_basis": "attack_vector"}
+
+# `source_group`: where an entry came from, for the site's Source filter and flow
+# chart. Each entry gets ONE group so the flow adds up: the first match in this order.
+SOURCE_GROUPS = [
+    ("AI Incident Database", ("AIID",)),
+    ("Security advisories", ("CVE", "GHSA")),
+    ("AVID", ("AVID",)),
+    ("OECD AI Incidents", ("OECD",)),
+    ("AIAAIC", ("AIAAIC",)),
+    ("hackingincidents.ai", ("HIAI",)),
+]
+OTHER_SOURCE = "Research and other"
+
+
+def source_group(source_ids: list[str]) -> str:
+    # The letters a source id starts with; AIAAIC ids have no separator (AIAAIC1953).
+    prefixes = {re.match(r"[A-Z]*", s).group(0) for s in source_ids}
+    for name, wanted in SOURCE_GROUPS:
+        if prefixes.intersection(wanted):
+            return name
+    return OTHER_SOURCE
+
+
 # Everything else: only read on row-expand or CSV export, so it is deferred
 # to a per-year shard instead of shipping in the initial payload. Every
 # field read by app.js's per-entry detail rendering (renderDetail) and CSV
@@ -97,7 +130,15 @@ DETAIL_FIELDS = [
 ]
 
 
+def load_full_rows(path: Path = FULL) -> dict[str, dict]:
+    """{incident id: row} from the full dataset."""
+    data = json.loads(path.read_text(encoding="utf-8"))
+    rows = data if isinstance(data, list) else data["incidents"]
+    return {r["id"]: r for r in rows}
+
+
 def main() -> int:
+    full = load_full_rows()
     payload = json.loads(SRC.read_text(encoding="utf-8"))
     # WS4-T2/D130: retracted and unverified entries are not listed on the site
     # (IDs still resolve in data/).
@@ -108,6 +149,11 @@ def main() -> int:
 
     for e in incidents:
         core = {k: e[k] for k in CORE_FIELDS if k in e}
+        for out_key, label in BASIS_FIELDS.items():
+            method = (full.get(e["id"], {}).get("label_method") or {}).get(label)
+            if method:
+                core[out_key] = method
+        core["source_group"] = source_group(full.get(e["id"], {}).get("source_ids") or [])
         core_incidents.append(core)
 
         detail = {k: e[k] for k in DETAIL_FIELDS if k in e}

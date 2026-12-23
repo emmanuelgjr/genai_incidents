@@ -18,7 +18,7 @@ Map each entry to the four core per-incident taxonomy fields below, **where appr
 ## Workflow
 
 1. Fork and branch.
-2. Edit `data/incidents.json` directly, or drop a JSON array into `ingest/<your_source>.json` and let the merger normalize it. A file dropped under `ingest/` is not covered by this project's CC-BY-SA-4.0 grant: it keeps its upstream source's own terms (see `.reuse/dep5` and `docs/SOURCE_LICENSES.md`), so do not add one without recording those terms. Every row in such a file needs a stable upstream `source_id` (or a CVE id); a row with neither stops the merge with a `[FATAL] R20` error naming the file and the row (see `ingest/README.md`).
+2. Drop a JSON array into `ingest/<your_source>.json` and let the merger normalize it. Do not edit `data/*.json` by hand: the build writes those files. A file dropped under `ingest/` is not covered by this project's CC-BY-SA-4.0 grant: it keeps its upstream source's own terms (see `.reuse/dep5` and `docs/SOURCE_LICENSES.md`), so do not add one without recording those terms. Every row in such a file needs a stable upstream `source_id` (or a CVE id); a row with neither stops the merge with a `[FATAL] R20` error naming the file and the row (see `ingest/README.md`).
 3. Run:
    ```bash
    python scripts/merge_and_dedupe.py

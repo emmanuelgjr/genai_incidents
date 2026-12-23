@@ -1,166 +1,71 @@
 /* =========================================================================
-   GenAI & Agentic AI Security Incidents — "Archive"
-   Paper and ink. A well-made scientific index, not a security console: the
-   light theme is the primary design (paper-first), dark is a deliberate
-   counterpart rather than an afterthought. One rust accent carries emphasis
-   and interaction; the severity ramp is the only other colour system on the
-   page, and it is never colour-only (every occurrence pairs a hue with a
-   word or a shape — see the .sev-* glyphs below). All hooks (IDs, classes,
-   CSS custom properties) consumed by app.js are preserved from the previous
-   "amber threat console" pass; this is a full visual pass on top of them,
-   not a token swap.
+   GenAI & Agentic AI Security Incidents -- "Signal"
+   A deep ink-teal header over cool, light surfaces. Teal is the one accent
+   (links, buttons, focus); coral marks small highlights only. Severity is the
+   only other colour system, and it is never colour alone: every use has the
+   word or a glyph next to it (SEV_GLYPH in app.js).
 
-   Palette source + measured WCAG contrast ratios (sRGB relative luminance,
-   computed against the surface each token is actually rendered on — panel
-   for body/UI text, bg for masthead/atmosphere text; both recorded because
-   they differ slightly and both are real usage contexts):
+   Contrast, measured (WCAG ratio) on panel / bg / panel-2:
+     light  ink 16.0/14.9/13.7  muted 6.7/6.2/5.7  faint 5.5/5.1/4.7
+            accent 6.3/5.8/5.4  accent-2 9.3/8.6/7.9  coral 5.5/5.1/4.7
+            critical 7.0  high 5.9  medium 6.0  low 6.6 (on panel)
+     dark   ink 13.9/15.6/12.0  muted 8.1/9.2/7.0  faint 6.1/6.9/5.3
+            accent 8.6/9.7/7.5  accent-2 10.9/12.3/9.5  coral 7.7/8.6/6.6
+            critical 6.1  high 8.0  medium 10.4  low 8.7 (on panel)
+     header text 13.9, muted 9.2, accent 9.3, coral 7.1 on #0b2a33
+   Badge text on its tint is at least 4.97 (light) and 5.19 (dark).
 
-   LIGHT (primary)
-     --ink       #1b1a17  17.12:1 on panel #fffdf8 · 15.84:1 on bg #f7f4ed
-     --muted     #5d5a52   6.77:1 on panel        ·  6.27:1 on bg
-     --faint     #6f6a5d   5.30:1 on panel        ·  4.91:1 on bg
-                 (used for the chart axis tick labels — the y-axis values
-                 and the x-axis year labels a reader uses to know which
-                 year a bar is, and for input placeholders. Originally
-                 shipped at #8a8578 / 3.62:1 on the theory that tick labels
-                 were decorative; corrected before merge — they're the
-                 informational text a reader actually navigates a chart by,
-                 not decoration, and the WCAG 1.4.3 "incidental/pure
-                 decoration" exception doesn't cover them. Placeholder text
-                 remains the one legitimately AA-exempt use of this token.)
-     --accent    #9a3412   7.19:1 on panel        ·  6.65:1 on bg
-     --accent-2  #7c2a0d   9.42:1 on panel        ·  8.71:1 on bg
-     --critical  #a4161a   7.63:1 on panel        ·  7.06:1 on bg
-     --high      #9a5518   5.60:1 on panel        ·  5.19:1 on bg
-     --medium    #7a6410   5.65:1 on panel        ·  5.23:1 on bg
-     --low       #1d6b52   6.30:1 on panel        ·  5.83:1 on bg
-     --info      #5d5a52   (= --muted)
-     --on-accent #fff7ee   6.89:1 on --accent (solid fill, e.g. back-to-top)
-     --bar       #3f5a72   7.08:1 on panel (neutral "how many" chart colour)
-
-   DARK (counterpart)
-     --ink       #ece9e2  14.22:1 on panel #1c1b16 · 15.33:1 on bg #14130f
-     --muted     #b6afa0   7.91:1 on panel         ·  8.52:1 on bg
-     --faint     #8b8474   4.64:1 on panel         ·  5.00:1 on bg
-     --accent    #e8825a   6.38:1 on panel         ·  6.88:1 on bg
-     --accent-2  #f0a080   8.25:1 on panel         ·  8.89:1 on bg
-     --critical  #ff6b6b   6.21:1 on panel         ·  6.70:1 on bg
-     --high      #e0a545   7.91:1 on panel         ·  8.53:1 on bg
-     --medium    #d6c34a   9.66:1 on panel         · 10.41:1 on bg
-     --low       #5bc9a3   8.48:1 on panel         ·  9.14:1 on bg
-     --info      #b6afa0   (= --muted)
-     --on-accent #1a0f08   6.97:1 on --accent (solid fill)
-     --bar       #7fa2c4   6.46:1 on panel
-
-   Severity-badge backgrounds (--*-bg tokens below) are each severity colour
-   pre-blended at 12% over that theme's OWN panel — solid, precomputed hex,
-   not a translucent rgba(). Two reasons: (1) the badge text is measured
-   against its REAL rendered background, not assumed (badge text-on-tint
-   ratios: light 4.75–6.15:1, dark 5.23–7.55:1, all ≥4.5:1 small-text AA —
-   computed by blending each severity hex at 12% over that theme's panel and
-   re-measuring the result, not assumed from the unblended severity colour);
-   (2) a prior version of this stylesheet hardcoded the badge tint as a
-   literal rgba() built from the DARK theme's severity RGB regardless of
-   which theme was active, which is a latent correctness bug (the
-   light-theme badge was always tinted with dark-theme severity hues) this
-   pass fixes by giving each theme its own token instead of sharing one
-   constant.
-
-   Colour-blind distinguishability of the severity ramp: the fixed hexes
-   above pair hue with two more channels wherever severity is shown —
-   (a) every badge/legend occurrence carries the word ("Critical"/"High"/…),
-   so colour is never the sole means (WCAG 1.4.1) to begin with; (b) on top
-   of that, .sev-badge and .sev-legend .dot render a distinct GLYPH per
-   severity (■ ▲ ◆ ● ○ — solid square, solid triangle, solid diamond, solid
-   disc, hollow ring), chosen to differ in apparent fill/weight as well as
-   outline so the set still separates under a luminance-only simulation, not
-   only a hue-confusion one; (c) the one place severity is a colour block
-   with no adjacent permanent text — the stacked "Severity composition over
-   time" chart — draws the SAME glyphs into its own SVG legend (app.js,
-   SEV_GLYPH) and, unmodified from the prior design, always stacks segments
-   in the same fixed order (Critical at the baseline through Info at the
-   top) so position is a second, redundant cue there too. Every glyph is
-   silent to assistive tech: it's REAL TEXT CONTENT inside a real
-   aria-hidden="true" element (.sev-badge's nested .sev-glyph span,
-   .sev-legend's .dot span), not CSS ::before content. Two more obvious-
-   looking approaches were tried first and both REJECTED after verifying
-   via Chrome's own CDP Accessibility.getFullAXTree, not assumed: CSS
-   generated-content alt text (`content: "…" / ""`) does not suppress
-   generated content from the real accessibility tree in the tested
-   Chromium build, and neither does plain aria-hidden on a span whose only
-   content comes from ::before -- both left the glyph's StaticText node
-   present with ignored:false. aria-hidden DOES correctly suppress real
-   text content (proven against this page's pre-existing row-toggle
-   "+"/"−" span), which is why the glyph is real text now. Without the
-   fix, every glyph was exposed as its own StaticText node read aloud
-   ahead of the severity word already sitting next to it (261 extra nodes
-   on one 250-row page); the glyphs are a sighted, colour-blind-safety
-   redundancy and should not charge a verbosity cost on a different
-   accessibility axis. See the .sev-badge and .sev-key .dot rules below for
-   the full detail. What this pass did NOT do: per-segment pattern/hatch
-   fills on the stacked bars themselves —
-   considered, and rejected as disproportionate given (b) and (c) already
-   apply to every segment in that one chart.
+   The --*-fill tokens colour chart areas, not text. Neighbouring severities
+   stay apart under simulated colour blindness (OKLab difference above 8) and
+   differ in lightness as well.
    ========================================================================= */
 
 :root {
-  /* surfaces — dark counterpart */
-  --bg:        #14130f;
-  --bg-2:      #18170f;
-  --panel:     #1c1b16;
-  --panel-2:   #242219;
-  --line:      rgba(236, 233, 226, 0.10);
-  --line-2:    rgba(236, 233, 226, 0.18);
+  --bg:        #0a171c;
+  --bg-2:      #0e1d23;
+  --panel:     #11232a;
+  --panel-2:   #182f38;
+  --line:      rgba(228, 240, 240, 0.10);
+  --line-2:    rgba(228, 240, 240, 0.19);
 
-  /* ink */
-  --ink:       #ece9e2;
-  --muted:     #b6afa0;
-  --faint:     #8b8474;
+  --ink:       #e4f0f0;
+  --muted:     #a5bcc1;
+  --faint:     #8aa3aa;
 
-  /* signal accent — one rust, used for interaction, emphasis and focus.
-     Both --accent and --accent-2 clear WCAG AA as TEXT in this theme (see
-     the header block above) — used deliberately as link/label colour below,
-     not only as a fill, because that constraint that used to block it
-     (the old amber accent measured 4.27:1 on light panel-2, short of the
-     4.5:1 small-text floor) no longer applies to this palette. */
-  --accent:     #e8825a;
-  --accent-2:   #f0a080;
-  --accent-dim: rgba(232, 130, 90, 0.14);
-  --accent-line: rgba(232, 130, 90, 0.42);
+  --accent:     #4fd1bd;
+  --accent-2:   #86e5d6;
+  --accent-dim: rgba(79, 209, 189, 0.13);
+  --accent-line: rgba(79, 209, 189, 0.42);
+  --coral:      #ff9776;
 
-  /* severity ramp — also the chart palette. Never the sole means of
-     conveying severity: see the glyph note above. */
-  --critical:  #ff6b6b;
-  --high:      #e0a545;
-  --medium:    #d6c34a;
-  --low:       #5bc9a3;
-  --info:      #b6afa0;
+  --critical:  #ff7088;
+  --high:      #ffa057;
+  --medium:    #e6cf57;
+  --low:       #5fd39b;
+  --info:      #a5bcc1;
 
-  /* pre-blended severity-badge backgrounds (severity colour @ 12% over this
-     theme's own --panel, solid — see header note). */
-  --critical-bg: #372520;
-  --high-bg:     #342c1c;
-  --medium-bg:   #322f1c;
-  --low-bg:      #243027;
-  --info-bg:     #2e2d27;
+  --critical-bg: #2e2c35;
+  --high-bg:     #2e322f;
+  --medium-bg:   #2b382f;
+  --low-bg:      #1a3838;
+  --info-bg:     #23353c;
 
-  /* neutral chart colour ("how many" charts: year / vectors / vendors) —
-     a faded ledger-ink blue, cool and legible, distinct from the warm rust
-     accent and the warm half of the severity ramp. */
-  --bar:       #7fa2c4;
+  --critical-fill: #e0466a;
+  --high-fill:     #f2954e;
+  --medium-fill:   #f5d778;
+  --low-fill:      #35a184;
+  --info-fill:     #7f979e;
 
-  --radius:    3px;
-  --shadow:    rgba(0, 0, 0, 0.55);
-  --on-accent: #1a0f08;   /* ink that sits on a solid accent fill */
-  --grain:     0.02;
-  --serif: "Source Serif 4", "Iowan Old Style", "Palatino Linotype", Palatino, "URW Palladio L", Georgia, serif;
+  --bar:       #5fb0c4;   /* "how many" charts */
+  --heat:      #1f8577;   /* heatmap; mixed into the panel up to 65% */
+
+  --radius:    8px;
+  --shadow:    rgba(0, 0, 0, 0.5);
+  --on-accent: #06201f;
+  --display: "Bricolage Grotesque", "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
   --mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
   --sans: "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
 
-  /* Spacing scale — named steps instead of scattered ad hoc rem values, so
-     gaps between UNRELATED things (sections) stay consistently larger than
-     gaps between RELATED things (a label and its control). Unchanged from
-     the previous design pass. */
   --space-1: 0.25rem;
   --space-2: 0.5rem;
   --space-3: 0.85rem;
@@ -171,48 +76,47 @@
   color-scheme: dark;
 }
 
-/* Light theme — the PRIMARY design, per the Archive brief ("paper-first").
-   A no-FOUC <head> script sets data-theme on <html> (and the theme-color
-   meta tag) from localStorage or the OS preference before first paint.
-   Only surfaces, ink, lines, shadow and the accent/severity colours shift;
-   layout, type and component shapes are identical between themes. */
 :root[data-theme="light"] {
-  --bg:        #f7f4ed;
-  --bg-2:      #f1ece0;
-  --panel:     #fffdf8;
-  --panel-2:   #f2ede1;
-  --line:      rgba(27, 26, 23, 0.12);
-  --line-2:    rgba(27, 26, 23, 0.22);
+  --bg:        #f3f7f7;
+  --bg-2:      #f3f7f7;
+  --panel:     #ffffff;
+  --panel-2:   #e6efef;
+  --line:      rgba(16, 36, 43, 0.11);
+  --line-2:    rgba(16, 36, 43, 0.20);
 
-  --ink:       #1b1a17;
-  --muted:     #5d5a52;
-  /* 5.30:1 on panel / 4.91:1 on bg -- see header note. Darkened from an
-     initial #8a8578 (3.62:1 on panel) once the chart tick labels this
-     feeds were correctly classified as informational, not decorative. */
-  --faint:     #6f6a5d;
+  --ink:       #10242b;
+  --muted:     #48606a;
+  --faint:     #566d77;
 
-  --accent:     #9a3412;
-  --accent-2:   #7c2a0d;
-  --accent-dim: rgba(154, 52, 18, 0.10);
-  --accent-line: rgba(154, 52, 18, 0.38);
+  --accent:     #0b6b6b;
+  --accent-2:   #07504f;
+  --accent-dim: rgba(11, 107, 107, 0.09);
+  --accent-line: rgba(11, 107, 107, 0.38);
+  --coral:      #b93f1f;
 
-  --critical:  #a4161a;
-  --high:      #9a5518;
-  --medium:    #7a6410;
-  --low:       #1d6b52;
-  --info:      #5d5a52;
+  --critical:  #b01238;
+  --high:      #a34a08;
+  --medium:    #7a6000;
+  --low:       #186a47;
+  --info:      #48606a;
 
-  --critical-bg: #f4e1dd;
-  --high-bg:     #f3e9dd;
-  --medium-bg:   #efebdc;
-  --low-bg:      #e4ebe4;
-  --info-bg:     #ece9e4;
+  --critical-bg: #f6e3e7;
+  --high-bg:     #f4e9e1;
+  --medium-bg:   #efece0;
+  --low-bg:      #e3ede9;
+  --info-bg:     #e9eced;
 
-  --bar:       #3f5a72;
+  --critical-fill: #a50f35;
+  --high-fill:     #e06a1c;
+  --medium-fill:   #f2c14e;
+  --low-fill:      #2a9470;
+  --info-fill:     #7d939b;
 
-  --shadow:    rgba(27, 20, 12, 0.14);
-  --on-accent: #fff7ee;
-  --grain:     0.014;
+  --bar:       #2b7a8c;
+  --heat:      #0b6b6b;
+
+  --shadow:    rgba(16, 36, 43, 0.16);
+  --on-accent: #ffffff;
   color-scheme: light;
 }
 
@@ -231,20 +135,6 @@ body {
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
   font-variant-ligatures: common-ligatures;
-}
-
-/* Paper-fibre grain, not console static: a flat, deliberate surface with a
-   faint texture rather than the previous "instrument panel" hairline grid +
-   radial glow. Kept subtle and kept OUT of the light theme's readability
-   path — this is atmosphere, not a UI element. */
-body::before {
-  content: "";
-  position: fixed;
-  inset: 0;
-  z-index: 0;
-  pointer-events: none;
-  opacity: var(--grain);
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
 /* ------------------------------- Theme toggle ------------------------ */
@@ -317,7 +207,7 @@ code, kbd { font-family: var(--mono); font-size: 0.9em; }
 }
 
 .masthead h1 {
-  font-family: var(--serif);
+  font-family: var(--display);
   font-weight: 600;
   font-size: clamp(1.9rem, 4.4vw, 3.1rem);
   line-height: 1.08;
@@ -355,7 +245,7 @@ code, kbd { font-family: var(--mono); font-size: 0.9em; }
 
 .subtitle {
   max-width: 68ch;
-  font-family: var(--serif);
+  font-family: var(--sans);
   color: var(--muted);
   font-size: 1.08rem;
   line-height: 1.55;
@@ -399,7 +289,6 @@ main { padding-bottom: 5rem; }
   gap: 1px;
   background: var(--line);
   border: 1px solid var(--line-2);
-  border-top: 2px solid var(--ink);
   border-radius: var(--radius);
   overflow: hidden;
   margin: clamp(1.6rem, 4vw, 2.4rem) 0 1.4rem;
@@ -527,15 +416,15 @@ main { padding-bottom: 5rem; }
   flex-wrap: wrap;
   margin: 0 0 1.3rem;
   padding-bottom: 0.7rem;
-  border-bottom: 2px solid var(--ink);
+  border-bottom: 1px solid var(--line-2);
 }
 .section-head h2 {
-  font-family: var(--mono);
-  font-weight: 600;
-  font-size: 1.05rem;
-  letter-spacing: 0.06em;
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: 1.5rem;
+  letter-spacing: -0.01em;
+  line-height: 1.2;
   margin: 0;
-  text-transform: uppercase;
 }
 .hint { font-size: 0.83rem; color: var(--muted); margin: 0; font-family: var(--sans); }
 .head-right { display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; }
@@ -560,9 +449,6 @@ main { padding-bottom: 5rem; }
   counter-increment: fig;
 }
 .chart-card.chart-wide { grid-column: span 2; }
-/* Auto-numbered plates, like a printed reference work's figures — a real
-   "Archive" detail achieved purely in CSS (counter-reset/increment above),
-   no HTML or JS change needed. */
 .chart-card figcaption {
   display: flex;
   align-items: baseline;
@@ -802,7 +688,7 @@ tr[data-row]:hover .row-toggle { color: var(--accent); border-color: var(--accen
 tr.expanded .row-toggle { color: var(--accent); border-color: var(--accent-line); background: var(--accent-dim); }
 td.id { font-family: var(--mono); font-size: 0.8rem; white-space: nowrap; }
 td.id a { color: var(--accent); }
-td.title-cell { min-width: 22ch; line-height: 1.45; font-family: var(--serif); }
+td.title-cell { min-width: 22ch; line-height: 1.45; font-family: var(--sans); }
 /* LLM/ASI cells can hold up to ~10 codes (e.g. INC-00924 has seven ASI codes);
    nowrap pushed the row past .table-wrap's right edge and clipped the last
    code ("ASI0"). Wrap at the ", " separators instead, with a floor wide
@@ -861,7 +747,7 @@ tr.detail td { padding: 0; background: var(--bg-2); }
   padding: 1.05rem 1.15rem 1.25rem;
   border-left: 2px solid var(--accent);
 }
-.detail-body > p { margin: 0 0 0.85rem; font-family: var(--serif); color: var(--ink); max-width: 74ch; line-height: 1.6; }
+.detail-body > p { margin: 0 0 0.85rem; font-family: var(--sans); color: var(--ink); max-width: 74ch; line-height: 1.6; }
 /* A3 states, designed rather than left as bare text: a real error state,
    not an endless "Loading details…". */
 .detail-error .hint {
@@ -942,7 +828,7 @@ footer {
   border-top: 1px solid var(--line-2);
   padding: 2.1rem 0 3rem;
   color: var(--muted);
-  font-family: var(--serif);
+  font-family: var(--sans);
   font-size: 0.92rem;
 }
 footer strong { color: var(--ink); }
@@ -976,6 +862,65 @@ footer .meta code { color: var(--muted); }
 *::-webkit-scrollbar { height: 10px; width: 10px; }
 *::-webkit-scrollbar-thumb { background: var(--line-2); border-radius: 6px; }
 *::-webkit-scrollbar-thumb:hover { background: var(--accent-line); }
+
+/* ------------------------------- Record, latest, use ------------------ */
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.links a, .theme-toggle { min-height: 24px; }
+.masthead { padding: clamp(1.5rem, 3.5vw, 2.4rem) 0 clamp(1.1rem, 2.5vw, 1.6rem); }
+.masthead h1 { max-width: 28ch; font-size: clamp(1.7rem, 3.6vw, 2.5rem); }
+.stats { margin: 1.4rem 0; }
+.record {
+  background: var(--panel); border: 1px solid var(--line-2); border-top: 3px solid var(--accent);
+  border-radius: var(--radius); padding: 1.3rem 1.4rem; margin: 1.4rem 0; scroll-margin-top: 1rem;
+}
+.record-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; }
+.record-head > div { min-width: 0; }
+.record-head h2 { font-family: var(--display); font-size: 1.45rem; line-height: 1.25; margin: 0; overflow-wrap: anywhere; }
+.record-head .btn-secondary { flex: none; }
+.record p { max-width: 75ch; overflow-wrap: anywhere; }
+.record-fields { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 0.45rem 1.2rem; margin: 1.1rem 0; font-size: 0.9rem; }
+.record-fields dt { color: var(--muted); }
+.record-fields dd { margin: 0; overflow-wrap: anywhere; }
+.why { color: var(--muted); font-size: 0.82rem; }
+.record-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.7rem 1rem; }
+.btn-primary {
+  background: var(--accent); color: var(--on-accent); border-radius: var(--radius);
+  padding: 0.5rem 0.85rem; font-weight: 600; font-size: 0.9rem;
+}
+.btn-primary:hover { background: var(--accent-2); color: var(--on-accent); }
+.latest { margin: 0 0 2.2rem; }
+.latest .hint a, .basis-note a { text-decoration: underline; text-underline-offset: 2px; }
+.latest-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 0 2rem; }
+.latest-list li { display: grid; grid-template-columns: 6.6rem minmax(0, 1fr); gap: 0.6rem; padding: 0.6rem 0; border-bottom: 1px solid var(--line); }
+.latest-list time { font-family: var(--mono); font-size: 0.78rem; color: var(--muted); padding-top: 0.15rem; }
+.latest-list a { font-family: var(--sans); color: var(--ink); overflow-wrap: anywhere; }
+.latest-list a:hover { color: var(--accent); }
+.quick { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0 0 0.9rem; }
+.quick-btn {
+  font-family: var(--sans); font-size: 0.85rem; color: var(--ink); background: var(--panel);
+  border: 1px solid var(--line-2); border-radius: 999px; padding: 0.4rem 0.85rem; min-height: 32px; cursor: pointer;
+}
+.quick-btn:hover { border-color: var(--accent); color: var(--accent); }
+.chart-card { margin: 0; }
+@media (min-width: 641px) { .incidents td:nth-child(4) { white-space: nowrap; } }
+.th-sort { font: inherit; color: inherit; letter-spacing: inherit; text-transform: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+.basis-mark { color: var(--accent); font-weight: 700; margin-left: 0.2em; }
+.basis-note { font-size: 0.85rem; color: var(--muted); margin: 0.8rem 0 2.8rem; }
+.sev-legend { margin: 1.2rem 0 0; }
+.caveat { border-left: 3px solid var(--accent); padding-left: 0.8rem; margin: 0 0 1.2rem; max-width: 80ch; }
+.use-grid { display: grid; grid-template-columns: 1.3fr 1fr 1fr; gap: 1.6rem; }
+.use-card { min-width: 0; }
+.use-card h3 { font-size: 1rem; margin: 0 0 0.6rem; }
+.use-card ul { margin: 0; padding-left: 1.1rem; }
+.use-card li { padding: 0.2rem 0; }
+.use-card pre { background: var(--panel); border: 1px solid var(--line-2); border-radius: var(--radius); padding: 0.8rem; margin: 0; overflow-x: auto; font-size: 0.85rem; }
+@media (max-width: 880px) {
+  .latest-list, .use-grid { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 520px) {
+  .record-fields { grid-template-columns: minmax(0, 1fr); gap: 0.1rem; }
+  .record-fields dd { margin-bottom: 0.5rem; }
+}
 
 /* ------------------------------- Responsive -------------------------- */
 @media (max-width: 880px) {
@@ -1068,4 +1013,121 @@ footer .meta code { color: var(--muted); }
 /* ------------------------------- Reduced motion ---------------------- */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto; }
+}
+
+/* ------------------------------- Header band -------------------------- */
+/* The header is dark in both themes, so it re-points the tokens its children
+   already use instead of restyling each one. */
+.masthead {
+  --ink: #eef8f7;
+  --muted: #b4cfd2;
+  --accent: #5fe0c7;
+  --accent-2: #a6f0e1;
+  --accent-line: rgba(95, 224, 199, 0.45);
+  --coral: #ff9776;
+  --line-2: rgba(238, 248, 247, 0.24);
+  --panel: rgba(255, 255, 255, 0.06);
+  --on-accent: #06201f;
+  color: var(--ink);
+  background: linear-gradient(160deg, #0b2a33 0%, #0b2a33 45%, #123c46 100%);
+  border-bottom: 0;
+  padding: 1.1rem 0 clamp(1.8rem, 4vw, 3rem);
+}
+.masthead .links { margin: 0 0 clamp(1.4rem, 4vw, 2.8rem); justify-content: flex-end; }
+.hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: clamp(1.5rem, 4vw, 3.2rem); align-items: center; }
+.hero > * { min-width: 0; }
+.masthead .kicker { color: var(--coral); }
+.masthead h1 { font-weight: 700; font-size: clamp(2rem, 4.4vw, 3.3rem); line-height: 1.04; letter-spacing: -0.025em; }
+.masthead .subtitle { font-size: 1.05rem; }
+.hero-actions { display: flex; flex-wrap: wrap; gap: 0.7rem; margin: 1.5rem 0 0; }
+.btn-hero {
+  font-family: var(--sans); font-weight: 600; font-size: 0.98rem; line-height: 1.2;
+  display: inline-flex; align-items: center; min-height: 46px; padding: 0.6rem 1.2rem;
+  border-radius: 999px; border: 1px solid var(--accent); cursor: pointer;
+  background: var(--accent); color: var(--on-accent);
+  transition: background 0.15s, color 0.15s;
+}
+.btn-hero:hover { background: var(--accent-2); color: var(--on-accent); text-decoration: none; }
+.btn-hero.ghost { background: transparent; color: var(--accent); }
+.btn-hero.ghost:hover { background: rgba(95, 224, 199, 0.14); color: var(--accent-2); }
+
+/* ------------------------------- Recordings --------------------------- */
+.shot { margin: 0; position: relative; }
+.shot-frame { position: relative; border-radius: 12px; overflow: hidden; border: 1px solid var(--line-2); background: var(--panel); }
+.shot img { display: block; width: 100%; height: auto; }
+.hero .shot-frame { box-shadow: 0 24px 60px -24px rgba(0, 0, 0, 0.7); }
+.shot-toggle {
+  position: absolute; right: 0.6rem; bottom: 0.6rem; min-width: 76px; min-height: 32px;
+  font: 600 0.8rem/1 var(--sans); color: #ffffff; background: rgba(6, 26, 32, 0.86);
+  border: 1px solid rgba(255, 255, 255, 0.35); border-radius: 999px; padding: 0.4rem 0.8rem; cursor: pointer;
+}
+.shot-toggle:hover { background: #06201f; }
+.shot figcaption { font-size: 0.88rem; color: var(--muted); margin-top: 0.7rem; }
+.shot figcaption strong { display: block; color: var(--ink); font-family: var(--display); font-size: 1.05rem; }
+.tour { margin: 0 0 3.2rem; }
+.tour-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.6rem; }
+
+/* ------------------------------- Cards -------------------------------- */
+.stats { gap: 0.8rem; background: none; border: 0; overflow: visible; margin: 1.6rem 0 2.4rem; }
+.stat { border: 1px solid var(--line); border-radius: var(--radius); box-shadow: 0 1px 2px var(--line); }
+.stat:first-child { border-top: 3px solid var(--accent); }
+.stat .num { font-family: var(--display); font-weight: 700; font-variant-numeric: normal; font-size: clamp(1.7rem, 3vw, 2.3rem); }
+.stat .label, .filter > label, .chart-card figcaption, .incidents thead th {
+  font-family: var(--sans); font-weight: 600; font-size: 0.8rem; text-transform: none; letter-spacing: 0;
+}
+.chart-grid { gap: 1rem; background: none; border: 0; overflow: visible; }
+.chart-card { border: 1px solid var(--line); border-radius: var(--radius); }
+.chart-card figcaption { color: var(--ink); font-size: 0.95rem; }
+.chart-card figcaption::before { content: none; }
+.incidents thead th { border-bottom: 1px solid var(--line-2); }
+
+/* ------------------------------- Flow (Sankey) ------------------------ */
+.flow { margin: 0 0 3.2rem; scroll-margin-top: 1rem; }
+.flow-card { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 1rem 1.2rem 1.2rem; }
+.flow-scroll { overflow-x: auto; }
+.flow-scroll svg { display: block; width: 100%; height: auto; }
+.swipe { display: none; }
+.flow-link { cursor: pointer; opacity: 0.42; transition: opacity 0.15s; }
+.flow-link.stage-1 { fill: var(--bar); opacity: 0.26; }
+.flow-node rect.mark { transition: opacity 0.15s; }
+.flow-node .hit { fill: transparent; }
+.flow-node[role="button"] { cursor: pointer; }
+.flow-node text { fill: var(--ink); font-family: var(--sans); font-size: 13px; font-weight: 500; paint-order: stroke; stroke: var(--panel); stroke-width: 4px; stroke-linejoin: round; }
+.flow-node .n { fill: var(--muted); font-weight: 400; font-variant-numeric: tabular-nums; }
+.flow-node:focus-visible { outline: none; }
+.flow-node:focus-visible .hit { stroke: var(--accent); stroke-width: 2; }
+.flow-head { fill: var(--muted); font-family: var(--sans); font-size: 12px; font-weight: 600; }
+.flow svg.focus .flow-link { opacity: 0.07; }
+.flow svg.focus .flow-link.on { opacity: 0.72; }
+.flow-foot { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.6rem 1.2rem; margin-top: 0.8rem; }
+.flow details { margin-top: 0.7rem; font-size: 0.88rem; }
+.flow summary { cursor: pointer; color: var(--accent); padding: 0.3rem 0; }
+.plain-table { border-collapse: collapse; font-size: 0.86rem; }
+.plain-table th, .plain-table td { text-align: left; padding: 0.3rem 1.2rem 0.3rem 0; border-bottom: 1px solid var(--line); }
+.plain-table td:last-child, .plain-table th:last-child { text-align: right; padding-right: 0; font-variant-numeric: tabular-nums; }
+.flow-table { max-height: 320px; overflow: auto; }
+
+/* ------------------------------- Heatmap ------------------------------ */
+.heat-scroll { overflow-x: auto; }
+table.heat { width: 100%; border-collapse: separate; border-spacing: 2px; font-size: 0.82rem; }
+.heat th { font-weight: 500; color: var(--muted); text-align: center; padding: 0.2rem; }
+.heat th:first-child { text-align: left; }
+.heat th[scope="row"] { white-space: nowrap; padding-right: 0.8rem; }
+.heat th button { font: inherit; color: var(--ink); background: none; border: 0; padding: 0.25rem 0; min-height: 28px; cursor: pointer; }
+.heat th button:hover { color: var(--accent); text-decoration: underline; }
+.heat td { text-align: center; color: var(--ink); min-width: 44px; height: 32px; padding: 0; border-radius: 4px; cursor: pointer; font-variant-numeric: tabular-nums; background: color-mix(in srgb, var(--heat) var(--mix), var(--panel)); }
+.heat td.none { color: var(--faint); cursor: default; background: var(--bg-2); }
+.heat td:not(.none):hover { outline: 2px solid var(--accent); }
+
+@media (max-width: 960px) {
+  .hero { grid-template-columns: minmax(0, 1fr); }
+  .masthead .links { justify-content: flex-start; }
+  .tour-grid { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 720px) {
+  .swipe { display: inline; }
+}
+@media (max-width: 420px) {
+  .masthead h1 { font-size: 1.9rem; }
+  .flow-card { padding: 0.8rem; }
 }

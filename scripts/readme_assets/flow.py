@@ -1,7 +1,7 @@
 def pal(dark):
-    return dict(bg='#0d1117' if dark else '#ffffff', card='#161b22' if dark else '#fafaf9', bd='#30363d' if dark else '#e7e5e4',
-        fg='#e6edf3' if dark else '#1c1917', sub='#8b949e' if dark else '#78716c', acc='#f97316' if dark else '#c2410c',
-        accbg='#2a1a10' if dark else '#fff1e6', line='#6e7681' if dark else '#a8a29e')
+    return dict(bg='#0d1117' if dark else '#ffffff', card='#161b22' if dark else '#f3f7f7', bd='#30363d' if dark else '#d5e0e0',
+        fg='#e6edf3' if dark else '#10242b', sub='#8b949e' if dark else '#566d77', acc='#4fd1bd' if dark else '#0b6b6b',
+        accbg='#12332f' if dark else '#e3f0ef', line='#6e7681' if dark else '#8aa3aa')
 F='font-family="Inter,Segoe UI,system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif"'
 def flow(dark):
     c=pal(dark); W,H=1200,500; o=[]
