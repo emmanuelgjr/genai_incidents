@@ -1488,6 +1488,11 @@ The gate then re-runs only the Verification blocks plus string checks.
       - drift / live-docs / render clean;
       - CI validate/windows pending at verdict time.
     - **Redispatched to `d203-scribe`** (same instance, first bounce): D1–D5 plus A2, A3, A4, A6, A8. A5 is queued as a follow-up.
+  - **D203 bounce-1 fix REPORTED** (`d203-scribe`; committed by the foreman as **9fea00a6**, ls-remote equal).
+    - Fixes: D1–D5 plus A2, A3, A4 (the label is now "Dedupe correctness"), A6 and A8 (a D199 §4 note (1) dated note).
+    - **The foreman filled 2 draft source-table cells with its own [R] evidence:** the #87 row (`gh pr view 87`), and the INC-00004 date (99cbcd0d at 2026-07-12 22:33 -0400 = 2026-07-13 UTC, the same as the deprecation record).
+    - Foreman checks: drift / live-docs / render clean; 0 CR / 0 control bytes.
+    - **SCOPED RE-GATE sent to `gate-d203`.**
   - **DISPATCHED D200 ingest:** pipeline-engineer `d200-ingest`; worktree C:/repos/gi-wt-d200; branch ws4/d200-swarmproof-ingest-2026-12-23 @d2e500f6, pushed. The brief requires:
     - the 2026.11.3 asset pinned by sha256 via ingest/common.py, stripped to the admitted fields;
     - join-before-add on AIID/OECD/CVE + reviewed title, not URL alone, with a fire-proven matcher;
