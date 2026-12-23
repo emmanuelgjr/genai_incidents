@@ -1430,6 +1430,17 @@ The gate then re-runs only the Verification blocks plus string checks.
       - (iii) audit the 187 multi-advisory rows outside the 603 plus the 3 OWASP round-up over-merges;
       - (iv) data nits: INC-02805 missing cve_ids; the INC-02434/02435 duplicate pair; the D199 md:45 "145-217" rounding note.
     - Q4 (trim vs inv 3) is moot, since trim was not chosen. Q5 is answered by (i), Q6 by (ii), Q7 by (iii).
+  - **D202 execution order (foreman; data tasks run serially because each rebuild regenerates the docs):**
+    1. **D203, docs only (DISPATCHED):** governance-scribe `d203-scribe`; worktree C:/repos/gi-wt-d203; branch ws5/d203-issue88-precision-doc-2026-12-23 @8a18a97a, pushed. No Bash, so the foreman commits, runs check_stats_drift / check_live_docs, and opens a draft PR.
+       - A DATASHEET Limitations bullet carrying the corrected D199 estimates;
+       - a contradiction search on the other live surfaces;
+       - the #88 update draft (the user posts);
+       - the D199 md:45 rounding note.
+    2. After D198 merges: the D200 swarmproof ingest (pipeline-engineer).
+    3. D204 data nits (INC-02805 cve_ids; INC-02434/02435 duplicate review), via curation overrides with a field delta.
+    4. D205: the split of the 18 with old id on primary, the split_applied fix, the AI-relevance re-gate and the field delta. The user's per-id authorization comes before merge.
+    5. D206: the audit of the 187 outside-population rows plus the 3 round-up rows.
+  - **Main CI after #157 (5b333962):** CodeQL and a11y success; Validate, Windows and Pages in progress when this was written.
 
 ## 🧭 2026-12-01: USER GOAL (part 4): "hard audit the whole repository, apply carlini loop. check opportunity for improvements and build the next phase T2 etc."
 
