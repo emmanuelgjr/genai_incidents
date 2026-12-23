@@ -15,8 +15,8 @@ run and the numbered defects. Long evidence goes in `docs/audits/`. Archive this
 | U1 finish D209 | PR #161 at `6d091fd2`, CI green | Merge (R0) |
 | U1 finish D200 | Built at `f4205f53`, CI green, not gated | One R2 gate, then merge |
 | U1 replies | **Done** 2026-12-23: posted on #148 and #88 | - |
-| U2 site | PR #162 at `2623dfa7`, CI green | One R1 review, then user merges |
-| U3 false `rce` labels | PR #164 at `dc8f2371`, gate PASS once CI is green | User merges |
+| U2 site | PR #165 (redesign, contains #162): R1 PASS, waiting for CI | User merges #165 after #164, closes #162 |
+| U3 false `rce` labels | PR #164 at `aa578f85`, gate PASS, waiting for CI | User merges |
 | U4 CVE default codes | Todo | After U3 |
 | U5 release v2.15.0 | Todo | After U1 to U4 |
 | U6 MIT harm severity | Todo | After U5 |
@@ -58,3 +58,8 @@ run and the numbered defects. Long evidence goes in `docs/audits/`. Archive this
   labels removed; "page text was never kept" untrue, with 67 severities wrongly lowered; one wrong count.
 - 2026-12-23: U3 gate-r37 PASS on `dc8f2371`, once CI is green (Validate run 51410283384). 1,820 rows change, same IDs;
   OECD-only `rce` 1,372 to 18. The relabel reads OECD's summary from git history and publishes only derived labels.
+- 2026-12-23: U3 CI failed on `dc8f2371`: the new script was missing from the producer list in
+  `tests/test_landmark_distribution.py`. Fixed in `aa578f85`; no data change since the gate.
+- 2026-12-23: U2 R1 review of #162 found one defect (Back left the record open), fixed in `6a433090`. The user then asked
+  for a redesign: PR #165, R1 PASS on `63aa8d6c` with no defects. Afterwards chart tooltips were changed to plain text,
+  because the older bar charts put data into the page as HTML.
