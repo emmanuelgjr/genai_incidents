@@ -12,12 +12,12 @@ run and the numbered defects. Long evidence goes in `docs/audits/`. Archive this
 
 | Task | Status | Next step |
 |---|---|---|
-| U1 finish D209 | PR #161 at `6d091fd2`, CI green | Merge (R0) |
+| U1 finish D209 | **Done** 2026-12-23: PR #161 merged as `f9e90b62` | - |
 | U1 finish D200 | Built at `f4205f53`, CI green, not gated | One R2 gate, then merge |
 | U1 replies | **Done** 2026-12-23: posted on #148 and #88 | - |
-| U2 site | PR #165 (redesign, contains #162): R1 PASS, waiting for CI | User merges #165 after #164, closes #162 |
-| U3 false `rce` labels | PR #164 at `aa578f85`, gate PASS, waiting for CI | User merges |
-| U4 CVE default codes | Todo | After U3 |
+| U2 site | **Done** 2026-12-23: PR #165 merged as `b39fe317` (contains #162) | - |
+| U3 false `rce` labels | **Done** 2026-12-23: PR #164 merged as `bf7b49a1` | - |
+| U4 CVE default codes | Todo | Next, after the D200 gate |
 | U5 release v2.15.0 | Todo | After U1 to U4 |
 | U6 MIT harm severity | Todo | After U5 |
 | U7 outreach | Todo | Draft after U2 is live |
@@ -63,3 +63,5 @@ run and the numbered defects. Long evidence goes in `docs/audits/`. Archive this
 - 2026-12-23: U2 R1 review of #162 found one defect (Back left the record open), fixed in `6a433090`. The user then asked
   for a redesign: PR #165, R1 PASS on `63aa8d6c` with no defects. Afterwards chart tooltips were changed to plain text,
   because the older bar charts put data into the page as HTML.
+- 2026-12-23: merged on the user's instruction, each with every PR check green: #161 `f9e90b62`, #164 `bf7b49a1`, #163
+  `078b91b0`, #166 (review rules, D213) `bd98281e`, #165 `b39fe317`. #162 closed as merged through #165.
