@@ -1465,6 +1465,29 @@ The gate then re-runs only the Verification blocks plus string checks.
       - "two data nits" is correct, since the md note is done here.
     - Scribe's live-surface search: no contradictions (README:351 is accurate for new merges).
     - **GATE DISPATCHED** `gate-d203` (detached worktree C:/repos/gi-wt-gate-d203 @25533c2b).
+  - **⛔ D203 BOUNCE #1 (gate-d203 on 25533c2b): 5 prose defects; every figure matches the corrected audit.** Verdict as returned (agreement 5), condensed:
+    1. **The draft miscorrects 400+.** The #88 comment says "28 distinct CVE/GHSA ids", "118 distinct CVE/GHSA ids" and "**400+ CVE ids**", so 400+ was CVE-only and a correct lower bound (708, audit §11.7). The error originates in audit §4 note (1). Foreman re-check [R] (`gh issue view 88 --comments`): confirmed.
+    2. **The 18 are presented as seeded / strict-reading results.** They were re-confirmed from per-row aggregates (§4), not sampled, and the BULLETIN test was never applied to them. The DATASHEET's D202 qualifier wrongly governs the 603 count and the 18.
+    3. **The identical-text caveat was dropped:** "about 1 to 5 of 603 *by this signal*", and differently worded duplicates are uncaught (INC-12145, §11.8).
+    4. **"(the manifest primary CVE)" is false for most of the 18:** only 4 of 19 split entries carry primary_cve (foreman re-check [R]: 4/19).
+       - **FOREMAN ERROR (7c):** this wording came from the foreman's D202 Q3 option text, so the ruling's premise assumed a primary CVE for every bucket.
+       - **Escalation to the user (at split authorization):** define "the incident it has always named" for the 14 buckets without a primary_cve. A candidate rule from audit §11.1: the CVE whose own record title equals the row's current title. The per-id list is the user's (D25(b)).
+    5. **"This issue stays open until the split lands"** is a closure condition no ruling made.
+    - **Advisories:**
+      - A1: the D199 change is a mid-line insertion (additions-only holds; the "prefix" wording in the foreman's brief was too strict);
+      - A2: post the comment after #160 merges;
+      - A3: remove the unresolved "count of two" line (confirmed: two);
+      - A4: "precision" collides with the generated scope-precision block, so call it merge correctness;
+      - A5: README:351 omits the grandfather clause (proposed follow-up);
+      - A6: name both 7958fb38 and 052727a8;
+      - A7: check_stats_drift is structurally blind to non-grouped figures, which is acceptable; the gate proved it fires on "16,074 rows" / "1,603";
+      - A8: a dated note on audit §4 note (1).
+    - **Evidence:**
+      - figures re-derived from 7958fb38 (blob 6df03ca7): 603 and the bands, 594 = the distinct union, the seed rebuild equals the json, Wilson 188.87 (144.46–217.06) and 312.58 (252.86–333.10);
+      - no superseded original appears;
+      - drift / live-docs / render clean;
+      - CI validate/windows pending at verdict time.
+    - **Redispatched to `d203-scribe`** (same instance, first bounce): D1–D5 plus A2, A3, A4, A6, A8. A5 is queued as a follow-up.
   - **DISPATCHED D200 ingest:** pipeline-engineer `d200-ingest`; worktree C:/repos/gi-wt-d200; branch ws4/d200-swarmproof-ingest-2026-12-23 @d2e500f6, pushed. The brief requires:
     - the 2026.11.3 asset pinned by sha256 via ingest/common.py, stripped to the admitted fields;
     - join-before-add on AIID/OECD/CVE + reviewed title, not URL alone, with a fire-proven matcher;
