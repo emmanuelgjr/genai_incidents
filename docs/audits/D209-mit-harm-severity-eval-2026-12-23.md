@@ -12,6 +12,19 @@ routed to red-reviewer for a raw-HTML check before it is relied on.
 
 ## 1. What the taxonomy is
 
+> **Correction 2026-12-23, gate-d209 bounce #1 (original text below preserved;
+> see Update section 13).** The category names, level names and rating
+> structure are established, and this section misdescribes the structure.
+> Levels: 1 Negligible, 2 Minor, 3 Substantial, 4 Severe, 5 Catastrophic (a
+> natsec variant uses 5 = Critical). The 13 categories: Physical Harm,
+> Psychological Harm, Infrastructure Damage, Property Damage, Financial Loss,
+> Environmental Damage, Toxic or Malicious Content, Differential Treatment,
+> Human and Civil Rights, Democratic Norms, Epistemic Harm, Privacy, Child
+> Sexual Exploitation and Abuse (CSEA). Each category is rated
+> `*SeverityDirect` and `*SeverityIndirect`, i.e. 26 ratings per incident.
+> The arXiv conflict (10 vs 13 categories, 0-5 vs 1-5) is settled: the
+> 10-dimension, 0-5 export is the legacy set (item 6 of section 13).
+
 Source pages (WebFetch, 2026-12-23):
 - https://airisk.mit.edu/ai-incident-tracker/harm-taxonomy
 - https://airisk.mit.edu/ai-incident-tracker/harm-severity (same content)
@@ -62,6 +75,20 @@ NOT established (the fetches did not return it; method-suspect):
 
 ## 2. Where the per-incident ratings are published
 
+> **Correction 2026-12-23, gate-d209 bounce #1 (original text below preserved).**
+> "Dashboards only" and "no stable machine-readable URL" are REFUTED by raw
+> bytes. There are two data channels (gate, 2026-12-23, [A]): (i) the
+> harm-taxonomy page embeds a published Google Sheet
+> (docs.google.com/spreadsheets/d/e/2PACX-1vSpCMLxgUTv7nxD2G05OGOOzhVy_kzlnAknKSzZHLppiHiBRRHhukmJW2p7VI8pBQ-n7SCB1-6C74cq/pubhtml?gid=1189599743)
+> holding the level definitions, not per-incident data; (ii) the dashboards
+> load per-incident JSON from
+> https://airi-echarts-visualizations.vercel.app/api/data/incidents?src=incidents-arcola&chartType=incident-detail&incidentId=N
+> (one probe: HTTP 200, application/json, 13,688 B). The AIID-snapshot
+> question is answered NEGATIVE (section 13, item 2): the snapshot does not
+> carry the ratings. Deterministic fetchability is still NOT established, but
+> for different reasons than stated below: the API is undocumented, labelled
+> pilot, re-synced nightly and has no stated terms, not "no endpoint exists".
+
 Findings, by source type:
 - **airisk.mit.edu tracker pages** (rendered HTML, WebFetch): dashboards only.
   The landing, incident-view and harm-taxonomy pages show "no download or
@@ -99,6 +126,19 @@ URL for the severity ratings was found. The only sanctioned bulk channel we
 already use (the AIID weekly snapshot) may or may not contain them.
 
 ## 3. Licence and terms
+
+> **Correction 2026-12-23, gate-d209 bounce #1 (original text below preserved).**
+> The claim below that no page says the classification dataset is covered is
+> REFUTED. The landing page's schema.org JSON-LD has WebPage.about =
+> {"@type":"Dataset","name":"AI Incident Tracker","creator":"MIT FutureTech","description":"A classification database of more than 1,400 real-world AI incidents from the AI Incident Database, categorized by risk, cause, harm, severity, and other relevant dimensions using AI Risk Repository taxonomies.","isBasedOn":["https://incidentdatabase.ai/","https://airisk.mit.edu/risks"],"license":"https://creativecommons.org/licenses/by/4.0/"}
+> (gate, 2026-12-23, [A]). UNKNOWN may survive only on these stated grounds:
+> "1,400+" points at the legacy set, not clearly the 1,898-record pilot; the
+> output is Arcola vendor output; and the transitive AIID share-alike question
+> remains (isBasedOn names AIID). The API host's robots.txt returns HTTP 401
+> (a Vercel "Preview access" page), so its robots policy is unknown and no
+> terms are stated. Flag for the WS0 record, out of D209's scope: AIID Terms
+> also say "nor may you modify or create derivative works from the material,
+> without our express permission".
 
 All quoted 2026-12-23 via WebFetch (rendered pages).
 
@@ -157,6 +197,20 @@ Analysis (conservative; claims fewer rights):
 
 ## 4. Label provenance and quality risk
 
+> **Correction 2026-12-23, gate-d209 bounce #1 (original text below preserved).**
+> "Model and prompt version not stated" is REFUTED: the API exposes them per
+> incident. Incident 1, Arcola: model "gemini-3.5-flash", promptVersion
+> "aiid.v2.1", classifiedAt 2026-09-27T02:22:08.351Z, confidence "High". The
+> legacy set: model "anthropic/claude-sonnet-4", promptVersion null. Available
+> provenance fields: model, promptVersion, classifiedAt, confidence.
+> **Version drift is measured:** incident 1 maliciousContentSeverityDirect is 3
+> in the legacy set (and in arXiv Table 2) but 2 in the Arcola pilot;
+> highestSeverityScore is 3 vs 2. The same incident changes rating between
+> upstream versions, so a retrieval date and set name are mandatory
+> provenance. Any ingest takes numeric/enum fields only: the payload also
+> carries summary, domainJustification, *HarmCaused and causalJustification
+> LLM narrative text, which must not be copied (the AIID description rule).
+
 Facts: LLM-assigned; model and prompt version not stated on the pages;
 validation article unpublished; AIID's analogous MIT classification carries
 `Human Corrected: False` on nearly all rows (D189-F1: 459 of 460 changed rows,
@@ -190,6 +244,17 @@ Isolation requirements (D189-F1 / D120 / D156a):
 
 ## 5. Coverage and what "ranking" can mean
 
+> **Correction 2026-12-23, gate-d209 bounce #1 (original text below preserved).**
+> Coverage measured (gate, 2026-12-23, [A]): our 1,688 AIID-linked rows cite
+> 1,769 distinct AIID ids, and all 1,769 are in the snapshot's 1,899 MIT ids,
+> so coverage of our AIID subset is essentially complete (the proxy is AIID's
+> MIT set; Arcola has 1,898 records). The tracker's "1,600" (hero text) and
+> "more than 1,400" (JSON-LD) are stale against 1,898. The roughly 10% corpus
+> share holds. Row figure: 16,074 is the `data/incidents.json` ROW count;
+> stats `incident_count` is 16,033 (invariant 6). Upstream already publishes
+> highestSeverityScore ("Highest Direct Severity, Negligible to Catastrophic
+> (in any single category)") and severitySumDirect.
+
 - Per the foreman (not re-derived by me, no shell): 16,074 rows; 1,688 carry
   an `AIID-` source id; 1,687 carry a `mit-risk-domain:*` tag. The tracker
   itself says it classifies "1,600" incidents (landing page), "more than
@@ -209,6 +274,16 @@ Isolation requirements (D189-F1 / D120 / D156a):
   max()). Ties will be extensive: five levels.
 
 ## 6. Representation options (for the user to rule on)
+
+> **Correction 2026-12-23, gate-d209 bounce #1 (original text below preserved).**
+> Option (a)'s shape is revised: ratings are per category AND per pathway
+> (Direct and Indirect), so `harm_severity` would be
+> `{category: {direct: 1-5, indirect: 1-5}}`, with provenance fields from
+> section 4's correction; direct, indirect or both is a user question
+> (section 14). Option (b) is revised: upstream already publishes a
+> direct-only max (highestSeverityScore) and severitySumDirect, so ours need
+> not be derived; it would be a copied upstream field with the same
+> provenance. Options (c) and (d) are unchanged.
 
 Schema is owned by schema-architect (sole writer of the schema directory). Any
 field needs DATA_DICTIONARY, STIX/MISP/HF export decisions and a field delta.
@@ -252,6 +327,11 @@ the WS2-T5 rubric exists. No cost to current rows.
 
 ## 8. Recommendation
 
+> **SUPERSEDED in part 2026-12-23, gate-d209 bounce #1 (original text below
+> preserved, do-not-regenerate).** The rationale "the one sanctioned channel
+> may already contain the ratings" rests on a refuted premise (section 13,
+> item 2). Current recommendation is in section 14.
+
 **Defer (option d) now; revisit as (a), without (c), after one cheap
 verification.** Reasons: the one sanctioned channel may already contain the
 ratings (then licensing is the same CC BY-SA grant we already honour, and the
@@ -289,11 +369,25 @@ Run against RAW bytes, not rendered text:
    export URL and the ten category names.
 
 Not run by me: the whole suite, CI, raw-HTML verification, byte check (no
-shell). This document contains no escape sequences typed as such; the two
+shell). [Correction 2026-12-23, gate-d209 bounce #1: the claim "contains no
+escape sequences typed as such" was false as first written, and "the two" was
+the wrong count; the foreman replaced three. The text below is the original.]
+This document contains no escape sequences typed as such; the two
 `\u201c`-style sequences in the table are the literal six-character text for
 curly quotes and should be replaced by plain quotes if a byte check objects. *(Foreman, 2026-12-23, before commit: those three sequences in the section 3 table were replaced by the real characters U+201C, U+201D and U+00A9.)*
 
 ## 10. Draft outreach (UNSENT; the user sends)
+
+> **Correction 2026-12-23, gate-d209 bounce #1 (original text below preserved).**
+> The draft addressee and wording are overtaken. SOURCE_LICENSES 1.4 (AIRI
+> Navigator) was retired by D108 (2026-10-13), but its 2026-07-29 email to
+> airisk@mit.edu already asked for a sanctioned export or API, with no reply on
+> record. A follow-up should cite that email and use that address, and should
+> ask about the Vercel API (airi-echarts-visualizations.vercel.app) and the
+> published Sheet: terms, stability, and whether the 1,898-record "pilot"
+> set is the intended public release. Question (1) below (does a downloadable
+> dataset or snapshot exist) is now answered by measurement: the snapshot does
+> not carry the ratings.
 
 To: MIT FutureTech / AI Risk Initiative (contact via the form linked on
 airisk.mit.edu) and info@incidentdatabase.ai (AIID's stated address for
@@ -317,6 +411,11 @@ descriptors may be reproduced as field names/values with attribution. Not
 drafted here because it depends on question 1 below.
 
 ## 11. Questions for the user
+
+> **SUPERSEDED in part 2026-12-23, gate-d209 bounce #1 (original text below
+> preserved).** Question 3 is moot (the snapshot check was run and is
+> negative); question 4 (outreach) is the live branch; a direct/indirect
+> question is added. Current questions are in section 14.
 
 1. Do you want to proceed at all, given about 10% coverage and unvalidated LLM
    labels (defer vs build)?
@@ -342,3 +441,108 @@ drafted here because it depends on question 1 below.
   459 of 460: not re-derived by me.
 - AIID's MIT taxonomy page says classifications are Arcola-refreshed "Since
   November 2026"; I quote it as written and did not independently date it.
+
+## 13. Update 2026-12-23, gate-d209 bounce #1: gate measurements
+
+Attribution: every figure here is "(gate, 2026-12-23)" and is [A] attested: I
+did not measure it (no shell); the foreman string-checks it. Raw-byte checks
+(curl, raw HTML/JS, the AIID snapshot, pdftotext of the arXiv PDF) refuted
+several absence findings above, as the method caveats in section 2 warned.
+
+1. **Two data channels exist.** A published Google Sheet embedded on the
+   harm-taxonomy page (docs.google.com/spreadsheets/d/e/2PACX-1vSpCMLxgUTv7nxD2G05OGOOzhVy_kzlnAknKSzZHLppiHiBRRHhukmJW2p7VI8pBQ-n7SCB1-6C74cq/pubhtml?gid=1189599743)
+   holds level definitions (the 10 originals, one header spelled
+   "Human/Civil Rights", with per-level definitions), not per-incident data.
+   The dashboards load per-incident JSON from
+   https://airi-echarts-visualizations.vercel.app/api/data/incidents?src=incidents-arcola&chartType=incident-detail&incidentId=N
+   (one probe: HTTP 200, application/json, 13,688 B). `/api/sync-status`
+   lists "incidents-arcola": recordCount 1898, "AI incident classifications
+   mirrored from Arcola AI (pilot)", lastUpdated 2026-12-23T00:01Z, nightly
+   cron; a legacy "incidents" dataset has recordCount 1497. The host's
+   robots.txt returns HTTP 401 (a Vercel "Preview access" page): policy
+   unknown; no terms stated.
+2. **The AIID snapshot does NOT carry the ratings (measured negative).**
+   Archive backup-20261221100610.tar.bz2: 170,315,619 B, sha256 e211a709....
+   Classification namespaces: MIT 1899, GMF 326, CSETv1 214 (+ annotators),
+   CSETv0 100. MIT docs carry only Risk Domain, Risk Subdomain, Entity,
+   Intent, Timing, Additional Subdomains, Prompt Version, Revision and Human
+   Corrected. "Catastrophic", "Epistemic", "Child Sexual" and "Arcola" occur 0
+   times in the classifications bson; the severity hits are CSETv0's own
+   Severity field.
+3. **Names (from embed.js).** Levels: 1 Negligible, 2 Minor, 3 Substantial,
+   4 Severe, 5 Catastrophic (natsec variant: 5 = Critical). Categories: the 13
+   listed in the section 1 correction.
+4. **Structure.** `*SeverityDirect` and `*SeverityIndirect` per category (26
+   ratings per incident); also highestSeverityScore ("Highest Direct
+   Severity, Negligible to Catastrophic (in any single category)"),
+   severitySumDirect, and per-category LLM free text (`*HarmCaused`).
+5. **Provenance fields exist.** Incident 1, Arcola: model "gemini-3.5-flash",
+   promptVersion "aiid.v2.1", classifiedAt 2026-09-27T02:22:08.351Z, confidence
+   "High". Legacy set: model "anthropic/claude-sonnet-4", promptVersion null.
+6. **arXiv settled (pdftotext of 2609.16004 section 4).** "export dated 10
+   June 2026, which contains 1498 incidents"; ten dimensions; pathways
+   "direct, indirect, and inferred"; "the observed rating scale runs from 0 to
+   5" (0 = absence). That is the legacy set. **Version drift:** incident 1
+   maliciousContentSeverityDirect is 3 in the legacy set (and in arXiv Table
+   2) but 2 in the Arcola pilot; highestSeverityScore is 3 vs 2.
+7. **Licence signal.** Landing-page JSON-LD names the tracker a Dataset with
+   license https://creativecommons.org/licenses/by/4.0/ (quoted in the
+   section 3 correction). Remaining UNKNOWN grounds: "1,400+" points at the
+   legacy set; Arcola vendor output; transitive AIID share-alike.
+8. **Coverage.** 1,688 AIID-linked rows cite 1,769 distinct AIID ids, all in
+   the snapshot's 1,899 MIT ids; Arcola has 1,898 records; about 10% of the
+   corpus. The row count 16,074 is `data/incidents.json` rows; stats
+   `incident_count` is 16,033.
+
+Effect on the section 7 held row: replace "neither page says the
+classification dataset is covered" with the JSON-LD quote; the License cell
+stays UNKNOWN on the three grounds in item 7 only; the Scrape-permitted cell
+must add that the Vercel API has no stated terms and an unknown robots policy
+(401), so it is not a sanctioned channel until MIT says so. The Action cell's
+"if sourced via the AIID snapshot" branch is dead: the snapshot does not carry
+the ratings.
+
+## 14. Current recommendation and questions (re-derived 2026-12-23, bounce #1)
+
+**Recommendation: defer (option d) pending MIT's reply; if the user wants
+it built, option (a) only, in its revised per-category, per-pathway shape,
+sourced from the API after written confirmation of terms; never (c).**
+Re-derivation: (i) the AIID snapshot, our only sanctioned bulk channel, does
+not contain the ratings, so the "free" licence path is gone. (ii) The data
+is retrievable only from an undocumented, pilot-labelled Vercel API re-synced
+nightly, with no terms and an unreadable robots policy; the AIID Terms'
+bot prohibition covers AIID's site and is not a ruling on this host, but we
+have no permission either, so scraping 1,769 incident URLs without a reply is
+not a conservative act. (iii) Ratings drift between upstream versions (a
+measured 3 to 2 change on one incident), so any copy is a dated snapshot.
+(iv) A CC BY 4.0 Dataset declaration exists on the landing page, which is
+meaningful positive evidence, but is UNKNOWN-surviving on the three grounds
+above. (v) Provenance is now recordable (model, promptVersion, classifiedAt,
+confidence), which removes the earlier honesty obstacle. (vi) CSET-lineage
+category names remain a 3.2 tripwire decision. (vii) Coverage of our AIID
+subset is essentially complete, so the benefit is real but is confined to
+about 10% of rows.
+
+Questions for the user (replace section 11):
+1. Authorise outreach (draft, unsent, section 10 with its correction: cite the
+   2026-07-29 email to airisk@mit.edu and ask about the API and Sheet terms)?
+   This is the live branch; the snapshot question (old Q3) is moot.
+2. If the user wants to proceed before a reply, is the JSON-LD CC BY 4.0
+   Dataset declaration enough to ingest numeric/enum fields only, or must MIT
+   confirm in writing first? (My conservative reading: confirm first.)
+3. Direct pathway only, indirect only, or both (26 ratings per incident)?
+4. Store upstream's highestSeverityScore as a copied field, or none? (Not
+   derived by us; direct-only; labelled as upstream.)
+5. Does shipping CSET-derived category names count as scope growth reopening
+   SOURCE_LICENSES 3.2 (my reading: yes, a tripwire decision)?
+6. Which upstream set: the Arcola pilot (1,898, model gemini-3.5-flash) or the
+   legacy set (1,497, claude-sonnet-4, 0-5 scale)? They disagree on the same
+   incident, so the choice must be recorded in each row.
+7. The ranking cannot be corpus-wide; confirm an AIID-subset-only ranking is
+   acceptable.
+
+Not run by me in this bounce: any shell check, the suite, CI, byte check;
+all section 13 figures are the gate's, not mine. New check to name: the
+foreman's string-check of section 13 against the gate's report; it fails if
+any quoted string (the Sheet URL, the API URL, the JSON-LD block, the model
+and promptVersion values) differs by one character.
