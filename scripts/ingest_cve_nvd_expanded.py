@@ -261,49 +261,112 @@ def infer_attack_vector(description: str) -> str:
     return "other"
 
 
-def map_owasp_and_atlas(description: str, attack_vector: str):
-    """Return (owasp_llm[], owasp_asi[], mitre_atlas[])."""
+# Taxonomy codes for CVE-type rows (plan U4; audit R33, R34 and R39; rulings RU-02 and RU-03).
+# Until 2026-12-23 every row started with LLM04 + ASI04 and most vectors added LLM10 + ASI05,
+# whatever the text said. Now a code needs a reason:
+#   supply-chain codes  only when the text describes a supply-chain attack
+#   ASI codes           only when the text is about an AI agent, or a product that runs agents
+#   LLM10               only when model output is what reaches the vulnerable code
+#   AML.T0050           only on vectors that execute code
+#   AML.T0049           on applications an attacker can reach and exploit over the network
+# A row with no reason for a code has no code. merge_and_dedupe.py runs the same function over
+# the committed ingest rows, so codes stored there by the old rule are never published.
+CODE_EXEC_VECTORS = frozenset({"rce", "command-injection", "deserialization", "sandbox-escape"})
+# Flaws of a network service by nature; the others are as often in a library or a local tool.
+WEB_VECTORS = frozenset({"sql-injection", "ssrf", "xss", "auth-bypass"})
+EXPLOITABLE_APP_VECTORS = WEB_VECTORS | {"rce", "command-injection", "deserialization", "path-traversal"}
+# Flaws where untrusted text reaches an interpreter, a page, a query, a URL or a path.
+OUTPUT_SINK_VECTORS = (EXPLOITABLE_APP_VECTORS | CODE_EXEC_VECTORS | {"prompt-injection"}) - {"auth-bypass"}
+AGENTIC_SIGNAL = re.compile(
+    r"(?<![a-z0-9])(?:"
+    r"(?:ai|llm|coding|autonomous|gpt|chat|langchain|browser|voice|sql|csv|python|react|sub)[- ]?agents?"
+    r"|agentic|multi[- ]agents?|mcp|model context protocol|tool[- ]call(?:s|ing)?"
+    r"|agent (?:zero|framework|sdk|skill|mode|workflow|tool|runtime|platform)s?"
+    r"|auto-?gpt|autogen|crewai|langgraph|langflow|flowise|dify|openclaw|openhands|opendevin"
+    r"|smolagents|superagi|agentgpt|praisonai(?:agents)?|babyagi|metagpt|letta|cline|roo[- ]?code"
+    r"|claude[- ]code|cursor (?:ide|cli|agent|editor)|cursor is an? (?:ai|code)|windsurf|copilot"
+    r"|gemini[- ]cli|codex cli|aider|devin|open interpreter|semantic kernel|agentscope|fastmcp"
+    r"|agno|hermes[- ]agent|astrbot|nanobot|cowagent|strands[- ]agents?|agent development kit"
+    r"|paperclipai|langroid|ms-agent|[a-z0-9]*chatagents?"
+    r")(?![a-z0-9])", re.I)
+SUPPLY_CHAIN_SIGNAL = re.compile(
+    r"supply[- ]chain|typo-?squat|dependency confusion|embedded malicious code"
+    r"|(?:malicious|trojani[sz]ed|backdoored|compromised|poisoned) "
+    r"(?:(?:npm|pypi|python|open[- ]source|third[- ]party|gradle|plugin) )?"
+    r"(?:packages?|dependenc(?:y|ies)|releases?)(?![a-z])"
+    r"|compromised [a-z0-9_.@/-]+ (?:package|wheel)s?(?![a-z])"
+    r"|(?:was|were) compromised and contained malicious code"
+    r"|malicious versions? (?:of|were|was)|malicious code in (?:npm|pypi)"
+    r"|poisoned (?:model|repositor|checkpoint)", re.I)
+LLM_OUTPUT_SIGNAL = re.compile(
+    r"(?<![a-z0-9])(?:llm|ai|model|assistant|chatbot|agent|gpt)[- ]"
+    r"(?:generated|produced|outputs?|responses?|replies|completions?)(?![a-z])"
+    r"|(?:output|response)s? (?:of|from) (?:the |an? )?(?:llm|ai|language model|model|assistant|chatbot)(?![a-z])"
+    r"|(?<!script was )(?:generated|returned|produced) by (?:the |an? )?"
+    r"(?:llm|ai|language model|model|assistant|chatbot)(?![a-z])", re.I)
+CODE_EXEC_SIGNAL = re.compile(
+    r"code execution|command execution|arbitrary (?:code|commands?)|(?<![a-z])rce(?![a-z])", re.I)
+
+
+def exploit_atlas(attack_vector: str, cvss_vector: str | None = None) -> list[str]:
+    """ATLAS techniques that follow from the attack vector alone."""
+    out = []
+    if attack_vector in CODE_EXEC_VECTORS:
+        out.append("AML.T0050")
+    # Web flaws count unless CVSS says the attack is not remote. The others need CVSS to say it
+    # is remote and needs no user action (opening a malicious model file is not T0049).
+    cvss = f"/{cvss_vector or ''}/"
+    if attack_vector in WEB_VECTORS:
+        reachable = not re.search(r"/AV:[LPA]/", cvss)
+    else:
+        reachable = "/AV:N/" in cvss and "/UI:N/" in cvss  # CVSS v2 has no UI, so it never counts
+    if attack_vector in EXPLOITABLE_APP_VECTORS and reachable:
+        out.append("AML.T0049")
+    return out
+
+
+def rule_context(title: str | None, affected: str | None, tags: list | None = None) -> str:
+    """The text besides the description that the code rule reads. GitHub's malware advisories say
+    what they are only in a tag; their description is boilerplate with no supply-chain wording."""
+    note = " supply-chain attack" if "malicious-package" in (tags or []) else ""
+    return f"{title or ''} {affected or ''}{note}"
+
+
+def map_owasp_and_atlas(description: str, attack_vector: str, context: str = "",
+                        cvss_vector: str | None = None):
+    """Return (owasp_llm[], owasp_asi[], mitre_atlas[]). `context` is the row's title and
+    affected product: the agentic signal is often the product name."""
     d = (description or "").lower()
-    llm = ["LLM04"]   # default: AI supply chain
-    asi = ["ASI04"]
-    atlas: list[str] = []
+    text = f"{context or ''} {description or ''}"
+    agentic = bool(AGENTIC_SIGNAL.search(text))
+    llm: list[str] = []
+    asi: list[str] = []
+    atlas = exploit_atlas(attack_vector, cvss_vector)
+    executes = attack_vector in CODE_EXEC_VECTORS
 
-    if attack_vector == "rce":
-        llm.append("LLM10"); asi.append("ASI05"); atlas.append("AML.T0050")
-    if attack_vector == "deserialization":
-        llm.append("LLM10"); asi.append("ASI05"); atlas += ["AML.T0010.001", "AML.T0050"]
+    if attack_vector == "supply-chain" or SUPPLY_CHAIN_SIGNAL.search(text):
+        llm.append("LLM04"); asi.append("ASI04"); atlas.append("AML.T0010")
     if attack_vector == "prompt-injection":
-        llm = ["LLM01", "LLM10"]; asi = ["ASI01", "ASI05"]; atlas.append("AML.T0051")
-    if attack_vector in ("ssrf", "path-traversal"):
-        llm.append("LLM10"); asi.append("ASI05")
-        if attack_vector == "ssrf":
-            atlas.append("AML.T0049")
-    if attack_vector == "command-injection":
-        llm.append("LLM10"); asi.append("ASI05"); atlas.append("AML.T0050")
-    if attack_vector == "auth-bypass":
-        asi.append("ASI03")
+        llm.append("LLM01"); asi.append("ASI01"); atlas.append("AML.T0051")
+        if CODE_EXEC_SIGNAL.search(text):
+            executes = True
+            llm.append("LLM10"); atlas.append("AML.T0050")
+    if executes:
+        asi.append("ASI05")
+    if attack_vector in OUTPUT_SINK_VECTORS and LLM_OUTPUT_SIGNAL.search(text):
+        llm.append("LLM10")
     if attack_vector == "info-disclosure":
-        llm.append("LLM02"); asi.append("ASI02")
-        atlas.append("AML.T0024")
-    if attack_vector == "sandbox-escape":
-        llm.append("LLM10"); asi.append("ASI05"); atlas.append("AML.T0050")
-    if attack_vector == "xss":
-        llm.append("LLM10"); asi.append("ASI05")
-    if attack_vector == "sql-injection":
-        llm.append("LLM10"); asi.append("ASI05")
-
-    if "credential" in d or "api key" in d or "secret" in d or "token leak" in d:
-        if "ASI03" not in asi:
-            asi.append("ASI03")
+        llm.append("LLM02"); asi.append("ASI02"); atlas.append("AML.T0024")
+    if (attack_vector == "auth-bypass" or "credential" in d or "api key" in d
+            or "secret" in d or "token leak" in d):
+        asi.append("ASI03")
     if "training data" in d or "data poisoning" in d or "dataset" in d:
-        if "LLM05" not in llm:
-            llm.append("LLM05")
-        if "ASI04" not in asi:
-            asi.append("ASI04")
-        atlas.append("AML.T0020")
+        llm.append("LLM05"); atlas.append("AML.T0020")
     if "model" in d and ("poison" in d or "backdoor" in d):
         atlas.append("AML.T0018")
 
+    if not agentic:
+        asi = []
     return sorted(set(llm)), sorted(set(asi)), sorted(set(atlas))
 
 
@@ -564,7 +627,8 @@ def nvd_to_record(v: dict) -> dict | None:
 
     # Attack vector + mapping
     attack_vector = infer_attack_vector(descr)
-    owasp_llm, owasp_asi, atlas = map_owasp_and_atlas(descr, attack_vector)
+    owasp_llm, owasp_asi, atlas = map_owasp_and_atlas(
+        descr, attack_vector, affected, cvss_vector)
 
     # Title - 1-line synopsis (first sentence, truncated)
     first = re.split(r"(?<=[.!?])\s+", descr.strip(), maxsplit=1)[0]
@@ -854,7 +918,9 @@ def ghsa_to_record(node: dict, malware: bool = False) -> dict | None:
     )
 
     attack_vector = infer_attack_vector(description)
-    owasp_llm, owasp_asi, atlas = map_owasp_and_atlas(description, attack_vector)
+    owasp_llm, owasp_asi, atlas = map_owasp_and_atlas(
+        description, attack_vector,
+        rule_context(node.get("summary"), affected, ["malicious-package"] if malware else None), cvss_vector)
 
     title = (node.get("summary") or description.splitlines()[0])[:200]
 
@@ -1088,7 +1154,8 @@ def osv_to_record(v: dict) -> dict | None:
     affected = f"{pkg.get('ecosystem','').lower()}/{pkg.get('name','')}"
 
     attack_vector = infer_attack_vector(description)
-    owasp_llm, owasp_asi, atlas = map_owasp_and_atlas(description, attack_vector)
+    owasp_llm, owasp_asi, atlas = map_owasp_and_atlas(
+        description, attack_vector, f"{summary} {affected}", cvss_vector)
 
     tags = ["osv"]
     if cve_id:

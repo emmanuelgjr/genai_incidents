@@ -11,6 +11,7 @@ Run after the per-source aggregators have written into ingest/.
 
 from __future__ import annotations
 
+import functools
 import hashlib
 import json
 import os
@@ -25,11 +26,11 @@ from collections import defaultdict
 # Reuse the ingest layer's strict AI-package matcher so the inclusion policy
 # is enforced in exactly one place (INCLUSION.md §4).
 try:
-    from ingest_cve_nvd_expanded import package_is_strongly_ai
+    from ingest_cve_nvd_expanded import map_owasp_and_atlas, package_is_strongly_ai, rule_context
 except ImportError:  # pragma: no cover - script path fallback
     import sys as _sys
     _sys.path.insert(0, str(Path(__file__).resolve().parent))
-    from ingest_cve_nvd_expanded import package_is_strongly_ai
+    from ingest_cve_nvd_expanded import map_owasp_and_atlas, package_is_strongly_ai, rule_context
 
 try:
     import input_guard
@@ -341,6 +342,7 @@ _VECTOR_TO_OWASP_LLM = {
     "membership-inference": ["LLM02"], "model-inversion": ["LLM02"],
     "supply-chain": ["LLM04"],
     "model-poisoning": ["LLM05"], "memory-poisoning": ["LLM05"], "backdoor": ["LLM05"],
+    # Never applied to CVE-type rows; see seed_frameworks_from_vector().
     "rce": ["LLM10"], "xss": ["LLM10"], "sql-injection": ["LLM10"],
     "command-injection": ["LLM10"], "ssrf": ["LLM10"], "path-traversal": ["LLM10"],
     "deserialization": ["LLM10"],
@@ -362,6 +364,49 @@ _VECTOR_TO_ATLAS_SEED = {
 }
 
 
+# Sources whose OWASP and ATLAS codes come from map_owasp_and_atlas(). The build runs the
+# current rule over the committed row instead of trusting the codes stored in it (plan U4).
+CVE_RULE_FILES = frozenset({"cve_nvd_expanded.json", "wave12_cvelistv5.json", "wave12_avid.json"})
+_CODE_FIELDS = ("owasp_llm", "owasp_asi", "mitre_atlas")
+
+
+def rederive_cve_codes(raw: dict, source_file: str | None, vector: str) -> dict:
+    """`raw` with its taxonomy codes set by the current CVE rule. Unchanged for other sources,
+    and for AVID rows that are not CVEs, which that ingest never coded."""
+    if source_file not in CVE_RULE_FILES:
+        return raw
+    if source_file == "wave12_avid.json" and not any(raw.get(f) for f in _CODE_FIELDS):
+        return raw
+    if vector == "other":
+        cwes = raw.get("cwe_ids") or []
+        vector = vector_from_cwes([cwes] if isinstance(cwes, str) else cwes, _cwe_vector_map()) or vector
+    if vector == "info-disclosure" and raw.get("attack_vector") != vector:
+        vector = "other"  # LLM02 needs a leak through the model; do not add it on a derived vector
+    context = rule_context(raw.get("title"), raw.get("affected"), raw.get("tags"))
+    codes = map_owasp_and_atlas(raw.get("description") or "", vector, context, raw.get("cvss_vector"))
+    return {**raw, **dict(zip(_CODE_FIELDS, codes)), lp.CODE_VECTOR_KEY: vector}
+
+
+@functools.lru_cache(maxsize=1)
+def _cwe_vector_map() -> dict:
+    return load_cwe_vector_map()
+
+
+def recode_retained_cve(prior: dict) -> None:
+    """A retained prior is carried forward as published. Those older than `label_method` still
+    hold the CVE ingest's default codes, so run the current rule over them too."""
+    if lp.active(prior) or not any(
+            s.startswith(("CVE-", "GHSA-")) for s in prior.get("source_ids") or []):
+        return
+    context = rule_context(prior.get("title"), prior.get("affected"), prior.get("tags"))
+    codes = map_owasp_and_atlas(prior.get("description") or "", prior.get("attack_vector") or "other",
+                                context, prior.get("cvss_vector"))
+    prior.update(zip(_CODE_FIELDS, codes))
+    prior["nist_ai_rmf"] = []
+    prior.pop("mitre_atlas_tactics", None)
+    fill_taxonomy(prior)
+
+
 def seed_frameworks_from_vector(entry: dict) -> None:
     """Seed OWASP/NIST/ATLAS from the (finalized) attack_vector, but only for
     entries that have no framework mapping at all. Never overrides an existing
@@ -370,6 +415,10 @@ def seed_frameworks_from_vector(entry: dict) -> None:
             or entry.get("mitre_atlas") or entry.get("nist_ai_rmf")):
         return
     av = (entry.get("attack_vector") or "").strip()
+    # map_owasp_and_atlas() left this row without a code on purpose: a DoS or an XSS in any
+    # library is not an LLM risk. Its vector alone is no reason to add one here.
+    if lp.cve_coded(entry):
+        return
     llm = _VECTOR_TO_OWASP_LLM.get(av)
     if llm:
         entry["owasp_llm"] = list(llm)
@@ -1108,6 +1157,24 @@ def normalize_entry(raw: dict, source_file: str | None = None) -> dict | None:
         if len(desc) < 20:
             return None
 
+    raw_vec = (raw.get("attack_vector") or "").lower().strip()
+    raw_vec = _ATTACK_VECTOR_NORMALIZE.get(raw_vec, raw_vec)
+    vec_origin = "raw"  # C1
+    if not raw_vec or raw_vec == "other":
+        # WS0-T3 label-seed decoupling (spec Sec 2(a)): AIAAIC-origin entries
+        # classify from the structured `aiaaic_ethical_tags` seed, never the
+        # published `description` -- see _aiaaic_seed_text.
+        seed_text = _vector_seed_text(raw)
+        classify_text = (title or "") + " " + (seed_text if seed_text is not None else (desc or ""))
+        classified = classify_attack_vector(classify_text)
+        if classified:
+            raw_vec = classified
+            vec_origin = "rule"
+        else:
+            raw_vec = "other"
+            vec_origin = "default"
+    raw = rederive_cve_codes(raw, source_file, raw_vec)
+
     # Normalize OWASP codes
     llm = [c[:5] for c in (raw.get("owasp_llm") or []) if isinstance(c, str) and c.upper().startswith("LLM")]
     asi = [c[:5] for c in (raw.get("owasp_asi") or []) if isinstance(c, str) and c.upper().startswith("ASI")]
@@ -1146,22 +1213,6 @@ def normalize_entry(raw: dict, source_file: str | None = None) -> dict | None:
         re.sub(r"^AIID-(\d+)-OECD$", r"AIID-\1", s) for s in src_ids
     ]
 
-    raw_vec = (raw.get("attack_vector") or "").lower().strip()
-    raw_vec = _ATTACK_VECTOR_NORMALIZE.get(raw_vec, raw_vec)
-    vec_origin = "raw"  # C1
-    if not raw_vec or raw_vec == "other":
-        # WS0-T3 label-seed decoupling (spec Sec 2(a)): AIAAIC-origin entries
-        # classify from the structured `aiaaic_ethical_tags` seed, never the
-        # published `description` -- see _aiaaic_seed_text.
-        seed_text = _vector_seed_text(raw)
-        classify_text = (title or "") + " " + (seed_text if seed_text is not None else (desc or ""))
-        classified = classify_attack_vector(classify_text)
-        if classified:
-            raw_vec = classified
-            vec_origin = "rule"
-        else:
-            raw_vec = "other"
-            vec_origin = "default"
     severity, sev_origin = _severity_and_origin(raw.get("severity"))  # C1
 
     entry = {
@@ -1297,6 +1348,8 @@ def normalize_entry(raw: dict, source_file: str | None = None) -> dict | None:
              "category": "raw" if raw.get("category") else "default"},
             {"security_keywords": _SECURITY_KEYWORDS_FOR_CORPUS},
         )
+        if lp.CODE_VECTOR_KEY in raw:
+            lp.mark_cve_coded(entry)
     fill_taxonomy(entry)
     maybe_rewrite_cve_title(entry)
     return entry
@@ -3794,6 +3847,7 @@ def main():
         # Carried verbatim, so it would bypass the pinned-ATLAS translation and
         # tactic links applied to fresh rows; apply that (and only that) here.
         before = json.dumps(prior, sort_keys=True)
+        recode_retained_cve(prior)
         refresh_atlas_codes(prior)
         # D139: AFTER refresh_atlas_codes, which would re-add a cleared tactic.
         # `updated` moves on the NET change, so an add-then-clear that nets to

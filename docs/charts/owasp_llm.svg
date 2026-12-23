@@ -2,33 +2,33 @@
 <rect x="0" y="0" width="100%" height="100%" fill="white"/>
 <text x="12" y="18" font-weight="600">OWASP LLM Top 10 (2026) — incident coverage</text>
 <text x="212" y="47" text-anchor="end" fill="#333">LLM01 · Prompt Injection</text>
-<rect x="220" y="36" width="32.0" height="14" fill="#0a58ca" rx="2"><title>Prompt Injection: 552</title></rect>
-<text x="258.0" y="47" fill="#666">552</text>
+<rect x="220" y="36" width="104.6" height="14" fill="#0a58ca" rx="2"><title>Prompt Injection: 562</title></rect>
+<text x="330.6" y="47" fill="#666">562</text>
 <text x="212" y="69" text-anchor="end" fill="#333">LLM02 · Sensitive Information Disclosure</text>
-<rect x="220" y="58" width="62.9" height="14" fill="#0a58ca" rx="2"><title>Sensitive Information Disclosure: 1,087</title></rect>
-<text x="288.9" y="69" fill="#666">1,087</text>
+<rect x="220" y="58" width="202.3" height="14" fill="#0a58ca" rx="2"><title>Sensitive Information Disclosure: 1,087</title></rect>
+<text x="428.3" y="69" fill="#666">1,087</text>
 <text x="212" y="91" text-anchor="end" fill="#333">LLM03 · Excessive Agency</text>
-<rect x="220" y="80" width="46.0" height="14" fill="#0a58ca" rx="2"><title>Excessive Agency: 794</title></rect>
-<text x="272.0" y="91" fill="#666">794</text>
+<rect x="220" y="80" width="147.8" height="14" fill="#0a58ca" rx="2"><title>Excessive Agency: 794</title></rect>
+<text x="373.8" y="91" fill="#666">794</text>
 <text x="212" y="113" text-anchor="end" fill="#333">LLM04 · Supply Chain</text>
-<rect x="220" y="102" width="480.0" height="14" fill="#0a58ca" rx="2"><title>Supply Chain: 8,292</title></rect>
-<text x="706.0" y="113" fill="#666">8,292</text>
+<rect x="220" y="102" width="105.9" height="14" fill="#0a58ca" rx="2"><title>Supply Chain: 569</title></rect>
+<text x="331.9" y="113" fill="#666">569</text>
 <text x="212" y="135" text-anchor="end" fill="#333">LLM05 · Data and Model Poisoning</text>
-<rect x="220" y="124" width="11.2" height="14" fill="#0a58ca" rx="2"><title>Data and Model Poisoning: 194</title></rect>
-<text x="237.2" y="135" fill="#666">194</text>
+<rect x="220" y="124" width="34.6" height="14" fill="#0a58ca" rx="2"><title>Data and Model Poisoning: 186</title></rect>
+<text x="260.6" y="135" fill="#666">186</text>
 <text x="212" y="157" text-anchor="end" fill="#333">LLM06 · Unbounded Consumption</text>
-<rect x="220" y="146" width="2.5" height="14" fill="#0a58ca" rx="2"><title>Unbounded Consumption: 43</title></rect>
-<text x="228.5" y="157" fill="#666">43</text>
+<rect x="220" y="146" width="8.0" height="14" fill="#0a58ca" rx="2"><title>Unbounded Consumption: 43</title></rect>
+<text x="234.0" y="157" fill="#666">43</text>
 <text x="212" y="179" text-anchor="end" fill="#333">LLM07 · Misinformation</text>
-<rect x="220" y="168" width="149.3" height="14" fill="#0a58ca" rx="2"><title>Misinformation: 2,579</title></rect>
-<text x="375.3" y="179" fill="#666">2,579</text>
+<rect x="220" y="168" width="480.0" height="14" fill="#0a58ca" rx="2"><title>Misinformation: 2,579</title></rect>
+<text x="706.0" y="179" fill="#666">2,579</text>
 <text x="212" y="201" text-anchor="end" fill="#333">LLM08 · Hidden Context Exposure</text>
-<rect x="220" y="190" width="42.4" height="14" fill="#0a58ca" rx="2"><title>Hidden Context Exposure: 732</title></rect>
-<text x="268.4" y="201" fill="#666">732</text>
+<rect x="220" y="190" width="136.2" height="14" fill="#0a58ca" rx="2"><title>Hidden Context Exposure: 732</title></rect>
+<text x="362.2" y="201" fill="#666">732</text>
 <text x="212" y="223" text-anchor="end" fill="#333">LLM09 · Vector and Embedding Weaknesses</text>
-<rect x="220" y="212" width="1.3" height="14" fill="#0a58ca" rx="2"><title>Vector and Embedding Weaknesses: 22</title></rect>
-<text x="227.3" y="223" fill="#666">22</text>
+<rect x="220" y="212" width="4.1" height="14" fill="#0a58ca" rx="2"><title>Vector and Embedding Weaknesses: 22</title></rect>
+<text x="230.1" y="223" fill="#666">22</text>
 <text x="212" y="245" text-anchor="end" fill="#333">LLM10 · Improper Output Handling</text>
-<rect x="220" y="234" width="288.6" height="14" fill="#0a58ca" rx="2"><title>Improper Output Handling: 4,986</title></rect>
-<text x="514.6" y="245" fill="#666">4,986</text>
+<rect x="220" y="234" width="254.8" height="14" fill="#0a58ca" rx="2"><title>Improper Output Handling: 1,369</title></rect>
+<text x="480.8" y="245" fill="#666">1,369</text>
 </svg>

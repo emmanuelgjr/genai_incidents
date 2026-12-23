@@ -210,7 +210,7 @@ committed `ingest/*.json` file to the ingest code that produced them.
 | `source-provided` | Copied from the row's input record; no pipeline rule, table or default chose it. Includes a 1:1 rename of the same attribute into this vocabulary. | NVD `baseSeverity`; GHSA's rating (`MODERATE` is renamed `Medium`); AIRI's 0-3 severity; MITRE's own case-study techniques and tactics; codes in a hand-curated input file |
 | `rule` | A deterministic rule over the row's own content: a keyword, regex or name pattern, a condition on other fields, or a per-source constant that is an assessment. | the attack-vector regexes; OECD/AIID keyword tables; `quality_tier` and `corpus` classifiers; every NVD row is `vulnerability-disclosure` |
 | `mapping-table` | A crosswalk from another label or an upstream category value. | OWASP to ATLAS/NIST (`fill_taxonomy`); attack_vector to OWASP; CWE to attack_vector; ATLAS technique to tactic (pinned release); AIAAIC ethical issue or AIRI subdomain to OWASP |
-| `default` | The pipeline could not show that any source, rule or table chose the value: a fallback branch, an unconditional placeholder that fires on every row regardless of content, or a value the committed inputs cannot tell apart from one (see the ambiguity rule below). | `severity: Medium` when no severity was found; `attack_vector: other`; `corpus: security` when no keyword fired; the CVE ingest's `LLM04` and `ASI04` |
+| `default` | The pipeline could not show that any source, rule or table chose the value: a fallback branch, an unconditional placeholder that fires on every row regardless of content, or a value the committed inputs cannot tell apart from one (see the ambiguity rule below). | `severity: Medium` when no severity was found; `attack_vector: other`; `corpus: security` when no keyword fired |
 | `override` | Set by [`data/curation_overrides.json`](../data/curation_overrides.json). | a maintainer's severity or `quality_tier` decision |
 | `assisted` | Reserved for model-proposed labels applied through the override path (plan C4). | none yet |
 
@@ -249,8 +249,7 @@ record or from this project's heuristics (`rule`, `mapping-table`).
 - Whether a heuristic label is *correct*. `rule` and `mapping-table` name the route, not
   its accuracy; measured error rates are in [`LABEL_QUALITY.md`](LABEL_QUALITY.md).
 - The chain behind a `mapping-table` value. A value mapped from a defaulted label reads
-  `mapping-table`, not `default`: `AML.T0010` mapped from the CVE ingest's default `LLM04`
-  is `mapping-table`, so read the source label's own method too.
+  `mapping-table` even when that label is weak, so read the source label's own method too.
 - How a hand-curated input file's author chose a value. For the eight hand-curated files
   (`ingest/aiaaic_incidents.json`, `aiid_incidents.json`, `arxiv_incidents.json`,
   `atlas_incidents.json`, `avid_owasp_incidents.json`, `cve_incidents.json`,
@@ -291,7 +290,7 @@ ingest file missing from this table fails `tests/test_label_method.py`):
 
 | Input file | Producing code | Attribution |
 |---|---|---|
-| `cve_nvd_expanded.json`, `wave12_cvelistv5.json`, `wave12_avid.json` | `ingest_cve_nvd_expanded.py::map_owasp_and_atlas` (reused by `ingest_cvelistv5.py`, `ingest_avid.py`) | OWASP/ATLAS codes split by calling the ingest function itself: the unconditional `LLM04`/`ASI04` are `default`, the attack_vector cells `mapping-table`, the description keywords `rule`. `severity`: the record's CVSS rating `source-provided` (NVD with a score, GHSA's own rating, cvelistV5/AVID `baseSeverity`); NVD without a score and every OSV-created row are `default`. `attack_vector`, `category`, `quality_tier`: `rule`. |
+| `cve_nvd_expanded.json`, `wave12_cvelistv5.json`, `wave12_avid.json` | `ingest_cve_nvd_expanded.py::map_owasp_and_atlas` (reused by `ingest_cvelistv5.py`, `ingest_avid.py`) | OWASP/ATLAS codes: the build runs the current rule over the committed row and ignores codes stored in it. A code the attack vector alone gives is `mapping-table`; one that also needed the title, description, affected product, malware tag or CVSS vector is `rule`. No code is a `default`. `severity`: the record's CVSS rating `source-provided` (NVD with a score, GHSA's own rating, cvelistV5/AVID `baseSeverity`); NVD without a score and every OSV-created row are `default`. `attack_vector`, `category`, `quality_tier`: `rule`. |
 | `oecd_aim_full_incidents.json` | `ingest_oecd_aim.py` keyword table and severity lists | codes, vector, category `rule`; `severity` High/Critical `rule`, Medium `default`; `corpus` see the ambiguity rule above |
 | `aiid_full.json` | `scrape_aiid.py` `TAXONOMY_RULES` / `severity_for` | codes, vector, category `rule`; `severity` Medium `default`, else `rule` |
 | `aiid_oecd_relationships.json` | `ingest_external.py` bridge placeholders | `severity` `default`; `category` `rule` |

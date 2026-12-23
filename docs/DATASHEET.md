@@ -11,6 +11,8 @@ OWASP Top 10 for Agentic Applications, NIST AI RMF, MITRE ATLAS), plus a compani
 MAESTRO architectural-layer mapping and an experimental VERIS 1.4.1
 crosswalk — so developers, AppSec/threat-intel teams, and researchers can
 query, pivot, and cite incidents instead of re-scraping scattered trackers.
+An entry has a code only where something in it supports one, so many CVE entries
+have none.
 See TAXONOMIES.md for the full picture, including which taxonomies are
 core, companion, or experimental. This dataset draws on other incident
 trackers (AIID, MIT AI Risk Repository, AVID, and others; see the

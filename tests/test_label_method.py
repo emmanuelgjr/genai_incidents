@@ -7,7 +7,7 @@ Three kinds of check, each with an input that makes it fail (working agreement 6
   and the schema reject the same shapes in a published file. Proven by fixtures and by a
   build with one assignment removed.
 * CODE PATHS: a tmp build over hand-written ingest rows asserts the method each path
-  records (NVD/GHSA/OSV severity, the CVE default codes, the vector table, fill_taxonomy,
+  records (NVD/GHSA/OSV severity, the CVE codes, the vector table, fill_taxonomy,
   the classifiers, an override, a merge, a retained prior).
 * INDEPENDENT DERIVATION: over the committed corpus, expected methods are re-derived from the
   raw inputs (ingest/*.json joined to rows by source id, data/curation_overrides.json) by
@@ -203,7 +203,10 @@ def _cve_rows():
     osv = {**nvd, "source_id": "PYSEC-2099-1", "cve_id": None, "title": "OSV row",
            "osv_id": "PYSEC-2099-1", "severity": "Medium", "cvss_score": None, "tags": ["osv"],
            "references": [{"url": "https://osv.dev/vulnerability/PYSEC-2099-1"}]}
-    return [nvd, nvd_nocvss, ghsa, osv]
+    agent = {**nvd, "source_id": "CVE-2099-0004", "cve_id": "CVE-2099-0004", "title": "Agent row",
+             "description": "A flaw in an MCP server lets a remote attacker run commands.",
+             "references": [{"url": "https://nvd.nist.gov/vuln/detail/CVE-2099-0004"}]}
+    return [nvd, nvd_nocvss, ghsa, osv, agent]
 
 
 def _hand_rows():
@@ -243,12 +246,13 @@ def test_build_records_the_method_of_each_code_path(tmp_path, monkeypatch):
     _, rows = _build(tmp_path, monkeypatch)
     nvd = rows["CVE-2099-0001"]
     assert _methods(nvd, "severity") == "source-provided"            # NVD baseSeverity
-    assert _methods(nvd, "owasp_llm") == {"LLM04": "default", "LLM10": "mapping-table"}
-    assert _methods(nvd, "owasp_asi") == {"ASI04": "default", "ASI05": "mapping-table"}
+    assert nvd["owasp_llm"] == nvd["owasp_asi"] == []                # stored codes are re-derived (U4)
     atlas = _methods(nvd, "mitre_atlas")
     assert atlas["AML.T0050"] == "mapping-table"                     # vector cell
-    assert set(atlas.values()) == {"mapping-table"}                  # + fill_taxonomy (from LLM04)
-    assert set(_methods(nvd, "nist_ai_rmf").values()) == {"mapping-table"}
+    assert set(atlas.values()) == {"mapping-table"}
+    agent = rows["CVE-2099-0004"]
+    assert _methods(agent, "owasp_asi") == {"ASI05": "rule"}         # vector + agentic text
+    assert set(_methods(agent, "nist_ai_rmf").values()) == {"mapping-table"}
     assert set(_methods(nvd, "mitre_atlas_tactics").values()) == {"mapping-table"}
     assert _methods(nvd, "attack_vector") == "rule"
     assert _methods(nvd, "category") == "rule"
@@ -264,9 +268,9 @@ def test_build_records_the_method_of_each_code_path(tmp_path, monkeypatch):
     # NVD "Medium" is a default (no CVSS); the hand row's "Medium" is source-provided;
     # equal severities keep the stronger method.
     assert merged["severity"] == "Medium" and _methods(merged, "severity") == "source-provided"
-    # LLM10: mapping-table on the NVD member, source-provided on the hand member -> stronger.
-    assert _methods(merged, "owasp_llm")["LLM10"] == "source-provided"
-    assert _methods(merged, "owasp_llm")["LLM04"] == "default"
+    # T0050 is on both members: a table on the NVD one, and via the hand row's own LLM10.
+    assert _methods(merged, "owasp_llm") == {"LLM10": "source-provided"}
+    assert _methods(merged, "mitre_atlas")["AML.T0050"] == "mapping-table"
 
     plain = rows["RES-hand-2"]
     assert plain["severity"] == "Medium" and _methods(plain, "severity") == "default"
@@ -304,7 +308,7 @@ def test_label_method_does_not_bump_updated(tmp_path, monkeypatch):
     monkeypatch.setattr(m, "utc_today", lambda: __import__("datetime").date(2099, 12, 31))
     _, rows2 = _build(tmp_path, monkeypatch)
     assert {k: (e["updated"], e["last_seen"]) for k, e in rows2.items()} == first
-    assert _methods(rows2["CVE-2099-0001"], "owasp_llm")["LLM04"] == "rule"   # it did change
+    assert _methods(rows2["CVE-2099-0001"], "mitre_atlas")["AML.T0050"] == "rule"   # it did change
 
 
 def test_retained_prior_keeps_its_published_label_method(tmp_path, monkeypatch):
@@ -416,16 +420,17 @@ def derive_mismatches(rows, idx, curation):
                 cov["tactics-table"] += 1
                 if set(lm["mitre_atlas_tactics"]) != {"mapping-table"}:
                     bad.append((e["id"], "mitre_atlas_tactics", "mapping-table", lm["mitre_atlas_tactics"]))
-            # (f) every member is a CVE-family ingest row that carries LLM04 while its own
-            #     vector is not prompt-injection: LLM04 is the ingest's unconditional default.
+            # (f) the only member is a CVE-family ingest row and it is not labelled supply-chain:
+            #     LLM04 can only come from a rule over the text (plan U4). A merged row can
+            #     carry LLM04 from a member whose own vector is supply-chain.
             if ("LLM04" in (e.get("owasp_llm") or []) and "owasp_llm" not in ov
-                    and all(n in CVE_FAMILY and "LLM04" in (r.get("owasp_llm") or [])
-                            and (r.get("attack_vector") or "") != "prompt-injection"
-                            for n, r in members)):
+                    and e.get("attack_vector") != "supply-chain"
+                    and len(e["source_ids"]) == 1
+                    and all(n in CVE_FAMILY for n, r in members)):
                 cov["cve-llm04"] += 1
                 got = dict(zip(e["owasp_llm"], lm["owasp_llm"]))["LLM04"]
-                if got != "default":
-                    bad.append((e["id"], "owasp_llm:LLM04", "default", got))
+                if got != "rule":
+                    bad.append((e["id"], "owasp_llm:LLM04", "rule", got))
     return bad, cov
 
 
