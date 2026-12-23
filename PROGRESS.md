@@ -1535,6 +1535,25 @@ The gate then re-runs only the Verification blocks plus string checks.
       - an arXiv 2609.16004 conflict (10 categories, 0-5) is unread;
       - 6 questions for the user; outreach drafted and unsent.
     - **GATE DISPATCHED** `gate-d209` (detached worktree C:/repos/gi-wt-gate-d209 @36fd6a62). The crux check, by a different route: download the current AIID snapshot (a reviewer read), list its classifications_* CSV headers, and look for harm-severity columns. Also raw curl of the tracker pages and the arXiv text. The gate runs no local suite (process change); CI covers it.
+  - **⛔ D209 BOUNCE #1 (gate-d209 on 36fd6a62): 8 defects.** The raw HTML/JS, the AIID snapshot and the arXiv PDF refute several WebFetch absence findings. Condensed (agreement 5):
+    1. **Two data channels exist:**
+       - a published Google Sheet with the level definitions;
+       - an undocumented Vercel JSON API (`airi-echarts-visualizations.vercel.app/api/data/incidents?src=incidents-arcola&…&incidentId=N`). /api/sync-status gives "incidents-arcola" 1898 records (pilot, nightly) and a legacy "incidents" set of 1497.
+       - The host's robots.txt is HTTP 401 and no terms are stated, so fetchability is not established.
+    2. **The AIID snapshot does NOT carry the ratings.** backup-20261221100610 is 170,315,619 B; its MIT namespace has 9 short_names, none of them severity; "Catastrophic" and "Arcola" occur 0 times. §8's premise is refuted, so outreach is the live branch.
+    3. The level and category names are established from embed.js: 1 Negligible / 2 Minor / 3 Substantial / 4 Severe / 5 Catastrophic, plus the 13 categories.
+    4. Each category is rated Direct AND Indirect (26 per incident). Upstream publishes `highestSeverityScore` (the direct max) and severitySumDirect, plus LLM free text.
+    5. Model and prompt are exposed per incident (Arcola: gemini-3.5-flash / aiid.v2.1; legacy: claude-sonnet-4).
+    6. arXiv 2609.16004 is the legacy export (1498 incidents, 10 dimensions, 0-5). **Version drift is measured:** incident 1 is rated 3 (legacy) vs 2 (Arcola).
+    7. **The landing-page JSON-LD declares the "AI Incident Tracker" Dataset CC BY 4.0, naming severity.** UNKNOWN can survive only on stated grounds (legacy-vs-pilot, Arcola vendor output, the AIID share-alike lineage).
+    8. Coverage of our AIID subset is essentially complete (all 1,769 cited AIID ids are in the MIT set).
+    - **Advisories:**
+      - the outreach should cite the 2026-07-29 airisk@mit.edu email (no reply on record);
+      - ingest numeric/enum fields only;
+      - 16,074 is the row count, not incident_count;
+      - AIID Terms' "no derivative works without permission" clause is a WS0 flag.
+    - **Evidence:** about 15 reviewer curl reads (not ingest; 3 API probes); untrusted downloads parsed with -I; reports.* never extracted. CI validate/windows pending at verdict time.
+    - **Redispatched to `d209-eval`** (same instance, first bounce): dated corrections, an Update section with the gate figures [A], and §8 / §11 re-derived.
   - **DISPATCHED D200 ingest:** pipeline-engineer `d200-ingest`; worktree C:/repos/gi-wt-d200; branch ws4/d200-swarmproof-ingest-2026-12-23 @d2e500f6, pushed. The brief requires:
     - the 2026.11.3 asset pinned by sha256 via ingest/common.py, stripped to the admitted fields;
     - join-before-add on AIID/OECD/CVE + reviewed title, not URL alone, with a fire-proven matcher;
