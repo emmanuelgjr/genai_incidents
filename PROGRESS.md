@@ -14,9 +14,9 @@ run and the numbered defects. Long evidence goes in `docs/audits/`. Archive this
 |---|---|---|
 | U1 finish D209 | PR #161 at `6d091fd2`, CI green | Merge (R0) |
 | U1 finish D200 | Built at `f4205f53`, CI green, not gated | One R2 gate, then merge |
-| U1 replies | Drafted | User posts #148 and #88 |
-| U2 site | Branch `ws6/site-revamp-2026-12-23` | User reviews the PR |
-| U3 false `rce` labels | Blocked | User rules RU-06 |
+| U1 replies | **Done** 2026-12-23: posted on #148 and #88 | - |
+| U2 site | PR #162 at `2623dfa7`, CI green | One R1 review, then user merges |
+| U3 false `rce` labels | PR #164 at `dc8f2371`, gate PASS once CI is green | User merges |
 | U4 CVE default codes | Todo | After U3 |
 | U5 release v2.15.0 | Todo | After U1 to U4 |
 | U6 MIT harm severity | Todo | After U5 |
@@ -25,8 +25,7 @@ run and the numbered defects. Long evidence goes in `docs/audits/`. Archive this
 
 ## Decisions waiting on the user
 
-1. **RU-06 (blocks U3):** allow one label-only change to the frozen OECD input? Recommended: yes.
-2. RU-01, 04, 05 and 09 to 20 are still unruled. None blocks this phase.
+1. RU-01, 04, 05 and 09 to 20 are still unruled. None blocks this phase.
 
 ## User rulings
 
@@ -37,6 +36,8 @@ run and the numbered defects. Long evidence goes in `docs/audits/`. Archive this
      `severity`.
 - **D213, 2026-12-23:** review by risk (R0 to R2 in `CLAUDE.md`) replaces a full gate on every task, and wording alone
   never bounces a task. The next phase is about usefulness (plan v2).
+- **D214, 2026-12-23 (closes RU-06):** one label-only change to the frozen OECD file is approved, to remove the false
+  "remote code execution" labels. OECD stays held otherwise (D114).
 
 ## Open follow-ups
 
@@ -44,8 +45,16 @@ run and the numbered defects. Long evidence goes in `docs/audits/`. Archive this
 - D206: 187 multi-advisory rows outside #88. D207: the #88 suppress list also drops GenAI CVEs such as CVE-2025-53773;
   needs a ruling.
 - D208: the robots check ignores RFC 9309 wildcards. Fix before adding any new source.
+- From gate-r37: the merge rule `\bsuicid\w+` labels military "suicide drone" rows `unsafe-advice` (INC-06431, 05716,
+  02020, 13334, 14707); INC-06431 also keeps `LLM10` and `AML.T0050`; INC-00599 looks wrong as `supply-chain`; the
+  "ransomware" rule sets `rce` on 12 OECD-only rows, several of them general news.
 - D200's docs still say the title question is undecided. Correct this in the same gate.
 
 ## Log
 
 - 2026-12-23: plan v2 and this board written; v1.1 and the old log archived unedited.
+- 2026-12-23: GitHub repo description no longer says "Single source of truth".
+- 2026-12-23: U3 gate-r37 BOUNCE on `e05ac7f2`, 4 defects: false `dos` vectors from article titles; true code-execution
+  labels removed; "page text was never kept" untrue, with 67 severities wrongly lowered; one wrong count.
+- 2026-12-23: U3 gate-r37 PASS on `dc8f2371`, once CI is green (Validate run 51410283384). 1,820 rows change, same IDs;
+  OECD-only `rce` 1,372 to 18. The relabel reads OECD's summary from git history and publishes only derived labels.

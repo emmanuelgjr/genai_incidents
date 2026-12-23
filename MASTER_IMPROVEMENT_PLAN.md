@@ -28,8 +28,7 @@ Review levels (R0 to R2) are defined in `CLAUDE.md`.
 ### U1 · Ship what is finished (R0 and R2, small)
 - Merge PR #161 (MIT harm-severity evaluation). Documents only, CI green.
 - Gate and merge the swarmproof import: branch `ws4/d200-swarmproof-ingest-2026-12-23`, 82 new entries.
-- The user posts the two drafted replies: #148 (`docs/audits/D198-swarmproof-reply-draft-2026-12-20.md`) and
-  #88 (`docs/audits/D203-issue88-update-draft-2026-12-23.md`).
+- The two drafted replies on #148 and #88: posted 2026-12-23.
 - **Done when:** both branches are merged and both issues have a reply.
 
 ### U2 · Rebuild the site around finding a case (R1, medium)
@@ -38,14 +37,13 @@ Review levels (R0 to R2) are defined in `CLAUDE.md`.
 - Automatic labels marked as automatic; charts say they show collection, not frequency; an Atom feed and a sitemap.
 - **Done when:** merged, the live site serves it, and axe, Lighthouse (90 or more) and the 380px check pass.
 
-### U3 · Remove the false "remote code execution" labels (R2, medium) · **needs ruling RU-06**
-`scripts/ingest_oecd_aim.py` matches the letters `rce` inside words such as "source" and "enforcement". The original
-page text was not kept, and the OECD input is frozen (D114), so a plain re-run is not possible.
-- **Recommended:** allow one label-only change to the frozen file. Match whole words only, and re-derive the labels from
-  the title. Where the title shows no code execution, use the vector it does support, or `other`, and set severity by the
-  same rules without the `rce` hit.
-- **Done when:** no OECD-only entry is labelled `rce` without a whole-word code-execution term in its title; IDs and entry
-  count are unchanged; the field-level delta is published; a test fails on the word "source".
+### U3 · Remove the false "remote code execution" labels (R2, medium) · ruled in D214, PR #164
+`scripts/ingest_oecd_aim.py` matches the letters `rce` inside words such as "source" and "enforcement". The OECD
+input is frozen (D114), so a plain re-run is not possible.
+- One label-only change to the frozen file: match whole words only, and re-derive the labels from titles, the row's own
+  codes and OECD's summary in git history. Only derived labels are published.
+- **Done when:** no OECD-only entry is labelled `rce` because of letters inside another word; IDs and entry count are
+  unchanged; the field-level delta is published; a test fails on the word "source".
 
 ### U4 · Stop default taxonomy codes on CVEs (R2, medium) · ruled in RU-02 and RU-03
 Register items R33, R34 and R39. CVE rows get supply-chain codes by default, code-execution codes sit on rows that do not
@@ -54,7 +52,7 @@ signal, `AML.T0049` for exploitable apps, and ASI codes only on an agentic signa
 - **Done when:** the default is gone, the delta is published, and `make benchmark-atlas` shows no F1 drop over 2 points.
 
 ### U5 · Release v2.15.0 (R2, small)
-One release gate, after U1 to U4. If U3 is not ruled, ship without it and list it as a known issue.
+One release gate, after U1 to U4.
 
 ### U6 · MIT harm severity (R2, medium) · ruled in D210
 Schema field `harm_severity` (13 direct ratings plus the upstream highest score), never feeding `severity`; then the
@@ -76,7 +74,7 @@ block it.
 |---|---|---|
 | Unique repo visitors per 14 days | 49 | 150 |
 | Outside users, citations or contributions gained | 0 | 3 |
-| OECD-only entries labelled `rce` without support in the title | about 1,337 | 0 |
+| OECD-only entries labelled `rce` | 1,372 | 18 or fewer |
 | Gated tasks that bounce | 68% | under 25% |
 
 ## Not now
