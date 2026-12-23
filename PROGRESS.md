@@ -1441,6 +1441,26 @@ The gate then re-runs only the Verification blocks plus string checks.
     4. D205: the split of the 18 with old id on primary, the split_applied fix, the AI-relevance re-gate and the field delta. The user's per-id authorization comes before merge.
     5. D206: the audit of the 187 outside-population rows plus the 3 round-up rows.
   - **Main CI after #157 (5b333962):** CodeQL and a11y success; Validate, Windows and Pages in progress when this was written.
+  - **✅ D198 DONE: gate-d198 final changed-lines PASS on 220afe94, MERGED → d2e500f6 (#156).** Verdict as returned (agreement 5), condensed:
+    - **DEFECTS: none.** All 8 factual sentences hold by the gate's own route:
+      - the D200(2) text; upstream mappings.yaml:13 "(2025)" vs DATA_DICTIONARY:45; 8/8 AIID; 15/30 and 14/30; invariant 10 at MASTER_IMPROVEMENT_PLAN:50; LICENSE-DATA byte-identical to the CC BY 4.0 legalcode;
+      - **only release 2026.11.3 ships SHA256SUMS** (2026.10–2026.11.2 have none). Its incidents.json line 8b7f6b9a… equals the sha256 of the 1,527,570 B asset. The ingest must note that older tags have no checksum.
+    - No date commitments; scope within D200(2); only the public handle @MarouaBoud; 3,392 B, 0 control bytes, 0 CR.
+    - **CI on 220afe94 green:** Validate 51349759943, Windows 51349759996, a11y 51349760153, required-gate, package-compat, CodeQL.
+    - Foreman pre-PASS checks: porcelain empty (main tree and gi-wt-d198); merge-tree clean.
+    - **The reply for #148 is ready to post (the user posts):** docs/audits/D198-swarmproof-reply-draft-2026-12-20.md, section "Reply".
+  - **FINDING (foreman [R], 2026-12-23): the #88 exclusions swallow GenAI CVEs.**
+    - `exclude_suppress_source_ids` (1,297 static keys captured in July from the 25 non-GenAI exclude buckets) includes **CVE-2025-53773 (GitHub Copilot RCE)** and **CVE-2026-42271**. Both are GenAI-relevant and are present in ingest (cve_incidents.json, cve_nvd_expanded.json, cisa_kev.json).
+    - The suppression drops them BEFORE dedupe, so they are **missing from the corpus as collateral**: they were bridged into a non-GenAI bucket at capture time. No AI-relevance re-gate was applied to exclude-bucket constituents (the manifest asks for one only for splits).
+    - **New follow-up D207 (OPEN, WS4; needs the user's ruling before any change):** audit the 1,297 suppressed keys for GenAI-relevant constituents. D200 is briefed to measure this read-only as input.
+  - **DISPATCHED D200 ingest:** pipeline-engineer `d200-ingest`; worktree C:/repos/gi-wt-d200; branch ws4/d200-swarmproof-ingest-2026-12-23 @d2e500f6, pushed. The brief requires:
+    - the 2026.11.3 asset pinned by sha256 via ingest/common.py, stripped to the admitted fields;
+    - join-before-add on AIID/OECD/CVE + reviewed title, not URL alone, with a fire-proven matcher;
+    - INCLUSION §1 for hazards;
+    - explicit reporting of the 4 records dropped by #88 suppression (no suppress-list change);
+    - a full per-entity field delta against a control rebuild;
+    - the SOURCE_LICENSES row plus the NOTICE-DATA/dep5 "thirteen" updates;
+    - tests, the full suite in a numpy≥2 venv, and the benchmark --check.
 
 ## 🧭 2026-12-01: USER GOAL (part 4): "hard audit the whole repository, apply carlini loop. check opportunity for improvements and build the next phase T2 etc."
 
