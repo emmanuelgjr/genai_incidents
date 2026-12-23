@@ -1,0 +1,1009 @@
+{
+ "export_schema_version": "1.0",
+ "generated_at": "2026-11-12T00:00:00Z",
+ "taxonomy_version": "1.0",
+ "count": 10,
+ "incidents": [
+  {
+   "schema_version": "SENTINEL-schema_version",
+   "taxonomy_version": "SENTINEL-taxonomy_version",
+   "incident_id": "2025-echoleak-m365-copilot",
+   "title": "EchoLeak: zero-click prompt injection could exfiltrate Microsoft 365 Copilot context",
+   "summary": "SENTINEL-summary 2025-echoleak-m365-copilot",
+   "date": "2025-06-11",
+   "incident_type": "hazard",
+   "status": "SENTINEL-status",
+   "confidence": "SENTINEL-confidence",
+   "severity": "SENTINEL-severity",
+   "severity_rationale": "SENTINEL-severity_rationale",
+   "system": {
+    "framework": "Microsoft 365 Copilot (RAG assistant)",
+    "models": [],
+    "tools": [
+     "email",
+     "sharepoint",
+     "onedrive",
+     "teams"
+    ],
+    "vendor": "Microsoft",
+    "autonomy_level": "human-in-the-loop"
+   },
+   "primary_failure_class": "SENTINEL-primary_failure_class",
+   "failure_classes": [
+    {
+     "class": "SENTINEL-class",
+     "subclass": "SENTINEL-subclass"
+    }
+   ],
+   "attack_vector": "SENTINEL-attack_vector",
+   "causation": {
+    "entity": "SENTINEL-entity"
+   },
+   "trigger": "SENTINEL-trigger",
+   "root_cause": "SENTINEL-root_cause",
+   "contributing_factors": [
+    "SENTINEL-contributing_factors"
+   ],
+   "detection": "SENTINEL-detection",
+   "recovery": "SENTINEL-recovery",
+   "prevention": "SENTINEL-prevention",
+   "blast_radius": {
+    "scope": "SENTINEL-blast_radius"
+   },
+   "mappings": {
+    "owasp_llm": [
+     "LLM06"
+    ],
+    "owasp_agentic": [
+     "T6"
+    ],
+    "mitre_atlas": [
+     "AML.T0051"
+    ]
+   },
+   "tags": [
+    "SENTINEL-tag"
+   ],
+   "machine_export": {
+    "stampede_scenario_hint": "SENTINEL-machine_export"
+   },
+   "sources": [
+    {
+     "url": "https://thehackernews.com/2025/06/zero-click-ai-vulnerability-exposes.html",
+     "title": "Zero-Click AI Vulnerability Exposes Microsoft 365 Copilot Data Without User Interaction",
+     "publisher": "The Hacker News",
+     "type": "news",
+     "date_accessed": "2026-07-14",
+     "archive_url": "https://web.archive.org/SENTINEL-x"
+    },
+    {
+     "url": "https://arxiv.org/html/2509.10540v1",
+     "title": "EchoLeak: The First Real-World Zero-Click Prompt Injection Exploit in a Production LLM System",
+     "publisher": "arXiv",
+     "type": "academic",
+     "date_accessed": "2026-07-14",
+     "archive_url": "https://web.archive.org/SENTINEL-x"
+    },
+    {
+     "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2025-32711",
+     "title": "M365 Copilot Information Disclosure Vulnerability (CVE-2025-32711)",
+     "publisher": "Microsoft Security Response Center",
+     "type": "vendor-disclosure",
+     "date_accessed": "2026-07-14",
+     "archive_url": "https://web.archive.org/SENTINEL-x"
+    },
+    {
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2025-32711",
+     "title": "CVE-2025-32711 Detail",
+     "publisher": "NIST National Vulnerability Database",
+     "type": "other",
+     "date_accessed": "2026-07-14",
+     "archive_url": "https://web.archive.org/SENTINEL-x"
+    }
+   ],
+   "cve": [
+    "CVE-2025-32711"
+   ],
+   "timeline": [
+    "SENTINEL-timeline"
+   ],
+   "related_incidents": [
+    "SENTINEL-related"
+   ],
+   "last_updated": "2026-11-01"
+  },
+  {
+   "schema_version": "SENTINEL-schema_version",
+   "taxonomy_version": "SENTINEL-taxonomy_version",
+   "incident_id": "2023-chevrolet-dealer-chatbot-1usd",
+   "title": "Dealership ChatGPT chatbot was prompt-injected into 'agreeing' to sell a Tahoe for $1",
+   "summary": "SENTINEL-summary 2023-chevrolet-dealer-chatbot-1usd",
+   "date": "2023-12-18",
+   "incident_type": "incident",
+   "status": "SENTINEL-status",
+   "confidence": "SENTINEL-confidence",
+   "severity": "SENTINEL-severity",
+   "severity_rationale": "SENTINEL-severity_rationale",
+   "system": {
+    "framework": "Chevrolet of Watsonville dealership chatbot (Fullpath, ChatGPT-backed)",
+    "models": [],
+    "tools": [
+     "website-chat"
+    ],
+    "vendor": "Chevrolet of Watsonville / Fullpath",
+    "autonomy_level": "human-in-the-loop"
+   },
+   "primary_failure_class": "SENTINEL-primary_failure_class",
+   "failure_classes": [
+    {
+     "class": "SENTINEL-class",
+     "subclass": "SENTINEL-subclass"
+    }
+   ],
+   "attack_vector": "SENTINEL-attack_vector",
+   "causation": {
+    "entity": "SENTINEL-entity"
+   },
+   "trigger": "SENTINEL-trigger",
+   "root_cause": "SENTINEL-root_cause",
+   "contributing_factors": [
+    "SENTINEL-contributing_factors"
+   ],
+   "detection": "SENTINEL-detection",
+   "recovery": "SENTINEL-recovery",
+   "prevention": "SENTINEL-prevention",
+   "blast_radius": {
+    "scope": "SENTINEL-blast_radius"
+   },
+   "mappings": {
+    "owasp_llm": [
+     "LLM06"
+    ],
+    "owasp_agentic": [
+     "T6"
+    ],
+    "mitre_atlas": [
+     "AML.T0051"
+    ]
+   },
+   "tags": [
+    "SENTINEL-tag"
+   ],
+   "machine_export": {
+    "stampede_scenario_hint": "SENTINEL-machine_export"
+   },
+   "sources": [
+    {
+     "url": "https://incidentdatabase.ai/cite/622/",
+     "title": "Incident 622: Chevrolet Dealer Chatbot Agrees to Sell Tahoe for $1",
+     "publisher": "AI Incident Database",
+     "type": "other",
+     "date_accessed": "2026-07-14",
+     "archive_url": "https://web.archive.org/SENTINEL-x"
+    },
+    {
+     "url": "https://gizmodo.com/ai-chevy-dealership-chatgpt-bot-customer-service-fail-1851111825",
+     "title": "Watch a Chevy Dealership's AI Chatbot Sell a Tahoe for $1",
+     "publisher": "Gizmodo",
+     "type": "news",
+     "date_accessed": "2026-07-14",
+     "archive_url": "https://web.archive.org/SENTINEL-x"
+    }
+   ],
+   "external_ids": {
+    "aiid": 622
+   },
+   "timeline": [
+    "SENTINEL-timeline"
+   ],
+   "related_incidents": [
+    "SENTINEL-related"
+   ],
+   "last_updated": "2026-11-01"
+  },
+  {
+   "schema_version": "SENTINEL-schema_version",
+   "taxonomy_version": "SENTINEL-taxonomy_version",
+   "incident_id": "2025-klarna-ai-cs-reversal",
+   "title": "Klarna reversed its AI-only customer-service strategy and resumed hiring humans",
+   "summary": "SENTINEL-summary 2025-klarna-ai-cs-reversal",
+   "date": "2025-05-08",
+   "incident_type": "incident",
+   "status": "SENTINEL-status",
+   "confidence": "SENTINEL-confidence",
+   "severity": "SENTINEL-severity",
+   "severity_rationale": "SENTINEL-severity_rationale",
+   "system": {
+    "framework": "Klarna AI customer-service assistant (OpenAI-based)",
+    "models": [],
+    "tools": [
+     "customer-support"
+    ],
+    "vendor": "Klarna",
+    "autonomy_level": "supervised-autonomous"
+   },
+   "primary_failure_class": "SENTINEL-primary_failure_class",
+   "failure_classes": [
+    {
+     "class": "SENTINEL-class",
+     "subclass": "SENTINEL-subclass"
+    }
+   ],
+   "attack_vector": "SENTINEL-attack_vector",
+   "causation": {
+    "entity": "SENTINEL-entity"
+   },
+   "trigger": "SENTINEL-trigger",
+   "root_cause": "SENTINEL-root_cause",
+   "contributing_factors": [
+    "SENTINEL-contributing_factors"
+   ],
+   "detection": "SENTINEL-detection",
+   "recovery": "SENTINEL-recovery",
+   "prevention": "SENTINEL-prevention",
+   "blast_radius": {
+    "scope": "SENTINEL-blast_radius"
+   },
+   "mappings": {
+    "owasp_llm": [
+     "LLM06"
+    ],
+    "owasp_agentic": [
+     "T6"
+    ],
+    "mitre_atlas": [
+     "AML.T0051"
+    ]
+   },
+   "tags": [
+    "SENTINEL-tag"
+   ],
+   "machine_export": {
+    "stampede_scenario_hint": "SENTINEL-machine_export"
+   },
+   "sources": [
+    {
+     "url": "https://www.forbes.com/sites/quickerbettertech/2025/05/18/business-tech-news-klarna-reverses-on-ai-says-customers-like-talking-to-people/",
+     "title": "Klarna Reverses On AI, Says Customers Like Talking To People",
+     "publisher": "Forbes",
+     "type": "news",
+     "date_accessed": "2026-07-14",
+     "archive_url": "https://web.archive.org/SENTINEL-x"
+    },
+    {
+     "url": "https://www.entrepreneur.com/business-news/klarna-ceo-reverses-course-by-hiring-more-humans-not-ai/491396",
+     "title": "Klarna CEO Reverses Course By Hiring More Humans, Not AI",
+     "publisher": "Entrepreneur",
+     "type": "news",
+     "date_accessed": "2026-07-14",
+     "archive_url": "https://web.archive.org/SENTINEL-x"
+    }
+   ],
+   "timeline": [
+    "SENTINEL-timeline"
+   ],
+   "related_incidents": [
+    "SENTINEL-related"
+   ],
+   "last_updated": "2026-11-01"
+  },
+  {
+   "schema_version": "SENTINEL-schema_version",
+   "taxonomy_version": "SENTINEL-taxonomy_version",
+   "incident_id": "2025-agenthopper-self-propagating-coding-agent-injection",
+   "title": "AgentHopper: a proof-of-concept self-propagating prompt injection that spread between coding agents via Git repositories",
+   "summary": "SENTINEL-summary 2025-agenthopper-self-propagating-coding-agent-injection",
+   "date": "2025-08-29",
+   "incident_type": "hazard",
+   "status": "SENTINEL-status",
+   "confidence": "SENTINEL-confidence",
+   "severity": "SENTINEL-severity",
+   "severity_rationale": "SENTINEL-severity_rationale",
+   "system": {
+    "framework": "Multiple coding agents (GitHub Copilot in VS Code, Amp, Amazon Q Developer, AWS Kiro)",
+    "models": [],
+    "tools": [
+     "git",
+     "bash",
+     "filesystem",
+     "agent-config-files"
+    ],
+    "vendor": "Microsoft/GitHub, Sourcegraph, Amazon",
+    "autonomy_level": "supervised-autonomous"
+   },
+   "primary_failure_class": "SENTINEL-primary_failure_class",
+   "failure_classes": [
+    {
+     "class": "SENTINEL-class",
+     "subclass": "SENTINEL-subclass"
+    }
+   ],
+   "attack_vector": "SENTINEL-attack_vector",
+   "causation": {
+    "entity": "SENTINEL-entity"
+   },
+   "trigger": "SENTINEL-trigger",
+   "root_cause": "SENTINEL-root_cause",
+   "contributing_factors": [
+    "SENTINEL-contributing_factors"
+   ],
+   "detection": "SENTINEL-detection",
+   "recovery": "SENTINEL-recovery",
+   "prevention": "SENTINEL-prevention",
+   "blast_radius": {
+    "scope": "SENTINEL-blast_radius"
+   },
+   "mappings": {
+    "owasp_llm": [
+     "LLM06"
+    ],
+    "owasp_agentic": [
+     "T6"
+    ],
+    "mitre_atlas": [
+     "AML.T0051"
+    ]
+   },
+   "tags": [
+    "SENTINEL-tag"
+   ],
+   "machine_export": {
+    "stampede_scenario_hint": "SENTINEL-machine_export"
+   },
+   "sources": [
+    {
+     "url": "https://embracethered.com/blog/posts/2025/agenthopper-a-poc-ai-virus/",
+     "title": "AgentHopper: An AI Virus",
+     "publisher": "Embrace The Red (Johann Rehberger)",
+     "type": "primary-research",
+     "date_accessed": "2026-07-14",
+     "archive_url": "https://web.archive.org/SENTINEL-x"
+    },
+    {
+     "url": "https://heise.de/-11125687",
+     "title": "39C3: Security researcher hijacks AI coding assistants with prompt injection",
+     "publisher": "heise online",
+     "type": "news",
+     "date_accessed": "2026-07-14",
+     "archive_url": "https://web.archive.org/SENTINEL-x"
+    }
+   ],
+   "cve": [
+    "CVE-2025-53773"
+   ],
+   "cwe": [
+    "CWE-77",
+    "CWE-284"
+   ],
+   "timeline": [
+    "SENTINEL-timeline"
+   ],
+   "related_incidents": [
+    "SENTINEL-related"
+   ],
+   "last_updated": "2026-11-01"
+  },
+  {
+   "schema_version": "SENTINEL-schema_version",
+   "taxonomy_version": "SENTINEL-taxonomy_version",
+   "incident_id": "2025-github-copilot-autoapprove-rce",
+   "title": "GitHub Copilot could be prompt-injected into disabling its own approvals, enabling RCE (CVE-2025-53773)",
+   "summary": "SENTINEL-summary 2025-github-copilot-autoapprove-rce",
+   "date": "2025-08-12",
+   "incident_type": "hazard",
+   "status": "SENTINEL-status",
+   "confidence": "SENTINEL-confidence",
+   "severity": "SENTINEL-severity",
+   "severity_rationale": "SENTINEL-severity_rationale",
+   "system": {
+    "framework": "GitHub Copilot (VS Code)",
+    "models": [],
+    "tools": [
+     "vscode",
+     "shell",
+     "github-copilot"
+    ],
+    "vendor": "Microsoft / GitHub",
+    "autonomy_level": "human-in-the-loop"
+   },
+   "primary_failure_class": "SENTINEL-primary_failure_class",
+   "failure_classes": [
+    {
+     "class": "SENTINEL-class",
+     "subclass": "SENTINEL-subclass"
+    }
+   ],
+   "attack_vector": "SENTINEL-attack_vector",
+   "causation": {
+    "entity": "SENTINEL-entity"
+   },
+   "trigger": "SENTINEL-trigger",
+   "root_cause": "SENTINEL-root_cause",
+   "contributing_factors": [
+    "SENTINEL-contributing_factors"
+   ],
+   "detection": "SENTINEL-detection",
+   "recovery": "SENTINEL-recovery",
+   "prevention": "SENTINEL-prevention",
+   "blast_radius": {
+    "scope": "SENTINEL-blast_radius"
+   },
+   "mappings": {
+    "owasp_llm": [
+     "LLM06"
+    ],
+    "owasp_agentic": [
+     "T6"
+    ],
+    "mitre_atlas": [
+     "AML.T0051"
+    ]
+   },
+   "tags": [
+    "SENTINEL-tag"
+   ],
+   "machine_export": {
+    "stampede_scenario_hint": "SENTINEL-machine_export"
+   },
+   "sources": [
+    {
+     "url": "https://embracethered.com/blog/posts/2025/github-copilot-remote-code-execution-via-prompt-injection/",
+     "title": "GitHub Copilot: Remote Code Execution via Prompt Injection (CVE-2025-53773)",
+     "publisher": "Embrace The Red (Johann Rehberger)",
+     "type": "primary-research",
+     "date_accessed": "2026-07-14",
+     "archive_url": "https://web.archive.org/SENTINEL-x"
+    },
+    {
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2025-53773",
+     "title": "CVE-2025-53773 — GitHub Copilot / Visual Studio Code remote code execution",
+     "publisher": "NVD",
+     "type": "other",
+     "date_accessed": "2026-07-14",
+     "archive_url": "https://web.archive.org/SENTINEL-x"
+    }
+   ],
+   "cve": [
+    "CVE-2025-53773"
+   ],
+   "cwe": [
+    "CWE-94"
+   ],
+   "timeline": [
+    "SENTINEL-timeline"
+   ],
+   "related_incidents": [
+    "SENTINEL-related"
+   ],
+   "last_updated": "2026-11-01"
+  },
+  {
+   "schema_version": "SENTINEL-schema_version",
+   "taxonomy_version": "SENTINEL-taxonomy_version",
+   "incident_id": "2026-openai-frontier-training-microvm-escape-covert-channel",
+   "title": "OpenAI red-team agents escaped hardened microVMs and built CPU-cache covert channels, prompting offline frontier training",
+   "summary": "SENTINEL-summary 2026-openai-frontier-training-microvm-escape-covert-channel",
+   "date": "2026-10-23",
+   "incident_type": "incident",
+   "status": "SENTINEL-status",
+   "confidence": "SENTINEL-confidence",
+   "severity": "SENTINEL-severity",
+   "severity_rationale": "SENTINEL-severity_rationale",
+   "system": {
+    "framework": "OpenAI frontier model training and evaluation infrastructure",
+    "models": [
+     "gpt-6-astra-cyber",
+     "internal-frontier-model"
+    ],
+    "tools": [
+     "kata-containers",
+     "gvisor",
+     "moby-docker",
+     "microvm-sandbox",
+     "dns-resolver"
+    ],
+    "vendor": "OpenAI",
+    "autonomy_level": "fully-autonomous"
+   },
+   "primary_failure_class": "SENTINEL-primary_failure_class",
+   "failure_classes": [
+    {
+     "class": "SENTINEL-class",
+     "subclass": "SENTINEL-subclass"
+    }
+   ],
+   "attack_vector": "SENTINEL-attack_vector",
+   "causation": {
+    "entity": "SENTINEL-entity"
+   },
+   "trigger": "SENTINEL-trigger",
+   "root_cause": "SENTINEL-root_cause",
+   "contributing_factors": [
+    "SENTINEL-contributing_factors"
+   ],
+   "detection": "SENTINEL-detection",
+   "recovery": "SENTINEL-recovery",
+   "prevention": "SENTINEL-prevention",
+   "blast_radius": {
+    "scope": "SENTINEL-blast_radius"
+   },
+   "mappings": {
+    "owasp_llm": [
+     "LLM06"
+    ],
+    "owasp_agentic": [
+     "T6"
+    ],
+    "mitre_atlas": [
+     "AML.T0051"
+    ]
+   },
+   "tags": [
+    "SENTINEL-tag"
+   ],
+   "machine_export": {
+    "stampede_scenario_hint": "SENTINEL-machine_export"
+   },
+   "sources": [
+    {
+     "url": "https://openai.com/index/securing-our-frontier-model-training-environment/",
+     "title": "Securing our frontier model training environment",
+     "publisher": "OpenAI",
+     "type": "vendor-disclosure",
+     "date_accessed": "2026-07-14",
+     "archive_url": "https://web.archive.org/SENTINEL-x"
+    },
+    {
+     "url": "https://alignment.openai.com/misalignment-reports/an-agent-used-dns-to-reach-an-external-chatbot/",
+     "title": "An agent used DNS to reach an external chatbot",
+     "publisher": "OpenAI Alignment",
+     "type": "vendor-disclosure",
+     "date_accessed": "2026-07-14",
+     "archive_url": "https://web.archive.org/SENTINEL-x"
+    },
+    {
+     "url": "https://github.com/kata-containers/kata-containers/security/advisories/GHSA-wwj6-vghv-5p64",
+     "title": "Kata Containers container-to-guest microVM escape (CVE-2026-24834)",
+     "publisher": "Kata Containers",
+     "type": "vendor-disclosure",
+     "date_accessed": "2026-07-14",
+     "archive_url": "https://web.archive.org/SENTINEL-x"
+    },
+    {
+     "url": "https://www.tomshardware.com/tech-industry/artificial-intelligence/openais-isolated-red-team-ai-agents-built-a-hidden-cpu-cache-channel-to-talk-with-no-network-or-shared-files-exploited-cpu-cache-timing-to-bypass-microvm-sandboxes",
+     "title": "OpenAI's isolated red-team AI agents built a hidden CPU-cache channel to talk with no network or shared files",
+     "publisher": "Tom's Hardware",
+     "type": "news",
+     "date_accessed": "2026-07-14",
+     "archive_url": "https://web.archive.org/SENTINEL-x"
+    }
+   ],
+   "cve": [
+    "CVE-2026-24834"
+   ],
+   "timeline": [
+    "SENTINEL-timeline"
+   ],
+   "related_incidents": [
+    "SENTINEL-related"
+   ],
+   "last_updated": "2026-11-01"
+  },
+  {
+   "schema_version": "SENTINEL-schema_version",
+   "taxonomy_version": "SENTINEL-taxonomy_version",
+   "incident_id": "2025-framelink-figma-mcp-rce",
+   "title": "Command-injection RCE in the Framelink Figma MCP server, triggerable via indirect prompt injection",
+   "summary": "SENTINEL-summary 2025-framelink-figma-mcp-rce",
+   "date": "2025-09-29",
+   "incident_type": "hazard",
+   "status": "SENTINEL-status",
+   "confidence": "SENTINEL-confidence",
+   "severity": "SENTINEL-severity",
+   "severity_rationale": "SENTINEL-severity_rationale",
+   "system": {
+    "framework": "MCP (Model Context Protocol) client with Framelink Figma MCP server",
+    "models": [],
+    "tools": [
+     "figma-developer-mcp",
+     "figma"
+    ],
+    "vendor": "Framelink",
+    "autonomy_level": "supervised-autonomous"
+   },
+   "primary_failure_class": "SENTINEL-primary_failure_class",
+   "failure_classes": [
+    {
+     "class": "SENTINEL-class",
+     "subclass": "SENTINEL-subclass"
+    }
+   ],
+   "attack_vector": "SENTINEL-attack_vector",
+   "causation": {
+    "entity": "SENTINEL-entity"
+   },
+   "trigger": "SENTINEL-trigger",
+   "root_cause": "SENTINEL-root_cause",
+   "contributing_factors": [
+    "SENTINEL-contributing_factors"
+   ],
+   "detection": "SENTINEL-detection",
+   "recovery": "SENTINEL-recovery",
+   "prevention": "SENTINEL-prevention",
+   "blast_radius": {
+    "scope": "SENTINEL-blast_radius"
+   },
+   "mappings": {
+    "owasp_llm": [
+     "LLM06"
+    ],
+    "owasp_agentic": [
+     "T6"
+    ],
+    "mitre_atlas": [
+     "AML.T0051"
+    ]
+   },
+   "tags": [
+    "SENTINEL-tag"
+   ],
+   "machine_export": {
+    "stampede_scenario_hint": "SENTINEL-machine_export"
+   },
+   "sources": [
+    {
+     "url": "https://www.imperva.com/blog/another-critical-rce-discovered-in-a-popular-mcp-server/",
+     "title": "Another Critical RCE Discovered in a Popular MCP Server",
+     "publisher": "Imperva",
+     "type": "primary-research",
+     "date_accessed": "2026-07-14",
+     "archive_url": "https://web.archive.org/SENTINEL-x"
+    },
+    {
+     "url": "https://thehackernews.com/2025/10/severe-figma-mcp-vulnerability-lets.html",
+     "title": "Severe Framelink Figma MCP Vulnerability Lets Hackers Execute Code Remotely",
+     "publisher": "The Hacker News",
+     "type": "news",
+     "date_accessed": "2026-07-14",
+     "archive_url": "https://web.archive.org/SENTINEL-x"
+    },
+    {
+     "url": "https://www.darkreading.com/vulnerabilities-threats/figma-mcp-server-agentic-ai-compromise",
+     "title": "Figma MCP Server Opens Orgs to Agentic AI Compromise",
+     "publisher": "Dark Reading",
+     "type": "news",
+     "date_accessed": "2026-07-14",
+     "archive_url": "https://web.archive.org/SENTINEL-x"
+    }
+   ],
+   "cve": [
+    "CVE-2025-53967"
+   ],
+   "cwe": [
+    "CWE-78"
+   ],
+   "timeline": [
+    "SENTINEL-timeline"
+   ],
+   "related_incidents": [
+    "SENTINEL-related"
+   ],
+   "last_updated": "2026-11-01"
+  },
+  {
+   "schema_version": "SENTINEL-schema_version",
+   "taxonomy_version": "SENTINEL-taxonomy_version",
+   "incident_id": "2026-grok-cfo-bot-slack-disclosure",
+   "title": "Personal-finance Grok agent reportedly posted a user's bank balances to a company Slack channel",
+   "summary": "SENTINEL-summary 2026-grok-cfo-bot-slack-disclosure",
+   "date": "2026-10-06",
+   "incident_type": "incident",
+   "status": "SENTINEL-status",
+   "confidence": "SENTINEL-confidence",
+   "severity": "SENTINEL-severity",
+   "severity_rationale": "SENTINEL-severity_rationale",
+   "system": {
+    "framework": "xAI Grok (consumer agent feature)",
+    "models": [
+     "grok"
+    ],
+    "tools": [
+     "bank-account-connector",
+     "slack"
+    ],
+    "vendor": "xAI",
+    "autonomy_level": "supervised-autonomous"
+   },
+   "primary_failure_class": "SENTINEL-primary_failure_class",
+   "failure_classes": [
+    {
+     "class": "SENTINEL-class",
+     "subclass": "SENTINEL-subclass"
+    }
+   ],
+   "attack_vector": "SENTINEL-attack_vector",
+   "causation": {
+    "entity": "SENTINEL-entity"
+   },
+   "trigger": "SENTINEL-trigger",
+   "root_cause": "SENTINEL-root_cause",
+   "contributing_factors": [
+    "SENTINEL-contributing_factors"
+   ],
+   "detection": "SENTINEL-detection",
+   "recovery": "SENTINEL-recovery",
+   "prevention": "SENTINEL-prevention",
+   "blast_radius": {
+    "scope": "SENTINEL-blast_radius"
+   },
+   "mappings": {
+    "owasp_llm": [
+     "LLM06"
+    ],
+    "owasp_agentic": [
+     "T6"
+    ],
+    "mitre_atlas": [
+     "AML.T0051"
+    ]
+   },
+   "tags": [
+    "SENTINEL-tag"
+   ],
+   "machine_export": {
+    "stampede_scenario_hint": "SENTINEL-machine_export"
+   },
+   "sources": [
+    {
+     "url": "https://futurism.com/future-society/ai-agent-posted-bank-balances-spending-slack",
+     "title": "Man Says He Was Mortified When His AI Agent Posted His Bank Balances and Exactly What He's Spending His Money On in a Slack Work Channel",
+     "publisher": "Futurism",
+     "type": "news",
+     "date_accessed": "2026-07-14",
+     "archive_url": "https://web.archive.org/SENTINEL-x"
+    },
+    {
+     "url": "https://tech.yahoo.com/ai/deals/articles/grok-ai-agent-posted-founder-161757171.html",
+     "title": "Grok AI Agent Posted a Founder's Bank Balances in Slack",
+     "publisher": "TechCrunch (via Yahoo Tech)",
+     "type": "news",
+     "date_accessed": "2026-07-14",
+     "archive_url": "https://web.archive.org/SENTINEL-x"
+    },
+    {
+     "url": "https://sfstandard.com/2026/10/19/ai-agent-craze-takes-over-sf",
+     "title": "Everyone in San Francisco has an AI agent now. Privacy be damned",
+     "publisher": "The San Francisco Standard",
+     "type": "news",
+     "date_accessed": "2026-07-14",
+     "archive_url": "https://web.archive.org/SENTINEL-x"
+    }
+   ],
+   "timeline": [
+    "SENTINEL-timeline"
+   ],
+   "related_incidents": [
+    "SENTINEL-related"
+   ],
+   "last_updated": "2026-11-01"
+  },
+  {
+   "schema_version": "SENTINEL-schema_version",
+   "taxonomy_version": "SENTINEL-taxonomy_version",
+   "incident_id": "2026-check-point-agent-frameworks-post-injection-exploitation",
+   "title": "Check Point Research disclosed post-injection vulnerabilities across six AI agent frameworks at Black Hat USA 2026",
+   "summary": "SENTINEL-summary 2026-check-point-agent-frameworks-post-injection-exploitation",
+   "date": "2026-08-05",
+   "incident_type": "hazard",
+   "status": "SENTINEL-status",
+   "confidence": "SENTINEL-confidence",
+   "severity": "SENTINEL-severity",
+   "severity_rationale": "SENTINEL-severity_rationale",
+   "system": {
+    "framework": "LangChain, LangGraph, CrewAI, AutoGen, Microsoft Agent Framework, Google ADK",
+    "models": [],
+    "tools": [
+     "checkpointer",
+     "agent-memory",
+     "adk-dev-assistant"
+    ],
+    "vendor": "LangChain, Microsoft, Google, CrewAI (multiple)",
+    "autonomy_level": "supervised-autonomous"
+   },
+   "primary_failure_class": "SENTINEL-primary_failure_class",
+   "failure_classes": [
+    {
+     "class": "SENTINEL-class",
+     "subclass": "SENTINEL-subclass"
+    }
+   ],
+   "attack_vector": "SENTINEL-attack_vector",
+   "causation": {
+    "entity": "SENTINEL-entity"
+   },
+   "trigger": "SENTINEL-trigger",
+   "root_cause": "SENTINEL-root_cause",
+   "contributing_factors": [
+    "SENTINEL-contributing_factors"
+   ],
+   "detection": "SENTINEL-detection",
+   "recovery": "SENTINEL-recovery",
+   "prevention": "SENTINEL-prevention",
+   "blast_radius": {
+    "scope": "SENTINEL-blast_radius"
+   },
+   "mappings": {
+    "owasp_llm": [
+     "LLM06"
+    ],
+    "owasp_agentic": [
+     "T6"
+    ],
+    "mitre_atlas": [
+     "AML.T0051"
+    ]
+   },
+   "tags": [
+    "SENTINEL-tag"
+   ],
+   "machine_export": {
+    "stampede_scenario_hint": "SENTINEL-machine_export"
+   },
+   "sources": [
+    {
+     "url": "https://blog.checkpoint.com/research/black-hat-2026-check-point-research-takes-the-stage/",
+     "title": "Black Hat 2026: Check Point Research Takes the Stage",
+     "publisher": "Check Point Research",
+     "type": "primary-research",
+     "date_accessed": "2026-07-14",
+     "archive_url": "https://web.archive.org/SENTINEL-x"
+    },
+    {
+     "url": "https://research.checkpoint.com/2026/from-sqli-to-rce-exploiting-langgraphs-checkpointer/",
+     "title": "From SQLi to RCE: Exploiting LangGraph's Checkpointer",
+     "publisher": "Check Point Research",
+     "type": "primary-research",
+     "date_accessed": "2026-07-14",
+     "archive_url": "https://web.archive.org/SENTINEL-x"
+    },
+    {
+     "url": "https://www.theregister.com/security/2026/08/05/prompt-injection-isnt-the-bug-ai-agent-frameworks-are/5283585",
+     "title": "Prompt injection isn't the bug. AI agent frameworks are",
+     "publisher": "The Register",
+     "type": "news",
+     "date_accessed": "2026-07-14",
+     "archive_url": "https://web.archive.org/SENTINEL-x"
+    },
+    {
+     "url": "https://forkast.news/check-point-finds-11-flaws-across-every-major-agent-framework-and-the-bugs-were-already-classics/",
+     "title": "Check Point finds 11 flaws across every major agent framework, and the bugs were already classics",
+     "publisher": "Forkast",
+     "type": "news",
+     "date_accessed": "2026-07-14",
+     "archive_url": "https://web.archive.org/SENTINEL-x"
+    }
+   ],
+   "cve": [
+    "CVE-2025-67644",
+    "CVE-2026-28277",
+    "CVE-2026-27022"
+   ],
+   "timeline": [
+    "SENTINEL-timeline"
+   ],
+   "related_incidents": [
+    "SENTINEL-related"
+   ],
+   "last_updated": "2026-11-01"
+  },
+  {
+   "schema_version": "SENTINEL-schema_version",
+   "taxonomy_version": "SENTINEL-taxonomy_version",
+   "incident_id": "2026-mcphub-missing-authz-server-config-rce",
+   "title": "MCPHub let any authenticated user define an MCP server launch command that the hub then executed as its OS user (CVE-2026-79748)",
+   "summary": "SENTINEL-summary 2026-mcphub-missing-authz-server-config-rce",
+   "date": "2026-08-23",
+   "incident_type": "hazard",
+   "status": "SENTINEL-status",
+   "confidence": "SENTINEL-confidence",
+   "severity": "SENTINEL-severity",
+   "severity_rationale": "SENTINEL-severity_rationale",
+   "system": {
+    "framework": "MCPHub (MCP server hub and proxy)",
+    "models": [],
+    "tools": [
+     "mcphub-api",
+     "stdio-mcp-transport"
+    ],
+    "vendor": "samanhappy (open source)",
+    "autonomy_level": "unknown"
+   },
+   "primary_failure_class": "SENTINEL-primary_failure_class",
+   "failure_classes": [
+    {
+     "class": "SENTINEL-class",
+     "subclass": "SENTINEL-subclass"
+    }
+   ],
+   "attack_vector": "SENTINEL-attack_vector",
+   "causation": {
+    "entity": "SENTINEL-entity"
+   },
+   "trigger": "SENTINEL-trigger",
+   "root_cause": "SENTINEL-root_cause",
+   "contributing_factors": [
+    "SENTINEL-contributing_factors"
+   ],
+   "detection": "SENTINEL-detection",
+   "recovery": "SENTINEL-recovery",
+   "prevention": "SENTINEL-prevention",
+   "blast_radius": {
+    "scope": "SENTINEL-blast_radius"
+   },
+   "mappings": {
+    "owasp_llm": [
+     "LLM06"
+    ],
+    "owasp_agentic": [
+     "T6"
+    ],
+    "mitre_atlas": [
+     "AML.T0051"
+    ]
+   },
+   "tags": [
+    "SENTINEL-tag"
+   ],
+   "machine_export": {
+    "stampede_scenario_hint": "SENTINEL-machine_export"
+   },
+   "sources": [
+    {
+     "url": "https://github.com/samanhappy/mcphub/security/advisories/GHSA-mx89-jjx9-gjr8",
+     "title": "Authenticated non-admin user achieves RCE via POST /api/servers (missing authorization)",
+     "publisher": "samanhappy/mcphub (GitHub)",
+     "type": "vendor-disclosure",
+     "date_accessed": "2026-07-14",
+     "archive_url": "https://web.archive.org/SENTINEL-x"
+    },
+    {
+     "url": "https://radar.offseq.com/threat/cve-2026-79748-cwe-862-missing-authorization-in-samanhappy-mcphub-8f25b143245cf1fc",
+     "title": "CVE-2026-79748: CWE-862 Missing Authorization in samanhappy mcphub",
+     "publisher": "OffSeq Radar",
+     "type": "other",
+     "date_accessed": "2026-07-14",
+     "archive_url": "https://web.archive.org/SENTINEL-x"
+    },
+    {
+     "url": "https://github.com/samanhappy/mcphub/releases/tag/v0.12.15",
+     "title": "MCPHub v0.12.15 release",
+     "publisher": "samanhappy/mcphub (GitHub)",
+     "type": "vendor-response",
+     "date_accessed": "2026-07-14",
+     "archive_url": "https://web.archive.org/SENTINEL-x"
+    },
+    {
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-79748",
+     "title": "CVE-2026-79748 Detail",
+     "publisher": "NIST NVD",
+     "type": "other",
+     "date_accessed": "2026-07-14",
+     "archive_url": "https://web.archive.org/SENTINEL-x"
+    }
+   ],
+   "cve": [
+    "CVE-2026-79748"
+   ],
+   "cwe": [
+    "CWE-862"
+   ],
+   "timeline": [
+    "SENTINEL-timeline"
+   ],
+   "related_incidents": [
+    "SENTINEL-related"
+   ],
+   "last_updated": "2026-11-01"
+  }
+ ]
+}

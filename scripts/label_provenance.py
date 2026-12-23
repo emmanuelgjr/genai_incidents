@@ -427,6 +427,16 @@ def _attr_hackingincidents(field: str, value, raw: dict, ctx: dict) -> str:
     raise _Unexplained(field)
 
 
+def _attr_swarmproof(field: str, value, raw: dict, ctx: dict) -> str:
+    """ingest_swarmproof.py: category from the record's incident_type (and whether it carries a CVE),
+    explicit quality_tier. No upstream label is carried: severity is the build default, attack_vector
+    and corpus come from our own classifiers (normalize_entry / step 5), and no OWASP / ATLAS / NIST
+    code is emitted, so there is nothing else to attribute."""
+    if field in ("category", "quality_tier"):
+        return "rule"
+    raise _Unexplained(field)
+
+
 def _attr_name_rules(field: str, value, raw: dict, ctx: dict) -> str:
     """ingest_external.py garak / promptfoo: codes and vector from the probe/plugin NAME."""
     if field in ("owasp_llm", "owasp_asi", "attack_vector", "category"):
@@ -486,6 +496,7 @@ INGEST_ATTRIBUTION = {
     "airi_navigator_incidents.json": _attr_airi,
     "aiaaic_sheet_incidents.json": _attr_aiaaic_sheet,
     "wave13_hackingincidents.json": _attr_hackingincidents,
+    "wave14_swarmproof.json": _attr_swarmproof,
     "garak_probes.json": _attr_name_rules,
     "promptfoo_plugins.json": _attr_name_rules,
     "atlas_full.json": _attr_atlas_full,

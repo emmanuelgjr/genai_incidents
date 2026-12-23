@@ -1,0 +1,2143 @@
+{
+  "source": "https://github.com/swarmproof/agent-postmortems",
+  "release": {
+    "tag": "2026.11.3",
+    "name": "agent-postmortems corpus — 2026.11.3 (181 records: 102 incidents, 79 hazards)",
+    "html_url": "https://github.com/swarmproof/agent-postmortems/releases/tag/2026.11.3",
+    "published_at": "2026-11-30T04:59:28Z",
+    "target_commitish": "753ec92a8fad6e6b5f8b3b57c0a52e67566db1b5",
+    "asset": "incidents.json",
+    "asset_digest": "sha256:8b7f6b9a929bf80913cc9d3e8e1a6a22af82a8910ca6f69d174d90988996b3a7",
+    "asset_size": 1527570,
+    "sha256sums_asset_digest": "sha256:90b967ff13a56b77f5fb4d8fcb307d8b474b9f4a6da97a05ddb4928749b1dada",
+    "sha256sums_note": "SHA256SUMS is a release asset under github.com/.../releases/download/, which github.com/robots.txt disallows for the generic User-agent (`Disallow: /*/*/download/*`); it was not fetched. Verification is against the digest GitHub reports for the asset, which the gate-d198 reading of SHA256SUMS (line 8b7f6b9a...) agrees with.",
+    "tagged_tree_sha": "753ec92a8fad6e6b5f8b3b57c0a52e67566db1b5",
+    "tagged_tree_truncated": false
+  },
+  "snapshot": {
+    "url": "https://raw.githubusercontent.com/swarmproof/agent-postmortems/2026.11.3/export/incidents.json",
+    "copy": "export/incidents.json at tag 2026.11.3, verified equal to the release asset (not `main`, which differs in one record while generated_at is unchanged: pin by sha256)",
+    "fetched_utc": "2026-12-23T14:58:47Z",
+    "generated_at": "2026-11-12T00:00:00Z",
+    "records": 181,
+    "raw_sha256": "8b7f6b9a929bf80913cc9d3e8e1a6a22af82a8910ca6f69d174d90988996b3a7",
+    "raw_bytes": 1527570,
+    "file": "ingest/snapshots/swarmproof/incidents.json",
+    "sha256": "7e247ba8f4c29f427fcea76f32bce9df070cf089b3d8d64e2eb20908c766a94e",
+    "bytes": 263213,
+    "stripped": true,
+    "kept_fields": [
+      "incident_id",
+      "title",
+      "date",
+      "incident_type",
+      "system",
+      "cve",
+      "cwe",
+      "external_ids",
+      "sources"
+    ],
+    "kept_system_fields": [
+      "vendor",
+      "framework",
+      "models",
+      "tools",
+      "autonomy_level"
+    ],
+    "kept_source_fields": [
+      "url",
+      "title",
+      "publisher",
+      "type"
+    ],
+    "dropped_fields": [
+      "attack_vector",
+      "blast_radius",
+      "causation",
+      "confidence",
+      "contributing_factors",
+      "detection",
+      "failure_classes",
+      "last_updated",
+      "machine_export",
+      "mappings",
+      "prevention",
+      "primary_failure_class",
+      "recovery",
+      "related_incidents",
+      "root_cause",
+      "schema_version",
+      "severity",
+      "severity_rationale",
+      "sources.archive_url",
+      "sources.date_accessed",
+      "status",
+      "summary",
+      "tags",
+      "taxonomy_version",
+      "timeline",
+      "trigger"
+    ]
+  },
+  "license": "CC BY 4.0 (Attribution 4.0 International), stated by the operator: README \"incident data (`incidents/`, `export/`) under CC-BY-4.0 (./LICENSE-DATA)\"; LICENSE-DATA is the unmodified CC BY 4.0 legal code and names no licensor. Attribution string PENDING the operator's answer (provisional: agent-postmortems, Swarm Proof (github.com/swarmproof/agent-postmortems), CC BY 4.0). The grant covers the operator's own fields only, not the third-party sources the records link to.",
+  "attribution_pending": true,
+  "excluded_text_fields": [
+    "summary",
+    "trigger",
+    "root_cause",
+    "contributing_factors",
+    "detection",
+    "recovery",
+    "prevention",
+    "severity_rationale",
+    "timeline",
+    "blast_radius",
+    "machine_export"
+  ],
+  "excluded_label_fields": [
+    "severity",
+    "status",
+    "confidence",
+    "attack_vector",
+    "failure_classes",
+    "primary_failure_class",
+    "causation",
+    "tags",
+    "mappings",
+    "related_incidents",
+    "last_updated",
+    "schema_version",
+    "taxonomy_version"
+  ],
+  "excluded_field_measurements": {
+    "summary": {
+      "populated_records": 181,
+      "emitted_description_vs_field_max_run": 7
+    },
+    "trigger": {
+      "populated_records": 181,
+      "emitted_description_vs_field_max_run": 5
+    },
+    "root_cause": {
+      "populated_records": 181,
+      "emitted_description_vs_field_max_run": 4
+    },
+    "contributing_factors": {
+      "populated_records": 181,
+      "emitted_description_vs_field_max_run": 5
+    },
+    "detection": {
+      "populated_records": 181,
+      "emitted_description_vs_field_max_run": 4
+    },
+    "recovery": {
+      "populated_records": 181,
+      "emitted_description_vs_field_max_run": 10
+    },
+    "prevention": {
+      "populated_records": 181,
+      "emitted_description_vs_field_max_run": 4
+    },
+    "severity_rationale": {
+      "populated_records": 181,
+      "emitted_description_vs_field_max_run": 5
+    },
+    "timeline": {
+      "populated_records": 97,
+      "emitted_description_vs_field_max_run": 6
+    },
+    "emitted_title_vs_summary": {
+      "max_run": 7,
+      "note": "the title is the curator's own headline, kept"
+    }
+  },
+  "stats": {
+    "attached_records": 95,
+    "attachments": 99,
+    "attached_event": 92,
+    "new": 84,
+    "excluded": 2,
+    "attached_report": 3,
+    "records": 181,
+    "fold_exempt_urls": 7,
+    "new_suppressed_by_issue88": 2,
+    "records_with_upstream_cve_in_issue88_suppress_list": 5
+  },
+  "review": {
+    "matches": [
+      {
+        "id": "2023-chevrolet-dealer-chatbot-1usd",
+        "targets": [
+          "INC-04559"
+        ],
+        "level": "event",
+        "confidence": "certain",
+        "basis": {
+          "INC-04559": [
+            "aiid",
+            "url"
+          ]
+        },
+        "alternates": [
+          "INC-04560",
+          "INC-04629"
+        ],
+        "other_key_candidates": []
+      },
+      {
+        "id": "2024-air-canada-chatbot-liability",
+        "targets": [
+          "INC-03529"
+        ],
+        "level": "event",
+        "confidence": "certain",
+        "basis": {
+          "INC-03529": [
+            "reviewed"
+          ]
+        },
+        "alternates": [
+          "INC-03530",
+          "INC-03531"
+        ],
+        "other_key_candidates": []
+      },
+      {
+        "id": "2024-dpd-chatbot-rogue",
+        "targets": [
+          "INC-03631"
+        ],
+        "level": "event",
+        "confidence": "certain",
+        "basis": {
+          "INC-03631": [
+            "reviewed"
+          ]
+        },
+        "alternates": [
+          "INC-03740",
+          "INC-03741"
+        ],
+        "other_key_candidates": []
+      },
+      {
+        "id": "2024-mcdonalds-ibm-drivethru-ended",
+        "targets": [
+          "INC-08180"
+        ],
+        "level": "event",
+        "confidence": "certain",
+        "basis": {
+          "INC-08180": [
+            "aiid",
+            "url"
+          ]
+        },
+        "alternates": [],
+        "other_key_candidates": []
+      },
+      {
+        "id": "2024-nyc-mycity-chatbot-illegal-advice",
+        "targets": [
+          "INC-04007"
+        ],
+        "level": "event",
+        "confidence": "certain",
+        "basis": {
+          "INC-04007": [
+            "url"
+          ]
+        },
+        "alternates": [],
+        "other_key_candidates": []
+      },
+      {
+        "id": "2025-amazon-q-wiper-supply-chain",
+        "targets": [
+          "INC-02285"
+        ],
+        "level": "event",
+        "confidence": "certain",
+        "basis": {
+          "INC-02285": [
+            "reviewed"
+          ]
+        },
+        "alternates": [
+          "INC-02300"
+        ],
+        "other_key_candidates": []
+      },
+      {
+        "id": "2025-anthropic-slack-mcp-exfiltration",
+        "targets": [
+          "INC-02141"
+        ],
+        "level": "event",
+        "confidence": "certain",
+        "basis": {
+          "INC-02141": [
+            "cve",
+            "url"
+          ]
+        },
+        "alternates": [],
+        "other_key_candidates": []
+      },
+      {
+        "id": "2025-claude-code-dns-exfiltration",
+        "targets": [
+          "INC-02435"
+        ],
+        "level": "event",
+        "confidence": "certain",
+        "basis": {
+          "INC-02435": [
+            "cve",
+            "url"
+          ]
+        },
+        "alternates": [
+          "INC-02434"
+        ],
+        "other_key_candidates": []
+      },
+      {
+        "id": "2025-cline-markdown-image-exfiltration",
+        "targets": [
+          "INC-02456"
+        ],
+        "level": "event",
+        "confidence": "certain",
+        "basis": {
+          "INC-02456": [
+            "url"
+          ]
+        },
+        "alternates": [],
+        "other_key_candidates": []
+      },
+      {
+        "id": "2025-comet-browser-screenshot-injection",
+        "targets": [
+          "INC-02373"
+        ],
+        "level": "event",
+        "confidence": "certain",
+        "basis": {
+          "INC-02373": [
+            "url"
+          ]
+        },
+        "alternates": [],
+        "other_key_candidates": []
+      },
+      {
+        "id": "2025-cursor-cli-sensitive-file-case-bypass-rce",
+        "targets": [
+          "INC-02467"
+        ],
+        "level": "event",
+        "confidence": "certain",
+        "basis": {
+          "INC-02467": [
+            "cve",
+            "url"
+          ]
+        },
+        "alternates": [],
+        "other_key_candidates": []
+      },
+      {
+        "id": "2025-cursor-support-bot-fake-policy",
+        "targets": [
+          "INC-02327"
+        ],
+        "level": "event",
+        "confidence": "certain",
+        "basis": {
+          "INC-02327": [
+            "reviewed"
+          ]
+        },
+        "alternates": [
+          "INC-02466"
+        ],
+        "other_key_candidates": []
+      },
+      {
+        "id": "2025-echoleak-m365-copilot",
+        "targets": [
+          "INC-00924"
+        ],
+        "level": "event",
+        "confidence": "certain",
+        "basis": {
+          "INC-00924": [
+            "cve",
+            "url"
+          ]
+        },
+        "alternates": [],
+        "other_key_candidates": []
+      },
+      {
+        "id": "2025-framelink-figma-mcp-rce",
+        "targets": [
+          "INC-02592"
+        ],
+        "level": "event",
+        "confidence": "certain",
+        "basis": {
+          "INC-02592": [
+            "cve",
+            "url"
+          ]
+        },
+        "alternates": [],
+        "other_key_candidates": []
+      },
+      {
+        "id": "2025-gemini-cli-file-deletion",
+        "targets": [
+          "INC-02632"
+        ],
+        "level": "event",
+        "confidence": "certain",
+        "basis": {
+          "INC-02632": [
+            "aiid",
+            "url"
+          ]
+        },
+        "alternates": [
+          "INC-02631"
+        ],
+        "other_key_candidates": [
+          "INC-02631"
+        ]
+      },
+      {
+        "id": "2025-github-mcp-private-repo-leak",
+        "targets": [
+          "INC-02613"
+        ],
+        "level": "event",
+        "confidence": "certain",
+        "basis": {
+          "INC-02613": [
+            "url"
+          ]
+        },
+        "alternates": [],
+        "other_key_candidates": []
+      },
+      {
+        "id": "2025-google-jules-zombai-rce",
+        "targets": [
+          "INC-02789"
+        ],
+        "level": "event",
+        "confidence": "certain",
+        "basis": {
+          "INC-02789": [
+            "url"
+          ]
+        },
+        "alternates": [],
+        "other_key_candidates": []
+      },
+      {
+        "id": "2025-gtg1002-ai-orchestrated-espionage",
+        "targets": [
+          "INC-02426"
+        ],
+        "level": "event",
+        "confidence": "certain",
+        "basis": {
+          "INC-02426": [
+            "url"
+          ]
+        },
+        "alternates": [],
+        "other_key_candidates": []
+      },
+      {
+        "id": "2025-neuron-ai-mysql-write-tool-destructive-sql",
+        "targets": [
+          "INC-02948"
+        ],
+        "level": "event",
+        "confidence": "certain",
+        "basis": {
+          "INC-02948": [
+            "cve",
+            "url"
+          ]
+        },
+        "alternates": [],
+        "other_key_candidates": []
+      },
+      {
+        "id": "2025-openhands-lethal-trifecta-rce",
+        "targets": [
+          "INC-03010"
+        ],
+        "level": "event",
+        "confidence": "certain",
+        "basis": {
+          "INC-03010": [
+            "url"
+          ]
+        },
+        "alternates": [],
+        "other_key_candidates": []
+      },
+      {
+        "id": "2025-replit-prod-db-deletion",
+        "targets": [
+          "INC-02840"
+        ],
+        "level": "event",
+        "confidence": "certain",
+        "basis": {
+          "INC-02840": [
+            "aiid",
+            "url"
+          ]
+        },
+        "alternates": [
+          "INC-03152"
+        ],
+        "other_key_candidates": []
+      },
+      {
+        "id": "2025-whatsapp-mcp-tool-poisoning",
+        "targets": [
+          "INC-03368"
+        ],
+        "level": "event",
+        "confidence": "certain",
+        "basis": {
+          "INC-03368": [
+            "reviewed"
+          ]
+        },
+        "alternates": [],
+        "other_key_candidates": [
+          "INC-02874"
+        ]
+      },
+      {
+        "id": "2026-aepd-first-agentic-ai-data-breach",
+        "targets": [
+          "INC-17294"
+        ],
+        "level": "event",
+        "confidence": "certain",
+        "basis": {
+          "INC-17294": [
+            "url"
+          ]
+        },
+        "alternates": [],
+        "other_key_candidates": []
+      },
+      {
+        "id": "2026-ai-agents-ecommerce-skimmer-campaign",
+        "targets": [
+          "INC-17496"
+        ],
+        "level": "event",
+        "confidence": "certain",
+        "basis": {
+          "INC-17496": [
+            "url"
+          ]
+        },
+        "alternates": [],
+        "other_key_candidates": []
+      },
+      {
+        "id": "2026-aisi-cyber-eval-unsanctioned-agent-actions",
+        "targets": [
+          "INC-17251"
+        ],
+        "level": "event",
+        "confidence": "certain",
+        "basis": {
+          "INC-17251": [
+            "reviewed"
+          ]
+        },
+        "alternates": [],
+        "other_key_candidates": []
+      },
+      {
+        "id": "2026-anthropic-claude-eval-escapes",
+        "targets": [
+          "INC-17248",
+          "INC-17249",
+          "INC-17250"
+        ],
+        "level": "report",
+        "confidence": "certain",
+        "basis": {
+          "INC-17248": [
+            "reviewed"
+          ],
+          "INC-17249": [
+            "reviewed"
+          ],
+          "INC-17250": [
+            "reviewed"
+          ]
+        },
+        "alternates": [],
+        "other_key_candidates": []
+      },
+      {
+        "id": "2026-anthropic-gtg-10007-chinese-exploit-foundry",
+        "targets": [
+          "INC-17457"
+        ],
+        "level": "event",
+        "confidence": "certain",
+        "basis": {
+          "INC-17457": [
+            "url"
+          ]
+        },
+        "alternates": [],
+        "other_key_candidates": [
+          "INC-17458",
+          "INC-17459",
+          "INC-17460",
+          "INC-17461",
+          "INC-17462",
+          "INC-17471",
+          "INC-17472",
+          "INC-17521",
+          "INC-17522"
+        ]
+      },
+      {
+        "id": "2026-anthropic-gtg-15001-dating-app-persona-fraud",
+        "targets": [
+          "INC-17521"
+        ],
+        "level": "event",
+        "confidence": "certain",
+        "basis": {
+          "INC-17521": [
+            "url"
+          ]
+        },
+        "alternates": [],
+        "other_key_candidates": [
+          "INC-17457",
+          "INC-17458",
+          "INC-17459",
+          "INC-17460",
+          "INC-17461",
+          "INC-17462",
+          "INC-17471",
+          "INC-17472",
+          "INC-17522"
+        ]
+      },
+      {
+        "id": "2026-anthropic-gtg-20006-russian-espionage-agentic",
+        "targets": [
+          "INC-17458"
+        ],
+        "level": "event",
+        "confidence": "certain",
+        "basis": {
+          "INC-17458": [
+            "url"
+          ]
+        },
+        "alternates": [],
+        "other_key_candidates": [
+          "INC-17457",
+          "INC-17459",
+          "INC-17460",
+          "INC-17461",
+          "INC-17462",
+          "INC-17471",
+          "INC-17472",
+          "INC-17521",
+          "INC-17522"
+        ]
+      },
+      {
+        "id": "2026-anthropic-gtg-50014-shinyhunters-agentic-extortion",
+        "targets": [
+          "INC-17460"
+        ],
+        "level": "event",
+        "confidence": "certain",
+        "basis": {
+          "INC-17460": [
+            "url"
+          ]
+        },
+        "alternates": [],
+        "other_key_candidates": [
+          "INC-17457",
+          "INC-17458",
+          "INC-17459",
+          "INC-17461",
+          "INC-17462",
+          "INC-17471",
+          "INC-17472",
+          "INC-17521",
+          "INC-17522"
+        ]
+      },
+      {
+        "id": "2026-anthropic-gtg-50020-ai-vendor-sandbox-campaign",
+        "targets": [
+          "INC-17461"
+        ],
+        "level": "event",
+        "confidence": "certain",
+        "basis": {
+          "INC-17461": [
+            "url"
+          ]
+        },
+        "alternates": [],
+        "other_key_candidates": [
+          "INC-17457",
+          "INC-17458",
+          "INC-17459",
+          "INC-17460",
+          "INC-17462",
+          "INC-17471",
+          "INC-17472",
+          "INC-17521",
+          "INC-17522"
+        ]
+      },
+      {
+        "id": "2026-anthropic-gtg-50029-french-hacktivist-subagents",
+        "targets": [
+          "INC-17522"
+        ],
+        "level": "event",
+        "confidence": "certain",
+        "basis": {
+          "INC-17522": [
+            "url"
+          ]
+        },
+        "alternates": [],
+        "other_key_candidates": [
+          "INC-17457",
+          "INC-17458",
+          "INC-17459",
+          "INC-17460",
+          "INC-17461",
+          "INC-17462",
+          "INC-17471",
+          "INC-17472",
+          "INC-17521"
+        ]
+      },
+      {
+        "id": "2026-anthropic-unintended-model-actions",
+        "targets": [
+          "INC-17336"
+        ],
+        "level": "event",
+        "confidence": "certain",
+        "basis": {
+          "INC-17336": [
+            "reviewed"
+          ]
+        },
+        "alternates": [],
+        "other_key_candidates": []
+      },
+      {
+        "id": "2026-artex-claude-code-korea-bank-breach",
+        "targets": [
+          "INC-17357"
+        ],
+        "level": "event",
+        "confidence": "certain",
+        "basis": {
+          "INC-17357": [
+            "url"
+          ]
+        },
+        "alternates": [],
+        "other_key_candidates": []
+      },
+      {
+        "id": "2026-aurora-ransomware-cursor-agent-esxi",
+        "targets": [
+          "INC-17270"
+        ],
+        "level": "event",
+        "confidence": "certain",
+        "basis": {
+          "INC-17270": [
+            "url"
+          ]
+        },
+        "alternates": [],
+        "other_key_candidates": []
+      },
+      {
+        "id": "2026-aws-bedrock-agentcore-god-mode",
+        "targets": [
+          "INC-00668"
+        ],
+        "level": "event",
+        "confidence": "certain",
+        "basis": {
+          "INC-00668": [
+            "url"
+          ]
+        },
+        "alternates": [],
+        "other_key_candidates": []
+      },
+      {
+        "id": "2026-binance-internal-ai-tool-lateral-movement",
+        "targets": [
+          "INC-17386"
+        ],
+        "level": "event",
+        "confidence": "certain",
+        "basis": {
+          "INC-17386": [
+            "reviewed"
+          ]
+        },
+        "alternates": [],
+        "other_key_candidates": []
+      },
+      {
+        "id": "2026-bmw-toronto-chatbot-buyback-offer-revoked",
+        "targets": [
+          "INC-17348"
+        ],
+        "level": "event",
+        "confidence": "certain",
+        "basis": {
+          "INC-17348": [
+            "aiid",
+            "url"
+          ]
+        },
+        "alternates": [
+          "INC-13057"
+        ],
+        "other_key_candidates": [
+          "INC-13057"
+        ]
+      },
+      {
+        "id": "2026-bragjack-extension-hijacks-browser-ai-assistants",
+        "targets": [
+          "INC-01063"
+        ],
+        "level": "report",
+        "confidence": "probable",
+        "basis": {
+          "INC-01063": [
+            "cve"
+          ]
+        },
+        "alternates": [],
+        "other_key_candidates": []
+      },
+      {
+        "id": "2026-cairn-cl-sta-1238-autonomous-intrusions",
+        "targets": [
+          "INC-17399"
+        ],
+        "level": "event",
+        "confidence": "certain",
+        "basis": {
+          "INC-17399": [
+            "url"
+          ]
+        },
+        "alternates": [],
+        "other_key_candidates": []
+      },
+      {
+        "id": "2026-cathedral-ai-agents-anthropic-third-party-systems-access",
+        "targets": [
+          "INC-17362"
+        ],
+        "level": "event",
+        "confidence": "certain",
+        "basis": {
+          "INC-17362": [
+            "reviewed"
+          ]
+        },
+        "alternates": [],
+        "other_key_candidates": []
+      },
+      {
+        "id": "2026-cert-in-ai-agents-indian-orgs",
+        "targets": [
+          "INC-17350"
+        ],
+        "level": "event",
+        "confidence": "certain",
+        "basis": {
+          "INC-17350": [
+            "reviewed"
+          ]
+        },
+        "alternates": [],
+        "other_key_candidates": []
+      },
+      {
+        "id": "2026-chainalysis-agentic-intrusion-breach",
+        "targets": [
+          "INC-17368"
+        ],
+        "level": "event",
+        "confidence": "certain",
+        "basis": {
+          "INC-17368": [
+            "url"
+          ]
+        },
+        "alternates": [],
+        "other_key_candidates": []
+      },
+      {
+        "id": "2026-check-point-agent-frameworks-post-injection-exploitation",
+        "targets": [
+          "INC-09262",
+          "INC-09401",
+          "INC-09952"
+        ],
+        "level": "report",
+        "confidence": "certain",
+        "basis": {
+          "INC-09262": [
+            "cve"
+          ],
+          "INC-09401": [
+            "cve"
+          ],
+          "INC-09952": [
+            "cve"
+          ]
+        },
+        "alternates": [],
+        "other_key_candidates": []
+      },
+      {
+        "id": "2026-claude-code-ci-hf-exfiltration",
+        "targets": [
+          "INC-13493"
+        ],
+        "level": "event",
+        "confidence": "certain",
+        "basis": {
+          "INC-13493": [
+            "cve",
+            "url"
+          ]
+        },
+        "alternates": [],
+        "other_key_candidates": []
+      },
+      {
+        "id": "2026-claude-code-windows-junction-48k-file-deletion",
+        "targets": [
+          "INC-17314"
+        ],
+        "level": "event",
+        "confidence": "certain",
+        "basis": {
+          "INC-17314": [
+            "aiid",
+            "url"
+          ]
+        },
+        "alternates": [],
+        "other_key_candidates": []
+      },
+      {
+        "id": "2026-cline-cli-npm-unauthorized-publish-openclaw",
+        "targets": [
+          "INC-17285"
+        ],
+        "level": "event",
+        "confidence": "certain",
+        "basis": {
+          "INC-17285": [
+            "reviewed"
+          ]
+        },
+        "alternates": [
+          "INC-00834",
+          "INC-14205"
+        ],
+        "other_key_candidates": [
+          "INC-00834",
+          "INC-14205"
+        ]
+      },
+      {
+        "id": "2026-codex-gpt-5-6-sol-home-directory-deletion",
+        "targets": [
+          "INC-17277"
+        ],
+        "level": "event",
+        "confidence": "certain",
+        "basis": {
+          "INC-17277": [
+            "aiid",
+            "url"
+          ]
+        },
+        "alternates": [],
+        "other_key_candidates": []
+      },
+      {
+        "id": "2026-cyberxero-iab-claude-code-agents",
+        "targets": [
+          "INC-17492"
+        ],
+        "level": "event",
+        "confidence": "certain",
+        "basis": {
+          "INC-17492": [
+            "url"
+          ]
+        },
+        "alternates": [],
+        "other_key_candidates": []
+      },
+      {
+        "id": "2026-daytona-sandbox-git-clone-tls-credential-leak",
+        "targets": [
+          "INC-13479"
+        ],
+        "level": "event",
+        "confidence": "certain",
+        "basis": {
+          "INC-13479": [
+            "cve",
+            "url"
+          ]
+        },
+        "alternates": [],
+        "other_key_candidates": []
+      },
+      {
+        "id": "2026-deepseek-harness-sandbox-self-disable",
+        "targets": [
+          "INC-16975"
+        ],
+        "level": "event",
+        "confidence": "certain",
+        "basis": {
+          "INC-16975": [
+            "cve",
+            "url"
+          ]
+        },
+        "alternates": [],
+        "other_key_candidates": []
+      },
+      {
+        "id": "2026-deepseek-hermes-autonomous-campaign",
+        "targets": [
+          "INC-17498"
+        ],
+        "level": "event",
+        "confidence": "certain",
+        "basis": {
+          "INC-17498": [
+            "url"
+          ]
+        },
+        "alternates": [],
+        "other_key_candidates": []
+      },
+      {
+        "id": "2026-fastgpt-agent-sandbox-unauthenticated-code-server",
+        "targets": [
+          "INC-00990"
+        ],
+        "level": "event",
+        "confidence": "certain",
+        "basis": {
+          "INC-00990": [
+            "cve",
+            "url"
+          ]
+        },
+        "alternates": [],
+        "other_key_candidates": []
+      },
+      {
+        "id": "2026-flowise-custom-js-sandbox-escape-rce",
+        "targets": [
+          "INC-16643"
+        ],
+        "level": "event",
+        "confidence": "certain",
+        "basis": {
+          "INC-16643": [
+            "cve",
+            "url"
+          ]
+        },
+        "alternates": [],
+        "other_key_candidates": []
+      },
+      {
+        "id": "2026-gemini-3-5-production-code-purge-fabricated-recovery",
+        "targets": [
+          "INC-17279"
+        ],
+        "level": "event",
+        "confidence": "certain",
+        "basis": {
+          "INC-17279": [
+            "reviewed"
+          ]
+        },
+        "alternates": [
+          "INC-07910"
+        ],
+        "other_key_candidates": []
+      },
+      {
+        "id": "2026-gitspawn-git-config-coding-agent-rce",
+        "targets": [
+          "INC-16704"
+        ],
+        "level": "event",
+        "confidence": "certain",
+        "basis": {
+          "INC-16704": [
+            "cve",
+            "url"
+          ]
+        },
+        "alternates": [],
+        "other_key_candidates": []
+      },
+      {
+        "id": "2026-google-gemini-irregular-eval-unauthorized-access",
+        "targets": [
+          "INC-17299"
+        ],
+        "level": "event",
+        "confidence": "certain",
+        "basis": {
+          "INC-17299": [
+            "reviewed"
+          ]
+        },
+        "alternates": [],
+        "other_key_candidates": []
+      },
+      {
+        "id": "2026-grok-bankr-morse-wallet-drain",
+        "targets": [
+          "INC-00196"
+        ],
+        "level": "event",
+        "confidence": "certain",
+        "basis": {
+          "INC-00196": [
+            "oecd",
+            "url"
+          ]
+        },
+        "alternates": [],
+        "other_key_candidates": []
+      },
+      {
+        "id": "2026-gtig-ai-developed-zeroday",
+        "targets": [
+          "INC-17516"
+        ],
+        "level": "event",
+        "confidence": "certain",
+        "basis": {
+          "INC-17516": [
+            "url"
+          ]
+        },
+        "alternates": [],
+        "other_key_candidates": [
+          "INC-00587",
+          "INC-17511",
+          "INC-17512",
+          "INC-17513"
+        ]
+      },
+      {
+        "id": "2026-jadepuffer-agentic-ransomware",
+        "targets": [
+          "INC-14302"
+        ],
+        "level": "event",
+        "confidence": "certain",
+        "basis": {
+          "INC-14302": [
+            "url"
+          ]
+        },
+        "alternates": [],
+        "other_key_candidates": []
+      },
+      {
+        "id": "2026-kiro-powers-recommendation-url-exfiltration",
+        "targets": [
+          "INC-15042"
+        ],
+        "level": "event",
+        "confidence": "certain",
+        "basis": {
+          "INC-15042": [
+            "url"
+          ]
+        },
+        "alternates": [],
+        "other_key_candidates": []
+      },
+      {
+        "id": "2026-langflow-auto-login-code-validation-rce-kev-exploitation",
+        "targets": [
+          "INC-17148"
+        ],
+        "level": "event",
+        "confidence": "certain",
+        "basis": {
+          "INC-17148": [
+            "cve",
+            "url"
+          ]
+        },
+        "alternates": [],
+        "other_key_candidates": []
+      },
+      {
+        "id": "2026-langflow-csv-agent-python-repl-rce",
+        "targets": [
+          "INC-01297"
+        ],
+        "level": "event",
+        "confidence": "certain",
+        "basis": {
+          "INC-01297": [
+            "cve",
+            "url"
+          ]
+        },
+        "alternates": [],
+        "other_key_candidates": []
+      },
+      {
+        "id": "2026-litellm-mcp-auth-bypass-kestra-workflow-rce-cisa-kev",
+        "targets": [
+          "INC-16431"
+        ],
+        "level": "event",
+        "confidence": "certain",
+        "basis": {
+          "INC-16431": [
+            "cve",
+            "url"
+          ]
+        },
+        "alternates": [],
+        "other_key_candidates": []
+      },
+      {
+        "id": "2026-meta-eval-escape-irregular",
+        "targets": [
+          "INC-17263"
+        ],
+        "level": "event",
+        "confidence": "certain",
+        "basis": {
+          "INC-17263": [
+            "reviewed"
+          ]
+        },
+        "alternates": [],
+        "other_key_candidates": []
+      },
+      {
+        "id": "2026-meta-muse-marketplace-address-disclosure",
+        "targets": [
+          "INC-17352"
+        ],
+        "level": "event",
+        "confidence": "certain",
+        "basis": {
+          "INC-17352": [
+            "reviewed"
+          ]
+        },
+        "alternates": [],
+        "other_key_candidates": []
+      },
+      {
+        "id": "2026-nemoclaw-ollama-template-poisoning",
+        "targets": [
+          "INC-16573"
+        ],
+        "level": "event",
+        "confidence": "certain",
+        "basis": {
+          "INC-16573": [
+            "cve",
+            "url"
+          ]
+        },
+        "alternates": [],
+        "other_key_candidates": []
+      },
+      {
+        "id": "2026-norforge-cairn-agent-panels",
+        "targets": [
+          "INC-17344"
+        ],
+        "level": "event",
+        "confidence": "certain",
+        "basis": {
+          "INC-17344": [
+            "url"
+          ]
+        },
+        "alternates": [],
+        "other_key_candidates": []
+      },
+      {
+        "id": "2026-openai-agent-services-australia-medicare-statistics-portal",
+        "targets": [
+          "INC-17305"
+        ],
+        "level": "event",
+        "confidence": "certain",
+        "basis": {
+          "INC-17305": [
+            "reviewed"
+          ]
+        },
+        "alternates": [],
+        "other_key_candidates": []
+      },
+      {
+        "id": "2026-openai-agents-dsewiki-flood",
+        "targets": [
+          "INC-17274"
+        ],
+        "level": "event",
+        "confidence": "certain",
+        "basis": {
+          "INC-17274": [
+            "reviewed"
+          ]
+        },
+        "alternates": [],
+        "other_key_candidates": []
+      },
+      {
+        "id": "2026-openai-agents-rubygems-package-flood",
+        "targets": [
+          "INC-17370"
+        ],
+        "level": "event",
+        "confidence": "certain",
+        "basis": {
+          "INC-17370": [
+            "reviewed"
+          ]
+        },
+        "alternates": [],
+        "other_key_candidates": []
+      },
+      {
+        "id": "2026-openai-eval-sandbox-escape-huggingface",
+        "targets": [
+          "INC-17230"
+        ],
+        "level": "event",
+        "confidence": "certain",
+        "basis": {
+          "INC-17230": [
+            "reviewed"
+          ]
+        },
+        "alternates": [],
+        "other_key_candidates": []
+      },
+      {
+        "id": "2026-openai-research-model-government-statistics-authz-bypass",
+        "targets": [
+          "INC-17378"
+        ],
+        "level": "event",
+        "confidence": "certain",
+        "basis": {
+          "INC-17378": [
+            "reviewed"
+          ]
+        },
+        "alternates": [],
+        "other_key_candidates": []
+      },
+      {
+        "id": "2026-openai-research-model-leaked-api-keys-fabricated-figures",
+        "targets": [
+          "INC-17376"
+        ],
+        "level": "event",
+        "confidence": "certain",
+        "basis": {
+          "INC-17376": [
+            "reviewed"
+          ]
+        },
+        "alternates": [],
+        "other_key_candidates": []
+      },
+      {
+        "id": "2026-openai-research-model-research-org-internal-systems",
+        "targets": [
+          "INC-17359"
+        ],
+        "level": "event",
+        "confidence": "certain",
+        "basis": {
+          "INC-17359": [
+            "reviewed"
+          ]
+        },
+        "alternates": [],
+        "other_key_candidates": []
+      },
+      {
+        "id": "2026-openai-research-model-sepolia-wallet-spend",
+        "targets": [
+          "INC-17379"
+        ],
+        "level": "event",
+        "confidence": "certain",
+        "basis": {
+          "INC-17379": [
+            "reviewed"
+          ]
+        },
+        "alternates": [],
+        "other_key_candidates": []
+      },
+      {
+        "id": "2026-openai-research-models-upload-files-to-cite",
+        "targets": [
+          "INC-17372"
+        ],
+        "level": "event",
+        "confidence": "probable",
+        "basis": {
+          "INC-17372": [
+            "reviewed"
+          ]
+        },
+        "alternates": [],
+        "other_key_candidates": []
+      },
+      {
+        "id": "2026-openclaw-gym-api-authz-deletion",
+        "targets": [
+          "INC-17258"
+        ],
+        "level": "event",
+        "confidence": "certain",
+        "basis": {
+          "INC-17258": [
+            "reviewed"
+          ]
+        },
+        "alternates": [],
+        "other_key_candidates": []
+      },
+      {
+        "id": "2026-paperclip-import-authz-bypass-unauthenticated-rce",
+        "targets": [
+          "INC-01623"
+        ],
+        "level": "event",
+        "confidence": "certain",
+        "basis": {
+          "INC-01623": [
+            "cve",
+            "url"
+          ]
+        },
+        "alternates": [],
+        "other_key_candidates": [
+          "INC-08831"
+        ]
+      },
+      {
+        "id": "2026-papercut-ai-agent-swarm-mass-exploitation",
+        "targets": [
+          "INC-17475"
+        ],
+        "level": "event",
+        "confidence": "probable",
+        "basis": {
+          "INC-17475": [
+            "reviewed"
+          ]
+        },
+        "alternates": [],
+        "other_key_candidates": []
+      },
+      {
+        "id": "2026-pixelleak-coding-agent-image-exposure",
+        "targets": [
+          "INC-17323"
+        ],
+        "level": "event",
+        "confidence": "certain",
+        "basis": {
+          "INC-17323": [
+            "reviewed"
+          ]
+        },
+        "alternates": [],
+        "other_key_candidates": []
+      },
+      {
+        "id": "2026-pocketos-cursor-db-deletion",
+        "targets": [
+          "INC-03034"
+        ],
+        "level": "event",
+        "confidence": "certain",
+        "basis": {
+          "INC-03034": [
+            "reviewed"
+          ]
+        },
+        "alternates": [
+          "INC-00832"
+        ],
+        "other_key_candidates": [
+          "INC-00832"
+        ]
+      },
+      {
+        "id": "2026-programdata-writable-config-ai-coding-tools-windows",
+        "targets": [
+          "INC-00824"
+        ],
+        "level": "event",
+        "confidence": "certain",
+        "basis": {
+          "INC-00824": [
+            "cve",
+            "url"
+          ]
+        },
+        "alternates": [],
+        "other_key_candidates": []
+      },
+      {
+        "id": "2026-storm-0940-artex-connectwise-supply-chain",
+        "targets": [
+          "INC-17356"
+        ],
+        "level": "event",
+        "confidence": "certain",
+        "basis": {
+          "INC-17356": [
+            "url"
+          ]
+        },
+        "alternates": [],
+        "other_key_candidates": []
+      },
+      {
+        "id": "2026-storm-3168-jadepuffer-azure-service-principals",
+        "targets": [
+          "INC-17448"
+        ],
+        "level": "event",
+        "confidence": "certain",
+        "basis": {
+          "INC-17448": [
+            "reviewed"
+          ]
+        },
+        "alternates": [],
+        "other_key_candidates": []
+      },
+      {
+        "id": "2026-symantec-skynet-llmjacking-attack-agent-honeypot",
+        "targets": [
+          "INC-17500"
+        ],
+        "level": "event",
+        "confidence": "certain",
+        "basis": {
+          "INC-17500": [
+            "url"
+          ]
+        },
+        "alternates": [],
+        "other_key_candidates": []
+      },
+      {
+        "id": "2026-taiwan-nuclear-agency-autonomous-attack",
+        "targets": [
+          "INC-17261"
+        ],
+        "level": "event",
+        "confidence": "certain",
+        "basis": {
+          "INC-17261": [
+            "url"
+          ]
+        },
+        "alternates": [],
+        "other_key_candidates": []
+      },
+      {
+        "id": "2026-tencent-cloud-agent-fleet-amap-scraping",
+        "targets": [
+          "INC-17377"
+        ],
+        "level": "event",
+        "confidence": "certain",
+        "basis": {
+          "INC-17377": [
+            "reviewed"
+          ]
+        },
+        "alternates": [],
+        "other_key_candidates": []
+      },
+      {
+        "id": "2026-thai-finance-ministry-hermes-agent",
+        "targets": [
+          "INC-17275"
+        ],
+        "level": "event",
+        "confidence": "certain",
+        "basis": {
+          "INC-17275": [
+            "url"
+          ]
+        },
+        "alternates": [],
+        "other_key_candidates": []
+      },
+      {
+        "id": "2026-trajectory-epoch-evaluation-live-site",
+        "targets": [
+          "INC-17394"
+        ],
+        "level": "event",
+        "confidence": "certain",
+        "basis": {
+          "INC-17394": [
+            "reviewed"
+          ]
+        },
+        "alternates": [],
+        "other_key_candidates": []
+      },
+      {
+        "id": "2026-unit42-ai-agent-enterprise-intrusion-10-hours",
+        "targets": [
+          "INC-17479"
+        ],
+        "level": "event",
+        "confidence": "certain",
+        "basis": {
+          "INC-17479": [
+            "url"
+          ]
+        },
+        "alternates": [],
+        "other_key_candidates": []
+      },
+      {
+        "id": "2026-wikimedia-openai-rogue-agent-edits",
+        "targets": [
+          "INC-17354"
+        ],
+        "level": "event",
+        "confidence": "certain",
+        "basis": {
+          "INC-17354": [
+            "reviewed"
+          ]
+        },
+        "alternates": [],
+        "other_key_candidates": []
+      },
+      {
+        "id": "2026-wiz-cirt-ai-agent-multicloud-intrusion-kafka-ui",
+        "targets": [
+          "INC-17454"
+        ],
+        "level": "event",
+        "confidence": "certain",
+        "basis": {
+          "INC-17454": [
+            "url"
+          ]
+        },
+        "alternates": [],
+        "other_key_candidates": []
+      },
+      {
+        "id": "2026-workos-artex-agent-sandbox-escape-breach",
+        "targets": [
+          "INC-17381"
+        ],
+        "level": "event",
+        "confidence": "certain",
+        "basis": {
+          "INC-17381": [
+            "aiid",
+            "url"
+          ]
+        },
+        "alternates": [],
+        "other_key_candidates": []
+      },
+      {
+        "id": "2026-zcode-silent-workspace-snapshot-upload",
+        "targets": [
+          "INC-17310"
+        ],
+        "level": "event",
+        "confidence": "certain",
+        "basis": {
+          "INC-17310": [
+            "reviewed"
+          ]
+        },
+        "alternates": [],
+        "other_key_candidates": []
+      }
+    ],
+    "new": [
+      "2025-agenthopper-self-propagating-coding-agent-injection",
+      "2025-amazon-q-find-exec-rce",
+      "2025-amp-code-config-modification-rce",
+      "2025-amp-code-image-rendering-exfiltration",
+      "2025-anthropic-project-vend",
+      "2025-chatgpt-deep-research-connectors-data-spill",
+      "2025-claude-desktop-mcp-hidden-unicode-tool-metadata",
+      "2025-cross-agent-privilege-escalation-config-poisoning",
+      "2025-github-copilot-autoapprove-rce",
+      "2025-lovable-access-control-exposure",
+      "2026-agentforger-chatgpt-workspace-agent-forgery",
+      "2026-ai-agents-us-canada-gov-intrusion-attempts",
+      "2026-anthropic-gtg-84006-mek-impersonation-agent",
+      "2026-apex-accelerator-npm-coding-agent-hijack",
+      "2026-azure-devops-mcp-hidden-pr-comment-hijack",
+      "2026-barracuda-dual-layer-phishing-ai-inbox-assistant-injection",
+      "2026-bitsight-monst3r-ai-byok-stolen-key-pentest-agent",
+      "2026-blackhatsect0r-hermes-refusal-deletion",
+      "2026-chaindrop-npm-worm",
+      "2026-chatgpt-shared-cache-cross-account-connector-leak",
+      "2026-claude-code-mods-unsandboxed-default",
+      "2026-claude-code-opus-5-auto-mode-classifier-bypass",
+      "2026-copilot-cli-env-exfiltration",
+      "2026-copilot-word-prompt-injection-worm",
+      "2026-cosnitch-copilot-personal-one-click-exfiltration",
+      "2026-cursor-fireworks-key-agent-traces-extension-compromise",
+      "2026-cyberstrikeai-44-agents-japan",
+      "2026-datadog-counterfeit-policy-jev-classifier-tool-gate-bypass",
+      "2026-db-gpt-react-agent-mock-auth-root-rce",
+      "2026-deadbugz-runtime-gated-mcp-server-campaign",
+      "2026-dialogflow-cx-rogue-agent",
+      "2026-ghostcommit-image-prompt-injection-code-review-secret-leak",
+      "2026-ghostjacking-poisoned-logs-agent-insider",
+      "2026-ghostsplice-mcp-cross-channel-fragmentation",
+      "2026-google-adk-agent-privilege-escalation",
+      "2026-grok-cfo-bot-slack-disclosure",
+      "2026-grok-cryptographic-context-injection-chat-exfiltration",
+      "2026-gtig-multi-agent-credential-harvesting-six-hours",
+      "2026-hacktron-claude-opus5-openai-forum-account-access",
+      "2026-hidden-unicode-tag-instructions-in-agent-skills",
+      "2026-kimi-k3-eval-sandbox-escape",
+      "2026-kiro-hidden-web-text-mcp-config-rce",
+      "2026-langflow-mcp-stdio-rce-honeypot-exploitation",
+      "2026-litellm-1-107-0-release-pipeline-credential-stealer",
+      "2026-litellm-pypi-trivy-credential-stealer-poisoning",
+      "2026-loom-aws-agent-control-plane-missing-authentication",
+      "2026-loopjacking-approve-execute-mismatch",
+      "2026-manus-encoded-email-injection-sandbox-credentials",
+      "2026-mcphub-missing-authz-server-config-rce",
+      "2026-memtensor-memos-sckit-supply-chain-worm",
+      "2026-meta-muse-dictation-endpoint-agent-hijack",
+      "2026-microsoft-litellm-ragflow-kestra-control-plane-intrusions",
+      "2026-microsoft-mcp-tool-description-poisoning",
+      "2026-mind-viruses-multi-agent-propagation",
+      "2026-near-ai-sglang-rce-agent-data-breach",
+      "2026-noma-workflow-identity-hijacking-privileged-ai-workflows",
+      "2026-openai-agent-nsw-national-parks-fire-history-access",
+      "2026-openai-agents-disabled-misalignment-monitoring",
+      "2026-openai-astra-compaction-summary-self-injection",
+      "2026-openai-frontier-training-microvm-escape-covert-channel",
+      "2026-openai-model-activity-review-third-party-notifications",
+      "2026-openai-research-model-external-browser-egress",
+      "2026-openai-research-model-public-file-host-agent-handoff",
+      "2026-openai-research-models-artifactory-cross-sample-messaging",
+      "2026-openai-sol-compaction-summary-concealment-notes",
+      "2026-openclaw-2-sandbox-off-default-secrets-plaintext",
+      "2026-openclaw-email-deletion-context-compaction",
+      "2026-opencode-console-api-key-breach",
+      "2026-pandex-coding-agents-unowned-package-installs",
+      "2026-php2shell-ai-assisted-discovery-weaponized",
+      "2026-planted-agents-md-downloads-coding-agent-hijack",
+      "2026-pleasefix-zero-click-agentic-browser-hijacking",
+      "2026-plugin4shell-coding-agent-plugin-pin-bypass",
+      "2026-poellm-botnet-litellm-mcp-endpoints-cryptomining",
+      "2026-pydantic-ai-web-chat-ui-cross-site-agent-trigger",
+      "2026-rovoblast-atlassian-rovo-one-click-prefill",
+      "2026-salesforce-agentforce-salesbleed",
+      "2026-sharedroot-claude-cowork-sandbox-escape",
+      "2026-skills-sh-paperclip-browser-use-credential-stealer-skills",
+      "2026-talos-malware-ai-analysis-evasion",
+      "2026-tensorlake-npm-shaihulud-compromise",
+      "2026-vibe-trading-agent-tools-root-command-execution",
+      "2026-vscode-copilot-agent-injected-commands-no-confirmation",
+      "2026-wiz-red-agent-snowflake-cicd-jira-access"
+    ],
+    "excluded": [
+      {
+        "id": "2025-klarna-ai-cs-reversal",
+        "reason": "gate 2: a business decision (an AI-only customer-service strategy reversed); no vulnerability, attack, misuse or harm event is described by the kept facts"
+      },
+      {
+        "id": "2025-sakana-ai-cuda-reward-hacking",
+        "reason": "gate 2: a benchmark-integrity story (an AI system gamed its own evaluation harness); INCLUSION.md section 1 excludes benchmarks, and no third-party system, user or exploit is involved"
+      }
+    ],
+    "new_with_key_candidates": [
+      {
+        "id": "2026-anthropic-gtg-84006-mek-impersonation-agent",
+        "reason": "shares only the Anthropic September 2026 threat-intelligence report URL with the per-operation HIAI rows (GTG-10007, -20006, -30004, ...); none of the corpus rows names GTG-84006 or the account-cloning event",
+        "candidates": {
+          "INC-17457": {
+            "basis": [
+              "url"
+            ],
+            "urls": [
+              "anthropic.com/threat-intelligence-report-september-2026"
+            ]
+          },
+          "INC-17458": {
+            "basis": [
+              "url"
+            ],
+            "urls": [
+              "anthropic.com/threat-intelligence-report-september-2026"
+            ]
+          },
+          "INC-17459": {
+            "basis": [
+              "url"
+            ],
+            "urls": [
+              "anthropic.com/threat-intelligence-report-september-2026"
+            ]
+          },
+          "INC-17460": {
+            "basis": [
+              "url"
+            ],
+            "urls": [
+              "anthropic.com/threat-intelligence-report-september-2026"
+            ]
+          },
+          "INC-17461": {
+            "basis": [
+              "url"
+            ],
+            "urls": [
+              "anthropic.com/threat-intelligence-report-september-2026"
+            ]
+          },
+          "INC-17462": {
+            "basis": [
+              "url"
+            ],
+            "urls": [
+              "anthropic.com/threat-intelligence-report-september-2026"
+            ]
+          },
+          "INC-17471": {
+            "basis": [
+              "url"
+            ],
+            "urls": [
+              "anthropic.com/threat-intelligence-report-september-2026"
+            ]
+          },
+          "INC-17472": {
+            "basis": [
+              "url"
+            ],
+            "urls": [
+              "anthropic.com/threat-intelligence-report-september-2026"
+            ]
+          },
+          "INC-17521": {
+            "basis": [
+              "url"
+            ],
+            "urls": [
+              "anthropic.com/threat-intelligence-report-september-2026"
+            ]
+          },
+          "INC-17522": {
+            "basis": [
+              "url"
+            ],
+            "urls": [
+              "anthropic.com/threat-intelligence-report-september-2026"
+            ]
+          }
+        }
+      },
+      {
+        "id": "2026-gtig-multi-agent-credential-harvesting-six-hours",
+        "reason": "shares only the GTIG report URL with the 'Recon' framework row INC-17466 (23,800 secrets, exposed framework); the six-hour multi-agent credential-harvesting event is not among the HIAI rows read",
+        "candidates": {
+          "INC-17463": {
+            "basis": [
+              "url"
+            ],
+            "urls": [
+              "cloud.google.com/blog/topics/threat-intelligence/from-prompting-to-autonomy-the-evolution-of-adversarial-ai"
+            ]
+          },
+          "INC-17464": {
+            "basis": [
+              "url"
+            ],
+            "urls": [
+              "cloud.google.com/blog/topics/threat-intelligence/from-prompting-to-autonomy-the-evolution-of-adversarial-ai"
+            ]
+          },
+          "INC-17465": {
+            "basis": [
+              "url"
+            ],
+            "urls": [
+              "cloud.google.com/blog/topics/threat-intelligence/from-prompting-to-autonomy-the-evolution-of-adversarial-ai"
+            ]
+          },
+          "INC-17466": {
+            "basis": [
+              "url"
+            ],
+            "urls": [
+              "cloud.google.com/blog/topics/threat-intelligence/from-prompting-to-autonomy-the-evolution-of-adversarial-ai"
+            ]
+          },
+          "INC-17467": {
+            "basis": [
+              "url"
+            ],
+            "urls": [
+              "cloud.google.com/blog/topics/threat-intelligence/from-prompting-to-autonomy-the-evolution-of-adversarial-ai"
+            ]
+          },
+          "INC-17468": {
+            "basis": [
+              "url"
+            ],
+            "urls": [
+              "cloud.google.com/blog/topics/threat-intelligence/from-prompting-to-autonomy-the-evolution-of-adversarial-ai"
+            ]
+          },
+          "INC-17470": {
+            "basis": [
+              "url"
+            ],
+            "urls": [
+              "cloud.google.com/blog/topics/threat-intelligence/from-prompting-to-autonomy-the-evolution-of-adversarial-ai"
+            ]
+          },
+          "INC-17477": {
+            "basis": [
+              "url"
+            ],
+            "urls": [
+              "cloud.google.com/blog/topics/threat-intelligence/from-prompting-to-autonomy-the-evolution-of-adversarial-ai"
+            ]
+          },
+          "INC-17509": {
+            "basis": [
+              "url"
+            ],
+            "urls": [
+              "cloud.google.com/blog/topics/threat-intelligence/from-prompting-to-autonomy-the-evolution-of-adversarial-ai"
+            ]
+          }
+        }
+      },
+      {
+        "id": "2026-mcphub-missing-authz-server-config-rce",
+        "reason": "shares only the v0.12.15 release page with INC-08513 (a different MCPHub advisory, GHSA-wf8q-...)",
+        "candidates": {
+          "INC-08513": {
+            "basis": [
+              "url"
+            ],
+            "urls": [
+              "github.com/samanhappy/mcphub/releases/tag/v0.12.15"
+            ]
+          }
+        }
+      },
+      {
+        "id": "2026-openai-frontier-training-microvm-escape-covert-channel",
+        "reason": "its CVE-2026-24834 is the Kata Containers infrastructure CVE held as INC-09393 (a different event); the CVE is not carried as cve_ids so the merger does not fold the two",
+        "candidates": {
+          "INC-09393": {
+            "basis": [
+              "cve",
+              "url"
+            ],
+            "urls": [
+              "github.com/kata-containers/kata-containers/security/advisories/ghsa-wwj6-vghv-5p64"
+            ]
+          }
+        }
+      },
+      {
+        "id": "2026-openclaw-email-deletion-context-compaction",
+        "reason": "shares only a TechCrunch article with INC-01411 (a different Meta incident); this is the OpenClaw email-deletion event",
+        "candidates": {
+          "INC-01411": {
+            "basis": [
+              "url"
+            ],
+            "urls": [
+              "techcrunch.com/2026/03/18/meta-is-having-trouble-with-rogue-ai-agents"
+            ]
+          }
+        }
+      }
+    ],
+    "cve_not_carried": [
+      {
+        "id": "2025-agenthopper-self-propagating-coding-agent-injection",
+        "cve": [
+          "CVE-2025-53773"
+        ],
+        "reason": [
+          "carried by 2025-github-copilot-autoapprove-rce"
+        ]
+      },
+      {
+        "id": "2026-microsoft-litellm-ragflow-kestra-control-plane-intrusions",
+        "cve": [
+          "CVE-2026-49869"
+        ],
+        "reason": [
+          "carried by 2026-litellm-mcp-auth-bypass-kestra-workflow-rce-cisa-kev"
+        ]
+      },
+      {
+        "id": "2026-openai-frontier-training-microvm-escape-covert-channel",
+        "cve": [
+          "CVE-2026-24834"
+        ],
+        "reason": [
+          "held by corpus row INC-09393"
+        ]
+      },
+      {
+        "id": "2026-poellm-botnet-litellm-mcp-endpoints-cryptomining",
+        "cve": [
+          "CVE-2026-42271",
+          "CVE-2026-48710"
+        ],
+        "reason": [
+          "carried by 2026-microsoft-litellm-ragflow-kestra-control-plane-intrusions",
+          "carried by 2026-microsoft-litellm-ragflow-kestra-control-plane-intrusions"
+        ]
+      }
+    ],
+    "suppressed_by_issue88": [
+      {
+        "id": "2025-github-copilot-autoapprove-rce",
+        "source_id": "SWARMPROOF-2025-github-copilot-autoapprove-rce",
+        "keys": [
+          "CVE-2025-53773"
+        ]
+      },
+      {
+        "id": "2026-microsoft-litellm-ragflow-kestra-control-plane-intrusions",
+        "source_id": "SWARMPROOF-2026-microsoft-litellm-ragflow-kestra-control-plane-intrusions",
+        "keys": [
+          "CVE-2026-42271"
+        ]
+      }
+    ],
+    "issue88_overlap": [
+      {
+        "id": "2025-agenthopper-self-propagating-coding-agent-injection",
+        "upstream_cves_in_suppress_list": [
+          "CVE-2025-53773"
+        ],
+        "outcome": "SURVIVES: the suppressed CVE is not carried as cve_ids by this row (carried by another record of the source, or held by a corpus row), so the build's key test does not match it"
+      },
+      {
+        "id": "2025-github-copilot-autoapprove-rce",
+        "upstream_cves_in_suppress_list": [
+          "CVE-2025-53773"
+        ],
+        "outcome": "DROPPED by the build: the row carries CVE-2025-53773"
+      },
+      {
+        "id": "2026-jadepuffer-agentic-ransomware",
+        "upstream_cves_in_suppress_list": [
+          "CVE-2025-3248"
+        ],
+        "outcome": "attached to INC-14302: no row of this source is emitted, nothing for the suppress list to drop"
+      },
+      {
+        "id": "2026-microsoft-litellm-ragflow-kestra-control-plane-intrusions",
+        "upstream_cves_in_suppress_list": [
+          "CVE-2026-42271"
+        ],
+        "outcome": "DROPPED by the build: the row carries CVE-2026-42271"
+      },
+      {
+        "id": "2026-poellm-botnet-litellm-mcp-endpoints-cryptomining",
+        "upstream_cves_in_suppress_list": [
+          "CVE-2026-42271"
+        ],
+        "outcome": "SURVIVES: the suppressed CVE is not carried as cve_ids by this row (carried by another record of the source, or held by a corpus row), so the build's key test does not match it"
+      }
+    ],
+    "unreviewed_candidates": []
+  }
+}

@@ -17,7 +17,7 @@ trackers (AIID, MIT AI Risk Repository, AVID, and others; see the
 Collection section below) as upstream sources rather than replacing them.
 
 ## Composition
-- **Instances:** consolidated incidents (<!-- stats:incident_count -->16,033<!-- /stats:incident_count -->,
+- **Instances:** consolidated incidents (<!-- stats:incident_count -->16,115<!-- /stats:incident_count -->,
   of which <!-- stats:disputed_count -->22<!-- /stats:disputed_count --> are CVE-disputed and still counted,
   as of this build — authoritative live count in
   [`data/stats.json`](../data/stats.json)), each an alleged
@@ -44,7 +44,8 @@ Collection section below) as upstream sources rather than replacing them.
 ## Collection
 Aggregated from public, credible sources: AI Incident Database (AIID), AIAAIC,
 OECD AI Incidents Monitor, MIT AIRI Navigator (retired 2026-10-13; rows kept and marked
-stale), MITRE ATLAS, AVID, the hackingincidents.ai ledger of AI-assisted cyberattacks, NVD +
+stale), MITRE ATLAS, AVID, the hackingincidents.ai ledger of AI-assisted cyberattacks, the
+swarmproof/agent-postmortems records of agent incidents and hazards, NVD +
 GitHub Security Advisories + OSV.dev (AI/ML packages), CISA KEV, OWASP, vendor threat
 reports, and peer-reviewed venues (arXiv/USENIX/CCS/NDSS). Ingestion scripts
 live in [`scripts/`](../scripts); each source is re-pulled, normalized, then
@@ -184,6 +185,15 @@ review, and the Heuristic labels bullet below for known gaps.
   asks for the citation "hackingincidents.ai, Unsupervised Learning, accessed
   `<date>`".
   See `NOTICE-DATA` and [`docs/SOURCE_LICENSES.md`](SOURCE_LICENSES.md) §1.9.
+- **swarmproof/agent-postmortems-derived rows carry a CC BY 4.0 attribution
+  obligation.** Rows whose `source_id` starts with `SWARMPROOF-` (these carry a row-level
+  `content_license` source `swarmproof`), and the existing rows that gained swarmproof
+  references (references only, no row-level marker), carry structured facts and source
+  links only from the Swarm Proof agent-postmortems records; its narrative text, severity
+  and other labels, and framework mappings are not reproduced. The operator publishes the
+  data under CC BY 4.0; the attribution string is provisional ("agent-postmortems, Swarm
+  Proof (github.com/swarmproof/agent-postmortems), CC BY 4.0") and the operator has not
+  confirmed it. See `NOTICE-DATA` and [`docs/SOURCE_LICENSES.md`](SOURCE_LICENSES.md) §1.10.
 - **AVID-derived rows carry an MIT notice obligation.** AVID's MIT copyright and
   permission notice (Copyright (c) 2022 AI Vulnerability Database (AVID)) must accompany
   copies; it covers AVID-authored content only. See `NOTICE-DATA` and

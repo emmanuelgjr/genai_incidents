@@ -1,4 +1,4 @@
-.PHONY: feed-withdrawals guard-inputs benchmark-atlas self-check integrity verify-integrity package-manifest release-assets build validate lint-atlas atlas-fetch atlas-pin render merge install clean test stix taxii misp huggingface ingest-cve ingest-kev ingest-cve-rejections ingest-airi ingest-aiaaic ingest-aiid ingest-oecd-aim ingest-redteam ingest-avid ingest-hackingincidents ingest-cvelistv5 ingest-arxiv ingest-all render-docs-stats check-stats-drift docs-data verify-docs-data check-dead-filters a11y id-contract
+.PHONY: feed-withdrawals guard-inputs benchmark-atlas self-check integrity verify-integrity package-manifest release-assets build validate lint-atlas atlas-fetch atlas-pin render merge install clean test stix taxii misp huggingface ingest-cve ingest-kev ingest-cve-rejections ingest-airi ingest-aiaaic ingest-aiid ingest-oecd-aim ingest-redteam ingest-avid ingest-hackingincidents ingest-swarmproof ingest-cvelistv5 ingest-arxiv ingest-all render-docs-stats check-stats-drift docs-data verify-docs-data check-dead-filters a11y id-contract
 
 install:
 	pip install -r requirements.txt
@@ -233,6 +233,17 @@ ingest-avid:
 #   python scripts/ingest_hackingincidents.py --fetch
 ingest-hackingincidents:
 	python scripts/ingest_hackingincidents.py
+
+# swarmproof/agent-postmortems (CC BY 4.0; D198/D200: structured facts + source links only). OFFLINE
+# rebuild from the pinned stripped snapshot in ingest/snapshots/swarmproof/ -- no network. Writes
+# ingest/wave14_swarmproof.json (new rows), .attach.json (references attached to existing rows) and
+# .provenance.json. Re-pinning is the only network path, a deliberate and reviewed refresh that is not
+# scheduled (the raw download goes OUTSIDE the repository, then is stripped and pinned offline):
+#   python scripts/ingest_swarmproof.py --fetch --save-raw <dir outside the repo>
+#   python scripts/ingest_swarmproof.py --from-file <dir>/incidents.raw.json --record-pin <UTC> \
+#       --release-json <dir>/release.json --tree-json <dir>/tree.json
+ingest-swarmproof:
+	python scripts/ingest_swarmproof.py
 
 # CVE Program record dump (CVE-TOU), AI-relevance filtered, huntr CNA tagged
 # inside it. Streams the ~620 MB baseline asset to ingest/_cache/ (gitignored).

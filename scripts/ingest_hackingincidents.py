@@ -100,6 +100,9 @@ CORPUS_FILE = ROOT / "data" / "incidents.json"
 LEDGER_URL = "https://hackingincidents.ai/incidents.json"
 LEDGER_PAGE = "https://hackingincidents.ai/incident/{slug}/"
 SOURCE_PREFIX = "HIAI-"
+# source-id prefixes of ingest waves added AFTER this one; their rows are not the corpus this ingest
+# dedupes against (see CorpusMatcher)
+LATER_WAVE_PREFIXES = ("SWARMPROOF-",)
 EVENT_SIM = 0.25
 LICENSE_STRING = ("MIT License, Copyright (c) 2025 Daniel Miessler "
                   "(stated at https://hackingincidents.ai/data/; third-party quotes remain "
@@ -470,8 +473,12 @@ class CorpusMatcher:
         self.n = 0
         for e in corpus:
             sids = e.get("source_ids") or []
-            if any(str(s).startswith(SOURCE_PREFIX) for s in sids):
-                continue  # our own earlier output is not "the corpus" (idempotent reruns)
+            if any(str(s).startswith((SOURCE_PREFIX,) + LATER_WAVE_PREFIXES) for s in sids):
+                # our own earlier output is not "the corpus" (idempotent reruns); nor is the output of a
+                # LATER wave: wave14_swarmproof rows cite the same vendor reports (the GTIG and Anthropic
+                # September 2026 reports), and matching them would turn 19 ledger rows into report-level
+                # attachments on a row that did not exist when this ingest was pinned (D200)
+                continue
             eid = e["id"]
             self.by_id[eid] = e
             self.n += 1
