@@ -1563,6 +1563,15 @@ The gate then re-runs only the Verification blocks plus string checks.
       - 13/13 categories and 5/5 levels in embed.js;
       - the API path is built dynamically (only the `incident-detail` / `incidents-arcola` literals appear).
     - The foreman restored the exact classifiedAt (.351Z, 2 places). **SCOPED RE-GATE sent to `gate-d209`.**
+  - **⛔⛔ D209 BOUNCE #2 (gate-d209 re-gate on bf573418) → ESCALATED TO THE USER.** One defect, on the live outreach branch:
+    - The §10 note says question (1) ("does a downloadable dataset or snapshot exist") "is now answered by measurement", and §14(ii) says "retrievable only from an undocumented, pilot-labelled Vercel API".
+    - Only the AIID snapshot (and now the AIID Excel export) was measured. arXiv 2609.16004 used an "export dated 10 June 2026" (1498 incidents) of unknown source, so whether MIT provides an export is OPEN.
+    - Fix (an addition): a dated line saying Q1 is answered only for the AIID channels and stays in the email; §14(ii) becomes "of the channels measured".
+    - **Foreman check [R]:** both sentences are present in bf573418 (§10 note; §14(ii)); the doc's §1/§2 carry the arXiv export line.
+    - **Checks (a)–(d) pass:** all 8 defects and 5 advisories are addressed; the strings match the raw files (classifiedAt .351Z is correct); §14 decides nothing; additions-only.
+    - **New gate measurement:** AIID_Excel_Export-20261221.xlsx (2,737,510 B, a reviewer read) has 1,897 incidents × 59 columns; its MIT block is 5 columns, with 0 "Catastrophic" and 0 "Arcola". So the AIID Excel channel is also negative.
+    - **Advisories:** the severity hits were 100 CSETv0 + 1 CSETv1 (non-severity); the §7 held row needs the §13 edits when it is promoted.
+    - CI on bf573418 was partly pending at verdict time.
   - **DISPATCHED D200 ingest:** pipeline-engineer `d200-ingest`; worktree C:/repos/gi-wt-d200; branch ws4/d200-swarmproof-ingest-2026-12-23 @d2e500f6, pushed. The brief requires:
     - the 2026.11.3 asset pinned by sha256 via ingest/common.py, stripped to the admitted fields;
     - join-before-add on AIID/OECD/CVE + reviewed title, not URL alone, with a fire-proven matcher;
