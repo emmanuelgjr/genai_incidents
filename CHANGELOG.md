@@ -7,6 +7,10 @@ ingest expansions, patch bumps for routine refreshes and bug fixes.
 
 ## [Unreleased]
 
+### Fixed - `benchmark_atlas.py --write-baseline --write-docs` left the doc block stale (found in RCF-F2; tooling only)
+
+- In one invocation, the doc block was rendered before the new baseline was written, so `docs/LABEL_QUALITY.md` showed the old baseline's gate table and `--check` failed with "generated block is stale". This is the same command the gate's own failure message tells you to run. A second `--write-docs` was needed. The block is now rendered after the baseline write. Test: `tests/test_benchmark_atlas.py::test_one_pass_rebaseline_leaves_check_green` fails on the old ordering. No benchmark figure changes.
+
 ### Changed - site rebuilt around finding a case (no data change)
 
 - **Find:** the latest landmark cases, one-click views, and new period and tier filters sit above the table. The charts moved below it.
@@ -16,10 +20,6 @@ ingest expansions, patch bumps for routine refreshes and bug fixes.
 - **New files on the site:** `feed.xml` (Atom, the newest landmark entries) and `sitemap.xml`, from `scripts/gen_site_feeds.py`.
 - **CSV export:** gains `Tier`, `Severity Basis` and `Attack Vector Basis`.
 - **Fixed:** an entry dated only to a year or month sorted above exact dates in that same year or month.
-
-### Fixed - `benchmark_atlas.py --write-baseline --write-docs` left the doc block stale (found in RCF-F2; tooling only)
-
-- In one invocation, the doc block was rendered before the new baseline was written, so `docs/LABEL_QUALITY.md` showed the old baseline's gate table and `--check` failed with "generated block is stale". This is the same command the gate's own failure message tells you to run. A second `--write-docs` was needed. The block is now rendered after the baseline write. Test: `tests/test_benchmark_atlas.py::test_one_pass_rebaseline_leaves_check_green` fails on the old ordering. No benchmark figure changes.
 
 ### Changed - MITRE ATLAS pin refreshed 2026.10 -> 2026.11 (no entry re-mapped; benchmark re-baselined)
 
