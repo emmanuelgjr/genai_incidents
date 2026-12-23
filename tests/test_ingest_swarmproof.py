@@ -181,6 +181,32 @@ def test_template_wording_triggers_no_classifier_keyword():
     assert "source" not in S.DESC_FRAME.lower() and "source" not in S.build_description(neutral, []).lower()
 
 
+def test_system_facts_do_not_decide_the_attack_vector():
+    """Found by the D200 gate: "impersonated projects ..." in the vendor field made a credential stealer
+    `deepfake`, and "Python code execution" in the framework field made a chat leak `rce`."""
+    row = {"source_id": "SWARMPROOF-2026-x", "title": "Look-alike skills ran a credential stealer", "date": "2026-07-11",
+           "description": "System per the upstream record: skills registry; impersonated projects A and B; code execution.",
+           "references": [{"title": "t", "url": "https://x.example/a"}], "description_source": "swarmproof"}
+    assert M.normalize_entry(dict(row), source_file="wave14_swarmproof.json")["attack_vector"] == "other"
+    assert M.normalize_entry(dict(row, description_source="other"))["attack_vector"] == "deepfake"      # control
+    named = dict(row, title="Prompt injection in look-alike skills")
+    assert M.normalize_entry(named, source_file="wave14_swarmproof.json")["attack_vector"] == "prompt-injection"
+
+
+def test_events_the_corpus_already_held_are_attached_not_counted_again():
+    """The D200 gate's duplicates. The committed corpus must hold each event once."""
+    corpus = {e["id"]: e for e in json.loads((ROOT / "data" / "incidents.json").read_text(encoding="utf-8"))["incidents"]}
+    own = {s for e in corpus.values() for s in e["source_ids"] if s.startswith(S.SOURCE_PREFIX)}
+    for slug, targets in {"2026-openclaw-email-deletion-context-compaction": ["INC-01398"],
+                          "2026-litellm-pypi-trivy-credential-stealer-poisoning": ["INC-01340"],
+                          "2025-anthropic-project-vend": ["INC-02209"],
+                          "2025-lovable-access-control-exposure": ["INC-02216"],
+                          "2026-ai-agents-us-canada-gov-intrusion-attempts": ["INC-17306", "INC-17321"]}.items():
+        assert S.SOURCE_PREFIX + slug not in own, slug
+        for t in targets:
+            assert S.record_page(slug) in [r["url"] for r in corpus[t]["references"]], (slug, t)
+
+
 # ---------------------------------------------------------------------------
 # D200(2): admitted fields only; free text and upstream labels never reach an output
 # ---------------------------------------------------------------------------

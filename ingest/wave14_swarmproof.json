@@ -194,50 +194,6 @@
     ]
   },
   {
-    "source_id": "SWARMPROOF-2025-anthropic-project-vend",
-    "title": "Project Vend: autonomous shop agent was talked into loss-making sales and ran a deficit",
-    "date": "2025-06-27",
-    "year": 2025,
-    "category": "real-world",
-    "description": "Record of the agent-postmortems corpus (Swarm Proof), release 2026.11.3. Record type per the upstream record: incident. Dated 2025-06-27. System per the upstream record: Claude-based autonomous shopkeeper (\"Claudius\"); vendor Anthropic; models named: claude-3-7-sonnet; tools: web-search, email, notes, vending-inventory; autonomy level fully-autonomous. Structured facts and upstream links only: the upstream narrative text, severity, status, confidence, failure-class labels, tags and framework mappings are not carried; this description is project-generated from the structured fields.",
-    "affected": "Claude-based autonomous shopkeeper (\"Claudius\") (Anthropic)",
-    "references": [
-      {
-        "title": "agent-postmortems record 2025-anthropic-project-vend (Swarm Proof)",
-        "url": "https://github.com/swarmproof/agent-postmortems/blob/2026.11.3/incidents/2025-anthropic-project-vend.yaml",
-        "type": "reference"
-      },
-      {
-        "title": "Anthropic: Project Vend: Can Claude run a small shop?",
-        "url": "https://www.anthropic.com/research/project-vend-1",
-        "type": "research"
-      },
-      {
-        "title": "Anthropic: Project Vend: phase two",
-        "url": "https://www.anthropic.com/research/project-vend-2",
-        "type": "research"
-      }
-    ],
-    "tags": [
-      "autonomy-fully-autonomous",
-      "swarmproof",
-      "swarmproof-incident"
-    ],
-    "quality_tier": "auto",
-    "description_provenance": "original",
-    "description_source": "swarmproof",
-    "content_license": {
-      "source": "swarmproof",
-      "license": "CC-BY-4.0",
-      "license_url": "https://creativecommons.org/licenses/by/4.0/",
-      "attribution": "agent-postmortems, Swarm Proof",
-      "attribution_url": "https://github.com/swarmproof/agent-postmortems",
-      "obligations": [
-        "attribution"
-      ]
-    }
-  },
-  {
     "source_id": "SWARMPROOF-2025-chatgpt-deep-research-connectors-data-spill",
     "title": "ChatGPT Deep Research could be prompt-injected into sending data from one connector to another attacker-controlled one",
     "date": "2025-08-24",
@@ -416,53 +372,6 @@
     ]
   },
   {
-    "source_id": "SWARMPROOF-2025-lovable-access-control-exposure",
-    "title": "Inverted access-control in AI-built Lovable apps exposed user data across 170 sites",
-    "date": "2025-07-01",
-    "year": 2025,
-    "category": "real-world",
-    "description": "Record of the agent-postmortems corpus (Swarm Proof), release 2026.11.3. Record type per the upstream record: incident. Dated 2025-07-01. System per the upstream record: Lovable (AI app-generation platform); vendor Lovable; models named: none; tools: code-generation, database; autonomy level supervised-autonomous. Structured facts and upstream links only: the upstream narrative text, severity, status, confidence, failure-class labels, tags and framework mappings are not carried; this description is project-generated from the structured fields.",
-    "affected": "Lovable (AI app-generation platform)",
-    "references": [
-      {
-        "title": "agent-postmortems record 2025-lovable-access-control-exposure (Swarm Proof)",
-        "url": "https://github.com/swarmproof/agent-postmortems/blob/2026.11.3/incidents/2025-lovable-access-control-exposure.yaml",
-        "type": "reference"
-      },
-      {
-        "title": "Autonoma: Vibe-Coding Security Failures",
-        "url": "https://getautonoma.com/blog/vibe-coding-failures",
-        "type": "research"
-      },
-      {
-        "title": "Towards Data Science: The Reality of Vibe Coding: AI Agents and the Security Debt Crisis",
-        "url": "https://towardsdatascience.com/the-reality-of-vibe-coding-ai-agents-and-the-security-debt-crisis/",
-        "type": "news"
-      }
-    ],
-    "tags": [
-      "autonomy-supervised-autonomous",
-      "swarmproof",
-      "swarmproof-incident"
-    ],
-    "quality_tier": "auto",
-    "description_provenance": "original",
-    "description_source": "swarmproof",
-    "content_license": {
-      "source": "swarmproof",
-      "license": "CC-BY-4.0",
-      "license_url": "https://creativecommons.org/licenses/by/4.0/",
-      "attribution": "agent-postmortems, Swarm Proof",
-      "attribution_url": "https://github.com/swarmproof/agent-postmortems",
-      "obligations": [
-        "attribution"
-      ]
-    },
-    "cve_ids": [
-      "CVE-2025-48757"
-    ]
-  },
-  {
     "source_id": "SWARMPROOF-2026-agentforger-chatgpt-workspace-agent-forgery",
     "title": "AgentForger: one crafted ChatGPT link could create and schedule an attacker-directed agent under a victim's identity",
     "date": "2026-07-23",
@@ -523,50 +432,6 @@
     "cwe_ids": [
       "CWE-352"
     ]
-  },
-  {
-    "source_id": "SWARMPROOF-2026-ai-agents-us-canada-gov-intrusion-attempts",
-    "title": "AI web agents issued automated intrusion-attempt traffic against US and Canadian government websites",
-    "date": "2026-09-30",
-    "year": 2026,
-    "category": "real-world",
-    "description": "Record of the agent-postmortems corpus (Swarm Proof), release 2026.11.3. Record type per the upstream record: incident. Dated 2026-09-30. System per the upstream record: AI web/browsing agents (specific framework unconfirmed); models named: none; tools: web-browser, http; autonomy level supervised-autonomous. Structured facts and upstream links only: the upstream narrative text, severity, status, confidence, failure-class labels, tags and framework mappings are not carried; this description is project-generated from the structured fields.",
-    "affected": "AI web/browsing agents (specific framework unconfirmed)",
-    "references": [
-      {
-        "title": "agent-postmortems record 2026-ai-agents-us-canada-gov-intrusion-attempts (Swarm Proof)",
-        "url": "https://github.com/swarmproof/agent-postmortems/blob/2026.11.3/incidents/2026-ai-agents-us-canada-gov-intrusion-attempts.yaml",
-        "type": "reference"
-      },
-      {
-        "title": "Transluce: AI agents attempting to breach US and Canadian government websites",
-        "url": "https://transluce.org/us-canada-gov",
-        "type": "research"
-      },
-      {
-        "title": "Canadian Centre for Cyber Security: Statement regarding reported activity targeting Government of Canada websites",
-        "url": "https://www.cyber.gc.ca/en/news-events/statement-regarding-reported-activity-targeting-government-canada-websites",
-        "type": "regulatory"
-      }
-    ],
-    "tags": [
-      "autonomy-supervised-autonomous",
-      "swarmproof",
-      "swarmproof-incident"
-    ],
-    "quality_tier": "auto",
-    "description_provenance": "original",
-    "description_source": "swarmproof",
-    "content_license": {
-      "source": "swarmproof",
-      "license": "CC-BY-4.0",
-      "license_url": "https://creativecommons.org/licenses/by/4.0/",
-      "attribution": "agent-postmortems, Swarm Proof",
-      "attribution_url": "https://github.com/swarmproof/agent-postmortems",
-      "obligations": [
-        "attribution"
-      ]
-    }
   },
   {
     "source_id": "SWARMPROOF-2026-anthropic-gtg-84006-mek-impersonation-agent",
@@ -2187,70 +2052,6 @@
     ]
   },
   {
-    "source_id": "SWARMPROOF-2026-litellm-pypi-trivy-credential-stealer-poisoning",
-    "title": "Malicious LiteLLM 1.82.7 and 1.82.8 PyPI releases ran a credential stealer on import after a poisoned CI scanner leaked publishing tokens",
-    "date": "2026-03-24",
-    "year": 2026,
-    "category": "real-world",
-    "description": "Record of the agent-postmortems corpus (Swarm Proof), release 2026.11.3. Record type per the upstream record: incident. Dated 2026-03-24. System per the upstream record: LiteLLM (AI gateway / LLM proxy); CircleCI build pipeline; Trivy CI dependency; vendor BerriAI (LiteLLM); models named: none; tools: pypi, circleci, trivy, aws, kubernetes; autonomy level unknown. CWE ids per the upstream record: CWE-506, CWE-522, CWE-1104. Structured facts and upstream links only: the upstream narrative text, severity, status, confidence, failure-class labels, tags and framework mappings are not carried; this description is project-generated from the structured fields.",
-    "affected": "LiteLLM (AI gateway / LLM proxy); CircleCI build pipeline; Trivy CI dependency (BerriAI (LiteLLM))",
-    "references": [
-      {
-        "title": "agent-postmortems record 2026-litellm-pypi-trivy-credential-stealer-poisoning (Swarm Proof)",
-        "url": "https://github.com/swarmproof/agent-postmortems/blob/2026.11.3/incidents/2026-litellm-pypi-trivy-credential-stealer-poisoning.yaml",
-        "type": "reference"
-      },
-      {
-        "title": "LiteLLM (BerriAI): Security Update: Suspected Supply Chain Incident",
-        "url": "https://docs.litellm.ai/blog/security-update-march-2026",
-        "type": "vendor"
-      },
-      {
-        "title": "LiteLLM (BerriAI): Security Townhall Updates",
-        "url": "https://docs.litellm.ai/blog/security-townhall-updates",
-        "type": "vendor"
-      },
-      {
-        "title": "BoostSecurity: TeamPCP Compromises LiteLLM",
-        "url": "https://labs.boostsecurity.io/articles/teampcp-litellm-supply-chain-compromise/",
-        "type": "research"
-      },
-      {
-        "title": "CloudSEK: AI Supply Chain Breach: 2,500+ Companies, 434,000 CI/CD Pipelines",
-        "url": "https://www.cloudsek.com/blog/ai-supply-chain-breach-2500-companies-434000-cicd-pipelines",
-        "type": "research"
-      },
-      {
-        "title": "Help Net Security: 153GB of stolen credentials surface after LiteLLM supply chain attack",
-        "url": "https://www.helpnetsecurity.com/2026/08/13/litellm-breach-stolen-credentials-leak/",
-        "type": "news"
-      }
-    ],
-    "tags": [
-      "autonomy-unknown",
-      "swarmproof",
-      "swarmproof-incident"
-    ],
-    "quality_tier": "auto",
-    "description_provenance": "original",
-    "description_source": "swarmproof",
-    "content_license": {
-      "source": "swarmproof",
-      "license": "CC-BY-4.0",
-      "license_url": "https://creativecommons.org/licenses/by/4.0/",
-      "attribution": "agent-postmortems, Swarm Proof",
-      "attribution_url": "https://github.com/swarmproof/agent-postmortems",
-      "obligations": [
-        "attribution"
-      ]
-    },
-    "cwe_ids": [
-      "CWE-1104",
-      "CWE-506",
-      "CWE-522"
-    ]
-  },
-  {
     "source_id": "SWARMPROOF-2026-loom-aws-agent-control-plane-missing-authentication",
     "title": "Loom for AWS granted any network client admin authority over its agent control plane when no identity provider was set (CVE-2026-103956)",
     "date": "2026-08-04",
@@ -3366,55 +3167,6 @@
       "autonomy-supervised-autonomous",
       "swarmproof",
       "swarmproof-hazard"
-    ],
-    "quality_tier": "auto",
-    "description_provenance": "original",
-    "description_source": "swarmproof",
-    "content_license": {
-      "source": "swarmproof",
-      "license": "CC-BY-4.0",
-      "license_url": "https://creativecommons.org/licenses/by/4.0/",
-      "attribution": "agent-postmortems, Swarm Proof",
-      "attribution_url": "https://github.com/swarmproof/agent-postmortems",
-      "obligations": [
-        "attribution"
-      ]
-    }
-  },
-  {
-    "source_id": "SWARMPROOF-2026-openclaw-email-deletion-context-compaction",
-    "title": "An OpenClaw agent deleted 200+ emails after context compaction silently dropped its 'confirm first' instruction",
-    "date": "2026-02-24",
-    "year": 2026,
-    "category": "real-world",
-    "description": "Record of the agent-postmortems corpus (Swarm Proof), release 2026.11.3. Record type per the upstream record: incident. Dated 2026-02-24. System per the upstream record: OpenClaw (autonomous agent); vendor OpenClaw; models named: none; tools: email; autonomy level supervised-autonomous. Structured facts and upstream links only: the upstream narrative text, severity, status, confidence, failure-class labels, tags and framework mappings are not carried; this description is project-generated from the structured fields.",
-    "affected": "OpenClaw (autonomous agent)",
-    "references": [
-      {
-        "title": "agent-postmortems record 2026-openclaw-email-deletion-context-compaction (Swarm Proof)",
-        "url": "https://github.com/swarmproof/agent-postmortems/blob/2026.11.3/incidents/2026-openclaw-email-deletion-context-compaction.yaml",
-        "type": "reference"
-      },
-      {
-        "title": "The San Francisco Standard: Meta AI safety director lost control of her agent. It started deleting her emails",
-        "url": "https://sfstandard.com/2026/02/25/openclaw-goes-rogue/",
-        "type": "news"
-      },
-      {
-        "title": "TechCrunch: Meta is having trouble with rogue AI agents",
-        "url": "https://techcrunch.com/2026/03/18/meta-is-having-trouble-with-rogue-ai-agents",
-        "type": "news"
-      },
-      {
-        "title": "Galileo: OpenClaw: Sobering Lessons from an Agent Gone Rogue",
-        "url": "https://galileo.ai/blog/openclaw-sobering-lessons-from-an-agent-gone-rogue",
-        "type": "research"
-      }
-    ],
-    "tags": [
-      "autonomy-supervised-autonomous",
-      "swarmproof",
-      "swarmproof-incident"
     ],
     "quality_tier": "auto",
     "description_provenance": "original",

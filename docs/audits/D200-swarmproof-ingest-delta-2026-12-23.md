@@ -348,3 +348,39 @@ Nothing above is changed. `main` moved to `ec3e73e1`, which holds the D214 label
 - **Same result.** The 82 new rows (INC-17624 to INC-17705) are identical, field for field, to the build in section 3. 0 rows removed. The entry count is still 16,033 to 16,115.
 - **One difference against the new base.** `references` changes on the same 99 rows; `updated` and `last_seen` change on 97 of them. INC-00196 and INC-03034 already carry 2026-12-23 from the D214 fix. The declarations file now lists 97.
 - **Titles (section 11, last bullet).** The title is kept because the option chosen in D200(2) is D198's option B, whose definition includes it. That is the project's reading, recorded here; the user has not ruled on titles separately.
+
+## Update 2026-12-23 (2): five new rows became attachments after review
+
+The R2 review sampled 45 of the 82 new rows (seed 168042) and found 3 duplicates. That is 6.7%, against 0 of 30 in section 9b.
+This update supersedes the counts in sections 1, 3, 5 and 6 and in the update above. None of the affected IDs was ever on
+`main` or in a release, so the new rows were numbered again from the base high-water mark.
+
+| Record | Now attached to | Why |
+|---|---|---|
+| `2026-openclaw-email-deletion-context-compaction` | INC-01398 (twin INC-01590) | same event; the earlier review compared it only with INC-01411, a different Meta incident |
+| `2026-litellm-pypi-trivy-credential-stealer-poisoning` | INC-01340 (twin INC-01364) | same event, same month, same poisoned Trivy step |
+| `2025-anthropic-project-vend` | INC-02209 | same system (Claudius), operator and losses; marked `probable` |
+| `2025-lovable-access-control-exposure` | INC-02216 | same product, year and complaint; marked `probable`, because the AIAAIC page could not be read |
+| `2026-ai-agents-us-canada-gov-intrusion-attempts` | INC-17306 and INC-17321 | umbrella report; its page names both cases and about a dozen lesser ones that have no row |
+
+| | Base `ec3e73e1` | Now | Delta |
+|---|---|---|---|
+| rows in `data/incidents.json` | 16,074 | 16,151 | +77 (INC-17624 to INC-17700) |
+| `incident_count` | 16,033 | 16,110 | +77 |
+| removed rows | | 0 | |
+| rows with changed `references` | | 105 | base references stay an exact prefix |
+| rows with changed `updated` and `last_seen` | | 102 | INC-00196, INC-01398 and INC-03034 already carried this date |
+
+No other field changes on an existing row. The 181 records are now 100 attached (105 attachments), 79 emitted, of which 77 reach
+the corpus, and 2 excluded.
+
+- **Two labels corrected.** `attack_vector` was read from the system facts in the description. The look-alike skills record was
+  `deepfake` because of the words "impersonated projects", and the Grok record was `rce` because of "Python code execution".
+  Both are now `other`, without the codes that followed. For this source the title alone decides the vector.
+- **One match downgraded.** The Wikimedia edits record on INC-17354 is now `report`, `probable`: the row is about an outage.
+- **Kept as new:** `2026-pleasefix-zero-click-agentic-browser-hijacking`, an August disclosure across five browsers. INC-02117
+  and INC-01637 hold Zenity's March disclosure, on Comet only.
+- **Matches were decided by an AI agent,** not a person, as section 1(a) could be read to say.
+- **Remaining risk.** The interval on 3 of 45 is about 2% to 18%. The reviewer also ran two searches over all 82 rows and found
+  no other clear duplicate. A few may remain.
+- The `.json` beside this record describes the first build and is not regenerated.

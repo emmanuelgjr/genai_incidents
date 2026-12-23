@@ -965,6 +965,15 @@ def _normalise_severity(value: object) -> str:
     return _severity_and_origin(value)[0]
 
 
+def _vector_seed_text(entry: dict) -> str | None:
+    """Text besides the title that may decide `attack_vector`; None means the description. A Swarm
+    Proof description lists system facts ("Python code execution", "impersonated projects ..."),
+    which say what the system does, not how it was attacked, so its title alone decides (D200)."""
+    if entry.get("description_source") == "swarmproof":
+        return ""
+    return _aiaaic_seed_text(entry)
+
+
 def classify_attack_vector(text: str) -> str | None:
     """Return the first matching attack vector keyword, or None."""
     if not text:
@@ -1155,7 +1164,7 @@ def normalize_entry(raw: dict, source_file: str | None = None) -> dict | None:
         # WS0-T3 label-seed decoupling (spec Sec 2(a)): AIAAIC-origin entries
         # classify from the structured `aiaaic_ethical_tags` seed, never the
         # published `description` -- see _aiaaic_seed_text.
-        seed_text = _aiaaic_seed_text(raw)
+        seed_text = _vector_seed_text(raw)
         classify_text = (title or "") + " " + (seed_text if seed_text is not None else (desc or ""))
         classified = classify_attack_vector(classify_text)
         if classified:
@@ -3608,7 +3617,7 @@ def main():
         vec = _ATTACK_VECTOR_NORMALIZE.get(vec, vec)
         if not vec or vec == "other":
             # WS0-T3 label-seed decoupling (spec Sec 2(a)) — see _aiaaic_seed_text.
-            seed_text = _aiaaic_seed_text(e)
+            seed_text = _vector_seed_text(e)
             classify_text = (e.get("title") or "") + " " + (
                 seed_text if seed_text is not None else (e.get("description") or "")
             )

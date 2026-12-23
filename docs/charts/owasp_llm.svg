@@ -5,11 +5,11 @@
 <rect x="220" y="36" width="104.6" height="14" fill="#0a58ca" rx="2"><title>Prompt Injection: 562</title></rect>
 <text x="330.6" y="47" fill="#666">562</text>
 <text x="212" y="69" text-anchor="end" fill="#333">LLM02 · Sensitive Information Disclosure</text>
-<rect x="220" y="58" width="202.2" height="14" fill="#0a58ca" rx="2"><title>Sensitive Information Disclosure: 1,087</title></rect>
-<text x="428.2" y="69" fill="#666">1,087</text>
+<rect x="220" y="58" width="202.3" height="14" fill="#0a58ca" rx="2"><title>Sensitive Information Disclosure: 1,087</title></rect>
+<text x="428.3" y="69" fill="#666">1,087</text>
 <text x="212" y="91" text-anchor="end" fill="#333">LLM03 · Excessive Agency</text>
-<rect x="220" y="80" width="147.7" height="14" fill="#0a58ca" rx="2"><title>Excessive Agency: 794</title></rect>
-<text x="373.7" y="91" fill="#666">794</text>
+<rect x="220" y="80" width="147.8" height="14" fill="#0a58ca" rx="2"><title>Excessive Agency: 794</title></rect>
+<text x="373.8" y="91" fill="#666">794</text>
 <text x="212" y="113" text-anchor="end" fill="#333">LLM04 · Supply Chain</text>
 <rect x="220" y="102" width="90.8" height="14" fill="#0a58ca" rx="2"><title>Supply Chain: 488</title></rect>
 <text x="316.8" y="113" fill="#666">488</text>
@@ -20,8 +20,8 @@
 <rect x="220" y="146" width="8.0" height="14" fill="#0a58ca" rx="2"><title>Unbounded Consumption: 43</title></rect>
 <text x="234.0" y="157" fill="#666">43</text>
 <text x="212" y="179" text-anchor="end" fill="#333">LLM07 · Misinformation</text>
-<rect x="220" y="168" width="480.0" height="14" fill="#0a58ca" rx="2"><title>Misinformation: 2,580</title></rect>
-<text x="706.0" y="179" fill="#666">2,580</text>
+<rect x="220" y="168" width="480.0" height="14" fill="#0a58ca" rx="2"><title>Misinformation: 2,579</title></rect>
+<text x="706.0" y="179" fill="#666">2,579</text>
 <text x="212" y="201" text-anchor="end" fill="#333">LLM08 · Hidden Context Exposure</text>
 <rect x="220" y="190" width="136.2" height="14" fill="#0a58ca" rx="2"><title>Hidden Context Exposure: 732</title></rect>
 <text x="362.2" y="201" fill="#666">732</text>
@@ -29,6 +29,6 @@
 <rect x="220" y="212" width="4.1" height="14" fill="#0a58ca" rx="2"><title>Vector and Embedding Weaknesses: 22</title></rect>
 <text x="230.1" y="223" fill="#666">22</text>
 <text x="212" y="245" text-anchor="end" fill="#333">LLM10 · Improper Output Handling</text>
-<rect x="220" y="234" width="254.9" height="14" fill="#0a58ca" rx="2"><title>Improper Output Handling: 1,370</title></rect>
-<text x="480.9" y="245" fill="#666">1,370</text>
+<rect x="220" y="234" width="254.8" height="14" fill="#0a58ca" rx="2"><title>Improper Output Handling: 1,369</title></rect>
+<text x="480.8" y="245" fill="#666">1,369</text>
 </svg>

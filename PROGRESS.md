@@ -13,11 +13,11 @@ run and the numbered defects. Long evidence goes in `docs/audits/`. Archive this
 | Task | Status | Next step |
 |---|---|---|
 | U1 finish D209 | **Done** 2026-12-23: PR #161 merged as `f9e90b62` | - |
-| U1 finish D200 | Merged with `main` and rebuilt, same 82 rows; in its R2 gate | Merge on PASS and green CI |
+| U1 finish D200 | First R2 gate on `a1819351`: BOUNCE, 3 duplicate rows. Fixed: 77 new rows, 100 records attached | Same reviewer re-checks the changed lines; merge on PASS and green CI |
 | U1 replies | **Done** 2026-12-23: posted on #148 and #88 | - |
 | U2 site | **Done** 2026-12-23: PR #165 merged as `b39fe317` (contains #162) | - |
 | U3 false `rce` labels | **Done** 2026-12-23: PR #164 merged as `bf7b49a1` | - |
-| U4 CVE default codes | Todo | Next, after the D200 gate |
+| U4 CVE default codes | Built on `ws2/u4-cve-default-codes-2026-12-23`: 8,034 rows change, same ID set, 2,429 end with no code | Open the PR once D200 is merged, then its R2 gate |
 | U5 release v2.15.0 | Todo | After U1 to U4 |
 | U6 MIT harm severity | Todo | After U5 |
 | U7 outreach | Todo | Draft after U2 is live |
