@@ -1477,6 +1477,14 @@ The gate then re-runs only the Verification blocks plus string checks.
     - This is the same mechanic as the v2.14.0 cut precedent: the user runs that command with `!`.
     - **Foreman decision:** no edit to the shared fetch helper and no workaround. The specialist builds `scripts/ingest_swarmproof.py --fetch` and develops offline against the gate's scratch copy of the feed (untrusted, not committed).
     - It then sends the exact one-liner for **the user to run with `!`** from C:/repos/gi-wt-d200. The snapshot-dependent steps (counts, delta, licence cells) wait on that fetch.
+  - **D200 fetch command ready; the foreman read the script first** (scripts/ingest_swarmproof.py, uncommitted stage 1).
+    - It makes 2 GETs via the shared fetch helper: the api.github.com release JSON for tag 2026.11.3, and raw.githubusercontent.com `<tag>/export/incidents.json`.
+    - It aborts unless the raw sha256 and size equal the release asset's GitHub-computed digest. It writes 3 files to a scratch dir and refuses any path inside the repo.
+    - **The user runs it with `!`.**
+  - **FINDING (specialist; the brief's premise was wrong, 7c): the robots check in the shared fetch helper does not implement RFC 9309 wildcards.** It uses urllib.robotparser, so `can_fetch` returns True for /a/b/download/x under github.com's `Disallow: /*/*/download/*`. This affects any ingest host that uses wildcard Disallows (which hosts is unmeasured).
+    - Consequence: the eval's draft row (release-download URL) was not used. The pin is verified via the release-API digest instead of fetching SHA256SUMS, cross-checked against the gate-attested 8b7f6b9a… / 1,527,570 B.
+    - **Conduct note:** gate-d198's verification curl of that release asset hit the same wildcard-disallowed path (a reviewer read, not ingest).
+    - **New follow-up D208 (OPEN, WS4, not dispatched):** wildcard-aware robots matching in the shared fetch helper, with a fire test, plus a sweep of the robots files of current ingest hosts.
 
 ## 🧭 2026-12-01: USER GOAL (part 4): "hard audit the whole repository, apply carlini loop. check opportunity for improvements and build the next phase T2 etc."
 
