@@ -64,7 +64,7 @@ The landmark tier is the headline-citation set: rows that are hand-curated, cata
 
 **Counts and statuses:** the headline count (<!-- stats:incident_count -->16,110<!-- /stats:incident_count -->) is the incidents that stand. Retracted and unverified rows are kept, not deleted: <!-- stats:retracted_count -->29<!-- /stats:retracted_count --> are `status: retracted` (their CVEs were rejected) and <!-- stats:unverified_count -->12<!-- /stats:unverified_count --> are `status: unverified` (no confirmed source), both outside that count, so `incident_count + retracted_count + unverified_count` equals the number of rows in `data/incidents.json` and the slim `incidents.min.json`. `disputed` rows are counted.
 
-**Python behaviour change (in v2.14.0; in v2.13.0 and earlier `load_incidents()` takes no argument and returns every row):** `load_incidents()` returns only rows that stand (it drops `retracted` and `unverified`, so its length equals `incident_count`); pass `include_retracted=True` for every row. In v2.14.0 `query()`, `by_id()` and `by_cve()` search every row; after v2.14.0 `query()` takes `include_retracted=False` and by default also drops `retracted` and `unverified` (`include_retracted=True` restores every row), while `by_id()` and `by_cve()` still search every row.
+**Python behaviour change (in v2.14.0; in v2.13.0 and earlier `load_incidents()` takes no argument and returns every row):** `load_incidents()` returns only rows that stand (it drops `retracted` and `unverified`, so its length equals `incident_count`); pass `include_retracted=True` for every row. In v2.14.0 `query()`, `by_id()` and `by_cve()` search every row; from v2.15.0 `query()` takes `include_retracted=False` and by default also drops `retracted` and `unverified` (`include_retracted=True` restores every row), while `by_id()` and `by_cve()` still search every row.
 
 </details>
 
@@ -158,21 +158,26 @@ Every distribution channel ships from the same corpus, but not necessarily the s
 
 ## 🚨 Latest release
 
-**<!-- stats:release_version -->2.14.0<!-- /stats:release_version --> — released <!-- stats:release_date -->2026-11-30<!-- /stats:release_date -->.** +374 rows (INC-17216 to INC-17589; 186 from a new source, the hackingincidents.ai ledger, the rest AIAAIC and AIID refreshes; none removed from the dataset, but see the feed correction below), a new `status: unverified` (12 rows, counted outside `incident_count`, beside `retracted`), and a licence-notice correction. As of the release: <!-- stats:release_incident_count -->15,999<!-- /stats:release_incident_count --> incidents that stand, <!-- stats:release_retracted_count -->29<!-- /stats:release_retracted_count --> retracted, <!-- stats:release_landmark_count -->2,089<!-- /stats:release_landmark_count --> landmark; the headline counts at the top of this page are the release's.
+**<!-- stats:release_version -->2.14.0<!-- /stats:release_version --> — released <!-- stats:release_date -->2026-11-30<!-- /stats:release_date -->.** More honest labels, new entries, a new licence and a rebuilt website. As of the release: <!-- stats:release_incident_count -->15,999<!-- /stats:release_incident_count --> incidents that stand, <!-- stats:release_retracted_count -->29<!-- /stats:release_retracted_count --> retracted, <!-- stats:release_landmark_count -->2,089<!-- /stats:release_landmark_count --> landmark; the headline counts at the top of this page are the release's.
+
+- **Taxonomy filters return far fewer entries.** Codes that had been set by default or by a faulty rule are gone, so many CVE entries now have none.
+- **New licence:** CC BY-SA 4.0 for the data and Apache-2.0 for the code. Earlier releases keep their CC BY 4.0 and MIT terms.
+- **Python:** `query()` now skips retracted and unverified entries by default, as `load_incidents()` does. Pass `include_retracted=True` for every row.
+- **STIX and TAXII:** clients will re-import every object once. Objects withdrawn since v2.13.0 are now marked `revoked: true`.
+- **New field `label_method`** says how each label was assigned.
+
+Full notes: [`docs/releases/v2.15.0.md`](https://github.com/emmanuelgjr/genai_incidents/blob/main/docs/releases/v2.15.0.md).
 
 <details>
-<summary><b>Behaviour changes, a feed correction and licence notices in v2.14.0</b></summary>
+<summary><b>Earlier releases: v2.14.0, v2.13.0, v2.12.0, v2.11.0 and v2.10.0</b></summary>
+
+**Previous release, v2.14.0 (2026-11-30):** 374 new rows (186 from a new source, the hackingincidents.ai ledger, the rest AIAAIC and AIID refreshes), a new `status: unverified` (12 rows, counted outside `incident_count`), and a licence-notice correction.
 
 **Behaviour changes for consumers:** `load_incidents()` now returns only counted rows by default (it drops `retracted` and `unverified`; pass `include_retracted=True` for every row, while `query()`, `by_id()`, `by_cve()` and `resolve_*()` still read every row); MITRE ATLAS moves from 2026.09 to 2026.10 (the number of rows whose `mitre_atlas` changes is given in the release notes); 163 AIID rows lose attack-vector and framework labels that a substring bug in `scripts/scrape_aiid.py` had assigned; 43 rows are demoted to `quality_tier: auto` and nine rows leave the landmark tier; STIX `identity` and MISP timestamps move (a client that dedupes on `id`+`modified` will re-import).
 
 **Feed correction (added after release):** "none removed" is true of the dataset rows and was false of the STIX/TAXII feeds. v2.14.0 dropped the incident objects of the 12 `unverified` rows, the relationships that went with them and with changed ATLAS mappings, and 4 attack-patterns from the bundle without a `revoked` marker (counts in `CORRECTIONS.md`). They are re-published as `revoked: true` tombstones (same id, later `modified`) from the first release after v2.14.0; see [`CORRECTIONS.md`](CORRECTIONS.md).
 
 **Licence notices (as of v2.14.0; the licences change after it, see Licensing below):** the dataset stayed CC BY 4.0, but `NOTICE-DATA`, `LICENSE-DATA` and the Apache-2.0 text now ship in every distributed copy, and the package licence expression is `MIT AND CC-BY-4.0`; the published 2.9.0 to 2.13.0 wheels and sdists and Zenodo record 23328791 carried `LICENSE-DATA` and `NOTICE-DATA` but not the Apache-2.0 text, and the Hugging Face dataset, the Release assets, Pages and the STIX, TAXII and MISP downloads never carried any of the three (see the D172 row in `CORRECTIONS.md`). See [`docs/releases/v2.14.0.md`](https://github.com/emmanuelgjr/genai_incidents/blob/main/docs/releases/v2.14.0.md) for the full disclosure and the re-derivation recipe for every figure.
-
-</details>
-
-<details>
-<summary><b>Earlier releases: v2.13.0, v2.12.0, v2.11.0 and v2.10.0</b></summary>
 
 **Previous release, v2.13.0 (2026-10-13):** export integrity (`SHA256SUMS` covers the STIX bundle, TAXII collection and MISP feed; `build_manifest.json` on every channel; Release assets), MITRE ATLAS 2026.06 to 2026.09 (`AML.T0058` and `AML.T0019` replaced by `AML.T0115.*`; filters on the old ids must change), 22 entries resting only on upstream-disputed CVEs marked `status: disputed`, `load_deprecations()` changed for five keys (use `resolve_id()` or `resolve_id_status()`), and the ASI mapping renamed to "OWASP Top 10 for Agentic Applications" (2026 edition; at that release the mapping file was CC BY-SA 4.0 for the OWASP codes and names and the dataset was CC BY 4.0). No entry was added or removed in v2.13.0. See [`docs/releases/v2.13.0.md`](https://github.com/emmanuelgjr/genai_incidents/blob/main/docs/releases/v2.13.0.md).
 

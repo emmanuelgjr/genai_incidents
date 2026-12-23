@@ -7,6 +7,8 @@ ingest expansions, patch bumps for routine refreshes and bug fixes.
 
 ## [Unreleased]
 
+## [2.15.0] — 2026-12-24
+
 ### Fixed - default taxonomy codes on CVE-type entries (plan U4, rulings RU-02 and RU-03)
 
 - **Cause:** the CVE ingest gave every entry supply-chain codes, and most entries code-execution and agentic codes, whatever the text said.
