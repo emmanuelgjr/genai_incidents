@@ -1554,6 +1554,15 @@ The gate then re-runs only the Verification blocks plus string checks.
       - AIID Terms' "no derivative works without permission" clause is a WS0 flag.
     - **Evidence:** about 15 reviewer curl reads (not ingest; 3 API probes); untrusted downloads parsed with -I; reports.* never extracted. CI validate/windows pending at verdict time.
     - **Redispatched to `d209-eval`** (same instance, first bounce): dated corrections, an Update section with the gate figures [A], and §8 / §11 re-derived.
+  - **D209 bounce-1 fix REPORTED** (`d209-eval`; committed by the foreman as **bf573418**, ls-remote equal; +205/-1). It adds dated notes in §1–§11, a §13 Update [A] and a §14 re-derived recommendation and questions.
+    - **New recommendation:** DEFER pending MIT's reply. If built, (a) only: per category per pathway, from the API only after written terms. Never (c).
+    - **Foreman string check [R]** against the gate's raw downloads:
+      - the Sheet id; the JSON-LD description and licence;
+      - inc1 Arcola (gemini-3.5-flash / aiid.v2.1 / 2026-09-27T02:22:08.351Z / High / 2 / 2) vs legacy (claude-sonnet-4 / null / 3 / 3);
+      - sync 1898 pilot / 1497 legacy;
+      - 13/13 categories and 5/5 levels in embed.js;
+      - the API path is built dynamically (only the `incident-detail` / `incidents-arcola` literals appear).
+    - The foreman restored the exact classifiedAt (.351Z, 2 places). **SCOPED RE-GATE sent to `gate-d209`.**
   - **DISPATCHED D200 ingest:** pipeline-engineer `d200-ingest`; worktree C:/repos/gi-wt-d200; branch ws4/d200-swarmproof-ingest-2026-12-23 @d2e500f6, pushed. The brief requires:
     - the 2026.11.3 asset pinned by sha256 via ingest/common.py, stripped to the admitted fields;
     - join-before-add on AIID/OECD/CVE + reviewed title, not URL alone, with a fire-proven matcher;
