@@ -55,6 +55,7 @@ def test_llm10_needs_model_output_as_the_source():
 
 @pytest.mark.parametrize("vector,cvss,expected", [
     ("rce", NET, True), ("rce", LOCAL, False), ("rce", OPENS_FILE, False), ("rce", None, False),
+    ("rce", "AV:N/AC:M/Au:N/C:C/I:C/A:C", False),  # CVSS v2 cannot say that no user action is needed
     ("ssrf", None, True), ("ssrf", LOCAL, False), ("xss", OPENS_FILE, True),
     ("sandbox-escape", NET, False), ("other", NET, False)])
 def test_public_facing_application_needs_a_reachable_one(vector, cvss, expected):
@@ -67,6 +68,19 @@ def test_codes_stored_by_the_old_rule_are_not_published():
     out = m.rederive_cve_codes(raw, "cve_nvd_expanded.json", "xss")
     assert (out["owasp_llm"], out["owasp_asi"], out["mitre_atlas"]) == ([], [], ["AML.T0049"])
     assert m.rederive_cve_codes(raw, "research_incidents.json", "xss") is raw
+
+
+def test_malware_tag_is_a_supply_chain_signal():
+    """Found by the U4 gate: GitHub's malware advisories describe themselves only in a tag."""
+    raw = {"title": "Malware in @mastra/voice-openai", "affected": "npm/@mastra/voice-openai", "attack_vector": "malware",
+           "description": "Any computer that has this package installed should be considered fully compromised.",
+           "tags": ["ghsa", "malicious-package", "supply-chain"]}
+    out = m.rederive_cve_codes(raw, "cve_nvd_expanded.json", "malware")
+    assert out["owasp_llm"] == ["LLM04"] and out["owasp_asi"] == [] and out["mitre_atlas"] == ["AML.T0010"]
+    untagged = m.rederive_cve_codes(dict(raw, tags=["ghsa"]), "cve_nvd_expanded.json", "malware")
+    assert untagged["owasp_llm"] == []
+    on_mcp = m.rederive_cve_codes(dict(raw, title="Malware in some-mcp"), "cve_nvd_expanded.json", "malware")
+    assert "ASI04" in on_mcp["owasp_asi"]
 
 
 @pytest.fixture(scope="module")
@@ -91,11 +105,17 @@ def test_no_retained_cve_row_keeps_the_old_codes(rows):
         assert (r["owasp_llm"], r["owasp_asi"]) == want[:2], r["id"]
 
 
+def test_every_published_malware_advisory_has_the_supply_chain_codes(rows):
+    tagged = [r for r in rows if "malicious-package" in (r.get("tags") or [])]
+    assert len(tagged) >= 70
+    assert [r["id"] for r in tagged if "LLM04" not in r["owasp_llm"] or "AML.T0010" not in r["mitre_atlas"]] == []
+
+
 def test_supply_chain_codes_are_rare_on_machine_coded_cve_rows(rows):
     """Independent of the rule's own regex: a plain word test over the published text. The word
     test covers single-record rows only: a merged row publishes one member's text, and the
     supply-chain wording can be in another member's."""
-    words = re.compile(r"suppl|malicious|compromis|poison|typo-?squat|confusion|trojan|backdoor", re.I)
+    words = re.compile(r"suppl|malicious|compromis|poison|typo-?squat|confusion|trojan|backdoor|malware", re.I)
     n = checked = 0
     for r in rows:
         lm = (r.get("label_method") or {}).get("owasp_llm") or []

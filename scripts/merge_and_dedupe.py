@@ -26,11 +26,11 @@ from collections import defaultdict
 # Reuse the ingest layer's strict AI-package matcher so the inclusion policy
 # is enforced in exactly one place (INCLUSION.md §4).
 try:
-    from ingest_cve_nvd_expanded import map_owasp_and_atlas, package_is_strongly_ai
+    from ingest_cve_nvd_expanded import map_owasp_and_atlas, package_is_strongly_ai, rule_context
 except ImportError:  # pragma: no cover - script path fallback
     import sys as _sys
     _sys.path.insert(0, str(Path(__file__).resolve().parent))
-    from ingest_cve_nvd_expanded import map_owasp_and_atlas, package_is_strongly_ai
+    from ingest_cve_nvd_expanded import map_owasp_and_atlas, package_is_strongly_ai, rule_context
 
 try:
     import input_guard
@@ -382,7 +382,7 @@ def rederive_cve_codes(raw: dict, source_file: str | None, vector: str) -> dict:
         vector = vector_from_cwes([cwes] if isinstance(cwes, str) else cwes, _cwe_vector_map()) or vector
     if vector == "info-disclosure" and raw.get("attack_vector") != vector:
         vector = "other"  # LLM02 needs a leak through the model; do not add it on a derived vector
-    context = f"{raw.get('title') or ''} {raw.get('affected') or ''}"
+    context = rule_context(raw.get("title"), raw.get("affected"), raw.get("tags"))
     codes = map_owasp_and_atlas(raw.get("description") or "", vector, context, raw.get("cvss_vector"))
     return {**raw, **dict(zip(_CODE_FIELDS, codes)), lp.CODE_VECTOR_KEY: vector}
 
@@ -398,7 +398,7 @@ def recode_retained_cve(prior: dict) -> None:
     if lp.active(prior) or not any(
             s.startswith(("CVE-", "GHSA-")) for s in prior.get("source_ids") or []):
         return
-    context = f"{prior.get('title') or ''} {prior.get('affected') or ''}"
+    context = rule_context(prior.get("title"), prior.get("affected"), prior.get("tags"))
     codes = map_owasp_and_atlas(prior.get("description") or "", prior.get("attack_vector") or "other",
                                 context, prior.get("cvss_vector"))
     prior.update(zip(_CODE_FIELDS, codes))

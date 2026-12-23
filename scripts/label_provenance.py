@@ -301,14 +301,14 @@ class _Unexplained(Exception):
 
 
 def _cve_list(field: str, value: str, raw: dict) -> str:
-    """A code the attack vector alone gives is a table lookup; one that also needed the
-    row's text is a rule. Nothing here is a default any more (plan U4)."""
+    """A code the attack vector alone gives is a table lookup; one that also needed the row's
+    text or CVSS is a rule. Nothing here is a default any more (plan U4)."""
     vec = raw.get(CODE_VECTOR_KEY) or (raw.get("attack_vector") or "other").strip().lower()
     k = _CVE_FIELDS.index(field)
     cvss = raw.get("cvss_vector")
-    if value in _cve.map_owasp_and_atlas("", vec, "", cvss)[k]:
+    if value in _cve.map_owasp_and_atlas("", vec)[k]:
         return "mapping-table"
-    context = f"{raw.get('title') or ''} {raw.get('affected') or ''}"
+    context = _cve.rule_context(raw.get("title"), raw.get("affected"), raw.get("tags"))
     if value in _cve.map_owasp_and_atlas(raw.get("description") or "", vec, context, cvss)[k]:
         return "rule"
     raise _Unexplained(f"{field}={value!r} (attack_vector {vec!r})")

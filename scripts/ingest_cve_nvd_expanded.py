@@ -283,16 +283,19 @@ AGENTIC_SIGNAL = re.compile(
     r"|agentic|multi[- ]agents?|mcp|model context protocol|tool[- ]call(?:s|ing)?"
     r"|agent (?:zero|framework|sdk|skill|mode|workflow|tool|runtime|platform)s?"
     r"|auto-?gpt|autogen|crewai|langgraph|langflow|flowise|dify|openclaw|openhands|opendevin"
-    r"|smolagents|superagi|agentgpt|praisonai|babyagi|metagpt|letta|cline|roo[- ]?code"
+    r"|smolagents|superagi|agentgpt|praisonai(?:agents)?|babyagi|metagpt|letta|cline|roo[- ]?code"
     r"|claude[- ]code|cursor (?:ide|cli|agent|editor)|cursor is an? (?:ai|code)|windsurf|copilot"
     r"|gemini[- ]cli|codex cli|aider|devin|open interpreter|semantic kernel|agentscope|fastmcp"
-    r"|agno|hermes[- ]agent|astrbot|nanobot|cowagent"
+    r"|agno|hermes[- ]agent|astrbot|nanobot|cowagent|strands[- ]agents?|agent development kit"
+    r"|paperclipai|langroid|ms-agent|[a-z0-9]*chatagents?"
     r")(?![a-z0-9])", re.I)
 SUPPLY_CHAIN_SIGNAL = re.compile(
     r"supply[- ]chain|typo-?squat|dependency confusion|embedded malicious code"
     r"|(?:malicious|trojani[sz]ed|backdoored|compromised|poisoned) "
     r"(?:(?:npm|pypi|python|open[- ]source|third[- ]party|gradle|plugin) )?"
     r"(?:packages?|dependenc(?:y|ies)|releases?)(?![a-z])"
+    r"|compromised [a-z0-9_.@/-]+ (?:package|wheel)s?(?![a-z])"
+    r"|(?:was|were) compromised and contained malicious code"
     r"|malicious versions? (?:of|were|was)|malicious code in (?:npm|pypi)"
     r"|poisoned (?:model|repositor|checkpoint)", re.I)
 LLM_OUTPUT_SIGNAL = re.compile(
@@ -316,10 +319,17 @@ def exploit_atlas(attack_vector: str, cvss_vector: str | None = None) -> list[st
     if attack_vector in WEB_VECTORS:
         reachable = not re.search(r"/AV:[LPA]/", cvss)
     else:
-        reachable = "/AV:N/" in cvss and not re.search(r"/UI:[RPA]/", cvss)
+        reachable = "/AV:N/" in cvss and "/UI:N/" in cvss  # CVSS v2 has no UI, so it never counts
     if attack_vector in EXPLOITABLE_APP_VECTORS and reachable:
         out.append("AML.T0049")
     return out
+
+
+def rule_context(title: str | None, affected: str | None, tags: list | None = None) -> str:
+    """The text besides the description that the code rule reads. GitHub's malware advisories say
+    what they are only in a tag; their description is boilerplate with no supply-chain wording."""
+    note = " supply-chain attack" if "malicious-package" in (tags or []) else ""
+    return f"{title or ''} {affected or ''}{note}"
 
 
 def map_owasp_and_atlas(description: str, attack_vector: str, context: str = "",
@@ -909,7 +919,8 @@ def ghsa_to_record(node: dict, malware: bool = False) -> dict | None:
 
     attack_vector = infer_attack_vector(description)
     owasp_llm, owasp_asi, atlas = map_owasp_and_atlas(
-        description, attack_vector, f"{node.get('summary') or ''} {affected}", cvss_vector)
+        description, attack_vector,
+        rule_context(node.get("summary"), affected, ["malicious-package"] if malware else None), cvss_vector)
 
     title = (node.get("summary") or description.splitlines()[0])[:200]
 

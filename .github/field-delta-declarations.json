@@ -3,42 +3,42 @@
   "declarations": [
     {
       "field": "label_method",
-      "count": 8025,
+      "count": 8028,
       "reason": "U4: the method of each re-derived code (docs/audits/U4-cve-default-codes-2026-12-23.md)"
     },
     {
       "field": "owasp_asi",
-      "count": 7969,
+      "count": 7916,
       "reason": "U4: default codes removed from CVE-type rows; a code now needs a reason in the row (RU-02, RU-03; docs/audits/U4-cve-default-codes-2026-12-23.md)"
     },
     {
       "field": "mitre_atlas",
-      "count": 7957,
+      "count": 7905,
       "reason": "U4: default codes removed from CVE-type rows; a code now needs a reason in the row (RU-02, RU-03; docs/audits/U4-cve-default-codes-2026-12-23.md)"
     },
     {
       "field": "owasp_llm",
-      "count": 7950,
+      "count": 7869,
       "reason": "U4: default codes removed from CVE-type rows; a code now needs a reason in the row (RU-02, RU-03; docs/audits/U4-cve-default-codes-2026-12-23.md)"
     },
     {
       "field": "nist_ai_rmf",
-      "count": 7879,
+      "count": 7827,
       "reason": "U4: default codes removed from CVE-type rows; a code now needs a reason in the row (RU-02, RU-03; docs/audits/U4-cve-default-codes-2026-12-23.md)"
     },
     {
       "field": "mitre_atlas_tactics",
-      "count": 6220,
+      "count": 6223,
       "reason": "U4: default codes removed from CVE-type rows; a code now needs a reason in the row (RU-02, RU-03; docs/audits/U4-cve-default-codes-2026-12-23.md)"
     },
     {
       "field": "updated",
-      "count": 7974,
+      "count": 7921,
       "reason": "U4: bumped to the build date because a code field changed; the other changed rows already carry this date or change only in label_method"
     },
     {
       "field": "last_seen",
-      "count": 7974,
+      "count": 7921,
       "reason": "U4: follows `updated` on a content change"
     }
   ]
