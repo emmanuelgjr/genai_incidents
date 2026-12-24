@@ -342,7 +342,7 @@ def test_robots_unverifiable_allowlist_is_pinned_and_fully_evidenced():
     pinned-set pattern in test_network_chokepoint.py -- a new entry requires
     a deliberate update here, not a silent pass) and requires every entry to
     carry all four fields as non-empty strings."""
-    assert set(u.ROBOTS_UNVERIFIABLE_ALLOWLIST.keys()) == {"www.cisa.gov"}, (
+    assert set(u.ROBOTS_UNVERIFIABLE_ALLOWLIST.keys()) == {"www.cisa.gov", "airi-echarts-visualizations.vercel.app"}, (
         "ROBOTS_UNVERIFIABLE_ALLOWLIST's host set changed. This test doesn't "
         "block a deliberate, evidenced addition -- but nothing else in the "
         "codebase checks that a new entry's evidence meets the same bar as "

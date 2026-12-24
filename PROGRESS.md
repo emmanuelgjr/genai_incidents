@@ -19,7 +19,7 @@ run and the numbered defects. Long evidence goes in `docs/audits/`. Archive this
 | U3 false `rce` labels | **Done** 2026-12-23: PR #164 merged as `bf7b49a1` | - |
 | U4 CVE default codes | **Merged** as `2eb8ff35` (#169), all 11 checks green on `38d3066b`. R2 gate: BOUNCE on `d05fb9f8` (3 defects), PASS on `38d3066b`. 8,037 rows changed, same ID set, 2,401 lost every code. Known miss: `grunt-autogen-bemdecl` gets ASI codes from the word "autogen" | Done |
 | U5 release v2.15.0 | **Released** 2026-12-24, approved by the user. Merged as `b77b0a42` (#170), all 11 checks green on `a86e2700`, main green on the merge. Gate: BOUNCE on `f1705179` (5) and `46c86f04` (1, ruled by the user), PASS on `a86e2700`. Checked after publishing: GitHub Release body and 9 assets against `SHA256SUMS`, PyPI install, Hugging Face card, Zenodo `10.5281/zenodo.25609341`, live site and STIX. Follow-ups: the release-label test should assert that the marker tag equals "v" plus the version, and check that the tag exists rather than that its file can be read | Done |
-| U6 MIT harm severity | Todo | After U5 |
+| U6 MIT harm severity | In progress. Order: D208 robots matching, the per-host exception, the schema field, then the import | Robots matching and the exception: applied by the user 2026-12-24, on branch `ws4/d208-robots-rfc9309`. Next: the import; the user runs the fetch |
 | U7 outreach | Five drafts in `docs/outreach/u7-drafts-2026-12-24.md` | User sends them and logs the dates |
 | U8 label check | Sample, blind labelling page and scorer built: `docs/audits/label-check-2026-12/`, `scripts/label_check.py` (#172). R1 review of `54d1cc4f`: BOUNCE, script missing from the producer list, fixed; its second point (125 AVID entries with a CVE) was checked and the figure is right | User labels the 100 entries; then score, publish in `docs/LABEL_QUALITY.md` and link from the site |
 
@@ -39,12 +39,16 @@ run and the numbered defects. Long evidence goes in `docs/audits/`. Archive this
 - **D214, 2026-12-23 (closes RU-06):** one label-only change to the frozen OECD file is approved, to remove the false
   "remote code execution" labels. OECD stays held otherwise (D114).
 
+- **2026-12-24 (confirms D210):** build U6 now and do not wait for MIT. The user was told that the pilot API states no terms of
+  use and that its robots.txt cannot be read.
+
 ## Open follow-ups
 
 - D204: small D200-family fixes. D205: split the 18 grandfathered #88 merges; needs a per-ID list the user authorises.
 - D206: 187 multi-advisory rows outside #88. D207: the #88 suppress list also drops GenAI CVEs such as CVE-2025-53773;
   needs a ruling.
-- D208: the robots check ignores RFC 9309 wildcards. Fix before adding any new source.
+- D208: the robots check now follows RFC 9309 (branch `ws4/d208-robots-rfc9309`). Sweep of every importer address:
+  no source newly refused (`docs/audits/robots-sweep-2026-12-24.json`).
 - From gate-r37: the merge rule `\bsuicid\w+` labels military "suicide drone" rows `unsafe-advice` (INC-06431, 05716,
   02020, 13334, 14707); INC-06431 also keeps `LLM10` and `AML.T0050`; INC-00599 looks wrong as `supply-chain`; the
   "ransomware" rule sets `rce` on 12 OECD-only rows, several of them general news.

@@ -83,6 +83,16 @@ by `fetch_once()` before every request (`ingest/common.py:356-362`); a
 disallowed or unverifiable URL raises `PermissionError` and the request is
 never sent.
 
+**Rules are matched as RFC 9309 says (D208, 2026-12-24),** by
+`ingest/robots.py`: `*` and a final `$` work as wildcards, the longest
+matching rule wins, and `Allow` wins a tie. Until then the check used Python's
+`urllib.robotparser`, which ignores wildcards and takes the first matching
+rule, so it allowed some addresses that a host had disallowed. One importer
+was affected: the manual full CVE import fetched
+`github.com/.../releases/download/`, which GitHub disallows. It now uses
+GitHub's API address for the same file. `scripts/audit/robots_sweep.py`
+compares both parsers for every address the importers use.
+
 **Fail-closed, deliberately:** if robots.txt itself cannot be verified —
 anything other than a 200 with parseable rules, or a confirmed 404 meaning
 "no file published" — the fetch is refused, not assumed permitted
@@ -148,9 +158,10 @@ phases; see `docs/audits/WS0-T4-network-chokepoint-inventory-2026-07-29.md`
 
 #### Exception: `ROBOTS_UNVERIFIABLE_ALLOWLIST`
 
-One host is currently on this allowlist: **`www.cisa.gov`**
-(`ingest/common.py:130-162`). `www.cisa.gov` and `cisa.gov` both return HTTP
-403 on `/robots.txt` for **every** User-Agent tested — this project's own,
+Two hosts are on this allowlist: **`www.cisa.gov`** and, since 2026-12-24,
+**`airi-echarts-visualizations.vercel.app`** (see the end of this section).
+
+`www.cisa.gov` and `cisa.gov` both return HTTP 403 on `/robots.txt` for **every** User-Agent tested — this project's own,
 a plain browser UA, a bare non-Mozilla token, and urllib's unmodified
 default — while the KEV feed itself
 (`known_exploited_vulnerabilities.json`, ingested by
@@ -169,8 +180,7 @@ once again during bounce #1's re-verification — each time via a raw
 plus the KEV feed URL. Full byte counts and the exact commands are in
 `docs/audits/WS0-T4-network-chokepoint-inventory-2026-07-29.md`.
 
-This is also the ONLY entry currently on the allowlist, and that fact is
-itself enforced, not just true today:
+The exact set of hosts is enforced by a test:
 `tests/test_ingest_common.py::test_robots_unverifiable_allowlist_is_pinned_and_fully_evidenced`
 pins the exact host set and requires every entry to carry non-empty
 `reason`/`evidence_date`/`evidence`/`still_enforced` fields — added in
@@ -182,14 +192,21 @@ and pass the rest of this suite unmodified.
 **What the waiver does NOT cover:**
 - It applies only when robots.txt could not be fetched **at all**. A host
   that serves a robots.txt with an explicit `Disallow` rule is refused
-  exactly as normal, allowlisted or not (`ingest/common.py:311-314`,
-  `robots_allowed()`'s closing block — the allowlist membership check on
-  line 313 is reached only when `_get_robots_parser()` returns `None` on
-  line 312; a successful parse instead falls through to `rp.can_fetch()` on
-  line 314, bypassing the allowlist entirely).
+  exactly as normal, allowlisted or not: `robots_allowed()` consults the
+  allowlist only when no rules could be read.
 - The per-host rate limit and the identifying User-Agent still apply in
-  full to every request to `www.cisa.gov` — nothing about this entry
+  full to every request to an allowlisted host — nothing about an entry
   changes pacing or identification, only the robots-verification refusal.
+
+**`airi-echarts-visualizations.vercel.app` (MIT AI Incident Tracker), added
+2026-12-24.** Its robots.txt answers HTTP 401 with Vercel's "Preview access"
+page, while the address behind the public dashboards answers 200 without a
+login. The grounds are weaker than for `www.cisa.gov`: this is not a published
+feed, and the host states no terms of use. The maintainer accepted that when
+ruling to import the harm-severity ratings (D210, confirmed 2026-12-24). Remove
+the entry if MIT objects or publishes an export. Evidence:
+`docs/audits/D209-mit-harm-severity-eval-2026-12-23.md` section 13 and
+`docs/audits/robots-sweep-2026-12-24.json`.
 
 A future exception requires the same standard: a host name, a dated,
 reproducible evidence trail, and an explicit statement of what stays
