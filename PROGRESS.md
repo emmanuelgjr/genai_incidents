@@ -20,8 +20,8 @@ run and the numbered defects. Long evidence goes in `docs/audits/`. Archive this
 | U4 CVE default codes | **Merged** as `2eb8ff35` (#169), all 11 checks green on `38d3066b`. R2 gate: BOUNCE on `d05fb9f8` (3 defects), PASS on `38d3066b`. 8,037 rows changed, same ID set, 2,401 lost every code. Known miss: `grunt-autogen-bemdecl` gets ASI codes from the word "autogen" | Done |
 | U5 release v2.15.0 | **Released** 2026-12-24, approved by the user. Merged as `b77b0a42` (#170), all 11 checks green on `a86e2700`, main green on the merge. Gate: BOUNCE on `f1705179` (5) and `46c86f04` (1, ruled by the user), PASS on `a86e2700`. Checked after publishing: GitHub Release body and 9 assets against `SHA256SUMS`, PyPI install, Hugging Face card, Zenodo `10.5281/zenodo.25609341`, live site and STIX. Follow-ups: the release-label test should assert that the marker tag equals "v" plus the version, and check that the tag exists rather than that its file can be read | Done |
 | U6 MIT harm severity | Todo | After U5 |
-| U7 outreach | Todo | Draft after U2 is live |
-| U8 label check | Todo | Draw the sample after U3 and U4 |
+| U7 outreach | Five drafts in `docs/outreach/u7-drafts-2026-12-24.md` | User sends them and logs the dates |
+| U8 label check | Sample, blind labelling page and scorer built: `docs/audits/label-check-2026-12/`, `scripts/label_check.py` | User labels the 100 entries; then score, publish in `docs/LABEL_QUALITY.md` and link from the site |
 
 ## Decisions waiting on the user
 

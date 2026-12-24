@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>Label check</title>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f7f8fa,#12161c);--card:light-dark(#fff,#1b212a);--ink:light-dark(#1a2230,#e8edf4);--dim:light-dark(#566173,#a4afbf);--line:light-dark(#d5dbe4,#343d4a);--on:light-dark(#0b5f73,#5cc8de);--onink:light-dark(#fff,#0d1218)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+main{max-width:860px;margin:0 auto;padding:16px 16px 96px}h1{font-size:1.1rem;margin:0}h2{font-size:1.35rem;line-height:1.3;margin:.2em 0}
+.card,details{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;margin:14px 0}.dim{color:var(--dim);font-size:.9rem}
+progress{width:100%;height:8px;accent-color:var(--on)}a{color:var(--on)}#desc{white-space:pre-wrap;overflow-wrap:anywhere}#refs{padding-left:1.2em;overflow-wrap:anywhere}
+fieldset{border:0;padding:0;margin:0 0 14px}legend{font-weight:600;padding:0;margin-bottom:6px}.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips label{border:1px solid var(--line);border-radius:8px;padding:6px 10px;cursor:pointer}.chips input{position:absolute;opacity:0}
+.chips label:has(:checked){background:var(--on);color:var(--onink);border-color:var(--on)}.chips label:has(:focus-visible){outline:3px solid var(--on);outline-offset:2px}
+button,select,textarea{font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px 14px}textarea{width:100%}
+nav{position:fixed;inset:auto 0 0;background:var(--card);border-top:1px solid var(--line);padding:10px 16px;display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.main{background:var(--on);color:var(--onink);border-color:var(--on)}dt{font-weight:600}dd{margin:0 0 6px}
+</style></head><body><main>
+<h1>Label check</h1><p class="dim" id="status" role="status"></p><progress id="bar" max="100" value="0" aria-label="Entries labelled"></progress>
+<p>Pick the one attack type that best describes what happened, and how bad it was. Read the source links if the text is not enough. Choose “Can't tell” when it still isn't clear. The page does not show the dataset's own labels; please don't look them up. Your answers are kept in this browser. Save a file when you stop.</p>
+<details><summary>What each label means</summary><dl id="defs"></dl></details>
+<section class="card"><p class="dim" id="meta"></p><h2 id="title" tabindex="-1"></h2><p id="desc"></p><ul id="refs"></ul></section>
+<form class="card" id="form"><div id="vec"></div>
+<p><label>Second attack type that would also be right (optional) <select id="alt"></select></label></p>
+<p class="dim" id="hint-v" aria-live="polite"></p>
+<fieldset><legend>How severe was it?</legend><div class="chips" id="sev"></div><p class="dim" id="hint-s" aria-live="polite"></p></fieldset>
+<p><label>Note (optional)<textarea id="note" rows="2"></textarea></label></p></form>
+</main><nav><button id="prev">Back</button><button id="next" class="main">Next</button><button id="todo">Next unlabelled</button><button id="save">Save file</button><button id="load">Load file</button><input type="file" id="file" accept=".json" hidden></nav>
+<script>
+const D=/*DATA*/null;
+const $=i=>document.getElementById(i),KEY='label-check:'+D.sample_id;let A={},i=0;
+try{A=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
+const done=e=>!!(A[e.id]&&A[e.id].attack_vector&&A[e.id].severity);
+function el(t,x,p){const n=document.createElement(t);if(x!=null)n.textContent=x;if(p)p.append(n);return n}
+function chip(box,name,val,text,tip){const l=el('label',null,box),r=el('input',null,l);r.type='radio';r.name=name;r.value=val;l.append(text);if(tip)l.title=tip}
+for(const g of D.vectors){const f=el('fieldset',null,$('vec'));el('legend',g.group,f);const c=el('div',null,f);c.className='chips';for(const [v,d] of g.items){chip(c,'attack_vector',v,v==='cant-tell'?"Can't tell":v,d);el('dt',v,$('defs'));el('dd',d,$('defs'))}}
+el('option','None',$('alt')).value='';for(const g of D.vectors)for(const [v] of g.items)if(v!=='cant-tell')el('option',v,$('alt')).value=v;
+for(const [v,d] of D.severities){chip($('sev'),'severity',v,v==='cant-tell'?"Can't tell":v,d);el('dt',v,$('defs'));el('dd',d,$('defs'))}
+function keep(){try{localStorage.setItem(KEY,JSON.stringify(A))}catch(e){$('status').textContent='This browser is not keeping your answers. Save a file before you close the page.'}}
+const TIP=Object.fromEntries([...D.vectors.flatMap(g=>g.items),...D.severities]);
+function count(){const a=A[D.entries[i].id]||{};$('hint-v').textContent=TIP[a.attack_vector]||'';$('hint-s').textContent=TIP[a.severity]||'';const n=D.entries.filter(done).length;$('bar').max=D.entries.length;$('bar').value=n;$('status').textContent=`Entry ${i+1} of ${D.entries.length}. ${n} labelled.`}
+function show(focus){const e=D.entries[i],a=A[e.id]||{};$('meta').textContent=[e.id,e.date,e.affected].filter(Boolean).join(' · ');$('title').textContent=e.title;$('desc').textContent=e.description;$('refs').replaceChildren();
+for(const u of e.references){if(!/^https?:\/\//i.test(u))continue;const k=el('a',u,el('li',null,$('refs')));k.href=u;k.target='_blank';k.rel='noopener noreferrer'}
+for(const r of document.querySelectorAll('input[type=radio]'))r.checked=a[r.name]===r.value;$('alt').value=a.also||'';$('note').value=a.note||'';count();if(focus){scrollTo(0,0);$('title').focus()}}
+$('form').addEventListener('submit',e=>e.preventDefault());
+$('form').addEventListener('input',()=>{const f=new FormData($('form')),a={};for(const k of['attack_vector','severity'])if(f.get(k))a[k]=f.get(k);if($('alt').value)a.also=$('alt').value;if($('note').value.trim())a.note=$('note').value.trim();A[D.entries[i].id]=a;keep();count()});
+const go=n=>{i=(n+D.entries.length)%D.entries.length;show(true)};$('prev').onclick=()=>go(i-1);$('next').onclick=()=>go(i+1);
+$('todo').onclick=()=>{for(let k=1;k<=D.entries.length;k++){const n=(i+k)%D.entries.length;if(!done(D.entries[n]))return go(n)}$('status').textContent='All entries are labelled. Save the file.'};
+$('save').onclick=()=>{const b=new Blob([JSON.stringify({sample_id:D.sample_id,labels:A},null,1)+'\n'],{type:'application/json'}),k=el('a');k.href=URL.createObjectURL(b);k.download='labels.json';k.click();setTimeout(()=>URL.revokeObjectURL(k.href),1e4)};
+$('load').onclick=()=>$('file').click();$('file').onchange=async()=>{try{const j=JSON.parse(await $('file').files[0].text());if(j.sample_id!==D.sample_id||typeof j.labels!=='object'||!j.labels)throw 0;A=j.labels;keep();show()}catch(e){$('status').textContent='That file does not belong to this sample.'}$('file').value=''};
+const first=D.entries.findIndex(e=>!done(e));i=first<0?0:first;show();
+</script></body></html>
