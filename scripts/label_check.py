@@ -158,8 +158,8 @@ def block(res: dict) -> str:
         return f"{100 * k / n:.0f}%" if n else "-"
 
     lines = [START, "## Attack type and severity on landmark entries", "",
-             f"One person labelled 100 randomly chosen landmark entries (of {res['frame_size']:,} active ones, as published in",
-             "v2.15.0) without seeing the published labels.", "",
+             "One person labelled 100 randomly chosen landmark entries, as published in v2.15.0, without seeing the published labels.",
+             "",
              "| Label | Correct | 95% interval | Always guessing the commonest answer | Can't tell |", "|---|---|---|---|---|"]
     for field, name in (("attack_vector", "Attack type"), ("severity", "Severity")):
         r = res[field]
