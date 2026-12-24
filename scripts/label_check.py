@@ -127,6 +127,8 @@ def score(rows: list[dict], sample: dict, answers: dict) -> dict:
     if answers.get("sample_id") != sample["sample_id"]:
         raise SystemExit("[label-check] these answers belong to another sample")
     labels, by_id = answers.get("labels") or {}, {r["id"]: r for r in rows}
+    if not isinstance(labels, dict) or not all(isinstance(v, dict) for v in labels.values()):
+        raise SystemExit("[label-check] the labels are not in the format the page saves")
     extra = set(labels) - set(sample["ids"])
     bad = [i for i in sample["ids"] if (labels.get(i) or {}).get("attack_vector") not in VECTOR_IDS
            or labels[i].get("severity") not in SEVERITY_IDS
@@ -201,7 +203,7 @@ def main(argv: list[str] | None = None) -> int:
     write(OUT / "results.json", json.dumps(res, indent=1) + "\n")
     doc = DOC.read_text(encoding="utf-8")
     if START in doc:
-        doc = doc[:doc.index(START)] + block(res) + doc[doc.index(END) + len(END):].lstrip("\n")
+        doc = doc[:doc.index(START)] + block(res) + "\n" + doc[doc.index(END) + len(END):].lstrip("\n")
     else:
         at = doc.index("## ATLAS benchmark")
         doc = doc[:at] + block(res) + "\n" + doc[at:]

@@ -69,7 +69,7 @@ def test_score_counts_agreement_and_leaves_out_cant_tell(rows, sample, right):
     assert "99 of 100 (99%)" in lc.block(res)
 
 
-@pytest.mark.parametrize("change", ["missing", "unknown", "extra", "other-sample"])
+@pytest.mark.parametrize("change", ["missing", "unknown", "extra", "other-sample", "not-an-object"])
 def test_score_refuses_bad_answers(rows, sample, right, change):
     ans = json.loads(json.dumps(right))
     first = sample["ids"][0]
@@ -77,6 +77,8 @@ def test_score_refuses_bad_answers(rows, sample, right, change):
         del ans["labels"][first]["severity"]
     elif change == "unknown":
         ans["labels"][first]["attack_vector"] = "made-up"
+    elif change == "not-an-object":
+        ans["labels"][first] = "deepfake"
     elif change == "extra":
         ans["labels"]["INC-99999"] = ans["labels"][first]
     else:
