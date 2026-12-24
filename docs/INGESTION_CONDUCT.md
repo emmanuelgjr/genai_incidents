@@ -83,6 +83,16 @@ by `fetch_once()` before every request (`ingest/common.py:356-362`); a
 disallowed or unverifiable URL raises `PermissionError` and the request is
 never sent.
 
+**Rules are matched as RFC 9309 says (D208, 2026-12-24),** by
+`ingest/robots.py`: `*` and a final `$` work as wildcards, the longest
+matching rule wins, and `Allow` wins a tie. Until then the check used Python's
+`urllib.robotparser`, which ignores wildcards and takes the first matching
+rule, so it allowed some addresses that a host had disallowed. One importer
+was affected: the manual full CVE import fetched
+`github.com/.../releases/download/`, which GitHub disallows. It now uses
+GitHub's API address for the same file. `scripts/audit/robots_sweep.py`
+compares both parsers for every address the importers use.
+
 **Fail-closed, deliberately:** if robots.txt itself cannot be verified —
 anything other than a 200 with parseable rules, or a confirmed 404 meaning
 "no file published" — the fetch is refused, not assumed permitted
