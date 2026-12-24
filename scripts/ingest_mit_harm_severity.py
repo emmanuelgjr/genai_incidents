@@ -1,0 +1,178 @@
+"""Fetch the MIT AI Incident Tracker's harm-severity ratings (plan U6, ruling D210).
+
+    python scripts/ingest_mit_harm_severity.py --fetch     # network; about an hour; can be stopped and re-run
+
+One request per AIID incident id that a published entry cites. Only the direct severity ratings, the
+upstream highest score and four provenance fields are kept. The payload's narrative text (summaries,
+justifications, "HarmCaused" fields) is never written to disk or printed.
+
+The first three records are a layout check: if a payload does not look as expected, nothing else is
+fetched and the script prints the field names and types it saw, without any text values.
+
+It stops at once if the host answers 401, 403 or 429. Not part of `make build`, `make ingest-all` or the
+weekly refresh. Conduct and licence: docs/INGESTION_CONDUCT.md, docs/SOURCE_LICENSES.md section 1.11.
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import re
+import sys
+import time
+from datetime import datetime, timezone
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+
+API = "https://airi-echarts-visualizations.vercel.app/api/data/incidents"
+UPSTREAM_SET = "incidents-arcola"
+CAPTURE = ROOT / "ingest" / "_cache" / "mit_harm_severity" / "captures.jsonl"
+CORPUS = ROOT / "data" / "incidents.json"
+
+INTERVAL = 2.0            # seconds between requests to the host
+LAYOUT_CHECK = 3          # records that must look right before the full run
+MAX_BAD_IN_A_ROW = 5      # then stop: the host or the layout has changed
+RATING = re.compile(r"SeverityDirect$")
+MIN_RATINGS = 10          # the older upstream set has 10 categories, the current one 13
+ID_KEYS = ("incidentId", "incident_id", "incidentID", "aiidId", "aiid_id", "id")
+META = ("highestSeverityScore", "model", "promptVersion", "classifiedAt", "confidence")
+SHORT = 100               # a kept string longer than this is text, not a label
+
+
+class Layout(Exception):
+    """The payload is not shaped as expected."""
+
+
+def wanted_ids(rows: list[dict]) -> list[int]:
+    return sorted({int(m.group(1)) for r in rows for s in r.get("source_ids") or []
+                   if (m := re.fullmatch(r"AIID-(\d+)", s))})
+
+
+def _dicts(node):
+    if isinstance(node, dict):
+        yield node
+        for v in node.values():
+            yield from _dicts(v)
+    elif isinstance(node, list):
+        for v in node:
+            yield from _dicts(v)
+
+
+def shape(node, path: str = "$", depth: int = 0) -> list[str]:
+    """Field names and types only. Strings are shown as their length, never their text."""
+    if isinstance(node, dict) and depth < 6:
+        return [ln for k, v in node.items() for ln in shape(v, f"{path}.{str(k)[:60]}", depth + 1)]
+    if isinstance(node, list) and depth < 6:
+        return [f"{path}: list of {len(node)}"] + (shape(node[0], path + "[0]", depth + 1) if node else [])
+    if node is None or isinstance(node, (bool, int, float)):
+        return [f"{path}: {json.dumps(node)}"]
+    return [f"{path}: {type(node).__name__} of length {len(node)}"]
+
+
+def capture(payload, aiid: int) -> dict:
+    """The kept fields of one incident, under their upstream names. Raises Layout."""
+    found = [d for d in _dicts(payload) if sum(bool(RATING.search(str(k))) for k in d) >= MIN_RATINGS]
+    if len(found) != 1:
+        raise Layout(f"expected one record with ratings, found {len(found)}")
+    rec = found[0]
+    ids = [rec[k] for k in ID_KEYS if k in rec]
+    if not any(str(v) == str(aiid) for v in ids):
+        raise Layout(f"the record does not say it is incident {aiid}")
+    missing = [k for k in META if k not in rec]
+    if missing:
+        raise Layout(f"missing fields: {', '.join(missing)}")
+    out = {k: rec[k] for k in sorted(rec) if RATING.search(str(k))} | {k: rec[k] for k in META}
+    for k, v in out.items():
+        number = v is None or (isinstance(v, int) and not isinstance(v, bool))
+        label = k in META[1:] and isinstance(v, str) and len(v) <= SHORT
+        if not (number or label):
+            raise Layout(f"{k} is {type(v).__name__}, not a whole number, null or short label")
+    return out
+
+
+def load_captures(path: Path) -> dict[int, dict]:
+    if not path.exists():
+        return {}
+    out = {}
+    for line in path.read_text(encoding="utf-8").splitlines():
+        try:
+            row = json.loads(line)
+        except ValueError:
+            continue  # a line cut short by an interrupted run; that id is fetched again
+        out[row["aiid_id"]] = row
+    return out
+
+
+def _get(aiid: int, fetch) -> object:
+    url = f"{API}?src={UPSTREAM_SET}&chartType=incident-detail&incidentId={aiid}"
+    for attempt in range(3):
+        try:
+            return json.loads(fetch(url, min_interval=INTERVAL)[0])
+        except PermissionError as exc:
+            raise SystemExit(f"[mit-harm] refused by the robots check; stopping. {exc}")
+        except (OSError, ValueError) as exc:  # an HTTP error is an OSError with a code
+            code = getattr(exc, "code", None)
+            if code in (401, 403, 429):
+                raise SystemExit(f"[mit-harm] the host answered {code}; stopping. Records fetched so far are kept.")
+            if code == 404:
+                return None
+            err = exc
+        if attempt < 2:
+            time.sleep(5 * (attempt + 1))
+    raise Layout(f"no usable answer after 3 tries ({type(err).__name__})")
+
+
+def run(ids: list[int], fetch, path: Path = CAPTURE) -> dict[int, dict]:
+    done = load_captures(path)
+    todo = [i for i in ids if i not in done]
+    print(f"[mit-harm] {len(ids)} incidents wanted, {len(ids) - len(todo)} already here, {len(todo)} to fetch")
+    path.parent.mkdir(parents=True, exist_ok=True)
+    good = sum(1 for r in done.values() if r["fields"])
+    bad_in_a_row = 0
+    with path.open("a", encoding="utf-8", newline="\n") as fh:
+        for n, aiid in enumerate(todo, 1):
+            payload = None
+            try:
+                payload = _get(aiid, fetch)
+                fields = None if payload is None else capture(payload, aiid)
+            except Layout as exc:
+                print(f"[mit-harm] incident {aiid}: {exc}")
+                bad_in_a_row += 1
+                if good < LAYOUT_CHECK or bad_in_a_row >= MAX_BAD_IN_A_ROW:
+                    print("[mit-harm] stopping. Fields seen (names and types only):")
+                    print("\n".join("  " + ln for ln in shape(payload)[:200]))
+                    raise SystemExit(1)
+                continue  # not recorded, so a re-run tries it again
+            bad_in_a_row = 0
+            good += fields is not None
+            row = {"aiid_id": aiid, "upstream_set": UPSTREAM_SET, "fields": fields,
+                   "retrieved": datetime.now(timezone.utc).strftime("%Y-%m-%d")}
+            fh.write(json.dumps(row, sort_keys=True) + "\n")
+            fh.flush()
+            done[aiid] = row
+            if n % 100 == 0:
+                print(f"[mit-harm] {n} of {len(todo)}", flush=True)
+    return done
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--fetch", action="store_true", required=True, help="fetch the ratings (network)")
+    ap.parse_args()
+    from ingest.common import fetch_once
+
+    ids = wanted_ids(json.loads(CORPUS.read_text(encoding="utf-8"))["incidents"])
+    done = run(ids, fetch_once)
+    have = [done[i]["fields"] for i in ids if i in done and done[i]["fields"]]
+    keys = sorted({k for f in have for k in f if RATING.search(k)})
+    values = sorted({json.dumps(f[k]) for f in have for k in keys if k in f})
+    print(f"[mit-harm] {len(have)} rated, {sum(1 for i in ids if i in done and not done[i]['fields'])} not in the "
+          f"upstream set, {sum(1 for i in ids if i not in done)} failed (re-run to retry)")
+    print(f"[mit-harm] {len(keys)} rating fields: {', '.join(keys)}")
+    print(f"[mit-harm] rating values seen: {', '.join(values)}")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
