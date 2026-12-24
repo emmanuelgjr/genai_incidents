@@ -33,6 +33,7 @@ Every incident in [`data/incidents.json`](../data/incidents.json) follows
 | `year` **R** | integer | 1980–2030. |
 | `category` **R** | enum | `real-world`, `research`, `research-demonstrated`, `red-team`, `vulnerability-disclosure`, `threat-report`, `policy`, `regulatory`, `report`. |
 | `severity` **R** | enum | `Critical`, `High`, `Medium`, `Low`, `Info`. |
+| `harm_severity` | object[] | Direct-harm ratings copied from the MIT AI Incident Tracker, one record per AIID id on the entry. **Model-generated upstream, not reviewed by this project, not comparable with `severity`, and never an input to it.** Absence means no ratings were imported, not that there was no harm. Shape and limits: [MIT harm-severity ratings](#mit-harm-severity-ratings-harm_severity) below. |
 | `attack_vector` | string | Controlled vocabulary (see schema `examples`): `prompt-injection`, `rce`, `data-exfiltration`, `deepfake`, `privacy-violation`, `algorithmic-bias`, `csam-generation`, `unsafe-advice`, `other`, … |
 | `affected` | string | Vendor / product / organization / system affected (free text). |
 | `impact` | string | Real-world consequence summary. |
@@ -316,6 +317,52 @@ retained-row ATLAS refresh.
 the build stops when one assignment is removed, and re-derives expected methods from the
 raw inputs by a separate route, row by row over the committed corpus. Per-field counts at
 introduction: [`docs/audits/repo-audit-2026-12/C1-label-method-delta-2026-12-03.md`](audits/repo-audit-2026-12/C1-label-method-delta-2026-12-03.md).
+
+## MIT harm-severity ratings (`harm_severity`)
+
+The MIT AI Incident Tracker uses a language model to rate how severe the harm was in each AI
+Incident Database (AIID) incident. `harm_severity` copies its 13 **direct** ratings and its own
+highest score (user ruling D210). Indirect ratings and upstream narrative text are not carried.
+
+**Limits.**
+- A model assigned the ratings. This project has not reviewed them.
+- They are not comparable with `severity`, which has a different scale, method and purpose.
+- They never feed `severity`, `corpus`, `tier`, `quality_tier`, `confidence`, `attack_vector`,
+  tags or any taxonomy code.
+- Only entries with an AIID id can have them, so they cannot rank the whole dataset.
+- Upstream re-rates incidents. Each record is a copy as of its `retrieved` date.
+
+**Shape.** An array with one record per AIID id. An entry that covers several AIID incidents has
+several records, never merged or averaged. Records are in ascending `aiid_id` order. An AIID id
+without a record has no imported ratings.
+
+| Key | Type | Notes |
+|---|---|---|
+| `aiid_id` | integer | The incident rated: 23 means the `AIID-23` element of `source_ids`. The entry's top-level `aiid_id` holds only one id, so the two can differ. |
+| `upstream_set` | enum | `incidents-arcola` (current pilot set, 13 categories, documented scale 1 to 5) or `incidents` (older set, 10 categories, scale 0 to 5). The two can rate the same incident differently. |
+| `retrieved` | date | UTC date the ratings were fetched. |
+| `model` | string | Upstream `model`. |
+| `prompt_version` | string or null | Upstream `promptVersion`; null when upstream gives none. |
+| `classified_at` | string | Upstream `classifiedAt`, a UTC timestamp. |
+| `confidence` | string | Upstream `confidence`, e.g. `High`. Unrelated to the entry's own `confidence`. |
+| `highest_severity_score` | integer 0-5 | Upstream `highestSeverityScore`, its highest direct rating in any one category. Copied, not computed here. Categories measure different harms, so use it for sorting, not as an overall severity. |
+| `ratings` | object | The 13 ratings below. All 13 keys are always present and at least one is rated. |
+
+**Rating values.** 1 Negligible, 2 Minor, 3 Substantial, 4 Severe, 5 Catastrophic.
+
+| Value | Meaning |
+|---|---|
+| `0` | Upstream returned a literal 0. In the older set that means no harm; the pilot set documents no meaning for it. |
+| `null` | **Not rated**: upstream returned null or left the category out. |
+
+**Categories.** `physical_harm`, `psychological_harm`, `infrastructure_damage`, `property_damage`,
+`financial_loss`, `environmental_damage`, `toxic_or_malicious_content`, `differential_treatment`,
+`human_and_civil_rights`, `democratic_norms`, `epistemic_harm`, `privacy`,
+`child_sexual_exploitation_and_abuse`.
+
+**Verify.** `python scripts/validate.py` checks the shape, the record order, and that every
+`aiid_id` is in `source_ids`. `python -m pytest tests/test_harm_severity.py` shows each rule
+rejecting a bad record.
 
 ## Reproducing the landmark count
 
