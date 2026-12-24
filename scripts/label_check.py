@@ -122,7 +122,17 @@ def page(rows: list[dict], sample: dict) -> str:
     return template.replace("/*DATA*/null", data)
 
 
-def score(rows: list[dict], sample: dict, answers: dict) -> dict:
+LABELLERS = {"person": "One person labelled", "ai-assisted": "One person, helped by an AI tool, labelled",
+             "ai": "An AI tool, not a person, labelled"}
+RANK = {"Info": 0, "Low": 1, "Medium": 2, "High": 3, "Critical": 4}
+
+
+def gives_away_type(row: dict) -> bool:
+    """Reduced OECD descriptions state the label: "Classified attack vector: deepfake."."""
+    return "classified attack vector" in row["description"].lower()
+
+
+def score(rows: list[dict], sample: dict, answers: dict, labelled_by: str) -> dict:
     """Agreement of the published labels with a person's. Refuses anything but a full set."""
     if answers.get("sample_id") != sample["sample_id"]:
         raise SystemExit("[label-check] these answers belong to another sample")
@@ -135,7 +145,8 @@ def score(rows: list[dict], sample: dict, answers: dict) -> dict:
            or labels[i].get("also", "other") not in VECTOR_IDS - {CANT}]
     if extra or bad:
         raise SystemExit(f"[label-check] {len(bad)} entries missing or invalid {bad[:5]}, {len(extra)} not in the sample")
-    out = {"sample_id": sample["sample_id"], "commit": sample["commit"], "frame_size": sample["frame_size"]}
+    out = {"sample_id": sample["sample_id"], "commit": sample["commit"], "frame_size": sample["frame_size"],
+           "labelled_by": labelled_by}
     for field in ("attack_vector", "severity"):
         used = [i for i in sample["ids"] if labels[i][field] != CANT]
         hit = [i for i in used if by_id[i][field] == labels[i][field]]
@@ -152,6 +163,11 @@ def score(rows: list[dict], sample: dict, answers: dict) -> dict:
         }
         if field == "attack_vector":
             out[field]["correct_with_second"] = sum(by_id[i][field] in (labels[i][field], labels[i].get("also")) for i in used)
+            blind = [i for i in used if not gives_away_type(by_id[i])]
+            out[field]["blind"] = {"judged": len(blind), "correct": sum(i in hit for i in blind)}
+        else:
+            gap = [RANK[by_id[i][field]] - RANK[labels[i][field]] for i in used]
+            out[field].update(published_higher=sum(g > 0 for g in gap), published_lower=sum(g < 0 for g in gap))
     return out
 
 
@@ -160,20 +176,27 @@ def block(res: dict) -> str:
         return f"{100 * k / n:.0f}%" if n else "-"
 
     lines = [START, "## Attack type and severity on landmark entries", "",
-             "One person labelled 100 randomly chosen landmark entries, as published in v2.15.0, without seeing the published labels.",
-             "",
-             "| Label | Correct | 95% interval | Always guessing the commonest answer | Can't tell |", "|---|---|---|---|---|"]
+             f"{LABELLERS[res['labelled_by']]} 100 randomly chosen landmark entries, as published in v2.15.0. This table counts how "
+             "often the published label is the same.", "",
+             "| Label | Same | 95% interval | Always guessing the commonest answer | Can't tell |", "|---|---|---|---|---|"]
     for field, name in (("attack_vector", "Attack type"), ("severity", "Severity")):
         r = res[field]
         g = r["always_guess"] or {"label": "-", "correct": 0}
         lines.append(f"| {name} | {r['correct']} of {r['judged']} ({pct(r['correct'], r['judged'])}) | {100 * r['low']:.0f}% to "
                      f"{100 * r['high']:.0f}% | {pct(g['correct'], r['judged'])} (`{g['label']}`) | {r['cant_tell']} |")
+    n, blind = res["attack_vector"]["judged"], res["attack_vector"]["blind"]
     lines += ["", f"Counting a second acceptable attack type, {res['attack_vector']['correct_with_second']} of "
-              f"{res['attack_vector']['judged']} are correct.", "", "| Label | How it was set | Correct |", "|---|---|---|"]
+              f"{res['attack_vector']['judged']} match.",
+              f"The labelling page hid the published labels, but the text of {n - blind['judged']} entries stated the attack type. "
+              f"Without them, {blind['correct']} of {blind['judged']} match.",
+              f"Where severity differs, the published label is higher on {res['severity']['published_higher']} entries and lower on "
+              f"{res['severity']['published_lower']}.", "", "| Label | How it was set | Same |", "|---|---|---|"]
     for field, name in (("attack_vector", "Attack type"), ("severity", "Severity")):
         for m, c in res[field]["by_method"].items():
             lines.append(f"| {name} | `{m}` | {c['correct']} of {c['judged']} |")
-    lines += ["", "**Limits:** one annotator, who maintains the dataset; landmark entries only; and some titles name the flaw type.",
+    who = "no person checked these labels" if res["labelled_by"] == "ai" else "one annotator, who maintains the dataset"
+    lines += ["", f"**Limits:** {who}; landmark entries only; and the severity meanings were "
+              "written for this check, while many published severities come from sources with their own scales.",
               f"Sample, guide and every disagreement: [`docs/audits/{OUT.name}/`](audits/{OUT.name}/).", END]
     return "\n".join(lines) + "\n"
 
@@ -188,7 +211,9 @@ def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(dest="cmd", required=True)
     sub.add_parser("draw")
-    sub.add_parser("score").add_argument("labels", type=Path)
+    sc = sub.add_parser("score")
+    sc.add_argument("labels", type=Path)
+    sc.add_argument("--labelled-by", choices=LABELLERS, required=True, help="published with the result")
     args = ap.parse_args(argv)
     rows = published_rows()
     if args.cmd == "draw":
@@ -198,7 +223,7 @@ def main(argv: list[str] | None = None) -> int:
         return 0
     sample = json.loads((OUT / "sample.json").read_text(encoding="utf-8"))
     answers = json.loads(args.labels.read_text(encoding="utf-8"))
-    res = score(rows, sample, answers)
+    res = score(rows, sample, answers, args.labelled_by)
     write(OUT / "labels.json", json.dumps(answers, indent=1, ensure_ascii=False) + "\n")
     write(OUT / "results.json", json.dumps(res, indent=1) + "\n")
     doc = DOC.read_text(encoding="utf-8")
