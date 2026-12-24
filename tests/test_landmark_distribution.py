@@ -446,6 +446,7 @@ REGISTERED_PRODUCERS = {
     "check_dead_filters.py": "INTERNAL (CI gate over the served payload)",
     "audit_cve_bridge.py": "INTERNAL (audit report)",
     "sample_w6_r32.py": "INTERNAL (W6/R32 seeded annotation sample; prints a review table, distributes nothing)",
+    "label_check.py": "INTERNAL (U8 label check; reads the corpus at a pinned commit, writes an audit sample, a labelling page without the published labels, and accuracy metrics)",
     "make_og_image.py": "INTERNAL (renders counts into an image, no per-row fields)",
     "parse_existing.py": "INTERNAL (build input)",
     "relabel_oecd_rce.py": "INTERNAL (D214 one-time relabel of the held OECD input; writes ingest/ and an audit record, distributes nothing)",
