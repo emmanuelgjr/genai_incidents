@@ -47,6 +47,7 @@ except ImportError:  # pragma: no cover - script path fallback
     import id_contract
 
 # C1: per-label provenance (`label_method`); see scripts/label_provenance.py.
+import harm_severity  # noqa: E402
 import label_provenance as lp  # noqa: E402  (scripts/ is on sys.path by now)
 
 
@@ -1364,7 +1365,8 @@ class IngestParseError(SystemExit):
 # row key, or the build refuses (a source whose row key drifts, e.g. {"items": [...]},
 # would otherwise silently drop to 0 rows).
 INGEST_ROW_KEYS = ("incidents", "entries", "data")
-INGEST_SIDE_FILES = frozenset({"cisa_kev.json", "cve_rejections.json"})  # own loaders: CISA_KEV_PATH, CVE_REJECTIONS_PATH
+# own loaders: CISA_KEV_PATH, CVE_REJECTIONS_PATH, harm_severity.load
+INGEST_SIDE_FILES = frozenset({"cisa_kev.json", "cve_rejections.json", "mit_harm_severity.json"})
 
 
 def _is_ingest_side_file(path: Path) -> bool:
@@ -4051,6 +4053,9 @@ def main():
             n_freshness += 1
     print(f"[linkage] capec_ids on {n_capec} entr(ies); purl on {n_purl} entr(ies)")
     print(f"[freshness] source_freshness marker on {n_freshness} entr(ies)")
+    # U6 (D210): last on purpose, so no other step can read the ratings.
+    n_harm = harm_severity.attach(deduped, harm_severity.load(INGEST / harm_severity.SNAPSHOT.name))
+    print(f"[harm-severity] MIT ratings on {n_harm} entr(ies)")
 
     print(f"\n[total]  {len(all_entries)} input -> {len(deduped)} unique")
     # D130-1 advisory B: after the retained-prior pass, so a decision keyed to

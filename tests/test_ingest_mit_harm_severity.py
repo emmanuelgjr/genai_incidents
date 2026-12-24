@@ -107,3 +107,71 @@ def test_stops_after_repeated_failures(tmp_path):
 def test_wanted_ids_reads_every_aiid_id_once():
     rows = [{"source_ids": ["AIID-5", "CVE-1"]}, {"source_ids": ["AIID-5", "AIID-2", "AIID-7-OECD"]}, {}]
     assert mit.wanted_ids(rows) == [2, 5]
+
+
+# --- the committed file, and putting ratings on entries -----------------------------------------
+import harm_severity as hs  # noqa: E402
+
+FAKE_MAP = {f"c{n}SeverityDirect": c for n, c in enumerate(mit.CATEGORIES)}
+
+
+def built(*ids, **over):
+    caps = {i: {"fields": mit.capture(payload(i, **over), i), "upstream_set": "incidents-arcola",
+                "retrieved": "2026-12-24"} for i in ids}
+    return mit.build(caps, FAKE_MAP)
+
+
+def test_built_records_pass_the_schema(tmp_path):
+    import jsonschema
+    schema = json.loads((ROOT / "schema/incident.schema.json").read_text(encoding="utf-8"))
+    item = {**schema["properties"]["harm_severity"], "$defs": schema["$defs"]}
+    path = tmp_path / "s.json"
+    path.write_text(json.dumps(built(1, 2, promptVersion=None, c4SeverityDirect=None)), encoding="utf-8")
+    recs = hs.load(path)
+    jsonschema.Draft202012Validator(item).validate([recs[1], recs[2]])
+    assert recs[1]["ratings"]["physical_harm"] == 0          # a 0 stays a 0
+    assert recs[1]["ratings"]["financial_loss"] is None      # not rated stays not rated
+
+
+def test_build_refuses_an_unknown_or_missing_category():
+    caps = {1: {"fields": mit.capture(payload(1), 1) | {"newSeverityDirect": 1}, "upstream_set": "incidents-arcola",
+                "retrieved": "2026-12-24"}}
+    with pytest.raises(ValueError, match="newSeverityDirect"):
+        mit.build(caps, FAKE_MAP)
+    with pytest.raises(ValueError, match="13 categories"):
+        mit.build({}, dict(list(FAKE_MAP.items())[:12]))
+
+
+def test_attach_follows_the_rows_own_aiid_ids():
+    recs = {int(k): r for k, r in built(1, 23).get("records").items()}
+    rows = [{"source_ids": ["AIID-23", "AIID-1", "CVE-X"], "severity": "Low"},      # two incidents merged into one row
+            {"source_ids": ["AIID-9"], "harm_severity": [recs[1]], "severity": "High"},   # an old copy on the wrong row
+            {"source_ids": ["AIID-1-OECD"]}, {}]
+    assert hs.attach(rows, recs) == 1
+    assert [r["aiid_id"] for r in rows[0]["harm_severity"]] == [1, 23]
+    assert rows[0]["severity"] == "Low"
+    assert rows[1:] == [{"source_ids": ["AIID-9"], "severity": "High"}, {"source_ids": ["AIID-1-OECD"]}, {}]
+    rows[0]["harm_severity"][0]["ratings"]["privacy"] = 1
+    assert recs[1]["ratings"]["privacy"] == 5                # rows do not share a record
+
+
+def test_load_refuses_a_record_filed_under_the_wrong_incident(tmp_path):
+    data = built(1)
+    data["records"]["2"] = data["records"].pop("1")
+    (tmp_path / "s.json").write_text(json.dumps(data), encoding="utf-8")
+    with pytest.raises(ValueError, match="record 2"):
+        hs.load(tmp_path / "s.json")
+    assert hs.load(tmp_path / "absent.json") == {}
+
+
+def test_no_other_script_reads_the_ratings():
+    """D210: the ratings never feed another field. The merge may only attach them, as its last step."""
+    users = {p.name for p in (ROOT / "scripts").glob("*.py") if "harm_severity" in p.read_text(encoding="utf-8")}
+    assert users == {"harm_severity.py", "ingest_mit_harm_severity.py", "input_guard.py", "merge_and_dedupe.py",
+                     "validate.py"}
+    merge = [ln.strip() for ln in (ROOT / "scripts/merge_and_dedupe.py").read_text(encoding="utf-8").splitlines()
+             if "harm_severity" in ln and not ln.strip().startswith("#")]
+    assert merge == [
+        "import harm_severity  # noqa: E402",
+        'INGEST_SIDE_FILES = frozenset({"cisa_kev.json", "cve_rejections.json", "mit_harm_severity.json"})',
+        "n_harm = harm_severity.attach(deduped, harm_severity.load(INGEST / harm_severity.SNAPSHOT.name))"]

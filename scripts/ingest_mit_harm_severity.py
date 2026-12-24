@@ -1,6 +1,7 @@
 """Fetch the MIT AI Incident Tracker's harm-severity ratings (plan U6, ruling D210).
 
     python scripts/ingest_mit_harm_severity.py --fetch     # network; about an hour; can be stopped and re-run
+    python scripts/ingest_mit_harm_severity.py --build     # offline; writes ingest/mit_harm_severity.json
 
 One request per AIID incident id that a published entry cites. Only the direct severity ratings, the
 upstream highest score and four provenance fields are kept. The payload's narrative text (summaries,
@@ -24,6 +25,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
+sys.path.insert(0, str(ROOT / "scripts"))
+import harm_severity  # noqa: E402
 
 API = "https://airi-echarts-visualizations.vercel.app/api/data/incidents"
 UPSTREAM_SET = "incidents-arcola"
@@ -38,6 +41,16 @@ MIN_RATINGS = 10          # the older upstream set has 10 categories, the curren
 ID_KEYS = ("incidentId", "incident_id", "incidentID", "aiidId", "aiid_id", "id")
 META = ("highestSeverityScore", "model", "promptVersion", "classifiedAt", "confidence")
 SHORT = 100               # a kept string longer than this is text, not a label
+
+# upstream rating field -> our category name. `build` refuses a field that is not listed, and a list
+# that does not cover all 13 categories.
+FIELD_MAP = {
+    "maliciousContentSeverityDirect": "toxic_or_malicious_content",
+}
+CATEGORIES = ("physical_harm", "psychological_harm", "infrastructure_damage", "property_damage", "financial_loss",
+              "environmental_damage", "toxic_or_malicious_content", "differential_treatment",
+              "human_and_civil_rights", "democratic_norms", "epistemic_harm", "privacy",
+              "child_sexual_exploitation_and_abuse")
 
 
 class Layout(Exception):
@@ -156,10 +169,46 @@ def run(ids: list[int], fetch, path: Path = CAPTURE) -> dict[int, dict]:
     return done
 
 
+def build(captures: dict[int, dict], field_map: dict[str, str] | None = None) -> dict:
+    """The committed file: one record per rated incident, in the shape of the `harm_severity` schema field."""
+    field_map = FIELD_MAP if field_map is None else field_map
+    if sorted(field_map.values()) != sorted(CATEGORIES):
+        raise ValueError(f"FIELD_MAP does not cover the 13 categories once each: {sorted(field_map.values())}")
+    records = {}
+    for aiid, cap in sorted(captures.items()):
+        f = cap["fields"]
+        if not f:
+            continue
+        unknown = [k for k in f if RATING.search(k) and k not in field_map]
+        if unknown:
+            raise ValueError(f"incident {aiid}: rating fields not in FIELD_MAP: {unknown}")
+        ratings = {c: None for c in CATEGORIES} | {field_map[k]: v for k, v in f.items() if k in field_map}
+        if all(v is None for v in ratings.values()):
+            continue
+        records[str(aiid)] = {
+            "aiid_id": aiid, "upstream_set": cap["upstream_set"], "retrieved": cap["retrieved"], "model": f["model"],
+            "prompt_version": f["promptVersion"], "classified_at": f["classifiedAt"], "confidence": f["confidence"],
+            "highest_severity_score": f["highestSeverityScore"], "ratings": ratings}
+    return {"source": "MIT AI Incident Tracker, https://airisk.mit.edu/ai-incident-tracker",
+            "note": "Model-generated upstream ratings, copied without review. Written by "
+                    "scripts/ingest_mit_harm_severity.py --build; do not edit by hand.",
+            "records": records}
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--fetch", action="store_true", required=True, help="fetch the ratings (network)")
-    ap.parse_args()
+    mode = ap.add_mutually_exclusive_group(required=True)
+    mode.add_argument("--fetch", action="store_true", help="fetch the ratings (network)")
+    mode.add_argument("--build", action="store_true", help="write the committed file from what was fetched")
+    if ap.parse_args().build:
+        caps = load_captures(CAPTURE)
+        out = build(caps)
+        harm_severity.SNAPSHOT.write_text(json.dumps(out, indent=1) + "\n", encoding="utf-8", newline="\n")
+        recs = out["records"].values()
+        differs = sum(1 for r in recs if r["highest_severity_score"] != max(v for v in r["ratings"].values() if v is not None))
+        print(f"[mit-harm] wrote {len(out['records'])} records from {len(caps)} fetched; the upstream highest score "
+              f"differs from the highest direct rating on {differs}")
+        return 0
     from ingest.common import fetch_once
 
     ids = wanted_ids(json.loads(CORPUS.read_text(encoding="utf-8"))["incidents"])
