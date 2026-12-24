@@ -206,7 +206,8 @@ feed, and the host states no terms of use. The maintainer accepted that when
 ruling to import the harm-severity ratings (D210, confirmed 2026-12-24). Remove
 the entry if MIT objects or publishes an export. Evidence:
 `docs/audits/D209-mit-harm-severity-eval-2026-12-23.md` section 13 and
-`docs/audits/robots-sweep-2026-12-24.json`.
+`docs/audits/robots-sweep-2026-12-24.json` (run just before the entry was
+added, so it shows this host as refused).
 
 A future exception requires the same standard: a host name, a dated,
 reproducible evidence trail, and an explicit statement of what stays
