@@ -1,8 +1,7 @@
-"""D208: robots.txt matching follows RFC 9309, not the standard library."""
+"""D208: robots.txt matching follows RFC 9309, on every Python version."""
 from __future__ import annotations
 
 import time
-import urllib.robotparser
 
 import pytest
 
@@ -26,10 +25,7 @@ def allowed(text: str, path: str, ua: str = UA) -> bool:
     ],
     ids=["wildcard", "longest-match"],
 )
-def test_the_standard_library_allows_what_the_host_refused(text, path):
-    old = urllib.robotparser.RobotFileParser()
-    old.parse(text.splitlines())
-    assert old.can_fetch(UA, HOST + path), "the library changed; this module may no longer be needed"
+def test_refuses_what_older_python_versions_allowed(text, path):
     assert not allowed(text, path)
 
 

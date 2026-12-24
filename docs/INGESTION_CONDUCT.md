@@ -86,8 +86,8 @@ never sent.
 **Rules are matched as RFC 9309 says (D208, 2026-12-24),** by
 `ingest/robots.py`: `*` and a final `$` work as wildcards, the longest
 matching rule wins, and `Allow` wins a tie. Until then the check used Python's
-`urllib.robotparser`, which ignores wildcards and takes the first matching
-rule, so it allowed some addresses that a host had disallowed. One importer
+`urllib.robotparser`, which in many Python versions ignores wildcards and takes
+the first matching rule, so it allowed some addresses that a host had disallowed. One importer
 was affected: the manual full CVE import fetched
 `github.com/.../releases/download/`, which GitHub disallows. It now uses
 GitHub's API address for the same file. `scripts/audit/robots_sweep.py`
