@@ -88,12 +88,14 @@ CVE_TOU_MARKER = {
 # Fetch
 # ----------------------------------------------------------------------------
 def latest_baseline() -> dict:
+    # a["url"] is the API address of the asset. github.com/.../releases/download/,
+    # the address people click, is disallowed by GitHub's robots.txt (D208).
     body, _ = fetch_once(RELEASES_URL, timeout=60, min_interval=3.0)
     for rel in json.loads(body):
         for a in rel.get("assets") or []:
             if BASELINE_MARKER in a["name"]:
                 return {"tag": rel["tag_name"], "published_at": rel["published_at"],
-                        "name": a["name"], "url": a["browser_download_url"], "size": a["size"]}
+                        "name": a["name"], "url": a["url"], "size": a["size"]}
     raise RuntimeError("no *_all_CVEs_at_midnight asset in the latest 30 releases")
 
 
@@ -108,7 +110,8 @@ def ensure_baseline(info: dict) -> tuple[Path, str]:
                 h.update(chunk)
         return dest, h.hexdigest()
     print(f"  [fetch] {info['url']} ({info['size']:,} bytes)", flush=True)
-    digest, size = fetch_to_file(info["url"], dest, timeout=600, min_interval=3.0)
+    digest, size = fetch_to_file(info["url"], dest, timeout=600, min_interval=3.0,
+                                 headers={"Accept": "application/octet-stream"})
     if size != info["size"]:
         raise RuntimeError(f"size mismatch: got {size}, release says {info['size']}")
     return dest, digest
