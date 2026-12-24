@@ -1,5 +1,6 @@
 """Plan U8: the landmark label check is reproducible, blind, and refuses partial answers."""
 import json
+import re
 import sys
 from pathlib import Path
 
@@ -110,3 +111,12 @@ def test_scoring_must_be_told_who_labelled(capsys):
     with pytest.raises(SystemExit):
         lc.main(["score", "labels.json"])
     assert "--labelled-by" in capsys.readouterr().err
+
+
+def test_site_quotes_the_published_result():
+    res = json.loads((ROOT / "docs/audits/label-check-2026-12/results.json").read_text(encoding="utf-8"))
+    page = (ROOT / "docs/index.html").read_text(encoding="utf-8")
+    m = re.search(r"checker's answer on (\d+) of (\d+) and the severity on (\d+) of (\d+)", page)
+    assert m, "the site no longer states the label-check result"
+    a, s = res["attack_vector"], res["severity"]
+    assert [int(x) for x in m.groups()] == [a["correct"], a["judged"], s["correct"], s["judged"]]

@@ -8,6 +8,32 @@ OWASP Top 10 for Agentic Applications, NIST AI RMF) have no published ground
 truth. They will be measured by the human-annotation study (WS2-T2) and
 are **not** covered here.
 
+<!-- label_check:start -->
+## Attack type and severity on landmark entries
+
+One person, helped by an AI tool, labelled 100 randomly chosen landmark entries, as published in v2.15.0. This table counts how often the published label is the same.
+
+| Label | Same | 95% interval | Always guessing the commonest answer | Can't tell |
+|---|---|---|---|---|
+| Attack type | 48 of 100 (48%) | 38% to 58% | 22% (`other`) | 0 |
+| Severity | 35 of 99 (35%) | 27% to 45% | 37% (`Medium`) | 1 |
+
+Counting a second acceptable attack type, 57 of 100 match.
+The labelling page hid the published labels, but the text of 6 entries stated the attack type. Without them, 45 of 94 match.
+Where severity differs, the published label is higher on 55 entries and lower on 9.
+
+| Label | How it was set | Same |
+|---|---|---|
+| Attack type | `default` | 18 of 50 |
+| Attack type | `rule` | 30 of 50 |
+| Severity | `default` | 22 of 46 |
+| Severity | `rule` | 2 of 6 |
+| Severity | `source-provided` | 11 of 47 |
+
+**Limits:** one annotator, who maintains the dataset; how far the AI tool shaped the answers was not recorded; landmark entries only; and the severity meanings were written for this check, while many published severities come from sources with their own scales.
+Sample, guide and every disagreement: [`docs/audits/label-check-2026-12/`](audits/label-check-2026-12/).
+<!-- label_check:end -->
+
 ## ATLAS benchmark (WS2-T1)
 
 **Reproduce every number in the generated block below with one command:**

@@ -194,7 +194,10 @@ def block(res: dict) -> str:
     for field, name in (("attack_vector", "Attack type"), ("severity", "Severity")):
         for m, c in res[field]["by_method"].items():
             lines.append(f"| {name} | `{m}` | {c['correct']} of {c['judged']} |")
-    who = "no person checked these labels" if res["labelled_by"] == "ai" else "one annotator, who maintains the dataset"
+    who = {"person": "one annotator, who maintains the dataset",
+           "ai-assisted": "one annotator, who maintains the dataset; how far the AI tool shaped the answers was not "
+                          "recorded",
+           "ai": "no person checked these labels"}[res["labelled_by"]]
     lines += ["", f"**Limits:** {who}; landmark entries only; and the severity meanings were "
               "written for this check, while many published severities come from sources with their own scales.",
               f"Sample, guide and every disagreement: [`docs/audits/{OUT.name}/`](audits/{OUT.name}/).", END]
