@@ -167,6 +167,7 @@ def test_load_refuses_a_record_filed_under_the_wrong_incident(tmp_path):
 def test_no_other_script_reads_the_ratings():
     """D210: the ratings never feed another field. The merge may only attach them, as its last step."""
     users = {p.name for p in (ROOT / "scripts").glob("*.py") if "harm_severity" in p.read_text(encoding="utf-8")}
+    users.discard("export_huggingface.py")  # names the field in the dataset card's text; exports whole rows
     assert users == {"harm_severity.py", "ingest_mit_harm_severity.py", "input_guard.py", "merge_and_dedupe.py",
                      "validate.py"}
     merge = [ln.strip() for ln in (ROOT / "scripts/merge_and_dedupe.py").read_text(encoding="utf-8").splitlines()

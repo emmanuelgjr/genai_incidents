@@ -66,15 +66,16 @@ Comment: This dataset aggregates entries from many upstream sources, each
  framing, and docs/audits/E23-aiid-marking-ruling-2026-07-30.md for
  the full reasoning.
  The OECD AI Incidents and Hazards Monitor (AIM) is the last of the
- fourteen sources NOTICE-DATA names as carrying an obligation. With AIAAIC and AIID, it is one of the three
+ fifteen sources NOTICE-DATA names as carrying an obligation. With AIAAIC and AIID, it is one of the three
  whose row text this project could not simply carry under the source's
  own licence grant. For each of the three, the text was either reduced
  to structural facts and a link, or its retained title was analysed as
  a separate copyright question (open for AIAAIC and AIM; resolved for
- AIID). For ten of the other eleven named there (MITRE ATLAS, garak, the
+ AIID). For eleven of the other twelve named there (MITRE ATLAS, garak, the
  CVE Program, the GitHub Advisory Database, AVID, the OWASP Top 10 for Agentic Applications, OWASP
  GenAI Data Security Risks and Mitigations, the OWASP Top 10 for LLM
- Applications, the hackingincidents.ai ledger and the swarmproof/agent-postmortems records), the grant (for the five OWASP
+ Applications, the hackingincidents.ai ledger, the swarmproof/agent-postmortems records and, as
+ declared, the MIT AI Incident Tracker), the grant (for the five OWASP
  mapping files, the attribution stanzas below) covers the material reproduced, and the obligation is attribution or a notice that accompanies copies.
  Some rows also carry a row-level content_license marker as a
  convenience: rows whose surviving text came from the CVE Program's
@@ -82,6 +83,7 @@ Comment: This dataset aggregates entries from many upstream sources, each
  records (source cve), rows whose text came from AVID's records through
  the AVID ingest (source avid), the HIAI- rows from the ledger
  (source hackingincidents), and the SWARMPROOF- rows (source swarmproof).
+ Entries with a harm_severity field carry no marker for it.
  The marker is not the mechanism that
  discharges the obligation, and its absence does not mean a row is
  unencumbered. These rows carry no marker: rows built by
@@ -92,7 +94,7 @@ Comment: This dataset aggregates entries from many upstream sources, each
  swarmproof marker (some carry another source's marker). The upstream licence of the origin applies to them.
  The notice duty is met only for copies that carry the notices in NOTICE-DATA.
  Copies built by this project's tooling from this change on include
- NOTICE-DATA, LICENSE-DATA and LICENSES/Apache-2.0.txt. The eleventh, the OWASP Gen AI incident round-ups, is an
+ NOTICE-DATA, LICENSE-DATA and LICENSES/Apache-2.0.txt. The twelfth, the OWASP Gen AI incident round-ups, is an
  exception: two shipped entries (INC-02646, INC-03233) carried CC BY-SA 4.0
  round-up text up to and including v2.13.0 and were rewritten from their
  primary sources on 2026-10-13 (decision D97); see NOTICE-DATA and docs/SOURCE_LICENSES.md section 1.6.
@@ -157,6 +159,14 @@ Comment: This dataset aggregates entries from many upstream sources, each
  the operator's narrative text, labels and framework mappings are not
  reproduced in the dataset, and the sources the records link to keep their
  own terms. See docs/SOURCE_LICENSES.md section 1.10.
+ .
+ MIT AI Incident Tracker ratings (the harm_severity field) are used under the
+ Creative Commons Attribution 4.0 International licence that the tracker's
+ page declares; the address they were fetched from states no terms and MIT has
+ not confirmed the declaration covers them. Attribution: "MIT AI Incident
+ Tracker, MIT AI Risk Initiative (airisk.mit.edu/ai-incident-tracker), CC BY
+ 4.0"; category names also credited to the CSET AI Harm Taxonomy. The notice is
+ in NOTICE-DATA. See docs/SOURCE_LICENSES.md sections 1.11 and 3.2.
 
 Files: mappings/owasp_asi_top10.json
 Copyright: OWASP Gen AI Security Project (risk codes and names)

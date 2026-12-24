@@ -22,7 +22,7 @@ no third-party obligation):
   and the row-level `content_license` markers stay. The open AIAAIC questions
   (E13 database right, E15/D17 headline) are not decided by D191.
 - **CC BY 4.0 sources** (GitHub Advisory Database, OSV origins other than
-  `MAL-`, AIRI's own data, swarmproof/agent-postmortems): **the project's
+  `MAL-`, AIRI's own data, swarmproof/agent-postmortems, the MIT tracker's ratings as declared): **the project's
   position** is that CC BY 4.0
   material can be included in a CC BY-SA 4.0 collection (it is not a quotation
   of Creative Commons; see Creative Commons' compatibility guidance; the BY-SA
@@ -294,6 +294,21 @@ Typhoon"), which are attributions by the vendor, not project inventions.
 
 ---
 
+### 1.11 MIT AI Incident Tracker harm-severity ratings (MIT AI Risk Initiative) — added 2026-12-24 (D209 evaluation, D210 ruling)
+*Ingested by:* `scripts/ingest_mit_harm_severity.py` (`--fetch` is the only network path and goes through the shared fetch helper; `--build` is offline). Source: `https://airi-echarts-visualizations.vercel.app/api/data/incidents`, upstream set `incidents-arcola`, one request per AIID incident that a published entry cites. Output: `ingest/mit_harm_severity.json`, which `merge_and_dedupe.py` attaches to existing entries as `harm_severity`. It adds no entry. Not part of `make ingest-all` or the weekly refresh.
+
+| Field | Value |
+|---|---|
+| License | **CC BY 4.0 declared on MIT's tracker page; not confirmed for this address.** The JSON-LD on the tracker's landing page describes the tracker as a Dataset with licence `https://creativecommons.org/licenses/by/4.0/` (raw HTML, D209 sections 3 and 13). The address the data comes from states no terms. Not settled by that declaration: whether it covers this pilot set, whether the rating vendor (Arcola AI) holds rights, and whether AIID's share-alike reaches the ratings. |
+| Scrape-permitted | **Not stated. Fetched under a user ruling.** The host answers HTTP 401 for robots.txt, so it has a reviewed, single-host exception (`docs/INGESTION_CONDUCT.md`). The evaluation recommended waiting for MIT; the user ruled to build now (D210, 2026-12-23) and again on 2026-12-24 not to wait. One request every 2 seconds, identifying User-Agent, stops on 401, 403 or 429. |
+| Redistribute-verbatim | **Ratings and provenance fields only.** Kept: the 13 direct ratings, the upstream highest score, model, prompt version, classification time and confidence label. **Never stored:** incident summaries, harm descriptions, justifications, and the indirect ratings. |
+| Relicense-compatible | **YES with attribution, if the CC BY 4.0 declaration covers the ratings** (the project's position on CC BY 4.0 material in a CC BY-SA 4.0 collection; not legal advice). |
+| Category names | The 13 names are MIT's. MIT says ten are based on the CSET AI Harm Taxonomy, whose repository carries no licence (section 3.2). The names are short factual labels, credited to both; no CSET or MIT definition is copied. **Ruled by the user on 2026-12-24:** publish the names with that credit, without asking CSET first. |
+| Action | **Ingest, separate field, facts only.** The ratings never feed `severity` or any other field. Remove the field and the exception if MIT objects; replace the fetch if MIT publishes an export. |
+| Date-checked | 2026-12-23 (licence declaration, robots.txt, address); 2026-12-24 (robots.txt again). All dates UTC. |
+
+---
+
 ## 2. Vulnerability / advisory sources
 
 ### 2.1 CISA Known Exploited Vulnerabilities (KEV) catalog
@@ -405,6 +420,7 @@ extracted from the repo's own files).
 | Relicense-compatible | **NO** for repo content generally; the single original description sentence we write ourselves is fine. |
 | Action | **RESOLVED (2026-07-30, E20) — reduces to (a) compatible for current scope; no outreach owed.** No code change required: the ingest takes no verbatim content from the CSET-AIID repo — `ingest_external.py::ingest_cset()` writes exactly one original, hand-authored reference-entry description plus a link (see Redistribute-verbatim, above), which is unaffected by the repo's own unclear/no-license status. **Condition, not a permanent closure:** if CSET-derived entries in this corpus ever grow beyond that single hand-authored reference (any code change that extracts more than a link + original description from `_external/CSET-AIID-harm-taxonomy`), this row **REOPENS as (d) UNKNOWN** and outreach must be drafted and sent *before* that ingest expansion ships, not after. Per the user's ruling (E20, 2026-07-29): drafting an email to ask permission the project does not currently need would satisfy this cell rather than answer a real question; this tripwire is the deliberate substitute. |
 | Outreach date | **No draft ever existed; none is owed under current scope.** Verified 2026-07-30: `git log --all --diff-filter=A -- 'docs/outreach/*'` returns the complete set of outreach files ever committed to this repo — no CSET file among them. The "2026-07-15 (drafted; not yet sent)" this row previously carried described an artifact that never existed on any branch (E20, 2026-07-29 — one of now seven confirmed instances of the E18 chat-only-deliverable pattern). Outreach is deferred to the tripwire condition in Action, above, not owed today. |
+| Update 2026-12-24 (plan U6) | The condition above was met: the `harm_severity` field uses 13 category names from the MIT AI Incident Tracker, ten of them based on this taxonomy. **Ruled by the user on 2026-12-24:** publish the names, credited to CSET and MIT, without asking CSET first. Only the names are used; no definition or other content of the repository is copied, and its licence status is unchanged (none granted). See section 1.11. |
 | Date-checked | 2026-07-15 (License fact, GitHub API); 2026-07-30 (this row's outreach-status correction, E20) |
 
 ### 3.3 NVIDIA garak

@@ -40,7 +40,7 @@ relicense-compatibility status is recorded in docs/SOURCE_LICENSES.md
 and governs wherever it is more restrictive than the CC BY-SA 4.0 grant
 in LICENSE-DATA.
 
-As of this writing, fourteen upstream sources carry an obligation
+As of this writing, fifteen upstream sources carry an obligation
 detailed in full below: MITRE ATLAS and garak (Apache License 2.0
 text), the CVE Program and AVID (notices that must accompany copies),
 the GitHub Advisory Database (CC BY 4.0 notice and credit),
@@ -51,7 +51,8 @@ the OWASP Top 10 for LLM Applications and the OWASP Gen AI incident
 round-ups (CC BY-SA 4.0 attribution; see the OWASP paragraphs below),
 the AIAAIC Repository, the AI Incident Database (AIID), the OECD AI
 Incidents and Hazards Monitor (AIM), the hackingincidents.ai ledger
-(MIT, attribution; facts and links only), and the swarmproof/agent-postmortems
+(MIT, attribution; facts and links only), the MIT AI Incident Tracker
+(CC BY 4.0 as declared, attribution; ratings only), and the swarmproof/agent-postmortems
 records (CC BY 4.0, attribution; facts and links only).
 The NVD API is listed separately: NVD asks for a displayed notice, which
 is reproduced below; it is a request in the NVD terms of use, not a
@@ -62,7 +63,7 @@ per-source sections of docs/SOURCE_LICENSES.md are the authoritative
 account and take precedence over this file falling behind it. (Its
 "Summary of outcomes requiring escalation" table lists only the
 sources with an escalation, not every source with an obligation, and
-is not an enumeration of the fourteen above.)
+is not an enumeration of the fifteen above.)
 
 Two verbatim text bodies embedded in this dataset are Apache License
 2.0, not the CC BY-SA 4.0 grant in LICENSE-DATA, and are not relicensed
@@ -256,6 +257,26 @@ the records link to. The pinned input snapshot,
 ingest/snapshots/swarmproof/incidents.json, is stripped of that text (the
 raw download's sha256 is in ingest/wave14_swarmproof.provenance.json). See
 the swarmproof row of docs/SOURCE_LICENSES.md (section 1.10).
+
+MIT AI Incident Tracker (MIT AI Risk Initiative). The harm_severity field
+on entries that cite an AI Incident Database incident carries ratings from
+the MIT AI Incident Tracker, https://airisk.mit.edu/ai-incident-tracker ,
+fetched on the dates in each record. The tracker's page declares the
+Creative Commons Attribution 4.0 International licence,
+https://creativecommons.org/licenses/by/4.0/ (legal code in
+LICENSES/CC-BY-4.0.txt); the address the ratings were fetched from states
+no terms, and MIT has not confirmed that the declaration covers them.
+Attribution: "MIT AI Incident Tracker, MIT AI Risk Initiative
+(airisk.mit.edu/ai-incident-tracker), CC BY 4.0". The ratings were
+assigned by a language model upstream and have not been reviewed by this
+project. Changes made: only the direct ratings, the upstream highest
+score and four provenance fields are kept, the category names are
+rewritten as field names, and the records are attached to this project's
+entries. Upstream text is not reproduced. MIT states that ten of the 13
+category names are based on the CSET AI Harm Taxonomy (Center for
+Security and Emerging Technology, Georgetown University); only the names
+are used, not its definitions. No endorsement by MIT or CSET is implied.
+See docs/SOURCE_LICENSES.md (sections 1.11 and 3.2).
 
 OWASP Top 10 for Agentic Applications (ASI). The risk codes ASI01-ASI10
 and the ten risk names are from "OWASP Top 10 For Agentic Applications
@@ -476,15 +497,16 @@ docs/audits/E23-aiid-marking-ruling-2026-07-30.md for the full
 reasoning.
 
 The OECD AI Incidents and Hazards Monitor (AIM) is one of the
-fourteen sources above. With AIAAIC and AIID, it is one of the three
+fifteen sources above. With AIAAIC and AIID, it is one of the three
 whose row text this project could not simply carry under the source's
 own licence grant. For each of the three, the text was either reduced
 to structural facts and a link, or its retained title was analysed as
 a separate copyright question (open for AIAAIC and AIM; resolved for
-AIID). For ten of the other eleven (MITRE ATLAS, garak, the CVE
+AIID). For eleven of the other twelve (MITRE ATLAS, garak, the CVE
 Program, the GitHub Advisory Database, AVID, the OWASP Top 10 for Agentic Applications, OWASP GenAI
 Data Security Risks and Mitigations, the OWASP Top 10 for LLM
-Applications, the hackingincidents.ai ledger and the swarmproof/agent-postmortems records), the grant covers the material reproduced
+Applications, the hackingincidents.ai ledger, the swarmproof/agent-postmortems records and, as
+declared, the MIT AI Incident Tracker), the grant covers the material reproduced
 (for the OWASP mapping files, subject to the OWASP attribution above), and the
 obligation is attribution or a notice that accompanies copies. Some
 rows also carry a row-level content_license marker as a convenience:
@@ -492,7 +514,8 @@ rows whose surviving text came from the CVE Program's records through
 the cvelistV5 ingest or through AVID's CVE-class records (source cve),
 rows whose text came from AVID's records through the AVID ingest
 (source avid), the HIAI- rows from the ledger (source
-hackingincidents), and the SWARMPROOF- rows (source swarmproof). The marker is not the mechanism that discharges the
+hackingincidents), and the SWARMPROOF- rows (source swarmproof). Entries
+with a harm_severity field carry no marker for it. The marker is not the mechanism that discharges the
 obligation, and its absence does not mean a row is unencumbered. These
 rows carry no marker: rows built by scripts/ingest_cve_nvd_expanded.py
 from the NVD API, the GitHub Advisory Database or OSV; the AVID- rows of
@@ -503,7 +526,7 @@ them, and the notice duty is met only for copies that carry the notices
 in this file. Copies built by this project's tooling from this change
 on include NOTICE-DATA, LICENSE-DATA and LICENSES/Apache-2.0.txt; copies of the
 code also carry NOTICE. Counts are
-audited in docs/SOURCE_LICENSES.md, not restated here. The eleventh, the OWASP Gen AI incident round-ups, is an exception: two
+audited in docs/SOURCE_LICENSES.md, not restated here. The twelfth, the OWASP Gen AI incident round-ups, is an exception: two
 shipped entries (INC-02646, INC-03233) carried CC BY-SA 4.0 round-up text
 up to and including v2.13.0 and were rewritten from their primary sources
 on 2026-10-13 (decision D97); see the round-up paragraph above.

@@ -216,6 +216,11 @@ review, and the Heuristic labels bullet below for known gaps.
   data under CC BY 4.0; the attribution string is provisional ("agent-postmortems, Swarm
   Proof (github.com/swarmproof/agent-postmortems), CC BY 4.0") and the operator has not
   confirmed it. See `NOTICE-DATA` and [`docs/SOURCE_LICENSES.md`](SOURCE_LICENSES.md) §1.10.
+- **`harm_severity` ratings carry an attribution obligation.** They come from the MIT AI
+  Incident Tracker (MIT AI Risk Initiative) under the CC BY 4.0 licence its page declares;
+  MIT has not confirmed that this covers the address they came from. A language model assigned
+  them, nobody here has reviewed them, and they are not comparable with `severity`. See
+  `NOTICE-DATA` and [`docs/SOURCE_LICENSES.md`](SOURCE_LICENSES.md) §1.11.
 - **AVID-derived rows carry an MIT notice obligation.** AVID's MIT copyright and
   permission notice (Copyright (c) 2022 AI Vulnerability Database (AVID)) must accompany
   copies; it covers AVID-authored content only. See `NOTICE-DATA` and

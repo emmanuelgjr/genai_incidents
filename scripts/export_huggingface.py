@@ -253,6 +253,13 @@ reproduced. The operator publishes the data under CC BY 4.0; the attribution str
 provisional ("agent-postmortems, Swarm Proof (github.com/swarmproof/agent-postmortems), CC BY
 4.0") and the operator has not confirmed it. See `NOTICE-DATA` (shipped in this repository)
 and `docs/SOURCE_LICENSES.md` §1.10 in the source repository.
+
+The **`harm_severity`** field carries ratings from the **MIT AI Incident Tracker** (MIT AI Risk
+Initiative, airisk.mit.edu/ai-incident-tracker), used with attribution under the CC BY 4.0 licence its
+page declares; MIT has not confirmed that this covers the address they came from. A language model
+assigned the ratings and nobody here has reviewed them. Do not compare them with `severity`: the scale,
+method and purpose differ, and only entries that cite an AI Incident Database incident have them. Ten
+of the 13 category names are based on the CSET AI Harm Taxonomy. See `docs/SOURCE_LICENSES.md` §1.11.
 **AVID**'s MIT copyright and permission notice (`NOTICE-DATA`; `docs/SOURCE_LICENSES.md`
 §6.1) must likewise accompany copies of AVID-derived content.
 

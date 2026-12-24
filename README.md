@@ -242,7 +242,7 @@ Broad fairness/bias-only harms with no security primitive are out of scope; see 
 
 ## 🌐 Sources aggregated
 
-Each entry retains links back to the originating advisory, post, or paper. Headline sources: **AIID**, **OECD AIM**, **AIAAIC**, **MITRE ATLAS**, **AVID**, **hackingincidents.ai**, **swarmproof/agent-postmortems**, **NVD / GHSA / OSV / CISA KEV**, **garak**, **promptfoo**, plus dozens of researcher blogs, vendor threat reports, and academic papers.
+Each entry retains links back to the originating advisory, post, or paper. Headline sources: **AIID**, **OECD AIM**, **AIAAIC**, **MITRE ATLAS**, **AVID**, **hackingincidents.ai**, **swarmproof/agent-postmortems**, **MIT AI Incident Tracker** (harm ratings only), **NVD / GHSA / OSV / CISA KEV**, **garak**, **promptfoo**, plus dozens of researcher blogs, vendor threat reports, and academic papers.
 
 <details>
 <summary><b>Full source list, with per-source handling</b></summary>
