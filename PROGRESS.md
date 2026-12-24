@@ -18,7 +18,7 @@ run and the numbered defects. Long evidence goes in `docs/audits/`. Archive this
 | U2 site | **Done** 2026-12-23: PR #165 merged as `b39fe317` (contains #162) | - |
 | U3 false `rce` labels | **Done** 2026-12-23: PR #164 merged as `bf7b49a1` | - |
 | U4 CVE default codes | **Merged** as `2eb8ff35` (#169), all 11 checks green on `38d3066b`. R2 gate: BOUNCE on `d05fb9f8` (3 defects), PASS on `38d3066b`. 8,037 rows changed, same ID set, 2,401 lost every code. Known miss: `grunt-autogen-bemdecl` gets ASI codes from the word "autogen" | Done |
-| U5 release v2.15.0 | Cut prepared on `ws6/v2.15.0-release`: versions, licence metadata, notes, feed withdrawals. The `USER_AGENT` version is the user's edit (privacy guard). Release gate on `f1705179`: BOUNCE (5 false or missing statements in the notes and README; data, ledger and feeds correct). Re-check on `46c86f04`: second BOUNCE (one new sentence, in the notes and CHANGELOG); user accepted the corrected sentence on 2026-12-24 | User bumps `USER_AGENT`; same reviewer re-checks the changed lines; CI; merge; user approves publishing |
+| U5 release v2.15.0 | Cut prepared on `ws6/v2.15.0-release`: versions, licence metadata, notes, feed withdrawals. The user made the client version edit on 2026-12-24. Release gate on `f1705179`: BOUNCE (5 false or missing statements in the notes and README; data, ledger and feeds correct). Re-check on `46c86f04`: second BOUNCE (one new sentence, in the notes and CHANGELOG); user accepted the corrected sentence on 2026-12-24 | Same reviewer re-checks the changed lines; CI; merge; user approves publishing |
 | U6 MIT harm severity | Todo | After U5 |
 | U7 outreach | Todo | Draft after U2 is live |
 | U8 label check | Todo | Draw the sample after U3 and U4 |
