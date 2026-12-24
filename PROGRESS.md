@@ -19,7 +19,7 @@ run and the numbered defects. Long evidence goes in `docs/audits/`. Archive this
 | U3 false `rce` labels | **Done** 2026-12-23: PR #164 merged as `bf7b49a1` | - |
 | U4 CVE default codes | **Merged** as `2eb8ff35` (#169), all 11 checks green on `38d3066b`. R2 gate: BOUNCE on `d05fb9f8` (3 defects), PASS on `38d3066b`. 8,037 rows changed, same ID set, 2,401 lost every code. Known miss: `grunt-autogen-bemdecl` gets ASI codes from the word "autogen" | Done |
 | U5 release v2.15.0 | **Released** 2026-12-24, approved by the user. Merged as `b77b0a42` (#170), all 11 checks green on `a86e2700`, main green on the merge. Gate: BOUNCE on `f1705179` (5) and `46c86f04` (1, ruled by the user), PASS on `a86e2700`. Checked after publishing: GitHub Release body and 9 assets against `SHA256SUMS`, PyPI install, Hugging Face card, Zenodo `10.5281/zenodo.25609341`, live site and STIX. Follow-ups: the release-label test should assert that the marker tag equals "v" plus the version, and check that the tag exists rather than that its file can be read | Done |
-| U6 MIT harm severity | Not started. The pilot API states no terms and blocks the robots check, and `docs/INGESTION_CONDUCT.md` allows an exception only on the evidence standard it sets. Permission email drafted: `docs/outreach/mit-harm-severity-2026-12-24.md` | User chooses: send the email and hold U6, or keep D210 and add the exception |
+| U6 MIT harm severity | In progress. Order: D208 robots matching, the per-host exception, the schema field, then the import | The user applies the edits to the shared fetch helper and runs the fetch |
 | U7 outreach | Five drafts in `docs/outreach/u7-drafts-2026-12-24.md` | User sends them and logs the dates |
 | U8 label check | Sample, blind labelling page and scorer built: `docs/audits/label-check-2026-12/`, `scripts/label_check.py` (#172). R1 review of `54d1cc4f`: BOUNCE, script missing from the producer list, fixed; its second point (125 AVID entries with a CVE) was checked and the figure is right | User labels the 100 entries; then score, publish in `docs/LABEL_QUALITY.md` and link from the site |
 
@@ -38,6 +38,9 @@ run and the numbered defects. Long evidence goes in `docs/audits/`. Archive this
   never bounces a task. The next phase is about usefulness (plan v2).
 - **D214, 2026-12-23 (closes RU-06):** one label-only change to the frozen OECD file is approved, to remove the false
   "remote code execution" labels. OECD stays held otherwise (D114).
+
+- **2026-12-24 (confirms D210):** build U6 now and do not wait for MIT. The user was told that the pilot API states no terms of
+  use and that its robots.txt cannot be read.
 
 ## Open follow-ups
 
