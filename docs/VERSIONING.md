@@ -178,7 +178,9 @@ disagrees with `stats.json`.
    *Limit:* `check_stats_drift.py` cannot validate the marker's counts or digest
    without the tag (e.g. a hand-edited `incident_count` in the marker passes
    it); only that test catches this, and it skips where tags are not fetched
-   (shallow clones). `validate.yml` uses `fetch-depth: 0`, so CI runs it.
+   (shallow clones). `validate.yml` uses `fetch-depth: 0`, so CI runs it. On the
+   release PR the tag does not exist yet, so the test checks the marker against
+   the committed rows instead.
    Step (a)'s `make build` is the full pipeline described next, and so is (d):
    **Rebuild with `make build` — never hand-edit `data/stats.json` or
    `data/incidents.json`, and never run only half the pipeline.** The

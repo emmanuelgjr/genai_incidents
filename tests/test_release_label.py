@@ -75,17 +75,43 @@ def test_forgotten_mark_release_fails():
         _stats("2.13.0"), ROWS, cl, _surf("2.13.0")))
 
 
+def _released_rows(tag, digest):
+    """The rows the marker must describe: the tag's. On the release PR the tag cannot exist
+    yet (the tag goes on the merge commit), so there it is the committed tree, but only if
+    the marker's digest already names those rows. None: nothing to compare with."""
+    def show(rev):
+        r = subprocess.run(["git", "show", f"{rev}:data/incidents.json"], cwd=ROOT, capture_output=True)
+        return json.loads(r.stdout.decode("utf-8"))["incidents"] if r.returncode == 0 else None
+
+    rows = show(f"{tag}^{{}}")
+    if rows is not None:
+        return rows
+    others = subprocess.run(["git", "tag", "-l", "v*"], cwd=ROOT, capture_output=True, text=True).stdout.split()
+    head = show("HEAD") if others else None  # no release tag at all means tags were not fetched
+    return head if head is not None and rl.rows_digest(head) == digest else None
+
+
 def test_marker_matches_tag_when_tag_present():
-    """Independent re-derivation from the tag; skipped where tags are not fetched."""
+    """Independent re-derivation from the tag, or from the committed tree before the tag exists.
+    Skipped (which fails CI) where tags are not fetched or the marker names other rows."""
     m = rl.load_marker()
-    tag = m["tag"]
-    r = subprocess.run(["git", "show", f"{tag}^{{}}:data/incidents.json"], cwd=ROOT, capture_output=True)
-    if r.returncode != 0:
-        pytest.skip(f"tag {tag} not present (shallow clone)")
-    rows = json.loads(r.stdout.decode("utf-8"))["incidents"]
+    rows = _released_rows(m["tag"], m["rows_sha256"])
+    if rows is None:
+        pytest.skip(f"tag {m['tag']} not present, and the marker does not describe the committed rows")
     assert rl.rows_digest(rows) == m["rows_sha256"]
     for k, v in rl.derive_counts(rows).items():
         assert m[k] == v, k
+
+
+def test_untagged_marker_is_only_checked_against_rows_it_describes(monkeypatch):
+    assert _released_rows("v0.0.0-absent", "0" * 64) is None  # a marker for other rows
+    head = json.loads(subprocess.run(["git", "show", "HEAD:data/incidents.json"], cwd=ROOT,
+                                     capture_output=True).stdout.decode("utf-8"))["incidents"]
+    assert _released_rows("v0.0.0-absent", rl.rows_digest(head)) == head
+    real = subprocess.run
+    monkeypatch.setattr(subprocess, "run", lambda a, **k: real(
+        a if a[1] != "tag" else ["git", "tag", "-l", "no-such-tag"], **k))
+    assert _released_rows("v0.0.0-absent", rl.rows_digest(head)) is None  # tags not fetched
 
 
 def test_committed_tree_label_matches_build():
