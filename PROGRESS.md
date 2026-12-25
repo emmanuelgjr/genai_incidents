@@ -19,13 +19,18 @@ run and the numbered defects. Long evidence goes in `docs/audits/`. Archive this
 | U3 false `rce` labels | **Done** 2026-12-23: PR #164 merged as `bf7b49a1` | - |
 | U4 CVE default codes | **Merged** as `2eb8ff35` (#169), all 11 checks green on `38d3066b`. R2 gate: BOUNCE on `d05fb9f8` (3 defects), PASS on `38d3066b`. 8,037 rows changed, same ID set, 2,401 lost every code. Known miss: `grunt-autogen-bemdecl` gets ASI codes from the word "autogen" | Done |
 | U5 release v2.15.0 | **Released** 2026-12-24, approved by the user. Merged as `b77b0a42` (#170), all 11 checks green on `a86e2700`, main green on the merge. Gate: BOUNCE on `f1705179` (5) and `46c86f04` (1, ruled by the user), PASS on `a86e2700`. Checked after publishing: GitHub Release body and 9 assets against `SHA256SUMS`, PyPI install, Hugging Face card, Zenodo `10.5281/zenodo.25609341`, live site and STIX. Follow-ups: the release-label test should assert that the marker tag equals "v" plus the version, and check that the tag exists rather than that its file can be read | Done |
-| U6 MIT harm severity | In progress. Order: D208 robots matching, the per-host exception, the schema field, then the import | Robots matching and the exception: applied by the user 2026-12-24, on branch `ws4/d208-robots-rfc9309`. Next: the import; the user runs the fetch |
+| U6 MIT harm severity | In progress. Robots matching and the MIT exception **merged** as `e3b35ea6` (#174), all 11 checks green on `0998d832`, R1 PASS on `32147c85` (later commits: two test fixes and wording). Schema, import step, licence rows and notices are on `ws3/u6-harm-severity-schema`. User ruling 2026-12-24: do not wait for MIT; publish the 13 category names credited to MIT and CSET | The user runs the fetch; then the category map, the build, the field delta and one R2 gate |
 | U7 outreach | Five drafts in `docs/outreach/u7-drafts-2026-12-24.md` | User sends them and logs the dates |
-| U8 label check | Labelled by the user with AI help (user, 2026-12-24) and scored: attack type matches on 48 of 100 landmark entries, severity on 35 of 99. Published in `docs/LABEL_QUALITY.md` and on the site, branch `ws2/u8-results`. Tooling: #172 | Merge. Then propose the next plan task: severity runs too high (55 above the check, 9 below) and half the attack types are the default `other` |
+| U8 label check | **Done** 2026-12-24: #172 and #175 merged (`c585e3c2`), R1 PASS on `8386e4f1`, main green, result live on the site. The user labelled 100 landmark entries with AI help: attack type matches on 48 of 100, severity on 35 of 99 | Proposed next plan task: severity runs too high (55 above the check, 9 below) |
+| U9 fix severity | **Proposed** 2026-12-25, not started. Cause found: AIRI scores run 1 to 5, but our table reads them as 0 to 3 | User decides (see below) |
 
 ## Decisions waiting on the user
 
 1. RU-01, 04, 05 and 09 to 20 are still unruled. None blocks this phase.
+
+2. **U9 (plan):** approve one severity-only change to the frozen AIRI file, and choose where the true scores for its 454
+   `Medium` rows come from. Recommended: the public AIRI high-severity page, one whole number per incident. The alternative
+   leaves those rows at `Medium`, including 158 that AIRI scores 4 or 5.
 
 ## User rulings
 
@@ -70,3 +75,6 @@ run and the numbered defects. Long evidence goes in `docs/audits/`. Archive this
   because the older bar charts put data into the page as HTML.
 - 2026-12-23: merged on the user's instruction, each with every PR check green: #161 `f9e90b62`, #164 `bf7b49a1`, #163
   `078b91b0`, #166 (review rules, D213) `bd98281e`, #165 `b39fe317`. #162 closed as merged through #165.
+- 2026-12-25: U9 cause measured by matching AIRI's public page (read once, nothing stored in the repo) to
+  `ingest/airi_navigator_incidents.json`. All 1,456 rows found on both fit: 1 `Medium` (296), 2 `High` (701), 3 `Critical` (301),
+  4 `Medium` (145), 5 `Medium` (13). AIRI's labels: 1 Negligible, 2 Minor, 3 Substantial, 4 Severe, 5 Catastrophic.
