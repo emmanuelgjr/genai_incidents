@@ -84,7 +84,7 @@ def test_observed_and_potential_can_each_stand_alone():
 
 # --- the loss types ------------------------------------------------------
 def test_the_twelve_loss_types_are_the_approved_names():
-    assert LOSS_TYPES == (
+    assert tuple(LOSS_TYPES) == (
         "Privacy liability", "Regulatory fines and penalties", "Breach response costs",
         "Business interruption", "Supplier business interruption", "Data and model restoration",
         "Intellectual property loss", "Third-party liability", "Content and media liability",
@@ -92,7 +92,9 @@ def test_the_twelve_loss_types_are_the_approved_names():
 
 
 def test_schema_and_code_hold_the_same_loss_types():
-    assert tuple(DEFS["loss_type"]["enum"]) == LOSS_TYPES
+    assert DEFS["loss_type"]["enum"] == list(LOSS_TYPES)
+    covers = DEFS["loss_type"]["description"].split("What each covers. ")[1]
+    assert covers == " ".join(f"{name}: {text}." for name, text in LOSS_TYPES.items())
     assert PROPS["losses"]["items"]["properties"]["type"] == {"$ref": "#/$defs/loss_type"}
 
 
@@ -315,5 +317,5 @@ def test_dictionary_documents_every_key_and_value():
         names += [*keys, *keys["status"]["enum"]]
     for name in names:
         assert f"`{name}`" in section, name
-    for name in LOSS_TYPES:
-        assert name in " ".join(section.split()), name
+    table = section.split("| Loss type | What it covers |\n|---|---|\n")[1].split("\n\n")[0]
+    assert table.splitlines() == [f"| {name} | {text} |" for name, text in LOSS_TYPES.items()]
