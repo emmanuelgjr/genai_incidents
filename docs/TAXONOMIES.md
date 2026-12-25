@@ -273,8 +273,8 @@ agent is involved. Five properties decide that: whether text can steer the agent
 effect spreads to other agents, whether it games its reward, and how open its extensions are.
 
 **No entry carries an AIVSS score today.** Someone has to judge those five properties for each attack path, so a score cannot be
-derived from the fields we hold. 1,051 entries have a CVSS v4.0 vector (2026-12-25), and 24 of those have an agent-related attack
-type. A small pilot is planned (plan U11). AIVSS scores vulnerabilities, not real-world harm, so it will never feed `severity`.
+derived from the fields we hold. Few entries have both a CVSS v4.0 vector and an agent-related attack type, so a small pilot on
+those is planned first (plan U11). AIVSS scores vulnerabilities, not real-world harm, so it will never feed `severity`.
 
 ---
 
