@@ -1,4 +1,25 @@
 {
   "schema": 1,
-  "declarations": []
+  "declarations": [
+    {
+      "field": "label_method",
+      "count": 1256,
+      "reason": "U9: AIRI's 1-to-5 severity score was read as 0 to 3; corrected on entries with an AIRI row"
+    },
+    {
+      "field": "last_seen",
+      "count": 1181,
+      "reason": "U9: AIRI's 1-to-5 severity score was read as 0 to 3; corrected on entries with an AIRI row"
+    },
+    {
+      "field": "severity",
+      "count": 1181,
+      "reason": "U9: AIRI's 1-to-5 severity score was read as 0 to 3; corrected on entries with an AIRI row"
+    },
+    {
+      "field": "updated",
+      "count": 1181,
+      "reason": "U9: AIRI's 1-to-5 severity score was read as 0 to 3; corrected on entries with an AIRI row"
+    }
+  ]
 }
