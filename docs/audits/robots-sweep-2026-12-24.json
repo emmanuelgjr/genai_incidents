@@ -1,0 +1,117 @@
+{
+ "checked": "2026-12-24T22:39Z",
+ "rows": [
+  {
+   "url": "https://capec.mitre.org/data/csv/2000.csv.zip",
+   "robots": "11 lines",
+   "stdlib": true,
+   "allowed": true
+  },
+  {
+   "url": "https://raw.githubusercontent.com/mitre-atlas/atlas-data/main/dist/ATLAS.yaml",
+   "robots": "none published (404) or empty",
+   "stdlib": true,
+   "allowed": true
+  },
+  {
+   "url": "https://incidentdatabase.ai/research/snapshots/",
+   "robots": "none published (404) or empty",
+   "stdlib": true,
+   "allowed": true
+  },
+  {
+   "url": "https://pub-72b2b2fc36ec423189843747af98f80e.r2.dev/backup.tar.bz2",
+   "robots": "none published (404) or empty",
+   "stdlib": true,
+   "allowed": true
+  },
+  {
+   "url": "https://oaipmh.arxiv.org/oai?verb=ListRecords",
+   "robots": "none published (404) or empty",
+   "stdlib": true,
+   "allowed": true
+  },
+  {
+   "url": "https://api.github.com/repos/avidml/avid-db/tarball/main",
+   "robots": "none published (404) or empty",
+   "stdlib": true,
+   "allowed": true
+  },
+  {
+   "url": "https://codeload.github.com/avidml/avid-db/legacy.tar.gz/refs/heads/main",
+   "robots": "none published (404) or empty",
+   "stdlib": true,
+   "allowed": true
+  },
+  {
+   "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+   "robots": "could not be read",
+   "allowed": true
+  },
+  {
+   "url": "https://api.osv.dev/v1/query",
+   "robots": "none published (404) or empty",
+   "stdlib": true,
+   "allowed": true
+  },
+  {
+   "url": "https://services.nvd.nist.gov/rest/json/cves/2.0?cveId=CVE-2024-0001",
+   "robots": "none published (404) or empty",
+   "stdlib": true,
+   "allowed": true
+  },
+  {
+   "url": "https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2024/0xxx/CVE-2024-0001.json",
+   "robots": "none published (404) or empty",
+   "stdlib": true,
+   "allowed": true
+  },
+  {
+   "url": "https://api.github.com/repos/CVEProject/cvelistV5/releases?per_page=30",
+   "robots": "none published (404) or empty",
+   "stdlib": true,
+   "allowed": true
+  },
+  {
+   "url": "https://api.github.com/repos/CVEProject/cvelistV5/releases/assets/1",
+   "robots": "none published (404) or empty",
+   "stdlib": true,
+   "allowed": true
+  },
+  {
+   "url": "https://release-assets.githubusercontent.com/github-production-release-asset/1/x",
+   "robots": "none published (404) or empty",
+   "stdlib": true,
+   "allowed": true
+  },
+  {
+   "url": "https://hackingincidents.ai/incidents.json",
+   "robots": "4 lines",
+   "stdlib": true,
+   "allowed": true
+  },
+  {
+   "url": "https://oecd.ai/sitemaps/incident-monitor-sitemap.xml",
+   "robots": "10 lines",
+   "stdlib": true,
+   "allowed": true
+  },
+  {
+   "url": "https://oecd.ai/en/incidents/2024-01-01-0001",
+   "robots": "10 lines",
+   "stdlib": true,
+   "allowed": true
+  },
+  {
+   "url": "https://docs.google.com/spreadsheets/d/x/export?format=csv",
+   "robots": "38 lines",
+   "stdlib": true,
+   "allowed": true
+  },
+  {
+   "url": "https://airi-echarts-visualizations.vercel.app/api/data/incidents?src=incidents-arcola",
+   "robots": "could not be read",
+   "allowed": false
+  }
+ ]
+}

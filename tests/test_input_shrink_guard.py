@@ -279,7 +279,7 @@ def test_truncated_input_makes_merge_exit_nonzero(tmp_path, rel):
     for d in ("scripts", "schema", "mappings", "data"):
         shutil.copytree(REPO / d, root / d, ignore=shutil.ignore_patterns("__pycache__", "archive"))
     (root / "ingest").mkdir()
-    for n in ("__init__.py", "common.py"):
+    for n in ("__init__.py", "common.py", "robots.py"):
         shutil.copyfile(REPO / "ingest" / n, root / "ingest" / n)
     (root / rel).write_text((root / rel).read_text(encoding="utf-8")[:200], encoding="utf-8")
     r = subprocess.run([sys.executable, str(root / "scripts" / "merge_and_dedupe.py")],

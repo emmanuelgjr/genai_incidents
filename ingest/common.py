@@ -54,10 +54,11 @@ import threading
 import time
 import urllib.error
 import urllib.request
-import urllib.robotparser
 from email.message import Message
 from pathlib import Path
 from urllib.parse import urlparse
+
+from ingest.robots import RobotsRules
 
 # Identifying User-Agent + contact address (docs/INGESTION_CONDUCT.md's
 # "identifying User-Agent, contact email" requirement). The contact address
@@ -159,17 +160,42 @@ ROBOTS_UNVERIFIABLE_ALLOWLIST: dict[str, dict[str, str]] = {
             "fetch_once() below."
         ),
     },
+    # Weaker grounds than the entry above: this is not a published feed, and the
+    # host states no terms of use. The maintainer accepted that in D210 and again
+    # on 2026-12-24. Remove this entry if MIT objects or publishes an export.
+    "airi-echarts-visualizations.vercel.app": {
+        "reason": (
+            "robots.txt answers HTTP 401 with Vercel's 'Preview access' page, "
+            "so its rules cannot be read. The same host serves the MIT AI "
+            "Incident Tracker's public dashboards, whose data address answers "
+            "200 without a login. The maintainer ruled to import the "
+            "harm-severity ratings from it (D210)."
+        ),
+        "evidence_date": "2026-12-24",
+        "evidence": (
+            "robots.txt -> HTTP 401 on 2026-12-23 (curl, D209 evaluation) and "
+            "on 2026-12-24 (this module's USER_AGENT). Data address -> HTTP 200 "
+            "on 2026-12-23. Detail: "
+            "docs/audits/D209-mit-harm-severity-eval-2026-12-23.md section 13 "
+            "and docs/audits/robots-sweep-2026-12-24.json."
+        ),
+        "still_enforced": (
+            "per-host rate limit and the identifying USER_AGENT, enforced by "
+            "fetch_once(). If the host starts serving robots.txt, its rules "
+            "apply and this entry has no effect."
+        ),
+    },
 }
 
 _state_lock = threading.Lock()
 _last_request_at: dict[str, float] = {}
-# host -> RobotFileParser, cached ONLY on a definitive outcome (a 200 with
+# host -> RobotsRules, cached ONLY on a definitive outcome (a 200 with
 # parseable rules, or a confirmed 404 == "no file published" -> an empty,
 # allow-everything parser). A check that could not be completed (timeout,
 # 5xx, DNS failure, ...) is deliberately NOT cached here, so the next call
 # gets a fresh chance rather than being poisoned by one transient failure
 # for the rest of the process's lifetime.
-_robots_cache: dict[str, urllib.robotparser.RobotFileParser] = {}
+_robots_cache: dict[str, RobotsRules] = {}
 
 
 def url_with_query(base: str, params: dict[str, str], *, safe: str = "") -> str:
@@ -245,8 +271,8 @@ urllib.request.install_opener(urllib.request.build_opener(_CheckedRedirectHandle
 
 def _get_robots_parser(
     url: str, min_interval: float = DEFAULT_MIN_INTERVAL
-) -> urllib.robotparser.RobotFileParser | None:
-    """Return a cached RobotFileParser for *url*'s host, fetching and parsing
+) -> RobotsRules | None:
+    """Return the cached RobotsRules for *url*'s host, fetching and parsing
     it if not already cached. Returns None if the fetch could not be
     completed after a single transient retry (see module note above on why
     that outcome is never cached).
@@ -277,8 +303,7 @@ def _get_robots_parser(
         return cached
 
     robots_url = f"{parsed.scheme}://{host}/robots.txt"
-    rp = urllib.robotparser.RobotFileParser()
-    rp.set_url(robots_url)
+    rp = RobotsRules()
 
     last_err: Exception | None = None
     for attempt in range(2):
