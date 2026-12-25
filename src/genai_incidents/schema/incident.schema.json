@@ -153,6 +153,66 @@
       "type": "string",
       "description": "Real-world consequence summary"
     },
+    "cia": {
+      "type": "object",
+      "description": "Which of confidentiality, integrity and availability were affected. Two kinds of statement, kept under separate keys and never mixed: `observed` is what a source says happened in this incident, with its link; `potential` is what the flaw could do according to this entry's `cvss_vector`, and says nothing about what happened. Do not combine the two lists. Absence of the field, of a key or of a property means not recorded, NOT that there was no impact. Rules a schema cannot express are in scripts/validate.py::check_impact_fields (user ruling D215).",
+      "minProperties": 1,
+      "additionalProperties": false,
+      "properties": {
+        "observed": {
+          "type": "array",
+          "description": "OBSERVED: what a source says was affected in this incident. One record per property.",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": ["property", "source"],
+            "additionalProperties": false,
+            "properties": {
+              "property": { "$ref": "#/$defs/cia_property" },
+              "source": { "$ref": "#/$defs/impact_source" }
+            }
+          }
+        },
+        "potential": {
+          "type": "array",
+          "description": "POTENTIAL, NOT OBSERVED: what the flaw could affect, derived from this entry's `cvss_vector`, which must be present. It is not evidence that anything was affected.",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": { "$ref": "#/$defs/cia_property" }
+        }
+      }
+    },
+    "compliance": {
+      "type": "array",
+      "description": "Laws or regimes that a source names in connection with this incident. Recorded only when a source names the regime, never inferred from the kind of incident. It does not say whether anyone complied. Absence means not recorded, NOT that no regime applies or that no regulator acted. The same regime and status appear together at most once, ignoring case and spacing, and each `source` is the `url` of one of this entry's `references` (scripts/validate.py::check_impact_fields; user ruling D215).",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["regime", "status", "source"],
+        "additionalProperties": false,
+        "properties": {
+          "regime": { "type": "string", "maxLength": 100, "pattern": "^(?![\\s\\S]*[\\r\\n])\\S", "description": "The law or regime as commonly named, e.g. GDPR. One regime per record, on one line." },
+          "status": { "type": "string", "enum": ["cited", "investigation", "penalty"], "description": "cited: the source names the regime without reporting an investigation or penalty under it. investigation: the source reports that an authority opened an investigation or proceeding under it. penalty: the source reports a fine, sanction or order under it." },
+          "source": { "$ref": "#/$defs/impact_source" }
+        }
+      }
+    },
+    "losses": {
+      "type": "array",
+      "description": "Losses that a source describes for this incident. Recorded only when a source describes the loss, never inferred from the kind of incident. Absence of the field or of a loss type means not recorded, NOT that there was no loss. Each loss type appears at most once, and each `source` is the `url` of one of this entry's `references` (scripts/validate.py::check_impact_fields; user ruling D215). Separate from the free-text `impact`, which is unchanged.",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["type", "status", "summary", "source"],
+        "additionalProperties": false,
+        "properties": {
+          "type": { "$ref": "#/$defs/loss_type" },
+          "status": { "type": "string", "enum": ["reported", "alleged"], "description": "reported: the source states the loss as fact. alleged: the source attributes it to a claim that is not established, such as a pending lawsuit." },
+          "summary": { "type": "string", "minLength": 10, "maxLength": 240, "pattern": "^(?![\\s\\S]*[\\r\\n])\\S", "description": "One line on what was lost, in this project's own words, never text copied from the source." },
+          "source": { "$ref": "#/$defs/impact_source" }
+        }
+      }
+    },
     "reversibility_class": {
       "type": "string",
       "description": "Reversibility of the action that closed the incident (#74), ordered least→most severe: read-only = no state mutation; reversible = undoable in-session or by trivial in-system action; external-reversible = undoable only via an external compensating action (refund, retraction, cleanup); irreversible = no compensating action possible. Landmark-tier only, assigned via data/curation_overrides.json where source evidence describes the closing action. Absent = unassessed, NOT read-only. The enum carries no lexical order — consumers must rank explicitly.",
@@ -445,6 +505,34 @@
     }
   },
   "$defs": {
+    "cia_property": {
+      "type": "string",
+      "enum": ["confidentiality", "integrity", "availability"]
+    },
+    "impact_source": {
+      "type": "string",
+      "format": "uri",
+      "pattern": "^https?://[^\\s]+$",
+      "description": "Link to the source of this statement: exactly the `url` of one of this entry's `references`."
+    },
+    "loss_type": {
+      "type": "string",
+      "description": "Closed list of loss types (user ruling D215). scripts/impact_fields.py::LOSS_TYPES holds the same names in the same order; tests/test_impact_fields.py compares them.",
+      "enum": [
+        "Privacy liability",
+        "Regulatory fines and penalties",
+        "Breach response costs",
+        "Business interruption",
+        "Supplier business interruption",
+        "Data and model restoration",
+        "Intellectual property loss",
+        "Third-party liability",
+        "Content and media liability",
+        "Contractual penalties",
+        "Fraud and extortion",
+        "Reputational harm"
+      ]
+    },
     "harm_severity_rating": {
       "type": ["integer", "null"],
       "minimum": 0,
@@ -495,6 +583,11 @@
         "properties": { "description_source": { "const": "aiaaic" } }
       },
       "then": { "required": ["content_license"] }
+    },
+    {
+      "$comment": "D215: a potential CIA property is derived from the entry's CVSS vector, so it cannot appear without one.",
+      "if": { "required": ["cia"], "properties": { "cia": { "required": ["potential"] } } },
+      "then": { "required": ["cvss_vector"] }
     }
   ]
 }

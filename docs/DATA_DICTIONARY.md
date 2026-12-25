@@ -37,6 +37,9 @@ Every incident in [`data/incidents.json`](../data/incidents.json) follows
 | `attack_vector` | string | Controlled vocabulary (see schema `examples`): `prompt-injection`, `rce`, `data-exfiltration`, `deepfake`, `privacy-violation`, `algorithmic-bias`, `csam-generation`, `unsafe-advice`, `other`, … |
 | `affected` | string | Vendor / product / organization / system affected (free text). |
 | `impact` | string | Real-world consequence summary. |
+| `cia` | object | Whether confidentiality, integrity or availability was affected: `observed` (a source says so, with its link) and `potential` (derived from `cvss_vector`: what the flaw could do, not what happened). **Absence means not recorded, not "no impact".** See [Reported impact](#reported-impact-cia-compliance-losses) below. |
+| `compliance` | object[] | Laws or regimes a source names, each `cited`, `investigation` or `penalty`, with a link. **Absence means not recorded, not "no regime applies".** Same section. |
+| `losses` | object[] | Losses a source describes, from a closed list of 12 types, each `reported` or `alleged`, with one line and a link. **Absence means not recorded, not "no loss".** Same section. |
 | `reversibility_class` | enum | Reversibility of the incident's **closing action**, ordered least→most severe: `read-only` → `reversible` → `external-reversible` → `irreversible` (see [TAXONOMIES.md](TAXONOMIES.md#reversibility-class), #74). Landmark-tier only, assigned via `data/curation_overrides.json` where source evidence describes the closing action (evidence + review date in the override `_note`). **Absence means unassessed, not `read-only`.** |
 | `discovery_method` | enum | How the incident was first surfaced: `security-researcher`, `actor-disclosure`, `customer-report`, `media-report`, `law-enforcement`, `internal-monitoring`, `internal-report`, `vendor-monitoring`, `other` (see [TAXONOMIES.md](TAXONOMIES.md#discovery-method); lineage: VERIS 1.4.1 `discovery_method`, flattened). Landmark-tier only, evidence-gated via `data/curation_overrides.json`. **Absence means unassessed, not internally detected.** |
 
@@ -364,6 +367,55 @@ without a record has no imported ratings.
 **Verify.** `python scripts/validate.py` checks the shape, the record order, and that every
 `aiid_id` is in `source_ids`. `python -m pytest tests/test_harm_severity.py` shows each rule
 rejecting a bad record.
+
+## Reported impact (`cia`, `compliance`, `losses`)
+
+Three optional fields for what a source reports about the effect of one incident (user ruling
+D215). **If a field, key or value is absent, it is not recorded. It does not mean there was no
+impact, no loss or no regulator involved**, so do not count absences as zeros.
+
+`observed`, `compliance` and `losses` are recorded only when a source says so. They are never
+inferred from the attack type. The free-text `impact` field is separate and unchanged.
+
+**`cia`**: `confidentiality`, `integrity` and `availability`, under two keys that must not be combined.
+
+| Key | Type | Meaning |
+|---|---|---|
+| `observed` | object[] | What a source says was affected in this incident. One record per `property`, with its `source`. |
+| `potential` | string[] | What the flaw could affect, derived from the entry's `cvss_vector`, which must be present. **Not evidence that anything was affected.** |
+
+**`compliance`**: one record per regime and status.
+
+| Key | Type | Notes |
+|---|---|---|
+| `regime` | string | The law or regime as commonly named, e.g. `GDPR`. Free text, so one regime can appear under two spellings across entries. |
+| `status` | enum | `cited` (the source names the regime without reporting an investigation or penalty), `investigation` (an authority opened an investigation or proceeding) or `penalty` (a fine, sanction or order). |
+| `source` | URL | See below. |
+
+**`losses`**: one record per loss type.
+
+| Key | Type | Notes |
+|---|---|---|
+| `type` | enum | One of the 12 names below. |
+| `status` | enum | `reported` (the source states the loss as fact) or `alleged` (a claim that is not established, such as a pending lawsuit). |
+| `summary` | string | One line, 10 to 240 characters, in this project's own words. |
+| `source` | URL | See below. |
+
+Loss types: Privacy liability; Regulatory fines and penalties; Breach response costs; Business
+interruption; Supplier business interruption; Data and model restoration; Intellectual property
+loss; Third-party liability; Content and media liability; Contractual penalties; Fraud and
+extortion; Reputational harm.
+
+**`source`** is exactly the `url` of one of the entry's `references`, so the title and type of the
+source are there.
+
+**Where they appear.** The full JSON and the Hugging Face export. Not in `incidents.min.json`, the
+site's CSV download, STIX, TAXII or MISP. A change to `observed`, `compliance` or `losses` moves the
+entry's `updated` date; a change to `potential` alone does not.
+
+**Verify.** `python scripts/validate.py` checks the shape, that nothing is repeated within an entry,
+and that every `source` is one of its references. `python -m pytest tests/test_impact_fields.py`
+shows each rule rejecting a bad record.
 
 ## Reproducing the landmark count
 

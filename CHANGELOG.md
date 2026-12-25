@@ -12,6 +12,13 @@ ingest expansions, patch bumps for routine refreshes and bug fixes.
 - An optional field for the MIT AI Incident Tracker's 13 direct harm ratings and its highest score, one record per AI Incident Database id. The ratings are model-generated upstream, not reviewed by us, not comparable with `severity`, and never an input to it. See `docs/DATA_DICTIONARY.md`.
 - This change adds the schema, the validator rule and the documentation only. It changes no entry.
 
+### Added - schema fields `cia`, `compliance` and `losses` (ruling D215)
+
+- Three optional fields for what a source reports about one incident's impact: whether confidentiality, integrity or availability was affected, which laws or regimes are named, and which of 12 loss types occurred. Each statement links to one of the entry's references.
+- `cia` keeps `observed` (a source says so) apart from `potential` (derived from the CVSS vector: what a flaw could do, not what happened).
+- A missing field means **not recorded**, not "no impact". See `docs/DATA_DICTIONARY.md`.
+- This change adds the schema, the validator rules and the documentation only. It changes no entry, and the free-text `impact` field stays as it is.
+
 ### Fixed - severity on 1,181 entries rated by AIRI (plan U9)
 
 - **Cause:** AIRI scores severity from 1 (Negligible) to 5 (Catastrophic), and the importer read the score as 0 to 3. Minor cases were published as `High`, substantial ones as `Critical`, and the most severe ones often as `Medium`.

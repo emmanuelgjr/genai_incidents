@@ -139,6 +139,40 @@ def check_harm_severity(data: dict) -> list[str]:
     return problems
 
 
+# D215: cia, compliance, losses. The schema checks each record's shape; these are the rules
+# that compare records with each other and with the row.
+def check_impact_fields(data: dict) -> list[str]:
+    """No repeated observed CIA property, regime + status (ignoring case and spacing) or loss
+    type within an entry; every ``source`` is exactly the url of one of its ``references``."""
+    problems: list[str] = []
+    for e in data.get("incidents", []):
+        iid = e.get("id", "?")
+        cia = e.get("cia")
+        groups = (  # field, its records, the keys that identify a record
+            ("cia.observed", cia.get("observed") if isinstance(cia, dict) else None, ("property",)),
+            ("compliance", e.get("compliance"), ("regime", "status")),
+            ("losses", e.get("losses"), ("type",)),
+        )
+        if not any(records for _, records, _ in groups):
+            continue
+        urls = [r.get("url") for r in e.get("references") or [] if isinstance(r, dict)]
+        for field, records, keys in groups:
+            if not isinstance(records, list):
+                continue  # absent, or a wrong type the schema check reports
+            seen = set()
+            for r in records:
+                if not isinstance(r, dict):
+                    continue  # reported by the schema check
+                key = tuple(" ".join(str(r.get(k)).split()).casefold() for k in keys)
+                if key in seen:
+                    problems.append(f"{iid}: {field} repeats " + " / ".join(str(r.get(k)) for k in keys))
+                seen.add(key)
+                if r.get("source") not in urls:
+                    problems.append(f"{iid}: {field} source {r.get('source')!r} is not the url of one of "
+                                    "the entry's references")
+    return problems
+
+
 def check_status(data: dict, rejected: set[str] | None = None,
                  disputed: set[str] | None = None) -> list[str]:
     """WS4-T2 status/retraction invariants (never-delete: a retracted entry
@@ -1070,6 +1104,7 @@ def main():
     problems += check_status(data, rejected, disputed)
     problems += check_label_method(data)
     problems += check_harm_severity(data)
+    problems += check_impact_fields(data)
     from taxonomy_versions import taxonomy_versions as _derive_tv
     problems += check_taxonomy_versions(
         json.loads((ROOT / "data" / "stats.json").read_text(encoding="utf-8")), _derive_tv()

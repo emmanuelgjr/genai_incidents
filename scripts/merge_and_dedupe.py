@@ -2300,6 +2300,8 @@ _CONTENT_FIELDS = (
     # `updated`/STIX `modified`. `source_freshness` stays OUT: it describes
     # content that has not changed (see the pop/re-derive in main()).
     "tier", "quality_tier", "corpus", "content_license",
+    # D215: what a source reports about impact. For `cia`, only `observed` (see _content_snapshot).
+    "cia", "compliance", "losses",
 )
 
 
@@ -2308,6 +2310,8 @@ def _content_snapshot(entry: dict) -> dict:
     snap = {}
     for k in _CONTENT_FIELDS:
         v = entry.get(k)
+        if k == "cia" and isinstance(v, dict):
+            v = v.get("observed")  # `potential` only restates cvss_vector, which is already here
         if isinstance(v, list):
             # Sort lists so cosmetic reordering doesn't bump updated.
             try:
