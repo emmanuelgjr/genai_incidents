@@ -1,6 +1,7 @@
 """D215: the 21 hand-checked AI attack cases (ingest/ai_attack_cases_2026.json)."""
 import copy
 import json
+import re
 import sys
 from pathlib import Path
 from urllib.parse import urlparse
@@ -20,7 +21,7 @@ CASES = json.loads((ROOT / "docs/audits/import-ai-attack-cases-2026-12-25.json")
 REFUSED = {
     "bleepingcomputer.com", "theregister.com", "expreso.com.pe", "rocket-boys.co.jp", "computerweekly.com", "sec.gov",
     "lainyzine.com", "socradar.io", "govinfosecurity.com", "darkreading.com", "fourweekmba.com", "esecurityplanet.com",
-    "topclassactions.com", "chapro.jp", "nigelwalsh.com",
+    "topclassactions.com", "chapro.jp", "marketscreener.com", "cjlogistics.com", "nigelwalsh.com",
 }
 
 
@@ -47,6 +48,14 @@ def test_shared_bulletin_does_not_fold_separate_incidents():
         assert key in {M.normalize_url(r["url"]) for r in pub[s]["references"]}
 
 
+def test_shared_incident_list_does_not_fold_chatplus_into_notion_ai():
+    pub = _published()
+    pair = [pub[s] for s in ("CASE-2026-chatplus", "CASE-2026-notion-ai-fireworks")]
+    assert pair[0]["id"] != pair[1]["id"]
+    shared = set.intersection(*({M.normalize_url(r["url"]) for r in e["references"]} for e in pair))
+    assert shared and shared <= set(ATTACH["fold_exempt_urls"])
+
+
 def test_references_were_opened_and_come_from_allowed_sites():
     opened = {s["url"] for c in CASES for s in c["sources"] if s["opened"]}
     for row in ROWS + ATTACH["attachments"]:
@@ -59,11 +68,11 @@ def test_references_were_opened_and_come_from_allowed_sites():
 def test_refused_sites_match_the_access_register():
     text = (ROOT / "docs/INGESTION_CONDUCT.md").read_text(encoding="utf-8")
     entry = text.split("### 5. One-time reads of news")[1].split("\n### ")[0]
-    assert sorted(s for s in REFUSED if f"`{s}`" not in entry and s != "nigelwalsh.com") == []
+    listed = set(re.findall(r"`([a-z0-9-]+(?:\.[a-z0-9-]+)*\.(?:com|io|jp|pe|gov|org|net))`", entry))
+    assert listed - {"staradvertiser.com"} == REFUSED - {"nigelwalsh.com"}  # staradvertiser.com looped, it did not refuse
 
 
 def test_every_row_says_what_ai_had_to_do_with_it():
-    import re
     said = re.compile(r"\bAI\b|\bAI-|agentic|chatbot|language model|LLM|QommonsAI|generative", re.I)
     assert [r["source_id"] for r in ROWS if not said.search(r["title"] + " " + r["description"])] == []
 

@@ -69,7 +69,7 @@ Every incident in [`data/incidents.json`](../data/incidents.json) follows
 |---|---|---|
 | `references` **R** | object[] | ≥1 `{title, url, type}`; `type` ∈ news/advisory/research/vendor/blog/cve/report/paper/regulatory/disclosure/legal/… |
 | `mitigations` | string[] | Defensive measures / remediation. |
-| `tags` | string[] | Free-form, incl. `sector-*` and `juris-*` facets and source tags (`aiaaic`, `atlas`, …). Source tags double as the row selectors in the freshness registry (see [Source freshness](#source-freshness)), so a tag like `airi-navigator` or `oecd-aim` identifies which upstream emitted the row. Content a source supplied is only as current as that source: the EU AI Act risk-tier tags (`eu-ai-act-*`) are AIRI-derived, so on any entry carrying them their as-of date is that entry's `source_freshness.as_of`, not the build date. |
+| `tags` | string[] | Free-form, incl. `sector-*` and `juris-*` facets and source tags (`aiaaic`, `atlas`, …). On `CASE-2026-` rows, `ai-role:attacker-tool`, `ai-role:target` and `ai-role:entry-point` say what part AI played, `ai-evidence:stated-by-source` means the victim, a vendor or an authority states it as fact, and `ai-evidence:suspected` means it is a belief, an assessment or not confirmed by the victim. Neither means it was proven. Source tags double as the row selectors in the freshness registry (see [Source freshness](#source-freshness)), so a tag like `airi-navigator` or `oecd-aim` identifies which upstream emitted the row. Content a source supplied is only as current as that source: the EU AI Act risk-tier tags (`eu-ai-act-*`) are AIRI-derived, so on any entry carrying them their as-of date is that entry's `source_freshness.as_of`, not the build date. |
 
 ## Licensing
 | Field | Type | Notes |

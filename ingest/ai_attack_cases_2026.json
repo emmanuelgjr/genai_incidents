@@ -375,7 +375,7 @@
     "date": "2026-12-20",
     "year": 2026,
     "category": "real-world",
-    "description": "Interbank, a Peruvian bank, switched off its digital and physical channels on 20 December 2026 after detecting an attack it described as strengthened by AI. The banking regulator (SBS) told Congress that the attackers wanted the internal keys used to move aggregated transactions and that a tool called Artex was used. ATMs, agents and card purchases returned after about five hours, while the app and online banking were down for about 25 hours. SBS said its preliminary information showed no effect on customer data or accounts.",
+    "description": "Interbank, a Peruvian bank, switched off its digital and physical channels on 20 December 2026 after detecting an attack it described as strengthened by AI. The banking regulator (SBS) told Congress that a tool called Artex was used, that the attackers wanted the keys the bank uses to move aggregated transactions, and that internal keys were exposed and had to be replaced. ATMs, agents and card purchases returned after about five hours, while the app and online banking were down for about 25 hours. SBS said its preliminary information showed no effect on customer data or accounts.",
     "affected": "Interbank",
     "corpus": "security",
     "references": [
@@ -545,13 +545,13 @@
   },
   {
     "source_id": "CASE-2026-notion-ai-fireworks",
-    "title": "Notion AI chats held at Fireworks AI may have leaked, affecting CMIC and COVER",
+    "title": "Notion AI chats held at Fireworks AI may have leaked, affecting CMIC, COVER and other companies",
     "date": "2026-10",
     "year": 2026,
     "category": "real-world",
-    "description": "An intruder got into the systems of Fireworks AI, a vendor Notion used for AI processing. Two Japanese companies said text their staff handled in Notion AI between 5 and 24 October 2026 may have leaked as a result. CMIC found details of 52 people in the affected chats, and COVER counted 784 entries containing personal data. Both describe the leak of their data as possible, not confirmed.",
+    "description": "An intruder got into the systems of Fireworks AI, a vendor Notion used for AI processing. Several Japanese companies said text their staff handled in Notion AI may have leaked as a result; CMIC and COVER date it to between 5 and 24 October 2026. CMIC found details of 52 people in the affected chats, and COVER counted 784 entries containing personal data. Both describe the leak as possible, not confirmed. Mercari, SmartHR, pixiv and Nikkei Research also reported possible exposure.",
     "attack_vector": "supply-chain",
-    "affected": "Notion AI customers, including two CMIC units and COVER; Notion; Fireworks AI",
+    "affected": "Notion AI customers in Japan, including CMIC, COVER, Mercari, SmartHR and pixiv; Notion; Fireworks AI",
     "corpus": "security",
     "references": [
       {
@@ -588,6 +588,11 @@
         "title": "gamebiz: COVER: 784 entries may have leaked",
         "url": "https://gamebiz.jp/news/437146",
         "type": "news"
+      },
+      {
+        "title": "LegalAgent: Security incidents",
+        "url": "https://legalagent.co.jp/en/legal-lab/security-incidents/",
+        "type": "reference"
       }
     ],
     "tags": [
@@ -714,7 +719,7 @@
   },
   {
     "source_id": "CASE-2026-us-government-iis-campaign",
-    "title": "Hackers using AI tools exploit a Microsoft IIS flaw against about 80 US government bodies, reportedly including NASA",
+    "title": "Hackers reportedly using AI tools exploit a Microsoft IIS flaw against about 80 US government bodies, reportedly including NASA",
     "date": "2026-12",
     "year": 2026,
     "category": "real-world",

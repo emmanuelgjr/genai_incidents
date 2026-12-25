@@ -152,7 +152,7 @@ All **16,131** incidents in a single table, newest-first. Each `INC-*****` link 
 | 19 | 2026-12-02 | [`INC-17615`](docs/incidents/2026.md#inc-17615) | Purportedly AI-Generated Funeral Image Was Reportedly Used in an Attempted Romance Scam in Miaoli County, Tai… | Medium |  |  |  |
 | 20 | 2026-12-02 | [`INC-17606`](docs/incidents/2026.md#inc-17606) | Purportedly AI-Generated Video Reportedly Impersonated a Dominican Newspaper Director to Promote a Suspected… | Medium | LLM07 | ASI09 |  |
 | 21 | 2026-12 | [`INC-17703`](docs/incidents/2026.md#inc-17703) | AI-driven attack wave on Microsoft web servers reached part of the network of Austria's DSN intelligence serv… | Medium |  |  |  |
-| 22 | 2026-12 | [`INC-17719`](docs/incidents/2026.md#inc-17719) | Hackers using AI tools exploit a Microsoft IIS flaw against about 80 US government bodies, reportedly includi… | Medium | LLM10 |  |  |
+| 22 | 2026-12 | [`INC-17719`](docs/incidents/2026.md#inc-17719) | Hackers reportedly using AI tools exploit a Microsoft IIS flaw against about 80 US government bodies, reporte… | Medium | LLM10 |  |  |
 | 23 | 2026-11-29 | [`INC-17619`](docs/incidents/2026.md#inc-17619) | Teacher in East Windsor, Connecticut, Allegedly Used AI to Create Sexual Abuse Material From Children's Photos | Medium | LLM07 |  |  |
 | 24 | 2026-11-26 | [`INC-17707`](docs/incidents/2026.md#inc-17707) | AI-enabled cyberattack on the UK Department for Work and Pensions takes online benefit services offline | Medium |  |  |  |
 | 25 | 2026-11-26 | [`INC-17605`](docs/incidents/2026.md#inc-17605) | Suspected AI-Assisted Hack of U.S. SAT Administrator College Board Reportedly Exposed Account Data and Disrup… | Critical | LLM02 | ASI03 |  |
@@ -294,7 +294,7 @@ All **16,131** incidents in a single table, newest-first. Each `INC-*****` link 
 | 161 | 2026-10 | [`INC-17190`](docs/incidents/2026.md#inc-17190) | Next.js: Information disclosure in Next.js App Router metadata image routes via dynamicParams bypass | Medium |  |  | `CVE-2026-94485` |
 | 162 | 2026-10 | [`INC-17191`](docs/incidents/2026.md#inc-17191) | Next.js: Information disclosure in the Next.js development server's Model Context Protocol endpoint | Low |  |  | `CVE-2026-94486` |
 | 163 | 2026-10 | [`INC-17439`](docs/incidents/2026.md#inc-17439) | NGate variant in a trojanized NFC payment app, which ESET assesses was built with AI help | Medium |  |  |  |
-| 164 | 2026-10 | [`INC-17715`](docs/incidents/2026.md#inc-17715) | Notion AI chats held at Fireworks AI may have leaked, affecting CMIC and COVER | Medium | LLM04 |  |  |
+| 164 | 2026-10 | [`INC-17715`](docs/incidents/2026.md#inc-17715) | Notion AI chats held at Fireworks AI may have leaked, affecting CMIC, COVER and other companies | Medium | LLM04 |  |  |
 | 165 | 2026-10 | [`INC-15763`](docs/incidents/2026.md#inc-15763) | Obot 0.21.1 through 0.24.1 Authorization Bypass via /mcp-connect-composite/ Route | High |  | ASI03 | `CVE-2026-103758` |
 | 166 | 2026-10 | [`INC-15590`](docs/incidents/2026.md#inc-15590) | Office-PowerPoint-MCP-Server through 2.0.7 Path Traversal via save_presentation and manage_image | High | LLM01 | ASI01 | `CVE-2025-71427` |
 | 167 | 2026-10 | [`INC-17440`](docs/incidents/2026.md#inc-17440) | Onyx Sleet uses ARTEX and generates tailored lures with AI | Medium |  |  |  |

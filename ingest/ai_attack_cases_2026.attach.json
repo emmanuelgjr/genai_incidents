@@ -39,6 +39,7 @@
     }
   ],
   "fold_exempt_urls": [
-    "fireworks.ai/security/bulletins/october-2026-security-incident-update"
+    "fireworks.ai/security/bulletins/october-2026-security-incident-update",
+    "legalagent.co.jp/en/legal-lab/security-incidents"
   ]
 }
