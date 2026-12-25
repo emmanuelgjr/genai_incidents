@@ -8,12 +8,6 @@
       "why": "Structural: ingest/cve_ai_curated.json holds no collection with more than one member at the baseline commit, so there is nothing to shorten. Data-dependent; it stops skipping when that snapshot gains a second member."
     },
     {
-      "test": "tests/test_input_shrink_guard.py::test_well_formed_short_input_is_refused_then_acked[ingest/ai_attack_cases_2026.attach.json]",
-      "reason": "no collection with more than one member at baseline",
-      "contexts": ["validate", "refresh", "windows"],
-      "why": "Structural: ingest/ai_attack_cases_2026.attach.json holds one attachment and one fold-exempt URL (D215), so there is nothing to shorten. Data-dependent; it stops skipping when the file gains a second member."
-    },
-    {
       "test": "tests/test_version_single_source.py::test_installed_metadata_and_build_manifest_agree_with_dunder_version",
       "reason": "neither installed nor release-stamped",
       "contexts": ["validate", "refresh", "windows"],
