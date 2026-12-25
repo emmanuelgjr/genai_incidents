@@ -1,0 +1,74 @@
+"""D215: the 21 hand-checked AI attack cases (ingest/ai_attack_cases_2026.json)."""
+import copy
+import json
+import sys
+from pathlib import Path
+from urllib.parse import urlparse
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "scripts"))
+
+import ingest_hackingincidents as H  # noqa: E402
+import ingest_swarmproof as S  # noqa: E402
+import merge_and_dedupe as M  # noqa: E402
+
+FILE = "ai_attack_cases_2026.json"
+ROWS = json.loads((ROOT / "ingest" / FILE).read_text(encoding="utf-8"))
+ATTACH = json.loads((ROOT / "ingest" / "ai_attack_cases_2026.attach.json").read_text(encoding="utf-8"))
+CASES = json.loads((ROOT / "docs/audits/import-ai-attack-cases-2026-12-25.json").read_text(encoding="utf-8"))["cases"]
+# Sites that refused automated reading; nobody may cite a page read from them in this import.
+REFUSED = {"bleepingcomputer.com", "theregister.com", "expreso.com.pe", "rocket-boys.co.jp", "nigelwalsh.com"}
+
+
+def _published():
+    inc = json.loads((ROOT / "data/incidents.json").read_text(encoding="utf-8"))["incidents"]
+    return {s: e for e in inc for s in e["source_ids"]}
+
+
+def test_every_row_is_its_own_published_entry():
+    pub = _published()
+    ids = [r["source_id"] for r in ROWS]
+    assert len(ids) == len(set(ids)) == 21
+    assert len({pub[s]["id"] for s in ids}) == 21
+    assert all(pub[s]["source_ids"] == [s] for s in ids)
+
+
+def test_shared_bulletin_does_not_fold_separate_incidents():
+    pub = _published()
+    cursor = "SWARMPROOF-2026-cursor-fireworks-key-agent-traces-extension-compromise"
+    assert len({pub[s]["id"] for s in (cursor, "CASE-2026-uber-fireworks", "CASE-2026-notion-ai-fireworks")}) == 3
+    # The exemption is what keeps them apart: the same page is cited by all three.
+    key = ATTACH["fold_exempt_urls"][0]
+    for s in (cursor, "CASE-2026-uber-fireworks", "CASE-2026-notion-ai-fireworks"):
+        assert key in {M.normalize_url(r["url"]) for r in pub[s]["references"]}
+
+
+def test_references_were_opened_and_come_from_allowed_sites():
+    opened = {s["url"] for c in CASES for s in c["sources"] if s["opened"]}
+    for row in ROWS + ATTACH["attachments"]:
+        assert row["references"]
+        for r in row["references"]:
+            assert r["url"] in opened
+            assert urlparse(r["url"]).netloc.lower().removeprefix("www.") not in REFUSED
+
+
+def test_no_row_claims_a_severity():
+    for row in ROWS:
+        assert "severity" not in row
+        n = M.normalize_entry(copy.deepcopy(row), source_file=FILE)
+        assert n["label_method" if "label_method" in n else M.lp.TRACK]["severity"] == "default"
+
+
+def test_verdicts_match_what_was_imported():
+    verdicts = [c["verdict"] for c in CASES]
+    assert (len(CASES), verdicts.count("import"), verdicts.count("hold"), verdicts.count("reject"),
+            verdicts.count("duplicate")) == (27, 22, 3, 1, 1)
+    assert [a["target"]["inc_id"] for a in ATTACH["attachments"]] == ["INC-17591"]
+
+
+def test_older_pinned_sources_do_not_match_against_these_rows():
+    row = {"id": "INC-90001", "source_ids": ["CASE-2026-x"], "title": "t", "references": []}
+    other = dict(row, id="INC-90002", source_ids=["RES-x"])
+    for mod in (H, S):
+        assert mod.CorpusMatcher([row]).by_id == {}
+        assert "INC-90002" in mod.CorpusMatcher([other]).by_id  # control

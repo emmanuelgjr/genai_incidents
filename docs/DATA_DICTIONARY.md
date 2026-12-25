@@ -262,8 +262,8 @@ record or from this project's heuristics (`rule`, `mapping-table`).
   every override, so the method would always be `rule`); `tags`, `impact` and `mitigations`
   (free text or an uncontrolled vocabulary).
 
-**Hand-curated seed files (user ruling D186).** The eight files listed above were
-hand-curated when the dataset was seeded (first committed 2026-05-12, and
+**Hand-curated seed files (user ruling D186).** The files listed above, except
+`ai_attack_cases_2026.json`, were hand-curated when the dataset was seeded (first committed 2026-05-12, and
 `aiaaic_incidents.json` on 2026-05-13), possibly with model help; how each label in them
 was chosen is not recorded. For these files `source-provided` describes the code path,
 a value taken as written from a committed file. It does **not** mean the value was copied
@@ -273,6 +273,9 @@ rows in `ingest/cve_incidents.json`, 126 have their CVE id as a record in
 a different CVSS score and 35 a different severity, reading GHSA's `Moderate` as `Medium`. For example, `CVE-2024-31462` is curated `High` 7.5 where NVD has
 `Medium` 6.3. Merge keeps the higher severity, so the curated value ships, as `INC-04223`,
 labelled `source-provided`.
+
+`ai_attack_cases_2026.json` was added on 2026-12-25 (D215). Its attack types were chosen with AI assistance from the cited
+reporting, not copied from a source. It gives no severity, so those rows carry the `default` `Medium`.
 
 **Retained rows.** A row carried verbatim from an earlier build after all its sources
 dropped it (`source_status: retained`) keeps the `label_method` it was published with. The
@@ -304,7 +307,7 @@ ingest file missing from this table fails `tests/test_label_method.py`):
 | `atlas_full.json` | `ingest_external.py::ingest_atlas` | techniques, tactics, category `source-provided`; OWASP `mapping-table`; `severity` High `default`, Critical `rule`; vector `mapping-table` from the techniques, else `default` |
 | `redteam_benchmarks.json` | `ingest_redteam_benchmarks.py` hand table | codes and vector `source-provided`; `severity` `default`; category `rule` |
 | `wave12_arxiv.json` | `ingest_arxiv_oaipmh.py` | category, `quality_tier` `rule` |
-| the eight hand-curated files above | none | `source-provided` |
+| the nine hand-curated files above | none | `source-provided` |
 
 Values the merge itself adds or replaces are recorded where it does so: `normalize_entry`
 (the severity and category fallbacks, the attack-vector classifier), step 4b (classifier
