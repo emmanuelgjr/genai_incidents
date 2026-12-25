@@ -537,6 +537,22 @@ that introduces it** (invariants 5 and 10).
   the request outside the helper was the assistant's choice and was not part of that approval. No script or workflow
   repeats it.
 
+### 5. One-time reads of news, victim and vendor pages (2026-12-25, D215; HTTP, outside the shared fetch helper)
+
+- **What:** public pages read once to check 27 candidate incidents before import. The sources used are listed per case in
+  `docs/audits/import-ai-attack-cases-2026-12-25.json`. The lead list, `nigelwalsh.com/cyber`, was also read. No script or workflow
+  repeats any of this.
+- **How:** AI research agents used a web-reading tool, two small Python scripts and `curl`. One script made about 100 requests as
+  `research-reader/1.0`, half of them for robots.txt; the other saved about 57 pages as `source-check/1.0`. Both checked
+  robots.txt before each page. `curl` saved about 32 pages with its default User-Agent.
+- **Not confirmed:** whether robots.txt was checked before the `curl` reads. One further PDF, a company statement, was downloaded
+  without that check. None of the requests carried a contact address.
+- **Refusals:** some pages were opened with a script or `curl` after the same site had refused the web-reading tool:
+  `bleepingcomputer.com`, `theregister.com`, `expreso.com.pe` and `rocket-boys.co.jp`. That should not have happened. Those pages were
+  removed as sources and no published fact rests on them.
+- **Status: a disclosed exception to invariant 5, not a precedent.** The user approved checking and importing the cases. How the pages
+  were read was the assistant's choice and was not part of that approval.
+
 ### Scoping note: excluded from this register
 
 `scripts/persist_refresh_state.sh:66`'s own `git clone` (invoked from

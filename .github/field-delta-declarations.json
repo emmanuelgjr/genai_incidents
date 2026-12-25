@@ -2,24 +2,30 @@
   "schema": 1,
   "declarations": [
     {
-      "field": "label_method",
-      "count": 1256,
-      "reason": "U9: AIRI's 1-to-5 severity score was read as 0 to 3; corrected on entries with an AIRI row"
+      "field": "@added",
+      "count": 21,
+      "reason": "D215: 21 cases checked against original reporting; sources added to INC-17591"
     },
     {
       "field": "last_seen",
-      "count": 1181,
-      "reason": "U9: AIRI's 1-to-5 severity score was read as 0 to 3; corrected on entries with an AIRI row"
+      "ids": [
+        "INC-17591"
+      ],
+      "reason": "D215: 21 cases checked against original reporting; sources added to INC-17591"
     },
     {
-      "field": "severity",
-      "count": 1181,
-      "reason": "U9: AIRI's 1-to-5 severity score was read as 0 to 3; corrected on entries with an AIRI row"
+      "field": "references",
+      "ids": [
+        "INC-17591"
+      ],
+      "reason": "D215: 21 cases checked against original reporting; sources added to INC-17591"
     },
     {
       "field": "updated",
-      "count": 1181,
-      "reason": "U9: AIRI's 1-to-5 severity score was read as 0 to 3; corrected on entries with an AIRI row"
+      "ids": [
+        "INC-17591"
+      ],
+      "reason": "D215: 21 cases checked against original reporting; sources added to INC-17591"
     }
   ]
 }

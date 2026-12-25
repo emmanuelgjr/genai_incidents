@@ -251,10 +251,11 @@ record or from this project's heuristics (`rule`, `mapping-table`).
   its accuracy; measured error rates are in [`LABEL_QUALITY.md`](LABEL_QUALITY.md).
 - The chain behind a `mapping-table` value. A value mapped from a defaulted label reads
   `mapping-table` even when that label is weak, so read the source label's own method too.
-- How a hand-curated input file's author chose a value. For the eight hand-curated files
+- How a hand-curated input file's author chose a value. For the nine hand-curated files
   (`ingest/aiaaic_incidents.json`, `aiid_incidents.json`, `arxiv_incidents.json`,
   `atlas_incidents.json`, `avid_owasp_incidents.json`, `cve_incidents.json`,
-  `research_incidents.json`, `threat_reports_incidents.json`) and `legacy/incidents.json`,
+  `research_incidents.json`, `threat_reports_incidents.json`,
+  `ai_attack_cases_2026.json`) and `legacy/incidents.json`,
   `source-provided` means "as written in that committed file". See the next paragraph.
 - Which upstream source supplied a value on a merged row. `source_ids` lists the members.
 - Out of scope: `tier` and `confidence` (each is computed by one documented rule, after

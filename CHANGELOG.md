@@ -7,6 +7,14 @@ ingest expansions, patch bumps for routine refreshes and bug fixes.
 
 ## [Unreleased]
 
+### Added - 21 incidents from late 2026 where AI was the attacker's tool or the target (D215)
+
+- INC-17701 to INC-17721. They include the attacks on the UK Department for Work and Pensions, Allstate, Interbank and Ivanti, the campaign against about 80 US government bodies, and the breaches that exposed Uber and Notion AI data through Fireworks AI.
+- **Who says AI was used:** usually the victim or an authority, without published technical evidence. The tag `ai-evidence:suspected` marks the cases where even that party hedges. `ai-evidence:stated-by-source` means stated as fact, not proven.
+- **Severity is a placeholder** (`Medium`, method `default`), because no source rates these cases.
+- INC-17591 (European Commission) gains sources; nothing else on it changes apart from its dates of update.
+- Of 27 candidates checked, 22 were imported as 21 entries, 1 was already here, 3 are on hold and 1 was rejected. Record: `docs/audits/import-ai-attack-cases-2026-12-25.json`.
+
 ### Fixed - severity on 1,181 entries rated by AIRI (plan U9)
 
 - **Cause:** AIRI scores severity from 1 (Negligible) to 5 (Catastrophic), and the importer read the score as 0 to 3. Minor cases were published as `High`, substantial ones as `Critical`, and the most severe ones often as `Medium`.

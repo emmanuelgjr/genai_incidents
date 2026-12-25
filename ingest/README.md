@@ -49,6 +49,7 @@ Each `*.json` file here is a per-source aggregator output — a top-level JSON a
 | `wave14_swarmproof.json` | swarmproof/agent-postmortems (Swarm Proof; CC BY 4.0 as stated by the operator), release 2026.11.3, pinned STRIPPED snapshot `ingest/snapshots/swarmproof/incidents.json` (only the fields the ingest reads; the raw download's sha256 is verified against the digest GitHub reports for the release asset and recorded in the provenance file; `--from-file` also accepts the raw download, verified against that sha256) (`scripts/ingest_swarmproof.py`, offline; `--fetch` writes the raw bytes OUTSIDE the repository) | NEW rows only (79 at the 2026.11.3 pin, 77 of which reach the corpus: 2 carry a CVE id in the #88 suppress list, reported per record in the provenance `review`). Structured facts + link only (D200(2)): the operator's narrative text, labels (severity, status, confidence, attack vector, failure classes, tags) and framework mappings are never read; `description` is a deterministic template. Records whose event the corpus already holds (100 of 181: 105 attachments, 6 of the 100 `probable`) are not rows here: they are in `wave14_swarmproof.attach.json` (references added to the existing row by the merger's `_apply_reference_attachments`; the same file lists `fold_exempt_urls`). Every key candidate and every event no key can find is decided individually, by an AI agent under review, in `REVIEWED_MATCHES` / `REVIEWED_NEW` / `EXCLUDED` (INCLUSION.md gate 2: 2 excluded) or the run aborts. `.provenance.json` is the pin (tag, commit, sha256, fetched UTC) and the measurements and the per-record review. |
 | `*.provenance.json` | Per-ingest provenance (release tag, hashes, window, yields, skipped-and-why) | Not sources: the merger reads them as zero rows. |
 | `threat_reports_incidents.json` | Vendor TI reports (Anthropic, OpenAI, GTI, MSTIC, etc.) | Each named operation/actor is split into its own entry |
+| `ai_attack_cases_2026.json` | Late-2026 attacks where AI was the attacker's tool or the target, checked against original reporting | 21 rows. No severity: no source rates these cases. `ai_attack_cases_2026.attach.json` adds sources to INC-17591. Evidence: `docs/audits/import-ai-attack-cases-2026-12-25.json` |
 
 ## Licensing of the files in `ingest/`
 
@@ -85,6 +86,7 @@ ATLAS snapshot `atlas/ATLAS-*.yaml` is Apache-2.0 (its own `.reuse/dep5` stanza)
 | `avid_owasp_incidents.json` | AVID (`AVID-*` rows) and OWASP Gen AI round-ups (`OWASP-*` rows) | §6.1, §1.6 |
 | `research_incidents.json` | Researcher and vendor security blogs | §1.7 |
 | `threat_reports_incidents.json` | Vendor threat-intelligence reports | §1.8 |
+| `ai_attack_cases_2026.json`, `ai_attack_cases_2026.attach.json` | Victim notices, regulators, vendors and news | §1.11 |
 | `cisa_kev.json` | CISA Known Exploited Vulnerabilities | §2.1 |
 | `cve_incidents.json`, `cve_nvd_expanded.json` | NVD, GitHub Security Advisories, OSV | §2.2, §2.3, §2.4 |
 | `cve_rejections.json` | CVE Program record state (cvelistV5); project-derived state (check dates, dispute signals), no CVE text, CC BY-SA 4.0 (D104) | §2.5 |

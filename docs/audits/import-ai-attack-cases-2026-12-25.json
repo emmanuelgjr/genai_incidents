@@ -1,0 +1,2154 @@
+{
+  "record": "AI attack cases checked against original reporting, 2026-12-25 (D215)",
+  "note": "Research record written with AI assistance. Page access: docs/INGESTION_CONDUCT.md. \"confirmed\" means the named party states it as fact, not that it was proven.",
+  "cases": [
+    {
+      "key": "uber-fireworks",
+      "verdict": "import",
+      "reason": "Uber's own regulator filing confirms the breach and the route (a provider's stolen internal credentials); Uber named the provider as Fireworks AI, an AI model platform. Scope is borderline: no opened source says what AI task used the licence data.",
+      "duplicate_of": null,
+      "related_ids": [
+        "INC-17645"
+      ],
+      "title": "Stolen Fireworks AI credentials used to reach Uber driver's licence data",
+      "date": "2026-10-07",
+      "date_basis": "incident",
+      "disclosed_date": "2026-11-10",
+      "affected": "Uber Technologies (drivers); Fireworks AI (AI model platform vendor)",
+      "country": "US",
+      "sector": "transportation",
+      "people_affected": 149346,
+      "people_affected_basis": "Total notified per Uber's Oregon filing, as reported by TechCrunch and BreachNews; the Oregon page itself was not opened. Iowa letter: about 2,999 residents.",
+      "description": "An intruder used internal credentials stolen from Fireworks AI to get into Uber's account with that vendor on 7 October 2026. The intruder reached a cloud store that Uber had set up for the vendor's work, holding driver's licence images and the text extracted from them. Fireworks alerted Uber on 9 October, and Uber cut the data connections. Uber said its alerting did not fire because the credentials were valid, and that it had seen no misuse of the data.",
+      "ai_role": "entry-point",
+      "ai_evidence": "confirmed",
+      "ai_evidence_by": "Victim (Uber filing for the route; Uber spokesperson to TechCrunch for the vendor name). Fireworks confirms unauthorised access affecting customers.",
+      "attack_type_suggestion": "supply-chain",
+      "actor": null,
+      "impact": {
+        "cia": [
+          "confidentiality"
+        ],
+        "compliance": [
+          {
+            "regime": "Iowa breach notification (filing to the Attorney General)",
+            "status": "cited",
+            "source_url": "https://www.iowaattorneygeneral.gov/media/cms/11102026_Uber_Technologies_Inc_089721E61CBAB.pdf"
+          },
+          {
+            "regime": "California SB 24 breach notification",
+            "status": "cited",
+            "source_url": "https://oag.ca.gov/ecrime/databreach/reports/sb24-632751"
+          }
+        ],
+        "losses": [
+          {
+            "type": "Privacy liability",
+            "status": "alleged",
+            "note": "A proposed class action says Uber and Fireworks negligently failed to protect driver data.",
+            "source_url": "https://www.classaction.org/news/data-breach-lawsuit-alleges-uber-fireworks-failed-to-protect-sensitive-driver-info"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://www.iowaattorneygeneral.gov/media/cms/11102026_Uber_Technologies_Inc_089721E61CBAB.pdf",
+          "title": "Notification of Security Incident (Uber Technologies, Inc.)",
+          "publisher": "Iowa Attorney General (filed for Uber)",
+          "published": "2026-11-10",
+          "kind": "victim",
+          "opened": true,
+          "supports": "Dates, route, data types, Iowa count, response"
+        },
+        {
+          "url": "https://oag.ca.gov/ecrime/databreach/reports/sb24-632751",
+          "title": "Submitted Breach Notification Sample",
+          "publisher": "California Department of Justice",
+          "published": null,
+          "kind": "regulator",
+          "opened": true,
+          "supports": "Uber filing; breach date 7 Oct 2026"
+        },
+        {
+          "url": "https://techcrunch.com/2026/11/16/uber-confirms-hackers-stole-thousands-of-drivers-license-information-in-data-breach/",
+          "title": "Uber says hackers stole information on close to 150,000 driver's licenses during data breach",
+          "publisher": "TechCrunch",
+          "published": "2026-11-16",
+          "kind": "news",
+          "opened": true,
+          "supports": "Vendor named by Uber; 149,346 total; Notion and Cursor also affected"
+        },
+        {
+          "url": "https://breachnews.com/breaches/uber-fireworks-ai-data-breach-drivers-licenses/",
+          "title": "Uber Confirms Driver's License Data Stolen in Fireworks AI Vendor Breach",
+          "publisher": "BreachNews",
+          "published": "2026-11-14",
+          "kind": "news",
+          "opened": true,
+          "supports": "State counts; Oregon entry"
+        },
+        {
+          "url": "https://fireworks.ai/security/bulletins/october-2026-security-incident-update",
+          "title": "Security bulletins",
+          "publisher": "Fireworks AI",
+          "published": "2026-11-17",
+          "kind": "vendor",
+          "opened": true,
+          "supports": "Two separate incidents (3 Aug-7 Oct and 23-30 Oct 2026); stolen internal credentials; customer datasets, models and secrets accessed; LLMjacking group. URL redirects to /security-bulletins."
+        },
+        {
+          "url": "https://www.classaction.org/news/data-breach-lawsuit-alleges-uber-fireworks-failed-to-protect-sensitive-driver-info",
+          "title": "Data Breach Lawsuit Alleges Uber, Fireworks Failed to Protect Sensitive Driver Info",
+          "publisher": "ClassAction.org",
+          "published": null,
+          "kind": "news",
+          "opened": true,
+          "supports": "Allegations in the lawsuit"
+        }
+      ],
+      "open_questions": [
+        "Breach date conflict: Uber's Iowa and California filings say 7 Oct; BreachNews says the Oregon entry lists 1 Oct.",
+        "What Fireworks did with the licence data (for example, AI text extraction) is not stated.",
+        "7 Oct falls inside Fireworks' first incident window (3 Aug-7 Oct), but Fireworks does not name Uber.",
+        "Fireworks links the activity to an unnamed, financially motivated group that resells LLM access.",
+        "Uber is offering credit monitoring; no cost is reported, so no breach response loss is recorded.",
+        "The first filing dates and number of lawsuits come from a search result only.",
+        "BreachNews' 11,940 is an older partial sum of five state filings; 149,346 is the later Oregon total."
+      ]
+    },
+    {
+      "key": "cmic-fireworks",
+      "verdict": "import",
+      "reason": "Two victim notices confirm that Notion AI content held at Fireworks AI may have leaked. Same Notion/Fireworks exposure as COVER. Recommended shape: list this organisation as a victim under one Notion AI entry, not as its own entry.",
+      "duplicate_of": null,
+      "related_ids": [
+        "INC-17645"
+      ],
+      "title": "CMIC units report possible leak of Notion AI chats through Fireworks AI",
+      "date": "2026-10",
+      "date_basis": "incident",
+      "disclosed_date": "2026-11-13",
+      "affected": "CMIC Holdings (CCO Lab.) and CMIC Trust; Notion AI; Fireworks AI",
+      "country": "JP",
+      "sector": "healthcare",
+      "people_affected": 52,
+      "people_affected_basis": "People whose data may have leaked, per the second notice; not a confirmed leak",
+      "description": "Two CMIC units said text that staff typed into Notion AI, and some of its answers, may have leaked after a break-in at Fireworks AI, a vendor Notion used for AI processing. The chats date from 5 to 24 October 2026. A review found details of 52 people, mainly names and employers, with some email addresses and phone numbers. Attachments were not involved, and the first notice said no patient data had been found.",
+      "ai_role": "target",
+      "ai_evidence": "confirmed",
+      "ai_evidence_by": "Victim (CMIC) and vendor (Notion). The leak of CMIC's own data is described only as possible.",
+      "attack_type_suggestion": "supply-chain",
+      "actor": null,
+      "impact": {
+        "cia": [
+          "confidentiality"
+        ],
+        "compliance": [
+          {
+            "regime": "Japan APPI (report to the Personal Information Protection Commission)",
+            "status": "cited",
+            "source_url": "https://www.cmicgroup.com/news/notice/2026/20261224/"
+          }
+        ],
+        "losses": []
+      },
+      "sources": [
+        {
+          "url": "https://www.cmicgroup.com/news/notice/2026/20261224/",
+          "title": "Possible personal data leak in the Notion cloud service (second report)",
+          "publisher": "CMIC Group",
+          "published": "2026-12-24",
+          "kind": "victim",
+          "opened": true,
+          "supports": "Chat window, 52 people, data types, regulator report"
+        },
+        {
+          "url": "https://www.cmicgroup.com/news/notice/2026/20261113/",
+          "title": "Possible leak of information entered into an AI function (first report)",
+          "publisher": "CMIC Group",
+          "published": "2026-11-13",
+          "kind": "victim",
+          "opened": true,
+          "supports": "Notice from Notion on 10 Nov; prompts and answers affected; no patient data found"
+        },
+        {
+          "url": "https://www.notion.com/ja/security/advisories/security-incident-involving-a-third-party-ai-vendor",
+          "title": "Notice on the Fireworks AI incident (Japanese page)",
+          "publisher": "Notion",
+          "published": "2026-11-12",
+          "kind": "vendor",
+          "opened": true,
+          "supports": "Notion AI chat content used for the Insights feature was in the affected Fireworks dataset; under 1% of workspaces; notified 2, 6 and 8 Nov; customers contacted 9 Nov; Notion's own systems not breached."
+        },
+        {
+          "url": "https://fireworks.ai/security/bulletins/october-2026-security-incident-update",
+          "title": "Security bulletins",
+          "publisher": "Fireworks AI",
+          "published": "2026-11-17",
+          "kind": "vendor",
+          "opened": true,
+          "supports": "Two separate incidents (3 Aug-7 Oct and 23-30 Oct 2026); stolen internal credentials; customer datasets, models and secrets accessed; LLMjacking group. URL redirects to /security-bulletins."
+        }
+      ],
+      "open_questions": [
+        "Notion's advisory gives no intrusion date and does not say which of Fireworks' two incidents exposed its data. The 5-24 Oct window comes from the victims, dates the chats, and touches both incidents (to 7 Oct, and from 23 Oct).",
+        "The affected units are CCO Lab. and CMIC Trust, not the whole group.",
+        "The notice mentions the commission but not the law by name.",
+        "24 Dec is the second report; first disclosure was 13 Nov."
+      ]
+    },
+    {
+      "key": "cover-fireworks",
+      "verdict": "import",
+      "reason": "The victim's notice confirms that Notion AI content held at Fireworks AI may have leaked. Same Notion/Fireworks exposure as CMIC. Recommended shape: list this organisation as a victim under one Notion AI entry, not as its own entry.",
+      "duplicate_of": null,
+      "related_ids": [
+        "INC-17645"
+      ],
+      "title": "COVER reports possible leak of Notion AI content through Fireworks AI",
+      "date": "2026-10",
+      "date_basis": "incident",
+      "disclosed_date": "2026-12-23",
+      "affected": "COVER Corporation; Notion AI; Fireworks AI",
+      "country": "JP",
+      "sector": "media-entertainment",
+      "people_affected": null,
+      "people_affected_basis": "784 cumulative entries (772 associates and business partners, 12 customers); the notice does not give unique people",
+      "description": "COVER, the company behind the hololive talent agency, said information its staff handled in Notion AI between 5 and 24 October 2026 may have leaked. Notion had used Fireworks AI to classify Notion AI usage, and an intruder got into that vendor's environment. COVER counted 784 entries containing personal data such as names, email addresses and employers. It reported no follow-on harm and no intrusion into its own services.",
+      "ai_role": "target",
+      "ai_evidence": "confirmed",
+      "ai_evidence_by": "Victim (COVER), citing the vendor (Notion). The leak of COVER's own data is described only as possible.",
+      "attack_type_suggestion": "supply-chain",
+      "actor": null,
+      "impact": {
+        "cia": [
+          "confidentiality"
+        ],
+        "compliance": [
+          {
+            "regime": "Japan APPI (report to the Personal Information Protection Commission)",
+            "status": "cited",
+            "source_url": "https://cover-corp.com/news/detail/c2026122301"
+          }
+        ],
+        "losses": []
+      },
+      "sources": [
+        {
+          "url": "https://cover-corp.com/news/detail/c2026122301",
+          "title": "Possible information leak from unauthorised access to a contractor of a service we use",
+          "publisher": "COVER Corporation",
+          "published": "2026-12-23",
+          "kind": "victim",
+          "opened": true,
+          "supports": "Route, chat window, 784 entries, data types, regulator report"
+        },
+        {
+          "url": "https://www.itmedia.co.jp/aiplus/article/2612/23/2000004344/",
+          "title": "COVER possible leak stemming from the Notion AI case",
+          "publisher": "ITmedia AI+",
+          "published": "2026-12-23",
+          "kind": "news",
+          "opened": true,
+          "supports": "Independent report; Notion's 9 Nov announcement"
+        },
+        {
+          "url": "https://gamebiz.jp/news/437146",
+          "title": "COVER: 784 entries may have leaked",
+          "publisher": "gamebiz",
+          "published": "2026-12-23",
+          "kind": "news",
+          "opened": true,
+          "supports": "Independent report of the counts"
+        },
+        {
+          "url": "https://www.notion.com/ja/security/advisories/security-incident-involving-a-third-party-ai-vendor",
+          "title": "Notice on the Fireworks AI incident (Japanese page)",
+          "publisher": "Notion",
+          "published": "2026-11-12",
+          "kind": "vendor",
+          "opened": true,
+          "supports": "Notion AI chat content used for the Insights feature was in the affected Fireworks dataset; under 1% of workspaces; notified 2, 6 and 8 Nov; customers contacted 9 Nov; Notion's own systems not breached."
+        },
+        {
+          "url": "https://fireworks.ai/security/bulletins/october-2026-security-incident-update",
+          "title": "Security bulletins",
+          "publisher": "Fireworks AI",
+          "published": "2026-11-17",
+          "kind": "vendor",
+          "opened": true,
+          "supports": "Two separate incidents (3 Aug-7 Oct and 23-30 Oct 2026); stolen internal credentials; customer datasets, models and secrets accessed; LLMjacking group. URL redirects to /security-bulletins."
+        }
+      ],
+      "open_questions": [
+        "Notion's advisory gives no intrusion date and does not say which of Fireworks' two incidents exposed its data. The 5-24 Oct window comes from the victims, dates the chats, and touches both incidents (to 7 Oct, and from 23 Oct).",
+        "The date COVER was told is not stated.",
+        "The notice mentions the commission but not the law by name."
+      ]
+    },
+    {
+      "key": "polimill",
+      "verdict": "import",
+      "reason": "The victim's running notice confirms that the live database of a generative AI service for government was read, including some AI conversations. It also says the intruder used an LLM to search for information.",
+      "duplicate_of": null,
+      "related_ids": [],
+      "title": "Intruder reads user data and AI chats from Polimill's QommonsAI government service",
+      "date": "2026-12-22",
+      "date_basis": "incident",
+      "disclosed_date": "2026-12-22",
+      "affected": "Polimill (QommonsAI, Surfvote) and organisations using QommonsAI",
+      "country": "JP",
+      "sector": "government",
+      "people_affected": 8271,
+      "people_affected_basis": "User records confirmed as viewed at 17:00 on 23 Dec 2026, including test accounts; the count was still under review",
+      "description": "On 22 December 2026 an intruder exploited a flaw in Polimill's Surfvote service, obtained cloud credentials and connected to the live database of QommonsAI, its generative AI service for public bodies. Records of 8,271 users were viewed; for some users or organisations these included AI conversations and uploaded documents. Polimill began investigating when OpenAI warned of suspected misuse of its API key, then shut both services down. It has not confirmed whether data was downloaded.",
+      "ai_role": "target",
+      "ai_evidence": "confirmed",
+      "ai_evidence_by": "Victim (Polimill). Polimill also states that the intruder used a large language model to search for information (attacker-tool), without naming it or giving evidence.",
+      "attack_type_suggestion": "info-disclosure",
+      "actor": null,
+      "impact": {
+        "cia": [
+          "confidentiality",
+          "availability"
+        ],
+        "compliance": [
+          {
+            "regime": "Japan APPI (Article 68 cited; preliminary report filed with the Personal Information Protection Commission)",
+            "status": "cited",
+            "source_url": "https://polimill.jp/261222-3/"
+          }
+        ],
+        "losses": [
+          {
+            "type": "Business interruption",
+            "status": "reported",
+            "note": "Both services were shut down on 22 December, with no restart expected before the end of the year.",
+            "source_url": "https://polimill.jp/261222-3/"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://polimill.jp/261222-3/",
+          "title": "Emergency shutdown of QommonsAI and Surfvote (first to fifth reports on one page)",
+          "publisher": "Polimill",
+          "published": "2026-12-22, updated 2026-12-25",
+          "kind": "victim",
+          "opened": true,
+          "supports": "Timeline, count, data types, LLM use by the intruder, OpenAI alert, regulator and police contact, shutdown"
+        },
+        {
+          "url": "https://www.lainyzine.com/ja/article/personal-data-breach-2026-12-live/",
+          "title": "Personal data leaks in December 2026 (Japanese)",
+          "publisher": "LAINYZINE",
+          "published": "2026-12-08, updated 2026-12-25",
+          "kind": "other",
+          "opened": true,
+          "supports": "Lists the case with the same 8,271 count, citing Polimill's notice; not independent. Read by the page reader only."
+        }
+      ],
+      "open_questions": [
+        "Single-source: LAINYZINE only repeats Polimill's notice.",
+        "The way in was a flaw in Surfvote, not in the AI service.",
+        "OpenAI's alert concerned suspected key misuse; no cost is reported.",
+        "First disclosure was 22 Dec; 23 Dec is the third report.",
+        "A decision on proxy reporting by Polimill was expected by 28 Dec."
+      ]
+    },
+    {
+      "key": "future-inn-keepmirai",
+      "verdict": "import",
+      "reason": "The victim confirms that files attached to chats in its generative AI service were downloaded by an intruder.",
+      "duplicate_of": null,
+      "related_ids": [],
+      "title": "Chat attachments stolen from Future Inn's KeepMIRAI generative AI service",
+      "date": "2026-12-17",
+      "date_basis": "incident",
+      "disclosed_date": "2026-12-18",
+      "affected": "Future Inn (KeepMIRAI) and its customers",
+      "country": "JP",
+      "sector": "technology",
+      "people_affected": null,
+      "people_affected_basis": "Not stated; 401 files downloaded and 1,000 file names obtained",
+      "description": "An intruder got into KeepMIRAI, a generative AI service run by Future Inn, on the night of 17 December 2026. The company confirmed that 1,000 file names were obtained and 401 files attached to chats were downloaded. It blamed a weakness in how the service was built and suspended it on 18 December. More than ten of the files held confidential information, including details of Future Inn's business partners.",
+      "ai_role": "target",
+      "ai_evidence": "confirmed",
+      "ai_evidence_by": "Victim (Future Inn)",
+      "attack_type_suggestion": "data-exfiltration",
+      "actor": null,
+      "impact": {
+        "cia": [
+          "confidentiality",
+          "availability"
+        ],
+        "compliance": [],
+        "losses": [
+          {
+            "type": "Business interruption",
+            "status": "reported",
+            "note": "KeepMIRAI was suspended on 18 December and was still unavailable in the 21 December notice.",
+            "source_url": "https://www.futureinn.co.jp/news/1002014.html"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://www.futureinn.co.jp/news/1002014.html",
+          "title": "To KeepMIRAI subscribers: apology and notice of unauthorised access",
+          "publisher": "Future Inn",
+          "published": "2026-12-21",
+          "kind": "victim",
+          "opened": true,
+          "supports": "Access date, file counts, detection, suspension"
+        },
+        {
+          "url": "https://www.futureinn.co.jp/news/1002015.html",
+          "title": "Data leak linked to our internal use of KeepMIRAI",
+          "publisher": "Future Inn",
+          "published": "2026-12-23",
+          "kind": "victim",
+          "opened": true,
+          "supports": "Cause; confidential files; partner data"
+        },
+        {
+          "url": "https://www.futureinn.co.jp/news/1002013.html",
+          "title": "Temporary suspension of KeepMIRAI",
+          "publisher": "Future Inn",
+          "published": "2026-12-18",
+          "kind": "victim",
+          "opened": true,
+          "supports": "First public notice of suspicious access"
+        },
+        {
+          "url": "https://www.futureinn.co.jp/news/1002016.html",
+          "title": "Additional information on the KeepMIRAI unauthorised access",
+          "publisher": "Future Inn",
+          "published": "2026-12-25",
+          "kind": "victim",
+          "opened": true,
+          "supports": "Service ran on AWS, separate from the internal network"
+        }
+      ],
+      "open_questions": [
+        "Single-source: no independent report was opened.",
+        "The lead's 23 Dec disclosure date is wrong: suspicious access was announced on 18 Dec and the leak on 21 Dec.",
+        "The weakness is not described, and no regulator report is mentioned in the opened notices."
+      ]
+    },
+    {
+      "key": "mike-oss",
+      "verdict": "import",
+      "reason": "The vendor's detailed report confirms that a legal AI service was attacked and users' saved API keys, including AI provider keys, were copied.",
+      "duplicate_of": null,
+      "related_ids": [],
+      "title": "Crafted Word file exposes users' API keys in the Mike legal AI demo",
+      "date": "2026-12-13",
+      "date_basis": "incident",
+      "disclosed_date": "2026-12-14",
+      "affected": "Mike (MikeOSS) hosted demo, Open Legal Products, Inc.",
+      "country": null,
+      "sector": "legal",
+      "people_affected": null,
+      "people_affected_basis": "Not stated by the vendor",
+      "description": "On 13 December 2026 an attacker uploaded a crafted Word file to the hosted demo of Mike, an open-source legal AI platform. The file abused a LibreOffice flaw, CVE-2026-63278, to send out the service's internal secrets, which the attacker then used to copy every API key users had saved. The keys were encrypted, but the encryption secret was also taken, so the team treats them all as exposed. The team says no chats or other users' documents were read.",
+      "ai_role": "target",
+      "ai_evidence": "confirmed",
+      "ai_evidence_by": "Vendor and victim (Mike team). The flaw was in document conversion, not in a model.",
+      "attack_type_suggestion": "data-exfiltration",
+      "actor": null,
+      "impact": {
+        "cia": [
+          "confidentiality"
+        ],
+        "compliance": [],
+        "losses": []
+      },
+      "sources": [
+        {
+          "url": "https://mikeoss.com/articles/incident-report-13-december-2026",
+          "title": "Incident report: Mike demo service data breach, 13 December 2026",
+          "publisher": "Mike / Open Legal Products",
+          "published": "2026-12-16",
+          "kind": "victim",
+          "opened": true,
+          "supports": "Timeline, cause, CVE, scope, response"
+        },
+        {
+          "url": "https://github.com/open-legal-products/mike/security/advisories/GHSA-vf5g-3jpp-hpfj",
+          "title": "Security fixes in release 2.2.0",
+          "publisher": "GitHub (open-legal-products/mike)",
+          "published": null,
+          "kind": "vendor",
+          "opened": true,
+          "supports": "Affected versions; technique used on the demo on 13 Dec"
+        },
+        {
+          "url": "https://pasqualepillitteri.it/en/news/43790/mike-oss-closes-demo-30-december-word-file-attack",
+          "title": "Mike OSS closes its demo on 30 December after a Word-file attack",
+          "publisher": "Pasquale Pillitteri",
+          "published": "2026-12-17",
+          "kind": "news",
+          "opened": true,
+          "supports": "Quotes the closure email; relies on the vendor's report"
+        },
+        {
+          "url": "https://lnkd.in/p/eKpXmXge",
+          "title": "Candidate link",
+          "publisher": "LinkedIn",
+          "published": null,
+          "kind": "other",
+          "opened": false,
+          "supports": "Not attempted"
+        }
+      ],
+      "open_questions": [
+        "The lead's country (Singapore) was not supported by any opened source.",
+        "The numbers of users and keys are not disclosed.",
+        "No misuse of the copied keys is reported.",
+        "The demo is due to close on 30 Dec 2026, partly because of the incident; not recorded as a loss because it had not happened yet.",
+        "All times in the vendor's report are Pacific Time.",
+        "GHSA-vf5g-3jpp-hpfj covers other flaws too and could arrive separately through an advisory feed."
+      ]
+    },
+    {
+      "key": "chatplus",
+      "verdict": "import",
+      "reason": "Borderline. The victim names its AI agent product, AI AgentPlus, among the affected services and says visitor chat histories may have leaked. The break-in itself was an ordinary web server file-upload flaw. Use hold if the dataset needs the AI function itself to be involved.",
+      "duplicate_of": null,
+      "related_ids": [],
+      "title": "ChatPlus chatbot and AI agent servers breached, chat histories at risk",
+      "date": "2026-11-12",
+      "date_basis": "incident",
+      "disclosed_date": "2026-11-17",
+      "affected": "ChatPlus (ChatPlus, AI AgentPlus, FAQPlus) and business customers including Elecom",
+      "country": "JP",
+      "sector": "technology",
+      "people_affected": null,
+      "people_affected_basis": "No total. Maximum records at risk: 12,237 customer login contacts and 6,901 from ChatPlus's own site, possibly overlapping. Elecom reports its own figure separately.",
+      "description": "An intruder had access to web servers behind the ChatPlus, AI AgentPlus and FAQPlus chat services between 12 and 17 November 2026. A gap in file-upload checks let the intruder install a program, take connection details and reach some databases and cloud storage. ChatPlus says contact details of business customers and chat histories of website visitors may have leaked. Elecom, a customer, stopped taking web exchange and refund requests through the service.",
+      "ai_role": "target",
+      "ai_evidence": "suspected",
+      "ai_evidence_by": "Victim (ChatPlus) confirms the AI AgentPlus servers were in scope; no source says AI AgentPlus data or any AI function was actually reached.",
+      "attack_type_suggestion": "rce",
+      "actor": null,
+      "impact": {
+        "cia": [
+          "confidentiality"
+        ],
+        "compliance": [
+          {
+            "regime": "Japan APPI (report to the Personal Information Protection Commission)",
+            "status": "cited",
+            "source_url": "https://chatplus.jp/news/news20261208/"
+          }
+        ],
+        "losses": [
+          {
+            "type": "Supplier business interruption",
+            "status": "reported",
+            "note": "Elecom stopped web exchange and refund intake on 17 November because of the breach at its supplier.",
+            "source_url": "https://www.elecom.co.jp/news/important/20261207-02/"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://chatplus.jp/news/news20261117/",
+          "title": "Unauthorised access to our systems (first report)",
+          "publisher": "ChatPlus",
+          "published": "2026-11-17",
+          "kind": "victim",
+          "opened": true,
+          "supports": "Services affected, detection on 17 Nov"
+        },
+        {
+          "url": "https://chatplus.jp/news/news20261208/",
+          "title": "Unauthorised access to our systems (second report)",
+          "publisher": "ChatPlus",
+          "published": "2026-12-08",
+          "kind": "victim",
+          "opened": true,
+          "supports": "Corrected dates, route, regulator report, police contact"
+        },
+        {
+          "url": "https://chatplus.jp/news/news2026121/",
+          "title": "Unauthorised access to our systems (third report)",
+          "publisher": "ChatPlus",
+          "published": "2026-12-17",
+          "kind": "victim",
+          "opened": true,
+          "supports": "Categories and maximum counts, chat histories"
+        },
+        {
+          "url": "https://www.elecom.co.jp/news/important/20261207-02/",
+          "title": "Possible customer data leak through a support system contractor",
+          "publisher": "Elecom",
+          "published": "2026-12-07",
+          "kind": "victim",
+          "opened": true,
+          "supports": "Customer impact and suspension of intake"
+        },
+        {
+          "url": "https://legalagent.co.jp/en/legal-lab/security-incidents/",
+          "title": "Security incidents",
+          "publisher": "LegalAgent",
+          "published": null,
+          "kind": "other",
+          "opened": true,
+          "supports": "Lists other affected customers: Yamato Transport, Tsumura, Mitsubishi Motors Finance"
+        }
+      ],
+      "open_questions": [
+        "Start date: the first report said 13 Nov; the second corrected it to 12 Nov.",
+        "A leak is described as possible, not confirmed.",
+        "LegalAgent gives maximums of 112,053 applications for Elecom and 27,082 cases for Mitsubishi Motors Finance; these are not unique people and should not be added up.",
+        "The notices mention the commission but not the law by name."
+      ]
+    },
+    {
+      "key": "expert-inc-legacy-chapro",
+      "verdict": "import",
+      "reason": "The victim's own notices confirm that users' API keys for AI services were stolen from its retired tool and that some were used to run up charges. Its service page describes Chapro as a generative AI prompt library with AI chat. The current chapro.jp site is a separate, newer content marketplace.",
+      "duplicate_of": null,
+      "related_ids": [],
+      "title": "API keys stolen from Expert Inc.'s retired Chapro AI tool and misused",
+      "date": "2026-12-13",
+      "date_basis": "incident",
+      "disclosed_date": "2026-12-16",
+      "affected": "Expert Inc. (legacy Chapro / Chapro AI Studio) and its users",
+      "country": "JP",
+      "sector": "technology",
+      "people_affected": null,
+      "people_affected_basis": "Not stated; the company says the total is still being investigated",
+      "description": "Intruders got into the system behind Expert Inc.'s retired Chapro generative AI tool on 13 and 14 December 2026. API keys that users had registered there were stolen, and the company confirmed that third parties used some of them and ran up charges. Registration details of some sales agents also leaked, and users' names, email addresses and postal addresses may have. Expert Inc. has promised to repay all charges caused by the stolen keys.",
+      "ai_role": "target",
+      "ai_evidence": "confirmed",
+      "ai_evidence_by": "Victim (Expert Inc.). The attack was on the system holding the keys; no source says a model or AI chats were attacked.",
+      "attack_type_suggestion": "data-exfiltration",
+      "actor": null,
+      "impact": {
+        "cia": [
+          "confidentiality",
+          "availability"
+        ],
+        "compliance": [],
+        "losses": [
+          {
+            "type": "Fraud and extortion",
+            "status": "reported",
+            "note": "Third parties used stolen API keys and charges appeared on some customers' accounts; the amount is not stated.",
+            "source_url": "https://expt7.com/info-1218"
+          },
+          {
+            "type": "Business interruption",
+            "status": "reported",
+            "note": "The company says services were temporarily suspended; two resumed on 17 December.",
+            "source_url": "https://expt7.com/info-1218"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://expt7.com/info-1216",
+          "title": "Personal data leak through unauthorised access to legacy Chapro (first report)",
+          "publisher": "Expert Inc.",
+          "published": "2026-12-16",
+          "kind": "victim",
+          "opened": true,
+          "supports": "Dates, data types, legacy system status, compensation promise"
+        },
+        {
+          "url": "https://expt7.com/info-1218",
+          "title": "Investigation status and compensation for API key misuse (third report)",
+          "publisher": "Expert Inc.",
+          "published": "2026-12-18",
+          "kind": "victim",
+          "opened": true,
+          "supports": "Confirmed key theft and misuse, service suspension, claims process"
+        },
+        {
+          "url": "https://expt7.com/service",
+          "title": "Service",
+          "publisher": "Expert Inc.",
+          "published": null,
+          "kind": "victim",
+          "opened": true,
+          "supports": "Describes Chapro as a generative AI prompt and AI chat tool"
+        }
+      ],
+      "open_questions": [
+        "Single-source: every fact here comes from the company's own pages.",
+        "The second report was not found.",
+        "The route in, the number of people and the AI providers involved are not stated.",
+        "No regulator or police report is mentioned in the opened notices.",
+        "Possible effects on the company's Expa and new Chapro AI Studio services were still being investigated on 18 Dec."
+      ]
+    },
+    {
+      "key": "cj-logistics",
+      "verdict": "hold",
+      "reason": "The leak through the O-NE chatbot is well supported, but no opened report says AI played a part; they describe automated bulk lookups. A 2022 company article calls the parcel chatbot AI-based, but does not tie that to the O-NE chatbot of 2026. Missing: a source saying this chatbot is an AI system and that the lookups went through it rather than a plain tracking function.",
+      "duplicate_of": null,
+      "related_ids": [],
+      "title": "Automated bulk queries to CJ Logistics' O-NE chatbot expose parcel recipient data",
+      "date": "2026-11-16",
+      "date_basis": "detection",
+      "disclosed_date": "2026-11-18",
+      "affected": "CJ Logistics (O-NE delivery chatbot)",
+      "country": "KR",
+      "sector": "logistics",
+      "people_affected": null,
+      "people_affected_basis": "Not determined; the company says it cannot yet separate normal from abnormal lookups",
+      "description": "CJ Logistics found abnormal automated bulk access to its O-NE delivery chatbot around 16 November 2026 while checking server logs. On 15 December it confirmed that personal information had leaked. The data tied to waybill numbers may include recipient names, neighbourhood-level addresses and some phone numbers. The company added a web firewall in front of the chatbot and tightened access controls.",
+      "ai_role": "entry-point",
+      "ai_evidence": "suspected",
+      "ai_evidence_by": "Inference only, from a 2022 CJ article calling its parcel chatbot AI-based; no incident report describes the O-NE chatbot as AI",
+      "attack_type_suggestion": "info-disclosure",
+      "actor": null,
+      "impact": {
+        "cia": [
+          "confidentiality"
+        ],
+        "compliance": [],
+        "losses": []
+      },
+      "sources": [
+        {
+          "url": "https://www.digitaltoday.co.kr/en/view/139733/cj-logistics-personal-data-leaked-via-o-ne-chatbot-service",
+          "title": "CJ Logistics says personal data leaked via O-NE chatbot service",
+          "publisher": "Digital Today",
+          "published": "2026-12-16",
+          "kind": "news",
+          "opened": true,
+          "supports": "Confirmed leak, data types, response"
+        },
+        {
+          "url": "https://news.mtn.co.kr/article/2026111817594394646",
+          "title": "CJ Logistics: suspected leak, abnormal bulk access to O-NE chatbot",
+          "publisher": "MTN",
+          "published": "2026-11-18",
+          "kind": "news",
+          "opened": true,
+          "supports": "First disclosure and detection date"
+        },
+        {
+          "url": "https://cjnews.cj.net/?p=28653",
+          "title": "CJ Logistics AI chatbot article",
+          "publisher": "CJ Newsroom",
+          "published": "2022-06-14",
+          "kind": "victim",
+          "opened": true,
+          "supports": "Parcel chatbot described as AI-based in 2022"
+        },
+        {
+          "url": "https://asymilinkmeta.com/news/cj-logistics-o-ne-chatbot-automated-access-recipient-data-leak-2026-12",
+          "title": "CJ Logistics Confirms Personal Data Leaked",
+          "publisher": "AsymiLink Meta",
+          "published": "2026-12-15",
+          "kind": "other",
+          "opened": true,
+          "supports": "Secondary summary of the 15 Dec notice"
+        },
+        {
+          "url": "https://www.cjlogistics.com/ko/newsroom/notice/NR_00001417",
+          "title": "Additional notice on personal information leak",
+          "publisher": "CJ Logistics",
+          "published": "2026-12-15",
+          "kind": "victim",
+          "opened": false,
+          "supports": "Not opened: robots.txt disallows it"
+        }
+      ],
+      "open_questions": [
+        "When the bulk access began is not stated.",
+        "Phone numbers: the November report said none were involved; the December report says some may have been.",
+        "In November the company said the data might not count as personal information; in December it confirmed a personal data leak.",
+        "No regulator investigation was found."
+      ]
+    },
+    {
+      "key": "logz-io",
+      "verdict": "hold",
+      "reason": "The company's own notice confirms a cybersecurity incident, but the public version (updated 25 Dec 2026) says nothing about AI and has moved the details into the customer app. No independent coverage was found. Missing: any source for an AI role, and the facts of the intrusion. Standard applied to Logz.io, Notta and QANDA alike: import needs a source for an AI role; hold if the cause is still undisclosed; reject if the cause is known and involves no AI.",
+      "duplicate_of": null,
+      "related_ids": [],
+      "title": "Logz.io cybersecurity incident (AI role not established)",
+      "date": null,
+      "date_basis": null,
+      "disclosed_date": null,
+      "affected": "Logz.io",
+      "country": null,
+      "sector": "Technology (log management and observability)",
+      "people_affected": null,
+      "people_affected_basis": null,
+      "description": "Logz.io has published a customer notice about a cybersecurity incident. It says the incident appears to be contained and that its investigation continues. Account-level details are available only to customer administrators inside the product.",
+      "ai_role": "none",
+      "ai_evidence": null,
+      "ai_evidence_by": null,
+      "attack_type_suggestion": "other",
+      "actor": null,
+      "impact": {
+        "cia": [],
+        "compliance": [],
+        "losses": []
+      },
+      "sources": [
+        {
+          "url": "https://logz.io/important-notice-to-customers/",
+          "title": "Important Notice Regarding a Cybersecurity Incident",
+          "publisher": "Logz.io",
+          "published": "2026-12-25 (update time shown on page; first publication not shown)",
+          "kind": "victim",
+          "opened": true,
+          "supports": "An incident occurred; believed contained; investigation open. No mention of AI, dates of access, data or vector."
+        }
+      ],
+      "open_questions": [
+        "Did an earlier version of the notice give access dates (the lead says 20 and 21 Dec) or an AI role? The current page does not, and no archived copy was found.",
+        "Entry vector, data affected and number of customers are not public."
+      ]
+    },
+    {
+      "key": "notta",
+      "verdict": "hold",
+      "reason": "A cyberattack that took this whole AI transcription service offline for about two days is confirmed. No source opened says the attacker used AI or that a model or AI component was the target or way in; the reports describe a broad infrastructure effect. Losing an AI service to an attack of unknown kind does not by itself show an AI role. The method and affected component are undisclosed, so this is a hold and not a reject. Standard applied to Logz.io, Notta and QANDA alike: import needs a source for an AI role; hold if the cause is still undisclosed; reject if the cause is known and involves no AI.",
+      "duplicate_of": null,
+      "related_ids": [],
+      "title": "Cyberattack takes Notta's AI transcription service offline for about two days",
+      "date": "2026-12-20",
+      "date_basis": "incident",
+      "disclosed_date": "2026-12-21",
+      "affected": "Notta",
+      "country": "JP",
+      "sector": "Technology (AI transcription)",
+      "people_affected": null,
+      "people_affected_basis": null,
+      "description": "Notta's web, mobile and desktop transcription services became unavailable on 20 December 2026. The next day the company said it had detected an external attack and was keeping the service down while it checked system safety. Service returned early on 22 December Japan time. A later update reportedly said that no effect on stored data and no outside leak had been confirmed as of 23 December.",
+      "ai_role": "none",
+      "ai_evidence": null,
+      "ai_evidence_by": null,
+      "attack_type_suggestion": "other",
+      "actor": null,
+      "impact": {
+        "cia": [
+          "availability"
+        ],
+        "compliance": [],
+        "losses": [
+          {
+            "type": "Business interruption",
+            "status": "reported",
+            "note": "All client applications were unavailable for roughly two days.",
+            "source_url": "https://innovatopia.jp/cyber-security/cyber-security-news/123702/"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://www.itmedia.co.jp/news/article/2612/21/2000004260/",
+          "title": "AI文字起こしツール「Notta」、サイバー攻撃でサービス停止　顧客データへの影響を調査中",
+          "publisher": "ITmedia NEWS",
+          "published": "2026-12-21",
+          "kind": "news",
+          "opened": true,
+          "supports": "Attack announced 21 Dec; fault from 20 Dec; wide infrastructure impact; data impact under investigation"
+        },
+        {
+          "url": "https://www.itmedia.co.jp/aiplus/article/2612/22/2000004268/2",
+          "title": "AI文字起こし「Notta」2日ぶり復旧 (page 2)",
+          "publisher": "ITmedia AI+",
+          "published": "2026-12-22",
+          "kind": "news",
+          "opened": true,
+          "supports": "Outage on 20 Dec; company decided to stop the service after detecting an external attack"
+        },
+        {
+          "url": "https://innovatopia.jp/cyber-security/cyber-security-news/123702/",
+          "title": "AI文字起こしのNotta、攻撃による停止から復旧 データへの影響は調査中",
+          "publisher": "innovatopia",
+          "published": "2026-12-22",
+          "kind": "news",
+          "opened": true,
+          "supports": "Restored 22 Dec 05:24 JST; attack type, vector and data exposure unpublished"
+        },
+        {
+          "url": "https://smartscope.blog/blog/notta-down-service-suspended-after-external-attack-recovery-2026/",
+          "title": "Nottaは復旧し補償を発表",
+          "publisher": "SmartScope",
+          "published": null,
+          "kind": "other",
+          "opened": true,
+          "supports": "Reports Notta's 23 Dec update: entry route closed, production credentials replaced, no leak confirmed, plan extensions. Byline date (21 Dec) conflicts with its content"
+        },
+        {
+          "url": "https://www.sbbit.jp/article/cont1/189538",
+          "title": "Notta、外部攻撃で止めたサービスが復旧　データへの影響は調査中、法人に後日説明",
+          "publisher": "Business+IT",
+          "published": "2026-12-22",
+          "kind": "news",
+          "opened": true,
+          "supports": "Stop, restoration time and pending data investigation; page 2 is members-only and was not read"
+        }
+      ],
+      "open_questions": [
+        "Attack type, entry route and affected component are unpublished.",
+        "Notta's own notice refused automated reading (403). A person could open it in a browser to settle the AI question.",
+        "Customers were offered plan extensions. That is goodwill compensation, not evidence of a contractual penalty, so it is not recorded as a loss."
+      ]
+    },
+    {
+      "key": "mathpresso-qanda",
+      "verdict": "reject",
+      "reason": "A real breach with a published cause: outsiders could create accounts on a test-server admin tool and an internal member-management tool. The article reports no AI use by the attacker and no AI system as target or way in. Titles of AI-tutor chats were among the exposed fields, but the case is an ordinary data breach at an AI company. One further search found no source for an AI role. Standard applied to Logz.io, Notta and QANDA alike: import needs a source for an AI role; hold if the cause is still undisclosed; reject if the cause is known and involves no AI.",
+      "duplicate_of": null,
+      "related_ids": [],
+      "title": "QANDA learning platform breach exposes member records through open account creation on internal tools",
+      "date": "2026-12-17",
+      "date_basis": "incident",
+      "disclosed_date": "2026-12-17",
+      "affected": "Mathpresso (QANDA)",
+      "country": "KR",
+      "sector": "Education technology",
+      "people_affected": 124748,
+      "people_affected_basis": "Total given by Boannews: 9,490 members disclosed on 17 Dec plus 115,258 announced on 24 Dec. The article treats this as a count of records; overlap between the two groups is not addressed.",
+      "description": "An intruder entered QANDA systems on 17 December 2026 and viewed member data. The operator first reported 9,490 affected members and on 24 December added 115,258 more from the same intrusion. The intruder self-registered accounts on a management tool for a development server that held an old copy of member data, and on an internal member-administration tool. The company said no passwords, phone numbers or payment details were found in the additional leak.",
+      "ai_role": "none",
+      "ai_evidence": null,
+      "ai_evidence_by": null,
+      "attack_type_suggestion": "auth-bypass",
+      "actor": null,
+      "impact": {
+        "cia": [
+          "confidentiality"
+        ],
+        "compliance": [],
+        "losses": []
+      },
+      "sources": [
+        {
+          "url": "https://www.boannews.com/news/articleView.html?idxno=148230",
+          "title": "AI 학습 ‘콴다’ 11만5000여명 개인정보 추가 유출",
+          "publisher": "Boannews",
+          "published": "2026-12-24",
+          "kind": "news",
+          "opened": true,
+          "supports": "Dates, counts, vector, data types, reports to PIPC and KISA; no AI role stated"
+        }
+      ],
+      "open_questions": [
+        "Only one source was found; the company notice was not located.",
+        "If the project counts exposure of AI-tutor conversation metadata as an AI-system impact, this could be reconsidered.",
+        "The company reported the breach to the PIPC and KISA; no investigation or penalty is reported.",
+        "The article gives the intrusion as the 17th without a month; December is inferred from its 24 December publication date.",
+        "The article gives the additional leak as 115,258 in the company quote and 115,226 for the test-server copy."
+      ]
+    },
+    {
+      "key": "dwp",
+      "verdict": "import",
+      "reason": "The department's own GOV.UK notice confirms the attack and states that it was enabled by AI tools. No existing entry covers it, including those that mention ARTEX; the ten DWP entries in the dataset concern welfare algorithms and chatbots.",
+      "duplicate_of": null,
+      "related_ids": [],
+      "title": "AI-enabled cyberattack on the UK Department for Work and Pensions takes online benefit services offline",
+      "date": "2026-11-26",
+      "date_basis": "detection",
+      "disclosed_date": "2026-11-27",
+      "affected": "UK Department for Work and Pensions",
+      "country": "GB",
+      "sector": "Government (social security)",
+      "people_affected": null,
+      "people_affected_basis": null,
+      "description": "Monitoring at the UK Department for Work and Pensions picked up suspicious activity on 26 November 2026, and the department shut down several public online services as a precaution. The department, working with the National Cyber Security Centre, later concluded that it was a deliberate attack using AI tools. The attacker reached some back-end system credentials; investigators found no evidence that customer data or passwords were accessed. Services returned in stages, with most back by 18 December, and regular payments continued.",
+      "ai_role": "attacker-tool",
+      "ai_evidence": "confirmed",
+      "ai_evidence_by": "Victim (DWP, with NCSC and the Government Cyber Coordination Centre) and the Prime Minister. No tool named and no technical evidence published.",
+      "attack_type_suggestion": "other",
+      "actor": null,
+      "impact": {
+        "cia": [
+          "confidentiality",
+          "availability"
+        ],
+        "compliance": [],
+        "losses": [
+          {
+            "type": "Business interruption",
+            "status": "reported",
+            "note": "Online benefit and pension services were withdrawn and restored in phases over about three weeks.",
+            "source_url": "https://www.gov.uk/government/news/temporary-disruption-to-some-dwp-online-services"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://www.gov.uk/government/news/temporary-disruption-to-some-dwp-online-services",
+          "title": "Temporary disruption to some DWP online services",
+          "publisher": "GOV.UK / DWP",
+          "published": "2026-11-27 (updated 2026-12-18)",
+          "kind": "victim",
+          "opened": true,
+          "supports": "Date, precautionary shutdown, AI tools, back-end credentials accessed, no evidence of customer data access, restoration; Information Commissioner notified"
+        },
+        {
+          "url": "https://therecord.media/cyberattack-on-dwp-was-ai-enabled-says-pm",
+          "title": "Cyberattack on British government was AI-enabled, Prime Minister says",
+          "publisher": "The Record",
+          "published": "2026-12-01",
+          "kind": "news",
+          "opened": true,
+          "supports": "Prime Minister's and minister's statements; more cautious Downing Street wording"
+        },
+        {
+          "url": "https://www.irishnews.com/news/uk/serious-cyber-incident-forced-dwp-to-take-down-online-systems-mcfadden-3QHRTQ2IVNJQPHUQWYH35DUM4U/",
+          "title": "'Serious cyber incident' forced DWP to take down online systems – McFadden",
+          "publisher": "The Irish News",
+          "published": "2026-11-27",
+          "kind": "news",
+          "opened": true,
+          "supports": "Public disclosure on 27 Nov; unusual activity first seen on the Thursday; ICO in contact with DWP; no AI role stated that early"
+        }
+      ],
+      "open_questions": [
+        "Early wording differed: Downing Street said the speed and nature suggested AI tools, while the Prime Minister said it was confirmed. The later GOV.UK text states it as a finding.",
+        "GOV.UK says the Information Commissioner was notified as a precaution and as the law requires. The ICO said it was engaging with DWP. That is a notification, not an investigation or penalty, so compliance is empty.",
+        "The actor is unidentified and it is not stated how AI was used."
+      ]
+    },
+    {
+      "key": "european-commission",
+      "verdict": "duplicate",
+      "reason": "Same event as INC-17591 (AIID 1847): same victim, same 22 October 2026 date and the same reported ARTEX link. That entry does not mention the EU Academy leak confirmed on 23 November. The Commission ties the leak to the same campaign, so it should be added to INC-17591 and not become a second entry.",
+      "duplicate_of": "INC-17591",
+      "related_ids": [],
+      "title": "AI-assisted cyberattack on the European Commission disrupts staff systems and leaks EU Academy user data",
+      "date": "2026-10-22",
+      "date_basis": "detection",
+      "disclosed_date": "2026-11-19",
+      "affected": "European Commission",
+      "country": "BE",
+      "sector": "Government (EU institution)",
+      "people_affected": null,
+      "people_affected_basis": null,
+      "description": "The European Commission detected an intrusion on 22 October 2026 and classed it as a cyberattack four days later. Several applications were taken offline, including the Sysper staff system. On 23 November the Commission confirmed that names and email addresses of EU Academy users had leaked in the same campaign. It said it had no evidence of a breach affecting Commission staff as a whole.",
+      "ai_role": "attacker-tool",
+      "ai_evidence": "confirmed",
+      "ai_evidence_by": "Victim, for use of a publicly available AI tool. The Commission has not named the tool. ARTEX is reported by Politico, citing CERT-EU findings; Euronews states the name without a source. CERT-EU itself said only that ARTEX use among bodies it serves was highly likely.",
+      "attack_type_suggestion": "data-exfiltration",
+      "actor": null,
+      "impact": {
+        "cia": [
+          "confidentiality",
+          "availability"
+        ],
+        "compliance": [],
+        "losses": [
+          {
+            "type": "Business interruption",
+            "status": "reported",
+            "note": "Staff HR, medical reimbursement and translation services were disrupted, with only partial restoration reported in early December.",
+            "source_url": "https://breachnews.com/cyber-attacks/european-commission-ai-cyberattack-artex-hr-systems/"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://breachnews.com/cyber-attacks/european-commission-ai-cyberattack-artex-hr-systems/",
+          "title": "European Commission Confirms AI-Driven Cyberattack That Took Staff Systems Offline",
+          "publisher": "BreachNews",
+          "published": "2026-11-19 (updated 2026-12-08)",
+          "kind": "news",
+          "opened": true,
+          "supports": "AI use confirmed, tool not named by the Commission, systems affected, EU Academy leak tied to the same campaign, EDPS informed"
+        },
+        {
+          "url": "https://www.euronews.com/next/2026/11/19/eu-commission-hit-by-large-scale-cyberattack-with-data-leakage-unknown",
+          "title": "EU Commission hit by large-scale cyberattack with data leakage unknown",
+          "publisher": "Euronews",
+          "published": "2026-11-19",
+          "kind": "news",
+          "opened": true,
+          "supports": "Publicly available AI tool per spokesperson; systems affected; EDPS and CERT-EU informed; no ransom demand"
+        },
+        {
+          "url": "https://www.infosecurity-magazine.com/news/commission-ai-attack-systems/",
+          "title": "European Commission Confirms AI-Driven Cyber-Attack Took Systems Offline",
+          "publisher": "Infosecurity Magazine",
+          "published": "2026-11-19",
+          "kind": "news",
+          "opened": true,
+          "supports": "Detected 22 Oct, confirmed as attack 26 Oct, AI tool confirmed by spokesperson, EDPS notified, no ransom demand"
+        },
+        {
+          "url": "https://ny1.com/nyc/all-boroughs/ap-top-news/2026/11/23/european-commission-warns-eu-academy-users-of-data-leak-after-ai-driven-cyberattack",
+          "title": "European Commission warns EU Academy users of data leak after AI-driven cyberattack",
+          "publisher": "Associated Press via NY1",
+          "published": "2026-11-23",
+          "kind": "news",
+          "opened": true,
+          "supports": "EU Academy leak is part of the same attack; CERT-EU wording on ARTEX"
+        }
+      ],
+      "open_questions": [
+        "As of the latest update found (8 Dec), the Commission had not named ARTEX or attributed the attack.",
+        "Date conflict: BreachNews and Infosecurity give 26 October for confirmation as an attack; Euronews gives 22 October for both detection and confirmation.",
+        "BreachNews says Euronews reported, from unnamed sources, a suspicion of a China-backed group. Unconfirmed, so actor is null.",
+        "The EDPS was informed; no investigation or penalty was found, so compliance is empty.",
+        "Sources to attach to INC-17591: BreachNews, Euronews, Infosecurity Magazine and AP. Its affected field lists threat actors and not the Commission."
+      ]
+    },
+    {
+      "key": "allstate",
+      "verdict": "import",
+      "reason": "Allstate's SEC filing reports suspicious activity from 18 November 2026 that the company now believes was AI-driven cyberattacks. No existing entry covers it, including those that mention ARTEX.",
+      "duplicate_of": null,
+      "related_ids": [],
+      "title": "Allstate attributes weeks of service outages to suspected AI-driven cyberattacks",
+      "date": "2026-11-18",
+      "date_basis": "detection",
+      "disclosed_date": "2026-12-15",
+      "affected": "Allstate",
+      "country": "US",
+      "sector": "Insurance",
+      "people_affected": null,
+      "people_affected_basis": null,
+      "description": "Allstate noticed suspicious activity in its systems from 18 November 2026 and took applications offline in response. Customer service, agent support and new sales were disrupted, while claims and roadside assistance ran on backup arrangements. In a 15 December securities filing the insurer said it believes AI-driven cyberattacks were responsible. The filing does not mention data theft and says the full scope is not yet known.",
+      "ai_role": "attacker-tool",
+      "ai_evidence": "suspected",
+      "ai_evidence_by": "Victim: the SEC filing says the company now believes the attacks were AI-driven, while the chief executive's customer letter states it as fact. No technical evidence published.",
+      "attack_type_suggestion": "other",
+      "actor": null,
+      "impact": {
+        "cia": [
+          "availability"
+        ],
+        "compliance": [],
+        "losses": [
+          {
+            "type": "Business interruption",
+            "status": "reported",
+            "note": "Customer service, agent support and new business sales were disrupted; the company does not consider the effect financially material.",
+            "source_url": "https://www.sec.gov/Archives/edgar/data/0000899051/000089905126000166/all-20261215.htm"
+          },
+          {
+            "type": "Reputational harm",
+            "status": "alleged",
+            "note": "TechCrunch says agents lost business partly because customers were frustrated and distrustful.",
+            "source_url": "https://techcrunch.com/2026/12/15/allstate-finally-admits-massive-tech-outage-was-caused-by-ai-driven-cyberattacks/"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://www.sec.gov/Archives/edgar/data/0000899051/000089905126000166/all-20261215.htm",
+          "title": "Form 8-K, Item 8.01",
+          "publisher": "The Allstate Corporation / US SEC",
+          "published": "2026-12-15",
+          "kind": "victim",
+          "opened": true,
+          "supports": "Dates, AI role as a belief, disruption, law enforcement notified, regulator inquiries, not considered material"
+        },
+        {
+          "url": "https://www.fox5atlanta.com/news/allstate-says-almost-continuous-ai-cyberattacks-caused-recent-outages",
+          "title": "Allstate says 'almost continuous' AI cyberattacks caused recent outages",
+          "publisher": "FOX 5 Atlanta",
+          "published": "2026-12-16",
+          "kind": "news",
+          "opened": true,
+          "supports": "Quotes the chief executive's customer letter, which states the AI role as fact; data exposure not confirmed"
+        },
+        {
+          "url": "https://techcrunch.com/2026/12/15/allstate-finally-admits-massive-tech-outage-was-caused-by-ai-driven-cyberattacks/",
+          "title": "Allstate finally admits massive tech outage was caused by AI-driven cyberattacks",
+          "publisher": "TechCrunch",
+          "published": "2026-12-15",
+          "kind": "news",
+          "opened": true,
+          "supports": "Filing contents, regulator inquiries, assistance payments to agents (from unnamed sources)"
+        }
+      ],
+      "open_questions": [
+        "Allstate says it is answering inquiries from regulatory authorities. None is named, so compliance is empty.",
+        "TechCrunch's sources say agents were offered 500 to 15,000 US dollars each. The loss list has no clear type for this, so it is recorded here only.",
+        "Allstate promised to make good customer losses; no amount is reported.",
+        "A search result mentioned a separate Allstate breach in July 2026. It was not opened and should not be merged with this event."
+      ]
+    },
+    {
+      "key": "vaudoise-assurances-vaudoise-versicherungen",
+      "verdict": "import",
+      "reason": "The insurer's own press release states that criminals using AI agents extracted personal data through an application connected to its systems. No existing entry covers it.",
+      "duplicate_of": null,
+      "related_ids": [],
+      "title": "Attackers using AI agents steal customer and claimant data from Swiss insurer Vaudoise",
+      "date": "2026-12-10",
+      "date_basis": "detection",
+      "disclosed_date": "2026-12-22",
+      "affected": "Vaudoise Assurances",
+      "country": "CH",
+      "sector": "Insurance",
+      "people_affected": null,
+      "people_affected_basis": null,
+      "description": "Swiss insurer Vaudoise discovered on 10 December 2026 that personal data had been stolen through an application linked to its systems. It says the criminals used AI agents. Most of the data was contact information for customers and claimants, with a smaller amount taken from claims reports. No customer-portal passwords were taken, and the affected systems were soon back in service.",
+      "ai_role": "attacker-tool",
+      "ai_evidence": "confirmed",
+      "ai_evidence_by": "Victim, stated as fact in its press release. No tool named and no technical evidence or independent confirmation published.",
+      "attack_type_suggestion": "data-exfiltration",
+      "actor": null,
+      "impact": {
+        "cia": [
+          "confidentiality"
+        ],
+        "compliance": [],
+        "losses": []
+      },
+      "sources": [
+        {
+          "url": "https://www.finanzwire.com/press-release/vaudoise-assurances-etr-la-vaudoise-assurances-confrontee-a-un-vol-de-donnees-gxDwG1VDlAS",
+          "title": "La Vaudoise Assurances confrontée à un vol de données",
+          "publisher": "Vaudoise Assurances via FinanzWire",
+          "published": "2026-12-22",
+          "kind": "victim",
+          "opened": true,
+          "supports": "AI agents, connected application, discovery date, data types, authorities notified"
+        },
+        {
+          "url": "https://www.bluewin.ch/en/news/cyberattack-on-vaudoise-insurer-warns-of-identity-theft-li.3725510",
+          "title": "Cyberattack on Vaudoise – Insurer Warns of Identity Theft",
+          "publisher": "blue News",
+          "published": "2026-12-22",
+          "kind": "news",
+          "opened": true,
+          "supports": "Repeats the company's account. Partly machine-written summary, so the company release is the source relied on"
+        },
+        {
+          "url": "https://www.swissinfo.ch/fre/la-liste-des-entreprises-pirat%c3%a9es-s%27allonge/92585192",
+          "title": "La liste des entreprises piratées s'allonge",
+          "publisher": "Keystone-ATS via Swissinfo",
+          "published": "2026-12-22",
+          "kind": "news",
+          "opened": true,
+          "supports": "Lists Ikea Switzerland, Vaudoise and Interhome as separate victims"
+        }
+      ],
+      "open_questions": [
+        "When the theft itself took place is not stated, only when it was discovered.",
+        "The connected application, the authorities notified and the number of people are not named.",
+        "Swissinfo reports Ikea Switzerland (via supplier Yotpo) and Interhome in the same article but gives no evidence of a shared supplier or campaign, so treat them as separate incidents."
+      ]
+    },
+    {
+      "key": "ivanti-neurons-itsm-cloud",
+      "verdict": "import",
+      "reason": "This was an actual intrusion, not only a vulnerability: a database of customer integration credentials was accessed and the credentials were used in customer tenants. Ivanti and Microsoft both assess that AI-driven tooling was used. No existing Ivanti, Storm-3429 or CVE-2026-126124 entry exists.",
+      "duplicate_of": null,
+      "related_ids": [],
+      "title": "Attackers take customer integration credentials from Ivanti's cloud ITSM service and use them in Microsoft 365 tenants",
+      "date": "2026-12-17",
+      "date_basis": "detection",
+      "disclosed_date": "2026-12-21",
+      "affected": "Ivanti (Neurons for ITSM cloud) and its customers",
+      "country": "US",
+      "sector": "Technology (IT service management software)",
+      "people_affected": null,
+      "people_affected_basis": null,
+      "description": "Ivanti saw suspicious activity in its hosted IT service management platform from 17 December 2026 and suspended the whole cloud service on 21 December. A database holding credentials that customers had shared for integrations was accessed. Microsoft observed the actor it calls Storm-3429 signing in to customer Entra ID tenants with such credentials, mapping accounts, searching mailboxes and adding its own secrets for later access. Ivanti said it did not believe a zero-day flaw was involved.",
+      "ai_role": "attacker-tool",
+      "ai_evidence": "suspected",
+      "ai_evidence_by": "Vendor and victim: Microsoft assesses that an agentic offensive framework automated the activity, and Ivanti attributes it to AI-driven tools including ARTEX. The Hacker News notes that Ivanti's advisory gives no evidence for this.",
+      "attack_type_suggestion": "data-exfiltration",
+      "actor": "Storm-3429 (Microsoft designation)",
+      "impact": {
+        "cia": [
+          "confidentiality",
+          "integrity",
+          "availability"
+        ],
+        "compliance": [],
+        "losses": [
+          {
+            "type": "Business interruption",
+            "status": "reported",
+            "note": "The entire hosted ITSM service was suspended with no restoration date given.",
+            "source_url": "https://thehackernews.com/2026/12/ivanti-takes-cloud-itsm-offline-after.html"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://www.microsoft.com/en-us/security/blog/2026/12/22/storm-3429-aofs-targets-ivanti-integration-credentials-microsoft-graph-reconnaissance-mailbox-access/",
+          "title": "Storm-3429 uses AOFs and targets Ivanti integration credentials for Microsoft Graph reconnaissance and mailbox access",
+          "publisher": "Microsoft",
+          "published": "2026-12-23 (page timestamp; URL dated 22 Dec)",
+          "kind": "vendor",
+          "opened": true,
+          "supports": "Intrusion chain, timeline, added credentials, AI framework assessment"
+        },
+        {
+          "url": "https://thehackernews.com/2026/12/ivanti-takes-cloud-itsm-offline-after.html",
+          "title": "Ivanti Takes Cloud ITSM Offline After Attackers Use Stolen Credentials to Access Microsoft 365",
+          "publisher": "The Hacker News",
+          "published": "2026-12-21",
+          "kind": "news",
+          "opened": true,
+          "supports": "Credential database, dates, ARTEX attribution, no link to CVE-2026-126124"
+        },
+        {
+          "url": "https://thehackernews.com/2026/12/microsoft-links-ivanti-credential-abuse.html",
+          "title": "Microsoft Links Ivanti Credential Abuse to Suspected AI-Assisted Storm-3429 Campaign",
+          "publisher": "The Hacker News",
+          "published": "2026-12-22",
+          "kind": "news",
+          "opened": true,
+          "supports": "Ivanti's 22 Dec clarification; hundreds of customers report attempted use"
+        },
+        {
+          "url": "https://www.techtarget.com/news/ivanti-cloud-itsm-outage-continues-following-security-incident/886593/",
+          "title": "Ivanti Cloud ITSM outage continues following security incident",
+          "publisher": "TechTarget",
+          "published": "2026-12-22",
+          "kind": "news",
+          "opened": true,
+          "supports": "Credential database accessed; first activity 17 Dec; AI tools including ARTEX per Ivanti; still suspended on 22 Dec; CVE not linked"
+        }
+      ],
+      "open_questions": [
+        "Scope statements differ: a handful of customers with possibly affected data, one customer with ticket data affected, and hundreds reporting attempted use of the credentials.",
+        "Start of the tenant sign-ins differs: Microsoft's blog gives 18 December, its earlier post 19 December.",
+        "How the attackers first entered Ivanti's platform is not established.",
+        "CVE-2026-126124 is a separate ITSM flaw; no source links it to this intrusion.",
+        "Country is Ivanti's home country; affected customers are not listed by country. Treat customer tenants as one event unless a named victim discloses its own incident.",
+        "Ivanti's own advisory was read only through press quotation.",
+        "Suspension date: Microsoft's timeline puts Ivanti's advisory at 03:20 UTC on 21 December; The Hacker News, dated 21 December, says the suspension was announced at 03:22 UTC the day before.",
+        "INC-17356 (ConnectWise customers' Microsoft 365, October 2026) follows a similar pattern but names a different supplier and an earlier date, so it is not treated as the same event."
+      ]
+    },
+    {
+      "key": "nasa",
+      "verdict": "import",
+      "reason": "Reuters reviewed the intruders' exposed data, checked it against security firms' data, and reports how their AI tools helped compromise about 80 US government bodies. Use one campaign entry, not a NASA entry: one pair of hackers and one flaw are behind all the victims, and NASA has not confirmed a breach. The corpus has no entry for CVE-2026-142748 or CVE-2026-105519. INC-17597 (US intelligence agencies, 24 November 2026) has different victims and predates the flaw's disclosure, so it is a separate event.",
+      "duplicate_of": null,
+      "related_ids": [],
+      "title": "Hackers using AI tools exploit a Microsoft IIS flaw against about 80 US government bodies, reportedly including NASA",
+      "date": "2026-12",
+      "date_basis": "incident",
+      "disclosed_date": "2026-12-14",
+      "affected": "About 80 US federal, state and local government bodies, reportedly including NASA, the Department of Energy and the Patent and Trademark Office",
+      "country": "US",
+      "sector": "Government",
+      "people_affected": null,
+      "people_affected_basis": null,
+      "description": "Two hackers used AI tools to exploit a newly disclosed Microsoft IIS weakness against about 80 US federal, state and local bodies in December 2026, according to attacker data reviewed by Reuters. The pair had left that data exposed online, where security firms found it. The records point to stolen credentials and mailbox files at NASA, which did not confirm an intrusion. The Patent Office confirmed a deliberate intrusion with very limited impact, and Kentucky said it had isolated a server after malicious activity.",
+      "ai_role": "attacker-tool",
+      "ai_evidence": "suspected",
+      "ai_evidence_by": "Journalist (Reuters, from the attackers' own logs) and security vendors SOCRadar, Hudson Rock and Infrawatch. No victim agency has confirmed the AI role.",
+      "attack_type_suggestion": "rce",
+      "actor": null,
+      "impact": {
+        "cia": [
+          "confidentiality"
+        ],
+        "compliance": [],
+        "losses": []
+      },
+      "sources": [
+        {
+          "url": "https://virginiabusiness.com/ai-hacking-wave-hits-nasa-energy-department-patent-office/",
+          "title": "US space, energy and patent agencies hit by new AI hacking wave, data shows",
+          "publisher": "Reuters via Virginia Business",
+          "published": "2026-12-14",
+          "kind": "news",
+          "opened": true,
+          "supports": "Victims, AI role, evidence base, agency responses, NASA data"
+        },
+        {
+          "url": "https://www.fox5dc.com/news/nasa-federal-agencies-cyberattack-campaign",
+          "title": "NASA, federal agencies hit in AI-powered cyberattack campaign",
+          "publisher": "FOX 5 DC (citing Reuters and AP)",
+          "published": "2026-12-15",
+          "kind": "news",
+          "opened": true,
+          "supports": "AP reporting: Infrawatch count of over 80 servers in 13 hours; Patent Office statement"
+        },
+        {
+          "url": "https://policyquant.com/news/nasa-energy-patent-office-ai-hacks-iis-nemesiis-cisa-kev-2026/",
+          "title": "NASA, Energy Dept and Patent Office Among Nearly 80 Hit in AI-Driven Hacks",
+          "publisher": "PolicyQuant",
+          "published": "2026-12-14",
+          "kind": "other",
+          "opened": true,
+          "supports": "CVE-2026-142748 (NemesIIS); CISA KEV listing on 9 December"
+        },
+        {
+          "url": "https://www.bitdefender.com/en-au/blog/businessinsights/nemesiis-ai-agents-join-edge-exploitation-playbook-in-four-hours",
+          "title": "NemesIIS: AI Agents Joined the Edge Exploitation Playbook in Four Hours",
+          "publisher": "Bitdefender",
+          "published": "2026-12-10",
+          "kind": "vendor",
+          "opened": true,
+          "supports": "Context on suspected agentic activity in wider exploitation of the flaw; does not cover these victims"
+        },
+        {
+          "url": "https://socradar.io/blog/global-nemesiis-campaign-cve-2026-142748/",
+          "title": null,
+          "publisher": "SOCRadar",
+          "published": null,
+          "kind": "vendor",
+          "opened": false,
+          "supports": "Not used: site returned 403"
+        }
+      ],
+      "open_questions": [
+        "NASA and the Department of Energy have not confirmed an intrusion; only the Patent Office and Kentucky acknowledged one.",
+        "ai_evidence could be argued up to confirmed, because the attackers' logs were independently reviewed.",
+        "A search summary of SOCRadar's report says ARTEX agents mostly did reconnaissance while intrusions were done by hand. It may concern a different operator, and the report could not be opened.",
+        "The exact intrusion dates are not given. The Patent Office detected its intrusion on 10 December, and exploitation followed Microsoft's early-December disclosure.",
+        "The Reuters text does not name the CVE; that link rests on PolicyQuant.",
+        "If NASA later confirms its own intrusion with separate facts, it could be split out as a related entry."
+      ]
+    },
+    {
+      "key": "interbank-peru",
+      "verdict": "import",
+      "reason": "Bank message and regulator testimony to Congress both support the attack and the AI role. No matching organisation, supplier or source URL in data/incidents.json. A distinct victim event.",
+      "duplicate_of": null,
+      "related_ids": [],
+      "title": "Interbank (Peru) shut down its banking channels during an AI-assisted attack aimed at its internal keys",
+      "date": "2026-12-20",
+      "date_basis": "incident",
+      "disclosed_date": "2026-12-23",
+      "affected": "Interbank",
+      "country": "PE",
+      "sector": "Financial services",
+      "people_affected": null,
+      "people_affected_basis": null,
+      "description": "Interbank, a Peruvian bank, switched off its digital and physical channels on 20 December 2026 after detecting an attack it described as strengthened by AI. The banking regulator (SBS) told Congress that the attackers wanted the internal keys used to move aggregated transactions and that a tool called Artex was used. ATMs, agents and card purchases returned after about five hours, while the app and online banking were down for about 25 hours. SBS said its preliminary information showed no effect on customer data or accounts.",
+      "ai_role": "attacker-tool",
+      "ai_evidence": "confirmed",
+      "ai_evidence_by": "Victim (customer message, 23 Dec) and banking regulator SBS (names the tool as Artex). Interbank has not named a tool. No forensic report published.",
+      "attack_type_suggestion": "other",
+      "actor": null,
+      "impact": {
+        "cia": [
+          "availability"
+        ],
+        "compliance": [
+          {
+            "regime": "SBS (banking supervisor) supervision and required independent forensic audit",
+            "status": "investigation",
+            "source_url": "https://rpp.pe/economia/economia/sbs-sobre-ciberataque-a-interbank-querian-capturar-las-claves-de-manejo-del-banco-que-mueven-todas-las-transacciones-agregadas-noticia-1724168"
+          },
+          {
+            "regime": "BCRP (central bank) payment incident notification rules",
+            "status": "cited",
+            "source_url": "https://elcomercio.pe/economia/peru/bcr-sobre-caso-interbank-si-hubo-un-ciberataque-noticia/"
+          },
+          {
+            "regime": "Indecopi (consumer protection) preliminary investigation",
+            "status": "investigation",
+            "source_url": "https://infomercado.pe/interbank-reconoce-ciberataque-potenciado-por-inteligencia-artificial/"
+          }
+        ],
+        "losses": [
+          {
+            "type": "Business interruption",
+            "status": "reported",
+            "note": "Channels offline from 20 Dec, with the last services restored on 22 Dec; bank promised to refund related customer charges.",
+            "source_url": "https://infomercado.pe/interbank-reconoce-ciberataque-potenciado-por-inteligencia-artificial/"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://rpp.pe/economia/economia/sbs-sobre-ciberataque-a-interbank-querian-capturar-las-claves-de-manejo-del-banco-que-mueven-todas-las-transacciones-agregadas-noticia-1724168",
+          "title": "SBS revela qué pasó en ciberataque a Interbank",
+          "publisher": "RPP",
+          "published": "2026-12-23",
+          "kind": "news",
+          "opened": true,
+          "supports": "Regulator testimony, Artex, keys, outage times, forensic audit"
+        },
+        {
+          "url": "https://forbes.pe/negocios/2026-12-23/interbank-admite-que-recibio-un-intento-de-ciberataque-decidio-apagar-sus-canales-para-reforzar-sus-sistemas/",
+          "title": "Interbank admite que recibió un intento de ciberataque",
+          "publisher": "Forbes Perú",
+          "published": "2026-12-23",
+          "kind": "news",
+          "opened": true,
+          "supports": "Quotes the bank message, including the AI statement"
+        },
+        {
+          "url": "https://elcomercio.pe/economia/peru/bcr-sobre-caso-interbank-si-hubo-un-ciberataque-noticia/",
+          "title": "BCR sobre caso Interbank: \"Sí hubo un ciberataque\"",
+          "publisher": "El Comercio",
+          "published": "2026-12-23",
+          "kind": "news",
+          "opened": true,
+          "supports": "Central bank account and possible sanction"
+        },
+        {
+          "url": "https://elcomercio.pe/economia/peru/sergio-espinoza-superintendente-de-la-sbs-sobre-caso-interbank-no-ha-habido-afectacion-de-la-informacion-ni-de-las-cuentas-de-las-personas-noticia/",
+          "title": "Superintendente de la SBS sobre caso Interbank",
+          "publisher": "El Comercio",
+          "published": "2026-12-23",
+          "kind": "news",
+          "opened": true,
+          "supports": "Preliminary finding of no customer impact; capital requirement"
+        },
+        {
+          "url": "https://infomercado.pe/interbank-reconoce-ciberataque-potenciado-por-inteligencia-artificial/",
+          "title": "Interbank reconoce ciberataque potenciado por inteligencia artificial",
+          "publisher": "Infomercado",
+          "published": "2026-12-23",
+          "kind": "news",
+          "opened": true,
+          "supports": "Timeline, refunds, Indecopi investigation"
+        },
+        {
+          "url": "https://www.swissinfo.ch/spa/ciberataque-con-ia-llev%c3%b3-a-un-banco-peruano-a-apagar-dos-d%c3%adas-sus-canales-digitales/92590438",
+          "title": "Ciberataque con IA llevó a un banco peruano a apagar dos días sus canales digitales",
+          "publisher": "EFE via swissinfo.ch",
+          "published": "2026-12-23",
+          "kind": "news",
+          "opened": true,
+          "supports": "Bank confirmation and AI role"
+        },
+        {
+          "url": "https://www.infobae.com/peru/2026/12/23/interbank-en-el-foco-de-la-comision-de-economia-piden-acciones-para-proteger-ante-hackeos/",
+          "title": "Interbank en el foco de la Comisión de Economía",
+          "publisher": "Infobae",
+          "published": "2026-12-23",
+          "kind": "news",
+          "opened": true,
+          "supports": "Central bank timeline; bank message on AI"
+        },
+        {
+          "url": "https://hackerhoy.com/hacking/interbank-ciberataque-ia-artex-llaves-banco-peru-canales/",
+          "title": "Interbank apagó sus canales por un ciberataque con IA que buscaba las llaves del banco",
+          "publisher": "HackerHoy",
+          "published": "2026-12-24",
+          "kind": "news",
+          "opened": true,
+          "supports": "Repeats SBS on Artex; 65 UIT figure; refunds"
+        }
+      ],
+      "open_questions": [
+        "Conflict: SBS material says internal keys were exposed; other accounts say the shutdown stopped the attackers from capturing them. Confidentiality is therefore not listed.",
+        "Conflict: the bank first told the central bank it was emergency maintenance, while SBS says it was told of an attack from the first day.",
+        "SBS mentioned over S/200 million of extra operational-risk capital for Interbank; the source says it was not tied only to specific events, so it is not recorded as a penalty.",
+        "Not to be confused with the 2024 Interbank customer data breach.",
+        "Conflict: the maximum central bank fine is given as 61 UIT (El Comercio) or 65 UIT (HackerHoy). BCRP is evaluating whether rules were broken; no sanction procedure or fine is reported.",
+        "Conflict on recovery: ATMs and cards returned Sunday night (SBS, Forbes) or late Monday (EFE); app and online banking returned Monday 15:00 (SBS) or during Tuesday (EFE, Infomercado for the app).",
+        "Sources variously call it an attack, an attempted attack or a threat. SBS says its view that customer data was not affected is preliminary.",
+        "INC-17357 and INC-17591 also name ARTEX. That is a possible shared tool, not evidence of a shared event or actor."
+      ]
+    },
+    {
+      "key": "csg-systems-csg-forte",
+      "verdict": "import",
+      "reason": "Attack and outage are well supported. The AI role comes from a CSG statement of 18 Dec, quoted in full by ForeThreat and repeated by Hemlane; CSG hedged it as a belief. No matching organisation, supplier or source URL in data/incidents.json.",
+      "duplicate_of": null,
+      "related_ids": [],
+      "title": "CSG took billing and payment systems offline after a suspected AI-assisted cyberattack",
+      "date": "2026-12-17",
+      "date_basis": "disclosure",
+      "disclosed_date": "2026-12-17",
+      "affected": "CSG Systems International; CSG Forte; organisations that use its billing and payment services",
+      "country": "US",
+      "sector": "Payments and billing software",
+      "people_affected": null,
+      "people_affected_basis": null,
+      "description": "CSG, a billing and payments supplier, took systems offline after a cyberattack that it said it believed was AI-assisted. Its CSG Forte payment unit opened an incident on 17 December 2026, and customers including property platforms, local governments and a water utility reported disrupted payments or billing. Services began to return in stages from 20 December and recovery was still under way on 25 December. CSG said it was working with the FBI and could not yet say whether data was affected.",
+      "ai_role": "attacker-tool",
+      "ai_evidence": "suspected",
+      "ai_evidence_by": "Victim (CSG statement of 18 Dec, worded as a belief). CSG gave no explanation of how AI was used.",
+      "attack_type_suggestion": "other",
+      "actor": null,
+      "impact": {
+        "cia": [
+          "availability"
+        ],
+        "compliance": [],
+        "losses": [
+          {
+            "type": "Business interruption",
+            "status": "reported",
+            "note": "CSG services offline from about 17 Dec and restored in stages from 20 Dec.",
+            "source_url": "https://www.csgi.com/csg-service-update/"
+          },
+          {
+            "type": "Supplier business interruption",
+            "status": "reported",
+            "note": "Rent platforms, local governments and utilities lost payment or billing functions.",
+            "source_url": "https://dysruptionhub.com/csg-forte-cyber-government-payments/"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://www.csgi.com/csg-service-update/",
+          "title": "CSG Service Update",
+          "publisher": "CSG",
+          "published": "2026-12-25",
+          "kind": "victim",
+          "opened": true,
+          "supports": "Cyber incident, staged recovery, not all customers affected. Current page has no AI wording"
+        },
+        {
+          "url": "https://web.archive.org/web/20261220074302/https://www.csgi.com/csg-service-update",
+          "title": "CSG Service Update (archived, 19 Dec update)",
+          "publisher": "CSG via Wayback Machine",
+          "published": "2026-12-19",
+          "kind": "victim",
+          "opened": true,
+          "supports": "Cyberattack, FBI involvement. No AI wording"
+        },
+        {
+          "url": "https://www.forethreat.com/news/csg-forte-security-outage-dec-2026/",
+          "title": "CSG says services are coming back online in stages after cyberattack",
+          "publisher": "ForeThreat",
+          "published": "2026-12-19",
+          "kind": "news",
+          "opened": true,
+          "supports": "Quotes the 18 Dec CSG statement on AI; timeline"
+        },
+        {
+          "url": "https://hemlane.com/resources/csg-forte-cyberattack-rent-payments/",
+          "title": "What the CSG Forte Cyberattack Means for Rent Payments",
+          "publisher": "Hemlane",
+          "published": "2026-12-21",
+          "kind": "other",
+          "opened": true,
+          "supports": "Repeats the AI statement from ForeThreat and notes its removal; customer effects"
+        },
+        {
+          "url": "https://dysruptionhub.com/csg-forte-cyber-government-payments/",
+          "title": "CSG Forte cyber incident disrupts rent and public payments",
+          "publisher": "DysruptionHub",
+          "published": "2026-12-18",
+          "kind": "news",
+          "opened": true,
+          "supports": "Named downstream disruptions"
+        },
+        {
+          "url": "https://www.govtech.com/security/cyber-attack-disrupts-water-bills-in-greensboro-n-c",
+          "title": "Cyber Attack Disrupts Water Bills in Greensboro, N.C.",
+          "publisher": "News & Record via GovTech",
+          "published": "2026-12-22",
+          "kind": "news",
+          "opened": true,
+          "supports": "Downstream effect on a city utility; data exposure unknown"
+        }
+      ],
+      "open_questions": [
+        "The CSG page holding the AI statement was not seen directly: the page is overwritten with each update, and the archived copy found is from after 18 Dec. The AI claim rests on one outlet quoting it.",
+        "When the attack itself began is not stated; status page trouble started late 16 Dec Pacific / 1:25 AM ET 17 Dec.",
+        "Whether data was exposed is unknown.",
+        "Downstream customers are one event with CSG, not separate incidents.",
+        "One further search for the 18 Dec AI statement found no other outlet that carries it."
+      ]
+    },
+    {
+      "key": "alteryx-one",
+      "verdict": "import",
+      "reason": "The victim status page states both the attack and the AI role. Single source; no independent reporting found. No matching organisation, supplier or source URL in data/incidents.json.",
+      "duplicate_of": null,
+      "related_ids": [],
+      "title": "Alteryx paused shared cloud processing in Alteryx One after an attack it described as AI-based",
+      "date": "2026-12-13",
+      "date_basis": "detection",
+      "disclosed_date": "2026-12-18",
+      "affected": "Alteryx (Alteryx One platform)",
+      "country": "US",
+      "sector": "Data analytics software",
+      "people_affected": null,
+      "people_affected_basis": null,
+      "description": "Alteryx found unexpected activity on its Alteryx One platform on 13 December 2026 and took cloud jobs on shared infrastructure offline. It later said it was responding to an AI-based attack and had notified a small number of customers whose tokens appeared to be involved. The company reported no sign that personal or customer-uploaded data was accessed. Shared processing was running again in all regions by 22 December.",
+      "ai_role": "attacker-tool",
+      "ai_evidence": "confirmed",
+      "ai_evidence_by": "Victim (status page update). The AI role is stated by the victim; no technical evidence or independent verification has been published.",
+      "attack_type_suggestion": "other",
+      "actor": null,
+      "impact": {
+        "cia": [
+          "availability"
+        ],
+        "compliance": [],
+        "losses": [
+          {
+            "type": "Business interruption",
+            "status": "reported",
+            "note": "Shared cloud jobs were unavailable or paused from 13 Dec until 22 Dec.",
+            "source_url": "https://status.alteryxcloud.com/"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://status.alteryxcloud.com/",
+          "title": "Alteryx One Status",
+          "publisher": "Alteryx",
+          "published": "2026-12-18",
+          "kind": "victim",
+          "opened": true,
+          "supports": "AI-based attack, tokens, paused services, no data access found, restoration"
+        }
+      ],
+      "open_questions": [
+        "Tokens of some customers appear to have been involved; what they allowed is not stated, so confidentiality is not listed.",
+        "The AI statement is stamped 18 Dec 02:09 UTC, which is 17 Dec in US time zones.",
+        "Alteryx trust page, opened, does not mention this incident.",
+        "The status page is a live page: archive it before import."
+      ]
+    },
+    {
+      "key": "austria-dsn",
+      "verdict": "import",
+      "reason": "The Austrian Interior Ministry statement supports the event and the AI role; ORF and news.at report it. No matching organisation, supplier or source URL in data/incidents.json.",
+      "duplicate_of": null,
+      "related_ids": [],
+      "title": "AI-driven attack wave on Microsoft web servers reached part of the network of Austria's DSN intelligence service",
+      "date": "2026-12",
+      "date_basis": "incident",
+      "disclosed_date": "2026-12-16",
+      "affected": "Direktion Staatsschutz und Nachrichtendienst (DSN), Austrian Interior Ministry",
+      "country": "AT",
+      "sector": "Government",
+      "people_affected": null,
+      "people_affected_basis": null,
+      "description": "Austria's Interior Ministry said on 16 December 2026 that part of the network of the domestic intelligence service DSN was hit in a worldwide wave of AI-driven attacks on Microsoft web server technology. Attackers used AI-supported tools to find vulnerable systems automatically and attack them at high speed. The ministry was checking which data on unclassified systems was affected. It said networks for classified information and international exchange were not touched.",
+      "ai_role": "attacker-tool",
+      "ai_evidence": "confirmed",
+      "ai_evidence_by": "Victim and government authority (Interior Ministry, which includes the DSN). The AI role is stated by the victim; no technical evidence or independent verification has been published.",
+      "attack_type_suggestion": "other",
+      "actor": null,
+      "impact": {
+        "cia": [],
+        "compliance": [],
+        "losses": []
+      },
+      "sources": [
+        {
+          "url": "https://www.bmi.gv.at/news50cc.html?id=6a53575a534b494d372f553d",
+          "title": "Information zu internationalen und nationalen KI-generierten Bot-Angriffen auf Microsoft-Technologie",
+          "publisher": "Bundesministerium für Inneres",
+          "published": "2026-12-16",
+          "kind": "victim",
+          "opened": true,
+          "supports": "Event, AI role, scope, unaffected networks"
+        },
+        {
+          "url": "https://orf.at/stories/3451234/",
+          "title": "Staatsschutz von KI-generierten Angriffen betroffen",
+          "publisher": "ORF",
+          "published": "2026-12-16",
+          "kind": "news",
+          "opened": true,
+          "supports": "Reports the ministry statement"
+        },
+        {
+          "url": "https://www.news.at/politik/ki-generierte-angriffe-auf-staatsschutz",
+          "title": "KI-generierte Angriffe auf Staatsschutz",
+          "publisher": "News.at",
+          "published": "2026-12-16",
+          "kind": "news",
+          "opened": true,
+          "supports": "Reports the ministry statement and political reaction"
+        },
+        {
+          "url": "https://ransomnews.com/austria-dsn-cyberattack-2026/",
+          "title": "Austria confirms cyberattack on intelligence service",
+          "publisher": "Ransomnews",
+          "published": "2026-12-17",
+          "kind": "news",
+          "opened": true,
+          "supports": "Lists what the ministry left open"
+        }
+      ],
+      "open_questions": [
+        "Campaign: the ministry places the DSN attack in a worldwide AI-driven wave exploiting a flaw in Microsoft web server technology, says many Austrian bodies were hit, and in the same passage mentions over 80 US government bodies. It gives no CVE and does not say outright that the US cases used the same flaw. No entry for the campaign was found in the dataset. The \"nasa\" candidate in group B may be the same campaign; no source opened here links the two by name.",
+        "No CVE or product name given.",
+        "Exact attack date not given.",
+        "Whether data was accessed or copied is still being checked, so no confidentiality impact is listed.",
+        "ORF says the ministry statement came the day before its 16 Dec article; the ministry page is dated 16 Dec, 15:30, and that date is used."
+      ]
+    },
+    {
+      "key": "sparda-bank-baden-wurttemberg",
+      "verdict": "import",
+      "reason": "The bank's own notice, quoted by Stuttgarter Zeitung, states the attack and the use of AI. Only one news outlet found. No matching organisation, supplier or source URL in data/incidents.json.",
+      "duplicate_of": null,
+      "related_ids": [],
+      "title": "Sparda-Bank Baden-Württemberg debit card service suspended after a cyberattack that used AI",
+      "date": "2026-12-22",
+      "date_basis": "disclosure",
+      "disclosed_date": "2026-12-22",
+      "affected": "Sparda-Bank Baden-Württemberg (Blue Debit card), through an unnamed service provider",
+      "country": "DE",
+      "sector": "Financial services",
+      "people_affected": null,
+      "people_affected_basis": "Bank gives cards, not people: a low four-digit number of cards.",
+      "description": "Sparda-Bank Baden-Württemberg told customers on 22 December 2026 that its service provider had suspended the Blue Debit card as a precaution after a cyberattack that used AI. The cards could not be used in shops or online, and the number affected was in the low thousands. Shop payments and cash withdrawals worked again on 23 December, while online purchases stayed limited. The bank said no customer data was taken and that it did not think it was the specific target.",
+      "ai_role": "attacker-tool",
+      "ai_evidence": "confirmed",
+      "ai_evidence_by": "Victim (bank website notice, quoted by Stuttgarter Zeitung). The AI role is stated by the victim; no technical evidence or independent verification has been published.",
+      "attack_type_suggestion": "other",
+      "actor": null,
+      "impact": {
+        "cia": [
+          "availability"
+        ],
+        "compliance": [],
+        "losses": [
+          {
+            "type": "Supplier business interruption",
+            "status": "reported",
+            "note": "Provider suspended Blue Debit, so the bank's customers could not use those cards until 23 Dec.",
+            "source_url": "https://www.stuttgarter-zeitung.de/wirtschaft/sparda-bank-baden-wuerttemberg-cyberangriff-auf-sparda-bank-abgewehrt-eine-einschraenkung-besteht-aber-noch-79892620.html"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://www.stuttgarter-zeitung.de/wirtschaft/sparda-bank-baden-wuerttemberg-cyberangriff-auf-sparda-bank-welche-massnahmen-sie-jetzt-empfiehlt-79888660.html",
+          "title": "Cyberangriff auf Sparda-Bank – welche Maßnahmen sie jetzt empfiehlt",
+          "publisher": "Stuttgarter Zeitung",
+          "published": "2026-12-22",
+          "kind": "news",
+          "opened": true,
+          "supports": "Quotes the bank notice on AI; card numbers; no customer data; authorities informed"
+        },
+        {
+          "url": "https://www.stuttgarter-zeitung.de/wirtschaft/sparda-bank-baden-wuerttemberg-cyberangriff-auf-sparda-bank-abgewehrt-eine-einschraenkung-besteht-aber-noch-79892620.html",
+          "title": "Cyberangriff auf Sparda-Bank abgewehrt – eine Einschränkung besteht aber noch",
+          "publisher": "Stuttgarter Zeitung",
+          "published": "2026-12-23",
+          "kind": "news",
+          "opened": true,
+          "supports": "Restoration and remaining limits"
+        },
+        {
+          "url": "https://www.sparda-bw.de/",
+          "title": "Sparda-Bank Baden-Württemberg home page",
+          "publisher": "Sparda-Bank Baden-Württemberg",
+          "published": null,
+          "kind": "victim",
+          "opened": true,
+          "supports": "Blue Debit outage mostly fixed; the text seen does not mention the attack or AI"
+        },
+        {
+          "url": "https://kopexa.com/en/cyberangriff-radar",
+          "title": "Cyberattack Radar (Sparda-Bank entry)",
+          "publisher": "Kopexa",
+          "published": "2026-12-22",
+          "kind": "other",
+          "opened": true,
+          "supports": "Classifies the entry point as a third party; provider not named; notes the bank later dropped the cause from its notice"
+        }
+      ],
+      "open_questions": [
+        "Attack date not stated; 22 Dec is when it was announced.",
+        "Who was breached: the bank notice, as quoted, says its provider suspended the card after the attack but not whose systems were hit. Kopexa, a secondary tracker, places the attack at the provider. The provider is not named.",
+        "Other customers of the provider may be affected; the bank had no information."
+      ]
+    },
+    {
+      "key": "dias-greece",
+      "verdict": "import",
+      "reason": "Company statement, printed in full by LiFO and Ta Nea and reported by Kathimerini, supports the event and the AI role. No matching organisation, supplier or source URL in data/incidents.json.",
+      "duplicate_of": null,
+      "related_ids": [],
+      "title": "Greek interbank payment operator DIAS reported a limited personal data leak in an attack using AI tools",
+      "date": "2026-12-21",
+      "date_basis": "detection",
+      "disclosed_date": "2026-12-24",
+      "affected": "DIAS Interbanking Systems",
+      "country": "GR",
+      "sector": "Financial services",
+      "people_affected": null,
+      "people_affected_basis": "Not disclosed; the company calls the leak small in scale.",
+      "description": "DIAS, which runs Greece's interbank payment system, detected a cyberattack involving AI tools on the morning of 21 December 2026. Its investigation found that names, mobile numbers, tax numbers and IBANs had leaked, which it described as limited in scale. The company said payment services kept running and no accounts or balances were changed. The investigation was continuing when it announced the attack on 24 December.",
+      "ai_role": "attacker-tool",
+      "ai_evidence": "confirmed",
+      "ai_evidence_by": "Victim (company statement). The AI role is stated by the victim; no technical evidence or independent verification has been published.",
+      "attack_type_suggestion": "data-exfiltration",
+      "actor": null,
+      "impact": {
+        "cia": [
+          "confidentiality"
+        ],
+        "compliance": [],
+        "losses": []
+      },
+      "sources": [
+        {
+          "url": "https://www.ekathimerini.com/news/1325544/dias-interbank-payment-system-targeted-in-ai-assisted-cyberattack/",
+          "title": "DIAS interbank payment system targeted in AI-assisted cyberattack",
+          "publisher": "eKathimerini",
+          "published": "2026-12-24",
+          "kind": "news",
+          "opened": true,
+          "supports": "Event, AI role, data types, no payment disruption"
+        },
+        {
+          "url": "https://www.lifo.gr/now/greece/kybernoepithesi-me-ai-sto-systima-dias-ypirxe-mikri-diarroi-se-afm-kai-iban",
+          "title": "Κυβερνοεπίθεση με AI στο σύστημα ΔΙΑΣ",
+          "publisher": "LiFO",
+          "published": "2026-12-24",
+          "kind": "news",
+          "opened": true,
+          "supports": "Prints the company statement"
+        },
+        {
+          "url": "https://www.tanea.gr/2026/12/24/greece/kyvernoepithesi-sti-dias-me-texniti-noimosyni-dierreysan-afm-iban-kai-prosopika-dedomena/",
+          "title": "Κυβερνοεπίθεση στη ΔΙΑΣ με τεχνητή νοημοσύνη",
+          "publisher": "Ta Nea",
+          "published": "2026-12-24",
+          "kind": "news",
+          "opened": true,
+          "supports": "Prints the company statement"
+        }
+      ],
+      "open_questions": [
+        "Number of people affected not disclosed.",
+        "The lead cites Mononews for an intrusion on the evening of 20 Dec. That report was not found, so the date is unconfirmed.",
+        "No statement was seen on the DIAS home page.",
+        "No notification to the data protection authority is mentioned in the sources opened."
+      ]
+    },
+    {
+      "key": "fimlab",
+      "verdict": "import",
+      "reason": "The victim notice states the breach and that the break-in method was identified as AI-assisted; Yle reports the same with a CEO interview. No matching organisation, supplier or source URL in data/incidents.json.",
+      "duplicate_of": null,
+      "related_ids": [],
+      "title": "AI-assisted breach of Finnish laboratory company Fimlab exposed data from about 500 order forms",
+      "date": "2026-12-22",
+      "date_basis": "disclosure",
+      "disclosed_date": "2026-12-22",
+      "affected": "Fimlab Laboratoriot; customers of Finnish wellbeing services counties",
+      "country": "FI",
+      "sector": "Healthcare",
+      "people_affected": null,
+      "people_affected_basis": "Sources give about 500 forms, not a number of people. Up to about 20 of those affected are customers of the Pohde county.",
+      "description": "An outsider broke into the system behind Fimlab's online form service and downloaded data that customers had entered when ordering sampling supplies. About 500 forms completed after 1 October 2025 were affected, with names, personal identity codes, contact details and order information. Laboratory results were not included. Fimlab closed the service, said the break-in method was AI-assisted, and notified the police, the data protection ombudsman and the national cyber security centre.",
+      "ai_role": "attacker-tool",
+      "ai_evidence": "confirmed",
+      "ai_evidence_by": "Victim (company notice and CEO). The AI role is stated by the victim; no technical evidence or independent verification has been published.",
+      "attack_type_suggestion": "data-exfiltration",
+      "actor": null,
+      "impact": {
+        "cia": [
+          "confidentiality",
+          "availability"
+        ],
+        "compliance": [],
+        "losses": [
+          {
+            "type": "Business interruption",
+            "status": "reported",
+            "note": "The online form service was closed after the breach was found and was still down on 23 Dec.",
+            "source_url": "https://fimlab.fi/ajankohtaista/fimlabin-lomakepalveluun-on-kohdistunut-tietomurto-ei-koske-tutkimustuloksia/"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://fimlab.fi/ajankohtaista/fimlabin-lomakepalveluun-on-kohdistunut-tietomurto-ei-koske-tutkimustuloksia/",
+          "title": "Fimlabin lomakepalveluun on kohdistunut tietomurto – ei koske tutkimustuloksia",
+          "publisher": "Fimlab",
+          "published": "2026-12-22",
+          "kind": "victim",
+          "opened": true,
+          "supports": "Event, AI-assisted method, data types, form count; updated 23 Dec"
+        },
+        {
+          "url": "https://yle.fi/a/74-20263660",
+          "title": "Tekoälyavusteinen tietomurto Fimlabiin",
+          "publisher": "Yle",
+          "published": "2026-12-22",
+          "kind": "news",
+          "opened": true,
+          "supports": "AI role, CEO comments, authorities notified"
+        },
+        {
+          "url": "https://yle.fi/a/74-20263764",
+          "title": "Tietomurto Fimlabin lomakepalveluun koskee myös Pohteen asiakkaita",
+          "publisher": "Yle",
+          "published": "2026-12-22",
+          "kind": "news",
+          "opened": true,
+          "supports": "Pohde customers, form count"
+        },
+        {
+          "url": "https://www.kaleva.fi/laboratorioyhtio-fimlabiin-on-kohdistunut-tietomur/13822936",
+          "title": "Laboratorioyhtiö Fimlabiin on kohdistunut tietomurto",
+          "publisher": "Kaleva",
+          "published": "2026-12-22",
+          "kind": "news",
+          "opened": true,
+          "supports": "Event and data types; does not mention AI"
+        }
+      ],
+      "open_questions": [
+        "Dates of access and detection not stated.",
+        "The data protection ombudsman was notified, but no source opened cites a law or an investigation, so compliance is empty.",
+        "A Verkkouutiset article that may name the tool could not be opened (site refused)."
+      ]
+    },
+    {
+      "key": "state-of-wyoming",
+      "verdict": "import",
+      "reason": "Governor's notice supports the event; state technology officials told StateScoop that preliminary forensics show AI use. No matching organisation, supplier or source URL in data/incidents.json. INC-17620 covers the unemployment portal attacks; StateScoop says officials have not found a connection.",
+      "duplicate_of": null,
+      "related_ids": [
+        "INC-17620"
+      ],
+      "title": "Wyoming took state web servers offline after an attack that officials linked to AI-assisted tools",
+      "date": "2026-12-20",
+      "date_basis": "detection",
+      "disclosed_date": "2026-12-20",
+      "affected": "State of Wyoming (Governor's website, Secretary of State online services, Department of Environmental Quality applications)",
+      "country": "US",
+      "sector": "Government",
+      "people_affected": null,
+      "people_affected_basis": null,
+      "description": "Wyoming detected unauthorised activity on a group of state web servers early on 20 December 2026 and took them offline. The governor's website, several Secretary of State services and some environmental agency applications became unavailable. State technology officials later said preliminary forensic findings showed that the attackers used AI tools to probe systems and exploit weaknesses. The state said it had no indication that personal information was taken.",
+      "ai_role": "attacker-tool",
+      "ai_evidence": "suspected",
+      "ai_evidence_by": "Victim (Wyoming Enterprise Technology Services, quoting preliminary forensic findings to StateScoop).",
+      "attack_type_suggestion": "other",
+      "actor": null,
+      "impact": {
+        "cia": [
+          "availability"
+        ],
+        "compliance": [],
+        "losses": [
+          {
+            "type": "Business interruption",
+            "status": "reported",
+            "note": "State websites and online services were offline, with no restoration date given.",
+            "source_url": "https://content.govdelivery.com/accounts/WYGOV/bulletins/43719bf"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://statescoop.com/wyoming-links-weekend-cyberattack-to-ai-assisted-exploitation-of-server-vulnerabilities/",
+          "title": "Wyoming links weekend cyberattack to AI-assisted exploitation of server vulnerabilities",
+          "publisher": "StateScoop",
+          "published": "2026-12-22",
+          "kind": "news",
+          "opened": true,
+          "supports": "AI role from state officials; response; no link to unemployment attacks"
+        },
+        {
+          "url": "https://content.govdelivery.com/accounts/WYGOV/bulletins/43719bf",
+          "title": "Gov. Gordon Releases the Following Information About CyberAttack Impacting State Government Servers",
+          "publisher": "Office of the Governor of Wyoming",
+          "published": "2026-12-20",
+          "kind": "victim",
+          "opened": true,
+          "supports": "Event, services affected, no sign of data theft; does not mention AI"
+        },
+        {
+          "url": "https://wyofile.com/wyoming-takes-state-websites-offline-amid-additional-cyberattack/",
+          "title": "Wyoming takes state websites offline amid additional cyberattack",
+          "publisher": "WyoFile",
+          "published": "2026-12-21",
+          "kind": "news",
+          "opened": true,
+          "supports": "Agency services affected; separates this from earlier incidents"
+        },
+        {
+          "url": "https://cowboystatedaily.com/2026/12/20/wyoming-state-systems-target-of-second-cyberattack-in-less-than-two-weeks/",
+          "title": "Wyoming State Servers Hit By Cyberattack, Second Hack To Affect State In Two Weeks",
+          "publisher": "Cowboy State Daily",
+          "published": "2026-12-20",
+          "kind": "news",
+          "opened": true,
+          "supports": "State auditor says the CGI payroll incident was a different event"
+        }
+      ],
+      "open_questions": [
+        "WyoFile mentions an earlier attack on the state's web servers through a Microsoft flaw that hit over 80 agencies. Whether 20 Dec is related is not stated.",
+        "The CGI payroll incident of 8 Dec is a separate event and has no entry in the dataset.",
+        "Whether personal data was accessed is still being investigated.",
+        "The AI role rests on StateScoop, which was opened and quotes state officials directly; the governor's notice does not mention AI."
+      ]
+    },
+    {
+      "key": "hellofresh-group",
+      "verdict": "import",
+      "reason": "The group statement supports the event and the AI role; Global News adds the detection date and data types. No matching organisation, supplier or source URL in data/incidents.json.",
+      "duplicate_of": null,
+      "related_ids": [],
+      "title": "HelloFresh said intruders used AI-powered methods to access customer information across its brands",
+      "date": "2026-12-21",
+      "date_basis": "detection",
+      "disclosed_date": "2026-12-24",
+      "affected": "HelloFresh Group and customers of its brands",
+      "country": "DE",
+      "sector": "Retail and food delivery",
+      "people_affected": null,
+      "people_affected_basis": "Not disclosed.",
+      "description": "HelloFresh Group, a meal kit company based in Berlin, said on 24 December 2026 that unauthorised actors had used AI-powered methods to reach some customer information across its brands. Customer emails listed names, contact details, postal and billing addresses and order information as possibly exposed. The company said passwords and full payment details were not exposed and that operations were not affected. It learned of the incident on 21 December and was notifying affected customers.",
+      "ai_role": "attacker-tool",
+      "ai_evidence": "confirmed",
+      "ai_evidence_by": "Victim (group statement and customer emails). The AI role is stated by the victim; no technical evidence or independent verification has been published.",
+      "attack_type_suggestion": "data-exfiltration",
+      "actor": null,
+      "impact": {
+        "cia": [
+          "confidentiality"
+        ],
+        "compliance": [],
+        "losses": []
+      },
+      "sources": [
+        {
+          "url": "https://assets.ctfassets.net/irplh84t0tdt/5IqvmwH3znoiuCm2Vc7ynj/5ff6ce674dfc5f5de3d575637c4a8c01/Security_Incident_-_Group_Page__3_.pdf",
+          "title": "Update on a recent security incident",
+          "publisher": "HelloFresh Group",
+          "published": "2026-12-24",
+          "kind": "victim",
+          "opened": true,
+          "supports": "Event, AI role, what was not exposed"
+        },
+        {
+          "url": "https://globalnews.ca/news/12205710/hellofresh-ai-security-incident-customer-info/",
+          "title": "HelloFresh says some customer information accessed in AI cyberattack",
+          "publisher": "Global News",
+          "published": "2026-12-24",
+          "kind": "news",
+          "opened": true,
+          "supports": "Detection date, data types from the customer email"
+        },
+        {
+          "url": "https://frenchbreaches.com/alertes/hellofresh-cyberattaque-ia-fuite-donnees-clients-france-my1jd2exba2nu312",
+          "title": "HelloFresh piraté par IA : les données des clients exposées",
+          "publisher": "FrenchBreaches",
+          "published": "2026-12-24",
+          "kind": "news",
+          "opened": true,
+          "supports": "French customer notice, detection date"
+        },
+        {
+          "url": "https://hellofreshgroup.com/en/newsroom/press-releases",
+          "title": "Press releases: Update on a recent security incident",
+          "publisher": "HelloFresh Group",
+          "published": "2026-12-24",
+          "kind": "victim",
+          "opened": true,
+          "supports": "Lists the statement, with the AI wording"
+        }
+      ],
+      "open_questions": [
+        "Number and location of affected customers not disclosed.",
+        "Start of the access not stated.",
+        "The sources speak of access and possible exposure; copying of data is not confirmed, so data-exfiltration is a suggestion only."
+      ]
+    }
+  ]
+}

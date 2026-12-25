@@ -49,7 +49,7 @@
 
 <table>
 <tr>
-<td align="center"><b><!-- stats:incident_count -->16,110<!-- /stats:incident_count --></b><br><sub>incidents<br>of which <!-- stats:disputed_count -->22<!-- /stats:disputed_count --> CVE-disputed, still counted</sub></td>
+<td align="center"><b><!-- stats:incident_count -->16,131<!-- /stats:incident_count --></b><br><sub>incidents<br>of which <!-- stats:disputed_count -->22<!-- /stats:disputed_count --> CVE-disputed, still counted</sub></td>
 <td align="center"><b><!-- stats:landmark_count -->2,123<!-- /stats:landmark_count --></b><br><sub><code>tier: landmark</code></sub></td>
 <td align="center"><b><!-- stats:year_min -->1983<!-- /stats:year_min -->–<!-- stats:year_max -->2026<!-- /stats:year_max --></b><br><sub>coverage</sub></td>
 <td align="center"><b>6</b><br><sub>taxonomies (4 core)</sub></td>
@@ -62,7 +62,7 @@ The landmark tier is the headline-citation set: rows that are hand-curated, cata
 <details>
 <summary><b>How rows are counted, and what <code>load_incidents()</code> returns</b></summary>
 
-**Counts and statuses:** the headline count (<!-- stats:incident_count -->16,110<!-- /stats:incident_count -->) is the incidents that stand. Retracted and unverified rows are kept, not deleted: <!-- stats:retracted_count -->29<!-- /stats:retracted_count --> are `status: retracted` (their CVEs were rejected) and <!-- stats:unverified_count -->12<!-- /stats:unverified_count --> are `status: unverified` (no confirmed source), both outside that count, so `incident_count + retracted_count + unverified_count` equals the number of rows in `data/incidents.json` and the slim `incidents.min.json`. `disputed` rows are counted.
+**Counts and statuses:** the headline count (<!-- stats:incident_count -->16,131<!-- /stats:incident_count -->) is the incidents that stand. Retracted and unverified rows are kept, not deleted: <!-- stats:retracted_count -->29<!-- /stats:retracted_count --> are `status: retracted` (their CVEs were rejected) and <!-- stats:unverified_count -->12<!-- /stats:unverified_count --> are `status: unverified` (no confirmed source), both outside that count, so `incident_count + retracted_count + unverified_count` equals the number of rows in `data/incidents.json` and the slim `incidents.min.json`. `disputed` rows are counted.
 
 **Python behaviour change (in v2.14.0; in v2.13.0 and earlier `load_incidents()` takes no argument and returns every row):** `load_incidents()` returns only rows that stand (it drops `retracted` and `unverified`, so its length equals `incident_count`); pass `include_retracted=True` for every row. In v2.14.0 `query()`, `by_id()` and `by_cve()` search every row; from v2.15.0 `query()` takes `include_retracted=False` and by default also drops `retracted` and `unverified` (`include_retracted=True` restores every row), while `by_id()` and `by_cve()` still search every row.
 
