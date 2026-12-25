@@ -40,6 +40,11 @@ run and the numbered defects. Long evidence goes in `docs/audits/`. Archive this
 - **D214, 2026-12-23 (closes RU-06):** one label-only change to the frozen OECD file is approved, to remove the false
   "remote code execution" labels. OECD stays held otherwise (D114).
 
+- **D215, 2026-12-25 (user: "approved, import the 27 cases and merge the dependabot PRs"):** the impact design in
+  `docs/specs/impact-and-loss-types-draft-2026-12-25.md` is approved: a loss profile per attack type, kept separate from the
+  impact a source reports for one incident. The 27 candidate incidents are to be checked against original reporting and
+  imported if they hold up. Still open: whether the loss-type descriptions may be published under CC BY-SA (the names alone go
+  into the schema meanwhile), and the user's check of the profile table before it is published.
 - **2026-12-24 (confirms D210):** build U6 now and do not wait for MIT. The user was told that the pilot API states no terms of
   use and that its robots.txt cannot be read.
 
