@@ -110,6 +110,10 @@ the airline responsible for what its chatbot told a customer; no compliance regi
 
 ## 5. AI incidents we are missing
 
+**Update, 2026-12-25 (later the same day):** all 27 have now been checked against original reporting. 22 are imported as 21
+entries in PR #179, 3 are on hold (Notta, Logz.io, CJ Logistics) and QANDA is rejected. The European Commission case was not missing:
+it is INC-17591. The list below is kept as first written.
+
 Found through Nigel Walsh's [Cyber Attack Tracker](https://nigelwalsh.com/cyber) (921 general cyber incidents, read once on
 2026-12-25). 44 mention AI. The tracker states no licence, so take no text, severity or figures from it: use it to find cases,
 then write each entry from the original reporting. **The links below come from the tracker and have not been opened, except that

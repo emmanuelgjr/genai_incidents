@@ -22,7 +22,10 @@ run and the numbered defects. Long evidence goes in `docs/audits/`. Archive this
 | U6 MIT harm severity | In progress. Robots matching and the MIT exception **merged** as `e3b35ea6` (#174), all 11 checks green on `0998d832`, R1 PASS on `32147c85` (later commits: two test fixes and wording). Schema, import step, licence rows and notices are on `ws3/u6-harm-severity-schema`. User ruling 2026-12-24: do not wait for MIT; publish the 13 category names credited to MIT and CSET | The user runs the fetch; then the category map, the build, the field delta and one R2 gate |
 | U7 outreach | Five drafts in `docs/outreach/u7-drafts-2026-12-24.md` | User sends them and logs the dates |
 | U8 label check | **Done** 2026-12-24: #172 and #175 merged (`c585e3c2`), R1 PASS on `8386e4f1`, main green, result live on the site. The user labelled 100 landmark entries with AI help: attack type matches on 48 of 100, severity on 35 of 99 | Proposed next plan task: severity runs too high (55 above the check, 9 below) |
-| U9 fix severity | In progress on `ws2/u9-airi-severity`. 1,181 severities corrected, same ID set | CI, one R2 gate, merge |
+| U9 fix severity | **Merged** as `f9961d62` (#177), all 11 checks green on `77385e03`, main green on the merge. R2 gate: BOUNCE on `f47d6d46` (1: page read not in the access register), PASS on `77385e03`. 1,181 severities corrected, same ID set | Done |
+| D215 import of AI attack cases | PR #179: 21 new entries from 27 candidates | R2 gate and CI running |
+| U10 landmark rule | Approved (D216) | After #179 merges |
+| U11 AIVSS pilot | Planned (D217) | After U10 |
 
 ## Decisions waiting on the user
 
