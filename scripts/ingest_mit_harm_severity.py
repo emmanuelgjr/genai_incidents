@@ -1,6 +1,6 @@
 """Fetch the MIT AI Incident Tracker's harm-severity ratings (plan U6, ruling D210).
 
-    python scripts/ingest_mit_harm_severity.py --fetch     # network; about an hour; can be stopped and re-run
+    python scripts/ingest_mit_harm_severity.py --fetch     # network; about three hours; can be stopped and re-run
     python scripts/ingest_mit_harm_severity.py --build     # offline; writes ingest/mit_harm_severity.json
 
 One request per AIID incident id that a published entry cites. Only the direct severity ratings, the
@@ -45,7 +45,19 @@ SHORT = 100               # a kept string longer than this is text, not a label
 # upstream rating field -> our category name. `build` refuses a field that is not listed, and a list
 # that does not cover all 13 categories.
 FIELD_MAP = {
+    "physicalSeverityDirect": "physical_harm",
+    "psychologicalSeverityDirect": "psychological_harm",
+    "infrastructureSeverityDirect": "infrastructure_damage",
+    "propertySeverityDirect": "property_damage",
+    "financialSeverityDirect": "financial_loss",
+    "environmentalSeverityDirect": "environmental_damage",
     "maliciousContentSeverityDirect": "toxic_or_malicious_content",
+    "differentialTreatmentSeverityDirect": "differential_treatment",
+    "civilRightsSeverityDirect": "human_and_civil_rights",
+    "democracySeverityDirect": "democratic_norms",
+    "epistemicSeverityDirect": "epistemic_harm",
+    "privacySeverityDirect": "privacy",
+    "cseaSeverityDirect": "child_sexual_exploitation_and_abuse",
 }
 CATEGORIES = ("physical_harm", "psychological_harm", "infrastructure_damage", "property_damage", "financial_loss",
               "environmental_damage", "toxic_or_malicious_content", "differential_treatment",
