@@ -152,7 +152,10 @@ a file from AIID's own cloned GitHub repo) and `scripts/scrape_aiid.py`'s
 *Ingested by:* `scripts/ingest_airi_navigator.py` (downloads
 `airi-navigator.com/downloads/airi-data.zip`). **Retired 2026-10-13 (D108):** no longer
 fetched by the weekly refresh; the committed `ingest/airi_navigator_incidents.json`
-snapshot and its rows are retained and marked stale.
+snapshot and its rows are retained and marked stale. **Severity corrected 2026-12-25 (plan U9,
+approved by the user):** AIRI's 1-to-5 severity score for every incident in that file was read once from the
+public page `airi-navigator.com/incidents/high-severity` and added to it. Only the number was taken,
+under the CC BY 4.0 grant below. The site's robots.txt allows the page. The source stays retired.
 
 | Field | Value |
 |---|---|

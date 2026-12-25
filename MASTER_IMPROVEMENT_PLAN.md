@@ -69,6 +69,19 @@ The user labels 100 seeded landmark entries for attack vector and severity. Publ
 `docs/LABEL_QUALITY.md` and link it from the site. A second annotator (v1.1 WS2-T2) would strengthen this but does not
 block it.
 
+### U9 · Correct the severity taken from AIRI (R2, small) · approved 2026-12-25
+`scripts/ingest_airi_navigator.py` reads AIRI's highest-severity score as 0 to 3, with 3 as `Critical`. The scale is 1 to 5.
+So "Minor" (2) is published as `High`, "Substantial" (3) as `Critical`, and "Severe" and "Catastrophic" (4 and 5) fall
+through to `Medium`. AIID-826, a teenager's suicide, scores 4 and was read as `Medium`. 1,382 entries carry an AIRI row.
+- New mapping: 1 `Low`, 2 `Medium`, 3 `High`, 4 and 5 `Critical`. One severity-only change to the frozen AIRI file.
+- The frozen file cannot tell 1 from 4 or 5, because all three became `Medium`. As approved, those scores come from
+  AIRI's public page.
+- Result on the U8 sample (99 entries): exact matches rise from 35 to 44, and entries off by two or more levels fall from 22
+  to 15. This is the sample that exposed the problem, so it is not an independent test; the mapping follows AIRI's own
+  level names, not the sample.
+- **Done when:** a test fails on an unknown score instead of using `Medium`; IDs and entry count are unchanged; the
+  field-level delta is published; and `docs/LABEL_QUALITY.md` says which release its figures describe.
+
 ## Success, checked 2027-03-31
 
 | Measure | Now | Target |
