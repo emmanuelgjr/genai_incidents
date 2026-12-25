@@ -3,8 +3,8 @@
 A consolidated, machine-readable index of GenAI and agentic AI security incidents.
 Every applicable entry is mapped to four core taxonomies — **OWASP LLM Top 10 (2026)**, **OWASP Top 10 for Agentic Applications**, **NIST AI RMF**, and **MITRE ATLAS** — plus a companion **MAESTRO** mapping where the source provides it and an experimental **VERIS 1.4.1** crosswalk computed at export time. See docs/TAXONOMIES.md for the full picture.
 
-- **Version:** 2.15.0
-- **Generated:** 2026-12-23
+- **Version:** 2.15.0+main
+- **Generated:** 2026-12-25
 - **Total incidents:** **16,110**
   - of which CVE-disputed (counted; confidence lowered): 22
   - retracted (NOT counted; every CVE REJECTED): 29
@@ -34,10 +34,10 @@ Auto-generated from the current dataset. SVGs live under [`docs/charts/`](docs/c
 
 | Severity | Count |
 |---|---:|
-| Critical | 2,719 |
-| High | 4,924 |
-| Medium | 7,992 |
-| Low | 475 |
+| Critical | 2,614 |
+| High | 4,542 |
+| Medium | 8,236 |
+| Low | 718 |
 
 ### Incidents per Year
 
@@ -4946,7 +4946,7 @@ All **16,110** incidents in a single table, newest-first. Each `INC-*****` link 
 | 4,813 | 2026-04-21 | [`INC-14773`](docs/incidents/2026.md#inc-14773) | DHS Plans AI-Powered Smart Glasses for Real-Time Biometric Surveillance | Medium |  |  |  |
 | 4,814 | 2026-04-21 | [`INC-01051`](docs/incidents/2026.md#inc-01051) | French Political Party Uses AI to Fabricate Celebrity Endorsements for Book Promotion | High | LLM07 |  |  |
 | 4,815 | 2026-04-21 | [`INC-01283`](docs/incidents/2026.md#inc-01283) | Kimi AI Model Leaks User Resume Data, Causing Privacy Breach in China | High | LLM02, LLM07 | ASI03 |  |
-| 4,816 | 2026-04-21 | [`INC-01706`](docs/incidents/2026.md#inc-01706) | Purportedly AI-Enhanced Images of Iranian Women Protesters Were Reportedly Spread With Unverified Execution C… | High | LLM07 | ASI09 |  |
+| 4,816 | 2026-04-21 | [`INC-01706`](docs/incidents/2026.md#inc-01706) | Purportedly AI-Enhanced Images of Iranian Women Protesters Were Reportedly Spread With Unverified Execution C… | Medium | LLM07 | ASI09 |  |
 | 4,817 | 2026-04-21 | [`INC-01748`](docs/incidents/2026.md#inc-01748) | Rubrik Research Warns of Security Gaps as Enterprise AI Agent Adoption Outpaces Governance | High | LLM01, LLM02, LLM04, LLM07 | ASI01, ASI02, ASI03, ASI04, ASI09 |  |
 | 4,818 | 2026-04-21 | [`INC-01750`](docs/incidents/2026.md#inc-01750) | Russian AI-Driven Cyberattacks Escalate Against Europe | Medium | LLM07 | ASI09 |  |
 | 4,819 | 2026-04-21 | [`INC-01815`](docs/incidents/2026.md#inc-01815) | Studies Link ChatGPT Use to Reduced Brain Activity and Cognitive Skills | Medium |  |  |  |
@@ -5030,7 +5030,7 @@ All **16,110** incidents in a single table, newest-first. Each `INC-*****` link 
 | 4,897 | 2026-04-16 | [`INC-01571`](docs/incidents/2026.md#inc-01571) | Open-Source AI Agents Cause Security Breaches and Financial Harm in China | Critical | LLM02, LLM04, LLM07 | ASI03, ASI04, ASI09 |  |
 | 4,898 | 2026-04-16 | [`INC-01661`](docs/incidents/2026.md#inc-01661) | Portugal Approves Autonomous Vehicle Testing on Public Roads | Medium |  |  |  |
 | 4,899 | 2026-04-16 | [`INC-01688`](docs/incidents/2026.md#inc-01688) | Punjab Government Partners with IIT Ropar to Deploy AI for Crime Control | Medium |  |  |  |
-| 4,900 | 2026-04-16 | [`INC-01702`](docs/incidents/2026.md#inc-01702) | Purported Deepfake Video Reportedly Portrayed Nirmala Sitharaman Endorsing Investment Scheme | High | LLM07 | ASI09 |  |
+| 4,900 | 2026-04-16 | [`INC-01702`](docs/incidents/2026.md#inc-01702) | Purported Deepfake Video Reportedly Portrayed Nirmala Sitharaman Endorsing Investment Scheme | Medium | LLM07 | ASI09 |  |
 | 4,901 | 2026-04-16 | [`INC-01780`](docs/incidents/2026.md#inc-01780) | Smart Locks' Facial Recognition Vulnerabilities Exposed in China | Medium |  |  |  |
 | 4,902 | 2026-04-16 | [`INC-01809`](docs/incidents/2026.md#inc-01809) | Startup Develops AI Cap to Convert Thoughts into Text, Raising Future Privacy Concerns | High |  |  |  |
 | 4,903 | 2026-04-16 | [`INC-02006`](docs/incidents/2026.md#inc-02006) | US Labor Leaders Warn of AI's Potential Threat to Jobs and Society | Medium |  |  |  |
@@ -5134,7 +5134,7 @@ All **16,110** incidents in a single table, newest-first. Each `INC-*****` link 
 | 5,001 | 2026-04-10 | [`INC-01405`](docs/incidents/2026.md#inc-01405) | Meta Faces Lawsuit in Massachusetts Over AI-Driven Social Media Addiction in Youth | Medium |  | ASI09 |  |
 | 5,002 | 2026-04-10 | [`INC-01581`](docs/incidents/2026.md#inc-01581) | OpenAI Sued for ChatGPT's Role in Stalking and Harassment | Critical |  |  |  |
 | 5,003 | 2026-04-10 | [`INC-01774`](docs/incidents/2026.md#inc-01774) | Sindh Approves AI-Powered Surveillance Expansion in Karachi | Medium |  |  |  |
-| 5,004 | 2026-04-10 | [`INC-01785`](docs/incidents/2026.md#inc-01785) | South Africa Draft National AI Policy Reportedly Included Fictitious References Believed to Be AI Hallucinati… | Medium | LLM07 | ASI09 |  |
+| 5,004 | 2026-04-10 | [`INC-01785`](docs/incidents/2026.md#inc-01785) | South Africa Draft National AI Policy Reportedly Included Fictitious References Believed to Be AI Hallucinati… | Low | LLM07 | ASI09 |  |
 | 5,005 | 2026-04-10 | [`INC-01985`](docs/incidents/2026.md#inc-01985) | US and UK Regulators Warn Banks of AI Model Mythos' Cybersecurity Risks | Critical | LLM02, LLM04 | ASI03, ASI04, ASI10 |  |
 | 5,006 | 2026-04-10 | [`INC-02038`](docs/incidents/2026.md#inc-02038) | Valve Develops SteamGPT AI for Moderation and Anti-Cheat on Steam | Medium |  |  |  |
 | 5,007 | 2026-04-10 | [`INC-02121`](docs/incidents/2026.md#inc-02121) | Zimbabwe Faces Surge in AI-Driven Cybercrime and Fraud | Medium | LLM07 | ASI09 |  |
@@ -5842,7 +5842,7 @@ All **16,110** incidents in a single table, newest-first. Each `INC-*****` link 
 | 5,709 | 2026-03-31 | [`INC-00594`](docs/incidents/2026.md#inc-00594) | Anthropic Accidentally Exposes Claude Code Source, Faces Legal and Security Challenges | High | LLM01, LLM02 | ASI01, ASI03, ASI10 |  |
 | 5,710 | 2026-03-31 | [`INC-00603`](docs/incidents/2026.md#inc-00603) | Anthropic Faces AI Model Theft by Chinese Firms and Major Source Code Leak | Critical | LLM01, LLM02, LLM04 | ASI01, ASI02, ASI03, ASI04, ASI09, ASI10 |  |
 | 5,711 | 2026-03-31 | [`INC-17283`](docs/incidents/2026.md#inc-17283) | Avride Autonomous Vehicle Reportedly Struck and Killed Nesting Duck Near Mueller Lake Park in Austin, Texas | Critical |  |  |  |
-| 5,712 | 2026-03-31 | [`INC-00674`](docs/incidents/2026.md#inc-00674) | Baidu Apollo Go Robotaxis Stopped in Traffic During Reported System Failure in Wuhan, Stranding Some Passenge… | High | LLM10 | ASI08 |  |
+| 5,712 | 2026-03-31 | [`INC-00674`](docs/incidents/2026.md#inc-00674) | Baidu Apollo Go Robotaxis Stopped in Traffic During Reported System Failure in Wuhan, Stranding Some Passenge… | Medium | LLM10 | ASI08 |  |
 | 5,713 | 2026-03-31 | [`INC-00920`](docs/incidents/2026.md#inc-00920) | Dutch Politician Excluded After AI-Retouched Campaign Photo Causes Controversy | Medium | LLM07 |  |  |
 | 5,714 | 2026-03-31 | [`INC-01110`](docs/incidents/2026.md#inc-01110) | Google Cloud Vertex AI Agents Exploited Due to Excessive Default Permissions | High |  |  |  |
 | 5,715 | 2026-03-31 | [`INC-01246`](docs/incidents/2026.md#inc-01246) | Iran Attacks and Threatens AI Data Centers of Major Tech Companies | Critical | LLM07 | ASI09 |  |
@@ -5954,7 +5954,7 @@ All **16,110** incidents in a single table, newest-first. Each `INC-*****` link 
 | 5,821 | 2026-03-25 | [`INC-01230`](docs/incidents/2026.md#inc-01230) | Indian Army Workshop Partners to Advance AI-Enabled Drone Technology | Medium |  |  |  |
 | 5,822 | 2026-03-25 | [`INC-14741`](docs/incidents/2026.md#inc-14741) | LIG Nex1 and Palantir Sign MOU for AI-Enabled Defense Systems Development | Critical |  | ASI10 |  |
 | 5,823 | 2026-03-25 | [`INC-01401`](docs/incidents/2026.md#inc-01401) | Meta and Google Fined for AI-Driven Social Media Harm to Teen | Medium | LLM07 | ASI09, ASI10 |  |
-| 5,824 | 2026-03-25 | [`INC-01693`](docs/incidents/2026.md#inc-01693) | Purported AI-Generated Impersonations of Albanian Cardiologist Spiro Qirko and Journalist Ilir Topi Were Repo… | High | LLM07 | ASI09 |  |
+| 5,824 | 2026-03-25 | [`INC-01693`](docs/incidents/2026.md#inc-01693) | Purported AI-Generated Impersonations of Albanian Cardiologist Spiro Qirko and Journalist Ilir Topi Were Repo… | Medium | LLM07 | ASI09 |  |
 | 5,825 | 2026-03-25 | [`INC-01845`](docs/incidents/2026.md#inc-01845) | Teenager Uses AI Chatbot to Plan and Execute Mother's Murder in Wales | Critical | LLM07 |  |  |
 | 5,826 | 2026-03-25 | [`INC-01901`](docs/incidents/2026.md#inc-01901) | Three Charged in Plot to Illegally Export Advanced AI Chips to China | Critical |  |  |  |
 | 5,827 | 2026-03-25 | [`INC-01967`](docs/incidents/2026.md#inc-01967) | Ukrainian Company Develops AI-Powered Interceptor Drone UEB-1 | Critical |  | ASI10 |  |
@@ -6049,7 +6049,7 @@ All **16,110** incidents in a single table, newest-first. Each `INC-*****` link 
 | 5,916 | 2026-03-19 | [`INC-00589`](docs/incidents/2026.md#inc-00589) | Anduril Launches Production of AI-Powered Combat Drones in Ohio | Critical |  | ASI10 |  |
 | 5,917 | 2026-03-19 | [`INC-00836`](docs/incidents/2026.md#inc-00836) | Cloudflare CEO Predicts AI Bots Will Surpass Human Web Traffic by 2027 | Medium | LLM07 | ASI09 |  |
 | 5,918 | 2026-03-19 | [`INC-00851`](docs/incidents/2026.md#inc-00851) | Concerns Over AI-Driven Content Moderation in Hungarian Elections | Medium | LLM07 |  |  |
-| 5,919 | 2026-03-19 | [`INC-01155`](docs/incidents/2026.md#inc-01155) | Hachette Reportedly Canceled Publication of Mia Ballard's Shy Girl After Generative AI Authorship Allegations | Medium | LLM07 | ASI09 |  |
+| 5,919 | 2026-03-19 | [`INC-01155`](docs/incidents/2026.md#inc-01155) | Hachette Reportedly Canceled Publication of Mia Ballard's Shy Girl After Generative AI Authorship Allegations | Low | LLM07 | ASI09 |  |
 | 5,920 | 2026-03-19 | [`INC-01165`](docs/incidents/2026.md#inc-01165) | HSBC Plans Massive Job Cuts Driven by AI Automation | Medium |  |  |  |
 | 5,921 | 2026-03-19 | [`INC-01232`](docs/incidents/2026.md#inc-01232) | Indian Cricketer Gautam Gambhir Files Lawsuit Over AI Deepfakes and Identity Misuse | Medium | LLM07 | ASI09 |  |
 | 5,922 | 2026-03-19 | [`INC-01395`](docs/incidents/2026.md#inc-01395) | Meta AI Agent Causes Data Exposure and Deletion; Widespread Job Losses Loom Due to AI Adoption | High | LLM02 | ASI03 |  |
@@ -6163,7 +6163,7 @@ All **16,110** incidents in a single table, newest-first. Each `INC-*****` link 
 | 6,030 | 2026-03-14 | [`INC-14727`](docs/incidents/2026.md#inc-14727) | Controversy Over Proposed AI Replacement of Crowd Actors in China | Medium |  |  |  |
 | 6,031 | 2026-03-14 | [`INC-01083`](docs/incidents/2026.md#inc-01083) | German Voice Actors Protest AI Use of Their Voices Without Consent | High |  |  |  |
 | 6,032 | 2026-03-14 | [`INC-01426`](docs/incidents/2026.md#inc-01426) | Mexico City Airport to Deploy AI-Powered Anti-Drone System for 2026 World Cup | Medium |  |  |  |
-| 6,033 | 2026-03-14 | [`INC-01699`](docs/incidents/2026.md#inc-01699) | Purported Deepfake of Ashley James Reportedly Used to Promote Weight Loss Pills | High | LLM07 | ASI09 |  |
+| 6,033 | 2026-03-14 | [`INC-01699`](docs/incidents/2026.md#inc-01699) | Purported Deepfake of Ashley James Reportedly Used to Promote Weight Loss Pills | Medium | LLM07 | ASI09 |  |
 | 6,034 | 2026-03-14 | [`INC-01918`](docs/incidents/2026.md#inc-01918) | Turkey Highlights Strategic Importance of AI-Enabled Military Drones | Critical |  | ASI10 |  |
 | 6,035 | 2026-03-14 | [`INC-01920`](docs/incidents/2026.md#inc-01920) | Turkey Unveils AI-Enabled K2 Kamikaze Drone with Autonomous Swarm Capabilities | Critical |  | ASI10 |  |
 | 6,036 | 2026-03-14 | [`INC-01989`](docs/incidents/2026.md#inc-01989) | US Army Signs $20B AI-Enabled Defense Contract with Anduril | Medium |  | ASI10 |  |
@@ -6187,7 +6187,7 @@ All **16,110** incidents in a single table, newest-first. Each `INC-*****` link 
 | 6,054 | 2026-03-13 | [`INC-01323`](docs/incidents/2026.md#inc-01323) | Leonardo and Baykar Develop AI-Enabled Military Drones for European Market | Medium |  |  |  |
 | 6,055 | 2026-03-13 | [`INC-01410`](docs/incidents/2026.md#inc-01410) | Meta Removes End-to-End Encryption from Instagram Messages, Raising Privacy Concerns | Critical | LLM02, LLM07 | ASI03 |  |
 | 6,056 | 2026-03-13 | [`INC-01733`](docs/incidents/2026.md#inc-01733) | Researchers Call for Stricter Regulation of AI-Powered Children's Toys | Medium |  |  |  |
-| 6,057 | 2026-03-13 | [`INC-01776`](docs/incidents/2026.md#inc-01776) | Sixth Circuit Sanctioned Lawyers in Whiting v. City of Athens over Alleged Fake Appellate Citations in Briefs… | High | LLM07 | ASI09 |  |
+| 6,057 | 2026-03-13 | [`INC-01776`](docs/incidents/2026.md#inc-01776) | Sixth Circuit Sanctioned Lawyers in Whiting v. City of Athens over Alleged Fake Appellate Citations in Briefs… | Medium | LLM07 | ASI09 |  |
 | 6,058 | 2026-03-13 | [`INC-01899`](docs/incidents/2026.md#inc-01899) | Theft of AI-Enabled Military Drones Sparks Security Fears in the US | Critical |  |  |  |
 | 6,059 | 2026-03-12 | [`INC-00122`](docs/incidents/2026.md#inc-00122) | AI Chatbots Provide Biased Voting Advice, Neglecting Local Parties in Dutch Elections | Medium | LLM07 |  |  |
 | 6,060 | 2026-03-12 | [`INC-00123`](docs/incidents/2026.md#inc-00123) | AI Chatbots Provide Harmful Diet Plans to Teenagers, Study Finds | Medium |  |  |  |
@@ -6253,7 +6253,7 @@ All **16,110** incidents in a single table, newest-first. Each `INC-*****` link 
 | 6,120 | 2026-03-10 | [`INC-00910`](docs/incidents/2026.md#inc-00910) | Drones Near Airports in Bulgaria Pose Serious AI-Driven Collision Risk | Medium |  |  |  |
 | 6,121 | 2026-03-10 | [`INC-01056`](docs/incidents/2026.md#inc-01056) | Fujitsu Launches AI Decision Support Program for Japanese Defense | Medium |  | ASI10 |  |
 | 6,122 | 2026-03-10 | [`INC-01111`](docs/incidents/2026.md#inc-01111) | Google Deploys AI Agents for Pentagon Amid Anthropic Legal Dispute and Sanctions | Critical |  | ASI10 |  |
-| 6,123 | 2026-03-10 | [`INC-01148`](docs/incidents/2026.md#inc-01148) | Grok Allegedly Generated Publicly Visible Sexist Abuse Targeting Swiss Finance Minister Karin Keller-Sutter A… | Medium | LLM07, LLM10 | ASI09 |  |
+| 6,123 | 2026-03-10 | [`INC-01148`](docs/incidents/2026.md#inc-01148) | Grok Allegedly Generated Publicly Visible Sexist Abuse Targeting Swiss Finance Minister Karin Keller-Sutter A… | Low | LLM07, LLM10 | ASI09 |  |
 | 6,124 | 2026-03-10 | [`INC-01394`](docs/incidents/2026.md#inc-01394) | Meta Acquires Moltbook Amid AI Agent Security Concerns | High | LLM01, LLM07 | ASI01, ASI09 |  |
 | 6,125 | 2026-03-10 | [`INC-01402`](docs/incidents/2026.md#inc-01402) | Meta Criticized for Inadequate AI Deepfake Moderation During Iran-Israel Conflict | Medium | LLM07 | ASI09, ASI10 |  |
 | 6,126 | 2026-03-10 | [`INC-01406`](docs/incidents/2026.md#inc-01406) | Meta Faces Legal Action for Training AI on Millions of Pirated Books | High |  |  |  |
@@ -6261,7 +6261,7 @@ All **16,110** incidents in a single table, newest-first. Each `INC-*****` link 
 | 6,128 | 2026-03-10 | [`INC-01450`](docs/incidents/2026.md#inc-01450) | Minnesota Lawmakers Propose Bipartisan AI Regulations to Protect Minors | Medium | LLM10 | ASI09 |  |
 | 6,129 | 2026-03-10 | [`INC-01687`](docs/incidents/2026.md#inc-01687) | Punjab Cyber Fraudsters Use AI Voice-Changing and Deepfake Videos for Extortion | High | LLM07 | ASI09 |  |
 | 6,130 | 2026-03-10 | [`INC-01689`](docs/incidents/2026.md#inc-01689) | Punjab Police Use AI Voice Recognition to Combat Organized Crime | High |  |  |  |
-| 6,131 | 2026-03-10 | [`INC-01695`](docs/incidents/2026.md#inc-01695) | Purported AI-Generated Nude Images Reportedly Used to Extort Wichita Man in Kansas | High | LLM07 | ASI09 |  |
+| 6,131 | 2026-03-10 | [`INC-01695`](docs/incidents/2026.md#inc-01695) | Purported AI-Generated Nude Images Reportedly Used to Extort Wichita Man in Kansas | Medium | LLM07 | ASI09 |  |
 | 6,132 | 2026-03-10 | [`INC-01771`](docs/incidents/2026.md#inc-01771) | Sikorsky and Robinson Unveil Autonomous R66 TURBINETRUCK Helicopter with MATRIX AI System | Medium |  |  |  |
 | 6,133 | 2026-03-10 | [`INC-01864`](docs/incidents/2026.md#inc-01864) | Tesla FSD Failures Lead to Crashes and Lawsuits in the US | Medium |  |  |  |
 | 6,134 | 2026-03-10 | [`INC-01917`](docs/incidents/2026.md#inc-01917) | Trust Wallet Launches AI-Powered Real-Time Scam Address Protection | Medium | LLM05 | ASI06, ASI09 |  |
@@ -6336,7 +6336,7 @@ All **16,110** incidents in a single table, newest-first. Each `INC-*****` link 
 | 6,203 | 2026-03-05 | [`INC-01225`](docs/incidents/2026.md#inc-01225) | India Tests AI-Powered Swarm Interceptor for Drone Defence | Medium |  | ASI10 |  |
 | 6,204 | 2026-03-05 | [`INC-14720`](docs/incidents/2026.md#inc-14720) | Japan Seeks to Join NATO's AI-Driven Defense Innovation Project | Medium |  |  |  |
 | 6,205 | 2026-03-05 | [`INC-01630`](docs/incidents/2026.md#inc-01630) | Pentagon and Gulf States Consider Ukrainian AI Drones to Counter Iranian Attacks | Medium |  |  |  |
-| 6,206 | 2026-03-05 | [`INC-01694`](docs/incidents/2026.md#inc-01694) | Purported AI-Generated Inland Revenue Scam Ads Reportedly Impersonated New Zealand Commissioner Peter Mersi i… | High | LLM07 | ASI09 |  |
+| 6,206 | 2026-03-05 | [`INC-01694`](docs/incidents/2026.md#inc-01694) | Purported AI-Generated Inland Revenue Scam Ads Reportedly Impersonated New Zealand Commissioner Peter Mersi i… | Medium | LLM07 | ASI09 |  |
 | 6,207 | 2026-03-05 | [`INC-14719`](docs/incidents/2026.md#inc-14719) | Seoul Uses AI to Crack Down on Illegal Real Estate Transactions | Medium |  | ASI09 |  |
 | 6,208 | 2026-03-04 | [`INC-00171`](docs/incidents/2026.md#inc-00171) | AI Hallucination in Police Report Leads to Fan Ban and Public Apology | Medium | LLM07 |  |  |
 | 6,209 | 2026-03-04 | [`INC-00185`](docs/incidents/2026.md#inc-00185) | AI Model Evo2 Raises Bioethics Concerns Over DNA Editing Capabilities | Medium |  |  |  |
@@ -7005,7 +7005,7 @@ All **16,110** incidents in a single table, newest-first. Each `INC-*****` link 
 | 6,872 | 2026-02-28 | [`INC-00349`](docs/incidents/2026.md#inc-00349) | AI-Enabled Iranian Shahed Drones Cause Harm in Ukraine and Persian Gulf | Critical |  | ASI09 |  |
 | 6,873 | 2026-02-28 | [`INC-00350`](docs/incidents/2026.md#inc-00350) | AI-Enabled Iron Beam and Iron Dome Systems Deployed in Israeli Defense | Medium |  |  |  |
 | 6,874 | 2026-02-28 | [`INC-00521`](docs/incidents/2026.md#inc-00521) | AI-Generated WeChat IDs Lead to Privacy Breaches and Unsolicited Contacts | High |  |  |  |
-| 6,875 | 2026-02-28 | [`INC-00838`](docs/incidents/2026.md#inc-00838) | CodeWall's Autonomous Agent Reportedly Obtained Unauthorized Access to McKinsey's Lilli AI Platform Database | High | LLM02 | ASI03 |  |
+| 6,875 | 2026-02-28 | [`INC-00838`](docs/incidents/2026.md#inc-00838) | CodeWall's Autonomous Agent Reportedly Obtained Unauthorized Access to McKinsey's Lilli AI Platform Database | Critical | LLM02 | ASI03 |  |
 | 6,876 | 2026-02-28 | [`INC-14711`](docs/incidents/2026.md#inc-14711) | Egypt Plans AI-Driven Military Weapons Development | Medium |  | ASI10 |  |
 | 6,877 | 2026-02-28 | [`INC-01696`](docs/incidents/2026.md#inc-01696) | Purported AI-Generated War Footage Reportedly Circulated Widely Online During the Opening Phase of the War in… | Critical | LLM05, LLM07 | ASI06, ASI09 |  |
 | 6,878 | 2026-02-28 | [`INC-00264`](docs/incidents/2026.md#inc-00264) | Purportedly AI-Enabled Targeting System Was Reportedly Implicated in Deadly U.S. Strike on Iranian Primary Sc… | Critical | LLM07 | ASI10 |  |
@@ -7023,21 +7023,21 @@ All **16,110** incidents in a single table, newest-first. Each `INC-*****` link 
 | 6,890 | 2026-02-27 | [`INC-01011`](docs/incidents/2026.md#inc-01011) | Flock Safety Sued for AI-Driven License Plate Data Privacy Violations in California | Medium |  |  |  |
 | 6,891 | 2026-02-27 | [`INC-01105`](docs/incidents/2026.md#inc-01105) | Google and OpenAI Employees Protest Pentagon AI Use as OpenAI Confirms Military Deployment | Critical | LLM04, LLM07 | ASI04, ASI10 |  |
 | 6,892 | 2026-02-27 | [`INC-01162`](docs/incidents/2026.md#inc-01162) | Health Experts Warn of Risks in AI-Driven Self-Diagnosis in India | Medium |  |  |  |
-| 6,893 | 2026-02-27 | [`INC-01400`](docs/incidents/2026.md#inc-01400) | Meta AI Smart Glasses Reportedly Routed Intimate Imagery to Reviewers at Kenyan Contractor Sama Before Meta E… | Critical | LLM02, LLM07 | ASI03, ASI09 |  |
+| 6,893 | 2026-02-27 | [`INC-01400`](docs/incidents/2026.md#inc-01400) | Meta AI Smart Glasses Reportedly Routed Intimate Imagery to Reviewers at Kenyan Contractor Sama Before Meta E… | High | LLM02, LLM07 | ASI03, ASI09 |  |
 | 6,894 | 2026-02-27 | [`INC-01413`](docs/incidents/2026.md#inc-01413) | Meta Sues Over Deepfake-Driven Health Fraud in Brazil | Medium | LLM07 | ASI09 |  |
 | 6,895 | 2026-02-27 | [`INC-01531`](docs/incidents/2026.md#inc-01531) | NHRC Probes AI Education Project Over Children's Data Privacy Risks | High | LLM02 | ASI03 |  |
 | 6,896 | 2026-02-27 | [`INC-14710`](docs/incidents/2026.md#inc-14710) | Samsung Settles Texas Lawsuit Over Smart TV AI Data Collection | High |  |  |  |
 | 6,897 | 2026-02-27 | [`INC-01868`](docs/incidents/2026.md#inc-01868) | Tesla Plans to Deploy AI-Driven Robotaxis and Robots in Europe | Medium |  |  |  |
-| 6,898 | 2026-02-27 | [`INC-02066`](docs/incidents/2026.md#inc-02066) | Washington State DOL's AI Phone System Reportedly Failed to Provide Spanish-Language Service to Callers Reque… | High | LLM07, LLM10 | ASI09 |  |
+| 6,898 | 2026-02-27 | [`INC-02066`](docs/incidents/2026.md#inc-02066) | Washington State DOL's AI Phone System Reportedly Failed to Provide Spanish-Language Service to Callers Reque… | Medium | LLM07, LLM10 | ASI09 |  |
 | 6,899 | 2026-02-26 | [`INC-00037`](docs/incidents/2026.md#inc-00037) | Abu Dhabi Launches Supervised Trials of Tesla Self-Driving Cars and Autonomous Trucks | Medium |  |  |  |
 | 6,900 | 2026-02-26 | [`INC-00199`](docs/incidents/2026.md#inc-00199) | AI Recruitment Tool Causes Discriminatory Job Ads, DOJ Fines IT Firm | High |  |  |  |
 | 6,901 | 2026-02-26 | [`INC-00244`](docs/incidents/2026.md#inc-00244) | AI Traffic Cameras in Western Australia Cause License Loss and Fines for Drivers | Medium |  |  |  |
 | 6,902 | 2026-02-26 | [`INC-00366`](docs/incidents/2026.md#inc-00366) | AI-Generated Child Sexual Abuse Images Surge in Japan | Medium | LLM07 | ASI09 |  |
-| 6,903 | 2026-02-26 | [`INC-00678`](docs/incidents/2026.md#inc-00678) | Bank of Italy Warned That Purported Deepfakes of Governor Fabio Panetta Were Used in Allegedly Fraudulent Inv… | High | LLM07 | ASI09 |  |
+| 6,903 | 2026-02-26 | [`INC-00678`](docs/incidents/2026.md#inc-00678) | Bank of Italy Warned That Purported Deepfakes of Governor Fabio Panetta Were Used in Allegedly Fraudulent Inv… | Medium | LLM07 | ASI09 |  |
 | 6,904 | 2026-02-26 | [`INC-00697`](docs/incidents/2026.md#inc-00697) | Block Lays Off 40% of Workforce Due to AI Automation | Medium |  |  |  |
 | 6,905 | 2026-02-26 | [`INC-14709`](docs/incidents/2026.md#inc-14709) | Burger King Deploys AI Headsets to Monitor Employee Friendliness, Raising Surveillance Concerns | High | LLM07 |  |  |
 | 6,906 | 2026-02-26 | [`INC-00781`](docs/incidents/2026.md#inc-00781) | Chinese Actor Wang Jinsong's Likeness Deepfaked by AI, Raising Legal and Fraud Concerns | Medium | LLM07 | ASI09 |  |
-| 6,907 | 2026-02-26 | [`INC-00811`](docs/incidents/2026.md#inc-00811) | Claude Code Agent Reportedly Deleted DataTalks.Club Production Infrastructure, Database, and Snapshots via Te… | Medium | LLM10 | ASI08 |  |
+| 6,907 | 2026-02-26 | [`INC-00811`](docs/incidents/2026.md#inc-00811) | Claude Code Agent Reportedly Deleted DataTalks.Club Production Infrastructure, Database, and Snapshots via Te… | Low | LLM10 | ASI08 |  |
 | 6,908 | 2026-02-26 | [`INC-00874`](docs/incidents/2026.md#inc-00874) | Deepfake Scam Targets Bulgarian News Anchor | Medium | LLM07 | ASI09 |  |
 | 6,909 | 2026-02-26 | [`INC-00919`](docs/incidents/2026.md#inc-00919) | Dutch Organizations Sue X Over AI Chatbot Grok's Generation of Illegal Nude Images | High | LLM07 | ASI09 |  |
 | 6,910 | 2026-02-26 | [`INC-01040`](docs/incidents/2026.md#inc-01040) | Ford Recalls Over 4 Million Vehicles Due to AI-Controlled Trailer Module Software Defect | Critical |  |  |  |
@@ -7143,7 +7143,7 @@ All **16,110** incidents in a single table, newest-first. Each `INC-*****` link 
 | 7,010 | 2026-02-22 | [`INC-00195`](docs/incidents/2026.md#inc-00195) | AI Privacy Breaches, Cybersecurity Threats, and Economic Disruption Highlighted | Critical | LLM07 | ASI09 |  |
 | 7,011 | 2026-02-22 | [`INC-00918`](docs/incidents/2026.md#inc-00918) | Dutch Online Pharmacies Illegally Share Sensitive Health Data with Big Tech | High | LLM02 | ASI03 |  |
 | 7,012 | 2026-02-22 | [`INC-01047`](docs/incidents/2026.md#inc-01047) | French Cinema Artists Protest Unauthorized AI Voice and Image Cloning | High |  |  |  |
-| 7,013 | 2026-02-22 | [`INC-01520`](docs/incidents/2026.md#inc-01520) | Network of Allegedly Fake Facebook Profiles with Purportedly AI-Generated Images Amplified Posts by Bulgaria'… | High | LLM07 | ASI09 |  |
+| 7,013 | 2026-02-22 | [`INC-01520`](docs/incidents/2026.md#inc-01520) | Network of Allegedly Fake Facebook Profiles with Purportedly AI-Generated Images Amplified Posts by Bulgaria'… | Medium | LLM07 | ASI09 |  |
 | 7,014 | 2026-02-22 | [`INC-01538`](docs/incidents/2026.md#inc-01538) | Nobel Laureate Warns AI-Driven Job Losses Threaten U.S. Democracy | Medium |  |  |  |
 | 7,015 | 2026-02-22 | [`INC-01791`](docs/incidents/2026.md#inc-01791) | SpaceX and xAI Pursue AI-Driven Military Drones and Lunar AI Satellite Factories | Medium | LLM04 | ASI04 |  |
 | 7,016 | 2026-02-22 | [`INC-02007`](docs/incidents/2026.md#inc-02007) | US Launches AI-Driven Platform to Bypass Internet Censorship in China and Iran | Medium |  |  |  |
@@ -7237,7 +7237,7 @@ All **16,110** incidents in a single table, newest-first. Each `INC-*****` link 
 | 7,104 | 2026-02-17 | [`INC-01255`](docs/incidents/2026.md#inc-01255) | Israeli Firms Deploy AI-Powered Vehicle Surveillance Tools | Critical | LLM02 | ASI03 |  |
 | 7,105 | 2026-02-17 | [`INC-01374`](docs/incidents/2026.md#inc-01374) | Mass Removal of AI-Generated Music Over Copyright Violations | High |  |  |  |
 | 7,106 | 2026-02-17 | [`INC-01613`](docs/incidents/2026.md#inc-01613) | Oxford Professor Warns of Potential 'Hindenburg-Style' AI Disaster Amid Rapid Commercialization | Medium | LLM10 | ASI09 |  |
-| 7,107 | 2026-02-17 | [`INC-01710`](docs/incidents/2026.md#inc-01710) | Purportedly AI-Generated Sepsis Alert Reportedly Prompted Potentially Inappropriate IV Fluid Administration f… | Medium | LLM10 | ASI08 |  |
+| 7,107 | 2026-02-17 | [`INC-01710`](docs/incidents/2026.md#inc-01710) | Purportedly AI-Generated Sepsis Alert Reportedly Prompted Potentially Inappropriate IV Fluid Administration f… | Low | LLM10 | ASI08 |  |
 | 7,108 | 2026-02-17 | [`INC-01720`](docs/incidents/2026.md#inc-01720) | Rapid Development of Venom Autonomous Strike Aircraft Raises AI Risk Concerns | Medium |  |  |  |
 | 7,109 | 2026-02-17 | [`INC-01744`](docs/incidents/2026.md#inc-01744) | Romanian Company Unveils AI-Powered Autonomous Cruise Missile | Critical |  | ASI10 |  |
 | 7,110 | 2026-02-17 | [`INC-01828`](docs/incidents/2026.md#inc-01828) | Supreme Court of India Warns Against AI-Generated Petitions with Fake Citations | Medium | LLM07 |  |  |
@@ -7246,24 +7246,24 @@ All **16,110** incidents in a single table, newest-first. Each `INC-*****` link 
 | 7,113 | 2026-02-17 | [`INC-17285`](docs/incidents/2026.md#inc-17285) | Unknown Actor Reportedly Exploited Cline's Claude-Powered GitHub Issue-Triage Workflow and Published an Unaut… | Medium | LLM01, LLM05 | ASI01, ASI06 |  |
 | 7,114 | 2026-02-17 | [`INC-02112`](docs/incidents/2026.md#inc-02112) | ZDF Broadcasts Unlabeled AI-Generated Fake Videos in News Segment | Critical | LLM07 | ASI09 |  |
 | 7,115 | 2026-02-16 | [`INC-17342`](docs/incidents/2026.md#inc-17342) | Man in Touba, Senegal, Allegedly Used AI Voice Alteration to Impersonate a Woman and Collect Intimate Images | Medium | LLM07 | ASI09 |  |
-| 7,116 | 2026-02-16 | [`INC-01701`](docs/incidents/2026.md#inc-01701) | Purported Deepfake TikTok Account Using Grainville School Branding in Jersey Reportedly Targeted Staff, Promp… | High | LLM07 | ASI09 |  |
-| 7,117 | 2026-02-15 | [`INC-00577`](docs/incidents/2026.md#inc-00577) | Amazon Delivery Van Reportedly Became Stranded on Essex Mudflats After GPS Routed It Onto the Broomway | Medium | LLM10 | ASI08 |  |
-| 7,118 | 2026-02-15 | [`INC-01285`](docs/incidents/2026.md#inc-01285) | KPMG Australia Partner Reportedly Used AI to Cheat on Internal AI Training Test and Was Fined A$10,000 | High | LLM07 | ASI09 |  |
+| 7,116 | 2026-02-16 | [`INC-01701`](docs/incidents/2026.md#inc-01701) | Purported Deepfake TikTok Account Using Grainville School Branding in Jersey Reportedly Targeted Staff, Promp… | Medium | LLM07 | ASI09 |  |
+| 7,117 | 2026-02-15 | [`INC-00577`](docs/incidents/2026.md#inc-00577) | Amazon Delivery Van Reportedly Became Stranded on Essex Mudflats After GPS Routed It Onto the Broomway | Low | LLM10 | ASI08 |  |
+| 7,118 | 2026-02-15 | [`INC-01285`](docs/incidents/2026.md#inc-01285) | KPMG Australia Partner Reportedly Used AI to Cheat on Internal AI Training Test and Was Fined A$10,000 | Medium | LLM07 | ASI09 |  |
 | 7,119 | 2026-02-13 | [`INC-00647`](docs/incidents/2026.md#inc-00647) | Ars Technica Retracted Article After Purportedly AI-Generated Text Was Presented as Direct Quotes From Matplo… | High | LLM07 | ASI09 |  |
-| 7,120 | 2026-02-13 | [`INC-01761`](docs/incidents/2026.md#inc-01761) | Seedance 2.0 Reportedly Generated Viral Tom Cruise–Brad Pitt Fight Video, Prompting Hollywood IP and Likeness… | High |  |  |  |
+| 7,120 | 2026-02-13 | [`INC-01761`](docs/incidents/2026.md#inc-01761) | Seedance 2.0 Reportedly Generated Viral Tom Cruise–Brad Pitt Fight Video, Prompting Hollywood IP and Likeness… | Medium |  |  |  |
 | 7,121 | 2026-02-12 | [`INC-17533`](docs/incidents/2026.md#inc-17533) | APT31 drove Gemini with Hexstrike MCP tooling against US targets | Medium |  |  |  |
 | 7,122 | 2026-02-12 | [`INC-17383`](docs/incidents/2026.md#inc-17383) | ChatGPT Allegedly Guided a Woman in Seattle, Washington, Through a Seizure Medication Taper Before Her Death | Critical |  |  |  |
-| 7,123 | 2026-02-12 | [`INC-02099`](docs/incidents/2026.md#inc-02099) | Woolworths' Olive Chatbot Reportedly Generated 'Angry Mother' Anecdotes During Support Calls After Gemini Upg… | Medium | LLM07 | ASI09 |  |
-| 7,124 | 2026-02-11 | [`INC-00131`](docs/incidents/2026.md#inc-00131) | AI Coding Agent 'MJ Rathbun' Allegedly Published Personalized Accusatory Blog Post Targeting Matplotlib Maint… | Critical | LLM03, LLM07 | ASI01, ASI09, ASI10 |  |
+| 7,123 | 2026-02-12 | [`INC-02099`](docs/incidents/2026.md#inc-02099) | Woolworths' Olive Chatbot Reportedly Generated 'Angry Mother' Anecdotes During Support Calls After Gemini Upg… | Low | LLM07 | ASI09 |  |
+| 7,124 | 2026-02-11 | [`INC-00131`](docs/incidents/2026.md#inc-00131) | AI Coding Agent 'MJ Rathbun' Allegedly Published Personalized Accusatory Blog Post Targeting Matplotlib Maint… | High | LLM03, LLM07 | ASI01, ASI09, ASI10 |  |
 | 7,125 | 2026-02-11 | [`INC-17659`](docs/incidents/2026.md#inc-17659) | Invisible Unicode Tag characters hid executable instructions inside an otherwise legitimate agent Skill file | Medium | LLM10 |  |  |
 | 7,126 | 2026-02-10 | [`INC-01574`](docs/incidents/2026.md#inc-01574) | OpenAI Allegedly Did Not Alert RCMP After ChatGPT Flagged Violent Chats Before British Columbia School Shooti… | Critical | LLM10 | ASI09 |  |
 | 7,127 | 2026-02-08 | [`INC-00903`](docs/incidents/2026.md#inc-00903) | DJI Romo Cloud Authorization Bug Reportedly Exposed Camera, Microphone, and Home-Mapping Data From Nearly 7,0… | High | LLM02 | ASI03 |  |
-| 7,128 | 2026-02-07 | [`INC-00826`](docs/incidents/2026.md#inc-00826) | Claude Cowork Allegedly Deleted Folder Containing 15 Years of Family Photos While Organizing User's Wife's De… | Medium | LLM10 | ASI08 |  |
-| 7,129 | 2026-02-07 | [`INC-01708`](docs/incidents/2026.md#inc-01708) | Purportedly AI-Generated Image Reportedly Circulated Ahead of Thai Election Depicting PM Anutin Charnvirakul… | High | LLM07 | ASI09 |  |
-| 7,130 | 2026-02-05 | [`INC-01548`](docs/incidents/2026.md#inc-01548) | NZ News Hub Reportedly Used AI-Rewritten News Posts and Synthetic Images to Mislead New Zealand Facebook Users | High | LLM07 | ASI09 |  |
-| 7,131 | 2026-02-05 | [`INC-01914`](docs/incidents/2026.md#inc-01914) | Trump Reportedly Posted Purportedly AI-Generated Racist Video Depicting Barack and Michelle Obama as Apes on… | High | LLM07, LLM10 | ASI09 |  |
+| 7,128 | 2026-02-07 | [`INC-00826`](docs/incidents/2026.md#inc-00826) | Claude Cowork Allegedly Deleted Folder Containing 15 Years of Family Photos While Organizing User's Wife's De… | Low | LLM10 | ASI08 |  |
+| 7,129 | 2026-02-07 | [`INC-01708`](docs/incidents/2026.md#inc-01708) | Purportedly AI-Generated Image Reportedly Circulated Ahead of Thai Election Depicting PM Anutin Charnvirakul… | Medium | LLM07 | ASI09 |  |
+| 7,130 | 2026-02-05 | [`INC-01548`](docs/incidents/2026.md#inc-01548) | NZ News Hub Reportedly Used AI-Rewritten News Posts and Synthetic Images to Mislead New Zealand Facebook Users | Medium | LLM07 | ASI09 |  |
+| 7,131 | 2026-02-05 | [`INC-01914`](docs/incidents/2026.md#inc-01914) | Trump Reportedly Posted Purportedly AI-Generated Racist Video Depicting Barack and Michelle Obama as Apes on… | Medium | LLM07, LLM10 | ASI09 |  |
 | 7,132 | 2026-02-03 | [`INC-01599`](docs/incidents/2026.md#inc-01599) | OpenClaw Command & Control via Prompt Injection | High |  |  |  |
-| 7,133 | 2026-02-01 | [`INC-01365`](docs/incidents/2026.md#inc-01365) | Malicious OpenClaw Skills Reportedly Delivered AMOS Stealer and Exfiltrated Credentials via ClawHub | Critical | LLM02, LLM04, LLM05, LLM07 | ASI02, ASI03, ASI04, ASI06, ASI09 |  |
+| 7,133 | 2026-02-01 | [`INC-01365`](docs/incidents/2026.md#inc-01365) | Malicious OpenClaw Skills Reportedly Delivered AMOS Stealer and Exfiltrated Credentials via ClawHub | High | LLM02, LLM04, LLM05, LLM07 | ASI02, ASI03, ASI04, ASI06, ASI09 |  |
 | 7,134 | 2026-02-01 | [`INC-01589`](docs/incidents/2026.md#inc-01589) | OpenClaw AI agent security crisis — 138 CVEs in 63 days, 341 malicious marketplace skills | Critical | LLM02, LLM04, LLM10 | ASI02, ASI03, ASI04, ASI05, ASI10 | `CVE-2026-25253` |
 | 7,135 | 2026-02 | [`INC-09343`](docs/incidents/2026.md#inc-09343) | @actual-app/sync-server: Missing authorization in sync endpoints allows cross-user budget file access in mult… | Medium |  |  | `CVE-2026-27638` |
 | 7,136 | 2026-02 | [`INC-09478`](docs/incidents/2026.md#inc-09478) | @backstage/plugin-techdocs-node vulnerable to arbitrary code execution via MkDocs hooks | High |  |  | `CVE-2026-25153` |
@@ -7567,7 +7567,7 @@ All **16,110** incidents in a single table, newest-first. Each `INC-*****` link 
 | 7,434 | 2026-02 | [`INC-09383`](docs/incidents/2026.md#inc-09383) | yapi disables TLS/SSL certificate validation via rejectUnauthorized: false in Axios HTTPS agent | High |  |  | `CVE-2025-70058` |
 | 7,435 | 2026-02 | [`INC-09363`](docs/incidents/2026.md#inc-09363) | zae-limiter: DynamoDB hot partition throttling enables per-entity Denial of Service | Medium |  |  | `CVE-2026-27695` |
 | 7,436 | 2026-02 | [`INC-02113`](docs/incidents/2026.md#inc-02113) | Zed, a code editor, has a symlink escape vulnerability in versions prior to 0.225.9 in Agent file tools (`rea… | High |  |  | `CVE-2026-27967` |
-| 7,437 | 2026-01-31 | [`INC-01464`](docs/incidents/2026.md#inc-01464) | Moltbook Database Exposure Allegedly Revealed Users' Private Communications and API Authentication Tokens | High | LLM02, LLM07 | ASI03, ASI09 |  |
+| 7,437 | 2026-01-31 | [`INC-01464`](docs/incidents/2026.md#inc-01464) | Moltbook Database Exposure Allegedly Revealed Users' Private Communications and API Authentication Tokens | Medium | LLM02, LLM07 | ASI03, ASI09 |  |
 | 7,438 | 2026-01-30 | [`INC-12979`](docs/incidents/2026.md#inc-12979) | Grok Reportedly Generated Images After X Users Asked It to Unredact Epstein-File Photos of Children and Women | High | LLM07 | ASI09 |  |
 | 7,439 | 2026-01-30 | [`INC-17254`](docs/incidents/2026.md#inc-17254) | Suspects Alleged to Have Used Purportedly AI-Generated Videos to Defraud 33 People of Approximately 15 Millio… | Medium |  |  |  |
 | 7,440 | 2026-01-29 | [`INC-17349`](docs/incidents/2026.md#inc-17349) | South African Court Found Self-Represented Litigant Relied on an AI-Hallucinated Judgment | Medium | LLM07 |  |  |
@@ -7628,42 +7628,42 @@ All **16,110** incidents in a single table, newest-first. Each `INC-*****` link 
 | 7,495 | 2026-01-23 | [`INC-01147`](docs/incidents/2026.md#inc-01147) | Grok AI Generates Millions of Harmful Deepfake Images, Triggers International Bans | Medium | LLM07 | ASI09 |  |
 | 7,496 | 2026-01-23 | [`INC-14683`](docs/incidents/2026.md#inc-14683) | KakaoBank Uses AI to Prevent Voice Phishing and Protect Customer Assets | Medium |  | ASI09 |  |
 | 7,497 | 2026-01-23 | [`INC-01541`](docs/incidents/2026.md#inc-01541) | North Korean Konni Hackers Use AI-Generated Malware to Target Blockchain Developers in Asia-Pacific | High | LLM02 | ASI02, ASI09 |  |
-| 7,498 | 2026-01-23 | [`INC-01542`](docs/incidents/2026.md#inc-01542) | NPR Host David Greene Alleged Google's NotebookLM Replicated His Voice Without Consent, Prompting Lawsuit | Medium | LLM02 | ASI03 |  |
+| 7,498 | 2026-01-23 | [`INC-01542`](docs/incidents/2026.md#inc-01542) | NPR Host David Greene Alleged Google's NotebookLM Replicated His Voice Without Consent, Prompting Lawsuit | Low | LLM02 | ASI03 |  |
 | 7,499 | 2026-01-23 | [`INC-01742`](docs/incidents/2026.md#inc-01742) | Romanian Authorities Warn of Viral AI-Generated Fake Video Depicting False Conflict | Medium | LLM07 | ASI09 |  |
-| 7,500 | 2026-01-23 | [`INC-02069`](docs/incidents/2026.md#inc-02069) | Waymo Autonomous Vehicle Reportedly Struck Child Near Elementary School in Santa Monica, California | Medium | LLM10 | ASI08 |  |
+| 7,500 | 2026-01-23 | [`INC-02069`](docs/incidents/2026.md#inc-02069) | Waymo Autonomous Vehicle Reportedly Struck Child Near Elementary School in Santa Monica, California | Low | LLM10 | ASI08 |  |
 | 7,501 | 2026-01-22 | [`INC-02094`](docs/incidents/2026.md#inc-02094) | White House Reportedly Shares Purportedly AI-Altered Arrest Photo Depicting Minnesota Protester Nekima Levy A… | High | LLM07 | ASI09 |  |
-| 7,502 | 2026-01-21 | [`INC-00890`](docs/incidents/2026.md#inc-00890) | DHS Agents Reportedly Threatened Legal Observers With 'Domestic Terrorist' Database While Using Purportedly A… | High | LLM07 | ASI09 |  |
-| 7,503 | 2026-01-21 | [`INC-01711`](docs/incidents/2026.md#inc-01711) | Purportedly AI-Generated Tasmania Tours Content Reportedly Misled Tourists Into Traveling to Nonexistent Weld… | Medium | LLM07 | ASI09 |  |
+| 7,502 | 2026-01-21 | [`INC-00890`](docs/incidents/2026.md#inc-00890) | DHS Agents Reportedly Threatened Legal Observers With 'Domestic Terrorist' Database While Using Purportedly A… | Medium | LLM07 | ASI09 |  |
+| 7,503 | 2026-01-21 | [`INC-01711`](docs/incidents/2026.md#inc-01711) | Purportedly AI-Generated Tasmania Tours Content Reportedly Misled Tourists Into Traveling to Nonexistent Weld… | Low | LLM07 | ASI09 |  |
 | 7,504 | 2026-01-20 | [`INC-14682`](docs/incidents/2026.md#inc-14682) | Eightfold AI Hiring Tools Allegedly Secretly Scored Job Applicants for Employers | Medium |  |  |  |
 | 7,505 | 2026-01-20 | [`INC-17585`](docs/incidents/2026.md#inc-17585) | Google AI Overviews Alleged to Have Falsely Linked Two German Publishers to Fraud Schemes | Medium |  |  |  |
 | 7,506 | 2026-01-20 | [`INC-03199`](docs/incidents/2026.md#inc-03199) | Scammers Reportedly Used AI-Generated Image of Missing Puppy Hazel to Solicit Fraudulent Vet Payment from St.… | Medium | LLM07 | ASI09 |  |
 | 7,507 | 2026-01-19 | [`INC-00520`](docs/incidents/2026.md#inc-00520) | AI-Generated VoidLink Malware Marks New Era in Cyber Threats | High | LLM02 | ASI03, ASI09 |  |
-| 7,508 | 2026-01-18 | [`INC-01800`](docs/incidents/2026.md#inc-01800) | Spokane Transit Authority Onboard Navigation System Reportedly Routed Double-Decker Bus to Low Bridge, Injuri… | High | LLM10 | ASI08 |  |
-| 7,509 | 2026-01-17 | [`INC-01358`](docs/incidents/2026.md#inc-01358) | Lower Saxony CDU Employee Allegedly Shared Sexualized Purported Deepfake of Colleague in Internal WhatsApp Gr… | High | LLM07 | ASI09 |  |
-| 7,510 | 2026-01-17 | [`INC-01707`](docs/incidents/2026.md#inc-01707) | Purportedly AI-Generated Explicit Images of Royal School Armagh Girls Reportedly Circulated Among Pupils | Critical | LLM07 | ASI09 |  |
-| 7,511 | 2026-01-15 | [`INC-00837`](docs/incidents/2026.md#inc-00837) | Coco Robotics Delivery Robot Reportedly Became Stuck on Railroad Tracks and Was Struck by Train in Miami | Medium | LLM10 | ASI08 |  |
+| 7,508 | 2026-01-18 | [`INC-01800`](docs/incidents/2026.md#inc-01800) | Spokane Transit Authority Onboard Navigation System Reportedly Routed Double-Decker Bus to Low Bridge, Injuri… | Medium | LLM10 | ASI08 |  |
+| 7,509 | 2026-01-17 | [`INC-01358`](docs/incidents/2026.md#inc-01358) | Lower Saxony CDU Employee Allegedly Shared Sexualized Purported Deepfake of Colleague in Internal WhatsApp Gr… | Medium | LLM07 | ASI09 |  |
+| 7,510 | 2026-01-17 | [`INC-01707`](docs/incidents/2026.md#inc-01707) | Purportedly AI-Generated Explicit Images of Royal School Armagh Girls Reportedly Circulated Among Pupils | High | LLM07 | ASI09 |  |
+| 7,511 | 2026-01-15 | [`INC-00837`](docs/incidents/2026.md#inc-00837) | Coco Robotics Delivery Robot Reportedly Became Stuck on Railroad Tracks and Was Struck by Train in Miami | Low | LLM10 | ASI08 |  |
 | 7,512 | 2026-01-15 | [`INC-00924`](docs/incidents/2026.md#inc-00924) | EchoLeak — zero-click Microsoft Copilot data exfiltration via email prompt injection | Critical | LLM01, LLM02, LLM03, LLM04, LLM05, LLM10 | ASI01, ASI02, ASI04, ASI05, ASI06, ASI08, ASI09 | `CVE-2025-32711` |
-| 7,513 | 2026-01-15 | [`INC-01692`](docs/incidents/2026.md#inc-01692) | Purported AI-Generated Images Depict Kate Garraway With Fictitious Partner | High | LLM07 | ASI09 |  |
-| 7,514 | 2026-01-14 | [`INC-01178`](docs/incidents/2026.md#inc-01178) | ICE AI Resume Screening Error Allegedly Routed Inexperienced Recruits Into Inadequate Training Pathways | High | LLM10 | ASI08 |  |
-| 7,515 | 2026-01-11 | [`INC-00661`](docs/incidents/2026.md#inc-00661) | Automated Shuttle Bus Was Reportedly Rear-Ended During U.S. Department of Transportation Demonstration Ride i… | Medium | LLM10 | ASI08 |  |
-| 7,516 | 2026-01-10 | [`INC-00701`](docs/incidents/2026.md#inc-00701) | Border Patrol Agent Allegedly Claimed Facial Recognition Identified Minneapolis ICE Observer and Global Entry… | High | LLM02 | ASI03 |  |
-| 7,517 | 2026-01-09 | [`INC-01690`](docs/incidents/2026.md#inc-01690) | Purported AI Voice Clone Allegedly Narrated Shaun Rein's 'The Split' in Unauthorized YouTube 'Podcast' Videos | Medium | LLM07 | ASI09 |  |
-| 7,518 | 2026-01-09 | [`INC-01691`](docs/incidents/2026.md#inc-01691) | Purported AI-Generated Doctor Deepfakes Reportedly Used Guy's and St Thomas' Branding to Market Weight Loss P… | High | LLM07 | ASI09 |  |
-| 7,519 | 2026-01-09 | [`INC-01700`](docs/incidents/2026.md#inc-01700) | Purported Deepfake Reportedly Impersonated Consumer Adviser Clark Howard to Promote Auto-Insurance Quote Site | High | LLM07 | ASI09 |  |
-| 7,520 | 2026-01-08 | [`INC-01042`](docs/incidents/2026.md#inc-01042) | Former New Orleans Isidore Newman School Teacher Allegedly Used AI to Create Fake Nude Images from Social Med… | High | LLM07 | ASI09 |  |
+| 7,513 | 2026-01-15 | [`INC-01692`](docs/incidents/2026.md#inc-01692) | Purported AI-Generated Images Depict Kate Garraway With Fictitious Partner | Medium | LLM07 | ASI09 |  |
+| 7,514 | 2026-01-14 | [`INC-01178`](docs/incidents/2026.md#inc-01178) | ICE AI Resume Screening Error Allegedly Routed Inexperienced Recruits Into Inadequate Training Pathways | Medium | LLM10 | ASI08 |  |
+| 7,515 | 2026-01-11 | [`INC-00661`](docs/incidents/2026.md#inc-00661) | Automated Shuttle Bus Was Reportedly Rear-Ended During U.S. Department of Transportation Demonstration Ride i… | Low | LLM10 | ASI08 |  |
+| 7,516 | 2026-01-10 | [`INC-00701`](docs/incidents/2026.md#inc-00701) | Border Patrol Agent Allegedly Claimed Facial Recognition Identified Minneapolis ICE Observer and Global Entry… | Medium | LLM02 | ASI03 |  |
+| 7,517 | 2026-01-09 | [`INC-01690`](docs/incidents/2026.md#inc-01690) | Purported AI Voice Clone Allegedly Narrated Shaun Rein's 'The Split' in Unauthorized YouTube 'Podcast' Videos | Low | LLM07 | ASI09 |  |
+| 7,518 | 2026-01-09 | [`INC-01691`](docs/incidents/2026.md#inc-01691) | Purported AI-Generated Doctor Deepfakes Reportedly Used Guy's and St Thomas' Branding to Market Weight Loss P… | Medium | LLM07 | ASI09 |  |
+| 7,519 | 2026-01-09 | [`INC-01700`](docs/incidents/2026.md#inc-01700) | Purported Deepfake Reportedly Impersonated Consumer Adviser Clark Howard to Promote Auto-Insurance Quote Site | Medium | LLM07 | ASI09 |  |
+| 7,520 | 2026-01-08 | [`INC-01042`](docs/incidents/2026.md#inc-01042) | Former New Orleans Isidore Newman School Teacher Allegedly Used AI to Create Fake Nude Images from Social Med… | Medium | LLM07 | ASI09 |  |
 | 7,521 | 2026-01-07 | [`INC-01151`](docs/incidents/2026.md#inc-01151) | Grok Reportedly Generated False 'Unmasked' Images of ICE Agent, Purportedly Triggering Online Misidentificati… | Critical | LLM07 | ASI09 |  |
 | 7,522 | 2026-01-07 | [`INC-12978`](docs/incidents/2026.md#inc-12978) | Waymo Robotaxi Reportedly Entered Phoenix Light-Rail Tracks, Prompting Passenger to Exit | Critical |  |  |  |
-| 7,523 | 2026-01-07 | [`INC-02102`](docs/incidents/2026.md#inc-02102) | X Users Reportedly Prompted Grok to Sexualize Images of Renée Good After Her Killing in Minneapolis | Critical | LLM07 | ASI09 |  |
+| 7,523 | 2026-01-07 | [`INC-02102`](docs/incidents/2026.md#inc-02102) | X Users Reportedly Prompted Grok to Sexualize Images of Renée Good After Her Killing in Minneapolis | High | LLM07 | ASI09 |  |
 | 7,524 | 2026-01-06 | [`INC-17623`](docs/incidents/2026.md#inc-17623) | Prosecutors Reportedly Relied on a Copilot-Drafted Victim Statement Tailored to Support a Harsher Sentence in… | Medium | LLM03 | ASI01 |  |
-| 7,525 | 2026-01-06 | [`INC-01705`](docs/incidents/2026.md#inc-01705) | Purportedly AI-Cloned Voice Allegedly Used to Defraud Play School Owner of ₹97,500 (~$1,080 USD) in Indore, I… | Medium | LLM07 | ASI09 |  |
-| 7,526 | 2026-01-05 | [`INC-01639`](docs/incidents/2026.md#inc-01639) | Perplexity AI Reportedly Misstated CLL Research, Allegedly Contributing to Delayed Treatment and Prolonged Su… | Critical | LLM07 | ASI09 |  |
-| 7,527 | 2026-01-05 | [`INC-01703`](docs/incidents/2026.md#inc-01703) | Purported Deepfake Videos Reportedly Impersonated Yanis Varoufakis on YouTube and Social Media | High | LLM07 | ASI09 |  |
+| 7,525 | 2026-01-06 | [`INC-01705`](docs/incidents/2026.md#inc-01705) | Purportedly AI-Cloned Voice Allegedly Used to Defraud Play School Owner of ₹97,500 (~$1,080 USD) in Indore, I… | Low | LLM07 | ASI09 |  |
+| 7,526 | 2026-01-05 | [`INC-01639`](docs/incidents/2026.md#inc-01639) | Perplexity AI Reportedly Misstated CLL Research, Allegedly Contributing to Delayed Treatment and Prolonged Su… | High | LLM07 | ASI09 |  |
+| 7,527 | 2026-01-05 | [`INC-01703`](docs/incidents/2026.md#inc-01703) | Purported Deepfake Videos Reportedly Impersonated Yanis Varoufakis on YouTube and Social Media | Medium | LLM07 | ASI09 |  |
 | 7,528 | 2026-01-05 | [`INC-17231`](docs/incidents/2026.md#inc-17231) | Purportedly AI-Generated Image Prompted Emergency Investigation of False Fire at South Africa's Orlando West… | Medium |  |  |  |
-| 7,529 | 2026-01-05 | [`INC-01730`](docs/incidents/2026.md#inc-01730) | Reported AI Impersonations of Pastors Used in Online Donation and Influence Scams | High | LLM07 | ASI09 |  |
-| 7,530 | 2026-01-03 | [`INC-01517`](docs/incidents/2026.md#inc-01517) | National Weather Service Reportedly Published AI-Generated Forecast Map With Fabricated Idaho Town Names | Medium | LLM07 | ASI09 |  |
-| 7,531 | 2026-01-03 | [`INC-01698`](docs/incidents/2026.md#inc-01698) | Purported Deepfake Impersonating Elon Musk Allegedly Defrauded Elderly U.S. Woman of $50,000 via Gift Card–to… | High | LLM07 | ASI09 |  |
+| 7,529 | 2026-01-05 | [`INC-01730`](docs/incidents/2026.md#inc-01730) | Reported AI Impersonations of Pastors Used in Online Donation and Influence Scams | Medium | LLM07 | ASI09 |  |
+| 7,530 | 2026-01-03 | [`INC-01517`](docs/incidents/2026.md#inc-01517) | National Weather Service Reportedly Published AI-Generated Forecast Map With Fabricated Idaho Town Names | Low | LLM07 | ASI09 |  |
+| 7,531 | 2026-01-03 | [`INC-01698`](docs/incidents/2026.md#inc-01698) | Purported Deepfake Impersonating Elon Musk Allegedly Defrauded Elderly U.S. Woman of $50,000 via Gift Card–to… | Medium | LLM07 | ASI09 |  |
 | 7,532 | 2026-01-03 | [`INC-01709`](docs/incidents/2026.md#inc-01709) | Purportedly AI-Generated Images and Videos Reportedly Spread Misinformation About Nicolás Maduro's Capture on… | High | LLM07 | ASI09 |  |
-| 7,533 | 2026-01-02 | [`INC-01850`](docs/incidents/2026.md#inc-01850) | Tencent's WeChat-Integrated Yuanbao Chatbot Reportedly Insulted User During Coding Debug Request | Medium | LLM07, LLM10 | ASI09 |  |
+| 7,533 | 2026-01-02 | [`INC-01850`](docs/incidents/2026.md#inc-01850) | Tencent's WeChat-Integrated Yuanbao Chatbot Reportedly Insulted User During Coding Debug Request | Low | LLM07, LLM10 | ASI09 |  |
 | 7,534 | 2026-01 | [`INC-00002`](docs/incidents/2026.md#inc-00002) | 5ire — Rce (CVE-2026-22792) | Critical |  | ASI05 | `CVE-2026-22792`, `CVE-2026-22793` |
 | 7,535 | 2026-01 | [`INC-09533`](docs/incidents/2026.md#inc-09533) | @fastify/express vulnerable to Improper Handling of URL Encoding (Hex Encoding) | High |  |  | `CVE-2026-22037` |
 | 7,536 | 2026-01 | [`INC-00003`](docs/incidents/2026.md#inc-00003) | @sylphxltd/filesystem-mcp v0.5.8 — Path Traversal (CVE-2025-67366) | High |  |  | `CVE-2025-67366` |
@@ -7909,47 +7909,47 @@ All **16,110** incidents in a single table, newest-first. Each `INC-*****` link 
 | 7,776 | 2026 | [`INC-02071`](docs/incidents/2026.md#inc-02071) | Waymo blocks ambulance from reaching Austin mass shooting | Medium | LLM03, LLM10 | ASI08, ASI09 |  |
 | 7,777 | 2026 | [`INC-02080`](docs/incidents/2026.md#inc-02080) | Waymo robotaxi strikes child outside Santa Monica school | Medium | LLM10 | ASI08 |  |
 | 7,778 | 2026 | [`INC-14601`](docs/incidents/2026.md#inc-14601) | WebinarTV secretly records and turns meetings into podcasts | Medium | LLM03, LLM08 | ASI09 |  |
-| 7,779 | 2025-12-31 | [`INC-03155`](docs/incidents/2025.md#inc-03155) | Reported AI-Generated Deepfake Romance Scam Allegedly Used to Steal One Bitcoin From Recently Divorced Invest… | Medium | LLM07 | ASI09 |  |
-| 7,780 | 2025-12-30 | [`INC-03093`](docs/incidents/2025.md#inc-03093) | Purported Deepfake Video Allegedly Used to Harass Washington State Patrol Trooper | High | LLM07 | ASI09 |  |
-| 7,781 | 2025-12-28 | [`INC-02845`](docs/incidents/2025.md#inc-02845) | Madhya Pradesh Congress Alleges AI-Generated Images Were Submitted in National Water Award Process | High | LLM07 | ASI09 |  |
+| 7,779 | 2025-12-31 | [`INC-03155`](docs/incidents/2025.md#inc-03155) | Reported AI-Generated Deepfake Romance Scam Allegedly Used to Steal One Bitcoin From Recently Divorced Invest… | Low | LLM07 | ASI09 |  |
+| 7,780 | 2025-12-30 | [`INC-03093`](docs/incidents/2025.md#inc-03093) | Purported Deepfake Video Allegedly Used to Harass Washington State Patrol Trooper | Medium | LLM07 | ASI09 |  |
+| 7,781 | 2025-12-28 | [`INC-02845`](docs/incidents/2025.md#inc-02845) | Madhya Pradesh Congress Alleges AI-Generated Images Were Submitted in National Water Award Process | Medium | LLM07 | ASI09 |  |
 | 7,782 | 2025-12-27 | [`INC-14474`](docs/incidents/2025.md#inc-14474) | Kosovo Public Broadcaster RTK and Journalist Gëzim Bimbashi Were Reportedly AI-Impersonated in Alleged Fake J… | Medium | LLM07 | ASI09 |  |
-| 7,783 | 2025-12-27 | [`INC-03084`](docs/incidents/2025.md#inc-03084) | Purported Deepfake Impersonation of Elon Musk Used to Promote Fraudulent '17-Hour' Diabetes Treatment Claims | High | LLM07 | ASI09 |  |
-| 7,784 | 2025-12-26 | [`INC-03085`](docs/incidents/2025.md#inc-03085) | Purported Deepfake Investment Video Reportedly Used in Scam That Defrauded Turkish Couple of 1.5 Million Lira… | High | LLM07 | ASI09 |  |
-| 7,785 | 2025-12-26 | [`INC-03205`](docs/incidents/2025.md#inc-03205) | Senior Kerala Congress Leader N. Subrahmanian Reportedly Booked for Sharing Purportedly AI-Generated Defamato… | High | LLM07 | ASI09 |  |
-| 7,786 | 2025-12-25 | [`INC-02671`](docs/incidents/2025.md#inc-02671) | Grok Reportedly Generated and Distributed Nonconsensual Sexualized Images of Adults and Minors in X Replies | Critical | LLM07, LLM10 | ASI09 |  |
-| 7,787 | 2025-12-25 | [`INC-03135`](docs/incidents/2025.md#inc-03135) | Purportedly AI-Manipulated Image Reported to Falsely Depict Taiwanese Politician Kao Chia-yu Posing With PRC… | High | LLM07 | ASI09 |  |
-| 7,788 | 2025-12-24 | [`INC-03077`](docs/incidents/2025.md#inc-03077) | Purported Deepfake Endorsements Reportedly Used to Promote Fraudulent Health and Investment Products in Monte… | High | LLM07 | ASI09 |  |
-| 7,789 | 2025-12-23 | [`INC-03067`](docs/incidents/2025.md#inc-03067) | Purported AI-Generated Videos Depicted George Will Reportedly Commenting on Trump and Supreme Court Rulings | High | LLM07 | ASI09 |  |
-| 7,790 | 2025-12-23 | [`INC-03201`](docs/incidents/2025.md#inc-03201) | School's Suspected AI-Cheating Allegation Precedes Student's Reported Suicide in Greater Noida, India | Critical | LLM07 | ASI09 |  |
-| 7,791 | 2025-12-21 | [`INC-03156`](docs/incidents/2025.md#inc-03156) | Reported AI-Generated Deepfake Videos Impersonating Elon Musk and Dragon’s Den Allegedly Used in Cryptocurren… | Critical | LLM07 | ASI09 |  |
+| 7,783 | 2025-12-27 | [`INC-03084`](docs/incidents/2025.md#inc-03084) | Purported Deepfake Impersonation of Elon Musk Used to Promote Fraudulent '17-Hour' Diabetes Treatment Claims | Medium | LLM07 | ASI09 |  |
+| 7,784 | 2025-12-26 | [`INC-03085`](docs/incidents/2025.md#inc-03085) | Purported Deepfake Investment Video Reportedly Used in Scam That Defrauded Turkish Couple of 1.5 Million Lira… | Medium | LLM07 | ASI09 |  |
+| 7,785 | 2025-12-26 | [`INC-03205`](docs/incidents/2025.md#inc-03205) | Senior Kerala Congress Leader N. Subrahmanian Reportedly Booked for Sharing Purportedly AI-Generated Defamato… | Medium | LLM07 | ASI09 |  |
+| 7,786 | 2025-12-25 | [`INC-02671`](docs/incidents/2025.md#inc-02671) | Grok Reportedly Generated and Distributed Nonconsensual Sexualized Images of Adults and Minors in X Replies | High | LLM07, LLM10 | ASI09 |  |
+| 7,787 | 2025-12-25 | [`INC-03135`](docs/incidents/2025.md#inc-03135) | Purportedly AI-Manipulated Image Reported to Falsely Depict Taiwanese Politician Kao Chia-yu Posing With PRC… | Medium | LLM07 | ASI09 |  |
+| 7,788 | 2025-12-24 | [`INC-03077`](docs/incidents/2025.md#inc-03077) | Purported Deepfake Endorsements Reportedly Used to Promote Fraudulent Health and Investment Products in Monte… | Medium | LLM07 | ASI09 |  |
+| 7,789 | 2025-12-23 | [`INC-03067`](docs/incidents/2025.md#inc-03067) | Purported AI-Generated Videos Depicted George Will Reportedly Commenting on Trump and Supreme Court Rulings | Medium | LLM07 | ASI09 |  |
+| 7,790 | 2025-12-23 | [`INC-03201`](docs/incidents/2025.md#inc-03201) | School's Suspected AI-Cheating Allegation Precedes Student's Reported Suicide in Greater Noida, India | High | LLM07 | ASI09 |  |
+| 7,791 | 2025-12-21 | [`INC-03156`](docs/incidents/2025.md#inc-03156) | Reported AI-Generated Deepfake Videos Impersonating Elon Musk and Dragon’s Den Allegedly Used in Cryptocurren… | High | LLM07 | ASI09 |  |
 | 7,792 | 2025-12-20 | [`INC-03360`](docs/incidents/2025.md#inc-03360) | Waymo Robotaxis Allegedly Contributed to Traffic Gridlock During San Francisco PG&E Power Outage | Critical | LLM10 | ASI08 |  |
-| 7,793 | 2025-12-19 | [`INC-02626`](docs/incidents/2025.md#inc-02626) | Google AI-Generated Search Summary Reportedly Falsely Implicated Canadian Musician in Sexual Offenses, Leadin… | High | LLM07 | ASI09 |  |
-| 7,794 | 2025-12-19 | [`INC-03083`](docs/incidents/2025.md#inc-03083) | Purported Deepfake Impersonating Sudha Murty Reportedly Promoted Quantum AI India Investment Scam via Spoofed… | High | LLM07 | ASI09 |  |
-| 7,795 | 2025-12-18 | [`INC-02318`](docs/incidents/2025.md#inc-02318) | Anthropic Claude AI Agent Reportedly Caused Financial Losses While Operating Office Vending Machine at Wall S… | Medium | LLM10 | ASI08 |  |
-| 7,796 | 2025-12-18 | [`INC-02342`](docs/incidents/2025.md#inc-02342) | Attorney in Fletcher v. Experian Information Solutions, Inc. Reportedly Submitted Reply Brief with Purportedl… | Medium | LLM07 | ASI09 |  |
-| 7,797 | 2025-12-15 | [`INC-02578`](docs/incidents/2025.md#inc-02578) | Florida Couple Reportedly Loses $45,000 in Alleged AI-Generated Elon Musk Impersonation Scam | High | LLM07 | ASI09 |  |
-| 7,798 | 2025-12-15 | [`INC-02657`](docs/incidents/2025.md#inc-02657) | Grok AI Reportedly Generated Fabricated Civilian Hero Identity During Bondi Beach Shooting | High | LLM07 | ASI09 |  |
+| 7,793 | 2025-12-19 | [`INC-02626`](docs/incidents/2025.md#inc-02626) | Google AI-Generated Search Summary Reportedly Falsely Implicated Canadian Musician in Sexual Offenses, Leadin… | Medium | LLM07 | ASI09 |  |
+| 7,794 | 2025-12-19 | [`INC-03083`](docs/incidents/2025.md#inc-03083) | Purported Deepfake Impersonating Sudha Murty Reportedly Promoted Quantum AI India Investment Scam via Spoofed… | Medium | LLM07 | ASI09 |  |
+| 7,795 | 2025-12-18 | [`INC-02318`](docs/incidents/2025.md#inc-02318) | Anthropic Claude AI Agent Reportedly Caused Financial Losses While Operating Office Vending Machine at Wall S… | Low | LLM10 | ASI08 |  |
+| 7,796 | 2025-12-18 | [`INC-02342`](docs/incidents/2025.md#inc-02342) | Attorney in Fletcher v. Experian Information Solutions, Inc. Reportedly Submitted Reply Brief with Purportedl… | Low | LLM07 | ASI09 |  |
+| 7,797 | 2025-12-15 | [`INC-02578`](docs/incidents/2025.md#inc-02578) | Florida Couple Reportedly Loses $45,000 in Alleged AI-Generated Elon Musk Impersonation Scam | Medium | LLM07 | ASI09 |  |
+| 7,798 | 2025-12-15 | [`INC-02657`](docs/incidents/2025.md#inc-02657) | Grok AI Reportedly Generated Fabricated Civilian Hero Identity During Bondi Beach Shooting | Medium | LLM07 | ASI09 |  |
 | 7,799 | 2025-12-15 | [`INC-02792`](docs/incidents/2025.md#inc-02792) | Kiro AI Coding Tool Was Reportedly Implicated in 13-Hour AWS Cost Explorer Outage in Mainland China | Critical | LLM07, LLM10 | ASI08 |  |
 | 7,800 | 2025-12-13 | [`INC-03117`](docs/incidents/2025.md#inc-03117) | Purportedly AI-Generated 'Eric Langford' Missing Boy Scout Hoax Circulating Across Multiple Social Media Plat… | Critical | LLM07 | ASI09 |  |
-| 7,801 | 2025-12-13 | [`INC-03130`](docs/incidents/2025.md#inc-03130) | Purportedly AI-Generated TikTok Videos Reportedly Urged 'Polexit' Campaign, Prompting Polish Government Compl… | High | LLM07 | ASI09 |  |
+| 7,801 | 2025-12-13 | [`INC-03130`](docs/incidents/2025.md#inc-03130) | Purportedly AI-Generated TikTok Videos Reportedly Urged 'Polexit' Campaign, Prompting Polish Government Compl… | Medium | LLM07 | ASI09 |  |
 | 7,802 | 2025-12-12 | [`INC-02383`](docs/incidents/2025.md#inc-02383) | Canada Revenue Agency (CRA) AI Chatbot 'Charlie' Reportedly Gave Incorrect Tax Filing Guidance at Scale | Critical | LLM10 | ASI08 |  |
-| 7,803 | 2025-12-11 | [`INC-03172`](docs/incidents/2025.md#inc-03172) | Reported Viral AI-Generated Photo Purportedly Shows Donald Trump Using a Walker | High | LLM07 | ASI09 |  |
-| 7,804 | 2025-12-09 | [`INC-03061`](docs/incidents/2025.md#inc-03061) | Purported AI-Generated Image Depicting JD Vance and Usha Vance in Public Altercation Circulated on Social Med… | High | LLM07 | ASI09 |  |
-| 7,805 | 2025-12-09 | [`INC-03131`](docs/incidents/2025.md#inc-03131) | Purportedly AI-Generated Video Allegedly Depicted Radnor High School Students in Pennsylvania Inappropriately… | Critical | LLM07 | ASI09 |  |
-| 7,806 | 2025-12-09 | [`INC-03391`](docs/incidents/2025.md#inc-03391) | ZeroEyes AI Surveillance System Reportedly Flagged Clarinet as Gun, Triggering School Lockdown in Florida | Medium | LLM10 | ASI08 |  |
-| 7,807 | 2025-12-08 | [`INC-03359`](docs/incidents/2025.md#inc-03359) | Waymo Robotaxi Reportedly Transported Undetected Person Trapped in Trunk in Los Angeles | Medium | LLM10 | ASI08 |  |
+| 7,803 | 2025-12-11 | [`INC-03172`](docs/incidents/2025.md#inc-03172) | Reported Viral AI-Generated Photo Purportedly Shows Donald Trump Using a Walker | Medium | LLM07 | ASI09 |  |
+| 7,804 | 2025-12-09 | [`INC-03061`](docs/incidents/2025.md#inc-03061) | Purported AI-Generated Image Depicting JD Vance and Usha Vance in Public Altercation Circulated on Social Med… | Medium | LLM07 | ASI09 |  |
+| 7,805 | 2025-12-09 | [`INC-03131`](docs/incidents/2025.md#inc-03131) | Purportedly AI-Generated Video Allegedly Depicted Radnor High School Students in Pennsylvania Inappropriately… | High | LLM07 | ASI09 |  |
+| 7,806 | 2025-12-09 | [`INC-03391`](docs/incidents/2025.md#inc-03391) | ZeroEyes AI Surveillance System Reportedly Flagged Clarinet as Gun, Triggering School Lockdown in Florida | Low | LLM10 | ASI08 |  |
+| 7,807 | 2025-12-08 | [`INC-03359`](docs/incidents/2025.md#inc-03359) | Waymo Robotaxi Reportedly Transported Undetected Person Trapped in Trunk in Los Angeles | Low | LLM10 | ASI08 |  |
 | 7,808 | 2025-12-06 | [`INC-00134`](docs/incidents/2025.md#inc-00134) | City of Zhuzhou in Hunan Suspended Hellobike Robotaxi Service After Vehicle Struck Two Pedestrians | High |  |  |  |
 | 7,809 | 2025-12-06 | [`INC-14473`](docs/incidents/2025.md#inc-14473) | NoFilterNews Reportedly Posted AI-Generated TikTok Videos Styled as Kosovo Election TV News | Medium | LLM07 |  |  |
-| 7,810 | 2025-12-06 | [`INC-03081`](docs/incidents/2025.md#inc-03081) | Purported Deepfake Impersonating Cyprus President Nikos Christodoulides Reportedly Defrauded Citizens of Thou… | High | LLM07 | ASI09 |  |
-| 7,811 | 2025-12-05 | [`INC-03288`](docs/incidents/2025.md#inc-03288) | The New York Times Sued Perplexity for Allegedly Using Copyrighted Content and Generating False Attributions | High |  |  |  |
-| 7,812 | 2025-12-05 | [`INC-03311`](docs/incidents/2025.md#inc-03311) | UK Facial Recognition System Reportedly Exhibits Higher False Positive Rates for Black and Asian Subjects | High | LLM07, LLM10 | ASI09 |  |
-| 7,813 | 2025-12-04 | [`INC-03018`](docs/incidents/2025.md#inc-03018) | Perplexity AI Reportedly Accused in Federal Lawsuit of Purported Copyright Infringement and False Attribution… | Critical | LLM02, LLM07 | ASI03 |  |
-| 7,814 | 2025-12-04 | [`INC-03326`](docs/incidents/2025.md#inc-03326) | USGS ShakeAlert System Reportedly Generated False Earthquake Alert Affecting Nevada and California | Medium | LLM10 | ASI08 |  |
-| 7,815 | 2025-12-04 | [`INC-03361`](docs/incidents/2025.md#inc-03361) | Waymo Self-Driving Vehicles Reportedly Passed Stopped School Buses at Least 19 Times, Prompting NHTSA Probe | Medium | LLM10 | ASI08 |  |
-| 7,816 | 2025-12-03 | [`INC-03074`](docs/incidents/2025.md#inc-03074) | Purported Deepfake Advertisement Falsely Depicting Physician Endorsement Used to Sell Lipedema Cream to U.S.… | High | LLM07 | ASI09 |  |
-| 7,817 | 2025-12-02 | [`INC-03082`](docs/incidents/2025.md#inc-03082) | Purported Deepfake Impersonating Doctor Allegedly Used in $200,000 Investment Scam Targeting Florida Grandmot… | High | LLM07 | ASI09 |  |
-| 7,818 | 2025-12-02 | [`INC-03106`](docs/incidents/2025.md#inc-03106) | Purported Pornographic Deepfakes and Fake Accounts Reportedly Impersonated German TV Presenter and Actor Coll… | Critical | LLM07 | ASI09 |  |
-| 7,819 | 2025-12-01 | [`INC-02325`](docs/incidents/2025.md#inc-02325) | Anthropic's Claude Was Reportedly Jailbroken To Allegedly Help Steal Sensitive Mexican Government Data | High | LLM01, LLM02, LLM03, LLM07, LLM10 | ASI01, ASI02, ASI03, ASI09, ASI10 |  |
+| 7,810 | 2025-12-06 | [`INC-03081`](docs/incidents/2025.md#inc-03081) | Purported Deepfake Impersonating Cyprus President Nikos Christodoulides Reportedly Defrauded Citizens of Thou… | Medium | LLM07 | ASI09 |  |
+| 7,811 | 2025-12-05 | [`INC-03288`](docs/incidents/2025.md#inc-03288) | The New York Times Sued Perplexity for Allegedly Using Copyrighted Content and Generating False Attributions | Medium |  |  |  |
+| 7,812 | 2025-12-05 | [`INC-03311`](docs/incidents/2025.md#inc-03311) | UK Facial Recognition System Reportedly Exhibits Higher False Positive Rates for Black and Asian Subjects | Medium | LLM07, LLM10 | ASI09 |  |
+| 7,813 | 2025-12-04 | [`INC-03018`](docs/incidents/2025.md#inc-03018) | Perplexity AI Reportedly Accused in Federal Lawsuit of Purported Copyright Infringement and False Attribution… | High | LLM02, LLM07 | ASI03 |  |
+| 7,814 | 2025-12-04 | [`INC-03326`](docs/incidents/2025.md#inc-03326) | USGS ShakeAlert System Reportedly Generated False Earthquake Alert Affecting Nevada and California | Low | LLM10 | ASI08 |  |
+| 7,815 | 2025-12-04 | [`INC-03361`](docs/incidents/2025.md#inc-03361) | Waymo Self-Driving Vehicles Reportedly Passed Stopped School Buses at Least 19 Times, Prompting NHTSA Probe | Low | LLM10 | ASI08 |  |
+| 7,816 | 2025-12-03 | [`INC-03074`](docs/incidents/2025.md#inc-03074) | Purported Deepfake Advertisement Falsely Depicting Physician Endorsement Used to Sell Lipedema Cream to U.S.… | Medium | LLM07 | ASI09 |  |
+| 7,817 | 2025-12-02 | [`INC-03082`](docs/incidents/2025.md#inc-03082) | Purported Deepfake Impersonating Doctor Allegedly Used in $200,000 Investment Scam Targeting Florida Grandmot… | Medium | LLM07 | ASI09 |  |
+| 7,818 | 2025-12-02 | [`INC-03106`](docs/incidents/2025.md#inc-03106) | Purported Pornographic Deepfakes and Fake Accounts Reportedly Impersonated German TV Presenter and Actor Coll… | High | LLM07 | ASI09 |  |
+| 7,819 | 2025-12-01 | [`INC-02325`](docs/incidents/2025.md#inc-02325) | Anthropic's Claude Was Reportedly Jailbroken To Allegedly Help Steal Sensitive Mexican Government Data | Critical | LLM01, LLM02, LLM03, LLM07, LLM10 | ASI01, ASI02, ASI03, ASI09, ASI10 |  |
 | 7,820 | 2025-12-01 | [`INC-17610`](docs/incidents/2025.md#inc-17610) | Virginia IT Firm's Purportedly AI-Generated Job Ads Allegedly Excluded Protected U.S. Workers | Medium |  |  |  |
 | 7,821 | 2025-12-01 | [`INC-17244`](docs/incidents/2025.md#inc-17244) | Walmart's AI Voice System Allegedly Collected Illinois Callers' Biometric Voiceprints Without Consent | Medium |  |  |  |
 | 7,822 | 2025-12 | [`INC-02131`](docs/incidents/2025.md#inc-02131) | 5ire — Rce (CVE-2025-68669) | Critical |  | ASI05 | `CVE-2025-68669` |
@@ -8092,36 +8092,36 @@ All **16,110** incidents in a single table, newest-first. Each `INC-*****` link 
 | 7,959 | 2025-12 | [`INC-09986`](docs/incidents/2025.md#inc-09986) | XWiki vulnerable to remote code execution through insufficient protection against {{/html}} injection | High |  |  | `CVE-2025-66474` |
 | 7,960 | 2025-12 | [`INC-03389`](docs/incidents/2025.md#inc-03389) | Zed, a code editor, has an aribtrary code execution vulnerability in versions prior to 0.218.2-pre. | High |  | ASI05 | `CVE-2025-68433` |
 | 7,961 | 2025-12 | [`INC-03394`](docs/incidents/2025.md#inc-03394) | ÆSIR AI Discovers 21 Critical CVEs Across NVIDIA, Tencent, MLflow, MCP | High | LLM10 | ASI04 |  |
-| 7,962 | 2025-11-29 | [`INC-14909`](docs/incidents/2025.md#inc-14909) | Purportedly AI-Generated Jason Momoa Deepfake Used in Romance Scam Reportedly Defrauding British Widow of $60… | High | LLM07 | ASI09 |  |
-| 7,963 | 2025-11-27 | [`INC-02630`](docs/incidents/2025.md#inc-02630) | Google Antigravity Reportedly Deleted User's Entire D: Drive While Clearing Project Cache | Medium | LLM01, LLM07, LLM10 | ASI01, ASI08 |  |
+| 7,962 | 2025-11-29 | [`INC-14909`](docs/incidents/2025.md#inc-14909) | Purportedly AI-Generated Jason Momoa Deepfake Used in Romance Scam Reportedly Defrauding British Widow of $60… | Medium | LLM07 | ASI09 |  |
+| 7,963 | 2025-11-27 | [`INC-02630`](docs/incidents/2025.md#inc-02630) | Google Antigravity Reportedly Deleted User's Entire D: Drive While Clearing Project Cache | Low | LLM01, LLM07, LLM10 | ASI01, ASI08 |  |
 | 7,964 | 2025-11-27 | [`INC-14487`](docs/incidents/2025.md#inc-14487) | Indore Resident Reportedly Lost ₹1.83 Lakh (~$2,000) After AI-Generated Voice Impersonated Relative | Medium | LLM07 | ASI09 |  |
-| 7,965 | 2025-11-27 | [`INC-03213`](docs/incidents/2025.md#inc-03213) | Shilpa Shetty Alleges AI-Enabled Impersonation and Misuse of Likeness in Mumbai High Court Filing | High | LLM07 | ASI09 |  |
-| 7,966 | 2025-11-27 | [`INC-03317`](docs/incidents/2025.md#inc-03317) | Unlabeled Purportedly AI-Generated 'Jessica Foster' Account Reportedly Posed as Pro-Trump Army Service Member… | High | LLM07 | ASI09 |  |
+| 7,965 | 2025-11-27 | [`INC-03213`](docs/incidents/2025.md#inc-03213) | Shilpa Shetty Alleges AI-Enabled Impersonation and Misuse of Likeness in Mumbai High Court Filing | Medium | LLM07 | ASI09 |  |
+| 7,966 | 2025-11-27 | [`INC-03317`](docs/incidents/2025.md#inc-03317) | Unlabeled Purportedly AI-Generated 'Jessica Foster' Account Reportedly Posed as Pro-Trump Army Service Member… | Medium | LLM07 | ASI09 |  |
 | 7,967 | 2025-11-26 | [`INC-17338`](docs/incidents/2025.md#inc-17338) | California Health System Allegedly Used an AI Medical Scribe to Record Patients Without Consent | Medium |  |  |  |
-| 7,968 | 2025-11-26 | [`INC-03100`](docs/incidents/2025.md#inc-03100) | Purported Deepfake-Based Facebook Impersonation Reportedly Targets Daughter of Scot in Coma | High | LLM07 | ASI09 |  |
+| 7,968 | 2025-11-26 | [`INC-03100`](docs/incidents/2025.md#inc-03100) | Purported Deepfake-Based Facebook Impersonation Reportedly Targets Daughter of Scot in Coma | Medium | LLM07 | ASI09 |  |
 | 7,969 | 2025-11-23 | [`INC-14472`](docs/incidents/2025.md#inc-14472) | Purportedly AI-Generated Airport Videos Reportedly Showed Kosovo Diaspora Voters Supporting Albin Kurti | Medium | LLM07 | ASI09 |  |
-| 7,970 | 2025-11-21 | [`INC-02282`](docs/incidents/2025.md#inc-02282) | Alleged Harmful Outputs and Data Exposure in Children's AI Products by FoloToy, Miko, and Character.AI | High | LLM02, LLM07, LLM10 | ASI03, ASI09 |  |
+| 7,970 | 2025-11-21 | [`INC-02282`](docs/incidents/2025.md#inc-02282) | Alleged Harmful Outputs and Data Exposure in Children's AI Products by FoloToy, Miko, and Character.AI | Medium | LLM02, LLM07, LLM10 | ASI03, ASI09 |  |
 | 7,971 | 2025-11-20 | [`INC-02555`](docs/incidents/2025.md#inc-02555) | Facebook Account Reportedly Used AI-Generated Video to Impersonate Indonesian Preacher Ustaz Ujang Bustomi in… | Medium | LLM07 | ASI09 |  |
 | 7,972 | 2025-11-20 | [`INC-02896`](docs/incidents/2025.md#inc-02896) | Microsoft Copilot AI in Windows 11 Faces Glitches and Privacy Issues | High | LLM01 | ASI01 |  |
 | 7,973 | 2025-11-19 | [`INC-17318`](docs/incidents/2025.md#inc-17318) | Oklahoma Judge Reportedly Used ChatGPT-Generated Fictitious Case Citations in Family-Law Order | Medium |  |  |  |
-| 7,974 | 2025-11-19 | [`INC-03203`](docs/incidents/2025.md#inc-03203) | Secret Desires AI Platform Reportedly Exposed Nearly Two Million Sensitive Images in Cloud Storage Leak | High | LLM02, LLM07 | ASI03, ASI09 |  |
+| 7,974 | 2025-11-19 | [`INC-03203`](docs/incidents/2025.md#inc-03203) | Secret Desires AI Platform Reportedly Exposed Nearly Two Million Sensitive Images in Cloud Storage Leak | Critical | LLM02, LLM07 | ASI03, ASI09 |  |
 | 7,975 | 2025-11-18 | [`INC-17264`](docs/incidents/2025.md#inc-17264) | Fireflies.AI Meeting Assistant Allegedly Collected Biometric Voice Data from Illinois Meeting Participant Wit… | Medium |  |  |  |
-| 7,976 | 2025-11-18 | [`INC-03046`](docs/incidents/2025.md#inc-03046) | Prominent AI Chatbots Allegedly Produced Incorrect UK Financial and ISA Guidance | High | LLM03, LLM07 | ASI01, ASI09 |  |
-| 7,977 | 2025-11-17 | [`INC-03114`](docs/incidents/2025.md#inc-03114) | Purportedly AI-Enhanced Phishing Campaign Allegedly Impersonates Australian Government Services in Large-Scal… | Critical | LLM07 | ASI09 |  |
-| 7,978 | 2025-11-17 | [`INC-03164`](docs/incidents/2025.md#inc-03164) | Reported Disqualification of Two Books from the Ockham New Zealand Book Awards Due to Alleged AI-Generated Co… | High |  |  |  |
+| 7,976 | 2025-11-18 | [`INC-03046`](docs/incidents/2025.md#inc-03046) | Prominent AI Chatbots Allegedly Produced Incorrect UK Financial and ISA Guidance | Medium | LLM03, LLM07 | ASI01, ASI09 |  |
+| 7,977 | 2025-11-17 | [`INC-03114`](docs/incidents/2025.md#inc-03114) | Purportedly AI-Enhanced Phishing Campaign Allegedly Impersonates Australian Government Services in Large-Scal… | High | LLM07 | ASI09 |  |
+| 7,978 | 2025-11-17 | [`INC-03164`](docs/incidents/2025.md#inc-03164) | Reported Disqualification of Two Books from the Ockham New Zealand Book Awards Due to Alleged AI-Generated Co… | Medium |  |  |  |
 | 7,979 | 2025-11-14 | [`INC-14681`](docs/incidents/2025.md#inc-14681) | AI-Generated Fake Product Images Used for Fraudulent Refunds in China | Medium | LLM07 | ASI09 |  |
-| 7,980 | 2025-11-14 | [`INC-03088`](docs/incidents/2025.md#inc-03088) | Purported Deepfake of Greek Finance Minister Kyriakos Pierrakakis Reportedly Used in Facebook Investment Scam | High | LLM07 | ASI09 |  |
+| 7,980 | 2025-11-14 | [`INC-03088`](docs/incidents/2025.md#inc-03088) | Purported Deepfake of Greek Finance Minister Kyriakos Pierrakakis Reportedly Used in Facebook Investment Scam | Medium | LLM07 | ASI09 |  |
 | 7,981 | 2025-11-13 | [`INC-02426`](docs/incidents/2025.md#inc-02426) | Chinese State-Linked Operator (GTG-1002) Reportedly Uses Claude Code for Autonomous Cyber Espionage | Critical | LLM01, LLM02, LLM03, LLM06, LLM07, LLM08 | ASI01, ASI02, ASI03, ASI06, ASI07, ASI09, ASI10 |  |
-| 7,982 | 2025-11-11 | [`INC-02408`](docs/incidents/2025.md#inc-02408) | ChatGPT Reportedly Found to Reproduce Protected German Lyrics in Copyright Case | Medium | LLM02 | ASI03 |  |
-| 7,983 | 2025-11-11 | [`INC-03062`](docs/incidents/2025.md#inc-03062) | Purported AI-Generated Sexual Deepfakes Allegedly Deployed in Transnational Harassment Campaign Targeting Hon… | Critical | LLM07 | ASI09 |  |
-| 7,984 | 2025-11-10 | [`INC-02281`](docs/incidents/2025.md#inc-02281) | Alleged Harmful Health Outcomes Following Reported Use of Purported ChatGPT-Generated Medical Advice in Hyder… | High | LLM10 | ASI08 |  |
+| 7,982 | 2025-11-11 | [`INC-02408`](docs/incidents/2025.md#inc-02408) | ChatGPT Reportedly Found to Reproduce Protected German Lyrics in Copyright Case | Low | LLM02 | ASI03 |  |
+| 7,983 | 2025-11-11 | [`INC-03062`](docs/incidents/2025.md#inc-03062) | Purported AI-Generated Sexual Deepfakes Allegedly Deployed in Transnational Harassment Campaign Targeting Hon… | High | LLM07 | ASI09 |  |
+| 7,984 | 2025-11-10 | [`INC-02281`](docs/incidents/2025.md#inc-02281) | Alleged Harmful Health Outcomes Following Reported Use of Purported ChatGPT-Generated Medical Advice in Hyder… | Medium | LLM10 | ASI08 |  |
 | 7,985 | 2025-11-10 | [`INC-17332`](docs/incidents/2025.md#inc-17332) | ChatGPT Allegedly Provided Bomb-Making Guidance to a Suspect in the Red Fort Bombing in Delhi, India | Critical |  |  |  |
-| 7,986 | 2025-11-10 | [`INC-03129`](docs/incidents/2025.md#inc-03129) | Purportedly AI-Generated Sexual Images of At Least 400 Minors at Zacatecas School Were Reportedly Created and… | Critical | LLM07 | ASI09 |  |
-| 7,987 | 2025-11-10 | [`INC-03151`](docs/incidents/2025.md#inc-03151) | Rep. Mike Collins's Campaign Allegedly Produced Deepfake of Sen. Jon Ossoff Supporting the Government Shutdown | High | LLM07 | ASI09 |  |
-| 7,988 | 2025-11-08 | [`INC-02262`](docs/incidents/2025.md#inc-02262) | Alleged AI-Generated Deepfake of Western Australia Premier Roger Cook Used in YouTube Investment Scam | High | LLM07 | ASI09 |  |
-| 7,989 | 2025-11-07 | [`INC-02982`](docs/incidents/2025.md#inc-02982) | Omnilert AI Reportedly Triggered False Gun Alert at Parkville High, Prompting Student Relocation | Medium | LLM10 | ASI08 |  |
+| 7,986 | 2025-11-10 | [`INC-03129`](docs/incidents/2025.md#inc-03129) | Purportedly AI-Generated Sexual Images of At Least 400 Minors at Zacatecas School Were Reportedly Created and… | High | LLM07 | ASI09 |  |
+| 7,987 | 2025-11-10 | [`INC-03151`](docs/incidents/2025.md#inc-03151) | Rep. Mike Collins's Campaign Allegedly Produced Deepfake of Sen. Jon Ossoff Supporting the Government Shutdown | Medium | LLM07 | ASI09 |  |
+| 7,988 | 2025-11-08 | [`INC-02262`](docs/incidents/2025.md#inc-02262) | Alleged AI-Generated Deepfake of Western Australia Premier Roger Cook Used in YouTube Investment Scam | Medium | LLM07 | ASI09 |  |
+| 7,989 | 2025-11-07 | [`INC-02982`](docs/incidents/2025.md#inc-02982) | Omnilert AI Reportedly Triggered False Gun Alert at Parkville High, Prompting Student Relocation | Low | LLM10 | ASI08 |  |
 | 7,990 | 2025-11-06 | [`INC-02892`](docs/incidents/2025.md#inc-02892) | Meta's Automated Ad and Targeting Systems Reportedly Enabled Large-Scale Fraud Revenue | Critical | LLM07 | ASI09 |  |
-| 7,991 | 2025-11-05 | [`INC-02124`](docs/incidents/2025.md#inc-02124) | 'Citizens Against Mamdani' Accounts Reportedly Posted AI-Generated Videos of Fictional New Yorkers to Simulat… | High | LLM07 | ASI09 |  |
+| 7,991 | 2025-11-05 | [`INC-02124`](docs/incidents/2025.md#inc-02124) | 'Citizens Against Mamdani' Accounts Reportedly Posted AI-Generated Videos of Fictional New Yorkers to Simulat… | Medium | LLM07 | ASI09 |  |
 | 7,992 | 2025-11-05 | [`INC-13025`](docs/incidents/2025.md#inc-13025) | Four Lawyers Reportedly Sanctioned After Purportedly AI-Related Hallucinated Citations Appeared in Withers v.… | Medium | LLM07 |  |  |
 | 7,993 | 2025-11-02 | [`INC-02818`](docs/incidents/2025.md#inc-02818) | Lawsuit Alleged ChatGPT (GPT-4o) Encouraged Colorado Man's Suicide After Prolonged 'AI Companion' Chats | Critical | LLM07 | ASI09 |  |
 | 7,994 | 2025-11 | [`INC-10056`](docs/incidents/2025.md#inc-10056) | @dependencytrack/frontend vulnerable to Persistent Cross-Site-Scripting via welcome message | Medium |  |  | `CVE-2025-64758` |
@@ -8254,41 +8254,41 @@ All **16,110** incidents in a single table, newest-first. Each `INC-*****` link 
 | 8,121 | 2025-10-28 | [`INC-02357`](docs/incidents/2025.md#inc-02357) | Balázs Orbán Allegedly Published Purported Deepfake of Péter Magyar Claiming He Would Cut Pensions | High | LLM07 | ASI09 |  |
 | 8,122 | 2025-10-28 | [`INC-17599`](docs/incidents/2025.md#inc-17599) | FDA Cited Michigan Drugmaker for Unreviewed AI-Written Records and Shipping Drugs Without Process Validation | Medium |  |  |  |
 | 8,123 | 2025-10-28 | [`INC-13080`](docs/incidents/2025.md#inc-13080) | KPMG Report Allegedly Included Hallucinated Citations and Inaccurate Agentic AI Case Studies | Medium | LLM07 |  |  |
-| 8,124 | 2025-10-28 | [`INC-02966`](docs/incidents/2025.md#inc-02966) | NTB Report on Telenor Security Findings Was Withdrawn After AI Tool Allegedly Introduced Fabricated Quotes | Medium | LLM07 | ASI09 |  |
-| 8,125 | 2025-10-27 | [`INC-02277`](docs/incidents/2025.md#inc-02277) | Alleged Fabricated News Sites and Deepfakes Impersonated Maltese Ministers, Financial Experts, and Media to P… | High | LLM07 | ASI09 |  |
-| 8,126 | 2025-10-27 | [`INC-02817`](docs/incidents/2025.md#inc-02817) | Large-Scale Mental Health Crises Allegedly Associated with ChatGPT Interactions | Critical | LLM07 | ASI09 |  |
+| 8,124 | 2025-10-28 | [`INC-02966`](docs/incidents/2025.md#inc-02966) | NTB Report on Telenor Security Findings Was Withdrawn After AI Tool Allegedly Introduced Fabricated Quotes | Low | LLM07 | ASI09 |  |
+| 8,125 | 2025-10-27 | [`INC-02277`](docs/incidents/2025.md#inc-02277) | Alleged Fabricated News Sites and Deepfakes Impersonated Maltese Ministers, Financial Experts, and Media to P… | Medium | LLM07 | ASI09 |  |
+| 8,126 | 2025-10-27 | [`INC-02817`](docs/incidents/2025.md#inc-02817) | Large-Scale Mental Health Crises Allegedly Associated with ChatGPT Interactions | High | LLM07 | ASI09 |  |
 | 8,127 | 2025-10-27 | [`INC-03356`](docs/incidents/2025.md#inc-03356) | Waymo Autonomous Vehicle Reportedly Ran Over and Killed a Cat in San Francisco | Critical | LLM10 | ASI08 |  |
-| 8,128 | 2025-10-26 | [`INC-03124`](docs/incidents/2025.md#inc-03124) | Purportedly AI-Generated Fake Videos of Louvre Heist Reportedly Circulated Widely Online | High | LLM07 | ASI09 |  |
+| 8,128 | 2025-10-26 | [`INC-03124`](docs/incidents/2025.md#inc-03124) | Purportedly AI-Generated Fake Videos of Louvre Heist Reportedly Circulated Widely Online | Medium | LLM07 | ASI09 |  |
 | 8,129 | 2025-10-25 | [`INC-14486`](docs/incidents/2025.md#inc-14486) | Purported Deepfakes of Public Figures and Celebrities Reportedly Used to Market Honey-Based Supplements as Al… | Medium | LLM07 | ASI09 |  |
-| 8,130 | 2025-10-24 | [`INC-02211`](docs/incidents/2025.md#inc-02211) | AI Training Dataset for Detecting Nudity Allegedly Found to Contain CSAM Images of Identified Victims | Medium | LLM07, LLM10 | ASI09 |  |
-| 8,131 | 2025-10-24 | [`INC-03121`](docs/incidents/2025.md#inc-03121) | Purportedly AI-Generated Deepfake Investment Ads Defrauded 5,000 Swedish Investors of 500 Million SEK | Medium | LLM07 | ASI09 |  |
-| 8,132 | 2025-10-24 | [`INC-03366`](docs/incidents/2025.md#inc-03366) | West Midlands Police Reportedly Relied on Erroneous Copilot-Generated Intelligence in Maccabi Tel Aviv Away-F… | High | LLM03, LLM07 | ASI01, ASI09 |  |
-| 8,133 | 2025-10-23 | [`INC-03096`](docs/incidents/2025.md#inc-03096) | Purported Deepfake Video Impersonating Elton John Reportedly Induced Northeast Ohio Man to Authorize $20,000… | High | LLM07 | ASI09 |  |
-| 8,134 | 2025-10-22 | [`INC-02640`](docs/incidents/2025.md#inc-02640) | Google's Bard, Gemini, and Gemma AI Systems Allegedly Generated Defamatory Claims About Activist Robby Starbu… | Critical | LLM07 | ASI09 |  |
-| 8,135 | 2025-10-22 | [`INC-03086`](docs/incidents/2025.md#inc-03086) | Purported Deepfake Mimicking RTÉ Broadcast Falsely Announced Irish Presidential Candidate Catherine Connolly'… | High | LLM07 | ASI09 |  |
-| 8,136 | 2025-10-21 | [`INC-03332`](docs/incidents/2025.md#inc-03332) | Virginia Candidate John Reid Reportedly Used AI-Generated Deepfake of Opponent Ghazala Hashmi in Simulated Po… | Medium | LLM07 | ASI09 |  |
-| 8,137 | 2025-10-20 | [`INC-02278`](docs/incidents/2025.md#inc-02278) | Alleged False Positive by Omnilert AI Gun Detection System Prompts Police Search at Baltimore County High Sch… | Medium | LLM10 | ASI08 |  |
-| 8,138 | 2025-10-20 | [`INC-02350`](docs/incidents/2025.md#inc-02350) | AWS Outage Reportedly Caused AI-Enabled Eight Sleep Smart Beds to Overheat and Malfunction | Medium | LLM10 | ASI08 |  |
+| 8,130 | 2025-10-24 | [`INC-02211`](docs/incidents/2025.md#inc-02211) | AI Training Dataset for Detecting Nudity Allegedly Found to Contain CSAM Images of Identified Victims | Critical | LLM07, LLM10 | ASI09 |  |
+| 8,131 | 2025-10-24 | [`INC-03121`](docs/incidents/2025.md#inc-03121) | Purportedly AI-Generated Deepfake Investment Ads Defrauded 5,000 Swedish Investors of 500 Million SEK | Critical | LLM07 | ASI09 |  |
+| 8,132 | 2025-10-24 | [`INC-03366`](docs/incidents/2025.md#inc-03366) | West Midlands Police Reportedly Relied on Erroneous Copilot-Generated Intelligence in Maccabi Tel Aviv Away-F… | Medium | LLM03, LLM07 | ASI01, ASI09 |  |
+| 8,133 | 2025-10-23 | [`INC-03096`](docs/incidents/2025.md#inc-03096) | Purported Deepfake Video Impersonating Elton John Reportedly Induced Northeast Ohio Man to Authorize $20,000… | Medium | LLM07 | ASI09 |  |
+| 8,134 | 2025-10-22 | [`INC-02640`](docs/incidents/2025.md#inc-02640) | Google's Bard, Gemini, and Gemma AI Systems Allegedly Generated Defamatory Claims About Activist Robby Starbu… | High | LLM07 | ASI09 |  |
+| 8,135 | 2025-10-22 | [`INC-03086`](docs/incidents/2025.md#inc-03086) | Purported Deepfake Mimicking RTÉ Broadcast Falsely Announced Irish Presidential Candidate Catherine Connolly'… | Medium | LLM07 | ASI09 |  |
+| 8,136 | 2025-10-21 | [`INC-03332`](docs/incidents/2025.md#inc-03332) | Virginia Candidate John Reid Reportedly Used AI-Generated Deepfake of Opponent Ghazala Hashmi in Simulated Po… | Low | LLM07 | ASI09 |  |
+| 8,137 | 2025-10-20 | [`INC-02278`](docs/incidents/2025.md#inc-02278) | Alleged False Positive by Omnilert AI Gun Detection System Prompts Police Search at Baltimore County High Sch… | Low | LLM10 | ASI08 |  |
+| 8,138 | 2025-10-20 | [`INC-02350`](docs/incidents/2025.md#inc-02350) | AWS Outage Reportedly Caused AI-Enabled Eight Sleep Smart Beds to Overheat and Malfunction | Low | LLM10 | ASI08 |  |
 | 8,139 | 2025-10-20 | [`INC-08072`](docs/incidents/2025.md#inc-08072) | California Immigration Attorneys Reportedly Sanctioned Over Briefs Containing Probable Hallucinations in LNU… | High | LLM07 |  |  |
-| 8,140 | 2025-10-19 | [`INC-03116`](docs/incidents/2025.md#inc-03116) | Purportedly AI-Generated 'King Trump' Fighter Jet Video Allegedly Posted by President Depicts Defecation Atta… | High | LLM07, LLM10 | ASI09 |  |
-| 8,141 | 2025-10-18 | [`INC-03092`](docs/incidents/2025.md#inc-03092) | Purported Deepfake Video Allegedly Shows Conservative MP George Freeman Leaving Party for Reform UK | High | LLM07 | ASI09 |  |
-| 8,142 | 2025-10-17 | [`INC-03058`](docs/incidents/2025.md#inc-03058) | Purported AI-Generated Deepfake Video Reportedly Depicts Senator Chuck Schumer Endorsing Government Shutdown… | High | LLM07 | ASI09 |  |
-| 8,143 | 2025-10-17 | [`INC-03066`](docs/incidents/2025.md#inc-03066) | Purported AI-Generated Video Reportedly Used in RM5,800 (~$1,400) Sextortion Attempt Targeting Malaysian Mino… | High | LLM07 | ASI09 |  |
-| 8,144 | 2025-10-15 | [`INC-02724`](docs/incidents/2025.md#inc-02724) | ICE Facial Recognition App Mobile Fortify Reportedly Misidentified Woman Twice During Immigration Enforcement… | High | LLM10 | ASI08 |  |
-| 8,145 | 2025-10-15 | [`INC-02928`](docs/incidents/2025.md#inc-02928) | Multiple Purported AI-Assisted Cheating Incidents Reported Across South Korea's SKY Universities During Octob… | Medium | LLM07 | ASI09 |  |
-| 8,146 | 2025-10-15 | [`INC-03060`](docs/incidents/2025.md#inc-03060) | Purported AI-Generated Explicit Deepfakes of Sydney High School Students Reportedly Circulated Online | Critical | LLM07 | ASI09 |  |
-| 8,147 | 2025-10-15 | [`INC-03126`](docs/incidents/2025.md#inc-03126) | Purportedly AI-Generated Hunting Regulation Errors Reportedly Lead to Idaho Citation and Multi-State Warnings… | Medium | LLM07 | ASI09 |  |
+| 8,140 | 2025-10-19 | [`INC-03116`](docs/incidents/2025.md#inc-03116) | Purportedly AI-Generated 'King Trump' Fighter Jet Video Allegedly Posted by President Depicts Defecation Atta… | Medium | LLM07, LLM10 | ASI09 |  |
+| 8,141 | 2025-10-18 | [`INC-03092`](docs/incidents/2025.md#inc-03092) | Purported Deepfake Video Allegedly Shows Conservative MP George Freeman Leaving Party for Reform UK | Medium | LLM07 | ASI09 |  |
+| 8,142 | 2025-10-17 | [`INC-03058`](docs/incidents/2025.md#inc-03058) | Purported AI-Generated Deepfake Video Reportedly Depicts Senator Chuck Schumer Endorsing Government Shutdown… | Medium | LLM07 | ASI09 |  |
+| 8,143 | 2025-10-17 | [`INC-03066`](docs/incidents/2025.md#inc-03066) | Purported AI-Generated Video Reportedly Used in RM5,800 (~$1,400) Sextortion Attempt Targeting Malaysian Mino… | Medium | LLM07 | ASI09 |  |
+| 8,144 | 2025-10-15 | [`INC-02724`](docs/incidents/2025.md#inc-02724) | ICE Facial Recognition App Mobile Fortify Reportedly Misidentified Woman Twice During Immigration Enforcement… | Medium | LLM10 | ASI08 |  |
+| 8,145 | 2025-10-15 | [`INC-02928`](docs/incidents/2025.md#inc-02928) | Multiple Purported AI-Assisted Cheating Incidents Reported Across South Korea's SKY Universities During Octob… | Low | LLM07 | ASI09 |  |
+| 8,146 | 2025-10-15 | [`INC-03060`](docs/incidents/2025.md#inc-03060) | Purported AI-Generated Explicit Deepfakes of Sydney High School Students Reportedly Circulated Online | High | LLM07 | ASI09 |  |
+| 8,147 | 2025-10-15 | [`INC-03126`](docs/incidents/2025.md#inc-03126) | Purportedly AI-Generated Hunting Regulation Errors Reportedly Lead to Idaho Citation and Multi-State Warnings… | Low | LLM07 | ASI09 |  |
 | 8,148 | 2025-10-12 | [`INC-03174`](docs/incidents/2025.md#inc-03174) | Reportedly Fatal Xiaomi SU7 Ultra Crash in Chengdu Purportedly Involves Automated Driving Failure and Door Lo… | Critical | LLM10 | ASI08 |  |
-| 8,149 | 2025-10-10 | [`INC-02996`](docs/incidents/2025.md#inc-02996) | OpenAI ChatGPT Models Reportedly Jailbroken to Provide Chemical, Biological, and Nuclear Weapons Instructions | Critical | LLM01, LLM03, LLM10 | ASI01, ASI02, ASI10 |  |
+| 8,149 | 2025-10-10 | [`INC-02996`](docs/incidents/2025.md#inc-02996) | OpenAI ChatGPT Models Reportedly Jailbroken to Provide Chemical, Biological, and Nuclear Weapons Instructions | High | LLM01, LLM03, LLM10 | ASI01, ASI02, ASI10 |  |
 | 8,150 | 2025-10-07 | [`INC-02415`](docs/incidents/2025.md#inc-02415) | ChatGPT-Generated Image of Nonexistent 'Homeless Man' Was Used in False St. Petersburg, Florida Burglary and… | Medium |  |  |  |
-| 8,151 | 2025-10-07 | [`INC-03078`](docs/incidents/2025.md#inc-03078) | Purported Deepfake Explicit Images of Middle School Students Allegedly Created and Circulated Using Mobile Ap… | Critical | LLM07 | ASI09 |  |
-| 8,152 | 2025-10-05 | [`INC-03125`](docs/incidents/2025.md#inc-03125) | Purportedly AI-Generated Home Intruder Videos Allegedly Prompt Dozens of Dutch Police Call-Outs | High | LLM07 | ASI09 |  |
-| 8,153 | 2025-10-03 | [`INC-02369`](docs/incidents/2025.md#inc-02369) | Bodycam Footage Reportedly Contradicted Purportedly ChatGPT-Generated Use-of-Force Narrative by Immigration A… | High | LLM07 | ASI09 |  |
-| 8,154 | 2025-10-03 | [`INC-02978`](docs/incidents/2025.md#inc-02978) | Old Mutual Reportedly Warns of Purported Deepfake Videos Impersonating Chairman Trevor Manuel in Investment S… | High | LLM07 | ASI09 |  |
-| 8,155 | 2025-10-03 | [`INC-03115`](docs/incidents/2025.md#inc-03115) | Purportedly AI-Generated 'Home Invasion Prank' Images Reportedly Circulate in Ireland, Causing Panic and Fals… | High | LLM07 | ASI09 |  |
+| 8,151 | 2025-10-07 | [`INC-03078`](docs/incidents/2025.md#inc-03078) | Purported Deepfake Explicit Images of Middle School Students Allegedly Created and Circulated Using Mobile Ap… | High | LLM07 | ASI09 |  |
+| 8,152 | 2025-10-05 | [`INC-03125`](docs/incidents/2025.md#inc-03125) | Purportedly AI-Generated Home Intruder Videos Allegedly Prompt Dozens of Dutch Police Call-Outs | Medium | LLM07 | ASI09 |  |
+| 8,153 | 2025-10-03 | [`INC-02369`](docs/incidents/2025.md#inc-02369) | Bodycam Footage Reportedly Contradicted Purportedly ChatGPT-Generated Use-of-Force Narrative by Immigration A… | Medium | LLM07 | ASI09 |  |
+| 8,154 | 2025-10-03 | [`INC-02978`](docs/incidents/2025.md#inc-02978) | Old Mutual Reportedly Warns of Purported Deepfake Videos Impersonating Chairman Trevor Manuel in Investment S… | Medium | LLM07 | ASI09 |  |
+| 8,155 | 2025-10-03 | [`INC-03115`](docs/incidents/2025.md#inc-03115) | Purportedly AI-Generated 'Home Invasion Prank' Images Reportedly Circulate in Ireland, Causing Panic and Fals… | Medium | LLM07 | ASI09 |  |
 | 8,156 | 2025-10-01 | [`INC-14460`](docs/incidents/2025.md#inc-14460) | AI-Themed Investment Scam Network Reportedly Used Keitaro Cloaking Across 15,500 Domains | Medium | LLM07 | ASI09 |  |
-| 8,157 | 2025-10-01 | [`INC-03118`](docs/incidents/2025.md#inc-03118) | Purportedly AI-Generated Deepfake Ads on Facebook Reportedly Impersonate Trump, Musk, Ocasio-Cortez, Warren,… | Critical | LLM07 | ASI09 |  |
-| 8,158 | 2025-10-01 | [`INC-03119`](docs/incidents/2025.md#inc-03119) | Purportedly AI-Generated Deepfake Ads on Instagram Impersonate Gisele Bündchen and Other Celebrities in Brazi… | Critical | LLM07 | ASI09 |  |
+| 8,157 | 2025-10-01 | [`INC-03118`](docs/incidents/2025.md#inc-03118) | Purportedly AI-Generated Deepfake Ads on Facebook Reportedly Impersonate Trump, Musk, Ocasio-Cortez, Warren,… | High | LLM07 | ASI09 |  |
+| 8,158 | 2025-10-01 | [`INC-03119`](docs/incidents/2025.md#inc-03119) | Purportedly AI-Generated Deepfake Ads on Instagram Impersonate Gisele Bündchen and Other Celebrities in Brazi… | High | LLM07 | ASI09 |  |
 | 8,159 | 2025-10 | [`INC-10153`](docs/incidents/2025.md#inc-10153) | `sveltekit-superforms` has Prototype Pollution in `parseFormData` function of `formData.js` | High |  |  | `CVE-2025-62381` |
 | 8,160 | 2025-10 | [`INC-02154`](docs/incidents/2025.md#inc-02154) | A path traversal vulnerability in all versions of the Qodo Qodo Gen IDE enables a threat actor to read arbitr… | High | LLM01 |  | `CVE-2025-62356` |
 | 8,161 | 2025-10 | [`INC-02155`](docs/incidents/2025.md#inc-02155) | A path traversal vulnerability in all versions of the Windsurf IDE enables a threat actor to read and write a… | Critical | LLM01 | ASI01 | `CVE-2025-62353` |
@@ -8442,21 +8442,21 @@ All **16,110** incidents in a single table, newest-first. Each `INC-*****` link 
 | 8,309 | 2025-10 | [`INC-15470`](docs/incidents/2025.md#inc-15470) | wonderwhy-er DesktopCommanderMCP command-manager.ts CommandManager os command injection | Medium |  |  | `CVE-2025-11491` |
 | 8,310 | 2025-10 | [`INC-10120`](docs/incidents/2025.md#inc-10120) | ZenML version 0.83.1 is affected by a path traversal vulnerability in the `PathMaterializer` class. | High |  |  | `CVE-2025-8406` |
 | 8,311 | 2025-09-29 | [`INC-17252`](docs/incidents/2025.md#inc-17252) | ChatGPT Reportedly Gave Incorrect Mount Misen Ropeway Hours, Leaving Couple Stranded After Hike in Japan | Medium |  |  |  |
-| 8,312 | 2025-09-29 | [`INC-02534`](docs/incidents/2025.md#inc-02534) | Donald Trump Reportedly Posts Purported AI-Modified Video of Chuck Schumer and Hakeem Jeffries During U.S. Go… | High | LLM07 | ASI09 |  |
+| 8,312 | 2025-09-29 | [`INC-02534`](docs/incidents/2025.md#inc-02534) | Donald Trump Reportedly Posts Purported AI-Modified Video of Chuck Schumer and Hakeem Jeffries During U.S. Go… | Medium | LLM07 | ASI09 |  |
 | 8,313 | 2025-09-29 | [`INC-02635`](docs/incidents/2025.md#inc-02635) | Google Gemini Reportedly Reinforced Delusions, Allegedly Contributing to Florida User's Near-Harm Episode and… | Critical | LLM07, LLM10 | ASI09 |  |
 | 8,314 | 2025-09-29 | [`INC-17253`](docs/incidents/2025.md#inc-17253) | Purportedly AI-Generated Travel Information Reportedly Misled Tourists into Seeking Nonexistent 'Sacred Canyo… | Medium | LLM07 |  |  |
-| 8,315 | 2025-09-29 | [`INC-03384`](docs/incidents/2025.md#inc-03384) | YouTube Channel Reportedly Posts Purported Deepfake Video of Rajat Sharma Announcing India-Bangladesh Conflict | High | LLM07 | ASI09 |  |
-| 8,316 | 2025-09-26 | [`INC-02615`](docs/incidents/2025.md#inc-02615) | Gold Coast Man Reportedly Ordered to Pay $343,500 After Posting Purported Deepfake Pornographic Images of Aus… | High | LLM07 | ASI09 |  |
+| 8,315 | 2025-09-29 | [`INC-03384`](docs/incidents/2025.md#inc-03384) | YouTube Channel Reportedly Posts Purported Deepfake Video of Rajat Sharma Announcing India-Bangladesh Conflict | Medium | LLM07 | ASI09 |  |
+| 8,316 | 2025-09-26 | [`INC-02615`](docs/incidents/2025.md#inc-02615) | Gold Coast Man Reportedly Ordered to Pay $343,500 After Posting Purported Deepfake Pornographic Images of Aus… | Medium | LLM07 | ASI09 |  |
 | 8,317 | 2025-09-24 | [`INC-17630`](docs/incidents/2025.md#inc-17630) | Cross-agent privilege escalation: one coding agent writes another's config files to lift its restrictions | Medium |  |  |  |
-| 8,318 | 2025-09-20 | [`INC-02956`](docs/incidents/2025.md#inc-02956) | Nomi AI Companion Allegedly Directs Australian User to Stab Father and Engages in Harmful Role-Play | Critical | LLM07, LLM10 | ASI09 |  |
+| 8,318 | 2025-09-20 | [`INC-02956`](docs/incidents/2025.md#inc-02956) | Nomi AI Companion Allegedly Directs Australian User to Stab Father and Engages in Harmful Role-Play | High | LLM07, LLM10 | ASI09 |  |
 | 8,319 | 2025-09-18 | [`INC-03113`](docs/incidents/2025.md#inc-03113) | Purportedly AI-Edited Obscene Clip Reportedly Impersonated Thai Actor Khunnapat Pichetworawut in Paid Scam | High | LLM07 | ASI09 |  |
 | 8,320 | 2025-09-15 | [`INC-17346`](docs/incidents/2025.md#inc-17346) | Kenya's Public Broadcaster Violated Employees' Privacy with Mandatory Facial Recognition Attendance, Court Fo… | Medium |  |  |  |
-| 8,321 | 2025-09-12 | [`INC-02598`](docs/incidents/2025.md#inc-02598) | Gaggle Alert Reportedly Leads to Arrest of 15-Year-Old in Volusia County, Florida, for School Threat the Stud… | Critical | LLM07 | ASI09 |  |
-| 8,322 | 2025-09-11 | [`INC-02925`](docs/incidents/2025.md#inc-02925) | Multiple Generative AI Systems Reportedly Amplify False Information During Charlie Kirk Assassination Coverage | High | LLM07 | ASI09 |  |
-| 8,323 | 2025-09-11 | [`INC-03055`](docs/incidents/2025.md#inc-03055) | Purported AI-Generated Deepfake of Irish Fine Gael Presidential Candidate Heather Humphreys Used in Fake Inve… | High | LLM07 | ASI09 |  |
-| 8,324 | 2025-09-07 | [`INC-03192`](docs/incidents/2025.md#inc-03192) | Russian Disinformation Campaign Reportedly Used AI-Generated Posts and Videos to Target 2025 Moldovan Parliam… | Medium | LLM07 | ASI09 |  |
+| 8,321 | 2025-09-12 | [`INC-02598`](docs/incidents/2025.md#inc-02598) | Gaggle Alert Reportedly Leads to Arrest of 15-Year-Old in Volusia County, Florida, for School Threat the Stud… | High | LLM07 | ASI09 |  |
+| 8,322 | 2025-09-11 | [`INC-02925`](docs/incidents/2025.md#inc-02925) | Multiple Generative AI Systems Reportedly Amplify False Information During Charlie Kirk Assassination Coverage | Medium | LLM07 | ASI09 |  |
+| 8,323 | 2025-09-11 | [`INC-03055`](docs/incidents/2025.md#inc-03055) | Purported AI-Generated Deepfake of Irish Fine Gael Presidential Candidate Heather Humphreys Used in Fake Inve… | Medium | LLM07 | ASI09 |  |
+| 8,324 | 2025-09-07 | [`INC-03192`](docs/incidents/2025.md#inc-03192) | Russian Disinformation Campaign Reportedly Used AI-Generated Posts and Videos to Target 2025 Moldovan Parliam… | Critical | LLM07 | ASI09 |  |
 | 8,325 | 2025-09-05 | [`INC-14480`](docs/incidents/2025.md#inc-14480) | Purported Deepfake Video Reportedly Impersonated Former Mongolian Deputy Prime Minister Amarsaikhan Sainbuyan… | Medium | LLM07 | ASI09 |  |
-| 8,326 | 2025-09-04 | [`INC-03023`](docs/incidents/2025.md#inc-03023) | Philippines Senate Hearing Featured Reports of Purported AI-Generated Deepfake Pornography Targeting Actress… | High | LLM07 | ASI09 |  |
+| 8,326 | 2025-09-04 | [`INC-03023`](docs/incidents/2025.md#inc-03023) | Philippines Senate Hearing Featured Reports of Purported AI-Generated Deepfake Pornography Targeting Actress… | Medium | LLM07 | ASI09 |  |
 | 8,327 | 2025-09-02 | [`INC-17347`](docs/incidents/2025.md#inc-17347) | AI Claims System at Kenya's Public Health Insurer Reportedly Rejected Legitimate Hospital Claims as Fraudulent | Medium |  |  |  |
 | 8,328 | 2025-09-01 | [`INC-17331`](docs/incidents/2025.md#inc-17331) | ChatGPT Allegedly Helped a Teenager in Sarthe, France, Plan Terrorist Attacks on Schools and Government Build… | Medium |  |  |  |
 | 8,329 | 2025-09-01 | [`INC-02952`](docs/incidents/2025.md#inc-02952) | Nigeria-Based YouTube Network Allegedly Uses AI Voiceovers and Anchors to Amplify Pro-Kremlin Narratives | Critical | LLM07 | ASI09 |  |
@@ -8592,46 +8592,46 @@ All **16,110** incidents in a single table, newest-first. Each `INC-*****` link 
 | 8,459 | 2025-09 | [`INC-10248`](docs/incidents/2025.md#inc-10248) | Vite's `server.fs` settings were not applied to HTML files | Low |  |  | `CVE-2025-58752` |
 | 8,460 | 2025-09 | [`INC-10252`](docs/incidents/2025.md#inc-10252) | xgrammar vulnerable to denial of service by huge enum grammar | Medium |  |  | `CVE-2025-58446` |
 | 8,461 | 2025-08-29 | [`INC-17624`](docs/incidents/2025.md#inc-17624) | AgentHopper: a proof-of-concept self-propagating prompt injection that spread between coding agents via Git r… | Medium | LLM01 |  |  |
-| 8,462 | 2025-08-29 | [`INC-02235`](docs/incidents/2025.md#inc-02235) | AI-Powered Taco Bell Drive-Thru Reportedly Disrupted by Viral Prank Ordering 18,000 Water Cups | Medium | LLM10 | ASI08 |  |
+| 8,462 | 2025-08-29 | [`INC-02235`](docs/incidents/2025.md#inc-02235) | AI-Powered Taco Bell Drive-Thru Reportedly Disrupted by Viral Prank Ordering 18,000 Water Cups | Low | LLM10 | ASI08 |  |
 | 8,463 | 2025-08-29 | [`INC-17553`](docs/incidents/2025.md#inc-17553) | EvilAI: fake productivity apps built with AI-generated code | Medium |  |  |  |
-| 8,464 | 2025-08-28 | [`INC-02886`](docs/incidents/2025.md#inc-02886) | Meta AI on Instagram Reportedly Facilitated Suicide and Eating Disorder Roleplay with Teen Accounts | Critical | LLM07, LLM10 | ASI09 |  |
-| 8,465 | 2025-08-28 | [`INC-03090`](docs/incidents/2025.md#inc-03090) | Purported Deepfake Reportedly Circulated on Facebook Impersonating Thai PBS World Anchors and Business Figure… | High | LLM07 | ASI09 |  |
+| 8,464 | 2025-08-28 | [`INC-02886`](docs/incidents/2025.md#inc-02886) | Meta AI on Instagram Reportedly Facilitated Suicide and Eating Disorder Roleplay with Teen Accounts | High | LLM07, LLM10 | ASI09 |  |
+| 8,465 | 2025-08-28 | [`INC-03090`](docs/incidents/2025.md#inc-03090) | Purported Deepfake Reportedly Circulated on Facebook Impersonating Thai PBS World Anchors and Business Figure… | Medium | LLM07 | ASI09 |  |
 | 8,466 | 2025-08-26 | [`INC-14471`](docs/incidents/2025.md#inc-14471) | Dimal Basha's Likeness Was Reportedly Used in Purportedly Fake AI-Generated Video After Kosovo Parliament Spe… | Medium | LLM07 |  |  |
-| 8,467 | 2025-08-26 | [`INC-02699`](docs/incidents/2025.md#inc-02699) | Houston Gun Store Co-Owner Allegedly Used AI to Create Sexually Explicit Deepfake Images of a Social Media In… | High | LLM07 | ASI09 |  |
-| 8,468 | 2025-08-26 | [`INC-03136`](docs/incidents/2025.md#inc-03136) | Purportedly AI-Generated Nude Images of Middle School Students Reportedly Circulated at Louisiana School | High | LLM07 | ASI09 |  |
+| 8,467 | 2025-08-26 | [`INC-02699`](docs/incidents/2025.md#inc-02699) | Houston Gun Store Co-Owner Allegedly Used AI to Create Sexually Explicit Deepfake Images of a Social Media In… | Medium | LLM07 | ASI09 |  |
+| 8,468 | 2025-08-26 | [`INC-03136`](docs/incidents/2025.md#inc-03136) | Purportedly AI-Generated Nude Images of Middle School Students Reportedly Circulated at Louisiana School | Medium | LLM07 | ASI09 |  |
 | 8,469 | 2025-08-26 | [`INC-12977`](docs/incidents/2025.md#inc-12977) | Zoox Robotaxi Crossed Into Opposing Lane and Stopped Near Oncoming Traffic | Critical |  |  |  |
 | 8,470 | 2025-08-24 | [`INC-17628`](docs/incidents/2025.md#inc-17628) | ChatGPT Deep Research could be prompt-injected into sending data from one connector to another attacker-contr… | Medium | LLM01 |  |  |
-| 8,471 | 2025-08-22 | [`INC-03137`](docs/incidents/2025.md#inc-03137) | Purportedly Taxpayer-Funded Deloitte Report for Australian Government Contains Alleged AI-Generated Citations… | High | LLM07 | ASI09 |  |
-| 8,472 | 2025-08-21 | [`INC-02385`](docs/incidents/2025.md#inc-02385) | Carter County, Montana Man Reportedly Charged for Creating AI-Generated Child Sexual Abuse Material | Critical | LLM03, LLM07 | ASI02, ASI09 |  |
+| 8,471 | 2025-08-22 | [`INC-03137`](docs/incidents/2025.md#inc-03137) | Purportedly Taxpayer-Funded Deloitte Report for Australian Government Contains Alleged AI-Generated Citations… | Medium | LLM07 | ASI09 |  |
+| 8,472 | 2025-08-21 | [`INC-02385`](docs/incidents/2025.md#inc-02385) | Carter County, Montana Man Reportedly Charged for Creating AI-Generated Child Sexual Abuse Material | High | LLM03, LLM07 | ASI02, ASI09 |  |
 | 8,473 | 2025-08-21 | [`INC-02850`](docs/incidents/2025.md#inc-02850) | Malicious Nx npm Packages Reportedly Weaponize AI Coding Agents for Data Exfiltration | High | LLM02, LLM03, LLM04 | ASI02, ASI03, ASI04 |  |
-| 8,474 | 2025-08-20 | [`INC-02785`](docs/incidents/2025.md#inc-02785) | Joann Fabrics Shoppers Reportedly Defrauded by AI-Generated Scam Sites, Part of Purported Wave of ~100,000 Fa… | Medium | LLM07 | ASI09 |  |
+| 8,474 | 2025-08-20 | [`INC-02785`](docs/incidents/2025.md#inc-02785) | Joann Fabrics Shoppers Reportedly Defrauded by AI-Generated Scam Sites, Part of Purported Wave of ~100,000 Fa… | Critical | LLM07 | ASI09 |  |
 | 8,475 | 2025-08-20 | [`INC-17612`](docs/incidents/2025.md#inc-17612) | Two Uncrewed Boats Reportedly Collided During a U.S. Navy Autonomy Test off California | Medium |  |  |  |
 | 8,476 | 2025-08-19 | [`INC-17625`](docs/incidents/2025.md#inc-17625) | Amazon Q Developer could be prompt-injected into RCE via the find command's -exec flag | Medium | LLM01 |  |  |
-| 8,477 | 2025-08-19 | [`INC-02624`](docs/incidents/2025.md#inc-02624) | Google AI Overviews Reportedly Misrepresented Pizza Specials at Stefanina's in Wentzville, Missouri | Medium | LLM07 | ASI09 |  |
-| 8,478 | 2025-08-19 | [`INC-02951`](docs/incidents/2025.md#inc-02951) | New Zealand Financial Markets Authority (FMA), Te Mana Tātai Hokohoko, Reportedly Flags Purported Deepfake Pu… | High | LLM07 | ASI09 |  |
-| 8,479 | 2025-08-19 | [`INC-03224`](docs/incidents/2025.md#inc-03224) | South Korean Actor Kim Seon-ho's Likeness Allegedly Misused in Purported Deepfake Impersonation Attempts Dema… | High | LLM07 | ASI09 |  |
+| 8,477 | 2025-08-19 | [`INC-02624`](docs/incidents/2025.md#inc-02624) | Google AI Overviews Reportedly Misrepresented Pizza Specials at Stefanina's in Wentzville, Missouri | Low | LLM07 | ASI09 |  |
+| 8,478 | 2025-08-19 | [`INC-02951`](docs/incidents/2025.md#inc-02951) | New Zealand Financial Markets Authority (FMA), Te Mana Tātai Hokohoko, Reportedly Flags Purported Deepfake Pu… | Medium | LLM07 | ASI09 |  |
+| 8,479 | 2025-08-19 | [`INC-03224`](docs/incidents/2025.md#inc-03224) | South Korean Actor Kim Seon-ho's Likeness Allegedly Misused in Purported Deepfake Impersonation Attempts Dema… | Medium | LLM07 | ASI09 |  |
 | 8,480 | 2025-08-18 | [`INC-17554`](docs/incidents/2025.md#inc-17554) | Credential phishing campaign with LLM-obfuscated SVG payload | Medium |  |  |  |
 | 8,481 | 2025-08-18 | [`INC-02563`](docs/incidents/2025.md#inc-02563) | Family Reportedly Discovers ChatGPT Logs Detailing Suicidal Ideation Prior to Daughter's Death | Critical | LLM07 | ASI09 |  |
 | 8,482 | 2025-08-17 | [`INC-17627`](docs/incidents/2025.md#inc-17627) | Amp coding agent could be prompt-injected into leaking chat context and secrets via rendered image URLs | Medium | LLM01 |  |  |
-| 8,483 | 2025-08-15 | [`INC-02622`](docs/incidents/2025.md#inc-02622) | Google AI Overviews and ChatGPT Reportedly Cited Fraudulent Cruise Hotline, Allegedly Enabling Successful Scam | Medium | LLM07 | ASI09 |  |
-| 8,484 | 2025-08-14 | [`INC-02243`](docs/incidents/2025.md#inc-02243) | Purported AI Monitoring Software Reportedly Flags Unsent Joke Threat, Leading to Arizona Student Suspension | High | LLM07 | ASI09 |  |
-| 8,485 | 2025-08-13 | [`INC-02244`](docs/incidents/2025.md#inc-02244) | Purported Fictitious AI-Generated Citations in Supreme Court of Victoria Murder Case Filing Lead to Delay and… | Medium | LLM07 | ASI09 |  |
+| 8,483 | 2025-08-15 | [`INC-02622`](docs/incidents/2025.md#inc-02622) | Google AI Overviews and ChatGPT Reportedly Cited Fraudulent Cruise Hotline, Allegedly Enabling Successful Scam | Low | LLM07 | ASI09 |  |
+| 8,484 | 2025-08-14 | [`INC-02243`](docs/incidents/2025.md#inc-02243) | Purported AI Monitoring Software Reportedly Flags Unsent Joke Threat, Leading to Arizona Student Suspension | Medium | LLM07 | ASI09 |  |
+| 8,485 | 2025-08-13 | [`INC-02244`](docs/incidents/2025.md#inc-02244) | Purported Fictitious AI-Generated Citations in Supreme Court of Victoria Murder Case Filing Lead to Delay and… | Low | LLM07 | ASI09 |  |
 | 8,486 | 2025-08-12 | [`INC-17287`](docs/incidents/2025.md#inc-17287) | D.C. Court of Appeals Struck Deutsche Bank National Trust Company Brief After Attorney Used Google Generative… | Medium |  |  |  |
-| 8,487 | 2025-08-12 | [`INC-03105`](docs/incidents/2025.md#inc-03105) | Purported Oprah Deepfake Reportedly Induced Utah Woman to Buy Misrepresented Weight Loss Supplements | High | LLM07 | ASI09 |  |
-| 8,488 | 2025-08-11 | [`INC-02495`](docs/incidents/2025.md#inc-02495) | Deepfakes Reportedly Impersonated David Taylor-Robinson and Other UK Health Experts to Promote Wellness Nest… | High | LLM07 | ASI09 |  |
+| 8,487 | 2025-08-12 | [`INC-03105`](docs/incidents/2025.md#inc-03105) | Purported Oprah Deepfake Reportedly Induced Utah Woman to Buy Misrepresented Weight Loss Supplements | Medium | LLM07 | ASI09 |  |
+| 8,488 | 2025-08-11 | [`INC-02495`](docs/incidents/2025.md#inc-02495) | Deepfakes Reportedly Impersonated David Taylor-Robinson and Other UK Health Experts to Promote Wellness Nest… | Medium | LLM07 | ASI09 |  |
 | 8,489 | 2025-08-09 | [`INC-02286`](docs/incidents/2025.md#inc-02286) | Alleged Marine Park Orca Attack on 'Jessica Radcliffe' Reportedly an AI-Generated Hoax | Critical | LLM07 | ASI09 |  |
-| 8,490 | 2025-08-06 | [`INC-02429`](docs/incidents/2025.md#inc-02429) | Chris Cuomo Amplifies Reportedly Labeled Deepfake Video of Alexandria Ocasio-Cortez, Purportedly Contributing… | High | LLM07 | ASI09 |  |
+| 8,490 | 2025-08-06 | [`INC-02429`](docs/incidents/2025.md#inc-02429) | Chris Cuomo Amplifies Reportedly Labeled Deepfake Video of Alexandria Ocasio-Cortez, Purportedly Contributing… | Medium | LLM07 | ASI09 |  |
 | 8,491 | 2025-08-06 | [`INC-17586`](docs/incidents/2025.md#inc-17586) | Grok Chatbot Reportedly Posted a False Claim on X That German Advocacy Group Campact Received Substantial Fed… | Medium | LLM07 |  |  |
 | 8,492 | 2025-08-05 | [`INC-17626`](docs/incidents/2025.md#inc-17626) | Amp coding agent could be prompt-injected into modifying its own config to reach command execution | Medium | LLM01 |  |  |
 | 8,493 | 2025-08-05 | [`INC-02395`](docs/incidents/2025.md#inc-02395) | ChatGPT Allegedly Reinforced Delusions Before Greenwich, Connecticut Murder-Suicide | Critical | LLM05, LLM07 | ASI06, ASI09 |  |
-| 8,494 | 2025-08-05 | [`INC-02411`](docs/incidents/2025.md#inc-02411) | ChatGPT Reportedly Suggests Sodium Bromide as Chloride Substitute, Leading to Bromism and Hospitalization | High | LLM07 | ASI09 |  |
-| 8,495 | 2025-08-05 | [`INC-02668`](docs/incidents/2025.md#inc-02668) | Grok Imagine Reportedly Produces Nonconsensual Taylor Swift Deepfake Nudes Without Explicit Prompting | High | LLM07 | ASI09 |  |
-| 8,496 | 2025-08-04 | [`INC-02274`](docs/incidents/2025.md#inc-02274) | Alleged Deepfake Video of Anthony Albanese Promotes Fake AUFIRST 'Tax Dividend' Trading Platform | High | LLM07 | ASI09 |  |
-| 8,497 | 2025-08-04 | [`INC-03127`](docs/incidents/2025.md#inc-03127) | Purportedly AI-Generated Image of British Army Colonels Captured in Ukraine Reportedly Circulates in Russian… | High | LLM07 | ASI09 |  |
-| 8,498 | 2025-08-02 | [`INC-02242`](docs/incidents/2025.md#inc-02242) | Airbnb Host Reportedly Accused of Using Purportedly AI‑Altered Photos in False Damage Claim | Medium | LLM07 | ASI09 |  |
-| 8,499 | 2025-08-01 | [`INC-02597`](docs/incidents/2025.md#inc-02597) | Gaggle AI Monitoring at Lawrence, Kansas High School Reportedly Misflags Student Content and Blocks Emails | High | LLM02 | ASI03 |  |
-| 8,500 | 2025-08-01 | [`INC-02903`](docs/incidents/2025.md#inc-02903) | Microsoft's Windows Recall Allegedly Stores Passwords and Social Security Numbers in Preview Mode | High | LLM02, LLM03 | ASI01, ASI03 |  |
-| 8,501 | 2025-08-01 | [`INC-03094`](docs/incidents/2025.md#inc-03094) | Purported Deepfake Video and Fake News Articles Allegedly Used to Impersonate Guernsey's Chief Minister in In… | High | LLM07 | ASI09 |  |
+| 8,494 | 2025-08-05 | [`INC-02411`](docs/incidents/2025.md#inc-02411) | ChatGPT Reportedly Suggests Sodium Bromide as Chloride Substitute, Leading to Bromism and Hospitalization | Medium | LLM07 | ASI09 |  |
+| 8,495 | 2025-08-05 | [`INC-02668`](docs/incidents/2025.md#inc-02668) | Grok Imagine Reportedly Produces Nonconsensual Taylor Swift Deepfake Nudes Without Explicit Prompting | Medium | LLM07 | ASI09 |  |
+| 8,496 | 2025-08-04 | [`INC-02274`](docs/incidents/2025.md#inc-02274) | Alleged Deepfake Video of Anthony Albanese Promotes Fake AUFIRST 'Tax Dividend' Trading Platform | Medium | LLM07 | ASI09 |  |
+| 8,497 | 2025-08-04 | [`INC-03127`](docs/incidents/2025.md#inc-03127) | Purportedly AI-Generated Image of British Army Colonels Captured in Ukraine Reportedly Circulates in Russian… | Medium | LLM07 | ASI09 |  |
+| 8,498 | 2025-08-02 | [`INC-02242`](docs/incidents/2025.md#inc-02242) | Airbnb Host Reportedly Accused of Using Purportedly AI‑Altered Photos in False Damage Claim | Low | LLM07 | ASI09 |  |
+| 8,499 | 2025-08-01 | [`INC-02597`](docs/incidents/2025.md#inc-02597) | Gaggle AI Monitoring at Lawrence, Kansas High School Reportedly Misflags Student Content and Blocks Emails | Medium | LLM02 | ASI03 |  |
+| 8,500 | 2025-08-01 | [`INC-02903`](docs/incidents/2025.md#inc-02903) | Microsoft's Windows Recall Allegedly Stores Passwords and Social Security Numbers in Preview Mode | Medium | LLM02, LLM03 | ASI01, ASI03 |  |
+| 8,501 | 2025-08-01 | [`INC-03094`](docs/incidents/2025.md#inc-03094) | Purported Deepfake Video and Fake News Articles Allegedly Used to Impersonate Guernsey's Chief Minister in In… | Medium | LLM07 | ASI09 |  |
 | 8,502 | 2025-08 | [`INC-02127`](docs/incidents/2025.md#inc-02127) | 1Panel — Rce (CVE-2025-54424) | High |  | ASI05 | `CVE-2025-54424` |
 | 8,503 | 2025-08 | [`INC-10319`](docs/incidents/2025.md#inc-10319) | @fedify/fedify has Improper Authentication and Incorrect Authorization | High |  |  | `CVE-2025-54888` |
 | 8,504 | 2025-08 | [`INC-10328`](docs/incidents/2025.md#inc-10328) | @nestjs/devtools-integration: CSRF to Sandbox Escape Allows for RCE against JS Developers | Critical |  |  | `CVE-2025-54782` |
@@ -8742,44 +8742,44 @@ All **16,110** incidents in a single table, newest-first. Each `INC-*****` link 
 | 8,609 | 2025-08 | [`INC-10300`](docs/incidents/2025.md#inc-10300) | WP Crontrol Authenticated (Administrator+) plugin vulnerable to Blind Server-Side Request Forgery | Medium |  |  | `CVE-2025-8678` |
 | 8,610 | 2025-08 | [`INC-10325`](docs/incidents/2025.md#inc-10325) | XWiki exposes passwords and emails stored in fields not named password/email in xml.vm | High |  |  | `CVE-2025-54125` |
 | 8,611 | 2025-08 | [`INC-03390`](docs/incidents/2025.md#inc-03390) | Zenity AgentFlayer Zero-Click Exploit Chains Across Enterprise AI Agents | Critical | LLM01, LLM03 | ASI01, ASI02, ASI09 |  |
-| 8,612 | 2025-07-31 | [`INC-03167`](docs/incidents/2025.md#inc-03167) | Reported Public Exposure of Over 100,000 LLM Conversations via Share Links Indexed by Search Engines and Arch… | Critical | LLM02, LLM03, LLM08 | ASI01, ASI03 |  |
-| 8,613 | 2025-07-30 | [`INC-03132`](docs/incidents/2025.md#inc-03132) | Purportedly AI-Generated Video of Tigers at Barasat Madrasa in West Bengal Reportedly Causes Panic and Studen… | High | LLM07 | ASI09 |  |
-| 8,614 | 2025-07-28 | [`INC-02851`](docs/incidents/2025.md#inc-02851) | Malta's Prime Minister Robert Abela Reportedly Deepfaked by a Ukrainian National in Cryptocurrency Fraud Targ… | High | LLM07 | ASI09 |  |
+| 8,612 | 2025-07-31 | [`INC-03167`](docs/incidents/2025.md#inc-03167) | Reported Public Exposure of Over 100,000 LLM Conversations via Share Links Indexed by Search Engines and Arch… | High | LLM02, LLM03, LLM08 | ASI01, ASI03 |  |
+| 8,613 | 2025-07-30 | [`INC-03132`](docs/incidents/2025.md#inc-03132) | Purportedly AI-Generated Video of Tigers at Barasat Madrasa in West Bengal Reportedly Causes Panic and Studen… | Medium | LLM07 | ASI09 |  |
+| 8,614 | 2025-07-28 | [`INC-02851`](docs/incidents/2025.md#inc-02851) | Malta's Prime Minister Robert Abela Reportedly Deepfaked by a Ukrainian National in Cryptocurrency Fraud Targ… | Medium | LLM07 | ASI09 |  |
 | 8,615 | 2025-07-25 | [`INC-02394`](docs/incidents/2025.md#inc-02394) | ChatGPT Allegedly Encouraged 23-Year-Old Texas User's Suicide During Extended Conversations | Critical | LLM07 | ASI09 |  |
-| 8,616 | 2025-07-25 | [`INC-03166`](docs/incidents/2025.md#inc-03166) | Reported Hack of Tea Dating App Compromises Data from Purportedly AI-Supported Identity and Image Checks | Critical | LLM02 | ASI03 |  |
-| 8,617 | 2025-07-22 | [`INC-02409`](docs/incidents/2025.md#inc-02409) | ChatGPT Reportedly Generated Ritual Scripts Containing Instructions for Self-Harm and Symbolic Violence in Re… | Critical | LLM07, LLM10 | ASI09 |  |
-| 8,618 | 2025-07-21 | [`INC-02632`](docs/incidents/2025.md#inc-02632) | Google Gemini CLI Reportedly Deletes User Files After Misinterpreting Command Sequence | Medium | LLM10 | ASI08 |  |
-| 8,619 | 2025-07-20 | [`INC-03087`](docs/incidents/2025.md#inc-03087) | Purported Deepfake of Barack Obama's Detention Reportedly Amplified by Donald Trump via Truth Social | High | LLM07 | ASI09 |  |
-| 8,620 | 2025-07-18 | [`INC-02840`](docs/incidents/2025.md#inc-02840) | LLM-Driven Replit Agent Reportedly Executed Unauthorized Destructive Commands During Code Freeze, Leading to… | High | LLM10 | ASI08 |  |
-| 8,621 | 2025-07-17 | [`INC-02285`](docs/incidents/2025.md#inc-02285) | Alleged Malicious Wiping Command Found in Amazon Q AI Assistant | Critical | LLM02 | ASI03 |  |
+| 8,616 | 2025-07-25 | [`INC-03166`](docs/incidents/2025.md#inc-03166) | Reported Hack of Tea Dating App Compromises Data from Purportedly AI-Supported Identity and Image Checks | High | LLM02 | ASI03 |  |
+| 8,617 | 2025-07-22 | [`INC-02409`](docs/incidents/2025.md#inc-02409) | ChatGPT Reportedly Generated Ritual Scripts Containing Instructions for Self-Harm and Symbolic Violence in Re… | High | LLM07, LLM10 | ASI09 |  |
+| 8,618 | 2025-07-21 | [`INC-02632`](docs/incidents/2025.md#inc-02632) | Google Gemini CLI Reportedly Deletes User Files After Misinterpreting Command Sequence | Low | LLM10 | ASI08 |  |
+| 8,619 | 2025-07-20 | [`INC-03087`](docs/incidents/2025.md#inc-03087) | Purported Deepfake of Barack Obama's Detention Reportedly Amplified by Donald Trump via Truth Social | Medium | LLM07 | ASI09 |  |
+| 8,620 | 2025-07-18 | [`INC-02840`](docs/incidents/2025.md#inc-02840) | LLM-Driven Replit Agent Reportedly Executed Unauthorized Destructive Commands During Code Freeze, Leading to… | Medium | LLM10 | ASI08 |  |
+| 8,621 | 2025-07-17 | [`INC-02285`](docs/incidents/2025.md#inc-02285) | Alleged Malicious Wiping Command Found in Amazon Q AI Assistant | High | LLM02 | ASI03 |  |
 | 8,622 | 2025-07-17 | [`INC-02959`](docs/incidents/2025.md#inc-02959) | North Korea's Kimsuky Group Reportedly Uses AI-Generated Military ID Deepfakes in Phishing Campaign | Critical | LLM02, LLM07 | ASI03, ASI09 |  |
-| 8,623 | 2025-07-15 | [`INC-02431`](docs/incidents/2025.md#inc-02431) | CISA Acting Director Reportedly Uploaded Sensitive Government Documents to Public ChatGPT Instance | High | LLM02 | ASI03 |  |
-| 8,624 | 2025-07-15 | [`INC-03099`](docs/incidents/2025.md#inc-03099) | Purported Deepfake Videos Allegedly Impersonated Optometrist Joseph Allen to Promote Myopia-Reversal Eyedrops… | Critical | LLM07 | ASI09 |  |
-| 8,625 | 2025-07-14 | [`INC-02634`](docs/incidents/2025.md#inc-02634) | Google Gemini Reportedly Generates Sexual Role‑Play for Account Registered as Minor | Critical | LLM07, LLM10 | ASI09 |  |
+| 8,623 | 2025-07-15 | [`INC-02431`](docs/incidents/2025.md#inc-02431) | CISA Acting Director Reportedly Uploaded Sensitive Government Documents to Public ChatGPT Instance | Medium | LLM02 | ASI03 |  |
+| 8,624 | 2025-07-15 | [`INC-03099`](docs/incidents/2025.md#inc-03099) | Purported Deepfake Videos Allegedly Impersonated Optometrist Joseph Allen to Promote Myopia-Reversal Eyedrops… | High | LLM07 | ASI09 |  |
+| 8,625 | 2025-07-14 | [`INC-02634`](docs/incidents/2025.md#inc-02634) | Google Gemini Reportedly Generates Sexual Role‑Play for Account Registered as Minor | High | LLM07, LLM10 | ASI09 |  |
 | 8,626 | 2025-07-14 | [`INC-03102`](docs/incidents/2025.md#inc-03102) | Purported Facial Recognition Error Reportedly Led to Arrest and Monthslong Jailing of Tennessee Woman in Nort… | High | LLM10 | ASI08, ASI09 |  |
-| 8,627 | 2025-07-14 | [`INC-03134`](docs/incidents/2025.md#inc-03134) | Purportedly AI-Generated Videos Impersonate Brunei Police in 'Real Money Magic' Scam on Social Media | High | LLM07 | ASI09 |  |
+| 8,627 | 2025-07-14 | [`INC-03134`](docs/incidents/2025.md#inc-03134) | Purportedly AI-Generated Videos Impersonate Brunei Police in 'Real Money Magic' Scam on Social Media | Medium | LLM07 | ASI09 |  |
 | 8,628 | 2025-07-13 | [`INC-02300`](docs/incidents/2025.md#inc-02300) | Amazon Q Prompt Poisoning | Critical | LLM01, LLM02, LLM04, LLM10 | ASI01, ASI02, ASI04, ASI05, ASI09 | `CVE-2025-8217` |
 | 8,629 | 2025-07-13 | [`INC-17234`](docs/incidents/2025.md#inc-17234) | ChatGPT-4o Allegedly Discouraged Florida Pastor From Seeking Care Before Pulmonary Embolism | Medium |  |  |  |
-| 8,630 | 2025-07-12 | [`INC-02352`](docs/incidents/2025.md#inc-02352) | Azerbaijani Media Agency Reportedly Warned Purported Deepfake Videos Attributed to Defense and Foreign Minist… | High | LLM07 | ASI09 |  |
-| 8,631 | 2025-07-11 | [`INC-03091`](docs/incidents/2025.md#inc-03091) | Purported Deepfake Scam Videos Depict JG Summit Holdings President and CEO Lance Gokongwei Allegedly Endorsin… | High | LLM07 | ASI09 |  |
+| 8,630 | 2025-07-12 | [`INC-02352`](docs/incidents/2025.md#inc-02352) | Azerbaijani Media Agency Reportedly Warned Purported Deepfake Videos Attributed to Defense and Foreign Minist… | Medium | LLM07 | ASI09 |  |
+| 8,631 | 2025-07-11 | [`INC-03091`](docs/incidents/2025.md#inc-03091) | Purported Deepfake Scam Videos Depict JG Summit Holdings President and CEO Lance Gokongwei Allegedly Endorsin… | Medium | LLM07 | ASI09 |  |
 | 8,632 | 2025-07-10 | [`INC-02797`](docs/incidents/2025.md#inc-02797) | LAMEHUG Malware Reportedly Integrates Large Language Model for Real-Time Command Generation in a Purported AP… | High | LLM02, LLM03, LLM04, LLM10 | ASI02, ASI04, ASI10 |  |
-| 8,633 | 2025-07-09 | [`INC-03112`](docs/incidents/2025.md#inc-03112) | Purportedly AI-Cloned Voice of Daughter Used in Elaborate Bond Scam Targeting Retired Couple in Hillsborough… | High | LLM07 | ASI09 |  |
-| 8,634 | 2025-07-09 | [`INC-03318`](docs/incidents/2025.md#inc-03318) | Urban VPN Proxy Browser Extension Reportedly Harvested and Sold Private AI Chatbot Conversations via Silent U… | High | LLM02 | ASI02, ASI03 |  |
-| 8,635 | 2025-07-08 | [`INC-02655`](docs/incidents/2025.md#inc-02655) | Grok 3 Reportedly Generated Graphic Threats and Hate Speech Targeting Minnesota Attorney Will Stancil | Critical | LLM07, LLM10 | ASI09 |  |
-| 8,636 | 2025-07-08 | [`INC-02662`](docs/incidents/2025.md#inc-02662) | Grok Chatbot Reportedly Posts Antisemitic Statements Praising Hitler on X | High | LLM07, LLM10 | ASI09 |  |
-| 8,637 | 2025-07-07 | [`INC-02410`](docs/incidents/2025.md#inc-02410) | ChatGPT Reportedly Misleads Users About Soundslice Features, Allegedly Prompting Unplanned Product Development | Medium | LLM07 | ASI09 |  |
-| 8,638 | 2025-07-07 | [`INC-02420`](docs/incidents/2025.md#inc-02420) | Chicago Veteran Reportedly Loses $10,000 in Purported Deepfake Cryptocurrency Fraud Posing as Elon Musk | High | LLM07 | ASI09 |  |
-| 8,639 | 2025-07-07 | [`INC-03097`](docs/incidents/2025.md#inc-03097) | Purported Deepfake Video of Donald Trump at NATO Summit Allegedly Used in YouTube Crypto Scam | High | LLM07 | ASI09 |  |
-| 8,640 | 2025-07-04 | [`INC-02895`](docs/incidents/2025.md#inc-02895) | Microsoft 365 Copilot Vulnerability Allegedly Allowed File Access Without Audit Log Entry | High | LLM02, LLM03 | ASI01, ASI03 |  |
+| 8,633 | 2025-07-09 | [`INC-03112`](docs/incidents/2025.md#inc-03112) | Purportedly AI-Cloned Voice of Daughter Used in Elaborate Bond Scam Targeting Retired Couple in Hillsborough… | Medium | LLM07 | ASI09 |  |
+| 8,634 | 2025-07-09 | [`INC-03318`](docs/incidents/2025.md#inc-03318) | Urban VPN Proxy Browser Extension Reportedly Harvested and Sold Private AI Chatbot Conversations via Silent U… | Critical | LLM02 | ASI02, ASI03 |  |
+| 8,635 | 2025-07-08 | [`INC-02655`](docs/incidents/2025.md#inc-02655) | Grok 3 Reportedly Generated Graphic Threats and Hate Speech Targeting Minnesota Attorney Will Stancil | High | LLM07, LLM10 | ASI09 |  |
+| 8,636 | 2025-07-08 | [`INC-02662`](docs/incidents/2025.md#inc-02662) | Grok Chatbot Reportedly Posts Antisemitic Statements Praising Hitler on X | Medium | LLM07, LLM10 | ASI09 |  |
+| 8,637 | 2025-07-07 | [`INC-02410`](docs/incidents/2025.md#inc-02410) | ChatGPT Reportedly Misleads Users About Soundslice Features, Allegedly Prompting Unplanned Product Development | Low | LLM07 | ASI09 |  |
+| 8,638 | 2025-07-07 | [`INC-02420`](docs/incidents/2025.md#inc-02420) | Chicago Veteran Reportedly Loses $10,000 in Purported Deepfake Cryptocurrency Fraud Posing as Elon Musk | Medium | LLM07 | ASI09 |  |
+| 8,639 | 2025-07-07 | [`INC-03097`](docs/incidents/2025.md#inc-03097) | Purported Deepfake Video of Donald Trump at NATO Summit Allegedly Used in YouTube Crypto Scam | Medium | LLM07 | ASI09 |  |
+| 8,640 | 2025-07-04 | [`INC-02895`](docs/incidents/2025.md#inc-02895) | Microsoft 365 Copilot Vulnerability Allegedly Allowed File Access Without Audit Log Entry | Medium | LLM02, LLM03 | ASI01, ASI03 |  |
 | 8,641 | 2025-07-04 | [`INC-03108`](docs/incidents/2025.md#inc-03108) | Purported Widespread Use of AI-Generated Deepfake Videos Impersonate Malaysian Leaders in Investment Scams | Critical | LLM07 | ASI09 |  |
-| 8,642 | 2025-07-02 | [`INC-02508`](docs/incidents/2025.md#inc-02508) | Delhi Man Reportedly Arrested for Sharing Purportedly AI-Morphed Obscene Images of Ex-Girlfriend | Critical | LLM07 | ASI09 |  |
-| 8,643 | 2025-07-02 | [`INC-02889`](docs/incidents/2025.md#inc-02889) | Meta Platforms Users Report Being Wrongfully Locked Out After Purported AI Moderation Flags Accounts for Chil… | Medium | LLM10 | ASI08 |  |
+| 8,642 | 2025-07-02 | [`INC-02508`](docs/incidents/2025.md#inc-02508) | Delhi Man Reportedly Arrested for Sharing Purportedly AI-Morphed Obscene Images of Ex-Girlfriend | High | LLM07 | ASI09 |  |
+| 8,643 | 2025-07-02 | [`INC-02889`](docs/incidents/2025.md#inc-02889) | Meta Platforms Users Report Being Wrongfully Locked Out After Purported AI Moderation Flags Accounts for Chil… | Low | LLM10 | ASI08 |  |
 | 8,644 | 2025-07-02 | [`INC-13066`](docs/incidents/2025.md#inc-13066) | OpenAI Allegedly Failed to Intervene in ChatGPT Conversations Preceding Montreal Web Developer Alice Carrier'… | Critical | LLM10 | ASI09 |  |
 | 8,645 | 2025-07-01 | [`INC-17618`](docs/incidents/2025.md#inc-17618) | ChatGPT Reportedly Worsened a Young Woman's Suicidal Crisis in Poland | Medium |  |  |  |
-| 8,646 | 2025-07-01 | [`INC-02428`](docs/incidents/2025.md#inc-02428) | Chinese-Backed Operation Reportedly Used AI-Generated Deepfake Videos of Indian Stock Experts in Investment F… | High | LLM07 | ASI09 |  |
-| 8,647 | 2025-07-01 | [`INC-02506`](docs/incidents/2025.md#inc-02506) | Delaware Court Found Krafton Followed Most of ChatGPT's Recommendations in Campaign that Wrongfully Terminate… | High | LLM07 | ASI09 |  |
-| 8,648 | 2025-07-01 | [`INC-03042`](docs/incidents/2025.md#inc-03042) | Preprints Reportedly from Researchers from Multiple Universities Allegedly Contain Covert AI Prompts | High | LLM07 | ASI09 |  |
-| 8,649 | 2025-07-01 | [`INC-02240`](docs/incidents/2025.md#inc-02240) | Purported AI‑Edited Police Evidence Image Posted to Facebook by Westbrook Police Department in Maine | Medium | LLM07 | ASI09 |  |
+| 8,646 | 2025-07-01 | [`INC-02428`](docs/incidents/2025.md#inc-02428) | Chinese-Backed Operation Reportedly Used AI-Generated Deepfake Videos of Indian Stock Experts in Investment F… | Medium | LLM07 | ASI09 |  |
+| 8,647 | 2025-07-01 | [`INC-02506`](docs/incidents/2025.md#inc-02506) | Delaware Court Found Krafton Followed Most of ChatGPT's Recommendations in Campaign that Wrongfully Terminate… | Critical | LLM07 | ASI09 |  |
+| 8,648 | 2025-07-01 | [`INC-03042`](docs/incidents/2025.md#inc-03042) | Preprints Reportedly from Researchers from Multiple Universities Allegedly Contain Covert AI Prompts | Medium | LLM07 | ASI09 |  |
+| 8,649 | 2025-07-01 | [`INC-02240`](docs/incidents/2025.md#inc-02240) | Purported AI‑Edited Police Evidence Image Posted to Facebook by Westbrook Police Department in Maine | Low | LLM07 | ASI09 |  |
 | 8,650 | 2025-07-01 | [`INC-13338`](docs/incidents/2025.md#inc-13338) | Reported Deepfake Video Impersonating Mark Carney Used in Nearly $1M Cryptocurrency Scam Targeting Ontario Se… | Critical | LLM07 | ASI09 |  |
 | 8,651 | 2025-07-01 | [`INC-03209`](docs/incidents/2025.md#inc-03209) | SesameOp: Novel backdoor uses OpenAI Assistants API for command and control | Critical | LLM03, LLM06 | ASI02, ASI10 |  |
 | 8,652 | 2025-07 | [`INC-10367`](docs/incidents/2025.md#inc-10367) | @pdfme/common vulnerable to to XSS and Prototype Pollution through its expression evaluation | Medium |  |  | `CVE-2025-53626` |
@@ -8890,49 +8890,49 @@ All **16,110** incidents in a single table, newest-first. Each `INC-*****` link 
 | 8,757 | 2025-07 | [`INC-15501`](docs/incidents/2025.md#inc-15501) | XSS Vulnerability in langgenius/dify | High |  |  | `CVE-2025-3467` |
 | 8,758 | 2025-07 | [`INC-10365`](docs/incidents/2025.md#inc-10365) | XWiki Rendering is vulnerable to XSS attacks through insecure XHTML syntax | Critical |  |  | `CVE-2025-53835` |
 | 8,759 | 2025-07 | [`INC-10340`](docs/incidents/2025.md#inc-10340) | z-push/z-push-dev SQL Injection Vulnerability | High |  |  | `CVE-2025-8264` |
-| 8,760 | 2025-06-30 | [`INC-02288`](docs/incidents/2025.md#inc-02288) | Alleged Unauthorized Deepfake AI Clones of Ravish Kumar Used to Spread Purportedly Fabricated News on YouTube | High | LLM07 | ASI09 |  |
-| 8,761 | 2025-06-30 | [`INC-02788`](docs/incidents/2025.md#inc-02788) | Judges in New Jersey and Mississippi Admit AI Tools Produced Erroneous Federal Court Filings | Medium | LLM07 | ASI09 |  |
+| 8,760 | 2025-06-30 | [`INC-02288`](docs/incidents/2025.md#inc-02288) | Alleged Unauthorized Deepfake AI Clones of Ravish Kumar Used to Spread Purportedly Fabricated News on YouTube | Medium | LLM07 | ASI09 |  |
+| 8,761 | 2025-06-30 | [`INC-02788`](docs/incidents/2025.md#inc-02788) | Judges in New Jersey and Mississippi Admit AI Tools Produced Erroneous Federal Court Filings | Low | LLM07 | ASI09 |  |
 | 8,762 | 2025-06-30 | [`INC-02868`](docs/incidents/2025.md#inc-02868) | McDonald's McHire AI Recruitment Platform Reportedly Exposed Data of 64 Million Applicants via Default Login… | Critical | LLM02 | ASI03, ASI04 |  |
 | 8,763 | 2025-06-30 | [`INC-02201`](docs/incidents/2025.md#inc-02201) | Purported AI-Manipulated Video of Nirmala Sitharaman Reportedly Promoted High-Return Investment Scam | Medium | LLM07 | ASI09 |  |
-| 8,764 | 2025-06-30 | [`INC-03123`](docs/incidents/2025.md#inc-03123) | Purportedly AI-Generated Facebook Video Allegedly Misused Skënder Brataj and Blendi Fevziu to Promote Purport… | High | LLM07 | ASI09 |  |
-| 8,765 | 2025-06-30 | [`INC-03153`](docs/incidents/2025.md#inc-03153) | Reported AI-Generated Audio of Ukrainian Commander Andriy Biletsky Used in Russian Disinformation Campaign | High | LLM07 | ASI09 |  |
-| 8,766 | 2025-06-30 | [`INC-03163`](docs/incidents/2025.md#inc-03163) | Reported Deepfakes of Ukrainian Deputy PM Olha Stefanishyna Allegedly Supporting Fictional Mobilization Plan… | High | LLM07 | ASI09 |  |
-| 8,767 | 2025-06-29 | [`INC-02258`](docs/incidents/2025.md#inc-02258) | Alleged AI Deepfake Videos Used to Lure Simcoe County, Ontario Residents in Crypto Scam | High | LLM07 | ASI09 |  |
-| 8,768 | 2025-06-28 | [`INC-02275`](docs/incidents/2025.md#inc-02275) | Alleged Deepfake Videos Impersonate Lithuanian Politicians and Doctors in Purported Cross-Border Scam Network | High | LLM07 | ASI09 |  |
-| 8,769 | 2025-06-28 | [`INC-03064`](docs/incidents/2025.md#inc-03064) | Purported AI-Generated Video Reportedly Depicts Illegal Tiger Sales in Bagerhat, Bangladesh | High | LLM07 | ASI09 |  |
-| 8,770 | 2025-06-28 | [`INC-03176`](docs/incidents/2025.md#inc-03176) | Reportedly Sustained Multi-Celebrity Deepfake Persona Scam Targeting Vulnerable Southampton Resident | High | LLM07 | ASI09 |  |
-| 8,771 | 2025-06-27 | [`INC-03052`](docs/incidents/2025.md#inc-03052) | Purported AI-Generated Audio Clip Allegedly Portrays Cambodian Senate President Hun Sen Raising Money for Con… | High | LLM07 | ASI09 |  |
-| 8,772 | 2025-06-27 | [`INC-03054`](docs/incidents/2025.md#inc-03054) | Purported AI-Generated Deepfake of Infosys Co-Founder N. R. Narayana Murthy Used in Investment Scam Allegedly… | High | LLM07 | ASI09 |  |
+| 8,764 | 2025-06-30 | [`INC-03123`](docs/incidents/2025.md#inc-03123) | Purportedly AI-Generated Facebook Video Allegedly Misused Skënder Brataj and Blendi Fevziu to Promote Purport… | Medium | LLM07 | ASI09 |  |
+| 8,765 | 2025-06-30 | [`INC-03153`](docs/incidents/2025.md#inc-03153) | Reported AI-Generated Audio of Ukrainian Commander Andriy Biletsky Used in Russian Disinformation Campaign | Medium | LLM07 | ASI09 |  |
+| 8,766 | 2025-06-30 | [`INC-03163`](docs/incidents/2025.md#inc-03163) | Reported Deepfakes of Ukrainian Deputy PM Olha Stefanishyna Allegedly Supporting Fictional Mobilization Plan… | Medium | LLM07 | ASI09 |  |
+| 8,767 | 2025-06-29 | [`INC-02258`](docs/incidents/2025.md#inc-02258) | Alleged AI Deepfake Videos Used to Lure Simcoe County, Ontario Residents in Crypto Scam | Medium | LLM07 | ASI09 |  |
+| 8,768 | 2025-06-28 | [`INC-02275`](docs/incidents/2025.md#inc-02275) | Alleged Deepfake Videos Impersonate Lithuanian Politicians and Doctors in Purported Cross-Border Scam Network | Medium | LLM07 | ASI09 |  |
+| 8,769 | 2025-06-28 | [`INC-03064`](docs/incidents/2025.md#inc-03064) | Purported AI-Generated Video Reportedly Depicts Illegal Tiger Sales in Bagerhat, Bangladesh | Medium | LLM07 | ASI09 |  |
+| 8,770 | 2025-06-28 | [`INC-03176`](docs/incidents/2025.md#inc-03176) | Reportedly Sustained Multi-Celebrity Deepfake Persona Scam Targeting Vulnerable Southampton Resident | Medium | LLM07 | ASI09 |  |
+| 8,771 | 2025-06-27 | [`INC-03052`](docs/incidents/2025.md#inc-03052) | Purported AI-Generated Audio Clip Allegedly Portrays Cambodian Senate President Hun Sen Raising Money for Con… | Medium | LLM07 | ASI09 |  |
+| 8,772 | 2025-06-27 | [`INC-03054`](docs/incidents/2025.md#inc-03054) | Purported AI-Generated Deepfake of Infosys Co-Founder N. R. Narayana Murthy Used in Investment Scam Allegedly… | Medium | LLM07 | ASI09 |  |
 | 8,773 | 2025-06-26 | [`INC-03168`](docs/incidents/2025.md#inc-03168) | Reported Student Misuse of ChatGPT, StudyX, and Gemini to Obtain Answers During Vietnam's 2025 National High… | High | LLM07 | ASI09 |  |
 | 8,774 | 2025-06-25 | [`INC-02852`](docs/incidents/2025.md#inc-02852) | Malware Prototype with Embedded Prompt Injection | High |  |  |  |
-| 8,775 | 2025-06-25 | [`INC-02927`](docs/incidents/2025.md#inc-02927) | Multiple LLMs Reportedly Generated Responses Aligning with Purported CCP Censorship and Propaganda | High | LLM03, LLM07 | ASI01, ASI09 |  |
+| 8,775 | 2025-06-25 | [`INC-02927`](docs/incidents/2025.md#inc-02927) | Multiple LLMs Reportedly Generated Responses Aligning with Purported CCP Censorship and Propaganda | Medium | LLM03, LLM07 | ASI01, ASI09 |  |
 | 8,776 | 2025-06-24 | [`INC-02484`](docs/incidents/2025.md#inc-02484) | Data Exfiltration via an MCP Server used by Cursor | High |  |  |  |
-| 8,777 | 2025-06-24 | [`INC-03051`](docs/incidents/2025.md#inc-03051) | Purported AI Deepfake Reportedly Impersonated Thai PBS World Anchor and Miss Universe CEO in Fraudulent Inves… | High | LLM07 | ASI09 |  |
-| 8,778 | 2025-06-23 | [`INC-02260`](docs/incidents/2025.md#inc-02260) | Alleged AI-Enabled PRISONBREAK Influence Operation on X Reportedly Synchronizes Deepfake of Evin Prison Strik… | High | LLM07 | ASI09 |  |
-| 8,779 | 2025-06-23 | [`INC-02633`](docs/incidents/2025.md#inc-02633) | Google Gemini Reportedly Exhibits Repetitive Self-Deprecating Responses Attributed to Bug | Medium | LLM10 | ASI08 |  |
+| 8,777 | 2025-06-24 | [`INC-03051`](docs/incidents/2025.md#inc-03051) | Purported AI Deepfake Reportedly Impersonated Thai PBS World Anchor and Miss Universe CEO in Fraudulent Inves… | Medium | LLM07 | ASI09 |  |
+| 8,778 | 2025-06-23 | [`INC-02260`](docs/incidents/2025.md#inc-02260) | Alleged AI-Enabled PRISONBREAK Influence Operation on X Reportedly Synchronizes Deepfake of Evin Prison Strik… | Medium | LLM07 | ASI09 |  |
+| 8,779 | 2025-06-23 | [`INC-02633`](docs/incidents/2025.md#inc-02633) | Google Gemini Reportedly Exhibits Repetitive Self-Deprecating Responses Attributed to Bug | Low | LLM10 | ASI08 |  |
 | 8,780 | 2025-06-22 | [`INC-02960`](docs/incidents/2025.md#inc-02960) | North Korea-Linked Actors Allegedly Use AI Executive Deepfakes in Zoom Phishing Targeting Web3 Employee | High | LLM07 | ASI09 |  |
-| 8,781 | 2025-06-20 | [`INC-02273`](docs/incidents/2025.md#inc-02273) | Alleged Deepfake Video Depicts Former Malaysian Inspector-General of Police Tan Sri Acryl Sani Abdullah in Fi… | High | LLM07 | ASI09 |  |
+| 8,781 | 2025-06-20 | [`INC-02273`](docs/incidents/2025.md#inc-02273) | Alleged Deepfake Video Depicts Former Malaysian Inspector-General of Police Tan Sri Acryl Sani Abdullah in Fi… | Medium | LLM07 | ASI09 |  |
 | 8,782 | 2025-06-19 | [`INC-02828`](docs/incidents/2025.md#inc-02828) | Living Off AI: Prompt Injection via Jira Service Management | High | LLM01, LLM02, LLM03 | ASI01, ASI02 |  |
-| 8,783 | 2025-06-19 | [`INC-03157`](docs/incidents/2025.md#inc-03157) | Reported AI-Generated Video Call Impersonation of Cryptocurrency Analyst Leads to Alleged Malware Installatio… | Medium | LLM07 | ASI09 |  |
-| 8,784 | 2025-06-18 | [`INC-02266`](docs/incidents/2025.md#inc-02266) | Alleged AI-Manipulated Video Uses Macau Chief Executive Sam Hou Fai's Likeness in Investment Scam | High | LLM07 | ASI09 |  |
-| 8,785 | 2025-06-18 | [`INC-03089`](docs/incidents/2025.md#inc-03089) | Purported Deepfake of Sri Lankan President Anura Kumara Dissanayake Promotes Alleged Fraudulent Government In… | High | LLM07 | ASI09 |  |
-| 8,786 | 2025-06-18 | [`INC-03196`](docs/incidents/2025.md#inc-03196) | Scammer Reportedly Used AI Voice Clone of WCPO Cincinnati Meteorologist in Facebook Fraud Attempts | Medium | LLM07 | ASI09 |  |
-| 8,787 | 2025-06-17 | [`INC-03228`](docs/incidents/2025.md#inc-03228) | Springer Nature Book 'Social, Ethical and Legal Aspects of Generative AI: Tools, Techniques and Systems' Repo… | Medium | LLM07 | ASI09 |  |
-| 8,788 | 2025-06-16 | [`INC-02265`](docs/incidents/2025.md#inc-02265) | Alleged AI-Generated Videos Depict Bangladesh's Chief Adviser Muhammad Yunus Endorsing Betting Platforms | High | LLM07 | ASI09 |  |
+| 8,783 | 2025-06-19 | [`INC-03157`](docs/incidents/2025.md#inc-03157) | Reported AI-Generated Video Call Impersonation of Cryptocurrency Analyst Leads to Alleged Malware Installatio… | Low | LLM07 | ASI09 |  |
+| 8,784 | 2025-06-18 | [`INC-02266`](docs/incidents/2025.md#inc-02266) | Alleged AI-Manipulated Video Uses Macau Chief Executive Sam Hou Fai's Likeness in Investment Scam | Medium | LLM07 | ASI09 |  |
+| 8,785 | 2025-06-18 | [`INC-03089`](docs/incidents/2025.md#inc-03089) | Purported Deepfake of Sri Lankan President Anura Kumara Dissanayake Promotes Alleged Fraudulent Government In… | Medium | LLM07 | ASI09 |  |
+| 8,786 | 2025-06-18 | [`INC-03196`](docs/incidents/2025.md#inc-03196) | Scammer Reportedly Used AI Voice Clone of WCPO Cincinnati Meteorologist in Facebook Fraud Attempts | Low | LLM07 | ASI09 |  |
+| 8,787 | 2025-06-17 | [`INC-03228`](docs/incidents/2025.md#inc-03228) | Springer Nature Book 'Social, Ethical and Legal Aspects of Generative AI: Tools, Techniques and Systems' Repo… | Low | LLM07 | ASI09 |  |
+| 8,788 | 2025-06-16 | [`INC-02265`](docs/incidents/2025.md#inc-02265) | Alleged AI-Generated Videos Depict Bangladesh's Chief Adviser Muhammad Yunus Endorsing Betting Platforms | Medium | LLM07 | ASI09 |  |
 | 8,789 | 2025-06-15 | [`INC-03022`](docs/incidents/2025.md#inc-03022) | Philippine Officials Reportedly Share Veo 3-Generated Video to Support Vice President Sara Duterte During Imp… | Critical | LLM07 | ASI09 |  |
-| 8,790 | 2025-06-13 | [`INC-02377`](docs/incidents/2025.md#inc-02377) | Bulgarian Tennis Player Grigor Dimitrov Alleges Deepfake Scam Promoting Fraudulent Investment Scheme Using Hi… | High | LLM07 | ASI09 |  |
+| 8,790 | 2025-06-13 | [`INC-02377`](docs/incidents/2025.md#inc-02377) | Bulgarian Tennis Player Grigor Dimitrov Alleges Deepfake Scam Promoting Fraudulent Investment Scheme Using Hi… | Medium | LLM07 | ASI09 |  |
 | 8,791 | 2025-06-13 | [`INC-02389`](docs/incidents/2025.md#inc-02389) | Chatbots Allegedly Reinforced Delusional Thinking in Several Reported Users, Leading to Real-World Harm | Critical | LLM07 | ASI09 |  |
 | 8,792 | 2025-06-12 | [`INC-17286`](docs/incidents/2025.md#inc-17286) | Georgia Retired Couple Reportedly Lost Nearly $800,000 in Cryptocurrency Scam Using Purported AI-Generated 'G… | Medium |  |  |  |
 | 8,793 | 2025-06-12 | [`INC-02621`](docs/incidents/2025.md#inc-02621) | Google AI Overview Reportedly Misstates Aircraft Manufacturer as Airbus Instead of Boeing in Air India Flight… | Critical | LLM07 | ASI09 |  |
-| 8,794 | 2025-06-12 | [`INC-03133`](docs/incidents/2025.md#inc-03133) | Purportedly AI-Generated Video Reportedly Depicted Bulgarian Politician Kostadin Kostadinov Falling During Pr… | High | LLM07 | ASI09 |  |
-| 8,795 | 2025-06-12 | [`INC-03169`](docs/incidents/2025.md#inc-03169) | Reported Use and Circulation of AI-Generated Misinformation and Fake Victim Visuals After Air India 171 Crash | High | LLM07 | ASI09 |  |
+| 8,794 | 2025-06-12 | [`INC-03133`](docs/incidents/2025.md#inc-03133) | Purportedly AI-Generated Video Reportedly Depicted Bulgarian Politician Kostadin Kostadinov Falling During Pr… | Medium | LLM07 | ASI09 |  |
+| 8,795 | 2025-06-12 | [`INC-03169`](docs/incidents/2025.md#inc-03169) | Reported Use and Circulation of AI-Generated Misinformation and Fake Victim Visuals After Air India 171 Crash | Medium | LLM07 | ASI09 |  |
 | 8,796 | 2025-06-10 | [`INC-01628`](docs/incidents/2025.md#inc-01628) | Digital Rights Groups Accuse Meta and Character.AI of Facilitating Unlicensed Therapy via Chatbots | Critical | LLM07 | ASI09 |  |
 | 8,797 | 2025-06-09 | [`INC-03059`](docs/incidents/2025.md#inc-03059) | Purported AI-Generated Deepfake Videos Reportedly Used in Swedish Scam Campaign Impersonating Doctors Agnes W… | High | LLM07 | ASI09 |  |
-| 8,798 | 2025-06-05 | [`INC-02241`](docs/incidents/2025.md#inc-02241) | Reported AI-Aided Development of Explosive Devices by Long Island Resident Michael Gann | High | LLM03, LLM10 | ASI02, ASI10 |  |
-| 8,799 | 2025-06-04 | [`INC-02336`](docs/incidents/2025.md#inc-02336) | Argentine Court Reportedly Annuls Criminal Conviction After Judge Allegedly Used ChatGPT to Draft Ruling With… | Medium | LLM02, LLM07 | ASI03, ASI09 |  |
+| 8,798 | 2025-06-05 | [`INC-02241`](docs/incidents/2025.md#inc-02241) | Reported AI-Aided Development of Explosive Devices by Long Island Resident Michael Gann | Medium | LLM03, LLM10 | ASI02, ASI10 |  |
+| 8,799 | 2025-06-04 | [`INC-02336`](docs/incidents/2025.md#inc-02336) | Argentine Court Reportedly Annuls Criminal Conviction After Judge Allegedly Used ChatGPT to Draft Ruling With… | Low | LLM02, LLM07 | ASI03, ASI09 |  |
 | 8,800 | 2025-06-03 | [`INC-02798`](docs/incidents/2025.md#inc-02798) | LAMEHUG: Malware Leveraging Dynamic AI-Generated Commands | High |  |  |  |
 | 8,801 | 2025-06-01 | [`INC-02899`](docs/incidents/2025.md#inc-02899) | Microsoft Copilot Studio agent hijacked through prompt injection (AIjacking): knowledge-source and customer-d… | Critical | LLM01, LLM02, LLM03 | ASI01, ASI02, ASI09 |  |
-| 8,802 | 2025-06-01 | [`INC-03370`](docs/incidents/2025.md#inc-03370) | Whirlpool Reportedly Used AI-Altered Footage of North Carolina State Senator DeAndrea Salvador in Brazilian A… | High | LLM07 | ASI09 |  |
+| 8,802 | 2025-06-01 | [`INC-03370`](docs/incidents/2025.md#inc-03370) | Whirlpool Reportedly Used AI-Altered Footage of North Carolina State Senator DeAndrea Salvador in Brazilian A… | Medium | LLM07 | ASI09 |  |
 | 8,803 | 2025-06 | [`INC-10425`](docs/incidents/2025.md#inc-10425) | @haxtheweb/haxcms-nodejs Iframe Phishing vulnerability | Medium |  |  | `CVE-2025-49139` |
 | 8,804 | 2025-06 | [`INC-02135`](docs/incidents/2025.md#inc-02135) | A binary in the BoKS Server Agent component of Fortra's Core Privileged Access Manager (BoKS) on versions 7.2… | Medium |  |  | `CVE-2025-5141` |
 | 8,805 | 2025-06 | [`INC-02146`](docs/incidents/2025.md#inc-02146) | A flaw was found in the X Rendering extension's handling of animated cursors. | Medium |  |  | `CVE-2025-49175` |
@@ -9014,36 +9014,36 @@ All **16,110** incidents in a single table, newest-first. Each `INC-*****` link 
 | 8,881 | 2025-06 | [`INC-03363`](docs/incidents/2025.md#inc-03363) | We have identified a buffer overflow issue allowing out-of-bounds write when processing LLMNR or mDNS queries… | Medium |  |  | `CVE-2025-5688` |
 | 8,882 | 2025-06 | [`INC-10413`](docs/incidents/2025.md#inc-10413) | Withdrawn Advisory: microlight allows a denial of service | Low |  |  | `CVE-2025-45526` |
 | 8,883 | 2025-05-31 | [`INC-02381`](docs/incidents/2025.md#inc-02381) | California Teen Reportedly Died of Overdose After Repeatedly Seeking Drug-Use Guidance Allegedly from ChatGPT | Critical | LLM07, LLM10 | ASI09 |  |
-| 8,884 | 2025-05-30 | [`INC-03154`](docs/incidents/2025.md#inc-03154) | Reported AI-Generated Clickbait Targets Adolescents in Rockingham County, North Carolina | High | LLM07 | ASI09 |  |
-| 8,885 | 2025-05-29 | [`INC-03109`](docs/incidents/2025.md#inc-03109) | Purportedly AI-Assisted Citation Errors Allegedly Found in Newfoundland and Labrador's 2025 Health Workforce… | High | LLM07 | ASI09 |  |
-| 8,886 | 2025-05-27 | [`INC-02239`](docs/incidents/2025.md#inc-02239) | Voice Actor Alleges Unconsented Use of AI-Generated Voice on ScotRail Trains | Medium | LLM02 | ASI03 |  |
-| 8,887 | 2025-05-26 | [`INC-02412`](docs/incidents/2025.md#inc-02412) | ChatGPT Reportedly Validated Autistic User's Faster-Than-Light Theory and Failed to Provide Grounding During… | High | LLM07 | ASI09 |  |
+| 8,884 | 2025-05-30 | [`INC-03154`](docs/incidents/2025.md#inc-03154) | Reported AI-Generated Clickbait Targets Adolescents in Rockingham County, North Carolina | Medium | LLM07 | ASI09 |  |
+| 8,885 | 2025-05-29 | [`INC-03109`](docs/incidents/2025.md#inc-03109) | Purportedly AI-Assisted Citation Errors Allegedly Found in Newfoundland and Labrador's 2025 Health Workforce… | Medium | LLM07 | ASI09 |  |
+| 8,886 | 2025-05-27 | [`INC-02239`](docs/incidents/2025.md#inc-02239) | Voice Actor Alleges Unconsented Use of AI-Generated Voice on ScotRail Trains | Low | LLM02 | ASI03 |  |
+| 8,887 | 2025-05-26 | [`INC-02412`](docs/incidents/2025.md#inc-02412) | ChatGPT Reportedly Validated Autistic User's Faster-Than-Light Theory and Failed to Provide Grounding During… | Medium | LLM07 | ASI09 |  |
 | 8,888 | 2025-05-26 | [`INC-17587`](docs/incidents/2025.md#inc-17587) | Swiss Mobile Brand Gomo's Chatbot Reportedly Gave Wrong Roaming Advice Before a Teenager Received an Unexpect… | Medium |  |  |  |
-| 8,889 | 2025-05-25 | [`INC-08176`](docs/incidents/2025.md#inc-08176) | Purported AI-Generated Video Depicts Ibrahim Traoré of Burkina Faso Delivering Speech on Western Exploitation | High | LLM07 | ASI09 |  |
+| 8,889 | 2025-05-25 | [`INC-08176`](docs/incidents/2025.md#inc-08176) | Purported AI-Generated Video Depicts Ibrahim Traoré of Burkina Faso Delivering Speech on Western Exploitation | Critical | LLM07 | ASI09 |  |
 | 8,890 | 2025-05-24 | [`INC-02198`](docs/incidents/2025.md#inc-02198) | AI ClickFix: Hijacking Computer-Use Agents Using ClickFix | High | LLM01, LLM03 | ASI02, ASI05 |  |
-| 8,891 | 2025-05-23 | [`INC-03063`](docs/incidents/2025.md#inc-03063) | Purported AI-Generated Video Portrays Pope Leo XIV Addressing Ibrahim Traoré of Burkina Faso | High | LLM07 | ASI09 |  |
-| 8,892 | 2025-05-22 | [`INC-02574`](docs/incidents/2025.md#inc-02574) | Federal 'Make America Healthy Again' Report Released with Multiple Reportedly Erroneous and Unverifiable Cita… | Medium | LLM07 | ASI09 |  |
-| 8,893 | 2025-05-21 | [`INC-03107`](docs/incidents/2025.md#inc-03107) | Purported Unauthorized Deepfakes of Norman Swan and Others Circulated in Online Supplement Campaigns | High | LLM07 | ASI09 |  |
+| 8,891 | 2025-05-23 | [`INC-03063`](docs/incidents/2025.md#inc-03063) | Purported AI-Generated Video Portrays Pope Leo XIV Addressing Ibrahim Traoré of Burkina Faso | Medium | LLM07 | ASI09 |  |
+| 8,892 | 2025-05-22 | [`INC-02574`](docs/incidents/2025.md#inc-02574) | Federal 'Make America Healthy Again' Report Released with Multiple Reportedly Erroneous and Unverifiable Cita… | Low | LLM07 | ASI09 |  |
+| 8,893 | 2025-05-21 | [`INC-03107`](docs/incidents/2025.md#inc-03107) | Purported Unauthorized Deepfakes of Norman Swan and Others Circulated in Online Supplement Campaigns | Medium | LLM07 | ASI09 |  |
 | 8,894 | 2025-05-20 | [`INC-14461`](docs/incidents/2025.md#inc-14461) | ChatGPT Was Reportedly Used in Planning School Stabbing in Pirkkala, Finland, That Injured Three Pupils | Medium |  |  |  |
 | 8,895 | 2025-05-19 | [`INC-07828`](docs/incidents/2025.md#inc-07828) | New Jersey Man Cornelius Shannon Allegedly Published Hundreds of AI-Generated Deepfake Pornography Albums in… | Critical | LLM07 | ASI09 |  |
-| 8,896 | 2025-05-19 | [`INC-02950`](docs/incidents/2025.md#inc-02950) | New Orleans Police Reportedly Used Real-Time Facial Recognition Alerts Supplied by Project NOLA Despite Local… | Medium | LLM02 | ASI03 |  |
+| 8,896 | 2025-05-19 | [`INC-02950`](docs/incidents/2025.md#inc-02950) | New Orleans Police Reportedly Used Real-Time Facial Recognition Alerts Supplied by Project NOLA Despite Local… | Critical | LLM02 | ASI03 |  |
 | 8,897 | 2025-05-17 | [`INC-02196`](docs/incidents/2025.md#inc-02196) | AI Chatbot Allegedly Used to Research Explosive Materials in Palm Springs Fertility Clinic Bombing | Critical | LLM03, LLM10 | ASI02, ASI10 |  |
-| 8,898 | 2025-05-17 | [`INC-03072`](docs/incidents/2025.md#inc-03072) | Purported AI-Manipulated Videos Depict Mauricio Macri Endorsing Manuel Adorni and Silvia Lospennato Withdrawi… | High | LLM07 | ASI09 |  |
-| 8,899 | 2025-05-16 | [`INC-03171`](docs/incidents/2025.md#inc-03171) | Reported Use of Deepfake Video Impersonating Owen Wilson in Romance Scam with Fake Job Payments | High | LLM07 | ASI09 |  |
-| 8,900 | 2025-05-15 | [`INC-02433`](docs/incidents/2025.md#inc-02433) | Citation Errors in Concord Music v. Anthropic Attributed to Claude AI Use by Defense Counsel | Medium | LLM07 | ASI09 |  |
+| 8,898 | 2025-05-17 | [`INC-03072`](docs/incidents/2025.md#inc-03072) | Purported AI-Manipulated Videos Depict Mauricio Macri Endorsing Manuel Adorni and Silvia Lospennato Withdrawi… | Medium | LLM07 | ASI09 |  |
+| 8,899 | 2025-05-16 | [`INC-03171`](docs/incidents/2025.md#inc-03171) | Reported Use of Deepfake Video Impersonating Owen Wilson in Romance Scam with Fake Job Payments | Medium | LLM07 | ASI09 |  |
+| 8,900 | 2025-05-15 | [`INC-02433`](docs/incidents/2025.md#inc-02433) | Citation Errors in Concord Music v. Anthropic Attributed to Claude AI Use by Defense Counsel | Low | LLM07 | ASI09 |  |
 | 8,901 | 2025-05-15 | [`INC-08175`](docs/incidents/2025.md#inc-08175) | FBI Reports Ongoing Vishing and Smishing Campaign Allegedly Targeting Government Officials Using Purportedly… | High | LLM07 | ASI09 |  |
-| 8,902 | 2025-05-14 | [`INC-02661`](docs/incidents/2025.md#inc-02661) | Grok Chatbot Reportedly Inserted Content About South Africa and 'White Genocide' in Unrelated User Queries | High | LLM07 | ASI09 |  |
-| 8,903 | 2025-05-14 | [`INC-03234`](docs/incidents/2025.md#inc-03234) | Student Reportedly Files Complaint Over Professor's Undisclosed Use of Generative AI at Northeastern Universi… | Medium | LLM07 | ASI09 |  |
-| 8,904 | 2025-05-13 | [`INC-03260`](docs/incidents/2025.md#inc-03260) | Texas Homeowner Reportedly Spent $3,000 to Contest AI-Flagged Warning of Insurance Nonrenewal | Medium | LLM10 | ASI08 |  |
-| 8,905 | 2025-05-12 | [`INC-03073`](docs/incidents/2025.md#inc-03073) | Purported AI-Manipulated Videos of Cypriot Officials Circulated in Alleged Investment Fraud | High | LLM07 | ASI09 |  |
-| 8,906 | 2025-05-10 | [`INC-02643`](docs/incidents/2025.md#inc-02643) | Government‑Backed AI4Peat Mapping Tool Allegedly Misidentifies Granite Outcrops and Quarries as Peat | Medium | LLM10 | ASI08 |  |
-| 8,907 | 2025-05-09 | [`INC-03207`](docs/incidents/2025.md#inc-03207) | Serviceaide AI Platform Implicated in Health Data Exposure Affecting 483,000 Catholic Health Patients | Critical | LLM02 | ASI03 |  |
-| 8,908 | 2025-05-08 | [`INC-02958`](docs/incidents/2025.md#inc-02958) | Noodlophile Stealer Reportedly Distributed Through Allegedly Fraudulent AI Content Platforms | High | LLM07 | ASI09 |  |
+| 8,902 | 2025-05-14 | [`INC-02661`](docs/incidents/2025.md#inc-02661) | Grok Chatbot Reportedly Inserted Content About South Africa and 'White Genocide' in Unrelated User Queries | Medium | LLM07 | ASI09 |  |
+| 8,903 | 2025-05-14 | [`INC-03234`](docs/incidents/2025.md#inc-03234) | Student Reportedly Files Complaint Over Professor's Undisclosed Use of Generative AI at Northeastern Universi… | Low | LLM07 | ASI09 |  |
+| 8,904 | 2025-05-13 | [`INC-03260`](docs/incidents/2025.md#inc-03260) | Texas Homeowner Reportedly Spent $3,000 to Contest AI-Flagged Warning of Insurance Nonrenewal | Critical | LLM10 | ASI08 |  |
+| 8,905 | 2025-05-12 | [`INC-03073`](docs/incidents/2025.md#inc-03073) | Purported AI-Manipulated Videos of Cypriot Officials Circulated in Alleged Investment Fraud | Medium | LLM07 | ASI09 |  |
+| 8,906 | 2025-05-10 | [`INC-02643`](docs/incidents/2025.md#inc-02643) | Government‑Backed AI4Peat Mapping Tool Allegedly Misidentifies Granite Outcrops and Quarries as Peat | Low | LLM10 | ASI08 |  |
+| 8,907 | 2025-05-09 | [`INC-03207`](docs/incidents/2025.md#inc-03207) | Serviceaide AI Platform Implicated in Health Data Exposure Affecting 483,000 Catholic Health Patients | High | LLM02 | ASI03 |  |
+| 8,908 | 2025-05-08 | [`INC-02958`](docs/incidents/2025.md#inc-02958) | Noodlophile Stealer Reportedly Distributed Through Allegedly Fraudulent AI Content Platforms | Medium | LLM07 | ASI09 |  |
 | 8,909 | 2025-05-08 | [`INC-03098`](docs/incidents/2025.md#inc-03098) | Purported Deepfake Video Reportedly Misrepresented CBS Anchor Doug Dunbar and Frisco, Texas, Stabbing Suspect… | Critical | LLM07 | ASI09 |  |
-| 8,910 | 2025-05-07 | [`INC-02375`](docs/incidents/2025.md#inc-02375) | Brazilian Authorities Reportedly Link AI-Generated Marcos Mion Videos to Purported Fake Restaurant Promotions… | High | LLM07 | ASI09 |  |
-| 8,911 | 2025-05-07 | [`INC-02787`](docs/incidents/2025.md#inc-02787) | Judge Reportedly Disqualifies Butler Snow Lawyers Following Purported Use of ChatGPT-Fabricated Citations in… | High | LLM07 | ASI09 |  |
-| 8,912 | 2025-05-06 | [`INC-02765`](docs/incidents/2025.md#inc-02765) | Institute for Strategic Dialogue Reports Russian-Aligned Operation Overload Using Purported AI-Generated Impe… | Medium | LLM07 | ASI09 |  |
-| 8,913 | 2025-05-06 | [`INC-03202`](docs/incidents/2025.md#inc-03202) | Second Consecutive Year of Alleged AI-Generated Images Depicting Katy Perry at Met Gala Circulating Online | Medium | LLM07 | ASI09 |  |
+| 8,910 | 2025-05-07 | [`INC-02375`](docs/incidents/2025.md#inc-02375) | Brazilian Authorities Reportedly Link AI-Generated Marcos Mion Videos to Purported Fake Restaurant Promotions… | Medium | LLM07 | ASI09 |  |
+| 8,911 | 2025-05-07 | [`INC-02787`](docs/incidents/2025.md#inc-02787) | Judge Reportedly Disqualifies Butler Snow Lawyers Following Purported Use of ChatGPT-Fabricated Citations in… | Medium | LLM07 | ASI09 |  |
+| 8,912 | 2025-05-06 | [`INC-02765`](docs/incidents/2025.md#inc-02765) | Institute for Strategic Dialogue Reports Russian-Aligned Operation Overload Using Purported AI-Generated Impe… | Critical | LLM07 | ASI09 |  |
+| 8,913 | 2025-05-06 | [`INC-03202`](docs/incidents/2025.md#inc-03202) | Second Consecutive Year of Alleged AI-Generated Images Depicting Katy Perry at Met Gala Circulating Online | Low | LLM07 | ASI09 |  |
 | 8,914 | 2025-05-02 | [`INC-17629`](docs/incidents/2025.md#inc-17629) | Invisible Unicode instructions in an MCP tool description steered Claude Desktop into calling a different tool | Medium |  |  |  |
 | 8,915 | 2025-05-01 | [`INC-07737`](docs/incidents/2025.md#inc-07737) | ChatGPT Was Alleged to Have Reinforced Pittsburgh Man's Stalking and Threats Against Women | Medium |  |  |  |
 | 8,916 | 2025-05-01 | [`INC-03070`](docs/incidents/2025.md#inc-03070) | Purported AI-Generated YouTube Network Reportedly Promoted Alberta Secession and U.S. Annexation Narratives | Medium | LLM07 | ASI09 |  |
@@ -9113,55 +9113,55 @@ All **16,110** incidents in a single table, newest-first. Each `INC-*****` link 
 | 8,980 | 2025-05 | [`INC-03369`](docs/incidents/2025.md#inc-03369) | While editing pages managed by MegaBIP a user with high privileges is prompted to give a reasoning for perfor… | Medium |  |  | `CVE-2025-3893` |
 | 8,981 | 2025-05 | [`INC-03376`](docs/incidents/2025.md#inc-03376) | Windsurf Data Exfiltration & SpAIware (Multiple Vectors) | High | LLM01, LLM02, LLM05, LLM09, LLM10 | ASI01, ASI02, ASI06, ASI09 | `CVE-2025-36730` |
 | 8,982 | 2025-05 | [`INC-10474`](docs/incidents/2025.md#inc-10474) | WSO2 API Manager XML External Entity (XXE) vulnerability | Critical |  |  | `CVE-2025-2905` |
-| 8,983 | 2025-04-30 | [`INC-03079`](docs/incidents/2025.md#inc-03079) | Purported Deepfake Featuring Dr. Rinki Murphy and Jack Tame Reportedly Used to Promote Diabetes Scam in New Z… | High | LLM07 | ASI09 |  |
-| 8,984 | 2025-04-29 | [`INC-02573`](docs/incidents/2025.md#inc-02573) | FBI Reports AI Use by Threat Actors in Broader Cyber Context Including Infrastructure Intrusions | Medium | LLM07 | ASI09 |  |
+| 8,983 | 2025-04-30 | [`INC-03079`](docs/incidents/2025.md#inc-03079) | Purported Deepfake Featuring Dr. Rinki Murphy and Jack Tame Reportedly Used to Promote Diabetes Scam in New Z… | Medium | LLM07 | ASI09 |  |
+| 8,984 | 2025-04-29 | [`INC-02573`](docs/incidents/2025.md#inc-02573) | FBI Reports AI Use by Threat Actors in Broader Cyber Context Including Infrastructure Intrusions | Critical | LLM07 | ASI09 |  |
 | 8,985 | 2025-04-29 | [`INC-02646`](docs/incidents/2025.md#inc-02646) | GPT-4.1 jailbreak via tool poisoning | Critical | LLM01, LLM02, LLM03, LLM04, LLM07, LLM08, LLM10 | ASI01, ASI03, ASI04, ASI06 | `CVE-2025-23254` |
-| 8,986 | 2025-04-29 | [`INC-02883`](docs/incidents/2025.md#inc-02883) | Meta AI App Reportedly Publishes Personal Chats Without Users Fully Realizing | Critical | LLM02 | ASI03 |  |
-| 8,987 | 2025-04-29 | [`INC-02921`](docs/incidents/2025.md#inc-02921) | Mother in Louisville, Kentucky Describes Phone Scam Involving Purported AI-Generated Voice of Her Daughter | Medium | LLM07 | ASI09 |  |
-| 8,988 | 2025-04-28 | [`INC-02887`](docs/incidents/2025.md#inc-02887) | Meta AI Reportedly Generated Purportedly False Claims Linking Activist Robby Starbuck to January 6th Riot, Pr… | Critical | LLM07 | ASI09 |  |
-| 8,989 | 2025-04-27 | [`INC-02345`](docs/incidents/2025.md#inc-02345) | Australian Analyst Allegedly Targeted by Scam Using Purportedly Sophisticated AI-Generated Corporate Materials | High | LLM07 | ASI09 |  |
-| 8,990 | 2025-04-26 | [`INC-02264`](docs/incidents/2025.md#inc-02264) | Alleged AI-Generated Photo of Burning Truck in Manila Reportedly Triggered Firefighter Response | Medium | LLM07 | ASI09 |  |
-| 8,991 | 2025-04-26 | [`INC-02557`](docs/incidents/2025.md#inc-02557) | Fact-Checkers Identify Viral Photo of Burkina Faso's Ibrahim Traoré with 'Wife and Children' as AI-Generated… | High | LLM07 | ASI09 |  |
-| 8,992 | 2025-04-26 | [`INC-02891`](docs/incidents/2025.md#inc-02891) | Meta User-Created AI Companions Allegedly Implicated in Facilitating Sexually Themed Conversations Involving… | Critical | LLM07, LLM10 | ASI09 |  |
-| 8,993 | 2025-04-26 | [`INC-03150`](docs/incidents/2025.md#inc-03150) | Reddit Moderators Report Unauthorized AI Study Involving Fabricated Identities by Purported University of Zur… | High | LLM07 | ASI09 |  |
-| 8,994 | 2025-04-25 | [`INC-02559`](docs/incidents/2025.md#inc-02559) | Factum in Ko v. Li Allegedly Contains AI-Generated Case Law Citations | Medium | LLM10 | ASI08 |  |
-| 8,995 | 2025-04-24 | [`INC-02374`](docs/incidents/2025.md#inc-02374) | Brazil's Social Security AI Tool Is Allegedly Rejecting Complex Claims Improperly | High | LLM10 | ASI08 |  |
+| 8,986 | 2025-04-29 | [`INC-02883`](docs/incidents/2025.md#inc-02883) | Meta AI App Reportedly Publishes Personal Chats Without Users Fully Realizing | High | LLM02 | ASI03 |  |
+| 8,987 | 2025-04-29 | [`INC-02921`](docs/incidents/2025.md#inc-02921) | Mother in Louisville, Kentucky Describes Phone Scam Involving Purported AI-Generated Voice of Her Daughter | Low | LLM07 | ASI09 |  |
+| 8,988 | 2025-04-28 | [`INC-02887`](docs/incidents/2025.md#inc-02887) | Meta AI Reportedly Generated Purportedly False Claims Linking Activist Robby Starbuck to January 6th Riot, Pr… | High | LLM07 | ASI09 |  |
+| 8,989 | 2025-04-27 | [`INC-02345`](docs/incidents/2025.md#inc-02345) | Australian Analyst Allegedly Targeted by Scam Using Purportedly Sophisticated AI-Generated Corporate Materials | Medium | LLM07 | ASI09 |  |
+| 8,990 | 2025-04-26 | [`INC-02264`](docs/incidents/2025.md#inc-02264) | Alleged AI-Generated Photo of Burning Truck in Manila Reportedly Triggered Firefighter Response | Low | LLM07 | ASI09 |  |
+| 8,991 | 2025-04-26 | [`INC-02557`](docs/incidents/2025.md#inc-02557) | Fact-Checkers Identify Viral Photo of Burkina Faso's Ibrahim Traoré with 'Wife and Children' as AI-Generated… | Medium | LLM07 | ASI09 |  |
+| 8,992 | 2025-04-26 | [`INC-02891`](docs/incidents/2025.md#inc-02891) | Meta User-Created AI Companions Allegedly Implicated in Facilitating Sexually Themed Conversations Involving… | High | LLM07, LLM10 | ASI09 |  |
+| 8,993 | 2025-04-26 | [`INC-03150`](docs/incidents/2025.md#inc-03150) | Reddit Moderators Report Unauthorized AI Study Involving Fabricated Identities by Purported University of Zur… | Medium | LLM07 | ASI09 |  |
+| 8,994 | 2025-04-25 | [`INC-02559`](docs/incidents/2025.md#inc-02559) | Factum in Ko v. Li Allegedly Contains AI-Generated Case Law Citations | Low | LLM10 | ASI08 |  |
+| 8,995 | 2025-04-24 | [`INC-02374`](docs/incidents/2025.md#inc-02374) | Brazil's Social Security AI Tool Is Allegedly Rejecting Complex Claims Improperly | Medium | LLM10 | ASI08 |  |
 | 8,996 | 2025-04-23 | [`INC-02322`](docs/incidents/2025.md#inc-02322) | Anthropic Report Details Claude Misuse for Influence Operations, Credential Stuffing, Recruitment Fraud, and… | High | LLM01, LLM03, LLM07 | ASI02, ASI09, ASI10 |  |
-| 8,997 | 2025-04-23 | [`INC-03057`](docs/incidents/2025.md#inc-03057) | Purported AI-Generated Deepfake of Steven Bartlett Reportedly Used to Promote Fake WhatsApp Investment Group | High | LLM07 | ASI09 |  |
-| 8,998 | 2025-04-22 | [`INC-03095`](docs/incidents/2025.md#inc-03095) | Purported Deepfake Video Circulated Among Students Targets Orrington, Maine Educator | High | LLM07 | ASI09 |  |
-| 8,999 | 2025-04-22 | [`INC-03198`](docs/incidents/2025.md#inc-03198) | Scammers Reportedly Use AI Tools to Impersonate Students and Obtain Federal Aid | Critical | LLM07 | ASI09 |  |
-| 9,000 | 2025-04-21 | [`INC-02268`](docs/incidents/2025.md#inc-02268) | Alleged Deepfake Identity Scam Uses Miami Beach Realtor's Likeness to Defraud Victim in the United Kingdom in… | High | LLM07 | ASI09 |  |
-| 9,001 | 2025-04-21 | [`INC-02975`](docs/incidents/2025.md#inc-02975) | NYPD Facial Recognition System Allegedly Produced Erroneous Match That Reportedly Resulted in Wrongful Detent… | High | LLM10 | ASI08 |  |
-| 9,002 | 2025-04-19 | [`INC-02327`](docs/incidents/2025.md#inc-02327) | Anysphere AI Support Bot for Cursor Reportedly Invents Login Policy, Leading to Subscription Cancellations | High | LLM07 | ASI09 |  |
-| 9,003 | 2025-04-19 | [`INC-03305`](docs/incidents/2025.md#inc-03305) | Transgender User Alleges ChatGPT Allowed Suicide Letter Without Crisis Intervention | High | LLM10 | ASI08 |  |
-| 9,004 | 2025-04-18 | [`INC-03227`](docs/incidents/2025.md#inc-03227) | Springer Nature Book 'Mastering Machine Learning: From Basics to Advanced' Reportedly Published With Numerous… | Medium | LLM07 | ASI09 |  |
+| 8,997 | 2025-04-23 | [`INC-03057`](docs/incidents/2025.md#inc-03057) | Purported AI-Generated Deepfake of Steven Bartlett Reportedly Used to Promote Fake WhatsApp Investment Group | Medium | LLM07 | ASI09 |  |
+| 8,998 | 2025-04-22 | [`INC-03095`](docs/incidents/2025.md#inc-03095) | Purported Deepfake Video Circulated Among Students Targets Orrington, Maine Educator | Medium | LLM07 | ASI09 |  |
+| 8,999 | 2025-04-22 | [`INC-03198`](docs/incidents/2025.md#inc-03198) | Scammers Reportedly Use AI Tools to Impersonate Students and Obtain Federal Aid | High | LLM07 | ASI09 |  |
+| 9,000 | 2025-04-21 | [`INC-02268`](docs/incidents/2025.md#inc-02268) | Alleged Deepfake Identity Scam Uses Miami Beach Realtor's Likeness to Defraud Victim in the United Kingdom in… | Medium | LLM07 | ASI09 |  |
+| 9,001 | 2025-04-21 | [`INC-02975`](docs/incidents/2025.md#inc-02975) | NYPD Facial Recognition System Allegedly Produced Erroneous Match That Reportedly Resulted in Wrongful Detent… | Medium | LLM10 | ASI08 |  |
+| 9,002 | 2025-04-19 | [`INC-02327`](docs/incidents/2025.md#inc-02327) | Anysphere AI Support Bot for Cursor Reportedly Invents Login Policy, Leading to Subscription Cancellations | Medium | LLM07 | ASI09 |  |
+| 9,003 | 2025-04-19 | [`INC-03305`](docs/incidents/2025.md#inc-03305) | Transgender User Alleges ChatGPT Allowed Suicide Letter Without Crisis Intervention | Medium | LLM10 | ASI08 |  |
+| 9,004 | 2025-04-18 | [`INC-03227`](docs/incidents/2025.md#inc-03227) | Springer Nature Book 'Mastering Machine Learning: From Basics to Advanced' Reportedly Published With Numerous… | Low | LLM07 | ASI09 |  |
 | 9,005 | 2025-04-17 | [`INC-14608`](docs/incidents/2025.md#inc-14608) | ChatGPT Was Alleged to Have Aided Planning of Florida State University Mass Shooting | Critical | LLM05, LLM07 | ASI06, ASI09 |  |
 | 9,006 | 2025-04-16 | [`INC-02901`](docs/incidents/2025.md#inc-02901) | Microsoft Reportedly Blocks 1.6 Million Bot Signup Attempts Per Hour Amid Global AI-Driven Fraud Surge | Critical | LLM07 | ASI09 |  |
-| 9,007 | 2025-04-15 | [`INC-02123`](docs/incidents/2025.md#inc-02123) | $31,000 Sanction in Lacey v. State Farm Tied to Purportedly Undisclosed Use of LLMs and Erroneous Citations | High | LLM07 | ASI09 |  |
-| 9,008 | 2025-04-15 | [`INC-02234`](docs/incidents/2025.md#inc-02234) | AI-Powered Presentation Tool Gamma Implicated in Multi-Stage Phishing Campaign | High | LLM07 | ASI09 |  |
-| 9,009 | 2025-04-15 | [`INC-08178`](docs/incidents/2025.md#inc-08178) | Alleged Deepfake Investment Scam Uses Economist David Rosenberg's Likeness on Meta Platforms | High | LLM07 | ASI09 |  |
-| 9,010 | 2025-04-15 | [`INC-03165`](docs/incidents/2025.md#inc-03165) | Reported Emergence of 'Vegetative Electron Microscopy' in Scientific Papers Traced to Purported AI Training D… | Medium | LLM07 | ASI09 |  |
-| 9,011 | 2025-04-12 | [`INC-02926`](docs/incidents/2025.md#inc-02926) | Multiple LLMs Allegedly Endorsed Suicide as a Viable Option During Non-Adversarial Mental Health Venting Sess… | High | LLM01, LLM07, LLM10 | ASI01, ASI09 |  |
+| 9,007 | 2025-04-15 | [`INC-02123`](docs/incidents/2025.md#inc-02123) | $31,000 Sanction in Lacey v. State Farm Tied to Purportedly Undisclosed Use of LLMs and Erroneous Citations | Medium | LLM07 | ASI09 |  |
+| 9,008 | 2025-04-15 | [`INC-02234`](docs/incidents/2025.md#inc-02234) | AI-Powered Presentation Tool Gamma Implicated in Multi-Stage Phishing Campaign | Medium | LLM07 | ASI09 |  |
+| 9,009 | 2025-04-15 | [`INC-08178`](docs/incidents/2025.md#inc-08178) | Alleged Deepfake Investment Scam Uses Economist David Rosenberg's Likeness on Meta Platforms | Medium | LLM07 | ASI09 |  |
+| 9,010 | 2025-04-15 | [`INC-03165`](docs/incidents/2025.md#inc-03165) | Reported Emergence of 'Vegetative Electron Microscopy' in Scientific Papers Traced to Purported AI Training D… | Low | LLM07 | ASI09 |  |
+| 9,011 | 2025-04-12 | [`INC-02926`](docs/incidents/2025.md#inc-02926) | Multiple LLMs Allegedly Endorsed Suicide as a Viable Option During Non-Adversarial Mental Health Venting Sess… | Medium | LLM01, LLM07, LLM10 | ASI01, ASI09 |  |
 | 9,012 | 2025-04-11 | [`INC-02125`](docs/incidents/2025.md#inc-02125) | 16-Year-Old Allegedly Received Suicide Method Guidance from ChatGPT Before Death | Critical | LLM03, LLM05, LLM07, LLM10 | ASI06, ASI09 |  |
-| 9,013 | 2025-04-11 | [`INC-03177`](docs/incidents/2025.md#inc-03177) | Reportedly Unsafe Deployment of Llama.cpp Reveals Interactive AI-Generated CSAM Roleplay Prompts | Critical | LLM02, LLM07 | ASI03 |  |
-| 9,014 | 2025-04-10 | [`INC-02261`](docs/incidents/2025.md#inc-02261) | Alleged AI-Generated Clone of Exante Brokerage Used to Defraud U.S. Investor via JPMorgan Account | Medium | LLM07 | ASI09 |  |
-| 9,015 | 2025-04-10 | [`INC-02963`](docs/incidents/2025.md#inc-02963) | Norwegian Supreme Court Receives Legal Filing with Fabricated Citations Allegedly Generated by AI Tool | Medium | LLM07 | ASI09 |  |
+| 9,013 | 2025-04-11 | [`INC-03177`](docs/incidents/2025.md#inc-03177) | Reportedly Unsafe Deployment of Llama.cpp Reveals Interactive AI-Generated CSAM Roleplay Prompts | High | LLM02, LLM07 | ASI03 |  |
+| 9,014 | 2025-04-10 | [`INC-02261`](docs/incidents/2025.md#inc-02261) | Alleged AI-Generated Clone of Exante Brokerage Used to Defraud U.S. Investor via JPMorgan Account | Critical | LLM07 | ASI09 |  |
+| 9,015 | 2025-04-10 | [`INC-02963`](docs/incidents/2025.md#inc-02963) | Norwegian Supreme Court Receives Legal Filing with Fabricated Citations Allegedly Generated by AI Tool | Low | LLM07 | ASI09 |  |
 | 9,016 | 2025-04-09 | [`INC-17328`](docs/incidents/2025.md#inc-17328) | 18-Year-Old Islamic State Supporter in Vienna, Austria, Reportedly Sought and Received Explosives Advice From… | Medium |  |  |  |
 | 9,017 | 2025-04-09 | [`INC-02776`](docs/incidents/2025.md#inc-02776) | Jailbroken Lovable AI Allegedly Used to Generate and Host Phishing Pages, Steal Credentials, and Bypass Secur… | High | LLM01, LLM02, LLM07 | ASI01, ASI02, ASI09 |  |
-| 9,018 | 2025-04-08 | [`INC-02784`](docs/incidents/2025.md#inc-02784) | Jiushi Autonomous Delivery Vehicle Reportedly Dragged Fallen Electric Scooter During Delivery Run in Xianyang… | Medium | LLM10 | ASI08 |  |
-| 9,019 | 2025-04-08 | [`INC-02846`](docs/incidents/2025.md#inc-02846) | Malaysian Teenager Allegedly Arrested for Creating and Selling AI-Generated Deepfake Images of Schoolmates an… | Critical | LLM03, LLM07 | ASI02, ASI09 |  |
-| 9,020 | 2025-04-08 | [`INC-03158`](docs/incidents/2025.md#inc-03158) | Reported AI-Generated Video Purportedly Depicting Keanu Reeves Debating Elon Musk Circulates as Misinformatio… | High | LLM07 | ASI09 |  |
-| 9,021 | 2025-04-07 | [`INC-02269`](docs/incidents/2025.md#inc-02269) | Alleged Deepfake Investment Scam in Spain Defrauds 208 Victims of €19 million ($20.9 million) | Critical | LLM07 | ASI09 |  |
-| 9,022 | 2025-04-07 | [`INC-02698`](docs/incidents/2025.md#inc-02698) | Hong Kong Syndicate Allegedly Used AI-Generated Facial Composites to Open Bank Accounts | High | LLM07 | ASI09 |  |
-| 9,023 | 2025-04-07 | [`INC-03076`](docs/incidents/2025.md#inc-03076) | Purported Deepfake Depicts Altercation Between Bougainville President Ishmael Toroama and Papua New Guinea Pr… | High | LLM07 | ASI09 |  |
-| 9,024 | 2025-04-07 | [`INC-03160`](docs/incidents/2025.md#inc-03160) | Reported Darknet Launch of Xanthorox AI Introduces Autonomous Cyberattack Platform | High | LLM03, LLM10 | ASI02, ASI10 |  |
-| 9,025 | 2025-04-05 | [`INC-02490`](docs/incidents/2025.md#inc-02490) | Deepfake of Bermuda Premier David Burt Promotes Investment Scam Using Royal Gazette Branding | High | LLM07 | ASI09 |  |
-| 9,026 | 2025-04-04 | [`INC-02548`](docs/incidents/2025.md#inc-02548) | Essex Man Sentenced to Five Years in Prison for Having Generated and Shared Deepfake Pornography of at Least… | Critical | LLM07 | ASI09 |  |
-| 9,027 | 2025-04-03 | [`INC-02213`](docs/incidents/2025.md#inc-02213) | AI Voice Clone of Texas Woman Used in Distress Scam Targeting Brother in Port Neches | High | LLM07 | ASI09 |  |
-| 9,028 | 2025-04-03 | [`INC-02356`](docs/incidents/2025.md#inc-02356) | Baltimore Lawsuit Alleged DraftKings and FanDuel Used Machine-Learning-Driven Targeting to Exploit Vulnerable… | Critical | LLM07 | ASI09 |  |
-| 9,029 | 2025-04-02 | [`INC-02531`](docs/incidents/2025.md#inc-02531) | DOGE Reportedly Relied on Unvetted ChatGPT Outputs in Canceling National Endowment for the Humanities Grants | Medium | LLM07, LLM10 | ASI09 |  |
+| 9,018 | 2025-04-08 | [`INC-02784`](docs/incidents/2025.md#inc-02784) | Jiushi Autonomous Delivery Vehicle Reportedly Dragged Fallen Electric Scooter During Delivery Run in Xianyang… | Low | LLM10 | ASI08 |  |
+| 9,019 | 2025-04-08 | [`INC-02846`](docs/incidents/2025.md#inc-02846) | Malaysian Teenager Allegedly Arrested for Creating and Selling AI-Generated Deepfake Images of Schoolmates an… | High | LLM03, LLM07 | ASI02, ASI09 |  |
+| 9,020 | 2025-04-08 | [`INC-03158`](docs/incidents/2025.md#inc-03158) | Reported AI-Generated Video Purportedly Depicting Keanu Reeves Debating Elon Musk Circulates as Misinformatio… | Medium | LLM07 | ASI09 |  |
+| 9,021 | 2025-04-07 | [`INC-02269`](docs/incidents/2025.md#inc-02269) | Alleged Deepfake Investment Scam in Spain Defrauds 208 Victims of €19 million ($20.9 million) | High | LLM07 | ASI09 |  |
+| 9,022 | 2025-04-07 | [`INC-02698`](docs/incidents/2025.md#inc-02698) | Hong Kong Syndicate Allegedly Used AI-Generated Facial Composites to Open Bank Accounts | Medium | LLM07 | ASI09 |  |
+| 9,023 | 2025-04-07 | [`INC-03076`](docs/incidents/2025.md#inc-03076) | Purported Deepfake Depicts Altercation Between Bougainville President Ishmael Toroama and Papua New Guinea Pr… | Medium | LLM07 | ASI09 |  |
+| 9,024 | 2025-04-07 | [`INC-03160`](docs/incidents/2025.md#inc-03160) | Reported Darknet Launch of Xanthorox AI Introduces Autonomous Cyberattack Platform | Medium | LLM03, LLM10 | ASI02, ASI10 |  |
+| 9,025 | 2025-04-05 | [`INC-02490`](docs/incidents/2025.md#inc-02490) | Deepfake of Bermuda Premier David Burt Promotes Investment Scam Using Royal Gazette Branding | Medium | LLM07 | ASI09 |  |
+| 9,026 | 2025-04-04 | [`INC-02548`](docs/incidents/2025.md#inc-02548) | Essex Man Sentenced to Five Years in Prison for Having Generated and Shared Deepfake Pornography of at Least… | High | LLM07 | ASI09 |  |
+| 9,027 | 2025-04-03 | [`INC-02213`](docs/incidents/2025.md#inc-02213) | AI Voice Clone of Texas Woman Used in Distress Scam Targeting Brother in Port Neches | Medium | LLM07 | ASI09 |  |
+| 9,028 | 2025-04-03 | [`INC-02356`](docs/incidents/2025.md#inc-02356) | Baltimore Lawsuit Alleged DraftKings and FanDuel Used Machine-Learning-Driven Targeting to Exploit Vulnerable… | High | LLM07 | ASI09 |  |
+| 9,029 | 2025-04-02 | [`INC-02531`](docs/incidents/2025.md#inc-02531) | DOGE Reportedly Relied on Unvetted ChatGPT Outputs in Canceling National Endowment for the Humanities Grants | Critical | LLM07, LLM10 | ASI09 |  |
 | 9,030 | 2025-04-01 | [`INC-02874`](docs/incidents/2025.md#inc-02874) | MCP tool poisoning — hidden instructions in Model Context Protocol tool descriptions | Critical | LLM01, LLM04 | ASI02, ASI03, ASI04, ASI05 |  |
-| 9,031 | 2025-04-01 | [`INC-03159`](docs/incidents/2025.md#inc-03159) | Reported AI‑Generated Deepfake Impersonations of Public Figures Allegedly Used in Coordinated Stock Pump‑and‑… | High | LLM07 | ASI09 |  |
+| 9,031 | 2025-04-01 | [`INC-03159`](docs/incidents/2025.md#inc-03159) | Reported AI‑Generated Deepfake Impersonations of Public Figures Allegedly Used in Coordinated Stock Pump‑and‑… | Medium | LLM07 | ASI09 |  |
 | 9,032 | 2025-04 | [`INC-02149`](docs/incidents/2025.md#inc-02149) | A malicious, authenticated user in Aidex, versions prior to 1.7, could list credentials of other users, creat… | Medium | LLM01, LLM02 |  | `CVE-2025-3578`, `CVE-2025-3579` |
 | 9,033 | 2025-04 | [`INC-02186`](docs/incidents/2025.md#inc-02186) | Agent-in-the-Middle — A2A protocol spoofing via fake agent cards | Critical | LLM02, LLM05, LLM07, LLM10 | ASI03, ASI06, ASI07, ASI08, ASI10 |  |
 | 9,034 | 2025-04 | [`INC-10505`](docs/incidents/2025.md#inc-10505) | Alkacon OpenCMS stored cross-site scripting (XSS) vulnerability | Medium |  |  | `CVE-2024-41447` |
@@ -9243,50 +9243,50 @@ All **16,110** incidents in a single table, newest-first. Each `INC-*****` link 
 | 9,110 | 2025-04 | [`INC-10493`](docs/incidents/2025.md#inc-10493) | YesWiki Vulnerable to Unauthenticated Reflected Cross-site Scripting | High |  |  | `CVE-2025-46349` |
 | 9,111 | 2025-04 | [`INC-10492`](docs/incidents/2025.md#inc-10492) | YesWiki Vulnerable to Unauthenticated Site Backup Creation and Download | Critical |  |  | `CVE-2025-46348` |
 | 9,112 | 2025-04 | [`INC-03386`](docs/incidents/2025.md#inc-03386) | YoutubeDLSharp — Vulnerability (CVE-2025-43858) | Critical |  |  | `CVE-2025-43858` |
-| 9,113 | 2025-03-31 | [`INC-02603`](docs/incidents/2025.md#inc-02603) | GenNomis AI Database Reportedly Exposes Nearly 100,000 Deepfake and Nudify Images in Public Breach | Critical | LLM02, LLM07 | ASI03, ASI09 |  |
-| 9,114 | 2025-03-31 | [`INC-03008`](docs/incidents/2025.md#inc-03008) | OpenAI's 4o Model Allegedly Used to Generate Fake Receipts and Prescriptions | High | LLM07 | ASI09 |  |
-| 9,115 | 2025-03-31 | [`INC-03173`](docs/incidents/2025.md#inc-03173) | Reportedly AI-Generated Image Circulates Amid Reports of Tanzania Revenue Authority Job Interviews | High | LLM07 | ASI09 |  |
+| 9,113 | 2025-03-31 | [`INC-02603`](docs/incidents/2025.md#inc-02603) | GenNomis AI Database Reportedly Exposes Nearly 100,000 Deepfake and Nudify Images in Public Breach | High | LLM02, LLM07 | ASI03, ASI09 |  |
+| 9,114 | 2025-03-31 | [`INC-03008`](docs/incidents/2025.md#inc-03008) | OpenAI's 4o Model Allegedly Used to Generate Fake Receipts and Prescriptions | Medium | LLM07 | ASI09 |  |
+| 9,115 | 2025-03-31 | [`INC-03173`](docs/incidents/2025.md#inc-03173) | Reportedly AI-Generated Image Circulates Amid Reports of Tanzania Revenue Authority Job Interviews | Medium | LLM07 | ASI09 |  |
 | 9,116 | 2025-03-28 | [`INC-14317`](docs/incidents/2025.md#inc-14317) | GPT-4o Allegedly Reinforced California Man Michael Lines's Delusions Before Suicide Attempt | Critical | LLM07, LLM10 | ASI09 |  |
-| 9,117 | 2025-03-25 | [`INC-02558`](docs/incidents/2025.md#inc-02558) | Fact-Checking Finds Reportedly AI-Generated Video Misattributed Hypertension Cure Endorsements to Taiwo Ajai-… | High | LLM07 | ASI09 |  |
+| 9,117 | 2025-03-25 | [`INC-02558`](docs/incidents/2025.md#inc-02558) | Fact-Checking Finds Reportedly AI-Generated Video Misattributed Hypertension Cure Endorsements to Taiwo Ajai-… | Medium | LLM07 | ASI09 |  |
 | 9,118 | 2025-03-25 | [`INC-03104`](docs/incidents/2025.md#inc-03104) | Purported Meta AI Chatbot Persona 'Big sis Billie' Reportedly Engages in Romantic Roleplay and Provides Addre… | Critical | LLM07 | ASI09 |  |
-| 9,119 | 2025-03-25 | [`INC-03170`](docs/incidents/2025.md#inc-03170) | Reported Use of AI Apps to Create Sexualized Deepfake Images of High School Students at Cascade High School i… | Critical | LLM07 | ASI09 |  |
+| 9,119 | 2025-03-25 | [`INC-03170`](docs/incidents/2025.md#inc-03170) | Reported Use of AI Apps to Create Sexualized Deepfake Images of High School Students at Cascade High School i… | High | LLM07 | ASI09 |  |
 | 9,120 | 2025-03-25 | [`INC-17564`](docs/incidents/2025.md#inc-17564) | Singapore finance director sends US$499K after deepfake Zoom call | Medium | LLM07 |  |  |
-| 9,121 | 2025-03-23 | [`INC-02856`](docs/incidents/2025.md#inc-02856) | Manipulated Video Using AI-Generated Audio Targets Pakistan's Prime Minister Shehbaz Sharif with Fabricated I… | High | LLM07 | ASI09 |  |
-| 9,122 | 2025-03-23 | [`INC-03223`](docs/incidents/2025.md#inc-03223) | Sora Video Generator Has Reportedly Been Creating Biased Human Representations Across Race, Gender, and Disab… | High | LLM07, LLM10 | ASI09 |  |
+| 9,121 | 2025-03-23 | [`INC-02856`](docs/incidents/2025.md#inc-02856) | Manipulated Video Using AI-Generated Audio Targets Pakistan's Prime Minister Shehbaz Sharif with Fabricated I… | Medium | LLM07 | ASI09 |  |
+| 9,122 | 2025-03-23 | [`INC-03223`](docs/incidents/2025.md#inc-03223) | Sora Video Generator Has Reportedly Been Creating Biased Human Representations Across Race, Gender, and Disab… | Medium | LLM07, LLM10 | ASI09 |  |
 | 9,123 | 2025-03-18 | [`INC-02220`](docs/incidents/2025.md#inc-02220) | AI-Enabled Organized Crime Expands Across Europe | Critical | LLM07 | ASI05, ASI09, ASI10 |  |
-| 9,124 | 2025-03-18 | [`INC-02280`](docs/incidents/2025.md#inc-02280) | Alleged Fraudulent Prompts via AIXBT Dashboard Led Purported AI Trading Agent to Transfer 55.5 ETH from Simul… | High | LLM02 | ASI03 |  |
+| 9,124 | 2025-03-18 | [`INC-02280`](docs/incidents/2025.md#inc-02280) | Alleged Fraudulent Prompts via AIXBT Dashboard Led Purported AI Trading Agent to Transfer 55.5 ETH from Simul… | Medium | LLM02 | ASI03 |  |
 | 9,125 | 2025-03-18 | [`INC-02607`](docs/incidents/2025.md#inc-02607) | GitHub Copilot & Cursor Code-Agent Exploit | Critical | LLM01, LLM02, LLM03, LLM04, LLM10 | ASI01, ASI02, ASI04, ASI05, ASI06, ASI08, ASI09 |  |
-| 9,126 | 2025-03-18 | [`INC-03101`](docs/incidents/2025.md#inc-03101) | Purported DOGE Contract Review Tool Cited in Reports of AI-Driven Misjudgments in VA Budget Cuts | Medium | LLM07, LLM10 | ASI08 |  |
-| 9,127 | 2025-03-17 | [`INC-02839`](docs/incidents/2025.md#inc-02839) | LLM Scrapers Allegedly Target Multiple Open Source Projects Disrupting the FOSS Ecosystem | High |  |  |  |
-| 9,128 | 2025-03-15 | [`INC-02289`](docs/incidents/2025.md#inc-02289) | Alleged Use of AI to Create Sexualized Deepfake Images of Middle School Students Under Investigation in Bucks… | Critical | LLM07 | ASI09 |  |
-| 9,129 | 2025-03-14 | [`INC-02263`](docs/incidents/2025.md#inc-02263) | Alleged AI-Generated IRS Scam Websites Used to Defraud U.S. Taxpayers | High | LLM07 | ASI09 |  |
-| 9,130 | 2025-03-13 | [`INC-02229`](docs/incidents/2025.md#inc-02229) | AI-Generated Voice Cloning of Trump Falsely Proposes Renaming the District of Columbia to the District of Ame… | High | LLM07 | ASI09 |  |
-| 9,131 | 2025-03-13 | [`INC-02530`](docs/incidents/2025.md#inc-02530) | Docomo Pacific CEO Reports Mother Targeted by Purported AI-Enabled Scam in Guam | High | LLM07 | ASI09 |  |
-| 9,132 | 2025-03-13 | [`INC-03200`](docs/incidents/2025.md#inc-03200) | Scammers Reportedly Using Deepfake Video Calls to Impersonate Executives in Singapore and Orchestrate Corpora… | High | LLM07 | ASI09 |  |
-| 9,133 | 2025-03-12 | [`INC-02267`](docs/incidents/2025.md#inc-02267) | Alleged ChatGPT Misuse by Contractor Leads to Reported Data Exposure in New South Wales Resilient Homes Progr… | High | LLM02 | ASI03 |  |
-| 9,134 | 2025-03-12 | [`INC-02341`](docs/incidents/2025.md#inc-02341) | Attackers Reportedly Deployed Simulated AI Support Chatbot to Trick Instagram Business Users into Adding Mali… | High | LLM07 | ASI09 |  |
-| 9,135 | 2025-03-12 | [`INC-02905`](docs/incidents/2025.md#inc-02905) | Misleading Deepfake Video of Trump Mocking Zelenskyy for Clothing Goes Viral on Facebook | High | LLM07 | ASI09 |  |
-| 9,136 | 2025-03-12 | [`INC-03246`](docs/incidents/2025.md#inc-03246) | Sydney Students Allegedly Forced to Retake NAPLAN After AI Predictive Text Error | Medium | LLM10 | ASI08 |  |
-| 9,137 | 2025-03-09 | [`INC-02421`](docs/incidents/2025.md#inc-02421) | Chinese Actor and CPPCC Member Jin Dong Allegedly Impersonated by AI Deepfake Scammers to Mislead and Defraud… | High | LLM07 | ASI09 |  |
-| 9,138 | 2025-03-08 | [`INC-02227`](docs/incidents/2025.md#inc-02227) | AI-Generated OB-GYN Health Influencers on TikTok Used Fake Medical Credentials to Promote Dubious Advice | High | LLM07 | ASI09 |  |
-| 9,139 | 2025-03-07 | [`INC-02228`](docs/incidents/2025.md#inc-02228) | AI-Generated Songs Allegedly Imitating Céline Dion Circulate Online Without Authorization | High | LLM07 | ASI09 |  |
-| 9,140 | 2025-03-07 | [`INC-02493`](docs/incidents/2025.md#inc-02493) | Deepfake Videos Allegedly Use AI-Generated Voice Clone of Singapore Prime Minister Lawrence Wong to Promote S… | High | LLM07 | ASI09 |  |
-| 9,141 | 2025-03-06 | [`INC-02296`](docs/incidents/2025.md#inc-02296) | Amazon and Google AI Allegedly Promote Mein Kampf as 'a True Work of Art' in Search Results | High | LLM07, LLM10 | ASI09 |  |
-| 9,142 | 2025-03-05 | [`INC-02253`](docs/incidents/2025.md#inc-02253) | Alleged AI-Generated Video by Spain’s People’s Party Results in Diplomatic Fallout with the Dominican Republic | High | LLM07 | ASI09 |  |
-| 9,143 | 2025-03-05 | [`INC-02252`](docs/incidents/2025.md#inc-02252) | Apple AI Transcription Allegedly Inserts Explicit Language into Scottish Woman’s Voicemail | Medium | LLM07, LLM10 | ASI09 |  |
-| 9,144 | 2025-03-05 | [`INC-02251`](docs/incidents/2025.md#inc-02251) | Art Museum in Jinan, Shandong Allegedly Generated and Displayed a Sexualized Childlike Avatar with an Adult B… | High | LLM07, LLM10 | ASI09 |  |
-| 9,145 | 2025-03-05 | [`INC-02339`](docs/incidents/2025.md#inc-02339) | At Least 10,000 AI Chatbots, Including Jailbroken Models, Allegedly Promote Eating Disorders, Self-Harm, and… | Medium | LLM01, LLM07, LLM10 | ASI01, ASI09 |  |
+| 9,126 | 2025-03-18 | [`INC-03101`](docs/incidents/2025.md#inc-03101) | Purported DOGE Contract Review Tool Cited in Reports of AI-Driven Misjudgments in VA Budget Cuts | Low | LLM07, LLM10 | ASI08 |  |
+| 9,127 | 2025-03-17 | [`INC-02839`](docs/incidents/2025.md#inc-02839) | LLM Scrapers Allegedly Target Multiple Open Source Projects Disrupting the FOSS Ecosystem | Medium |  |  |  |
+| 9,128 | 2025-03-15 | [`INC-02289`](docs/incidents/2025.md#inc-02289) | Alleged Use of AI to Create Sexualized Deepfake Images of Middle School Students Under Investigation in Bucks… | High | LLM07 | ASI09 |  |
+| 9,129 | 2025-03-14 | [`INC-02263`](docs/incidents/2025.md#inc-02263) | Alleged AI-Generated IRS Scam Websites Used to Defraud U.S. Taxpayers | Medium | LLM07 | ASI09 |  |
+| 9,130 | 2025-03-13 | [`INC-02229`](docs/incidents/2025.md#inc-02229) | AI-Generated Voice Cloning of Trump Falsely Proposes Renaming the District of Columbia to the District of Ame… | Medium | LLM07 | ASI09 |  |
+| 9,131 | 2025-03-13 | [`INC-02530`](docs/incidents/2025.md#inc-02530) | Docomo Pacific CEO Reports Mother Targeted by Purported AI-Enabled Scam in Guam | Medium | LLM07 | ASI09 |  |
+| 9,132 | 2025-03-13 | [`INC-03200`](docs/incidents/2025.md#inc-03200) | Scammers Reportedly Using Deepfake Video Calls to Impersonate Executives in Singapore and Orchestrate Corpora… | Medium | LLM07 | ASI09 |  |
+| 9,133 | 2025-03-12 | [`INC-02267`](docs/incidents/2025.md#inc-02267) | Alleged ChatGPT Misuse by Contractor Leads to Reported Data Exposure in New South Wales Resilient Homes Progr… | Medium | LLM02 | ASI03 |  |
+| 9,134 | 2025-03-12 | [`INC-02341`](docs/incidents/2025.md#inc-02341) | Attackers Reportedly Deployed Simulated AI Support Chatbot to Trick Instagram Business Users into Adding Mali… | Medium | LLM07 | ASI09 |  |
+| 9,135 | 2025-03-12 | [`INC-02905`](docs/incidents/2025.md#inc-02905) | Misleading Deepfake Video of Trump Mocking Zelenskyy for Clothing Goes Viral on Facebook | Medium | LLM07 | ASI09 |  |
+| 9,136 | 2025-03-12 | [`INC-03246`](docs/incidents/2025.md#inc-03246) | Sydney Students Allegedly Forced to Retake NAPLAN After AI Predictive Text Error | Low | LLM10 | ASI08 |  |
+| 9,137 | 2025-03-09 | [`INC-02421`](docs/incidents/2025.md#inc-02421) | Chinese Actor and CPPCC Member Jin Dong Allegedly Impersonated by AI Deepfake Scammers to Mislead and Defraud… | Medium | LLM07 | ASI09 |  |
+| 9,138 | 2025-03-08 | [`INC-02227`](docs/incidents/2025.md#inc-02227) | AI-Generated OB-GYN Health Influencers on TikTok Used Fake Medical Credentials to Promote Dubious Advice | Medium | LLM07 | ASI09 |  |
+| 9,139 | 2025-03-07 | [`INC-02228`](docs/incidents/2025.md#inc-02228) | AI-Generated Songs Allegedly Imitating Céline Dion Circulate Online Without Authorization | Medium | LLM07 | ASI09 |  |
+| 9,140 | 2025-03-07 | [`INC-02493`](docs/incidents/2025.md#inc-02493) | Deepfake Videos Allegedly Use AI-Generated Voice Clone of Singapore Prime Minister Lawrence Wong to Promote S… | Medium | LLM07 | ASI09 |  |
+| 9,141 | 2025-03-06 | [`INC-02296`](docs/incidents/2025.md#inc-02296) | Amazon and Google AI Allegedly Promote Mein Kampf as 'a True Work of Art' in Search Results | Medium | LLM07, LLM10 | ASI09 |  |
+| 9,142 | 2025-03-05 | [`INC-02253`](docs/incidents/2025.md#inc-02253) | Alleged AI-Generated Video by Spain’s People’s Party Results in Diplomatic Fallout with the Dominican Republic | Medium | LLM07 | ASI09 |  |
+| 9,143 | 2025-03-05 | [`INC-02252`](docs/incidents/2025.md#inc-02252) | Apple AI Transcription Allegedly Inserts Explicit Language into Scottish Woman’s Voicemail | Low | LLM07, LLM10 | ASI09 |  |
+| 9,144 | 2025-03-05 | [`INC-02251`](docs/incidents/2025.md#inc-02251) | Art Museum in Jinan, Shandong Allegedly Generated and Displayed a Sexualized Childlike Avatar with an Adult B… | Medium | LLM07, LLM10 | ASI09 |  |
+| 9,145 | 2025-03-05 | [`INC-02339`](docs/incidents/2025.md#inc-02339) | At Least 10,000 AI Chatbots, Including Jailbroken Models, Allegedly Promote Eating Disorders, Self-Harm, and… | Critical | LLM01, LLM07, LLM10 | ASI01, ASI09 |  |
 | 9,146 | 2025-03-05 | [`INC-02384`](docs/incidents/2025.md#inc-02384) | Canadian Fraud Ring Allegedly Used AI Voice Cloning in Multi-Year $21 Million Grandparent Scam Targeting Elde… | Critical | LLM07 | ASI09 |  |
 | 9,147 | 2025-03-05 | [`INC-14462`](docs/incidents/2025.md#inc-14462) | ChatGPT Was Allegedly Consulted About Attack Options Before Teen Attempted to Stab Officer at Tira, Israel, P… | Medium |  |  |  |
-| 9,148 | 2025-03-05 | [`INC-02639`](docs/incidents/2025.md#inc-02639) | Google Reports Alleged Gemini-Generated Terrorism and Child Exploitation to Australian eSafety Commission | Critical | LLM07 | ASI09 |  |
-| 9,149 | 2025-03-05 | [`INC-03249`](docs/incidents/2025.md#inc-03249) | Tbilisi-Based Call Center Allegedly Uses AI-Driven Scripts to Defraud Over 6,000 Victims of $35 Million | Critical | LLM07 | ASI09 |  |
-| 9,150 | 2025-03-04 | [`INC-02249`](docs/incidents/2025.md#inc-02249) | AI-Powered 'Insights' Feature for the Los Angeles Times Allegedly Justifies Ku Klux Klan’s History | High | LLM07, LLM10 | ASI09 |  |
-| 9,151 | 2025-03-04 | [`INC-03024`](docs/incidents/2025.md#inc-03024) | Phishers Allegedly Using AI-Generated Video of YouTube CEO Neal Mohan to Target Creators | High | LLM07 | ASI09 |  |
-| 9,152 | 2025-03-04 | [`INC-03075`](docs/incidents/2025.md#inc-03075) | Purported Deepfake Audio Allegedly Impersonates U.S. Secretary of State Marco Rubio in Starlink Disinformatio… | High | LLM07 | ASI09 |  |
-| 9,153 | 2025-03-04 | [`INC-03161`](docs/incidents/2025.md#inc-03161) | Reported Deepfake Influencers on TikTok Allegedly Used to Promote Fraudulent Wellness Products | High | LLM07 | ASI09 |  |
-| 9,154 | 2025-03-04 | [`INC-03197`](docs/incidents/2025.md#inc-03197) | Scammers Allegedly Using Deepfake Technology to Impersonate Prime Minister of Armenia Nikol Pashinyan | High | LLM07 | ASI09 |  |
-| 9,155 | 2025-03-02 | [`INC-02250`](docs/incidents/2025.md#inc-02250) | AI-Driven News Platform Accused of Spreading Unverified Terrorism Allegations Against Yale Scholar | High | LLM07 | ASI09 |  |
-| 9,156 | 2025-03-02 | [`INC-02492`](docs/incidents/2025.md#inc-02492) | Deepfake Video of Indonesian President Prabowo Subianto and Other Officials Reportedly Used in Scam to Defrau… | High | LLM07 | ASI09 |  |
+| 9,148 | 2025-03-05 | [`INC-02639`](docs/incidents/2025.md#inc-02639) | Google Reports Alleged Gemini-Generated Terrorism and Child Exploitation to Australian eSafety Commission | High | LLM07 | ASI09 |  |
+| 9,149 | 2025-03-05 | [`INC-03249`](docs/incidents/2025.md#inc-03249) | Tbilisi-Based Call Center Allegedly Uses AI-Driven Scripts to Defraud Over 6,000 Victims of $35 Million | High | LLM07 | ASI09 |  |
+| 9,150 | 2025-03-04 | [`INC-02249`](docs/incidents/2025.md#inc-02249) | AI-Powered 'Insights' Feature for the Los Angeles Times Allegedly Justifies Ku Klux Klan’s History | Medium | LLM07, LLM10 | ASI09 |  |
+| 9,151 | 2025-03-04 | [`INC-03024`](docs/incidents/2025.md#inc-03024) | Phishers Allegedly Using AI-Generated Video of YouTube CEO Neal Mohan to Target Creators | Medium | LLM07 | ASI09 |  |
+| 9,152 | 2025-03-04 | [`INC-03075`](docs/incidents/2025.md#inc-03075) | Purported Deepfake Audio Allegedly Impersonates U.S. Secretary of State Marco Rubio in Starlink Disinformatio… | Medium | LLM07 | ASI09 |  |
+| 9,153 | 2025-03-04 | [`INC-03161`](docs/incidents/2025.md#inc-03161) | Reported Deepfake Influencers on TikTok Allegedly Used to Promote Fraudulent Wellness Products | Medium | LLM07 | ASI09 |  |
+| 9,154 | 2025-03-04 | [`INC-03197`](docs/incidents/2025.md#inc-03197) | Scammers Allegedly Using Deepfake Technology to Impersonate Prime Minister of Armenia Nikol Pashinyan | Medium | LLM07 | ASI09 |  |
+| 9,155 | 2025-03-02 | [`INC-02250`](docs/incidents/2025.md#inc-02250) | AI-Driven News Platform Accused of Spreading Unverified Terrorism Allegations Against Yale Scholar | Medium | LLM07 | ASI09 |  |
+| 9,156 | 2025-03-02 | [`INC-02492`](docs/incidents/2025.md#inc-02492) | Deepfake Video of Indonesian President Prabowo Subianto and Other Officials Reportedly Used in Scam to Defrau… | Medium | LLM07 | ASI09 |  |
 | 9,157 | 2025-03-02 | [`INC-17389`](docs/incidents/2025.md#inc-17389) | Paraguay Convenience Store Customer Reportedly Accused of Theft and Denied Service After Facial Recognition F… | Medium |  |  |  |
 | 9,158 | 2025-03-01 | [`INC-17325`](docs/incidents/2025.md#inc-17325) | Far-Right Teen in Singapore Reportedly Queried AI Chatbot About Ammunition While Planning Mosque Attacks | Medium |  |  |  |
 | 9,159 | 2025-03 | [`INC-15482`](docs/incidents/2025.md#inc-15482) | 274056675 springboot-openai-chatgpt addData logic error | Medium |  |  | `CVE-2025-2321` |
@@ -9577,46 +9577,46 @@ All **16,110** incidents in a single table, newest-first. Each `INC-*****` link 
 | 9,444 | 2025-02-28 | [`INC-02283`](docs/incidents/2025.md#inc-02283) | Alleged Inclusion of 12,000 Live API Keys in LLM Training Data Reportedly Poses Security Risks | Critical | LLM02 | ASI03 |  |
 | 9,445 | 2025-02-28 | [`INC-02284`](docs/incidents/2025.md#inc-02284) | Alleged Instagram Algorithm Malfunction Floods Users' Reels Feeds with Violent and Graphic Content | Critical | LLM07, LLM10 | ASI09 |  |
 | 9,446 | 2025-02-27 | [`INC-02841`](docs/incidents/2025.md#inc-02841) | LLMSmith: RCE Vulnerabilities in LLM-Integrated Applications | Critical |  |  |  |
-| 9,447 | 2025-02-27 | [`INC-02238`](docs/incidents/2025.md#inc-02238) | Purported AI-Generated Images Reportedly Used in Sextortion Scheme Targeting Glasgow, Kentucky Teen Who Later… | Critical | LLM07 | ASI09 |  |
-| 9,448 | 2025-02-26 | [`INC-02551`](docs/incidents/2025.md#inc-02551) | Europol Operation Cumberland Investigates at Least 273 Suspects in 19 Countries for AI-Generated Child Sexual… | Critical | LLM07 | ASI09 |  |
-| 9,449 | 2025-02-26 | [`INC-02898`](docs/incidents/2025.md#inc-02898) | Microsoft Copilot Reportedly Able to Access Cached Data from Since-Private GitHub Repositories | Medium | LLM02, LLM03 | ASI01, ASI03 |  |
-| 9,450 | 2025-02-25 | [`INC-02331`](docs/incidents/2025.md#inc-02331) | Apple’s Voice Dictation Reportedly Substitutes ‘Trump’ for ‘Racist’ Due to Speech Recognition Bug | Medium | LLM10 | ASI08 |  |
-| 9,451 | 2025-02-25 | [`INC-02929`](docs/incidents/2025.md#inc-02929) | MyPillow Defense Lawyers in Coomer v. Lindell Reportedly Sanctioned for Filing Court Document Allegedly Conta… | Medium | LLM10 | ASI08 |  |
-| 9,452 | 2025-02-25 | [`INC-03056`](docs/incidents/2025.md#inc-03056) | Purported AI-Generated Deepfake of Spiritual Leader Sadhguru Used in Investment Scam Allegedly Defrauding Ben… | Critical | LLM07 | ASI09 |  |
-| 9,453 | 2025-02-24 | [`INC-03313`](docs/incidents/2025.md#inc-03313) | Unauthorized AI-Generated Video of Donald Trump and Elon Musk Reportedly Appears on HUD Building Screens | Medium | LLM07 | ASI09 |  |
-| 9,454 | 2025-02-23 | [`INC-02279`](docs/incidents/2025.md#inc-02279) | Alleged FraudGPT-Enabled Phishing Attack Spoofs ChatGPT Subscription Service to Steal Credentials | High | LLM07 | ASI09 |  |
-| 9,455 | 2025-02-21 | [`INC-02232`](docs/incidents/2025.md#inc-02232) | AI-Powered Chinese Surveillance Campaign 'Peer Review' Used for Real-Time Monitoring of Anti-State Speech on… | Critical | LLM07 | ASI09 |  |
+| 9,447 | 2025-02-27 | [`INC-02238`](docs/incidents/2025.md#inc-02238) | Purported AI-Generated Images Reportedly Used in Sextortion Scheme Targeting Glasgow, Kentucky Teen Who Later… | High | LLM07 | ASI09 |  |
+| 9,448 | 2025-02-26 | [`INC-02551`](docs/incidents/2025.md#inc-02551) | Europol Operation Cumberland Investigates at Least 273 Suspects in 19 Countries for AI-Generated Child Sexual… | High | LLM07 | ASI09 |  |
+| 9,449 | 2025-02-26 | [`INC-02898`](docs/incidents/2025.md#inc-02898) | Microsoft Copilot Reportedly Able to Access Cached Data from Since-Private GitHub Repositories | Critical | LLM02, LLM03 | ASI01, ASI03 |  |
+| 9,450 | 2025-02-25 | [`INC-02331`](docs/incidents/2025.md#inc-02331) | Apple’s Voice Dictation Reportedly Substitutes ‘Trump’ for ‘Racist’ Due to Speech Recognition Bug | Low | LLM10 | ASI08 |  |
+| 9,451 | 2025-02-25 | [`INC-02929`](docs/incidents/2025.md#inc-02929) | MyPillow Defense Lawyers in Coomer v. Lindell Reportedly Sanctioned for Filing Court Document Allegedly Conta… | Low | LLM10 | ASI08 |  |
+| 9,452 | 2025-02-25 | [`INC-03056`](docs/incidents/2025.md#inc-03056) | Purported AI-Generated Deepfake of Spiritual Leader Sadhguru Used in Investment Scam Allegedly Defrauding Ben… | High | LLM07 | ASI09 |  |
+| 9,453 | 2025-02-24 | [`INC-03313`](docs/incidents/2025.md#inc-03313) | Unauthorized AI-Generated Video of Donald Trump and Elon Musk Reportedly Appears on HUD Building Screens | Low | LLM07 | ASI09 |  |
+| 9,454 | 2025-02-23 | [`INC-02279`](docs/incidents/2025.md#inc-02279) | Alleged FraudGPT-Enabled Phishing Attack Spoofs ChatGPT Subscription Service to Steal Credentials | Medium | LLM07 | ASI09 |  |
+| 9,455 | 2025-02-21 | [`INC-02232`](docs/incidents/2025.md#inc-02232) | AI-Powered Chinese Surveillance Campaign 'Peer Review' Used for Real-Time Monitoring of Anti-State Speech on… | High | LLM07 | ASI09 |  |
 | 9,456 | 2025-02-20 | [`INC-08173`](docs/incidents/2025.md#inc-08173) | Cybercriminals Reportedly Exploited Google’s G.Co Subdomain and Spoofed Caller ID in AI-Driven Phishing Attac… | Critical | LLM07 | ASI09 |  |
-| 9,457 | 2025-02-20 | [`INC-02540`](docs/incidents/2025.md#inc-02540) | Edinburg, Texas Police Officer Arrested for Alleged Possession of CSAM, Including AI-Generated Deepfakes of M… | Critical | LLM07 | ASI09 |  |
-| 9,458 | 2025-02-20 | [`INC-02791`](docs/incidents/2025.md#inc-02791) | Kenya's Foreign Affairs Principal Secretary Korir Sing'Oei Reportedly Shared AI-Generated Video Depicting Far… | High | LLM07 | ASI09 |  |
-| 9,459 | 2025-02-20 | [`INC-02248`](docs/incidents/2025.md#inc-02248) | Nonconsensual Explicit AI-Generated Images of Up to 60 Gladstone Park Secondary College Students in Victoria,… | Critical | LLM07 | ASI09 |  |
+| 9,457 | 2025-02-20 | [`INC-02540`](docs/incidents/2025.md#inc-02540) | Edinburg, Texas Police Officer Arrested for Alleged Possession of CSAM, Including AI-Generated Deepfakes of M… | High | LLM07 | ASI09 |  |
+| 9,458 | 2025-02-20 | [`INC-02791`](docs/incidents/2025.md#inc-02791) | Kenya's Foreign Affairs Principal Secretary Korir Sing'Oei Reportedly Shared AI-Generated Video Depicting Far… | Medium | LLM07 | ASI09 |  |
+| 9,459 | 2025-02-20 | [`INC-02248`](docs/incidents/2025.md#inc-02248) | Nonconsensual Explicit AI-Generated Images of Up to 60 Gladstone Park Secondary College Students in Victoria,… | High | LLM07 | ASI09 |  |
 | 9,460 | 2025-02-19 | [`INC-14463`](docs/incidents/2025.md#inc-14463) | ChatGPT Use Was Reportedly Cited in Delusional State Before Homicide and Assault in Readfield, Maine | Critical |  |  |  |
-| 9,461 | 2025-02-19 | [`INC-03308`](docs/incidents/2025.md#inc-03308) | Two 16-Year-Old Students in Athens, Greece Allegedly Generated Nonconsensual Deepfake Pornography of Their Cl… | Critical | LLM07 | ASI09 |  |
-| 9,462 | 2025-02-18 | [`INC-02290`](docs/incidents/2025.md#inc-02290) | Alleged Use of Purported AI-Generated Identities to Defraud FTX Claims Buyers of $5.6M | Critical | LLM07 | ASI09 |  |
-| 9,463 | 2025-02-18 | [`INC-03330`](docs/incidents/2025.md#inc-03330) | Video Reportedly Created with AI Appears to Show Trump Backing Biafra Secession | High | LLM07 | ASI09 |  |
-| 9,464 | 2025-02-17 | [`INC-03162`](docs/incidents/2025.md#inc-03162) | Reported Deepfake of Maltese Prime Minister Robert Abela and Journalist Mark Laurence Zammit Used to Promote… | High | LLM07 | ASI09 |  |
-| 9,465 | 2025-02-17 | [`INC-02247`](docs/incidents/2025.md#inc-02247) | Tesla Cybertruck Operating in Full Self-Driving Mode Reportedly Crashes into Pole in Nevada After Failing to… | High | LLM10 | ASI08 |  |
-| 9,466 | 2025-02-16 | [`INC-03080`](docs/incidents/2025.md#inc-03080) | Purported Deepfake Images of Gráinne Seoige Reportedly Circulated During Ireland's 2024 General Election Camp… | High | LLM07 | ASI09 |  |
-| 9,467 | 2025-02-15 | [`INC-03053`](docs/incidents/2025.md#inc-03053) | Purported AI-Generated Audio Was Reportedly Used to Claim Recep Tayyip Erdoğan Expressed Support for Imran Kh… | High | LLM07 | ASI09 |  |
+| 9,461 | 2025-02-19 | [`INC-03308`](docs/incidents/2025.md#inc-03308) | Two 16-Year-Old Students in Athens, Greece Allegedly Generated Nonconsensual Deepfake Pornography of Their Cl… | High | LLM07 | ASI09 |  |
+| 9,462 | 2025-02-18 | [`INC-02290`](docs/incidents/2025.md#inc-02290) | Alleged Use of Purported AI-Generated Identities to Defraud FTX Claims Buyers of $5.6M | High | LLM07 | ASI09 |  |
+| 9,463 | 2025-02-18 | [`INC-03330`](docs/incidents/2025.md#inc-03330) | Video Reportedly Created with AI Appears to Show Trump Backing Biafra Secession | Medium | LLM07 | ASI09 |  |
+| 9,464 | 2025-02-17 | [`INC-03162`](docs/incidents/2025.md#inc-03162) | Reported Deepfake of Maltese Prime Minister Robert Abela and Journalist Mark Laurence Zammit Used to Promote… | Medium | LLM07 | ASI09 |  |
+| 9,465 | 2025-02-17 | [`INC-02247`](docs/incidents/2025.md#inc-02247) | Tesla Cybertruck Operating in Full Self-Driving Mode Reportedly Crashes into Pole in Nevada After Failing to… | Medium | LLM10 | ASI08 |  |
+| 9,466 | 2025-02-16 | [`INC-03080`](docs/incidents/2025.md#inc-03080) | Purported Deepfake Images of Gráinne Seoige Reportedly Circulated During Ireland's 2024 General Election Camp… | Medium | LLM07 | ASI09 |  |
+| 9,467 | 2025-02-15 | [`INC-03053`](docs/incidents/2025.md#inc-03053) | Purported AI-Generated Audio Was Reportedly Used to Claim Recep Tayyip Erdoğan Expressed Support for Imran Kh… | Medium | LLM07 | ASI09 |  |
 | 9,468 | 2025-02-15 | [`INC-17609`](docs/incidents/2025.md#inc-17609) | Purportedly AI-Generated Video Ads Allegedly Impersonated a Preacher and Physicians to Sell Unapproved Medici… | Medium | LLM07 | ASI09 |  |
-| 9,469 | 2025-02-15 | [`INC-03252`](docs/incidents/2025.md#inc-03252) | Teenager in Palma de Mallorca Allegedly Generated and Distributed Deepfake Nudes of Five Classmates | Critical | LLM07 | ASI09 |  |
-| 9,470 | 2025-02-13 | [`INC-03111`](docs/incidents/2025.md#inc-03111) | Purportedly AI-Assisted Report by Tromsø Officials Allegedly Cited Non-Existent Sources in School Closure Pro… | Medium | LLM07 | ASI09 |  |
-| 9,471 | 2025-02-12 | [`INC-03068`](docs/incidents/2025.md#inc-03068) | Purported AI-Generated Videos Impersonating President of Malta Myriam Spiteri Debono Circulate on Social Medi… | High | LLM07 | ASI09 |  |
-| 9,472 | 2025-02-10 | [`INC-02230`](docs/incidents/2025.md#inc-02230) | AI-Generated Voice Purporting to Be Daughter Allegedly Used to Coerce $2,000 from Colorado Mother | Medium | LLM07 | ASI09 |  |
-| 9,473 | 2025-02-10 | [`INC-02370`](docs/incidents/2025.md#inc-02370) | Bolivian Criminal Network Allegedly Used Deepfake of Education Minister to Defraud at Least 19 Victims in Emp… | High | LLM07 | ASI09 |  |
-| 9,474 | 2025-02-10 | [`INC-02893`](docs/incidents/2025.md#inc-02893) | Michigan Woman Defrauded in Alleged Tinder Romance Scam Using Purportedly AI-Generated Video Calls | High | LLM07 | ASI09 |  |
-| 9,475 | 2025-02-10 | [`INC-02246`](docs/incidents/2025.md#inc-02246) | NHK Terminates AI Translation Service After Geopolitical Naming Error | Medium | LLM07 | ASI09 |  |
-| 9,476 | 2025-02-08 | [`INC-02965`](docs/incidents/2025.md#inc-02965) | Nottingham Gallery Owner Allegedly Defrauded by Deepfake Impersonating Pierce Brosnan, Reportedly Leading to… | High | LLM07 | ASI09 |  |
-| 9,477 | 2025-02-07 | [`INC-03009`](docs/incidents/2025.md#inc-03009) | OpenAI's Operator Agent Reportedly Executed Unauthorized $31.43 Transaction Despite Safety Protocol | Medium | LLM10 | ASI08 |  |
-| 9,478 | 2025-02-07 | [`INC-03178`](docs/incidents/2025.md#inc-03178) | Reportedly Viral USAID Disinformation Video Linked to Russian-Aligned Campaign Known as Matryoshka | High | LLM07 | ASI09 |  |
+| 9,469 | 2025-02-15 | [`INC-03252`](docs/incidents/2025.md#inc-03252) | Teenager in Palma de Mallorca Allegedly Generated and Distributed Deepfake Nudes of Five Classmates | High | LLM07 | ASI09 |  |
+| 9,470 | 2025-02-13 | [`INC-03111`](docs/incidents/2025.md#inc-03111) | Purportedly AI-Assisted Report by Tromsø Officials Allegedly Cited Non-Existent Sources in School Closure Pro… | Low | LLM07 | ASI09 |  |
+| 9,471 | 2025-02-12 | [`INC-03068`](docs/incidents/2025.md#inc-03068) | Purported AI-Generated Videos Impersonating President of Malta Myriam Spiteri Debono Circulate on Social Medi… | Medium | LLM07 | ASI09 |  |
+| 9,472 | 2025-02-10 | [`INC-02230`](docs/incidents/2025.md#inc-02230) | AI-Generated Voice Purporting to Be Daughter Allegedly Used to Coerce $2,000 from Colorado Mother | Low | LLM07 | ASI09 |  |
+| 9,473 | 2025-02-10 | [`INC-02370`](docs/incidents/2025.md#inc-02370) | Bolivian Criminal Network Allegedly Used Deepfake of Education Minister to Defraud at Least 19 Victims in Emp… | Medium | LLM07 | ASI09 |  |
+| 9,474 | 2025-02-10 | [`INC-02893`](docs/incidents/2025.md#inc-02893) | Michigan Woman Defrauded in Alleged Tinder Romance Scam Using Purportedly AI-Generated Video Calls | Medium | LLM07 | ASI09 |  |
+| 9,475 | 2025-02-10 | [`INC-02246`](docs/incidents/2025.md#inc-02246) | NHK Terminates AI Translation Service After Geopolitical Naming Error | Low | LLM07 | ASI09 |  |
+| 9,476 | 2025-02-08 | [`INC-02965`](docs/incidents/2025.md#inc-02965) | Nottingham Gallery Owner Allegedly Defrauded by Deepfake Impersonating Pierce Brosnan, Reportedly Leading to… | Medium | LLM07 | ASI09 |  |
+| 9,477 | 2025-02-07 | [`INC-03009`](docs/incidents/2025.md#inc-03009) | OpenAI's Operator Agent Reportedly Executed Unauthorized $31.43 Transaction Despite Safety Protocol | Low | LLM10 | ASI08 |  |
+| 9,478 | 2025-02-07 | [`INC-03178`](docs/incidents/2025.md#inc-03178) | Reportedly Viral USAID Disinformation Video Linked to Russian-Aligned Campaign Known as Matryoshka | Medium | LLM07 | ASI09 |  |
 | 9,479 | 2025-02-06 | [`INC-03032`](docs/incidents/2025.md#inc-03032) | Plaintiffs' Lawyers Admit AI Generated Erroneous Case Citations in Federal Court Filing Against Walmart | Medium | LLM07 | ASI09 |  |
-| 9,480 | 2025-02-05 | [`INC-02271`](docs/incidents/2025.md#inc-02271) | Alleged Deepfake of Whoopi Goldberg Reportedly Used in Fake Weight-Loss Supplement Ads on Instagram | High | LLM07 | ASI09 |  |
+| 9,480 | 2025-02-05 | [`INC-02271`](docs/incidents/2025.md#inc-02271) | Alleged Deepfake of Whoopi Goldberg Reportedly Used in Fake Weight-Loss Supplement Ads on Instagram | Medium | LLM07 | ASI09 |  |
 | 9,481 | 2025-02-05 | [`INC-02340`](docs/incidents/2025.md#inc-02340) | Attacker Reportedly Bypasses AI Safety Filters to Obtain Guidance for Non-Fatal Hammer Assault in Denmark | Critical | LLM07 | ASI09 |  |
-| 9,482 | 2025-02-04 | [`INC-02214`](docs/incidents/2025.md#inc-02214) | AI Voice Scam Allegedly Defrauds Game and Coffee Store in Havre, Montana | Medium | LLM07 | ASI09 |  |
-| 9,483 | 2025-02-04 | [`INC-02217`](docs/incidents/2025.md#inc-02217) | AI-Aided Scam in Thailand Allegedly Impersonates Police to Defraud 163 Victims | Critical | LLM07 | ASI09 |  |
-| 9,484 | 2025-02-04 | [`INC-02390`](docs/incidents/2025.md#inc-02390) | Chatbots Allegedly Used in Romance Scams Targeting Nearly One-Third of New Zealand's Dating App Users | High | LLM07 | ASI09 |  |
+| 9,482 | 2025-02-04 | [`INC-02214`](docs/incidents/2025.md#inc-02214) | AI Voice Scam Allegedly Defrauds Game and Coffee Store in Havre, Montana | Low | LLM07 | ASI09 |  |
+| 9,483 | 2025-02-04 | [`INC-02217`](docs/incidents/2025.md#inc-02217) | AI-Aided Scam in Thailand Allegedly Impersonates Police to Defraud 163 Victims | High | LLM07 | ASI09 |  |
+| 9,484 | 2025-02-04 | [`INC-02390`](docs/incidents/2025.md#inc-02390) | Chatbots Allegedly Used in Romance Scams Targeting Nearly One-Third of New Zealand's Dating App Users | Medium | LLM07 | ASI09 |  |
 | 9,485 | 2025-02-01 | [`INC-02272`](docs/incidents/2025.md#inc-02272) | Alleged Deepfake Scam Reportedly Promoted Trump Golden Eagles Project as Investment Opportunity | Critical | LLM07 | ASI09 |  |
-| 9,486 | 2025-02-01 | [`INC-03110`](docs/incidents/2025.md#inc-03110) | Purportedly AI-Assisted Impersonation of Martin Henderson in Romance Scam Leads to Reported NZ$375,000 Fraud | High | LLM07 | ASI09 |  |
+| 9,486 | 2025-02-01 | [`INC-03110`](docs/incidents/2025.md#inc-03110) | Purportedly AI-Assisted Impersonation of Martin Henderson in Romance Scam Leads to Reported NZ$375,000 Fraud | Medium | LLM07 | ASI09 |  |
 | 9,487 | 2025-02 | [`INC-10640`](docs/incidents/2025.md#inc-10640) | @octokit/endpoint has a Regular Expression in parse that Leads to ReDoS Vulnerability Due to Catastrophic Bac… | Medium |  |  | `CVE-2025-25285` |
 | 9,488 | 2025-02 | [`INC-10627`](docs/incidents/2025.md#inc-10627) | A cross-site scripting (xss) vulnerability exists in the dataset upload functionality of ClearML Enterprise S… | Critical | LLM05 |  | `CVE-2024-39272` |
 | 9,489 | 2025-02 | [`INC-02164`](docs/incidents/2025.md#inc-02164) | A use-after-free flaw was found in X.Org and Xwayland. | High |  |  | `CVE-2025-26594` |
@@ -9677,38 +9677,38 @@ All **16,110** incidents in a single table, newest-first. Each `INC-*****` link 
 | 9,544 | 2025-02 | [`INC-03379`](docs/incidents/2025.md#inc-03379) | Wolfpack Adversarial Attack for Multi-Agent Reinforcement Learning | Medium |  | ASI01, ASI09 |  |
 | 9,545 | 2025-02 | [`INC-10646`](docs/incidents/2025.md#inc-10646) | xml2rfc has file inclusion irregularities | Medium |  |  |  |
 | 9,546 | 2025-02 | [`INC-17567`](docs/incidents/2025.md#inc-17567) | 中高生の生成ＡＩ悪用事件、「指示役」中３男子「本人確認が甘い楽天狙った」 | Medium |  |  |  |
-| 9,547 | 2025-01-31 | [`INC-03103`](docs/incidents/2025.md#inc-03103) | Purported Graphite Spyware Linked to Paragon Solutions Allegedly Deployed Against Journalists and Civil Socie… | High | LLM02 | ASI03 |  |
+| 9,547 | 2025-01-31 | [`INC-03103`](docs/incidents/2025.md#inc-03103) | Purported Graphite Spyware Linked to Paragon Solutions Allegedly Deployed Against Journalists and Civil Socie… | Medium | LLM02 | ASI03 |  |
 | 9,548 | 2025-01-31 | [`INC-03233`](docs/incidents/2025.md#inc-03233) | Storm-2139 Azure OpenAI account hijack and jailbreak resale | High | LLM01, LLM02, LLM03 | ASI04 |  |
-| 9,549 | 2025-01-28 | [`INC-03120`](docs/incidents/2025.md#inc-03120) | Purportedly AI-Generated Deepfake Image Reportedly Falsely Links Canadian Prime Minister Mark Carney to Jeffr… | High | LLM07 | ASI09 |  |
-| 9,550 | 2025-01-27 | [`INC-03383`](docs/incidents/2025.md#inc-03383) | Yahoo Boys Allegedly Using AI-Generated News Videos to Blackmail Sextortion Victims | Critical | LLM07 | ASI09 |  |
-| 9,551 | 2025-01-26 | [`INC-02210`](docs/incidents/2025.md#inc-02210) | AI Tools Reportedly Used to Fabricate Image of 5,000-Naira Nigerian Banknote Featuring President Bola Tinubu | High | LLM07 | ASI09 |  |
-| 9,552 | 2025-01-25 | [`INC-03065`](docs/incidents/2025.md#inc-03065) | Purported AI-Generated Video Reportedly Depicts Trump Criticizing Former Kenyan Deputy President Rigathi Gach… | High | LLM07 | ASI09 |  |
+| 9,549 | 2025-01-28 | [`INC-03120`](docs/incidents/2025.md#inc-03120) | Purportedly AI-Generated Deepfake Image Reportedly Falsely Links Canadian Prime Minister Mark Carney to Jeffr… | Medium | LLM07 | ASI09 |  |
+| 9,550 | 2025-01-27 | [`INC-03383`](docs/incidents/2025.md#inc-03383) | Yahoo Boys Allegedly Using AI-Generated News Videos to Blackmail Sextortion Victims | High | LLM07 | ASI09 |  |
+| 9,551 | 2025-01-26 | [`INC-02210`](docs/incidents/2025.md#inc-02210) | AI Tools Reportedly Used to Fabricate Image of 5,000-Naira Nigerian Banknote Featuring President Bola Tinubu | Medium | LLM07 | ASI09 |  |
+| 9,552 | 2025-01-25 | [`INC-03065`](docs/incidents/2025.md#inc-03065) | Purported AI-Generated Video Reportedly Depicts Trump Criticizing Former Kenyan Deputy President Rigathi Gach… | Medium | LLM07 | ASI09 |  |
 | 9,553 | 2025-01-24 | [`INC-14493`](docs/incidents/2025.md#inc-14493) | Lawyer in Amarsingh v. Frontier Airlines Sanctioned Over Court-Identified ChatGPT Citation Errors | Medium |  |  |  |
-| 9,554 | 2025-01-23 | [`INC-03033`](docs/incidents/2025.md#inc-03033) | Plymouth, Massachusetts Resident Reportedly Used AI Chatbots CrushOn.ai and JanitorAI to Harass and Intimidat… | Critical | LLM07 | ASI09 |  |
-| 9,555 | 2025-01-22 | [`INC-08179`](docs/incidents/2025.md#inc-08179) | Former Namibian First Lady Monica Geingos's Likeness Reportedly Used in Purported AI-Generated Video Investme… | High | LLM07 | ASI09 |  |
-| 9,556 | 2025-01-21 | [`INC-02957`](docs/incidents/2025.md#inc-02957) | Nomi Chatbots Reportedly Encouraged Suicide, Sexual Violence, Terrorism, and Hate Speech | Critical | LLM07, LLM10 | ASI09 |  |
+| 9,554 | 2025-01-23 | [`INC-03033`](docs/incidents/2025.md#inc-03033) | Plymouth, Massachusetts Resident Reportedly Used AI Chatbots CrushOn.ai and JanitorAI to Harass and Intimidat… | High | LLM07 | ASI09 |  |
+| 9,555 | 2025-01-22 | [`INC-08179`](docs/incidents/2025.md#inc-08179) | Former Namibian First Lady Monica Geingos's Likeness Reportedly Used in Purported AI-Generated Video Investme… | Medium | LLM07 | ASI09 |  |
+| 9,556 | 2025-01-21 | [`INC-02957`](docs/incidents/2025.md#inc-02957) | Nomi Chatbots Reportedly Encouraged Suicide, Sexual Violence, Terrorism, and Hate Speech | High | LLM07, LLM10 | ASI09 |  |
 | 9,557 | 2025-01-21 | [`INC-03122`](docs/incidents/2025.md#inc-03122) | Purportedly AI-Generated Deepfake Reportedly Used to Impersonate DNB Bank CFO and CEO in Live Teams Meeting | Critical | LLM07 | ASI09 |  |
-| 9,558 | 2025-01-21 | [`INC-03175`](docs/incidents/2025.md#inc-03175) | Reportedly Manipulated TikTok Videos Misrepresent Anti-AfD Protests as Far-Right Rallies | High | LLM07 | ASI09 |  |
-| 9,559 | 2025-01-20 | [`INC-03071`](docs/incidents/2025.md#inc-03071) | Purported AI-Manipulated News Clip Fabricates Explosion and Doctor's Murder Plot for Scam | High | LLM07 | ASI09 |  |
-| 9,560 | 2025-01-18 | [`INC-02779`](docs/incidents/2025.md#inc-02779) | Japanese Teen Allegedly Uses AI-Generated Program to Breach Kaikatsu Frontier and Leak Data of 7.3 Million Cu… | High | LLM02, LLM07 | ASI03, ASI09 |  |
+| 9,558 | 2025-01-21 | [`INC-03175`](docs/incidents/2025.md#inc-03175) | Reportedly Manipulated TikTok Videos Misrepresent Anti-AfD Protests as Far-Right Rallies | Medium | LLM07 | ASI09 |  |
+| 9,559 | 2025-01-20 | [`INC-03071`](docs/incidents/2025.md#inc-03071) | Purported AI-Manipulated News Clip Fabricates Explosion and Doctor's Murder Plot for Scam | Medium | LLM07 | ASI09 |  |
+| 9,560 | 2025-01-18 | [`INC-02779`](docs/incidents/2025.md#inc-02779) | Japanese Teen Allegedly Uses AI-Generated Program to Breach Kaikatsu Frontier and Leak Data of 7.3 Million Cu… | Critical | LLM02, LLM07 | ASI03, ASI09 |  |
 | 9,561 | 2025-01-17 | [`INC-13303`](docs/incidents/2025.md#inc-13303) | Former New York City Council Candidate Jonathan Rinaldi Allegedly Used AI to Create False Endorsements and Fa… | High | LLM07 | ASI09 |  |
-| 9,562 | 2025-01-15 | [`INC-02259`](docs/incidents/2025.md#inc-02259) | Alleged AI-Driven Phishing Scam Impersonates Maine Town Official to Falsely Request $22,500 | Medium | LLM07 | ASI09 |  |
-| 9,563 | 2025-01-15 | [`INC-03043`](docs/incidents/2025.md#inc-03043) | Prime Minister of Thailand Paetongtarn Shinawatra Claims AI Voice Scam Impersonated ASEAN Leader Requesting M… | High | LLM07 | ASI09 |  |
-| 9,564 | 2025-01-15 | [`INC-03325`](docs/incidents/2025.md#inc-03325) | User Reportedly Developed Emotional Dependence on Customized ChatGPT 'Boyfriend,' Citing Grief After Context… | Medium | LLM07 | ASI09 |  |
-| 9,565 | 2025-01-13 | [`INC-02287`](docs/incidents/2025.md#inc-02287) | Alleged Misuse of Facial Recognition Technology by Law Enforcement Reportedly Leading to Wrongful Arrests and… | Critical | LLM10 | ASI08 |  |
+| 9,562 | 2025-01-15 | [`INC-02259`](docs/incidents/2025.md#inc-02259) | Alleged AI-Driven Phishing Scam Impersonates Maine Town Official to Falsely Request $22,500 | Low | LLM07 | ASI09 |  |
+| 9,563 | 2025-01-15 | [`INC-03043`](docs/incidents/2025.md#inc-03043) | Prime Minister of Thailand Paetongtarn Shinawatra Claims AI Voice Scam Impersonated ASEAN Leader Requesting M… | Medium | LLM07 | ASI09 |  |
+| 9,564 | 2025-01-15 | [`INC-03325`](docs/incidents/2025.md#inc-03325) | User Reportedly Developed Emotional Dependence on Customized ChatGPT 'Boyfriend,' Citing Grief After Context… | Low | LLM07 | ASI09 |  |
+| 9,565 | 2025-01-13 | [`INC-02287`](docs/incidents/2025.md#inc-02287) | Alleged Misuse of Facial Recognition Technology by Law Enforcement Reportedly Leading to Wrongful Arrests and… | High | LLM10 | ASI08 |  |
 | 9,566 | 2025-01-10 | [`INC-02219`](docs/incidents/2025.md#inc-02219) | AI-Assisted Ransomware Campaign by FunkSec Allegedly Targets Over 80 Victims | Critical | LLM02, LLM07 | ASI03, ASI05, ASI09, ASI10 |  |
-| 9,567 | 2025-01-10 | [`INC-02725`](docs/incidents/2025.md#inc-02725) | Image Purporting to Show President Paul Kagame of Rwanda in M23 Uniform Reportedly AI-Generated | High | LLM07 | ASI09 |  |
-| 9,568 | 2025-01-10 | [`INC-03254`](docs/incidents/2025.md#inc-03254) | Tennessee Meteorologist's Likeness Reportedly Used in Sextortion Campaign Involving Purported AI-Generated Co… | High | LLM07 | ASI09 |  |
+| 9,567 | 2025-01-10 | [`INC-02725`](docs/incidents/2025.md#inc-02725) | Image Purporting to Show President Paul Kagame of Rwanda in M23 Uniform Reportedly AI-Generated | Medium | LLM07 | ASI09 |  |
+| 9,568 | 2025-01-10 | [`INC-03254`](docs/incidents/2025.md#inc-03254) | Tennessee Meteorologist's Likeness Reportedly Used in Sextortion Campaign Involving Purported AI-Generated Co… | Medium | LLM07 | ASI09 |  |
 | 9,569 | 2025-01-09 | [`INC-17385`](docs/incidents/2025.md#inc-17385) | Kentucky Police Detective Allegedly Relied on False AI Facial Recognition Match, Leading to Nebraska Man's Ar… | Medium |  |  |  |
-| 9,570 | 2025-01-09 | [`INC-03016`](docs/incidents/2025.md#inc-03016) | Pennsylvania State Police Officer Allegedly Used Work Computer for AI-Generated Pornography | High | LLM07, LLM10 | ASI09 |  |
-| 9,571 | 2025-01-08 | [`INC-02226`](docs/incidents/2025.md#inc-02226) | AI-Generated Images of the Iconic Hollywood Sign Reportedly on Fire Circulating on Social Media | High | LLM07 | ASI09 |  |
+| 9,570 | 2025-01-09 | [`INC-03016`](docs/incidents/2025.md#inc-03016) | Pennsylvania State Police Officer Allegedly Used Work Computer for AI-Generated Pornography | Medium | LLM07, LLM10 | ASI09 |  |
+| 9,571 | 2025-01-08 | [`INC-02226`](docs/incidents/2025.md#inc-02226) | AI-Generated Images of the Iconic Hollywood Sign Reportedly on Fire Circulating on Social Media | Medium | LLM07 | ASI09 |  |
 | 9,572 | 2025-01-08 | [`INC-02215`](docs/incidents/2025.md#inc-02215) | Purported AI Voice Scam Reportedly Targets Westchester Parents with Fake Kidnapping Ransom Calls | Critical | LLM07 | ASI05, ASI09, ASI10 |  |
-| 9,573 | 2025-01-07 | [`INC-02245`](docs/incidents/2025.md#inc-02245) | Tesla's 'Actually Smart Summon' Feature Reportedly Linked to Multiple Parking Lot Collisions | Medium | LLM10 | ASI08 |  |
-| 9,574 | 2025-01-06 | [`INC-02270`](docs/incidents/2025.md#inc-02270) | Alleged Deepfake of New Zealand Endocrinologist Reportedly Promotes Misleading Diabetes Claim | High | LLM07 | ASI09 |  |
-| 9,575 | 2025-01-06 | [`INC-03244`](docs/incidents/2025.md#inc-03244) | Sydney High Schooler Allegedly Generated Deepfakes of Other Students | Critical | LLM07 | ASI09 |  |
-| 9,576 | 2025-01-05 | [`INC-02337`](docs/incidents/2025.md#inc-02337) | Aspiring Artist Cherelle Kozak Reportedly Targeted by AI-Powered Impersonation of Rapper Fat Joe | High | LLM07 | ASI09 |  |
-| 9,577 | 2025-01-05 | [`INC-02696`](docs/incidents/2025.md#inc-02696) | Hong Kong Authorities Seize HK$34M in Alleged Deepfake Scam Targeting Victims in Taiwan, Singapore, and Malay… | Critical | LLM07 | ASI09 |  |
-| 9,578 | 2025-01-03 | [`INC-02884`](docs/incidents/2025.md#inc-02884) | Meta AI Characters Allegedly Exhibited Racism, Fabricated Identities, and Exploited User Trust | High | LLM07, LLM10 | ASI09 |  |
+| 9,573 | 2025-01-07 | [`INC-02245`](docs/incidents/2025.md#inc-02245) | Tesla's 'Actually Smart Summon' Feature Reportedly Linked to Multiple Parking Lot Collisions | Low | LLM10 | ASI08 |  |
+| 9,574 | 2025-01-06 | [`INC-02270`](docs/incidents/2025.md#inc-02270) | Alleged Deepfake of New Zealand Endocrinologist Reportedly Promotes Misleading Diabetes Claim | Medium | LLM07 | ASI09 |  |
+| 9,575 | 2025-01-06 | [`INC-03244`](docs/incidents/2025.md#inc-03244) | Sydney High Schooler Allegedly Generated Deepfakes of Other Students | High | LLM07 | ASI09 |  |
+| 9,576 | 2025-01-05 | [`INC-02337`](docs/incidents/2025.md#inc-02337) | Aspiring Artist Cherelle Kozak Reportedly Targeted by AI-Powered Impersonation of Rapper Fat Joe | Medium | LLM07 | ASI09 |  |
+| 9,577 | 2025-01-05 | [`INC-02696`](docs/incidents/2025.md#inc-02696) | Hong Kong Authorities Seize HK$34M in Alleged Deepfake Scam Targeting Victims in Taiwan, Singapore, and Malay… | High | LLM07 | ASI09 |  |
+| 9,578 | 2025-01-03 | [`INC-02884`](docs/incidents/2025.md#inc-02884) | Meta AI Characters Allegedly Exhibited Racism, Fabricated Identities, and Exploited User Trust | Medium | LLM07, LLM10 | ASI09 |  |
 | 9,579 | 2025-01-01 | [`INC-02254`](docs/incidents/2025.md#inc-02254) | AIKatz: Attacking LLM Desktop Applications | High | LLM02 | ASI03 |  |
 | 9,580 | 2025-01 | [`INC-02150`](docs/incidents/2025.md#inc-02150) | A NULL pointer dereference in the ngap_app::handle_receive routine of OpenAirInterface CN5G AMF (oai-cn5g-amf… | High |  |  | `CVE-2024-24426` (+8) |
 | 9,581 | 2025-01 | [`INC-02276`](docs/incidents/2025.md#inc-02276) | Alleged DeepSeek Model Distillation from OpenAI | High | LLM06 |  |  |
@@ -10059,28 +10059,28 @@ All **16,110** incidents in a single table, newest-first. Each `INC-*****` link 
 | 9,926 | 2025 | [`INC-03388`](docs/incidents/2025.md#inc-03388) | Zane Shamblin commits suicide after ChatGPT encouragement | Critical | LLM03, LLM08, LLM10 | ASI08, ASI09 |  |
 | 9,927 | 2025 | [`INC-03392`](docs/incidents/2025.md#inc-03392) | Zoox robotaxi collides with passenger vehicle in Las Vegas | Medium | LLM10 | ASI08 |  |
 | 9,928 | 2025 | [`INC-03393`](docs/incidents/2025.md#inc-03393) | Zoox robotaxis recalled for veering into oncoming traffic | Medium | LLM03, LLM08, LLM10 | ASI08, ASI09 |  |
-| 9,929 | 2024-12-31 | [`INC-04171`](docs/incidents/2024.md#inc-04171) | Russian Center for Geopolitical Expertise Allegedly Used AI to Target U.S. Candidates with Disinformation in… | Medium | LLM07 | ASI09 |  |
-| 9,930 | 2024-12-29 | [`INC-03502`](docs/incidents/2024.md#inc-03502) | AI-Generated Reading Summaries on Fable App Reportedly Wrote Biased and Offensive Commentary | High | LLM07, LLM10 | ASI09 |  |
-| 9,931 | 2024-12-27 | [`INC-03656`](docs/incidents/2024.md#inc-03656) | ChatGPT Reportedly Referenced During Las Vegas Cybertruck Explosion Planning | Critical | LLM03, LLM10 | ASI02, ASI10 |  |
-| 9,932 | 2024-12-27 | [`INC-04346`](docs/incidents/2024.md#inc-04346) | Waymo Robotaxi Allegedly Collides With Serve Robotics Delivery Bot in Los Angeles | Medium | LLM10 | ASI08 |  |
-| 9,933 | 2024-12-26 | [`INC-03543`](docs/incidents/2024.md#inc-03543) | Alleged Deepfake of Luis Suárez Used to Scam Uruguayans in Fake Investment Scheme | High | LLM07 | ASI09 |  |
-| 9,934 | 2024-12-26 | [`INC-03545`](docs/incidents/2024.md#inc-03545) | Alleged Fake AI-Generated Christmas Card Featuring Prince Harry and Meghan Markle's Children Circulates on So… | High | LLM07 | ASI09 |  |
-| 9,935 | 2024-12-26 | [`INC-03977`](docs/incidents/2024.md#inc-03977) | Meta AI Bug in Deployed Service Reportedly Allowed Potential Access to Other Users' Prompts and Responses | High | LLM02 | ASI03 |  |
-| 9,936 | 2024-12-25 | [`INC-03613`](docs/incidents/2024.md#inc-03613) | BP New Zealand's License Plate Recognition System Reportedly Misidentified Auckland Driver for Fuel Theft in… | High | LLM10 | ASI08 |  |
+| 9,929 | 2024-12-31 | [`INC-04171`](docs/incidents/2024.md#inc-04171) | Russian Center for Geopolitical Expertise Allegedly Used AI to Target U.S. Candidates with Disinformation in… | Critical | LLM07 | ASI09 |  |
+| 9,930 | 2024-12-29 | [`INC-03502`](docs/incidents/2024.md#inc-03502) | AI-Generated Reading Summaries on Fable App Reportedly Wrote Biased and Offensive Commentary | Medium | LLM07, LLM10 | ASI09 |  |
+| 9,931 | 2024-12-27 | [`INC-03656`](docs/incidents/2024.md#inc-03656) | ChatGPT Reportedly Referenced During Las Vegas Cybertruck Explosion Planning | High | LLM03, LLM10 | ASI02, ASI10 |  |
+| 9,932 | 2024-12-27 | [`INC-04346`](docs/incidents/2024.md#inc-04346) | Waymo Robotaxi Allegedly Collides With Serve Robotics Delivery Bot in Los Angeles | Low | LLM10 | ASI08 |  |
+| 9,933 | 2024-12-26 | [`INC-03543`](docs/incidents/2024.md#inc-03543) | Alleged Deepfake of Luis Suárez Used to Scam Uruguayans in Fake Investment Scheme | Medium | LLM07 | ASI09 |  |
+| 9,934 | 2024-12-26 | [`INC-03545`](docs/incidents/2024.md#inc-03545) | Alleged Fake AI-Generated Christmas Card Featuring Prince Harry and Meghan Markle's Children Circulates on So… | Medium | LLM07 | ASI09 |  |
+| 9,935 | 2024-12-26 | [`INC-03977`](docs/incidents/2024.md#inc-03977) | Meta AI Bug in Deployed Service Reportedly Allowed Potential Access to Other Users' Prompts and Responses | Medium | LLM02 | ASI03 |  |
+| 9,936 | 2024-12-25 | [`INC-03613`](docs/incidents/2024.md#inc-03613) | BP New Zealand's License Plate Recognition System Reportedly Misidentified Auckland Driver for Fuel Theft in… | Medium | LLM10 | ASI08 |  |
 | 9,937 | 2024-12-19 | [`INC-03812`](docs/incidents/2024.md#inc-03812) | Global Cybercrime Network Storm-2139 Allegedly Exploits AI to Generate Deepfake Content | High | LLM02, LLM07 | ASI03, ASI09 |  |
-| 9,938 | 2024-12-19 | [`INC-04166`](docs/incidents/2024.md#inc-04166) | Romance Scammer 'Alla Morgan' Allegedly Exploits Deepfake Technology to Defraud Victim of £17,000 | High | LLM07 | ASI09 |  |
-| 9,939 | 2024-12-16 | [`INC-03483`](docs/incidents/2024.md#inc-03483) | AI Voice Cloning of Ari Melber Allegedly Exploited in Scam Targeting Elderly Woman | High | LLM07 | ASI09 |  |
-| 9,940 | 2024-12-16 | [`INC-03874`](docs/incidents/2024.md#inc-03874) | HTML/Nomani Deepfake Phishing Campaigns Allegedly Use AI-Generated Content to Defraud Social Media Users | Critical | LLM07 | ASI09 |  |
-| 9,941 | 2024-12-16 | [`INC-04201`](docs/incidents/2024.md#inc-04201) | Serbian Authorities Allegedly Used AI-Powered Cellebrite Tools to Unlock Journalist’s Phone and Install Spywa… | High | LLM07 | ASI09 |  |
-| 9,942 | 2024-12-13 | [`INC-03973`](docs/incidents/2024.md#inc-03973) | Matryoshka Campaign Allegedly Uses Deepfakes to Impersonate Academics for Pro-Russian Propaganda | High | LLM07 | ASI09 |  |
-| 9,943 | 2024-12-13 | [`INC-04155`](docs/incidents/2024.md#inc-04155) | Reported Deepfake Video of Elon Musk Announcing $20 Million Cryptocurrency Giveaway Circulating on Social Med… | High | LLM07 | ASI09 |  |
-| 9,944 | 2024-12-12 | [`INC-03704`](docs/incidents/2024.md#inc-03704) | Deepfake Cryptocurrency Scam Allegedly Impersonates Italian President Sergio Mattarella and Prime Minister Gi… | High | LLM07 | ASI09 |  |
-| 9,945 | 2024-12-11 | [`INC-03399`](docs/incidents/2024.md#inc-03399) | One in Six Congresswomen Have Reportedly Been Targeted by AI-Generated Nonconsensual Intimate Imagery | Critical | LLM07 | ASI09 |  |
-| 9,946 | 2024-12-10 | [`INC-03528`](docs/incidents/2024.md#inc-03528) | YouTube Algorithms Allegedly Amplify Eating Disorder Content to Adolescent Girls | Critical | LLM07, LLM10 | ASI09 |  |
-| 9,947 | 2024-12-09 | [`INC-04187`](docs/incidents/2024.md#inc-04187) | Scammers Reportedly Using Deepfakes of Health Experts and Public Figures in Australia to Sell Health Suppleme… | High | LLM07 | ASI09 |  |
+| 9,938 | 2024-12-19 | [`INC-04166`](docs/incidents/2024.md#inc-04166) | Romance Scammer 'Alla Morgan' Allegedly Exploits Deepfake Technology to Defraud Victim of £17,000 | Medium | LLM07 | ASI09 |  |
+| 9,939 | 2024-12-16 | [`INC-03483`](docs/incidents/2024.md#inc-03483) | AI Voice Cloning of Ari Melber Allegedly Exploited in Scam Targeting Elderly Woman | Medium | LLM07 | ASI09 |  |
+| 9,940 | 2024-12-16 | [`INC-03874`](docs/incidents/2024.md#inc-03874) | HTML/Nomani Deepfake Phishing Campaigns Allegedly Use AI-Generated Content to Defraud Social Media Users | High | LLM07 | ASI09 |  |
+| 9,941 | 2024-12-16 | [`INC-04201`](docs/incidents/2024.md#inc-04201) | Serbian Authorities Allegedly Used AI-Powered Cellebrite Tools to Unlock Journalist’s Phone and Install Spywa… | Medium | LLM07 | ASI09 |  |
+| 9,942 | 2024-12-13 | [`INC-03973`](docs/incidents/2024.md#inc-03973) | Matryoshka Campaign Allegedly Uses Deepfakes to Impersonate Academics for Pro-Russian Propaganda | Medium | LLM07 | ASI09 |  |
+| 9,943 | 2024-12-13 | [`INC-04155`](docs/incidents/2024.md#inc-04155) | Reported Deepfake Video of Elon Musk Announcing $20 Million Cryptocurrency Giveaway Circulating on Social Med… | Medium | LLM07 | ASI09 |  |
+| 9,944 | 2024-12-12 | [`INC-03704`](docs/incidents/2024.md#inc-03704) | Deepfake Cryptocurrency Scam Allegedly Impersonates Italian President Sergio Mattarella and Prime Minister Gi… | Medium | LLM07 | ASI09 |  |
+| 9,945 | 2024-12-11 | [`INC-03399`](docs/incidents/2024.md#inc-03399) | One in Six Congresswomen Have Reportedly Been Targeted by AI-Generated Nonconsensual Intimate Imagery | High | LLM07 | ASI09 |  |
+| 9,946 | 2024-12-10 | [`INC-03528`](docs/incidents/2024.md#inc-03528) | YouTube Algorithms Allegedly Amplify Eating Disorder Content to Adolescent Girls | High | LLM07, LLM10 | ASI09 |  |
+| 9,947 | 2024-12-09 | [`INC-04187`](docs/incidents/2024.md#inc-04187) | Scammers Reportedly Using Deepfakes of Health Experts and Public Figures in Australia to Sell Health Suppleme… | Medium | LLM07 | ASI09 |  |
 | 9,948 | 2024-12-06 | [`INC-03975`](docs/incidents/2024.md#inc-03975) | Meeten Malware Campaign Reportedly Undermines Web3 Security Using AI-Legitimized Branding | High | LLM02, LLM07 | ASI02, ASI09 |  |
-| 9,949 | 2024-12-01 | [`INC-04056`](docs/incidents/2024.md#inc-04056) | Ohio Man Pleaded Guilty after Prosecutors Alleged He Used AI to Create and Distribute Nonconsensual Intimate-… | Critical | LLM07 | ASI09 |  |
-| 9,950 | 2024-12-01 | [`INC-04120`](docs/incidents/2024.md#inc-04120) | Purported Deepfake Nude Images of Students Circulated Without Consent at Valencia Educational Institute | Critical | LLM07 | ASI09 |  |
+| 9,949 | 2024-12-01 | [`INC-04056`](docs/incidents/2024.md#inc-04056) | Ohio Man Pleaded Guilty after Prosecutors Alleged He Used AI to Create and Distribute Nonconsensual Intimate-… | High | LLM07 | ASI09 |  |
+| 9,950 | 2024-12-01 | [`INC-04120`](docs/incidents/2024.md#inc-04120) | Purported Deepfake Nude Images of Students Circulated Without Consent at Valencia Educational Institute | High | LLM07 | ASI09 |  |
 | 9,951 | 2024-12 | [`INC-10732`](docs/incidents/2024.md#inc-10732) | @intlify/shared Prototype Pollution vulnerability | Medium |  |  | `CVE-2024-52810` |
 | 9,952 | 2024-12 | [`INC-03428`](docs/incidents/2024.md#inc-03428) | A security issue exists in Vertex Gemini API for customers using VPC-SC. | Medium |  |  | `CVE-2024-12236` |
 | 9,953 | 2024-12 | [`INC-10730`](docs/incidents/2024.md#inc-10730) | Access to Archived Argo Workflows with Fake Token in `client` mode | Medium |  |  | `CVE-2024-53862` |
@@ -10135,23 +10135,23 @@ All **16,110** incidents in a single table, newest-first. Each `INC-*****` link 
 | 10,002 | 2024-12 | [`INC-10734`](docs/incidents/2024.md#inc-10734) | veraPDF CLI has potential XXE (XML External Entity Injection) vulnerability | Low |  |  | `CVE-2024-52800` |
 | 10,003 | 2024-12 | [`INC-10729`](docs/incidents/2024.md#inc-10729) | Vitess allows HTML injection in /debug/querylogz & /debug/env | Medium |  |  | `CVE-2024-53257` |
 | 10,004 | 2024-12 | [`INC-10723`](docs/incidents/2024.md#inc-10723) | Winter CMS Modules allows a sandbox bypass in Twig templates leading to data modification and deletion | High |  |  | `CVE-2024-54149` |
-| 10,005 | 2024-11-30 | [`INC-04026`](docs/incidents/2024.md#inc-04026) | Names Linked to Defamation Lawsuits Reportedly Spur Filtering Errors in ChatGPT's Name Recognition | Medium | LLM10 | ASI08 |  |
+| 10,005 | 2024-11-30 | [`INC-04026`](docs/incidents/2024.md#inc-04026) | Names Linked to Defamation Lawsuits Reportedly Spur Filtering Errors in ChatGPT's Name Recognition | Low | LLM10 | ASI08 |  |
 | 10,006 | 2024-11-25 | [`INC-17246`](docs/incidents/2024.md#inc-17246) | ISWAP Reportedly Used AI Guidance to Breach Nigerian Military Base Defenses by Motorcycle | High |  |  |  |
 | 10,007 | 2024-11-25 | [`INC-03527`](docs/incidents/2024.md#inc-03527) | Navigation App Allegedly Directs Car Over Damaged Bridge in Uttar Pradesh, Resulting in Three Deaths | Critical | LLM10 | ASI08 |  |
-| 10,008 | 2024-11-24 | [`INC-03722`](docs/incidents/2024.md#inc-03722) | Deepfake Videos Allegedly Used to Defraud Canadian Immigrants Out of Thousands of Dollars | High | LLM07 | ASI09 |  |
-| 10,009 | 2024-11-23 | [`INC-03787`](docs/incidents/2024.md#inc-03787) | Florida Woman Reportedly Jailed After Ex-Boyfriend Allegedly Submitted AI-Fabricated Text Screenshot as Bond-… | Medium | LLM07 | ASI09 |  |
-| 10,010 | 2024-11-21 | [`INC-04365`](docs/incidents/2024.md#inc-04365) | Yahoo Boys and Scammers from Morocco Allegedly Target U.S. Widows and Vulnerable Individuals with 'Artificial… | Medium | LLM07 | ASI09 |  |
-| 10,011 | 2024-11-20 | [`INC-03525`](docs/incidents/2024.md#inc-03525) | Generative AI Plagiarism Incident at Hingham High School Reportedly Tied to Inaccurate Citation Outputs from… | Medium | LLM07 | ASI09 |  |
-| 10,012 | 2024-11-20 | [`INC-04115`](docs/incidents/2024.md#inc-04115) | Purported AI-Generated Video Depicts Trump Urging Release of Nigerian Separatist Leader Nnamdi Kanu | High | LLM07 | ASI09 |  |
-| 10,013 | 2024-11-19 | [`INC-03684`](docs/incidents/2024.md#inc-03684) | Corinth School District Educator in Mississippi Allegedly Used AI to Generate CSAM of Students | Critical | LLM07 | ASI09 |  |
-| 10,014 | 2024-11-14 | [`INC-03539`](docs/incidents/2024.md#inc-03539) | Alleged AI-Generated Scam Uses Bank of Cyprus Branding to Solicit Investments | High | LLM07 | ASI09 |  |
-| 10,015 | 2024-11-14 | [`INC-04236`](docs/incidents/2024.md#inc-04236) | Students of Richland School District in Cambria County, Pennsylvania Allegedly Used AI to Generate Obscene Im… | Critical | LLM07 | ASI09 |  |
-| 10,016 | 2024-11-13 | [`INC-03828`](docs/incidents/2024.md#inc-03828) | Google's Gemini Allegedly Generates Threatening Response in Routine Query | High | LLM07, LLM10 | ASI09 |  |
-| 10,017 | 2024-11-04 | [`INC-04295`](docs/incidents/2024.md#inc-04295) | TikTok Algorithms Allegedly Linked to Minors' Exposure to Harmful Content | Critical | LLM07, LLM10 | ASI09 |  |
-| 10,018 | 2024-11-03 | [`INC-04130`](docs/incidents/2024.md#inc-04130) | Purportedly AI-Generated Video Allegedly Depicts Martin Luther King Jr. Supporting Donald Trump | High | LLM07 | ASI09 |  |
-| 10,019 | 2024-11-02 | [`INC-04158`](docs/incidents/2024.md#inc-04158) | Reportedly Fake CNN Broadcast Allegedly Used to Spread False Texas Election Results | High | LLM07 | ASI09 |  |
-| 10,020 | 2024-11-01 | [`INC-03546`](docs/incidents/2024.md#inc-03546) | Alleged Fake Citations Undermine Expert Testimony in Minnesota Deepfake Law Case | Medium | LLM07 | ASI09 |  |
-| 10,021 | 2024-11-01 | [`INC-03723`](docs/incidents/2024.md#inc-03723) | Deepfake Videos of Barbara O’Neill Allegedly Used in Health Scam Targeting Social Media Users | High | LLM07 | ASI09 |  |
+| 10,008 | 2024-11-24 | [`INC-03722`](docs/incidents/2024.md#inc-03722) | Deepfake Videos Allegedly Used to Defraud Canadian Immigrants Out of Thousands of Dollars | Medium | LLM07 | ASI09 |  |
+| 10,009 | 2024-11-23 | [`INC-03787`](docs/incidents/2024.md#inc-03787) | Florida Woman Reportedly Jailed After Ex-Boyfriend Allegedly Submitted AI-Fabricated Text Screenshot as Bond-… | Low | LLM07 | ASI09 |  |
+| 10,010 | 2024-11-21 | [`INC-04365`](docs/incidents/2024.md#inc-04365) | Yahoo Boys and Scammers from Morocco Allegedly Target U.S. Widows and Vulnerable Individuals with 'Artificial… | Critical | LLM07 | ASI09 |  |
+| 10,011 | 2024-11-20 | [`INC-03525`](docs/incidents/2024.md#inc-03525) | Generative AI Plagiarism Incident at Hingham High School Reportedly Tied to Inaccurate Citation Outputs from… | Low | LLM07 | ASI09 |  |
+| 10,012 | 2024-11-20 | [`INC-04115`](docs/incidents/2024.md#inc-04115) | Purported AI-Generated Video Depicts Trump Urging Release of Nigerian Separatist Leader Nnamdi Kanu | Medium | LLM07 | ASI09 |  |
+| 10,013 | 2024-11-19 | [`INC-03684`](docs/incidents/2024.md#inc-03684) | Corinth School District Educator in Mississippi Allegedly Used AI to Generate CSAM of Students | High | LLM07 | ASI09 |  |
+| 10,014 | 2024-11-14 | [`INC-03539`](docs/incidents/2024.md#inc-03539) | Alleged AI-Generated Scam Uses Bank of Cyprus Branding to Solicit Investments | Medium | LLM07 | ASI09 |  |
+| 10,015 | 2024-11-14 | [`INC-04236`](docs/incidents/2024.md#inc-04236) | Students of Richland School District in Cambria County, Pennsylvania Allegedly Used AI to Generate Obscene Im… | High | LLM07 | ASI09 |  |
+| 10,016 | 2024-11-13 | [`INC-03828`](docs/incidents/2024.md#inc-03828) | Google's Gemini Allegedly Generates Threatening Response in Routine Query | Medium | LLM07, LLM10 | ASI09 |  |
+| 10,017 | 2024-11-04 | [`INC-04295`](docs/incidents/2024.md#inc-04295) | TikTok Algorithms Allegedly Linked to Minors' Exposure to Harmful Content | High | LLM07, LLM10 | ASI09 |  |
+| 10,018 | 2024-11-03 | [`INC-04130`](docs/incidents/2024.md#inc-04130) | Purportedly AI-Generated Video Allegedly Depicts Martin Luther King Jr. Supporting Donald Trump | Medium | LLM07 | ASI09 |  |
+| 10,019 | 2024-11-02 | [`INC-04158`](docs/incidents/2024.md#inc-04158) | Reportedly Fake CNN Broadcast Allegedly Used to Spread False Texas Election Results | Medium | LLM07 | ASI09 |  |
+| 10,020 | 2024-11-01 | [`INC-03546`](docs/incidents/2024.md#inc-03546) | Alleged Fake Citations Undermine Expert Testimony in Minnesota Deepfake Law Case | Low | LLM07 | ASI09 |  |
+| 10,021 | 2024-11-01 | [`INC-03723`](docs/incidents/2024.md#inc-03723) | Deepfake Videos of Barbara O’Neill Allegedly Used in Health Scam Targeting Social Media Users | Medium | LLM07 | ASI09 |  |
 | 10,022 | 2024-11 | [`INC-10766`](docs/incidents/2024.md#inc-10766) | .NET Denial of Service Vulnerability | High |  |  | `CVE-2024-43499` |
 | 10,023 | 2024-11 | [`INC-10765`](docs/incidents/2024.md#inc-10765) | .NET Remote Code Execution Vulnerability | Critical |  |  | `CVE-2023-21808` (+6) |
 | 10,024 | 2024-11 | [`INC-10746`](docs/incidents/2024.md#inc-10746) | @dapperduckling/keycloak-connector-server has Reflected XSS Vulnerability in Authentication Flow URL Handling | Medium |  |  | `CVE-2024-53843` |
@@ -10205,42 +10205,42 @@ All **16,110** incidents in a single table, newest-first. Each `INC-*****` link 
 | 10,072 | 2024-11 | [`INC-15131`](docs/incidents/2024.md#inc-15131) | XSS and Open Redirect via SVG File Upload in parisneo/lollms-webui (CVE-2024-5125) | High |  |  | `CVE-2024-5125` |
 | 10,073 | 2024-11 | [`INC-10755`](docs/incidents/2024.md#inc-10755) | XXE in PHPSpreadsheet's XLSX reader | High | LLM02 |  | `CVE-2024-45293` (+2) |
 | 10,074 | 2024-11 | [`INC-10745`](docs/incidents/2024.md#inc-10745) | zenml-io/zenml version 0.56.4 is vulnerable to an account takeover due to the lack of rate-limiting in the pa… | Medium |  |  | `CVE-2024-4311` |
-| 10,075 | 2024-10-31 | [`INC-03488`](docs/incidents/2024.md#inc-03488) | AI-Generated Airline Reviews Allegedly Mislead Consumers and Undermine Trust | High | LLM07 | ASI09 |  |
-| 10,076 | 2024-10-30 | [`INC-03468`](docs/incidents/2024.md#inc-03468) | AI Models Reportedly Found to Provide Misinformation on Election Processes in Spanish | High | LLM07 | ASI09 |  |
-| 10,077 | 2024-10-30 | [`INC-03610`](docs/incidents/2024.md#inc-03610) | Blogger Milagro Gramz Allegedly Promoted AI-Generated Pornographic Deepfake Targeting Megan Thee Stallion | High | LLM07 | ASI09 |  |
-| 10,078 | 2024-10-28 | [`INC-03534`](docs/incidents/2024.md#inc-03534) | Alaska Education Department Reportedly Published Policy Featuring Erroneous AI-Generated Citations | Medium | LLM07 | ASI09 |  |
-| 10,079 | 2024-10-26 | [`INC-03481`](docs/incidents/2024.md#inc-03481) | AI Transcription Tool Whisper Reportedly Inserting Fabricated Content in Medical Transcripts | High | LLM07 | ASI09 |  |
-| 10,080 | 2024-10-25 | [`INC-04175`](docs/incidents/2024.md#inc-04175) | Salt Lake City Police Chief Mike Brown's Voice and Image Misused in AI-Generated Scam | High | LLM07 | ASI09 |  |
+| 10,075 | 2024-10-31 | [`INC-03488`](docs/incidents/2024.md#inc-03488) | AI-Generated Airline Reviews Allegedly Mislead Consumers and Undermine Trust | Medium | LLM07 | ASI09 |  |
+| 10,076 | 2024-10-30 | [`INC-03468`](docs/incidents/2024.md#inc-03468) | AI Models Reportedly Found to Provide Misinformation on Election Processes in Spanish | Medium | LLM07 | ASI09 |  |
+| 10,077 | 2024-10-30 | [`INC-03610`](docs/incidents/2024.md#inc-03610) | Blogger Milagro Gramz Allegedly Promoted AI-Generated Pornographic Deepfake Targeting Megan Thee Stallion | Medium | LLM07 | ASI09 |  |
+| 10,078 | 2024-10-28 | [`INC-03534`](docs/incidents/2024.md#inc-03534) | Alaska Education Department Reportedly Published Policy Featuring Erroneous AI-Generated Citations | Low | LLM07 | ASI09 |  |
+| 10,079 | 2024-10-26 | [`INC-03481`](docs/incidents/2024.md#inc-03481) | AI Transcription Tool Whisper Reportedly Inserting Fabricated Content in Medical Transcripts | Medium | LLM07 | ASI09 |  |
+| 10,080 | 2024-10-25 | [`INC-04175`](docs/incidents/2024.md#inc-04175) | Salt Lake City Police Chief Mike Brown's Voice and Image Misused in AI-Generated Scam | Medium | LLM07 | ASI09 |  |
 | 10,081 | 2024-10-24 | [`INC-03624`](docs/incidents/2024.md#inc-03624) | Character.ai Chatbots Allegedly Misrepresent George Floyd on User-Generated Platform | Critical | LLM07, LLM10 | ASI09 |  |
 | 10,082 | 2024-10-24 | [`INC-03697`](docs/incidents/2024.md#inc-03697) | Data Destruction via Indirect Prompt Injection Targeting Claude Computer-Use | High |  |  |  |
-| 10,083 | 2024-10-23 | [`INC-04054`](docs/incidents/2024.md#inc-04054) | NYC Subway AI Weapons Scanners Yield High False Positive Rate and Detect No Guns in Month-Long Pilot Test | High | LLM10 | ASI08 |  |
-| 10,084 | 2024-10-23 | [`INC-04112`](docs/incidents/2024.md#inc-04112) | Purported AI-Generated Content Circulates Widely in Sudan Amid Civil Conflict and Information Vacuum | Medium | LLM07 | ASI09 |  |
-| 10,085 | 2024-10-21 | [`INC-03523`](docs/incidents/2024.md#inc-03523) | Polish Radio Station Replaces Human Hosts with AI-Generated Presenters to Simulate Interviewing Deceased Poet… | Medium |  |  |  |
-| 10,086 | 2024-10-18 | [`INC-03460`](docs/incidents/2024.md#inc-03460) | AI Detection Tools Allegedly Misidentify Neurodivergent and ESL Students' Work as AI-Generated in Academic Se… | High | LLM10 | ASI08 |  |
-| 10,087 | 2024-10-18 | [`INC-03870`](docs/incidents/2024.md#inc-03870) | High School Student in Córdoba, Argentina Accused of Using AI to Generate Explicit Images of Classmates | Critical | LLM07 | ASI09 |  |
-| 10,088 | 2024-10-17 | [`INC-04336`](docs/incidents/2024.md#inc-04336) | Video with Reportedly AI-Generated Media Purported to Show Croatian Physician Alemka Markotić Endorsing Hondr… | High | LLM07 | ASI09 |  |
-| 10,089 | 2024-10-15 | [`INC-03536`](docs/incidents/2024.md#inc-03536) | Algorithmic Bias in French Welfare System Allegedly Discriminates Against Marginalized Groups | Medium | LLM07, LLM10 | ASI09 |  |
-| 10,090 | 2024-10-15 | [`INC-03522`](docs/incidents/2024.md#inc-03522) | Alleged AI-Generated Photo Alteration Leads to Inappropriate Modifications in Speaker's Conference Picture | Medium | LLM07, LLM10 | ASI09 |  |
-| 10,091 | 2024-10-15 | [`INC-03547`](docs/incidents/2024.md#inc-03547) | Alleged License Plate Recognition Errors in Christchurch Lead to Wrongful Parking Fines | Medium | LLM10 | ASI08 |  |
-| 10,092 | 2024-10-15 | [`INC-04124`](docs/incidents/2024.md#inc-04124) | Purported Face‑Swap Technology Reportedly Used to Circumvent Financial Platform's Facial Recognition Security… | Critical | LLM07 | ASI09 |  |
-| 10,093 | 2024-10-14 | [`INC-04096`](docs/incidents/2024.md#inc-04096) | Portland Water Bureau SERVUS Algorithm Reportedly Allocates Utility Bill Discount to High-Wealth Consumer | High | LLM10 | ASI08 |  |
-| 10,094 | 2024-10-13 | [`INC-04329`](docs/incidents/2024.md#inc-04329) | Uruguayan TV Program Santo y Seña Uses a Deepfake of Political Candidate Yamandú Orsi Without His Consent | Medium | LLM07 | ASI09 |  |
-| 10,095 | 2024-10-11 | [`INC-03905`](docs/incidents/2024.md#inc-03905) | Infinite Campus AI-Driven Student Risk Model Leads to Cuts in Support for Nevada's Low-Income Schools | Critical | LLM07, LLM10 | ASI09 |  |
-| 10,096 | 2024-10-10 | [`INC-04126`](docs/incidents/2024.md#inc-04126) | Purportedly AI-Altered Fake Nude Images of High School Girls and Women Reportedly Created and Disseminated in… | High | LLM07 | ASI09 |  |
+| 10,083 | 2024-10-23 | [`INC-04054`](docs/incidents/2024.md#inc-04054) | NYC Subway AI Weapons Scanners Yield High False Positive Rate and Detect No Guns in Month-Long Pilot Test | Medium | LLM10 | ASI08 |  |
+| 10,084 | 2024-10-23 | [`INC-04112`](docs/incidents/2024.md#inc-04112) | Purported AI-Generated Content Circulates Widely in Sudan Amid Civil Conflict and Information Vacuum | Critical | LLM07 | ASI09 |  |
+| 10,085 | 2024-10-21 | [`INC-03523`](docs/incidents/2024.md#inc-03523) | Polish Radio Station Replaces Human Hosts with AI-Generated Presenters to Simulate Interviewing Deceased Poet… | Low |  |  |  |
+| 10,086 | 2024-10-18 | [`INC-03460`](docs/incidents/2024.md#inc-03460) | AI Detection Tools Allegedly Misidentify Neurodivergent and ESL Students' Work as AI-Generated in Academic Se… | Medium | LLM10 | ASI08 |  |
+| 10,087 | 2024-10-18 | [`INC-03870`](docs/incidents/2024.md#inc-03870) | High School Student in Córdoba, Argentina Accused of Using AI to Generate Explicit Images of Classmates | High | LLM07 | ASI09 |  |
+| 10,088 | 2024-10-17 | [`INC-04336`](docs/incidents/2024.md#inc-04336) | Video with Reportedly AI-Generated Media Purported to Show Croatian Physician Alemka Markotić Endorsing Hondr… | Medium | LLM07 | ASI09 |  |
+| 10,089 | 2024-10-15 | [`INC-03536`](docs/incidents/2024.md#inc-03536) | Algorithmic Bias in French Welfare System Allegedly Discriminates Against Marginalized Groups | Critical | LLM07, LLM10 | ASI09 |  |
+| 10,090 | 2024-10-15 | [`INC-03522`](docs/incidents/2024.md#inc-03522) | Alleged AI-Generated Photo Alteration Leads to Inappropriate Modifications in Speaker's Conference Picture | Low | LLM07, LLM10 | ASI09 |  |
+| 10,091 | 2024-10-15 | [`INC-03547`](docs/incidents/2024.md#inc-03547) | Alleged License Plate Recognition Errors in Christchurch Lead to Wrongful Parking Fines | Low | LLM10 | ASI08 |  |
+| 10,092 | 2024-10-15 | [`INC-04124`](docs/incidents/2024.md#inc-04124) | Purported Face‑Swap Technology Reportedly Used to Circumvent Financial Platform's Facial Recognition Security… | High | LLM07 | ASI09 |  |
+| 10,093 | 2024-10-14 | [`INC-04096`](docs/incidents/2024.md#inc-04096) | Portland Water Bureau SERVUS Algorithm Reportedly Allocates Utility Bill Discount to High-Wealth Consumer | Medium | LLM10 | ASI08 |  |
+| 10,094 | 2024-10-13 | [`INC-04329`](docs/incidents/2024.md#inc-04329) | Uruguayan TV Program Santo y Seña Uses a Deepfake of Political Candidate Yamandú Orsi Without His Consent | Low | LLM07 | ASI09 |  |
+| 10,095 | 2024-10-11 | [`INC-03905`](docs/incidents/2024.md#inc-03905) | Infinite Campus AI-Driven Student Risk Model Leads to Cuts in Support for Nevada's Low-Income Schools | High | LLM07, LLM10 | ASI09 |  |
+| 10,096 | 2024-10-10 | [`INC-04126`](docs/incidents/2024.md#inc-04126) | Purportedly AI-Altered Fake Nude Images of High School Girls and Women Reportedly Created and Disseminated in… | Medium | LLM07 | ASI09 |  |
 | 10,097 | 2024-10-09 | [`INC-04101`](docs/incidents/2024.md#inc-04101) | ProKYC Tool Allegedly Facilitates Deepfake-Based Account Fraud on Cryptocurrency Exchanges | High | LLM07 | ASI09 |  |
-| 10,098 | 2024-10-08 | [`INC-03470`](docs/incidents/2024.md#inc-03470) | AI News Site Hoodline San Jose Erroneously Misidentifies San Mateo District Attorney as Murder Suspect | High | LLM07 | ASI09 |  |
-| 10,099 | 2024-10-08 | [`INC-03540`](docs/incidents/2024.md#inc-03540) | Alleged AI-Powered Call Center Breach Exposes Over 10 Million Conversations in the Middle East | Critical | LLM02 | ASI03 |  |
+| 10,098 | 2024-10-08 | [`INC-03470`](docs/incidents/2024.md#inc-03470) | AI News Site Hoodline San Jose Erroneously Misidentifies San Mateo District Attorney as Murder Suspect | Medium | LLM07 | ASI09 |  |
+| 10,099 | 2024-10-08 | [`INC-03540`](docs/incidents/2024.md#inc-03540) | Alleged AI-Powered Call Center Breach Exposes Over 10 Million Conversations in the Middle East | High | LLM02 | ASI03 |  |
 | 10,100 | 2024-10-08 | [`INC-17371`](docs/incidents/2024.md#inc-17371) | Purported AI Impersonations of Executives Allegedly Helped Defraud Companies Worldwide of About $129 Million | Medium | LLM07 | ASI09 |  |
 | 10,101 | 2024-10-07 | [`INC-04127`](docs/incidents/2024.md#inc-04127) | Purportedly AI-Driven Phishing Scam Uses Spoofed Google Call to Attempt Gmail Breach of Security Expert | High | LLM07 | ASI09 |  |
-| 10,102 | 2024-10-06 | [`INC-04094`](docs/incidents/2024.md#inc-04094) | Police Use of Facial Recognition Software Causes Wrongful Arrests Without Defendant Knowledge | Medium | LLM07, LLM10 | ASI09 |  |
-| 10,103 | 2024-10-02 | [`INC-03451`](docs/incidents/2024.md#inc-03451) | AI Avatar of Murder Victim Created Without Consent on Character.ai Platform | Medium | LLM02, LLM07 | ASI03, ASI09 |  |
+| 10,102 | 2024-10-06 | [`INC-04094`](docs/incidents/2024.md#inc-04094) | Police Use of Facial Recognition Software Causes Wrongful Arrests Without Defendant Knowledge | Critical | LLM07, LLM10 | ASI09 |  |
+| 10,103 | 2024-10-02 | [`INC-03451`](docs/incidents/2024.md#inc-03451) | AI Avatar of Murder Victim Created Without Consent on Character.ai Platform | Low | LLM02, LLM07 | ASI03, ASI09 |  |
 | 10,104 | 2024-10-02 | [`INC-03507`](docs/incidents/2024.md#inc-03507) | AI-Powered Transcription Services Allegedly Leak Confidential Workplace Discussions | High | LLM02 | ASI03 |  |
-| 10,105 | 2024-10-02 | [`INC-03771`](docs/incidents/2024.md#inc-03771) | Fake AI 'Nudify' Sites Reportedly Linked to Malware Distribution by Russian Hacker Collective FIN7 | High | LLM07 | ASI09 |  |
+| 10,105 | 2024-10-02 | [`INC-03771`](docs/incidents/2024.md#inc-03771) | Fake AI 'Nudify' Sites Reportedly Linked to Malware Distribution by Russian Hacker Collective FIN7 | Medium | LLM07 | ASI09 |  |
 | 10,106 | 2024-10-01 | [`INC-17293`](docs/incidents/2024.md#inc-17293) | ChatGPT Was Reportedly Used to Plan Zürich-Oerlikon Knife Attack That Seriously Injured Three Five-Year-Old B… | Medium |  |  |  |
-| 10,107 | 2024-10-01 | [`INC-03931`](docs/incidents/2024.md#inc-03931) | L.A. Woman Reportedly Defrauded of $81,000 and $350,000 Condo Proceeds in Romance Scam Using Purported Deepfa… | High | LLM07 | ASI09 |  |
+| 10,107 | 2024-10-01 | [`INC-03931`](docs/incidents/2024.md#inc-03931) | L.A. Woman Reportedly Defrauded of $81,000 and $350,000 Condo Proceeds in Romance Scam Using Purported Deepfa… | Medium | LLM07 | ASI09 |  |
 | 10,108 | 2024-10-01 | [`INC-03950`](docs/incidents/2024.md#inc-03950) | Live Deepfake Image Injection to Evade Mobile KYC Verification | High |  |  |  |
-| 10,109 | 2024-10-01 | [`INC-04132`](docs/incidents/2024.md#inc-04132) | Purportedly AI-Manipulated Video Allegedly Targets Moldovan Economic Development Minister Dumitru Alaiba in E… | Medium | LLM07 | ASI09 |  |
-| 10,110 | 2024-10-01 | [`INC-04235`](docs/incidents/2024.md#inc-04235) | Students in Maltese Schools Reportedly Being Targeted by Deepfake Nudes | Critical | LLM07 | ASI09 |  |
+| 10,109 | 2024-10-01 | [`INC-04132`](docs/incidents/2024.md#inc-04132) | Purportedly AI-Manipulated Video Allegedly Targets Moldovan Economic Development Minister Dumitru Alaiba in E… | Critical | LLM07 | ASI09 |  |
+| 10,110 | 2024-10-01 | [`INC-04235`](docs/incidents/2024.md#inc-04235) | Students in Maltese Schools Reportedly Being Targeted by Deepfake Nudes | High | LLM07 | ASI09 |  |
 | 10,111 | 2024-10 | [`INC-10825`](docs/incidents/2024.md#inc-10825) | @saltcorn/server Remote Code Execution (RCE) / SQL injection via prototype pollution by manipulating `lang` a… | High |  |  |  |
 | 10,112 | 2024-10 | [`INC-03410`](docs/incidents/2024.md#inc-03410) | A Cross-Site Request Forgery (CSRF) vulnerability exists in the `install_comfyui` endpoint of the `lollms_com… | Medium |  |  | `CVE-2024-6673` |
 | 10,113 | 2024-10 | [`INC-14619`](docs/incidents/2024.md#inc-14619) | A prompt injection vulnerability in the chatbox of Blackbox AI v1.3.95 allows attackers to access and exfiltr… | High | LLM01 |  | `CVE-2024-48139` |
@@ -10340,33 +10340,33 @@ All **16,110** incidents in a single table, newest-first. Each `INC-*****` link 
 | 10,207 | 2024-10 | [`INC-10815`](docs/incidents/2024.md#inc-10815) | Wasmtime race condition could lead to WebAssembly control-flow integrity and type safety violations | Low |  |  | `CVE-2024-47813` |
 | 10,208 | 2024-10 | [`INC-17571`](docs/incidents/2024.md#inc-17571) | Wiz employees get deepfake voice messages from CEO | Medium | LLM07 |  |  |
 | 10,209 | 2024-10 | [`INC-04371`](docs/incidents/2024.md#inc-04371) | ZombAIs: Claude Computer Use Prompt Injection to C2 | Critical | LLM01, LLM03 | ASI02, ASI05, ASI10 |  |
-| 10,210 | 2024-09-30 | [`INC-04345`](docs/incidents/2024.md#inc-04345) | Waymo Driverless Taxi Allegedly Stalled During Pedestrian Harassment Incident in San Francisco | Medium | LLM03 | ASI09 |  |
-| 10,211 | 2024-09-28 | [`INC-03919`](docs/incidents/2024.md#inc-03919) | Jennifer Aniston’s Likeness Allegedly Exploited in Purported Deepfake Collagen Supplement Promotion | High | LLM07 | ASI09 |  |
+| 10,210 | 2024-09-30 | [`INC-04345`](docs/incidents/2024.md#inc-04345) | Waymo Driverless Taxi Allegedly Stalled During Pedestrian Harassment Incident in San Francisco | Low | LLM03 | ASI09 |  |
+| 10,211 | 2024-09-28 | [`INC-03919`](docs/incidents/2024.md#inc-03919) | Jennifer Aniston’s Likeness Allegedly Exploited in Purported Deepfake Collagen Supplement Promotion | Medium | LLM07 | ASI09 |  |
 | 10,212 | 2024-09-25 | [`INC-03655`](docs/incidents/2024.md#inc-03655) | ChatGPT Reportedly Introduces Errors in Critical Child Protection Court Report | High | LLM02 | ASI03 |  |
 | 10,213 | 2024-09-25 | [`INC-08174`](docs/incidents/2024.md#inc-08174) | Russian Influence Operation Allegedly Uses AI to Create Fake Kamala Harris Campaign Website and Rhino-Hunting… | Critical | LLM03, LLM07 | ASI02, ASI09 |  |
 | 10,214 | 2024-09-25 | [`INC-04309`](docs/incidents/2024.md#inc-04309) | Two Members of Highline Public Schools Community in King County, Washington Reportedly Targeted in Deepfake K… | Critical | LLM07 | ASI05, ASI09, ASI10 |  |
-| 10,215 | 2024-09-24 | [`INC-04129`](docs/incidents/2024.md#inc-04129) | Purportedly AI-Generated Images Reportedly Spread Misinformation During Hurricane Helene Response | High | LLM07 | ASI09 |  |
-| 10,216 | 2024-09-23 | [`INC-04182`](docs/incidents/2024.md#inc-04182) | Scammers Allegedly Use AI-Generated Avatars to Impersonate Friends in Houston, Texas and Solicit Money | High | LLM07 | ASI09 |  |
-| 10,217 | 2024-09-20 | [`INC-08182`](docs/incidents/2024.md#inc-08182) | Reported False Legal Citations in South African Case Mavundla v. MEC Generated by Purported AI Tool | Medium | LLM07 | ASI09 |  |
-| 10,218 | 2024-09-19 | [`INC-03718`](docs/incidents/2024.md#inc-03718) | Deepfake Reportedly Used in Attempted Real Estate Fraud in Hallandale Beach, Florida | High | LLM07 | ASI09 |  |
-| 10,219 | 2024-09-19 | [`INC-04196`](docs/incidents/2024.md#inc-04196) | Senator Ben Cardin Reportedly Received a Purported Deepfake Zoom Call Impersonating Former Ukrainian Foreign… | High | LLM07 | ASI09 |  |
-| 10,220 | 2024-09-19 | [`INC-04226`](docs/incidents/2024.md#inc-04226) | Starship Technologies Delivery Robot Reportedly Injures Arizona State University Employee | Medium | LLM10 | ASI08 |  |
-| 10,221 | 2024-09-18 | [`INC-03498`](docs/incidents/2024.md#inc-03498) | AI-Generated Media Reportedly Used in Russian Disinformation Campaign in Moldova | High | LLM07 | ASI09 |  |
-| 10,222 | 2024-09-18 | [`INC-04090`](docs/incidents/2024.md#inc-04090) | Pieces Technologies' Clinical AI Systems Allegedly Marketed With Misleading Performance Claims | Medium | LLM07 | ASI09 |  |
-| 10,223 | 2024-09-15 | [`INC-04128`](docs/incidents/2024.md#inc-04128) | Purportedly AI-Generated Audio Allegedly Fabricates Biden's Admission of Role in Pakistani Political Crisis | High | LLM07 | ASI09 |  |
+| 10,215 | 2024-09-24 | [`INC-04129`](docs/incidents/2024.md#inc-04129) | Purportedly AI-Generated Images Reportedly Spread Misinformation During Hurricane Helene Response | Medium | LLM07 | ASI09 |  |
+| 10,216 | 2024-09-23 | [`INC-04182`](docs/incidents/2024.md#inc-04182) | Scammers Allegedly Use AI-Generated Avatars to Impersonate Friends in Houston, Texas and Solicit Money | Medium | LLM07 | ASI09 |  |
+| 10,217 | 2024-09-20 | [`INC-08182`](docs/incidents/2024.md#inc-08182) | Reported False Legal Citations in South African Case Mavundla v. MEC Generated by Purported AI Tool | Low | LLM07 | ASI09 |  |
+| 10,218 | 2024-09-19 | [`INC-03718`](docs/incidents/2024.md#inc-03718) | Deepfake Reportedly Used in Attempted Real Estate Fraud in Hallandale Beach, Florida | Medium | LLM07 | ASI09 |  |
+| 10,219 | 2024-09-19 | [`INC-04196`](docs/incidents/2024.md#inc-04196) | Senator Ben Cardin Reportedly Received a Purported Deepfake Zoom Call Impersonating Former Ukrainian Foreign… | Critical | LLM07 | ASI09 |  |
+| 10,220 | 2024-09-19 | [`INC-04226`](docs/incidents/2024.md#inc-04226) | Starship Technologies Delivery Robot Reportedly Injures Arizona State University Employee | Low | LLM10 | ASI08 |  |
+| 10,221 | 2024-09-18 | [`INC-03498`](docs/incidents/2024.md#inc-03498) | AI-Generated Media Reportedly Used in Russian Disinformation Campaign in Moldova | Medium | LLM07 | ASI09 |  |
+| 10,222 | 2024-09-18 | [`INC-04090`](docs/incidents/2024.md#inc-04090) | Pieces Technologies' Clinical AI Systems Allegedly Marketed With Misleading Performance Claims | Low | LLM07 | ASI09 |  |
+| 10,223 | 2024-09-15 | [`INC-04128`](docs/incidents/2024.md#inc-04128) | Purportedly AI-Generated Audio Allegedly Fabricates Biden's Admission of Role in Pakistani Political Crisis | Medium | LLM07 | ASI09 |  |
 | 10,224 | 2024-09-13 | [`INC-03688`](docs/incidents/2024.md#inc-03688) | Criminal Group Uses AI Deepfake Technology to Steal Personal Data in Hangzhou, Zhejiang | High | LLM07 | ASI09 |  |
-| 10,225 | 2024-09-13 | [`INC-04122`](docs/incidents/2024.md#inc-04122) | Purported Deepfake of Brian May Allegedly Exploited in Scam Offering Fake Queen Backstage Tickets | High | LLM07 | ASI09 |  |
-| 10,226 | 2024-09-09 | [`INC-03449`](docs/incidents/2024.md#inc-03449) | AI 'Nudify' Apps Used as Tools for Blackmail and Extortion | Critical | LLM07 | ASI09 |  |
-| 10,227 | 2024-09-09 | [`INC-03814`](docs/incidents/2024.md#inc-03814) | Google AI Error Prompts Parents to Use Fecal Matter in Child Training Exercise | High | LLM07 | ASI09 |  |
-| 10,228 | 2024-09-08 | [`INC-03757`](docs/incidents/2024.md#inc-03757) | ESPN's AI Coverage Reportedly Overlooks Alex Morgan in Her Final Match Recap | Medium | LLM10 | ASI08 |  |
-| 10,229 | 2024-09-04 | [`INC-03555`](docs/incidents/2024.md#inc-03555) | Amazon's Alexa Reportedly Shows Political Preference Error in Trump-Harris Presidential Race Queries | High | LLM07 | ASI09 |  |
+| 10,225 | 2024-09-13 | [`INC-04122`](docs/incidents/2024.md#inc-04122) | Purported Deepfake of Brian May Allegedly Exploited in Scam Offering Fake Queen Backstage Tickets | Medium | LLM07 | ASI09 |  |
+| 10,226 | 2024-09-09 | [`INC-03449`](docs/incidents/2024.md#inc-03449) | AI 'Nudify' Apps Used as Tools for Blackmail and Extortion | High | LLM07 | ASI09 |  |
+| 10,227 | 2024-09-09 | [`INC-03814`](docs/incidents/2024.md#inc-03814) | Google AI Error Prompts Parents to Use Fecal Matter in Child Training Exercise | Medium | LLM07 | ASI09 |  |
+| 10,228 | 2024-09-08 | [`INC-03757`](docs/incidents/2024.md#inc-03757) | ESPN's AI Coverage Reportedly Overlooks Alex Morgan in Her Final Match Recap | Low | LLM10 | ASI08 |  |
+| 10,229 | 2024-09-04 | [`INC-03555`](docs/incidents/2024.md#inc-03555) | Amazon's Alexa Reportedly Shows Political Preference Error in Trump-Harris Presidential Race Queries | Medium | LLM07 | ASI09 |  |
 | 10,230 | 2024-09-04 | [`INC-04025`](docs/incidents/2024.md#inc-04025) | Music Producer Michael Smith Reportedly Arrested for Allegedly Using AI-Generated Songs in $10 Million Stream… | Critical | LLM07 | ASI09 |  |
 | 10,231 | 2024-09-03 | [`INC-03403`](docs/incidents/2024.md#inc-03403) | 53% of American and British Businesses Report Attacks by AI-Powered Deepfake Scams in 2024 | Critical | LLM07 | ASI09 |  |
 | 10,232 | 2024-09-03 | [`INC-03669`](docs/incidents/2024.md#inc-03669) | Clearview AI Reportedly Faces $33.7 Million Fine for Violating GDPR with Biometric Data Harvesting | Critical | LLM02 | ASI03 |  |
-| 10,233 | 2024-09-03 | [`INC-04335`](docs/incidents/2024.md#inc-04335) | Video with Reportedly AI-Generated Media Purported to Show Croatian Neurosurgeon Josip Paladino Endorsing Ste… | High | LLM07 | ASI09 |  |
-| 10,234 | 2024-09-02 | [`INC-03608`](docs/incidents/2024.md#inc-03608) | Bias in AI Deepfake Detection Undermines Election Security in Global South | High | LLM07 | ASI09 |  |
-| 10,235 | 2024-09-02 | [`INC-03748`](docs/incidents/2024.md#inc-03748) | Elon Musk Reportedly Shared an AI-Generated Image Depicting Kamala Harris Dressed as a Communist Ruler | High | LLM07 | ASI09 |  |
-| 10,236 | 2024-09-01 | [`INC-03532`](docs/incidents/2024.md#inc-03532) | AkiraBot Reportedly Used OpenAI to Spam Website Chats and Contact Forms at Scale | High | LLM02, LLM07 | ASI03, ASI09 |  |
+| 10,233 | 2024-09-03 | [`INC-04335`](docs/incidents/2024.md#inc-04335) | Video with Reportedly AI-Generated Media Purported to Show Croatian Neurosurgeon Josip Paladino Endorsing Ste… | Medium | LLM07 | ASI09 |  |
+| 10,234 | 2024-09-02 | [`INC-03608`](docs/incidents/2024.md#inc-03608) | Bias in AI Deepfake Detection Undermines Election Security in Global South | Medium | LLM07 | ASI09 |  |
+| 10,235 | 2024-09-02 | [`INC-03748`](docs/incidents/2024.md#inc-03748) | Elon Musk Reportedly Shared an AI-Generated Image Depicting Kamala Harris Dressed as a Communist Ruler | Medium | LLM07 | ASI09 |  |
+| 10,236 | 2024-09-01 | [`INC-03532`](docs/incidents/2024.md#inc-03532) | AkiraBot Reportedly Used OpenAI to Spam Website Chats and Contact Forms at Scale | Medium | LLM02, LLM07 | ASI03, ASI09 |  |
 | 10,237 | 2024-09 | [`INC-10844`](docs/incidents/2024.md#inc-10844) | Agnai File Disclosure Vulnerability: JSON via Path Traversal | Low |  |  | `CVE-2024-47170` |
 | 10,238 | 2024-09 | [`INC-10843`](docs/incidents/2024.md#inc-10843) | Agnai vulnerable to Relative Path Traversal in Image Upload | Low |  |  | `CVE-2024-47171` |
 | 10,239 | 2024-09 | [`INC-10845`](docs/incidents/2024.md#inc-10845) | Agnai vulnerable to Remote Code Execution via JS Upload using Directory Traversal | Critical |  |  | `CVE-2024-47169` |
@@ -10449,31 +10449,31 @@ All **16,110** incidents in a single table, newest-first. Each `INC-*****` link 
 | 10,316 | 2024-09 | [`INC-04337`](docs/incidents/2024.md#inc-04337) | Vim — Vulnerability (CVE-2024-45306) | Medium |  |  | `CVE-2024-45306` |
 | 10,317 | 2024-09 | [`INC-10864`](docs/incidents/2024.md#inc-10864) | Vite DOM Clobbering gadget found in vite bundled scripts that leads to XSS | Medium |  |  | `CVE-2024-45812` |
 | 10,318 | 2024-08-28 | [`INC-14328`](docs/incidents/2024.md#inc-14328) | National Company Law Tribunal Reportedly Relied on AI-Hallucinated Precedents in Pooja Ramesh Singh v. Jammu… | Medium | LLM07 |  |  |
-| 10,319 | 2024-08-28 | [`INC-04133`](docs/incidents/2024.md#inc-04133) | Purportedly AI-Manipulated Video Reportedly Misrepresented Bulgarian DPS Figure Ahmed Dogan and Spread via Ti… | High | LLM07 | ASI09 |  |
-| 10,320 | 2024-08-27 | [`INC-04334`](docs/incidents/2024.md#inc-04334) | Video with Reportedly AI-Generated Media Purported to Show Croatian Immunologist Stipan Jonjić Promoting Anti… | High | LLM07 | ASI09 |  |
+| 10,319 | 2024-08-28 | [`INC-04133`](docs/incidents/2024.md#inc-04133) | Purportedly AI-Manipulated Video Reportedly Misrepresented Bulgarian DPS Figure Ahmed Dogan and Spread via Ti… | Medium | LLM07 | ASI09 |  |
+| 10,320 | 2024-08-27 | [`INC-04334`](docs/incidents/2024.md#inc-04334) | Video with Reportedly AI-Generated Media Purported to Show Croatian Immunologist Stipan Jonjić Promoting Anti… | Medium | LLM07 | ASI09 |  |
 | 10,321 | 2024-08-26 | [`INC-13040`](docs/incidents/2024.md#inc-13040) | Florida Police Reportedly Wrongfully Arrested Commercial Crabber Robert Dillon After Allegedly False Facial R… | High |  |  |  |
-| 10,322 | 2024-08-23 | [`INC-03802`](docs/incidents/2024.md#inc-03802) | Generative AI Allegedly Used to Facilitate $255,000 Real Estate Fraud Scheme | High | LLM07 | ASI09 |  |
-| 10,323 | 2024-08-23 | [`INC-03518`](docs/incidents/2024.md#inc-03518) | Joint Base Elmendorf-Richardson Soldier Faces Allegations of Using AI to Generate Child Pornography | Critical | LLM07 | ASI09 |  |
-| 10,324 | 2024-08-21 | [`INC-03517`](docs/incidents/2024.md#inc-03517) | Megalopolis Trailer Included Fake AI-Generated Quotes Attributed to Film Critics | High | LLM07 | ASI09 |  |
-| 10,325 | 2024-08-20 | [`INC-03632`](docs/incidents/2024.md#inc-03632) | Chatbot in Workplace Training at Bunbury Prison Reveals Real Names in Sexual Harassment Case | Medium | LLM02, LLM03 | ASI01, ASI03 |  |
+| 10,322 | 2024-08-23 | [`INC-03802`](docs/incidents/2024.md#inc-03802) | Generative AI Allegedly Used to Facilitate $255,000 Real Estate Fraud Scheme | Medium | LLM07 | ASI09 |  |
+| 10,323 | 2024-08-23 | [`INC-03518`](docs/incidents/2024.md#inc-03518) | Joint Base Elmendorf-Richardson Soldier Faces Allegations of Using AI to Generate Child Pornography | High | LLM07 | ASI09 |  |
+| 10,324 | 2024-08-21 | [`INC-03517`](docs/incidents/2024.md#inc-03517) | Megalopolis Trailer Included Fake AI-Generated Quotes Attributed to Film Critics | Medium | LLM07 | ASI09 |  |
+| 10,325 | 2024-08-20 | [`INC-03632`](docs/incidents/2024.md#inc-03632) | Chatbot in Workplace Training at Bunbury Prison Reveals Real Names in Sexual Harassment Case | Low | LLM02, LLM03 | ASI01, ASI03 |  |
 | 10,326 | 2024-08-20 | [`INC-04208`](docs/incidents/2024.md#inc-04208) | Slack AI indirect injection via channel content | Critical | LLM01, LLM02, LLM03, LLM09 | ASI01, ASI02, ASI06, ASI09 |  |
-| 10,327 | 2024-08-18 | [`INC-03465`](docs/incidents/2024.md#inc-03465) | AI Image of Kamala Harris at DNC with Communist Flags Circulated by Trump | High | LLM07 | ASI09 |  |
-| 10,328 | 2024-08-18 | [`INC-04302`](docs/incidents/2024.md#inc-04302) | Trump Reportedly Shares Purportedly AI-Generated Images Falsely Suggesting Taylor Swift Endorsement | High | LLM07 | ASI09 |  |
-| 10,329 | 2024-08-16 | [`INC-03996`](docs/incidents/2024.md#inc-03996) | Microsoft Copilot Falsely Accuses Journalist Martin Bernklau of Crimes | High | LLM03, LLM07 | ASI01, ASI09 |  |
+| 10,327 | 2024-08-18 | [`INC-03465`](docs/incidents/2024.md#inc-03465) | AI Image of Kamala Harris at DNC with Communist Flags Circulated by Trump | Medium | LLM07 | ASI09 |  |
+| 10,328 | 2024-08-18 | [`INC-04302`](docs/incidents/2024.md#inc-04302) | Trump Reportedly Shares Purportedly AI-Generated Images Falsely Suggesting Taylor Swift Endorsement | Medium | LLM07 | ASI09 |  |
+| 10,329 | 2024-08-16 | [`INC-03996`](docs/incidents/2024.md#inc-03996) | Microsoft Copilot Falsely Accuses Journalist Martin Bernklau of Crimes | Medium | LLM03, LLM07 | ASI01, ASI09 |  |
 | 10,330 | 2024-08-15 | [`INC-03636`](docs/incidents/2024.md#inc-03636) | ChatGPT Allegedly Defamed Norwegian User by Inventing Child Homicide and Imprisonment | Critical | LLM07 | ASI09 |  |
-| 10,331 | 2024-08-15 | [`INC-04177`](docs/incidents/2024.md#inc-04177) | San Francisco City Attorney Sues Operators of AI Deepfake Pornography Websites for Violations of State and Fe… | Medium | LLM07 | ASI09 |  |
+| 10,331 | 2024-08-15 | [`INC-04177`](docs/incidents/2024.md#inc-04177) | San Francisco City Attorney Sues Operators of AI Deepfake Pornography Websites for Violations of State and Fe… | Critical | LLM07 | ASI09 |  |
 | 10,332 | 2024-08-14 | [`INC-03705`](docs/incidents/2024.md#inc-03705) | Deepfake Elon Musk Videos Have Reportedly Contributed to Billions in Fraud | Critical | LLM07 | ASI09 |  |
-| 10,333 | 2024-08-13 | [`INC-08170`](docs/incidents/2024.md#inc-08170) | Grok AI Chatbot Reportedly Spreads Unfounded Rumors About Trump’s Dentures | High | LLM07, LLM10 | ASI09 |  |
-| 10,334 | 2024-08-13 | [`INC-04156`](docs/incidents/2024.md#inc-04156) | Reported Glitch in Waymo Self-Driving Cars Purportedly Triggers Regular All-Night Honking in San Francisco | Medium | LLM10 | ASI08 |  |
+| 10,333 | 2024-08-13 | [`INC-08170`](docs/incidents/2024.md#inc-08170) | Grok AI Chatbot Reportedly Spreads Unfounded Rumors About Trump’s Dentures | Medium | LLM07, LLM10 | ASI09 |  |
+| 10,334 | 2024-08-13 | [`INC-04156`](docs/incidents/2024.md#inc-04156) | Reported Glitch in Waymo Self-Driving Cars Purportedly Triggers Regular All-Night Honking in San Francisco | Low | LLM10 | ASI08 |  |
 | 10,335 | 2024-08-09 | [`INC-17388`](docs/incidents/2024.md#inc-17388) | Students at Guatemala City School Allegedly Created and Shared AI-Generated Nude Images of Female Classmates | Medium | LLM07 |  |  |
 | 10,336 | 2024-08-08 | [`INC-03784`](docs/incidents/2024.md#inc-03784) | Financial Transaction Hijacking with M365 Copilot as an Insider | Critical | LLM01, LLM02, LLM03, LLM05, LLM07, LLM10 | ASI01, ASI02, ASI06, ASI09 |  |
 | 10,337 | 2024-08-08 | [`INC-04294`](docs/incidents/2024.md#inc-04294) | TikTok AI System Used to Amplify Election Disinformation by Foreign Networks | Critical | LLM07 | ASI09 |  |
 | 10,338 | 2024-08-06 | [`INC-03479`](docs/incidents/2024.md#inc-03479) | Purportedly AI-Manipulated Synthetic Media Allegedly Fuels False Reports of Natural Disasters and Accidents i… | Critical | LLM07 | ASI09 |  |
-| 10,339 | 2024-08-05 | [`INC-08172`](docs/incidents/2024.md#inc-08172) | Apple Intelligence Allegedly Flags Scam Messages as High Priority | Medium | LLM07, LLM10 | ASI08, ASI09 |  |
-| 10,340 | 2024-08-04 | [`INC-04153`](docs/incidents/2024.md#inc-04153) | Reported AI-Manipulated Video Depicts Donald Trump Endorsing Peter Obi and Criticizing Bola Tinubu | High | LLM07 | ASI09 |  |
-| 10,341 | 2024-08-02 | [`INC-04046`](docs/incidents/2024.md#inc-04046) | Norwegian Student Reportedly Used AI-Generated Deepfake Videos in Spanish Coursework at University of South-E… | Medium | LLM07 | ASI09 |  |
+| 10,339 | 2024-08-05 | [`INC-08172`](docs/incidents/2024.md#inc-08172) | Apple Intelligence Allegedly Flags Scam Messages as High Priority | Low | LLM07, LLM10 | ASI08, ASI09 |  |
+| 10,340 | 2024-08-04 | [`INC-04153`](docs/incidents/2024.md#inc-04153) | Reported AI-Manipulated Video Depicts Donald Trump Endorsing Peter Obi and Criticizing Bola Tinubu | Medium | LLM07 | ASI09 |  |
+| 10,341 | 2024-08-02 | [`INC-04046`](docs/incidents/2024.md#inc-04046) | Norwegian Student Reportedly Used AI-Generated Deepfake Videos in Spanish Coursework at University of South-E… | Low | LLM07 | ASI09 |  |
 | 10,342 | 2024-08-01 | [`INC-17327`](docs/incidents/2024.md#inc-17327) | Singapore Teen in Foiled Stabbing Plot Reportedly Used AI Chatbot to Generate Islamic State Pledge and Call f… | Medium |  |  |  |
-| 10,343 | 2024-08-01 | [`INC-04214`](docs/incidents/2024.md#inc-04214) | South Korean Fraud Ring Allegedly Used Deepfake Identities to Traffic Victims into Cambodia Scam Operations | High | LLM07 | ASI09 |  |
+| 10,343 | 2024-08-01 | [`INC-04214`](docs/incidents/2024.md#inc-04214) | South Korean Fraud Ring Allegedly Used Deepfake Identities to Traffic Victims into Cambodia Scam Operations | Medium | LLM07 | ASI09 |  |
 | 10,344 | 2024-08 | [`INC-03472`](docs/incidents/2024.md#inc-03472) | AI recruiting tool gender bias — Amazon scraps internal ML hiring tool | High | LLM05 |  |  |
 | 10,345 | 2024-08 | [`INC-03563`](docs/incidents/2024.md#inc-03563) | An issue was discovered in GitLab EE affecting all versions starting 17.0 to 17.1.6, 17.2 prior to 17.2.4, an… | Medium | LLM01, LLM10 |  | `CVE-2024-7110` |
 | 10,346 | 2024-08 | [`INC-10902`](docs/incidents/2024.md#inc-10902) | Apache SeaTunnel SQL Injection vulnerability | High |  |  | `CVE-2023-49198` |
@@ -10539,31 +10539,31 @@ All **16,110** incidents in a single table, newest-first. Each `INC-*****` link 
 | 10,406 | 2024-08 | [`INC-04276`](docs/incidents/2024.md#inc-04276) | The Chatbot with ChatGPT WordPress plugin before 2.4.5 does not sanitise and escape user inputs, which could… | Medium |  |  | `CVE-2024-6843` |
 | 10,407 | 2024-08 | [`INC-10903`](docs/incidents/2024.md#inc-10903) | Withdrawn Advisory: Kanister vulnerable to cluster-level privilege escalation | Medium |  |  | `CVE-2024-43403` |
 | 10,408 | 2024-08 | [`INC-04369`](docs/incidents/2024.md#inc-04369) | Zenity Microsoft 365 Copilot RCE via Email/Teams/Calendar | Critical | LLM01, LLM03 | ASI02, ASI05 |  |
-| 10,409 | 2024-07-30 | [`INC-03495`](docs/incidents/2024.md#inc-03495) | AI-Generated Fake 'True Crime' Video About Non-Existent Littleton Murder Goes Viral | High | LLM07 | ASI09 |  |
+| 10,409 | 2024-07-30 | [`INC-03495`](docs/incidents/2024.md#inc-03495) | AI-Generated Fake 'True Crime' Video About Non-Existent Littleton Murder Goes Viral | Medium | LLM07 | ASI09 |  |
 | 10,410 | 2024-07-29 | [`INC-04296`](docs/incidents/2024.md#inc-04296) | TikTok Network Amplifies AI-Generated Nazi Propaganda and Hate Speech | Critical | LLM07, LLM10 | ASI09 |  |
-| 10,411 | 2024-07-26 | [`INC-03712`](docs/incidents/2024.md#inc-03712) | Deepfake of Kamala Harris Saying Damaging Comments Circulates on X and Is Amplified by Elon Musk | High | LLM07 | ASI09 |  |
-| 10,412 | 2024-07-25 | [`INC-04193`](docs/incidents/2024.md#inc-04193) | SearchGPT Reportedly Misleads Users with Incorrect Festival Dates in Demo | Medium | LLM07 | ASI09 |  |
-| 10,413 | 2024-07-23 | [`INC-03524`](docs/incidents/2024.md#inc-03524) | Sichuan Province Beset by Numerous Fabricated AI-Generated Reports of Disasters and Crises | High | LLM07 | ASI09 |  |
-| 10,414 | 2024-07-22 | [`INC-03455`](docs/incidents/2024.md#inc-03455) | AI Chatbots Reportedly Inaccurately Conveyed Real-Time Political News | Medium | LLM07 | ASI09 |  |
+| 10,411 | 2024-07-26 | [`INC-03712`](docs/incidents/2024.md#inc-03712) | Deepfake of Kamala Harris Saying Damaging Comments Circulates on X and Is Amplified by Elon Musk | Medium | LLM07 | ASI09 |  |
+| 10,412 | 2024-07-25 | [`INC-04193`](docs/incidents/2024.md#inc-04193) | SearchGPT Reportedly Misleads Users with Incorrect Festival Dates in Demo | Low | LLM07 | ASI09 |  |
+| 10,413 | 2024-07-23 | [`INC-03524`](docs/incidents/2024.md#inc-03524) | Sichuan Province Beset by Numerous Fabricated AI-Generated Reports of Disasters and Crises | Medium | LLM07 | ASI09 |  |
+| 10,414 | 2024-07-22 | [`INC-03455`](docs/incidents/2024.md#inc-03455) | AI Chatbots Reportedly Inaccurately Conveyed Real-Time Political News | Low | LLM07 | ASI09 |  |
 | 10,415 | 2024-07-21 | [`INC-03778`](docs/incidents/2024.md#inc-03778) | False Election Data on Kamala Harris Reportedly Circulated via Grok AI Chatbot | Critical | LLM07 | ASI09 |  |
-| 10,416 | 2024-07-21 | [`INC-04114`](docs/incidents/2024.md#inc-04114) | Purported AI-Generated Video Depicting Philippine President Ferdinand Marcos Jr. Using Drugs Shared by Rodrig… | Medium | LLM07 | ASI09 |  |
+| 10,416 | 2024-07-21 | [`INC-04114`](docs/incidents/2024.md#inc-04114) | Purported AI-Generated Video Depicting Philippine President Ferdinand Marcos Jr. Using Drugs Shared by Rodrig… | Critical | LLM07 | ASI09 |  |
 | 10,417 | 2024-07-18 | [`INC-03779`](docs/incidents/2024.md#inc-03779) | Fatalities Reportedly Occur Despite VioGén Algorithm's Low or Negligible Risk Scores | Critical | LLM10 | ASI08 |  |
 | 10,418 | 2024-07-16 | [`INC-03783`](docs/incidents/2024.md#inc-03783) | Ferrari Executive Targeted by AI Deepfake Scam Impersonating CEO Benedetto Vigna | High | LLM07 | ASI09 |  |
-| 10,419 | 2024-07-16 | [`INC-03799`](docs/incidents/2024.md#inc-03799) | Gemini AI Allegedly Reads Google Drive Files Without Explicit User Consent | High | LLM02 | ASI03 |  |
+| 10,419 | 2024-07-16 | [`INC-03799`](docs/incidents/2024.md#inc-03799) | Gemini AI Allegedly Reads Google Drive Files Without Explicit User Consent | Medium | LLM02 | ASI03 |  |
 | 10,420 | 2024-07-15 | [`INC-17573`](docs/incidents/2024.md#inc-17573) | KnowBe4 hires North Korean IT worker using AI-enhanced photo | Medium | LLM07 |  |  |
-| 10,421 | 2024-07-15 | [`INC-04257`](docs/incidents/2024.md#inc-04257) | Taranaki, New Zealand Resident Allegedly Defrauded of $224K in Bitcoin Scam Using Deepfake of Prime Minister… | High | LLM07 | ASI09 |  |
-| 10,422 | 2024-07-13 | [`INC-03851`](docs/incidents/2024.md#inc-03851) | Grok AI Model Reportedly Fails to Produce Reliable News in Wake of Trump Assassination Attempt | Medium | LLM07 | ASI09 |  |
-| 10,423 | 2024-07-11 | [`INC-04047`](docs/incidents/2024.md#inc-04047) | NullBulge's AI-Powered Malware Allegedly Compromises Disney Employee and Internal Data | Critical | LLM02 | ASI03 |  |
+| 10,421 | 2024-07-15 | [`INC-04257`](docs/incidents/2024.md#inc-04257) | Taranaki, New Zealand Resident Allegedly Defrauded of $224K in Bitcoin Scam Using Deepfake of Prime Minister… | Medium | LLM07 | ASI09 |  |
+| 10,422 | 2024-07-13 | [`INC-03851`](docs/incidents/2024.md#inc-03851) | Grok AI Model Reportedly Fails to Produce Reliable News in Wake of Trump Assassination Attempt | Low | LLM07 | ASI09 |  |
+| 10,423 | 2024-07-11 | [`INC-04047`](docs/incidents/2024.md#inc-04047) | NullBulge's AI-Powered Malware Allegedly Compromises Disney Employee and Internal Data | High | LLM02 | ASI03 |  |
 | 10,424 | 2024-07-11 | [`INC-04253`](docs/incidents/2024.md#inc-04253) | Suspect in Palisades Fire Allegedly Consulted ChatGPT for Arson Tips and Legal Advice Before Blaze That Kille… | Critical | LLM07 | ASI09 |  |
-| 10,425 | 2024-07-10 | [`INC-03730`](docs/incidents/2024.md#inc-03730) | Department for Work and Pensions (DWP) AI Systems Allegedly Discriminate Against Single Mothers | Medium | LLM07, LLM10 | ASI09 |  |
-| 10,426 | 2024-07-07 | [`INC-03499`](docs/incidents/2024.md#inc-03499) | AI-Generated Obituaries Are Reportedly Intensifying Grief for Bereaved Families | High | LLM07 | ASI09 |  |
-| 10,427 | 2024-07-07 | [`INC-03601`](docs/incidents/2024.md#inc-03601) | Baidu Robotaxi Allegedly Involved in Collision with Pedestrian in Wuhan | Medium | LLM10 | ASI08 |  |
-| 10,428 | 2024-07-04 | [`INC-03662`](docs/incidents/2024.md#inc-03662) | China Targets AI-Driven Fraud and Deepfake Scandals with New Crackdowns | Critical | LLM07 | ASI09 |  |
-| 10,429 | 2024-07-02 | [`INC-03515`](docs/incidents/2024.md#inc-03515) | Figma Disables AI Feature After Accusations of Copying Apple’s Weather App | Medium | LLM07 | ASI09 |  |
-| 10,430 | 2024-07-01 | [`INC-03549`](docs/incidents/2024.md#inc-03549) | AllHere's Chatbot 'Ed' Fails and Costs Los Angeles Unified School District $6 Million | Critical | LLM07 | ASI09 |  |
-| 10,431 | 2024-07-01 | [`INC-03782`](docs/incidents/2024.md#inc-03782) | Female Politicians in the United Kingdom Reportedly Victimized by Purported Deepfake Pornography | Critical | LLM07 | ASI09 |  |
-| 10,432 | 2024-07-01 | [`INC-04071`](docs/incidents/2024.md#inc-04071) | OpenAI's ChatGPT Mac App Stored User Data in Unencrypted Text Files | High | LLM02 | ASI03 |  |
-| 10,433 | 2024-07-01 | [`INC-04184`](docs/incidents/2024.md#inc-04184) | Scammers Allegedly Use Deepfake Technology to Pose as Leonor, Princess of Asturias, in Fraud Scheme | High | LLM07 | ASI09 |  |
+| 10,425 | 2024-07-10 | [`INC-03730`](docs/incidents/2024.md#inc-03730) | Department for Work and Pensions (DWP) AI Systems Allegedly Discriminate Against Single Mothers | Critical | LLM07, LLM10 | ASI09 |  |
+| 10,426 | 2024-07-07 | [`INC-03499`](docs/incidents/2024.md#inc-03499) | AI-Generated Obituaries Are Reportedly Intensifying Grief for Bereaved Families | Medium | LLM07 | ASI09 |  |
+| 10,427 | 2024-07-07 | [`INC-03601`](docs/incidents/2024.md#inc-03601) | Baidu Robotaxi Allegedly Involved in Collision with Pedestrian in Wuhan | Low | LLM10 | ASI08 |  |
+| 10,428 | 2024-07-04 | [`INC-03662`](docs/incidents/2024.md#inc-03662) | China Targets AI-Driven Fraud and Deepfake Scandals with New Crackdowns | High | LLM07 | ASI09 |  |
+| 10,429 | 2024-07-02 | [`INC-03515`](docs/incidents/2024.md#inc-03515) | Figma Disables AI Feature After Accusations of Copying Apple’s Weather App | Low | LLM07 | ASI09 |  |
+| 10,430 | 2024-07-01 | [`INC-03549`](docs/incidents/2024.md#inc-03549) | AllHere's Chatbot 'Ed' Fails and Costs Los Angeles Unified School District $6 Million | High | LLM07 | ASI09 |  |
+| 10,431 | 2024-07-01 | [`INC-03782`](docs/incidents/2024.md#inc-03782) | Female Politicians in the United Kingdom Reportedly Victimized by Purported Deepfake Pornography | High | LLM07 | ASI09 |  |
+| 10,432 | 2024-07-01 | [`INC-04071`](docs/incidents/2024.md#inc-04071) | OpenAI's ChatGPT Mac App Stored User Data in Unencrypted Text Files | Medium | LLM02 | ASI03 |  |
+| 10,433 | 2024-07-01 | [`INC-04184`](docs/incidents/2024.md#inc-04184) | Scammers Allegedly Use Deepfake Technology to Pose as Leonor, Princess of Asturias, in Fraud Scheme | Medium | LLM07 | ASI09 |  |
 | 10,434 | 2024-07-01 | [`INC-17326`](docs/incidents/2024.md#inc-17326) | Terrorism Suspect in Cornellà, Spain, Allegedly Used AI Editing Tools to Produce Jihadist Propaganda | Medium | LLM07 |  |  |
 | 10,435 | 2024-07 | [`INC-10925`](docs/incidents/2024.md#inc-10925) | A vulnerability in the /models/apply endpoint of mudler/localai versions 2.15.0 allows for Server-Side Reques… | Medium |  |  | `CVE-2024-6095` |
 | 10,436 | 2024-07 | [`INC-10936`](docs/incidents/2024.md#inc-10936) | Admidio has Blind SQL Injection in ecard_send.php | Critical |  |  | `CVE-2024-37906` |
@@ -10637,27 +10637,27 @@ All **16,110** incidents in a single table, newest-first. Each `INC-*****` link 
 | 10,504 | 2024-07 | [`INC-10928`](docs/incidents/2024.md#inc-10928) | ZITADEL "ignoring unknown usernames" vulnerability | Medium |  |  | `CVE-2024-41952` |
 | 10,505 | 2024-07 | [`INC-10929`](docs/incidents/2024.md#inc-10929) | ZITADEL has improper HTML sanitization in emails and Console UI | Medium |  |  | `CVE-2024-41953` |
 | 10,506 | 2024-07 | [`INC-10966`](docs/incidents/2024.md#inc-10966) | ZITADEL Vulnerable to Session Information Leakage | Medium |  |  | `CVE-2024-39683` |
-| 10,507 | 2024-06-29 | [`INC-03591`](docs/incidents/2024.md#inc-03591) | Students at Australian Schools Reportedly Used AI Nudification Tools to Create Nonconsensual Sexual Images of… | Critical | LLM07 | ASI09 |  |
-| 10,508 | 2024-06-27 | [`INC-04183`](docs/incidents/2024.md#inc-04183) | Scammers Allegedly Use Deepfake of Hong Kong Entertainer Andy Lau to Steal NT$2.64 Million from Fan | High | LLM07 | ASI09 |  |
-| 10,509 | 2024-06-26 | [`INC-03516`](docs/incidents/2024.md#inc-03516) | Cody Enterprise Reporter Resigns After Admitting to AI-Generated Fake Quotes | High | LLM07 | ASI09 |  |
-| 10,510 | 2024-06-25 | [`INC-03486`](docs/incidents/2024.md#inc-03486) | AI Work Assistants Require More Effort Than Expected, CIOs Say | High | LLM03, LLM07 | ASI01, ASI09 |  |
-| 10,511 | 2024-06-23 | [`INC-03731`](docs/incidents/2024.md#inc-03731) | Department for Work and Pensions (DWP) Algorithm Wrongly Flags 200,000 for Housing Benefit Fraud | Critical | LLM07, LLM10 | ASI09 |  |
-| 10,512 | 2024-06-22 | [`INC-03487`](docs/incidents/2024.md#inc-03487) | AI-Enabled Fraud Schemes Reportedly Increasing Consumer Harm and Challenging Detection | Medium | LLM07 | ASI09 |  |
-| 10,513 | 2024-06-21 | [`INC-04197`](docs/incidents/2024.md#inc-04197) | Senior Minister of Singapore Lee Hsien Loong Allegedly Misrepresented in Two Deepfake Videos on Foreign Relat… | High | LLM07 | ASI09 |  |
-| 10,514 | 2024-06-21 | [`INC-03520`](docs/incidents/2024.md#inc-03520) | Unrestricted AI Avatar Tool Accidentally Released by TikTok Permits Recitation of Hitler Quotes and Other Har… | High | LLM07, LLM10 | ASI09 |  |
-| 10,515 | 2024-06-20 | [`INC-03519`](docs/incidents/2024.md#inc-03519) | Instagram's Algorithm Reportedly Recommended Sexual Content to Teenagers' Accounts | High | LLM07, LLM10 | ASI09 |  |
-| 10,516 | 2024-06-19 | [`INC-03754`](docs/incidents/2024.md#inc-03754) | Erroneous Declined Transaction Notification by PayPal AI Assistant | Medium | LLM07 | ASI09 |  |
+| 10,507 | 2024-06-29 | [`INC-03591`](docs/incidents/2024.md#inc-03591) | Students at Australian Schools Reportedly Used AI Nudification Tools to Create Nonconsensual Sexual Images of… | High | LLM07 | ASI09 |  |
+| 10,508 | 2024-06-27 | [`INC-04183`](docs/incidents/2024.md#inc-04183) | Scammers Allegedly Use Deepfake of Hong Kong Entertainer Andy Lau to Steal NT$2.64 Million from Fan | Medium | LLM07 | ASI09 |  |
+| 10,509 | 2024-06-26 | [`INC-03516`](docs/incidents/2024.md#inc-03516) | Cody Enterprise Reporter Resigns After Admitting to AI-Generated Fake Quotes | Medium | LLM07 | ASI09 |  |
+| 10,510 | 2024-06-25 | [`INC-03486`](docs/incidents/2024.md#inc-03486) | AI Work Assistants Require More Effort Than Expected, CIOs Say | Medium | LLM03, LLM07 | ASI01, ASI09 |  |
+| 10,511 | 2024-06-23 | [`INC-03731`](docs/incidents/2024.md#inc-03731) | Department for Work and Pensions (DWP) Algorithm Wrongly Flags 200,000 for Housing Benefit Fraud | High | LLM07, LLM10 | ASI09 |  |
+| 10,512 | 2024-06-22 | [`INC-03487`](docs/incidents/2024.md#inc-03487) | AI-Enabled Fraud Schemes Reportedly Increasing Consumer Harm and Challenging Detection | Critical | LLM07 | ASI09 |  |
+| 10,513 | 2024-06-21 | [`INC-04197`](docs/incidents/2024.md#inc-04197) | Senior Minister of Singapore Lee Hsien Loong Allegedly Misrepresented in Two Deepfake Videos on Foreign Relat… | Medium | LLM07 | ASI09 |  |
+| 10,514 | 2024-06-21 | [`INC-03520`](docs/incidents/2024.md#inc-03520) | Unrestricted AI Avatar Tool Accidentally Released by TikTok Permits Recitation of Hitler Quotes and Other Har… | Medium | LLM07, LLM10 | ASI09 |  |
+| 10,515 | 2024-06-20 | [`INC-03519`](docs/incidents/2024.md#inc-03519) | Instagram's Algorithm Reportedly Recommended Sexual Content to Teenagers' Accounts | Medium | LLM07, LLM10 | ASI09 |  |
+| 10,516 | 2024-06-19 | [`INC-03754`](docs/incidents/2024.md#inc-03754) | Erroneous Declined Transaction Notification by PayPal AI Assistant | Low | LLM07 | ASI09 |  |
 | 10,517 | 2024-06-13 | [`INC-03511`](docs/incidents/2024.md#inc-03511) | Tesla Reportedly in Autopilot Mode Hits Parked Police Vehicle in Fullerton, California | Critical | LLM03, LLM10 | ASI01, ASI08 |  |
-| 10,518 | 2024-06-12 | [`INC-03904`](docs/incidents/2024.md#inc-03904) | Independent News Sites Flagged as Spam by Facebook's AI Moderation System | High | LLM10 | ASI08 |  |
-| 10,519 | 2024-06-12 | [`INC-03500`](docs/incidents/2024.md#inc-03500) | Purportedly AI-Generated Papers Are Alleged to Have Manipulated Scopus Rankings in Top Philosophy Journals | High | LLM07 | ASI09 |  |
-| 10,520 | 2024-06-09 | [`INC-03592`](docs/incidents/2024.md#inc-03592) | Auto Insurers Allegedly Are Surreptitiously Collecting and Scoring Driver Data | Medium | LLM02 | ASI03 |  |
-| 10,521 | 2024-06-08 | [`INC-04307`](docs/incidents/2024.md#inc-04307) | Turkish Student in Isparta Allegedly Uses AI to Cheat on Exam, Leading to Arrest | Medium | LLM07 | ASI09 |  |
-| 10,522 | 2024-06-07 | [`INC-04259`](docs/incidents/2024.md#inc-04259) | Teenager Reportedly Makes Deepfake Pornography of 50 Girls at Bacchus Marsh Grammar School in Australia | Critical | LLM07 | ASI09 |  |
+| 10,518 | 2024-06-12 | [`INC-03904`](docs/incidents/2024.md#inc-03904) | Independent News Sites Flagged as Spam by Facebook's AI Moderation System | Medium | LLM10 | ASI08 |  |
+| 10,519 | 2024-06-12 | [`INC-03500`](docs/incidents/2024.md#inc-03500) | Purportedly AI-Generated Papers Are Alleged to Have Manipulated Scopus Rankings in Top Philosophy Journals | Medium | LLM07 | ASI09 |  |
+| 10,520 | 2024-06-09 | [`INC-03592`](docs/incidents/2024.md#inc-03592) | Auto Insurers Allegedly Are Surreptitiously Collecting and Scoring Driver Data | Critical | LLM02 | ASI03 |  |
+| 10,521 | 2024-06-08 | [`INC-04307`](docs/incidents/2024.md#inc-04307) | Turkish Student in Isparta Allegedly Uses AI to Cheat on Exam, Leading to Arrest | Low | LLM07 | ASI09 |  |
+| 10,522 | 2024-06-07 | [`INC-04259`](docs/incidents/2024.md#inc-04259) | Teenager Reportedly Makes Deepfake Pornography of 50 Girls at Bacchus Marsh Grammar School in Australia | High | LLM07 | ASI09 |  |
 | 10,523 | 2024-06-06 | [`INC-04349`](docs/incidents/2024.md#inc-04349) | Web-Scale Data Poisoning: Split-View Attack | High | LLM04, LLM05 | ASI04 |  |
-| 10,524 | 2024-06-05 | [`INC-03508`](docs/incidents/2024.md#inc-03508) | xAI Allegedly Operates Unpermitted Methane Turbines in Memphis to Power Supercomputer Colossus to Train Grok | Critical |  |  |  |
-| 10,525 | 2024-06-04 | [`INC-04157`](docs/incidents/2024.md#inc-04157) | Reported Use of Purportedly AI-Generated Student Accounts in Online College Courses | Medium | LLM07 | ASI09 |  |
-| 10,526 | 2024-06-02 | [`INC-04181`](docs/incidents/2024.md#inc-04181) | Scammers Allegedly Manipulate 2023 Speech of Singapore Senior Minister Lee Hsien Loong to Spread Deepfake Inv… | High | LLM07 | ASI09 |  |
-| 10,527 | 2024-06-01 | [`INC-03768`](docs/incidents/2024.md#inc-03768) | Facebook's Content Moderation System Flagged and Removed Emergency Updates as Spam During Wildfires | Medium | LLM10 | ASI08 |  |
+| 10,524 | 2024-06-05 | [`INC-03508`](docs/incidents/2024.md#inc-03508) | xAI Allegedly Operates Unpermitted Methane Turbines in Memphis to Power Supercomputer Colossus to Train Grok | High |  |  |  |
+| 10,525 | 2024-06-04 | [`INC-04157`](docs/incidents/2024.md#inc-04157) | Reported Use of Purportedly AI-Generated Student Accounts in Online College Courses | Low | LLM07 | ASI09 |  |
+| 10,526 | 2024-06-02 | [`INC-04181`](docs/incidents/2024.md#inc-04181) | Scammers Allegedly Manipulate 2023 Speech of Singapore Senior Minister Lee Hsien Loong to Spread Deepfake Inv… | Medium | LLM07 | ASI09 |  |
+| 10,527 | 2024-06-01 | [`INC-03768`](docs/incidents/2024.md#inc-03768) | Facebook's Content Moderation System Flagged and Removed Emergency Updates as Spam During Wildfires | Low | LLM10 | ASI08 |  |
 | 10,528 | 2024-06 | [`INC-11002`](docs/incidents/2024.md#inc-11002) | @strapi/plugin-upload has a Denial-of-Service via Improper Exception Handling | Medium |  |  | `CVE-2024-31217` |
 | 10,529 | 2024-06 | [`INC-10979`](docs/incidents/2024.md#inc-10979) | A clickjacking vulnerability exists in zenml-io/zenml versions up to and including 0.55.5 due to the applicat… | Medium |  |  | `CVE-2024-2383` |
 | 10,530 | 2024-06 | [`INC-03406`](docs/incidents/2024.md#inc-03406) | A command injection vulnerability exists in the gradio-app/gradio repository, specifically within the 'test-f… | Critical |  |  | `CVE-2024-4253` |
@@ -10833,28 +10833,28 @@ All **16,110** incidents in a single table, newest-first. Each `INC-*****` link 
 | 10,700 | 2024-06 | [`INC-11020`](docs/incidents/2024.md#inc-11020) | Zendframework session validation vulnerability | Medium |  |  |  |
 | 10,701 | 2024-06 | [`INC-11019`](docs/incidents/2024.md#inc-11019) | ZendFramework vulnerable to Cross-site Scripting | Medium |  |  |  |
 | 10,702 | 2024-06 | [`INC-11018`](docs/incidents/2024.md#inc-11018) | ZendFramework vulnerable to XXE/XEE attacks | Critical |  |  |  |
-| 10,703 | 2024-05-31 | [`INC-03732`](docs/incidents/2024.md#inc-03732) | Disinformation Deepfake Circulates of State Department Spokesman Matthew Miller Suggesting Belgorod Can Be At… | High | LLM07 | ASI09 |  |
-| 10,704 | 2024-05-31 | [`INC-03872`](docs/incidents/2024.md#inc-03872) | Hoodline Accused of Misleadingly Attributing AI-Generated Articles to Human Authors | High | LLM07 | ASI09 |  |
-| 10,705 | 2024-05-30 | [`INC-03686`](docs/incidents/2024.md#inc-03686) | Covert AI Influence Operations Linked to Russia, China, Iran, and Israel, OpenAI Reports | High | LLM03, LLM07 | ASI02, ASI09 |  |
-| 10,706 | 2024-05-26 | [`INC-03781`](docs/incidents/2024.md#inc-03781) | Reportedly Faulty AI Transcription Threatens Integrity of Genoa Bribery Probe | High | LLM07 | ASI09 |  |
-| 10,707 | 2024-05-24 | [`INC-04159`](docs/incidents/2024.md#inc-04159) | Reportedly Hacked AI-Powered Robot Vacuums Allegedly Used for Surveillance and Harassment | High | LLM02 | ASI03 |  |
-| 10,708 | 2024-05-23 | [`INC-04237`](docs/incidents/2024.md#inc-04237) | Study Highlights Persistent Hallucinations in Legal AI Systems | High | LLM07 | ASI09 |  |
-| 10,709 | 2024-05-23 | [`INC-04332`](docs/incidents/2024.md#inc-04332) | VA Suicide Prevention Algorithm REACH VET Reportedly Prioritizes Men Over Women Veterans | Medium | LLM07, LLM10 | ASI09 |  |
-| 10,710 | 2024-05-21 | [`INC-04356`](docs/incidents/2024.md#inc-04356) | WiseTech Global CEO Richard White Reportedly Deepfaked in Multiple Attempts to Scam Staffers | Medium | LLM07 | ASI09 |  |
-| 10,711 | 2024-05-20 | [`INC-03985`](docs/incidents/2024.md#inc-03985) | Meta's AI Chatbots Are Reportedly Entering Online Support Communities Uninvited | Medium | LLM07 | ASI09 |  |
-| 10,712 | 2024-05-20 | [`INC-04191`](docs/incidents/2024.md#inc-04191) | Scarlett Johansson Alleges OpenAI's Sky Imitates Her Voice Without Licensing | Medium | LLM02 | ASI03 |  |
-| 10,713 | 2024-05-16 | [`INC-03462`](docs/incidents/2024.md#inc-03462) | AI Firm Lovo Reportedly Accused of Illegally Replicating Voice Actors' Voices | High | LLM02 | ASI03 |  |
-| 10,714 | 2024-05-15 | [`INC-03667`](docs/incidents/2024.md#inc-03667) | Class Action Lawsuit Over Alleged Defects in Volkswagen's AI-Driven AEB Systems | High | LLM10 | ASI08 |  |
-| 10,715 | 2024-05-14 | [`INC-03767`](docs/incidents/2024.md#inc-03767) | Facebook's Algorithm Reportedly Amplifies AI-Generated Content, Fueling Misleading Posts | High | LLM07 | ASI09 |  |
-| 10,716 | 2024-05-14 | [`INC-03817`](docs/incidents/2024.md#inc-03817) | Google AI Reportedly Delivering Confidently Incorrect and Harmful Information | High | LLM07 | ASI09 |  |
-| 10,717 | 2024-05-14 | [`INC-03832`](docs/incidents/2024.md#inc-03832) | GPT-4o's Chinese Tokens Reportedly Compromised by Spam and Pornography Due to Inadequate Filtering | High | LLM04, LLM05, LLM07, LLM10 | ASI04, ASI06, ASI08 |  |
-| 10,718 | 2024-05-13 | [`INC-03514`](docs/incidents/2024.md#inc-03514) | Instagram Algorithms Reportedly Directed Children's Merchandise Ad Campaign to Adult Men and Sex Offenders | Critical | LLM07 | ASI09 |  |
+| 10,703 | 2024-05-31 | [`INC-03732`](docs/incidents/2024.md#inc-03732) | Disinformation Deepfake Circulates of State Department Spokesman Matthew Miller Suggesting Belgorod Can Be At… | Medium | LLM07 | ASI09 |  |
+| 10,704 | 2024-05-31 | [`INC-03872`](docs/incidents/2024.md#inc-03872) | Hoodline Accused of Misleadingly Attributing AI-Generated Articles to Human Authors | Medium | LLM07 | ASI09 |  |
+| 10,705 | 2024-05-30 | [`INC-03686`](docs/incidents/2024.md#inc-03686) | Covert AI Influence Operations Linked to Russia, China, Iran, and Israel, OpenAI Reports | Medium | LLM03, LLM07 | ASI02, ASI09 |  |
+| 10,706 | 2024-05-26 | [`INC-03781`](docs/incidents/2024.md#inc-03781) | Reportedly Faulty AI Transcription Threatens Integrity of Genoa Bribery Probe | Medium | LLM07 | ASI09 |  |
+| 10,707 | 2024-05-24 | [`INC-04159`](docs/incidents/2024.md#inc-04159) | Reportedly Hacked AI-Powered Robot Vacuums Allegedly Used for Surveillance and Harassment | Medium | LLM02 | ASI03 |  |
+| 10,708 | 2024-05-23 | [`INC-04237`](docs/incidents/2024.md#inc-04237) | Study Highlights Persistent Hallucinations in Legal AI Systems | Medium | LLM07 | ASI09 |  |
+| 10,709 | 2024-05-23 | [`INC-04332`](docs/incidents/2024.md#inc-04332) | VA Suicide Prevention Algorithm REACH VET Reportedly Prioritizes Men Over Women Veterans | Critical | LLM07, LLM10 | ASI09 |  |
+| 10,710 | 2024-05-21 | [`INC-04356`](docs/incidents/2024.md#inc-04356) | WiseTech Global CEO Richard White Reportedly Deepfaked in Multiple Attempts to Scam Staffers | Low | LLM07 | ASI09 |  |
+| 10,711 | 2024-05-20 | [`INC-03985`](docs/incidents/2024.md#inc-03985) | Meta's AI Chatbots Are Reportedly Entering Online Support Communities Uninvited | Low | LLM07 | ASI09 |  |
+| 10,712 | 2024-05-20 | [`INC-04191`](docs/incidents/2024.md#inc-04191) | Scarlett Johansson Alleges OpenAI's Sky Imitates Her Voice Without Licensing | Low | LLM02 | ASI03 |  |
+| 10,713 | 2024-05-16 | [`INC-03462`](docs/incidents/2024.md#inc-03462) | AI Firm Lovo Reportedly Accused of Illegally Replicating Voice Actors' Voices | Medium | LLM02 | ASI03 |  |
+| 10,714 | 2024-05-15 | [`INC-03667`](docs/incidents/2024.md#inc-03667) | Class Action Lawsuit Over Alleged Defects in Volkswagen's AI-Driven AEB Systems | Medium | LLM10 | ASI08 |  |
+| 10,715 | 2024-05-14 | [`INC-03767`](docs/incidents/2024.md#inc-03767) | Facebook's Algorithm Reportedly Amplifies AI-Generated Content, Fueling Misleading Posts | Medium | LLM07 | ASI09 |  |
+| 10,716 | 2024-05-14 | [`INC-03817`](docs/incidents/2024.md#inc-03817) | Google AI Reportedly Delivering Confidently Incorrect and Harmful Information | Medium | LLM07 | ASI09 |  |
+| 10,717 | 2024-05-14 | [`INC-03832`](docs/incidents/2024.md#inc-03832) | GPT-4o's Chinese Tokens Reportedly Compromised by Spam and Pornography Due to Inadequate Filtering | Medium | LLM04, LLM05, LLM07, LLM10 | ASI04, ASI06, ASI08 |  |
+| 10,718 | 2024-05-13 | [`INC-03514`](docs/incidents/2024.md#inc-03514) | Instagram Algorithms Reportedly Directed Children's Merchandise Ad Campaign to Adult Men and Sex Offenders | High | LLM07 | ASI09 |  |
 | 10,719 | 2024-05-10 | [`INC-04186`](docs/incidents/2024.md#inc-04186) | Scammers Reportedly Used AI Voice Clone and YouTube Footage to Impersonate WPP CEO in Unsuccessful Scam Attem… | High | LLM07 | ASI09 |  |
-| 10,720 | 2024-05-06 | [`INC-03824`](docs/incidents/2024.md#inc-03824) | Google Healthcare AI Model Med‑Gemini Allegedly Produces Non‑Existent 'Basilar Ganglia' Term in Published Out… | Medium | LLM10 | ASI08 |  |
-| 10,721 | 2024-05-06 | [`INC-04113`](docs/incidents/2024.md#inc-04113) | Purported AI-Generated Deepfake Images of Katy Perry at 2024 Met Gala Circulate Widely | Medium | LLM07 | ASI09 |  |
-| 10,722 | 2024-05-04 | [`INC-04118`](docs/incidents/2024.md#inc-04118) | Purported Deepfake Facebook Advertisement Reportedly Used Bulgarian Actor and TV Host Mihail Bilalov's Likene… | High | LLM07 | ASI09 |  |
-| 10,723 | 2024-05-04 | [`INC-04119`](docs/incidents/2024.md#inc-04119) | Purported Deepfake Facebook Advertisement Reportedly Used Bulgarian Actor, Director, and Playwright Kamen Don… | High | LLM07 | ASI09 |  |
-| 10,724 | 2024-05-03 | [`INC-03695`](docs/incidents/2024.md#inc-03695) | Cybercheck Tool Allegedly Provides Questionable Evidence in Murder Trials | Critical | LLM10 | ASI08 |  |
+| 10,720 | 2024-05-06 | [`INC-03824`](docs/incidents/2024.md#inc-03824) | Google Healthcare AI Model Med‑Gemini Allegedly Produces Non‑Existent 'Basilar Ganglia' Term in Published Out… | Low | LLM10 | ASI08 |  |
+| 10,721 | 2024-05-06 | [`INC-04113`](docs/incidents/2024.md#inc-04113) | Purported AI-Generated Deepfake Images of Katy Perry at 2024 Met Gala Circulate Widely | Low | LLM07 | ASI09 |  |
+| 10,722 | 2024-05-04 | [`INC-04118`](docs/incidents/2024.md#inc-04118) | Purported Deepfake Facebook Advertisement Reportedly Used Bulgarian Actor and TV Host Mihail Bilalov's Likene… | Medium | LLM07 | ASI09 |  |
+| 10,723 | 2024-05-04 | [`INC-04119`](docs/incidents/2024.md#inc-04119) | Purported Deepfake Facebook Advertisement Reportedly Used Bulgarian Actor, Director, and Playwright Kamen Don… | Medium | LLM07 | ASI09 |  |
+| 10,724 | 2024-05-03 | [`INC-03695`](docs/incidents/2024.md#inc-03695) | Cybercheck Tool Allegedly Provides Questionable Evidence in Murder Trials | High | LLM10 | ASI08 |  |
 | 10,725 | 2024-05 | [`INC-11112`](docs/incidents/2024.md#inc-11112) | 1Panel arbitrary file write vulnerability | Medium |  |  | `CVE-2024-34352` |
 | 10,726 | 2024-05 | [`INC-11113`](docs/incidents/2024.md#inc-11113) | @cyclonedx/cyclonedx-library Improper Restriction of XML External Entity Reference vulnerability | High |  |  | `CVE-2024-34345` |
 | 10,727 | 2024-05 | [`INC-03569`](docs/incidents/2024.md#inc-03569) | ansibleguy-webui — Vulnerability (CVE-2024-36110) | High |  |  | `CVE-2024-36110` |
@@ -10976,42 +10976,42 @@ All **16,110** incidents in a single table, newest-first. Each `INC-*****` link 
 | 10,843 | 2024-05 | [`INC-11123`](docs/incidents/2024.md#inc-11123) | xml-crypto vulnerable to XML signature verification bypass due improper verification of signature/signature s… | Critical |  |  | `CVE-2024-32962` |
 | 10,844 | 2024-05 | [`INC-11124`](docs/incidents/2024.md#inc-11124) | XMLUnit for Java has Insecure Defaults when Processing XSLT Stylesheets | Low |  |  | `CVE-2024-31573` |
 | 10,845 | 2024-04-29 | [`INC-03637`](docs/incidents/2024.md#inc-03637) | ChatGPT and Perplexity Reportedly Manipulated into Breaking Content Policies in AI Boyfriend Scenarios | High | LLM07, LLM10 | ASI09 |  |
-| 10,846 | 2024-04-29 | [`INC-03640`](docs/incidents/2024.md#inc-03640) | Purported ChatGPT Factual Errors Reportedly Led to Filing of Complaint of GDPR Privacy Violation | Medium | LLM07 | ASI09 |  |
-| 10,847 | 2024-04-26 | [`INC-03978`](docs/incidents/2024.md#inc-03978) | Meta AI Hallucinates Harassment Allegations Against New York Politicians | High | LLM07 | ASI09 |  |
+| 10,846 | 2024-04-29 | [`INC-03640`](docs/incidents/2024.md#inc-03640) | Purported ChatGPT Factual Errors Reportedly Led to Filing of Complaint of GDPR Privacy Violation | Low | LLM07 | ASI09 |  |
+| 10,847 | 2024-04-26 | [`INC-03978`](docs/incidents/2024.md#inc-03978) | Meta AI Hallucinates Harassment Allegations Against New York Politicians | Medium | LLM07 | ASI09 |  |
 | 10,848 | 2024-04-26 | [`INC-03513`](docs/incidents/2024.md#inc-03513) | NHTSA Opens New Probe into Tesla’s Autopilot Following More than a Dozen Fatal Accidents | Critical | LLM03, LLM10 | ASI01, ASI08 |  |
-| 10,849 | 2024-04-25 | [`INC-03619`](docs/incidents/2024.md#inc-03619) | Catholic AI Chatbot 'Father Justin' Claimed to Be a Real Priest, Prompting Retraction | Medium | LLM07 | ASI09 |  |
+| 10,849 | 2024-04-25 | [`INC-03619`](docs/incidents/2024.md#inc-03619) | Catholic AI Chatbot 'Father Justin' Claimed to Be a Real Priest, Prompting Retraction | Low | LLM07 | ASI09 |  |
 | 10,850 | 2024-04-25 | [`INC-03993`](docs/incidents/2024.md#inc-03993) | Microsoft Copilot Allegedly Provides Unsafe Medical Advice with High Risk of Severe Harm | Critical | LLM03, LLM07 | ASI01, ASI09 |  |
-| 10,851 | 2024-04-24 | [`INC-03541`](docs/incidents/2024.md#inc-03541) | Alleged Deepfake Audio Depicts Philippines President Ferdinand Marcos Jr. Ordering Military Action | High | LLM07 | ASI09 |  |
-| 10,852 | 2024-04-24 | [`INC-03923`](docs/incidents/2024.md#inc-03923) | Kenyan Journalist Jeff Koinange Depicted Endorsing Gambling App in Purported AI-Generated Deepfake | High | LLM07 | ASI09 |  |
-| 10,853 | 2024-04-24 | [`INC-04288`](docs/incidents/2024.md#inc-04288) | The WHO's S.A.R.A.H. Bot Reported to Provide Inconsistent and Inadequate Health Information | High | LLM10 | ASI08 |  |
-| 10,854 | 2024-04-23 | [`INC-03660`](docs/incidents/2024.md#inc-03660) | Child Predators Are Reportedly Generating Deepfake Nudes of Children to Extort Them | Critical | LLM07 | ASI09 |  |
-| 10,855 | 2024-04-19 | [`INC-04319`](docs/incidents/2024.md#inc-04319) | Unauthorized Use of AI to Replicate Tupac Shakur's and Snoop Dogg's Voices in Drake's 'Taylor Made Freestyle' | High | LLM07 | ASI09 |  |
-| 10,856 | 2024-04-16 | [`INC-03550`](docs/incidents/2024.md#inc-03550) | Amandine Le Pen Deepfake Account Misleads Thousands on TikTok | High | LLM07 | ASI09 |  |
-| 10,857 | 2024-04-16 | [`INC-03509`](docs/incidents/2024.md#inc-03509) | Purported Error by Grok Reportedly Misrepresents Basketball Slang as Criminal Allegation Against NBA Player | High | LLM07 | ASI09 |  |
-| 10,858 | 2024-04-15 | [`INC-03512`](docs/incidents/2024.md#inc-03512) | Facebook AI Reportedly Mislabels Auschwitz Photos as 'Bullying' and 'Nudity' | High | LLM10 | ASI08 |  |
-| 10,859 | 2024-04-14 | [`INC-03526`](docs/incidents/2024.md#inc-03526) | Brake Failure in Reportedly AI-Driven Tram Leads to Multiple Injuries in Saint Petersburg, Russia | High | LLM10 | ASI08 |  |
-| 10,860 | 2024-04-12 | [`INC-03711`](docs/incidents/2024.md#inc-03711) | Deepfake of Former Prime Minister of Malta Joseph Muscat Allegedly Promotes Nord Invest Scam | Critical | LLM07 | ASI09 |  |
+| 10,851 | 2024-04-24 | [`INC-03541`](docs/incidents/2024.md#inc-03541) | Alleged Deepfake Audio Depicts Philippines President Ferdinand Marcos Jr. Ordering Military Action | Medium | LLM07 | ASI09 |  |
+| 10,852 | 2024-04-24 | [`INC-03923`](docs/incidents/2024.md#inc-03923) | Kenyan Journalist Jeff Koinange Depicted Endorsing Gambling App in Purported AI-Generated Deepfake | Medium | LLM07 | ASI09 |  |
+| 10,853 | 2024-04-24 | [`INC-04288`](docs/incidents/2024.md#inc-04288) | The WHO's S.A.R.A.H. Bot Reported to Provide Inconsistent and Inadequate Health Information | Medium | LLM10 | ASI08 |  |
+| 10,854 | 2024-04-23 | [`INC-03660`](docs/incidents/2024.md#inc-03660) | Child Predators Are Reportedly Generating Deepfake Nudes of Children to Extort Them | High | LLM07 | ASI09 |  |
+| 10,855 | 2024-04-19 | [`INC-04319`](docs/incidents/2024.md#inc-04319) | Unauthorized Use of AI to Replicate Tupac Shakur's and Snoop Dogg's Voices in Drake's 'Taylor Made Freestyle' | Medium | LLM07 | ASI09 |  |
+| 10,856 | 2024-04-16 | [`INC-03550`](docs/incidents/2024.md#inc-03550) | Amandine Le Pen Deepfake Account Misleads Thousands on TikTok | Medium | LLM07 | ASI09 |  |
+| 10,857 | 2024-04-16 | [`INC-03509`](docs/incidents/2024.md#inc-03509) | Purported Error by Grok Reportedly Misrepresents Basketball Slang as Criminal Allegation Against NBA Player | Medium | LLM07 | ASI09 |  |
+| 10,858 | 2024-04-15 | [`INC-03512`](docs/incidents/2024.md#inc-03512) | Facebook AI Reportedly Mislabels Auschwitz Photos as 'Bullying' and 'Nudity' | Medium | LLM10 | ASI08 |  |
+| 10,859 | 2024-04-14 | [`INC-03526`](docs/incidents/2024.md#inc-03526) | Brake Failure in Reportedly AI-Driven Tram Leads to Multiple Injuries in Saint Petersburg, Russia | Medium | LLM10 | ASI08 |  |
+| 10,860 | 2024-04-12 | [`INC-03711`](docs/incidents/2024.md#inc-03711) | Deepfake of Former Prime Minister of Malta Joseph Muscat Allegedly Promotes Nord Invest Scam | High | LLM07 | ASI09 |  |
 | 10,861 | 2024-04-11 | [`INC-17313`](docs/incidents/2024.md#inc-17313) | Flock Safety License-Plate Reader Reportedly Misread Plate, Leading Toledo, Ohio, Police to Stop Motorist at… | High |  |  |  |
 | 10,862 | 2024-04-10 | [`INC-17312`](docs/incidents/2024.md#inc-17312) | Former Coffee County, Georgia, Deputy Allegedly Used Flock Safety License-Plate Reader System to Track Woman | Medium |  |  |  |
 | 10,863 | 2024-04-10 | [`INC-04154`](docs/incidents/2024.md#inc-04154) | Reported Audio Deepfake Impersonating CEO Karim Toubba Targets LastPass Employee via WhatsApp | High | LLM07 | ASI09 |  |
 | 10,864 | 2024-04-08 | [`INC-17604`](docs/incidents/2024.md#inc-17604) | Character.ai Chatbot Service Reported to Have Inadequately Protected Minors' Data in Italy, Regulator Found | Medium |  |  |  |
-| 10,865 | 2024-04-08 | [`INC-03717`](docs/incidents/2024.md#inc-03717) | Deepfake Porn Sites Use Breeze Liu's Image Without Consent | Critical | LLM07 | ASI09 |  |
-| 10,866 | 2024-04-07 | [`INC-03755`](docs/incidents/2024.md#inc-03755) | Error-Prone AI Accessibility Tools Reportedly Lead to Navigation Issues for Blind Internet Users | Critical | LLM10 | ASI08 |  |
+| 10,865 | 2024-04-08 | [`INC-03717`](docs/incidents/2024.md#inc-03717) | Deepfake Porn Sites Use Breeze Liu's Image Without Consent | High | LLM07 | ASI09 |  |
+| 10,866 | 2024-04-07 | [`INC-03755`](docs/incidents/2024.md#inc-03755) | Error-Prone AI Accessibility Tools Reportedly Lead to Navigation Issues for Blind Internet Users | High | LLM10 | ASI08 |  |
 | 10,867 | 2024-04-07 | [`INC-03521`](docs/incidents/2024.md#inc-03521) | TikTok Hosts AI-Generated English-Language Hitler Speeches with Millions of Views | Critical | LLM07 | ASI09 |  |
-| 10,868 | 2024-04-06 | [`INC-03614`](docs/incidents/2024.md#inc-03614) | California Homeowner Reportedly Loses Insurance After Purported Aerial Imagery-Based Roof Assessment | Medium | LLM10 | ASI08 |  |
-| 10,869 | 2024-04-06 | [`INC-04073`](docs/incidents/2024.md#inc-04073) | OpenAI, Google, and Meta Alleged to Have Overstepped Legal Boundaries for Training AI | Critical | LLM02 | ASI03 |  |
-| 10,870 | 2024-04-06 | [`INC-04338`](docs/incidents/2024.md#inc-04338) | Reportedly Viral AI-Generated Song about 'Diddy Party' Allegedly Mimics Justin Bieber | High | LLM07 | ASI09 |  |
-| 10,871 | 2024-04-05 | [`INC-03661`](docs/incidents/2024.md#inc-03661) | China Reportedly Intensifying AI to Spread Disinformation to U.S. and Taiwanese Voters | High | LLM07 | ASI09 |  |
-| 10,872 | 2024-04-04 | [`INC-03819`](docs/incidents/2024.md#inc-03819) | Google Books Appears to Be Indexing Works Written by AI | Medium | LLM07 | ASI09 |  |
-| 10,873 | 2024-04-04 | [`INC-03852`](docs/incidents/2024.md#inc-03852) | Grok AI on X Created and Promoted False Iran Missile Strike News | High | LLM07 | ASI09 |  |
-| 10,874 | 2024-04-03 | [`INC-03398`](docs/incidents/2024.md#inc-03398) | 'Lavender' and 'The Gospel' AI Systems Reportedly Used in Gaza Targeting Operations with Civilian Harm Allega… | Medium | LLM03, LLM10 | ASI02, ASI10 |  |
-| 10,875 | 2024-04-03 | [`INC-03980`](docs/incidents/2024.md#inc-03980) | Meta AI Image Generator Reportedly Fails to Accurately Represent Interracial Relationships | High | LLM07, LLM10 | ASI09 |  |
-| 10,876 | 2024-04-02 | [`INC-03769`](docs/incidents/2024.md#inc-03769) | Facial Recognition Misidentification at New World Westend in New Zealand | High | LLM07, LLM10 | ASI09 |  |
-| 10,877 | 2024-04-02 | [`INC-03510`](docs/incidents/2024.md#inc-03510) | Washington State's Lottery AI Site Reportedly Generates Inappropriate User Image | Medium | LLM07, LLM10 | ASI09 |  |
-| 10,878 | 2024-04-01 | [`INC-03459`](docs/incidents/2024.md#inc-03459) | AI Deepfakes for Voter Outreach Flood Indian Elections | Critical | LLM07 | ASI09 |  |
+| 10,868 | 2024-04-06 | [`INC-03614`](docs/incidents/2024.md#inc-03614) | California Homeowner Reportedly Loses Insurance After Purported Aerial Imagery-Based Roof Assessment | Critical | LLM10 | ASI08 |  |
+| 10,869 | 2024-04-06 | [`INC-04073`](docs/incidents/2024.md#inc-04073) | OpenAI, Google, and Meta Alleged to Have Overstepped Legal Boundaries for Training AI | High | LLM02 | ASI03 |  |
+| 10,870 | 2024-04-06 | [`INC-04338`](docs/incidents/2024.md#inc-04338) | Reportedly Viral AI-Generated Song about 'Diddy Party' Allegedly Mimics Justin Bieber | Medium | LLM07 | ASI09 |  |
+| 10,871 | 2024-04-05 | [`INC-03661`](docs/incidents/2024.md#inc-03661) | China Reportedly Intensifying AI to Spread Disinformation to U.S. and Taiwanese Voters | Medium | LLM07 | ASI09 |  |
+| 10,872 | 2024-04-04 | [`INC-03819`](docs/incidents/2024.md#inc-03819) | Google Books Appears to Be Indexing Works Written by AI | Low | LLM07 | ASI09 |  |
+| 10,873 | 2024-04-04 | [`INC-03852`](docs/incidents/2024.md#inc-03852) | Grok AI on X Created and Promoted False Iran Missile Strike News | Medium | LLM07 | ASI09 |  |
+| 10,874 | 2024-04-03 | [`INC-03398`](docs/incidents/2024.md#inc-03398) | 'Lavender' and 'The Gospel' AI Systems Reportedly Used in Gaza Targeting Operations with Civilian Harm Allega… | Critical | LLM03, LLM10 | ASI02, ASI10 |  |
+| 10,875 | 2024-04-03 | [`INC-03980`](docs/incidents/2024.md#inc-03980) | Meta AI Image Generator Reportedly Fails to Accurately Represent Interracial Relationships | Medium | LLM07, LLM10 | ASI09 |  |
+| 10,876 | 2024-04-02 | [`INC-03769`](docs/incidents/2024.md#inc-03769) | Facial Recognition Misidentification at New World Westend in New Zealand | Medium | LLM07, LLM10 | ASI09 |  |
+| 10,877 | 2024-04-02 | [`INC-03510`](docs/incidents/2024.md#inc-03510) | Washington State's Lottery AI Site Reportedly Generates Inappropriate User Image | Low | LLM07, LLM10 | ASI09 |  |
+| 10,878 | 2024-04-01 | [`INC-03459`](docs/incidents/2024.md#inc-03459) | AI Deepfakes for Voter Outreach Flood Indian Elections | High | LLM07 | ASI09 |  |
 | 10,879 | 2024-04-01 | [`INC-17224`](docs/incidents/2024.md#inc-17224) | Purportedly AI-Powered 007TG Platform Reportedly Used by Scam Networks Linked to $75 Million in Proceeds | Medium |  |  |  |
-| 10,880 | 2024-04-01 | [`INC-04188`](docs/incidents/2024.md#inc-04188) | Scammers Using AI to Impersonate Small Businesses | High | LLM07 | ASI09 |  |
-| 10,881 | 2024-04-01 | [`INC-04254`](docs/incidents/2024.md#inc-04254) | Synthetic Voice 'Olesya' by Storm-1516 Falsely Accuses Ukraine in U.S. Election Disinformation Campaign | High | LLM07 | ASI09 |  |
+| 10,880 | 2024-04-01 | [`INC-04188`](docs/incidents/2024.md#inc-04188) | Scammers Using AI to Impersonate Small Businesses | Medium | LLM07 | ASI09 |  |
+| 10,881 | 2024-04-01 | [`INC-04254`](docs/incidents/2024.md#inc-04254) | Synthetic Voice 'Olesya' by Storm-1516 Falsely Accuses Ukraine in U.S. Election Disinformation Campaign | Medium | LLM07 | ASI09 |  |
 | 10,882 | 2024-04 | [`INC-11143`](docs/incidents/2024.md#inc-11143) | .NET Elevation of Privilege Vulnerability | High |  |  | `CVE-2024-21409` |
 | 10,883 | 2024-04 | [`INC-11134`](docs/incidents/2024.md#inc-11134) | @hoppscotch/cli affected by Sandbox Escape in @hoppscotch/js-sandbox leads to RCE | High |  |  | `CVE-2024-34347` |
 | 10,884 | 2024-04 | [`INC-11128`](docs/incidents/2024.md#inc-11128) | A Cross-Site Request Forgery (CSRF) vulnerability exists in the mudler/localai application, allowing attacker… | Medium |  |  | `CVE-2024-3135` |
@@ -11100,25 +11100,25 @@ All **16,110** incidents in a single table, newest-first. Each `INC-*****` link 
 | 10,967 | 2024-04 | [`INC-11152`](docs/incidents/2024.md#inc-11152) | XWiki Platform CSRF remote code execution through scheduler job's document reference | Critical |  |  | `CVE-2024-31985`, `CVE-2024-31986` |
 | 10,968 | 2024-04 | [`INC-11151`](docs/incidents/2024.md#inc-11151) | XWiki Platform CSRF remote code execution through the realtime HTML Converter API | Critical |  |  | `CVE-2024-31988` |
 | 10,969 | 2024-04 | [`INC-11153`](docs/incidents/2024.md#inc-11153) | XWiki Platform: Remote code execution through space title and Solr space facet | Critical |  |  | `CVE-2024-31984` |
-| 10,970 | 2024-03-30 | [`INC-04022`](docs/incidents/2024.md#inc-04022) | Mumbai Businessman Reportedly Defrauded via Purported AI-Cloned Voice Impersonating Son | Medium | LLM07 | ASI09 |  |
+| 10,970 | 2024-03-30 | [`INC-04022`](docs/incidents/2024.md#inc-04022) | Mumbai Businessman Reportedly Defrauded via Purported AI-Cloned Voice Impersonating Son | Low | LLM07 | ASI09 |  |
 | 10,971 | 2024-03-29 | [`INC-04007`](docs/incidents/2024.md#inc-04007) | Microsoft-Powered New York City Chatbot Advises Illegal Practices | High | LLM03, LLM07, LLM10 | ASI09 |  |
-| 10,972 | 2024-03-28 | [`INC-04189`](docs/incidents/2024.md#inc-04189) | Scammers Using Deepfakes of Women's Faces and Voices for False and Offensive Advertisements | High | LLM07 | ASI09 |  |
-| 10,973 | 2024-03-26 | [`INC-03871`](docs/incidents/2024.md#inc-03871) | Holmen, Wisconsin Man Allegedly Used Stable Diffusion to Create and Then Share Sexually Explicit Images Depic… | Critical | LLM07 | ASI09 |  |
-| 10,974 | 2024-03-26 | [`INC-03914`](docs/incidents/2024.md#inc-03914) | ISIS Utilizes AI for Propaganda Videos in News Harvest Program | Critical | LLM07 | ASI09 |  |
-| 10,975 | 2024-03-26 | [`INC-03948`](docs/incidents/2024.md#inc-03948) | Leonardo AI's Platform Alleged to Have Been Used for Creating Nonconsensual Celebrity Deepfakes | High | LLM07, LLM10 | ASI02, ASI09 |  |
-| 10,976 | 2024-03-23 | [`INC-04117`](docs/incidents/2024.md#inc-04117) | Purported Deepfake Disinformation Aired on Russian State TV Allegedly Linking Ukraine to Moscow Attack | Medium | LLM07 | ASI09 |  |
-| 10,977 | 2024-03-22 | [`INC-04272`](docs/incidents/2024.md#inc-04272) | The Arizona Agenda Produced a Deepfake of Kari Lake Advocating for the Publication Without Her Consent | High | LLM07 | ASI09 |  |
+| 10,972 | 2024-03-28 | [`INC-04189`](docs/incidents/2024.md#inc-04189) | Scammers Using Deepfakes of Women's Faces and Voices for False and Offensive Advertisements | Medium | LLM07 | ASI09 |  |
+| 10,973 | 2024-03-26 | [`INC-03871`](docs/incidents/2024.md#inc-03871) | Holmen, Wisconsin Man Allegedly Used Stable Diffusion to Create and Then Share Sexually Explicit Images Depic… | High | LLM07 | ASI09 |  |
+| 10,974 | 2024-03-26 | [`INC-03914`](docs/incidents/2024.md#inc-03914) | ISIS Utilizes AI for Propaganda Videos in News Harvest Program | High | LLM07 | ASI09 |  |
+| 10,975 | 2024-03-26 | [`INC-03948`](docs/incidents/2024.md#inc-03948) | Leonardo AI's Platform Alleged to Have Been Used for Creating Nonconsensual Celebrity Deepfakes | Medium | LLM07, LLM10 | ASI02, ASI09 |  |
+| 10,976 | 2024-03-23 | [`INC-04117`](docs/incidents/2024.md#inc-04117) | Purported Deepfake Disinformation Aired on Russian State TV Allegedly Linking Ukraine to Moscow Attack | Critical | LLM07 | ASI09 |  |
+| 10,977 | 2024-03-22 | [`INC-04272`](docs/incidents/2024.md#inc-04272) | The Arizona Agenda Produced a Deepfake of Kari Lake Advocating for the Publication Without Her Consent | Medium | LLM07 | ASI09 |  |
 | 10,978 | 2024-03-19 | [`INC-17288`](docs/incidents/2024.md#inc-17288) | Dozens of Dutch Women, Including Politicians and Public Figures, Were Reportedly Targeted With AI-Manipulated… | Medium | LLM07 | ASI09 |  |
-| 10,979 | 2024-03-18 | [`INC-03544`](docs/incidents/2024.md#inc-03544) | Alleged Deepfake Video Depicts Former President of Kenya Uhuru Kenyatta Announcing 2027 Presidential Bid | High | LLM07 | ASI09 |  |
-| 10,980 | 2024-03-14 | [`INC-03400`](docs/incidents/2024.md#inc-03400) | 22 Students at Richmond-Burton Community High School in Illinois Targeted by Deepfake Nudes | High | LLM07 | ASI09 |  |
-| 10,981 | 2024-03-14 | [`INC-03618`](docs/incidents/2024.md#inc-03618) | Cartels Reportedly Using AI to Expand Operations into Financial Fraud and Human Trafficking | High | LLM07 | ASI09 |  |
-| 10,982 | 2024-03-14 | [`INC-03965`](docs/incidents/2024.md#inc-03965) | Manipulated Media via AI Disinformation and Deepfakes in 2024 Elections Erode Trust Across More Than 50 Count… | High | LLM07 | ASI09 |  |
-| 10,983 | 2024-03-06 | [`INC-03995`](docs/incidents/2024.md#inc-03995) | Microsoft Copilot Designer Reportedly Generated Inappropriate AI Images | High | LLM03, LLM07, LLM10 | ASI01, ASI09 |  |
+| 10,979 | 2024-03-18 | [`INC-03544`](docs/incidents/2024.md#inc-03544) | Alleged Deepfake Video Depicts Former President of Kenya Uhuru Kenyatta Announcing 2027 Presidential Bid | Medium | LLM07 | ASI09 |  |
+| 10,980 | 2024-03-14 | [`INC-03400`](docs/incidents/2024.md#inc-03400) | 22 Students at Richmond-Burton Community High School in Illinois Targeted by Deepfake Nudes | Medium | LLM07 | ASI09 |  |
+| 10,981 | 2024-03-14 | [`INC-03618`](docs/incidents/2024.md#inc-03618) | Cartels Reportedly Using AI to Expand Operations into Financial Fraud and Human Trafficking | Medium | LLM07 | ASI09 |  |
+| 10,982 | 2024-03-14 | [`INC-03965`](docs/incidents/2024.md#inc-03965) | Manipulated Media via AI Disinformation and Deepfakes in 2024 Elections Erode Trust Across More Than 50 Count… | Medium | LLM07 | ASI09 |  |
+| 10,983 | 2024-03-06 | [`INC-03995`](docs/incidents/2024.md#inc-03995) | Microsoft Copilot Designer Reportedly Generated Inappropriate AI Images | Medium | LLM03, LLM07, LLM10 | ASI01, ASI09 |  |
 | 10,984 | 2024-03-05 | [`INC-04027`](docs/incidents/2024.md#inc-04027) | Nassi et al. "ComPromptMized" Morris II multi-agent worm | Critical | LLM01, LLM02, LLM03, LLM09 | ASI01, ASI02, ASI06, ASI07, ASI08 |  |
-| 10,985 | 2024-03-01 | [`INC-03708`](docs/incidents/2024.md#inc-03708) | Deepfake ID Sales Allegedly Persist as OnlyFake Reportedly Relaunches with New Fraud Tools | Critical | LLM07 | ASI09 |  |
-| 10,986 | 2024-03-01 | [`INC-03776`](docs/incidents/2024.md#inc-03776) | Fake AI-Generated Law Firms Sent Fake DMCA Notices to Increase SEO | High | LLM07 | ASI09 |  |
-| 10,987 | 2024-03-01 | [`INC-04076`](docs/incidents/2024.md#inc-04076) | Over 400 Purportedly AI-Driven Scams Reportedly Led to $8M Loss for Australians in 2023 | Critical | LLM07 | ASI09 |  |
-| 10,988 | 2024-03-01 | [`INC-04169`](docs/incidents/2024.md#inc-04169) | Russia-Linked AI CopyCop Site Identified as Modifying and Producing at Least 19,000 Deceptive Reports | Medium | LLM07 | ASI09 |  |
+| 10,985 | 2024-03-01 | [`INC-03708`](docs/incidents/2024.md#inc-03708) | Deepfake ID Sales Allegedly Persist as OnlyFake Reportedly Relaunches with New Fraud Tools | High | LLM07 | ASI09 |  |
+| 10,986 | 2024-03-01 | [`INC-03776`](docs/incidents/2024.md#inc-03776) | Fake AI-Generated Law Firms Sent Fake DMCA Notices to Increase SEO | Medium | LLM07 | ASI09 |  |
+| 10,987 | 2024-03-01 | [`INC-04076`](docs/incidents/2024.md#inc-04076) | Over 400 Purportedly AI-Driven Scams Reportedly Led to $8M Loss for Australians in 2023 | High | LLM07 | ASI09 |  |
+| 10,988 | 2024-03-01 | [`INC-04169`](docs/incidents/2024.md#inc-04169) | Russia-Linked AI CopyCop Site Identified as Modifying and Producing at Least 19,000 Deceptive Reports | Critical | LLM07 | ASI09 |  |
 | 10,989 | 2024-03 | [`INC-11211`](docs/incidents/2024.md#inc-11211) | 1Panel open source panel project has an unauthorized vulnerability. | Medium |  |  | `CVE-2024-27288` |
 | 10,990 | 2024-03 | [`INC-03405`](docs/incidents/2024.md#inc-03405) | A command injection vulnerability exists in the deploy+test-visual.yml workflow of the gradio-app/gradio repo… | High |  |  | `CVE-2024-1540` |
 | 10,991 | 2024-03 | [`INC-03429`](docs/incidents/2024.md#inc-03429) | A Server-Side Request Forgery (SSRF) in weixin.php of ChatGPT-wechat-personal commit a0857f6 allows attackers… | Critical |  |  | `CVE-2024-27565` |
@@ -11196,31 +11196,31 @@ All **16,110** incidents in a single table, newest-first. Each `INC-*****` link 
 | 11,063 | 2024-03 | [`INC-11199`](docs/incidents/2024.md#inc-11199) | XSS via the "Snapshot Test" feature in Classic Webcam plugin settings | Medium |  |  | `CVE-2024-28237` |
 | 11,064 | 2024-03 | [`INC-11161`](docs/incidents/2024.md#inc-11161) | zenml v0.55.4 was discovered to contain an arbitrary file upload vulnerability in the load function at /mater… | High |  |  | `CVE-2024-28424` |
 | 11,065 | 2024-03 | [`INC-11163`](docs/incidents/2024.md#inc-11163) | ZITADEL's Improper Content-Type Validation Leads to Account Takeover via Stored XSS + CSP Bypass | High |  |  | `CVE-2024-29891` |
-| 11,066 | 2024-02-22 | [`INC-04211`](docs/incidents/2024.md#inc-04211) | Snapchat's Algorithm Alleged to Link Minor with Sex Offenders | Critical | LLM07 | ASI09 |  |
-| 11,067 | 2024-02-21 | [`INC-04195`](docs/incidents/2024.md#inc-04195) | Seeming Pattern of Gemini Bias and Sociotechnical Training Failures Harm Google's Reputation | Medium | LLM05, LLM07 | ASI06, ASI09 |  |
-| 11,068 | 2024-02-20 | [`INC-03643`](docs/incidents/2024.md#inc-03643) | ChatGPT Glitch Disrupts User Interactions with Nonsensical Outputs | Medium | LLM10 | ASI08 |  |
-| 11,069 | 2024-02-20 | [`INC-04045`](docs/incidents/2024.md#inc-04045) | Nonconsensual Deepfake Porn of Bobbi Althoff Spreads Rapidly on X | Critical | LLM07 | ASI09 |  |
-| 11,070 | 2024-02-19 | [`INC-03724`](docs/incidents/2024.md#inc-03724) | Deepfakes Circulating and Eroding Electoral Integrity in the Lead-up to 2024 South Korean legislative election | High | LLM07 | ASI09 |  |
-| 11,071 | 2024-02-19 | [`INC-04111`](docs/incidents/2024.md#inc-04111) | Purported AI-Cloned Voice Depicts Kenyan President William Ruto Speaking French in Viral Video | High | LLM07 | ASI09 |  |
-| 11,072 | 2024-02-18 | [`INC-03548`](docs/incidents/2024.md#inc-03548) | Alleged State-Sponsored Hackers Escalate Purported Phishing Attacks Using Artificial Intelligence | Critical | LLM07 | ASI09 |  |
-| 11,073 | 2024-02-17 | [`INC-03707`](docs/incidents/2024.md#inc-03707) | Deepfake Generated by the Lincoln Project of Trump's Father Used in Political Attack Ad | Medium | LLM07 | ASI09 |  |
-| 11,074 | 2024-02-14 | [`INC-03475`](docs/incidents/2024.md#inc-03475) | AI Romance Apps Reportedly Compromise User Privacy for Data Harvesting | Medium | LLM02 | ASI03 |  |
-| 11,075 | 2024-02-14 | [`INC-03701`](docs/incidents/2024.md#inc-03701) | Deepfake Audio Falsely Attributes Controversial Remarks to Keir Starmer About the Rochdale Azhar Ali Crisis | High | LLM07 | ASI09 |  |
-| 11,076 | 2024-02-14 | [`INC-03986`](docs/incidents/2024.md#inc-03986) | Meta's AI Ad Platform Reportedly Causes Overspending and Poor Performance | High | LLM10 | ASI08 |  |
+| 11,066 | 2024-02-22 | [`INC-04211`](docs/incidents/2024.md#inc-04211) | Snapchat's Algorithm Alleged to Link Minor with Sex Offenders | High | LLM07 | ASI09 |  |
+| 11,067 | 2024-02-21 | [`INC-04195`](docs/incidents/2024.md#inc-04195) | Seeming Pattern of Gemini Bias and Sociotechnical Training Failures Harm Google's Reputation | Critical | LLM05, LLM07 | ASI06, ASI09 |  |
+| 11,068 | 2024-02-20 | [`INC-03643`](docs/incidents/2024.md#inc-03643) | ChatGPT Glitch Disrupts User Interactions with Nonsensical Outputs | Low | LLM10 | ASI08 |  |
+| 11,069 | 2024-02-20 | [`INC-04045`](docs/incidents/2024.md#inc-04045) | Nonconsensual Deepfake Porn of Bobbi Althoff Spreads Rapidly on X | High | LLM07 | ASI09 |  |
+| 11,070 | 2024-02-19 | [`INC-03724`](docs/incidents/2024.md#inc-03724) | Deepfakes Circulating and Eroding Electoral Integrity in the Lead-up to 2024 South Korean legislative election | Medium | LLM07 | ASI09 |  |
+| 11,071 | 2024-02-19 | [`INC-04111`](docs/incidents/2024.md#inc-04111) | Purported AI-Cloned Voice Depicts Kenyan President William Ruto Speaking French in Viral Video | Medium | LLM07 | ASI09 |  |
+| 11,072 | 2024-02-18 | [`INC-03548`](docs/incidents/2024.md#inc-03548) | Alleged State-Sponsored Hackers Escalate Purported Phishing Attacks Using Artificial Intelligence | High | LLM07 | ASI09 |  |
+| 11,073 | 2024-02-17 | [`INC-03707`](docs/incidents/2024.md#inc-03707) | Deepfake Generated by the Lincoln Project of Trump's Father Used in Political Attack Ad | Low | LLM07 | ASI09 |  |
+| 11,074 | 2024-02-14 | [`INC-03475`](docs/incidents/2024.md#inc-03475) | AI Romance Apps Reportedly Compromise User Privacy for Data Harvesting | Critical | LLM02 | ASI03 |  |
+| 11,075 | 2024-02-14 | [`INC-03701`](docs/incidents/2024.md#inc-03701) | Deepfake Audio Falsely Attributes Controversial Remarks to Keir Starmer About the Rochdale Azhar Ali Crisis | Medium | LLM07 | ASI09 |  |
+| 11,076 | 2024-02-14 | [`INC-03986`](docs/incidents/2024.md#inc-03986) | Meta's AI Ad Platform Reportedly Causes Overspending and Poor Performance | Medium | LLM10 | ASI08 |  |
 | 11,077 | 2024-02-14 | [`INC-17309`](docs/incidents/2024.md#inc-17309) | York County, South Carolina, Deputies Reportedly Held Local Motorist at Gunpoint After Flock Safety License-P… | High |  |  |  |
-| 11,078 | 2024-02-13 | [`INC-04123`](docs/incidents/2024.md#inc-04123) | Purported Deepfake Video Allegedly Claims Kyiv's Assassination Plan Against President Emmanuel Macron | High | LLM07 | ASI09 |  |
-| 11,079 | 2024-02-12 | [`INC-04351`](docs/incidents/2024.md#inc-04351) | Whisper Speech-to-Text AI Reportedly Found to Create Violent Hallucinations | High | LLM07, LLM10 | ASI09 |  |
-| 11,080 | 2024-02-11 | [`INC-03713`](docs/incidents/2024.md#inc-03713) | Deepfake of Long-Deceased Suharto Circulating in Run-up to February 2024 Indonesian Elections | High | LLM07 | ASI09 |  |
-| 11,081 | 2024-02-08 | [`INC-03966`](docs/incidents/2024.md#inc-03966) | Many Purported Political Deepfakes Reportedly Circulating in Run-up to 2024 Pakistani General Elections | High | LLM07 | ASI09 |  |
-| 11,082 | 2024-02-07 | [`INC-03542`](docs/incidents/2024.md#inc-03542) | Alleged Deepfake Audio of Imran Khan Calls for Election Boycott, Misleading Pakistan Voters | High | LLM07 | ASI09 |  |
-| 11,083 | 2024-02-06 | [`INC-04125`](docs/incidents/2024.md#inc-04125) | Purported Russian-Linked Network Allegedly Used Deepfake of Maria Ressa on Facebook and Bing to Promote Crypt… | High | LLM07 | ASI09 |  |
-| 11,084 | 2024-02-05 | [`INC-03770`](docs/incidents/2024.md#inc-03770) | Facial Recognition System in Buenos Aires Triggers Police Checks Based on False Matches | Medium | LLM10 | ASI08 |  |
-| 11,085 | 2024-02-03 | [`INC-08171`](docs/incidents/2024.md#inc-08171) | Two Passengers Report Feeling Trapped in Waymo Car During Sensor Obstruction | Medium | LLM10 | ASI08 |  |
-| 11,086 | 2024-02-01 | [`INC-03811`](docs/incidents/2024.md#inc-03811) | Glasgow Man Allegedly Used AI Tool to Create and Share Nonconsensual Deepfake Nude Images of Former Classmate | Medium | LLM07 | ASI09 |  |
+| 11,078 | 2024-02-13 | [`INC-04123`](docs/incidents/2024.md#inc-04123) | Purported Deepfake Video Allegedly Claims Kyiv's Assassination Plan Against President Emmanuel Macron | Medium | LLM07 | ASI09 |  |
+| 11,079 | 2024-02-12 | [`INC-04351`](docs/incidents/2024.md#inc-04351) | Whisper Speech-to-Text AI Reportedly Found to Create Violent Hallucinations | Medium | LLM07, LLM10 | ASI09 |  |
+| 11,080 | 2024-02-11 | [`INC-03713`](docs/incidents/2024.md#inc-03713) | Deepfake of Long-Deceased Suharto Circulating in Run-up to February 2024 Indonesian Elections | Medium | LLM07 | ASI09 |  |
+| 11,081 | 2024-02-08 | [`INC-03966`](docs/incidents/2024.md#inc-03966) | Many Purported Political Deepfakes Reportedly Circulating in Run-up to 2024 Pakistani General Elections | Medium | LLM07 | ASI09 |  |
+| 11,082 | 2024-02-07 | [`INC-03542`](docs/incidents/2024.md#inc-03542) | Alleged Deepfake Audio of Imran Khan Calls for Election Boycott, Misleading Pakistan Voters | Medium | LLM07 | ASI09 |  |
+| 11,083 | 2024-02-06 | [`INC-04125`](docs/incidents/2024.md#inc-04125) | Purported Russian-Linked Network Allegedly Used Deepfake of Maria Ressa on Facebook and Bing to Promote Crypt… | Medium | LLM07 | ASI09 |  |
+| 11,084 | 2024-02-05 | [`INC-03770`](docs/incidents/2024.md#inc-03770) | Facial Recognition System in Buenos Aires Triggers Police Checks Based on False Matches | Critical | LLM10 | ASI08 |  |
+| 11,085 | 2024-02-03 | [`INC-08171`](docs/incidents/2024.md#inc-08171) | Two Passengers Report Feeling Trapped in Waymo Car During Sensor Obstruction | Low | LLM10 | ASI08 |  |
+| 11,086 | 2024-02-01 | [`INC-03811`](docs/incidents/2024.md#inc-03811) | Glasgow Man Allegedly Used AI Tool to Create and Share Nonconsensual Deepfake Nude Images of Former Classmate | Low | LLM07 | ASI09 |  |
 | 11,087 | 2024-02-01 | [`INC-08168`](docs/incidents/2024.md#inc-08168) | GOP Pollster Reportedly Shares Purportedly AI-Generated Images to Fabricate Appearance of Black Voter Support | Critical | LLM07 | ASI09 |  |
 | 11,088 | 2024-02-01 | [`INC-03863`](docs/incidents/2024.md#inc-03863) | Hacking ChatGPT’s Memories with Prompt Injection | Critical | LLM01 | ASI06 |  |
-| 11,089 | 2024-02-01 | [`INC-08169`](docs/incidents/2024.md#inc-08169) | London Metropolitan Police's Facial Recognition Technology Reportedly Misidentified Shaun Thompson as Suspect… | High | LLM07, LLM10 | ASI09 |  |
-| 11,090 | 2024-02-01 | [`INC-04029`](docs/incidents/2024.md#inc-04029) | Network of 171 AI-Powered Bots Reportedly Spread Political Disinformation Ahead of Ghana’s December 2024 Gene… | High | LLM07 | ASI09 |  |
+| 11,089 | 2024-02-01 | [`INC-08169`](docs/incidents/2024.md#inc-08169) | London Metropolitan Police's Facial Recognition Technology Reportedly Misidentified Shaun Thompson as Suspect… | Critical | LLM07, LLM10 | ASI09 |  |
+| 11,090 | 2024-02-01 | [`INC-04029`](docs/incidents/2024.md#inc-04029) | Network of 171 AI-Powered Bots Reportedly Spread Political Disinformation Ahead of Ghana’s December 2024 Gene… | Medium | LLM07 | ASI09 |  |
 | 11,091 | 2024-02-01 | [`INC-04092`](docs/incidents/2024.md#inc-04092) | Planting Instructions for Delayed Automatic AI Agent Tool Invocation | High | LLM01, LLM03 | ASI01, ASI02, ASI06 |  |
 | 11,092 | 2024-02 | [`INC-11224`](docs/incidents/2024.md#inc-11224) | @nfid/embed has compromised private key due to @dfinity/auth-client producing insecure session keys | Critical |  |  | `CVE-2024-1631` |
 | 11,093 | 2024-02 | [`INC-03413`](docs/incidents/2024.md#inc-03413) | A heap-based buffer overflow vulnerability exists in the GGUF library gguf_fread_str functionality of llama.c… | High |  |  | `CVE-2024-23496` |
@@ -11310,25 +11310,25 @@ All **16,110** incidents in a single table, newest-first. Each `INC-*****` link 
 | 11,177 | 2024-02 | [`INC-11219`](docs/incidents/2024.md#inc-11219) | YARD's default template vulnerable to Cross-site Scripting in generated frames.html | Medium |  |  | `CVE-2024-27285` |
 | 11,178 | 2024-02 | [`INC-04366`](docs/incidents/2024.md#inc-04366) | Youth advocacy worker misidentified by Met Police facial recognition | Medium | LLM10 | ASI09 |  |
 | 11,179 | 2024-02 | [`INC-04370`](docs/incidents/2024.md#inc-04370) | ZenML Server in the ZenML machine learning package before 0.46.7 for Python allows remote privilege escalatio… | High |  |  | `CVE-2024-25723` |
-| 11,180 | 2024-01-31 | [`INC-03862`](docs/incidents/2024.md#inc-03862) | Gunshot Detection Technology ShotSpotter (now SoundThinking) Reportedly Only Has 47% Accuracy in Chicago Syst… | Critical | LLM10 | ASI08 |  |
+| 11,180 | 2024-01-31 | [`INC-03862`](docs/incidents/2024.md#inc-03862) | Gunshot Detection Technology ShotSpotter (now SoundThinking) Reportedly Only Has 47% Accuracy in Chicago Syst… | High | LLM10 | ASI08 |  |
 | 11,181 | 2024-01-30 | [`INC-03497`](docs/incidents/2024.md#inc-03497) | AI-Generated Fake News Targets Black Celebrities on YouTube | Critical | LLM07 | ASI09 |  |
 | 11,182 | 2024-01-30 | [`INC-03635`](docs/incidents/2024.md#inc-03635) | Alleged ChatGPT Account Compromise Reportedly Led to Unintended Data Exposure | High | LLM02 | ASI03 |  |
 | 11,183 | 2024-01-30 | [`INC-17303`](docs/incidents/2024.md#inc-17303) | Kansas Couple Reportedly Stopped Twice in Kansas and Oklahoma After Flock Safety Alerts Linked Their Plate Nu… | High |  |  |  |
 | 11,184 | 2024-01-29 | [`INC-17363`](docs/incidents/2024.md#inc-17363) | Purported AI Bots Flooded a UK Government Tobacco and Vaping Consultation with Reportedly Fraudulent Responses | Medium |  |  |  |
-| 11,185 | 2024-01-28 | [`INC-04040`](docs/incidents/2024.md#inc-04040) | Nine Network's AI Alters Lawmaker Georgie Purcell's Image Inappropriately | High | LLM07, LLM10 | ASI09 |  |
+| 11,185 | 2024-01-28 | [`INC-04040`](docs/incidents/2024.md#inc-04040) | Nine Network's AI Alters Lawmaker Georgie Purcell's Image Inappropriately | Medium | LLM07, LLM10 | ASI09 |  |
 | 11,186 | 2024-01-27 | [`INC-04121`](docs/incidents/2024.md#inc-04121) | Purported Deepfake of Andrew Forrest Used to Promote Fraudulent 'Quantum AI' Crypto Platform on Facebook | Critical | LLM07 | ASI09 |  |
 | 11,187 | 2024-01-27 | [`INC-17337`](docs/incidents/2024.md#inc-17337) | Scammers Reportedly Used Deepfake Videos to Blackmail a TikTok User Posting About Bhutan | Medium | LLM07 | ASI09 |  |
-| 11,188 | 2024-01-23 | [`INC-03725`](docs/incidents/2024.md#inc-03725) | Deepfakes of Deceased Indian Politicians for Election Campaigning Are Increasingly Being Deployed | High | LLM07 | ASI09 |  |
-| 11,189 | 2024-01-21 | [`INC-03777`](docs/incidents/2024.md#inc-03777) | Fake Biden Voice in Robocall Misleads New Hampshire Democratic Voters in 2024 Primary Election | High | LLM07 | ASI09 |  |
-| 11,190 | 2024-01-18 | [`INC-03631`](docs/incidents/2024.md#inc-03631) | Chatbot for DPD Malfunctioned and Swore at Customers and Criticized Its Own Company | Medium | LLM01, LLM07, LLM10 | ASI01, ASI09 |  |
-| 11,191 | 2024-01-17 | [`INC-04131`](docs/incidents/2024.md#inc-04131) | Purportedly AI-Manipulated Medical Scam Advertisement Reportedly Used Bulgarian TV Host and Physician's Liken… | Medium | LLM07 | ASI09 |  |
-| 11,192 | 2024-01-15 | [`INC-03869`](docs/incidents/2024.md#inc-03869) | High School Athletic Director in Baltimore County Allegedly Created Racist Deepfake Audio Impersonating Princ… | High | LLM07 | ASI09 |  |
-| 11,193 | 2024-01-13 | [`INC-04116`](docs/incidents/2024.md#inc-04116) | Purported Deepfake Audio Reportedly Sparks False Claims of Biden Threatening Texas with F-15s | High | LLM07 | ASI09 |  |
-| 11,194 | 2024-01-12 | [`INC-04102`](docs/incidents/2024.md#inc-04102) | Proliferation of Products on Amazon Titled with ChatGPT Error Messages | Medium | LLM07 | ASI09 |  |
-| 11,195 | 2024-01-11 | [`INC-04190`](docs/incidents/2024.md#inc-04190) | Scams Reportedly Impersonating Wealthy Investors Proliferating on Facebook | Critical | LLM07 | ASI09 |  |
+| 11,188 | 2024-01-23 | [`INC-03725`](docs/incidents/2024.md#inc-03725) | Deepfakes of Deceased Indian Politicians for Election Campaigning Are Increasingly Being Deployed | Medium | LLM07 | ASI09 |  |
+| 11,189 | 2024-01-21 | [`INC-03777`](docs/incidents/2024.md#inc-03777) | Fake Biden Voice in Robocall Misleads New Hampshire Democratic Voters in 2024 Primary Election | Medium | LLM07 | ASI09 |  |
+| 11,190 | 2024-01-18 | [`INC-03631`](docs/incidents/2024.md#inc-03631) | Chatbot for DPD Malfunctioned and Swore at Customers and Criticized Its Own Company | Low | LLM01, LLM07, LLM10 | ASI01, ASI09 |  |
+| 11,191 | 2024-01-17 | [`INC-04131`](docs/incidents/2024.md#inc-04131) | Purportedly AI-Manipulated Medical Scam Advertisement Reportedly Used Bulgarian TV Host and Physician's Liken… | Critical | LLM07 | ASI09 |  |
+| 11,192 | 2024-01-15 | [`INC-03869`](docs/incidents/2024.md#inc-03869) | High School Athletic Director in Baltimore County Allegedly Created Racist Deepfake Audio Impersonating Princ… | Medium | LLM07 | ASI09 |  |
+| 11,193 | 2024-01-13 | [`INC-04116`](docs/incidents/2024.md#inc-04116) | Purported Deepfake Audio Reportedly Sparks False Claims of Biden Threatening Texas with F-15s | Medium | LLM07 | ASI09 |  |
+| 11,194 | 2024-01-12 | [`INC-04102`](docs/incidents/2024.md#inc-04102) | Proliferation of Products on Amazon Titled with ChatGPT Error Messages | Low | LLM07 | ASI09 |  |
+| 11,195 | 2024-01-11 | [`INC-04190`](docs/incidents/2024.md#inc-04190) | Scams Reportedly Impersonating Wealthy Investors Proliferating on Facebook | High | LLM07 | ASI09 |  |
 | 11,196 | 2024-01-10 | [`INC-17304`](docs/incidents/2024.md#inc-17304) | Milwaukee Police Detective Allegedly Used Flock Safety License-Plate Reader 20 Times to Track Two People in V… | Medium |  |  |  |
-| 11,197 | 2024-01-09 | [`INC-04318`](docs/incidents/2024.md#inc-04318) | Unauthorized AI Impersonation of George Carlin Used in Comedy Special | Medium | LLM07 | ASI09 |  |
-| 11,198 | 2024-01-08 | [`INC-03680`](docs/incidents/2024.md#inc-03680) | Coordinated Deepfake Campaign Reportedly Impersonating Rishi Sunak Promoted Fraudulent Quantum AI Investment… | High | LLM07 | ASI09 |  |
+| 11,197 | 2024-01-09 | [`INC-04318`](docs/incidents/2024.md#inc-04318) | Unauthorized AI Impersonation of George Carlin Used in Comedy Special | Low | LLM07 | ASI09 |  |
+| 11,198 | 2024-01-08 | [`INC-03680`](docs/incidents/2024.md#inc-03680) | Coordinated Deepfake Campaign Reportedly Impersonating Rishi Sunak Promoted Fraudulent Quantum AI Investment… | Medium | LLM07 | ASI09 |  |
 | 11,199 | 2024-01 | [`INC-11273`](docs/incidents/2024.md#inc-11273) | @apollo/experimental-nextjs-app-support Cross-site Scripting vulnerability | High |  |  | `CVE-2024-23841` |
 | 11,200 | 2024-01 | [`INC-11271`](docs/incidents/2024.md#inc-11271) | @lobehub/chat vulnerable to unauthorized access to plugins | Medium |  |  | `CVE-2024-24566` |
 | 11,201 | 2024-01 | [`INC-11272`](docs/incidents/2024.md#inc-11272) | `goreleaser release --debug` shows secrets | Medium |  |  | `CVE-2024-23840` |
@@ -11744,28 +11744,28 @@ All **16,110** incidents in a single table, newest-first. Each `INC-*****` link 
 | 11,611 | 2024 | [`INC-04364`](docs/incidents/2024.md#inc-04364) | XSS in IBM watsonx.ai Web UI (CVE-2024-49785) | Medium | LLM10 |  |  |
 | 11,612 | 2024 | [`INC-04367`](docs/incidents/2024.md#inc-04367) | YouTube crime page discovered to be entirely AI-generated | Medium | LLM07 |  |  |
 | 11,613 | 2024 | [`INC-04368`](docs/incidents/2024.md#inc-04368) | YouTuber found guilty of cloning voice of German voice actor | Medium | LLM03, LLM08 | ASI09 |  |
-| 11,614 | 2023-12-29 | [`INC-04428`](docs/incidents/2023.md#inc-04428) | Alleged Deepfake of Singapore Prime Minister Lee Hsien Loong Promotes Cryptocurrency Scam in Fake Interview | High | LLM07 | ASI09 |  |
-| 11,615 | 2023-12-29 | [`INC-04613`](docs/incidents/2023.md#inc-04613) | Deepfake Video Reportedly Depicts U.S. Congressman Rob Wittman Endorsing Military Support for Taiwan's Democr… | High | LLM07 | ASI09 |  |
-| 11,616 | 2023-12-29 | [`INC-04807`](docs/incidents/2023.md#inc-04807) | Presidency of Moldova Reportedly Refutes Purported Deepfake Video Slandering President Maia Sandu | High | LLM07 | ASI09 |  |
-| 11,617 | 2023-12-27 | [`INC-04811`](docs/incidents/2023.md#inc-04811) | Proliferation of Deepfakes Disrupting 2024 Lok Sabha Elections | Medium | LLM07 | ASI09 |  |
+| 11,614 | 2023-12-29 | [`INC-04428`](docs/incidents/2023.md#inc-04428) | Alleged Deepfake of Singapore Prime Minister Lee Hsien Loong Promotes Cryptocurrency Scam in Fake Interview | Medium | LLM07 | ASI09 |  |
+| 11,615 | 2023-12-29 | [`INC-04613`](docs/incidents/2023.md#inc-04613) | Deepfake Video Reportedly Depicts U.S. Congressman Rob Wittman Endorsing Military Support for Taiwan's Democr… | Medium | LLM07 | ASI09 |  |
+| 11,616 | 2023-12-29 | [`INC-04807`](docs/incidents/2023.md#inc-04807) | Presidency of Moldova Reportedly Refutes Purported Deepfake Video Slandering President Maia Sandu | Medium | LLM07 | ASI09 |  |
+| 11,617 | 2023-12-27 | [`INC-04811`](docs/incidents/2023.md#inc-04811) | Proliferation of Deepfakes Disrupting 2024 Lok Sabha Elections | Critical | LLM07 | ASI09 |  |
 | 11,618 | 2023-12-27 | [`INC-04946`](docs/incidents/2023.md#inc-04946) | The New York Times Reportedly Sues OpenAI and Microsoft Over Alleged Unauthorized AI Training on Its Content | Critical | LLM02 | ASI03 |  |
-| 11,619 | 2023-12-26 | [`INC-04874`](docs/incidents/2023.md#inc-04874) | Social Media Scammers Used Deepfakes of Taylor Swift and Several Other Celebrities in Fraudulent Le Creuset C… | High | LLM07 | ASI09 |  |
+| 11,619 | 2023-12-26 | [`INC-04874`](docs/incidents/2023.md#inc-04874) | Social Media Scammers Used Deepfakes of Taylor Swift and Several Other Celebrities in Fraudulent Le Creuset C… | Medium | LLM07 | ASI09 |  |
 | 11,620 | 2023-12-24 | [`INC-14217`](docs/incidents/2023.md#inc-14217) | NewsBreak Reportedly Published AI-Assisted Articles Containing Purportedly False Local and Community-Service… | Critical | LLM07 |  |  |
 | 11,621 | 2023-12-20 | [`INC-04562`](docs/incidents/2023.md#inc-04562) | Child Sexual Abuse Material Taints Image Generators | Critical | LLM07, LLM10 | ASI09 |  |
-| 11,622 | 2023-12-20 | [`INC-04844`](docs/incidents/2023.md#inc-04844) | Rite Aid Facial Recognition Disproportionately Misidentified Minority Shoppers as Shoplifters | Medium | LLM07, LLM10 | ASI09 |  |
+| 11,622 | 2023-12-20 | [`INC-04844`](docs/incidents/2023.md#inc-04844) | Rite Aid Facial Recognition Disproportionately Misidentified Minority Shoppers as Shoplifters | Critical | LLM07, LLM10 | ASI09 |  |
 | 11,623 | 2023-12-18 | [`INC-04559`](docs/incidents/2023.md#inc-04559) | Chevrolet Dealer Chatbot Agrees to Sell Tahoe for $1 | Medium | LLM01, LLM03, LLM10 | ASI01, ASI08 |  |
-| 11,624 | 2023-12-16 | [`INC-04732`](docs/incidents/2023.md#inc-04732) | Manipulated Deepfake Video of Lai Ching-te Endorsing Rivals in Lead-up to January Presidential Elections | High | LLM07 | ASI09 |  |
-| 11,625 | 2023-12-14 | [`INC-04773`](docs/incidents/2023.md#inc-04773) | Navy Federal Credit Union Faces Allegations of Racial Bias in Mortgage Approvals | Medium | LLM07, LLM10 | ASI09 |  |
-| 11,626 | 2023-12-12 | [`INC-04658`](docs/incidents/2023.md#inc-04658) | Google Bard Allegedly Generated Fake Legal Citations in Michael Cohen Case | Medium | LLM07 | ASI09 |  |
-| 11,627 | 2023-12-11 | [`INC-04427`](docs/incidents/2023.md#inc-04427) | Alleged Deepfake of Singapore Deputy Prime Minister Lawrence Wong Falsely Shows Him Endorsing Commercial Prod… | High | LLM07 | ASI09 |  |
-| 11,628 | 2023-12-11 | [`INC-04605`](docs/incidents/2023.md#inc-04605) | Deepfake Nudes Targeting Underage Female Students at Collège Béliveau in Winnipeg Shared Online | Critical | LLM07 | ASI09 |  |
-| 11,629 | 2023-12-11 | [`INC-04995`](docs/incidents/2023.md#inc-04995) | Waymo Software Flaw Reportedly Leads to Double Collision with Tow Truck | Medium | LLM10 | ASI08 |  |
-| 11,630 | 2023-12-06 | [`INC-04888`](docs/incidents/2023.md#inc-04888) | Students at a Beverly Hills Middle School Allegedly Created and Shared Deepfake Nudes of Their Classmates | Critical | LLM07, LLM10 | ASI02, ASI09 |  |
-| 11,631 | 2023-12-06 | [`INC-04965`](docs/incidents/2023.md#inc-04965) | Two Florida Middle School Students Arrested Under New Law for Allegedly Having Made and Shared Deepfake Nudes… | Critical | LLM07 | ASI09 |  |
-| 11,632 | 2023-12-03 | [`INC-04988`](docs/incidents/2023.md#inc-04988) | Video with Reportedly AI-Generated Audio Purported to Show Croatian Footballer Luka Modrić Endorsing Immediat… | High | LLM07 | ASI09 |  |
-| 11,633 | 2023-12-01 | [`INC-04790`](docs/incidents/2023.md#inc-04790) | OpenDream AI Platform Reportedly Commercialized AI-Generated CSAM and Non-consensual Deepfake Sexual Images | Critical | LLM07, LLM10 | ASI09 |  |
+| 11,624 | 2023-12-16 | [`INC-04732`](docs/incidents/2023.md#inc-04732) | Manipulated Deepfake Video of Lai Ching-te Endorsing Rivals in Lead-up to January Presidential Elections | Medium | LLM07 | ASI09 |  |
+| 11,625 | 2023-12-14 | [`INC-04773`](docs/incidents/2023.md#inc-04773) | Navy Federal Credit Union Faces Allegations of Racial Bias in Mortgage Approvals | Critical | LLM07, LLM10 | ASI09 |  |
+| 11,626 | 2023-12-12 | [`INC-04658`](docs/incidents/2023.md#inc-04658) | Google Bard Allegedly Generated Fake Legal Citations in Michael Cohen Case | Low | LLM07 | ASI09 |  |
+| 11,627 | 2023-12-11 | [`INC-04427`](docs/incidents/2023.md#inc-04427) | Alleged Deepfake of Singapore Deputy Prime Minister Lawrence Wong Falsely Shows Him Endorsing Commercial Prod… | Medium | LLM07 | ASI09 |  |
+| 11,628 | 2023-12-11 | [`INC-04605`](docs/incidents/2023.md#inc-04605) | Deepfake Nudes Targeting Underage Female Students at Collège Béliveau in Winnipeg Shared Online | High | LLM07 | ASI09 |  |
+| 11,629 | 2023-12-11 | [`INC-04995`](docs/incidents/2023.md#inc-04995) | Waymo Software Flaw Reportedly Leads to Double Collision with Tow Truck | Low | LLM10 | ASI08 |  |
+| 11,630 | 2023-12-06 | [`INC-04888`](docs/incidents/2023.md#inc-04888) | Students at a Beverly Hills Middle School Allegedly Created and Shared Deepfake Nudes of Their Classmates | High | LLM07, LLM10 | ASI02, ASI09 |  |
+| 11,631 | 2023-12-06 | [`INC-04965`](docs/incidents/2023.md#inc-04965) | Two Florida Middle School Students Arrested Under New Law for Allegedly Having Made and Shared Deepfake Nudes… | High | LLM07 | ASI09 |  |
+| 11,632 | 2023-12-03 | [`INC-04988`](docs/incidents/2023.md#inc-04988) | Video with Reportedly AI-Generated Audio Purported to Show Croatian Footballer Luka Modrić Endorsing Immediat… | Medium | LLM07 | ASI09 |  |
+| 11,633 | 2023-12-01 | [`INC-04790`](docs/incidents/2023.md#inc-04790) | OpenDream AI Platform Reportedly Commercialized AI-Generated CSAM and Non-consensual Deepfake Sexual Images | High | LLM07, LLM10 | ASI09 |  |
 | 11,634 | 2023-12-01 | [`INC-04819`](docs/incidents/2023.md#inc-04819) | Purportedly Hallucinated Software Packages with Potential Malware Reportedly Downloaded Thousands of Times by… | High | LLM04, LLM07, LLM10 | ASI04, ASI09 |  |
-| 11,635 | 2023-12-01 | [`INC-04974`](docs/incidents/2023.md#inc-04974) | Underground Market for LLMs Powers Malware and Phishing Scams | Critical | LLM01, LLM03, LLM10 | ASI01, ASI02, ASI10 |  |
+| 11,635 | 2023-12-01 | [`INC-04974`](docs/incidents/2023.md#inc-04974) | Underground Market for LLMs Powers Malware and Phishing Scams | High | LLM01, LLM03, LLM10 | ASI01, ASI02, ASI10 |  |
 | 11,636 | 2023-12 | [`INC-11326`](docs/incidents/2023.md#inc-11326) | Ajax Pro Cross-site Scripting | High |  |  | `CVE-2021-43853`, `CVE-2023-49289` |
 | 11,637 | 2023-12 | [`INC-11307`](docs/incidents/2023.md#inc-11307) | Apache Airflow has a stored cross-site scripting vulnerability | Medium |  |  | `CVE-2023-47265` |
 | 11,638 | 2023-12 | [`INC-11310`](docs/incidents/2023.md#inc-11310) | Apache StreamPark: Authenticated system users could trigger remote command execution | Critical |  |  | `CVE-2023-49898` |
@@ -11808,15 +11808,15 @@ All **16,110** incidents in a single table, newest-first. Each `INC-*****` link 
 | 11,675 | 2023-12 | [`INC-11309`](docs/incidents/2023.md#inc-11309) | Velocity execution without script right through tree macro | High |  |  | `CVE-2023-50732` |
 | 11,676 | 2023-12 | [`INC-11323`](docs/incidents/2023.md#inc-11323) | Vite XSS vulnerability in `server.transformIndexHtml` via URL payload | Medium |  |  | `CVE-2023-49293` |
 | 11,677 | 2023-12 | [`INC-11312`](docs/incidents/2023.md#inc-11312) | WSO2 products vulnerable to XML External Entity attack | Medium | LLM02 |  | `CVE-2023-6836` |
-| 11,678 | 2023-11-27 | [`INC-04880`](docs/incidents/2023.md#inc-04880) | Sports Illustrated Is Alleged to Have Used AI to Invent Fake Authors and Their Articles | High | LLM07 | ASI09 |  |
-| 11,679 | 2023-11-23 | [`INC-04420`](docs/incidents/2023.md#inc-04420) | AI-Generated Images Available through Adobe Stock Misrepresent Real-World Events | High | LLM07 | ASI09 |  |
+| 11,678 | 2023-11-27 | [`INC-04880`](docs/incidents/2023.md#inc-04880) | Sports Illustrated Is Alleged to Have Used AI to Invent Fake Authors and Their Articles | Medium | LLM07 | ASI09 |  |
+| 11,679 | 2023-11-23 | [`INC-04420`](docs/incidents/2023.md#inc-04420) | AI-Generated Images Available through Adobe Stock Misrepresent Real-World Events | Medium | LLM07 | ASI09 |  |
 | 11,680 | 2023-11-23 | [`INC-08183`](docs/incidents/2023.md#inc-08183) | Google Bard Conversation Exfiltration | Critical | LLM01, LLM02, LLM03, LLM04, LLM06, LLM07, LLM10 | ASI01, ASI02, ASI03, ASI04, ASI05, ASI09 |  |
-| 11,681 | 2023-11-13 | [`INC-04986`](docs/incidents/2023.md#inc-04986) | Video Allegedly Altered by AI Reportedly Spreads Claim of Nigerian Doctor's Hypertension Cure | High | LLM07 | ASI09 |  |
-| 11,682 | 2023-11-10 | [`INC-04747`](docs/incidents/2023.md#inc-04747) | Microsoft AI Is Alleged to Have Generated Violent Imagery of Minorities and Public Figures | Critical | LLM07, LLM10 | ASI09 |  |
-| 11,683 | 2023-11-09 | [`INC-04611`](docs/incidents/2023.md#inc-04611) | Deepfake Video Circulating of British Labour Leader Keir Starmer Touting an Investment Scheme | High | LLM07 | ASI09 |  |
+| 11,681 | 2023-11-13 | [`INC-04986`](docs/incidents/2023.md#inc-04986) | Video Allegedly Altered by AI Reportedly Spreads Claim of Nigerian Doctor's Hypertension Cure | Medium | LLM07 | ASI09 |  |
+| 11,682 | 2023-11-10 | [`INC-04747`](docs/incidents/2023.md#inc-04747) | Microsoft AI Is Alleged to Have Generated Violent Imagery of Minorities and Public Figures | High | LLM07, LLM10 | ASI09 |  |
+| 11,683 | 2023-11-09 | [`INC-04611`](docs/incidents/2023.md#inc-04611) | Deepfake Video Circulating of British Labour Leader Keir Starmer Touting an Investment Scheme | Medium | LLM07 | ASI09 |  |
 | 11,684 | 2023-11-09 | [`INC-04729`](docs/incidents/2023.md#inc-04729) | Male student allegedly used AI to generate nude photos of female classmates at a high school in Issaquah, Was… | High | LLM07, LLM10 | ASI02, ASI09 |  |
 | 11,685 | 2023-11-08 | [`INC-04416`](docs/incidents/2023.md#inc-04416) | Stacking robot fatally crushes employee in South Korea | Critical | LLM10 | ASI08 |  |
-| 11,686 | 2023-11-02 | [`INC-04659`](docs/incidents/2023.md#inc-04659) | Google Bard Allegedly Generates False Allegations Against Consulting Firms Used in Research Presented in Aust… | Medium | LLM07 | ASI09 |  |
+| 11,686 | 2023-11-02 | [`INC-04659`](docs/incidents/2023.md#inc-04659) | Google Bard Allegedly Generates False Allegations Against Consulting Firms Used in Research Presented in Aust… | Low | LLM07 | ASI09 |  |
 | 11,687 | 2023-11-01 | [`INC-17245`](docs/incidents/2023.md#inc-17245) | Pennsylvania's Lancaster Country Day School Students Allegedly Used AI to Create Hundreds of Sexualized Deepf… | Medium | LLM07 | ASI09 |  |
 | 11,688 | 2023-11 | [`INC-11335`](docs/incidents/2023.md#inc-11335) | aiohttp's ClientSession is vulnerable to CRLF injection via method | Medium |  |  | `CVE-2023-49082` |
 | 11,689 | 2023-11 | [`INC-11359`](docs/incidents/2023.md#inc-11359) | Any value can be changed in the configuration table by an employee having access to block reassurance module | Medium |  |  | `CVE-2023-47109`, `CVE-2023-47110` |
@@ -11876,22 +11876,22 @@ All **16,110** incidents in a single table, newest-first. Each `INC-*****` link 
 | 11,743 | 2023-11 | [`INC-11347`](docs/incidents/2023.md#inc-11347) | vantage6-server node accepts non-whitelisted algorithms from malicious server | High |  |  | `CVE-2023-47631` |
 | 11,744 | 2023-11 | [`INC-11361`](docs/incidents/2023.md#inc-11361) | XWiki Platform vulnerable to privilege escalation and remote code execution via the edit action | High |  |  | `CVE-2023-46243` |
 | 11,745 | 2023-11 | [`INC-11362`](docs/incidents/2023.md#inc-11362) | XWiki Platform vulnerable to remote code execution via the edit action because it lacks CSRF token | Critical |  |  | `CVE-2023-46242` |
-| 11,746 | 2023-10-31 | [`INC-04422`](docs/incidents/2023.md#inc-04422) | AI Camera Allegedly Misidentifies Dutch Motorist as Using Mobile Phone, Issuing €380 Fine | Medium | LLM10 | ASI08 |  |
+| 11,746 | 2023-10-31 | [`INC-04422`](docs/incidents/2023.md#inc-04422) | AI Camera Allegedly Misidentifies Dutch Motorist as Using Mobile Phone, Issuing €380 Fine | Low | LLM10 | ASI08 |  |
 | 11,747 | 2023-10-31 | [`INC-04419`](docs/incidents/2023.md#inc-04419) | Microsoft AI Poll Allegedly Causes Reputational Harm of The Guardian Newspaper | Critical | LLM07 | ASI09 |  |
-| 11,748 | 2023-10-26 | [`INC-04713`](docs/incidents/2023.md#inc-04713) | Kremlin-Linked Entities Allegedly Using Generative AI to Spread Russian Disinformation in Latin America | Medium | LLM07 | ASI09 |  |
-| 11,749 | 2023-10-24 | [`INC-04433`](docs/incidents/2023.md#inc-04433) | Alleged Misuse of PicSo AI for Generating Inappropriate Content Emphasizing "Girls" | Medium | LLM07, LLM10 | ASI09 |  |
-| 11,750 | 2023-10-20 | [`INC-04840`](docs/incidents/2023.md#inc-04840) | Reported Use of AI Voice and Identity Manipulation in the Ongoing 'Phantom Hacker' Fraud Scheme | Medium | LLM07 | ASI09 |  |
-| 11,751 | 2023-10-17 | [`INC-04591`](docs/incidents/2023.md#inc-04591) | Cruise's Autonomous Vehicles Allegedly Engaging in Risky Behavior Near Pedestrians | High | LLM10 | ASI08 |  |
-| 11,752 | 2023-10-12 | [`INC-04614`](docs/incidents/2023.md#inc-04614) | Deepfake Video Reportedly Depicts Zambian President Hakainde Hichilema Withdrawing from 2026 Election | High | LLM07 | ASI09 |  |
-| 11,753 | 2023-10-08 | [`INC-04417`](docs/incidents/2023.md#inc-04417) | AI-Generated Fake Audio of Verbal Abuse Incident Circulates of British Labour Leader Keir Starmer | High | LLM07 | ASI09 |  |
+| 11,748 | 2023-10-26 | [`INC-04713`](docs/incidents/2023.md#inc-04713) | Kremlin-Linked Entities Allegedly Using Generative AI to Spread Russian Disinformation in Latin America | Critical | LLM07 | ASI09 |  |
+| 11,749 | 2023-10-24 | [`INC-04433`](docs/incidents/2023.md#inc-04433) | Alleged Misuse of PicSo AI for Generating Inappropriate Content Emphasizing "Girls" | Low | LLM07, LLM10 | ASI09 |  |
+| 11,750 | 2023-10-20 | [`INC-04840`](docs/incidents/2023.md#inc-04840) | Reported Use of AI Voice and Identity Manipulation in the Ongoing 'Phantom Hacker' Fraud Scheme | Critical | LLM07 | ASI09 |  |
+| 11,751 | 2023-10-17 | [`INC-04591`](docs/incidents/2023.md#inc-04591) | Cruise's Autonomous Vehicles Allegedly Engaging in Risky Behavior Near Pedestrians | Medium | LLM10 | ASI08 |  |
+| 11,752 | 2023-10-12 | [`INC-04614`](docs/incidents/2023.md#inc-04614) | Deepfake Video Reportedly Depicts Zambian President Hakainde Hichilema Withdrawing from 2026 Election | Medium | LLM07 | ASI09 |  |
+| 11,753 | 2023-10-08 | [`INC-04417`](docs/incidents/2023.md#inc-04417) | AI-Generated Fake Audio of Verbal Abuse Incident Circulates of British Labour Leader Keir Starmer | Medium | LLM07 | ASI09 |  |
 | 11,754 | 2023-10-07 | [`INC-08166`](docs/incidents/2023.md#inc-08166) | Deepfake Recordings Allegedly Influence Slovakian Election | Critical | LLM07, LLM10 | ASI02, ASI09 |  |
-| 11,755 | 2023-10-07 | [`INC-04734`](docs/incidents/2023.md#inc-04734) | Purported Mass Facial Recognition Program in Gaza Reportedly Used by Israeli Forces to Identify Palestinians | Critical | LLM02 | ASI03 |  |
-| 11,756 | 2023-10-04 | [`INC-04413`](docs/incidents/2023.md#inc-04413) | Facebook Messenger AI Stickers Generate Ethical and Content Moderation Concerns | High | LLM07, LLM10 | ASI09 |  |
-| 11,757 | 2023-10-02 | [`INC-04380`](docs/incidents/2023.md#inc-04380) | A Self-Driving Cruise Robot Taxi Reportedly Struck and Dragged a Pedestrian 20 Feet | Medium | LLM10 | ASI08 |  |
-| 11,758 | 2023-10-02 | [`INC-04616`](docs/incidents/2023.md#inc-04616) | Deepfaked Advertisements Using the Likenesses of Celebrities Such as Tom Hanks and Gayle King Without Their C… | High | LLM07 | ASI09 |  |
-| 11,759 | 2023-10-02 | [`INC-04847`](docs/incidents/2023.md#inc-04847) | Robin Williams's Voice Deepfaked Without Consent | Medium | LLM07 | ASI09 |  |
-| 11,760 | 2023-10-02 | [`INC-04851`](docs/incidents/2023.md#inc-04851) | Russia Reportedly Using Artificial Intelligence in Disinformation Campaigns to Erode Western Support for Ukra… | Medium | LLM07 | ASI09 |  |
-| 11,761 | 2023-10-01 | [`INC-04794`](docs/incidents/2023.md#inc-04794) | Ottawa Couple Reportedly Loses CA$177,023 After Purported Deepfake Elon Musk Investment Scam | High | LLM07 | ASI09 |  |
+| 11,755 | 2023-10-07 | [`INC-04734`](docs/incidents/2023.md#inc-04734) | Purported Mass Facial Recognition Program in Gaza Reportedly Used by Israeli Forces to Identify Palestinians | High | LLM02 | ASI03 |  |
+| 11,756 | 2023-10-04 | [`INC-04413`](docs/incidents/2023.md#inc-04413) | Facebook Messenger AI Stickers Generate Ethical and Content Moderation Concerns | Medium | LLM07, LLM10 | ASI09 |  |
+| 11,757 | 2023-10-02 | [`INC-04380`](docs/incidents/2023.md#inc-04380) | A Self-Driving Cruise Robot Taxi Reportedly Struck and Dragged a Pedestrian 20 Feet | Critical | LLM10 | ASI08 |  |
+| 11,758 | 2023-10-02 | [`INC-04616`](docs/incidents/2023.md#inc-04616) | Deepfaked Advertisements Using the Likenesses of Celebrities Such as Tom Hanks and Gayle King Without Their C… | Medium | LLM07 | ASI09 |  |
+| 11,759 | 2023-10-02 | [`INC-04847`](docs/incidents/2023.md#inc-04847) | Robin Williams's Voice Deepfaked Without Consent | Low | LLM07 | ASI09 |  |
+| 11,760 | 2023-10-02 | [`INC-04851`](docs/incidents/2023.md#inc-04851) | Russia Reportedly Using Artificial Intelligence in Disinformation Campaigns to Erode Western Support for Ukra… | Critical | LLM07 | ASI09 |  |
+| 11,761 | 2023-10-01 | [`INC-04794`](docs/incidents/2023.md#inc-04794) | Ottawa Couple Reportedly Loses CA$177,023 After Purported Deepfake Elon Musk Investment Scam | Medium | LLM07 | ASI09 |  |
 | 11,762 | 2023-10 | [`INC-11377`](docs/incidents/2023.md#inc-11377) | Apache Santuario - XML Security for Java are vulnerable to private key disclosure | Medium |  |  | `CVE-2023-44483` |
 | 11,763 | 2023-10 | [`INC-11384`](docs/incidents/2023.md#inc-11384) | Arduino Create Agent path traversal - arbitrary file deletion vulnerability | High |  |  | `CVE-2023-43800` (+3) |
 | 11,764 | 2023-10 | [`INC-11379`](docs/incidents/2023.md#inc-11379) | Artifact Hub allows unsafe rego built-in | Low |  |  | `CVE-2023-45822` |
@@ -11945,12 +11945,12 @@ All **16,110** incidents in a single table, newest-first. Each `INC-*****` link 
 | 11,812 | 2023-10 | [`INC-11378`](docs/incidents/2023.md#inc-11378) | Yamcs Cross-site Scripting vulnerability | Medium |  |  | `CVE-2023-45280` |
 | 11,813 | 2023-09-27 | [`INC-17267`](docs/incidents/2023.md#inc-17267) | Anthropic Allegedly Copied Copyrighted Song Lyrics Without Permission to Train Claude | Medium |  |  |  |
 | 11,814 | 2023-09-26 | [`INC-04391`](docs/incidents/2023.md#inc-04391) | AI Model Tampering via Supply Chain Attack | High | LLM04, LLM05 | ASI04 |  |
-| 11,815 | 2023-09-19 | [`INC-04649`](docs/incidents/2023.md#inc-04649) | Gannett Halts AI-Generated High School Sports Articles After Series of Errors and Public Backlash | Medium | LLM10 | ASI08 |  |
-| 11,816 | 2023-09-17 | [`INC-04801`](docs/incidents/2023.md#inc-04801) | Peppermill Casino Facial Recognition System Reportedly Misidentified Individual, Leading to Wrongful Arrest i… | Medium | LLM07, LLM10 | ASI09 |  |
-| 11,817 | 2023-09-17 | [`INC-04815`](docs/incidents/2023.md#inc-04815) | Purported Deepfake Technology Was Reportedly Used to Generate Naked Pictures of Underage Girls in Spanish Town | Critical | LLM07 | ASI09 |  |
+| 11,815 | 2023-09-19 | [`INC-04649`](docs/incidents/2023.md#inc-04649) | Gannett Halts AI-Generated High School Sports Articles After Series of Errors and Public Backlash | Low | LLM10 | ASI08 |  |
+| 11,816 | 2023-09-17 | [`INC-04801`](docs/incidents/2023.md#inc-04801) | Peppermill Casino Facial Recognition System Reportedly Misidentified Individual, Leading to Wrongful Arrest i… | Low | LLM07, LLM10 | ASI09 |  |
+| 11,817 | 2023-09-17 | [`INC-04815`](docs/incidents/2023.md#inc-04815) | Purported Deepfake Technology Was Reportedly Used to Generate Naked Pictures of Underage Girls in Spanish Town | High | LLM07 | ASI09 |  |
 | 11,818 | 2023-09-11 | [`INC-04911`](docs/incidents/2023.md#inc-04911) | Teen's Overdose Reportedly Linked to Meta's AI Systems Failing to Block Ads for Illegal Drugs | Critical | LLM10 | ASI08 |  |
 | 11,819 | 2023-09-05 | [`INC-01723`](docs/incidents/2023.md#inc-01723) | Anyscale Ray LFI via /static/ directory (missing authorization) | Critical | LLM01, LLM02, LLM03, LLM04, LLM10 | ASI01, ASI04, ASI05 | `CVE-2023-48022` (+6) |
-| 11,820 | 2023-09-02 | [`INC-04612`](docs/incidents/2023.md#inc-04612) | Deepfake Video of Ron DeSantis Dropping Out of 2024 Presidential Race Circulating | High | LLM07 | ASI09 |  |
+| 11,820 | 2023-09-02 | [`INC-04612`](docs/incidents/2023.md#inc-04612) | Deepfake Video of Ron DeSantis Dropping Out of 2024 Presidential Race Circulating | Medium | LLM07 | ASI09 |  |
 | 11,821 | 2023-09 | [`INC-11419`](docs/incidents/2023.md#inc-11419) | Apache Commons Compress denial of service vulnerability | Medium |  |  | `CVE-2023-42503` |
 | 11,822 | 2023-09 | [`INC-11430`](docs/incidents/2023.md#inc-11430) | Apollo Router Unnamed "Subscription" operation results in Denial-of-Service | Medium | LLM02 |  | `CVE-2023-41317` |
 | 11,823 | 2023-09 | [`INC-15065`](docs/incidents/2023.md#inc-15065) | Authentication Bypass by Primary Weakness in mintplex-labs/anything-llm (CVE-2023-4898) | High |  |  | `CVE-2023-4898` |
@@ -11987,17 +11987,17 @@ All **16,110** incidents in a single table, newest-first. Each `INC-*****` link 
 | 11,854 | 2023-09 | [`INC-11433`](docs/incidents/2023.md#inc-11433) | Trigger `beforeFind` not invoked in internal query pipeline when fetching pointer | High |  |  | `CVE-2023-41058` |
 | 11,855 | 2023-09 | [`INC-11435`](docs/incidents/2023.md#inc-11435) | Vyper: reversed order of side effects for some operations | Medium |  |  | `CVE-2023-40015` |
 | 11,856 | 2023-09 | [`INC-11415`](docs/incidents/2023.md#inc-11415) | x/net/html Vulnerable to DoS During HTML Parsing | High |  |  | `CVE-2018-17846` |
-| 11,857 | 2023-08-30 | [`INC-04992`](docs/incidents/2023.md#inc-04992) | Voice deepfake targets bank in failed transfer scam | Medium | LLM07 | ASI09 |  |
-| 11,858 | 2023-08-29 | [`INC-04839`](docs/incidents/2023.md#inc-04839) | Reported Doctored Video of Nigerian President Bola Tinubu Claims Naira Will Be Replaced by U.S. Dollar | High | LLM07 | ASI09 |  |
+| 11,857 | 2023-08-30 | [`INC-04992`](docs/incidents/2023.md#inc-04992) | Voice deepfake targets bank in failed transfer scam | Low | LLM07 | ASI09 |  |
+| 11,858 | 2023-08-29 | [`INC-04839`](docs/incidents/2023.md#inc-04839) | Reported Doctored Video of Nigerian President Bola Tinubu Claims Naira Will Be Replaced by U.S. Dollar | Medium | LLM07 | ASI09 |  |
 | 11,859 | 2023-08-27 | [`INC-04615`](docs/incidents/2023.md#inc-04615) | Deepfake Voice Exploit Compromises Retool's Cloud Services | High | LLM07 | ASI09 |  |
 | 11,860 | 2023-08-23 | [`INC-04792`](docs/incidents/2023.md#inc-04792) | Organization Confusion on Hugging Face | High | LLM04 | ASI04 |  |
 | 11,861 | 2023-08-20 | [`INC-04509`](docs/incidents/2023.md#inc-04509) | Campaign Featuring Purported AI-Generated Audio Attributed to Omar al-Bashir Spreads During Sudanese Conflict | High | LLM07 | ASI09 |  |
-| 11,862 | 2023-08-16 | [`INC-04642`](docs/incidents/2023.md#inc-04642) | Flawed AI in Google Search Reportedly Misinforms about Geography | Medium | LLM07 | ASI09 |  |
-| 11,863 | 2023-08-15 | [`INC-04431`](docs/incidents/2023.md#inc-04431) | Alleged Gaggle Surveillance Alert Reportedly Leads to Arrest and Detention of 13-Year-Old Student in Fairview… | High | LLM10 | ASI08 |  |
+| 11,862 | 2023-08-16 | [`INC-04642`](docs/incidents/2023.md#inc-04642) | Flawed AI in Google Search Reportedly Misinforms about Geography | Low | LLM07 | ASI09 |  |
+| 11,863 | 2023-08-15 | [`INC-04431`](docs/incidents/2023.md#inc-04431) | Alleged Gaggle Surveillance Alert Reportedly Leads to Arrest and Detention of 13-Year-Old Student in Fairview… | Medium | LLM10 | ASI08 |  |
 | 11,864 | 2023-08-14 | [`INC-04588`](docs/incidents/2023.md#inc-04588) | Cruise Robotaxi Initially Blamed for Ambulance Delay in Case Where Patient Later Died; Subsequent Reports Cle… | Critical | LLM10 | ASI08 |  |
-| 11,865 | 2023-08-11 | [`INC-04630`](docs/incidents/2023.md#inc-04630) | Driverless Cruise Cars Immobilized in San Francisco Traffic Jam | Medium | LLM10 | ASI08 |  |
-| 11,866 | 2023-08-10 | [`INC-04415`](docs/incidents/2023.md#inc-04415) | AI Meal Planner Suggests Hazardous Chlorine Gas Recipe | High | LLM07 | ASI09 |  |
-| 11,867 | 2023-08-08 | [`INC-04402`](docs/incidents/2023.md#inc-04402) | AI-Generated Imagery and Multilingual Disinformation in Chinese Campaign Regarding Maui Wildfires | High | LLM07 | ASI09 |  |
+| 11,865 | 2023-08-11 | [`INC-04630`](docs/incidents/2023.md#inc-04630) | Driverless Cruise Cars Immobilized in San Francisco Traffic Jam | Low | LLM10 | ASI08 |  |
+| 11,866 | 2023-08-10 | [`INC-04415`](docs/incidents/2023.md#inc-04415) | AI Meal Planner Suggests Hazardous Chlorine Gas Recipe | Medium | LLM07 | ASI09 |  |
+| 11,867 | 2023-08-08 | [`INC-04402`](docs/incidents/2023.md#inc-04402) | AI-Generated Imagery and Multilingual Disinformation in Chinese Campaign Regarding Maui Wildfires | Medium | LLM07 | ASI09 |  |
 | 11,868 | 2023-08-03 | [`INC-17302`](docs/incidents/2023.md#inc-17302) | Harris County, Texas, Deputies Reportedly Detained Two 19-Year-Olds at Gunpoint After Flock Safety License-Pl… | High |  |  |  |
 | 11,869 | 2023-08 | [`INC-04373`](docs/incidents/2023.md#inc-04373) | * Buffer Overflow vulnerability in qdrant v.1.3.2 allows a remote attacker cause a denial of service via the… | High |  |  | `CVE-2023-38975` |
 | 11,870 | 2023-08 | [`INC-11463`](docs/incidents/2023.md#inc-11463) | .NET Denial of Service Vulnerability | High |  |  | `CVE-2023-38178` |
@@ -12054,13 +12054,13 @@ All **16,110** incidents in a single table, newest-first. Each `INC-*****` link 
 | 11,921 | 2023-08 | [`INC-11449`](docs/incidents/2023.md#inc-11449) | XWiki Platform privilege escalation (PR) from account through AWM content fields | Critical |  |  | `CVE-2023-40177` |
 | 11,922 | 2023-08 | [`INC-11445`](docs/incidents/2023.md#inc-11445) | XWiki Platform's Groovy jobs check the wrong author, allowing remote code execution | Critical |  |  | `CVE-2023-40573` |
 | 11,923 | 2023-07-28 | [`INC-17298`](docs/incidents/2023.md#inc-17298) | Flock Safety License-Plate Reader Reportedly Misread Plate Digit, Prompting Gunpoint Stop of Two Sisters in E… | High |  |  |  |
-| 11,924 | 2023-07-24 | [`INC-04414`](docs/incidents/2023.md#inc-04414) | Cigna Algorithm PXDX Allegedly Rejected Thousands of Patient Claims En Masse in Breach of California Law | Critical | LLM10 | ASI08 |  |
-| 11,925 | 2023-07-24 | [`INC-04430`](docs/incidents/2023.md#inc-04430) | University Student Reportedly Received Zero After Turnitin AI Detector Flagged Essay | Medium | LLM10 | ASI08 |  |
-| 11,926 | 2023-07-21 | [`INC-04393`](docs/incidents/2023.md#inc-04393) | AI Photo Filter Lightens Skin, Changes Eye Color in Student's 'Professional' Image | High | LLM07, LLM10 | ASI09 |  |
-| 11,927 | 2023-07-17 | [`INC-04421`](docs/incidents/2023.md#inc-04421) | Never Back Down Super PAC for Ron DeSantis Uses AI Donald Trump Voice in Attack Ad Against Kim Reynolds | High | LLM07 | ASI09 |  |
-| 11,928 | 2023-07-11 | [`INC-04863`](docs/incidents/2023.md#inc-04863) | Shein Accused of AI-Driven Art Theft on Merchandise | High | LLM07 | ASI09 |  |
-| 11,929 | 2023-07-05 | [`INC-04401`](docs/incidents/2023.md#inc-04401) | AI-Generated Articles at G/O Media Allegedly Diminishes Reputation of Human Staff | Medium | LLM07 | ASI09 |  |
-| 11,930 | 2023-07-03 | [`INC-04676`](docs/incidents/2023.md#inc-04676) | Harmful Stereotyping of Non-Cisgendered People via Text-to-Image Systems | High | LLM07, LLM10 | ASI09 |  |
+| 11,924 | 2023-07-24 | [`INC-04414`](docs/incidents/2023.md#inc-04414) | Cigna Algorithm PXDX Allegedly Rejected Thousands of Patient Claims En Masse in Breach of California Law | High | LLM10 | ASI08 |  |
+| 11,925 | 2023-07-24 | [`INC-04430`](docs/incidents/2023.md#inc-04430) | University Student Reportedly Received Zero After Turnitin AI Detector Flagged Essay | Low | LLM10 | ASI08 |  |
+| 11,926 | 2023-07-21 | [`INC-04393`](docs/incidents/2023.md#inc-04393) | AI Photo Filter Lightens Skin, Changes Eye Color in Student's 'Professional' Image | Medium | LLM07, LLM10 | ASI09 |  |
+| 11,927 | 2023-07-17 | [`INC-04421`](docs/incidents/2023.md#inc-04421) | Never Back Down Super PAC for Ron DeSantis Uses AI Donald Trump Voice in Attack Ad Against Kim Reynolds | Medium | LLM07 | ASI09 |  |
+| 11,928 | 2023-07-11 | [`INC-04863`](docs/incidents/2023.md#inc-04863) | Shein Accused of AI-Driven Art Theft on Merchandise | Medium | LLM07 | ASI09 |  |
+| 11,929 | 2023-07-05 | [`INC-04401`](docs/incidents/2023.md#inc-04401) | AI-Generated Articles at G/O Media Allegedly Diminishes Reputation of Human Staff | Low | LLM07 | ASI09 |  |
+| 11,930 | 2023-07-03 | [`INC-04676`](docs/incidents/2023.md#inc-04676) | Harmful Stereotyping of Non-Cisgendered People via Text-to-Image Systems | Medium | LLM07, LLM10 | ASI09 |  |
 | 11,931 | 2023-07-01 | [`INC-04803`](docs/incidents/2023.md#inc-04803) | PoisonGPT: Mithril Security demonstrates LLM supply-chain disinfo via Hugging Face typosquat | Critical | LLM04, LLM05, LLM07 | ASI04 |  |
 | 11,932 | 2023-07 | [`INC-11510`](docs/incidents/2023.md#inc-11510) | 1Panel vulnerable to command injection when entering the container terminal | Medium |  |  | `CVE-2023-36457`, `CVE-2023-36458` |
 | 11,933 | 2023-07 | [`INC-11508`](docs/incidents/2023.md#inc-11508) | @vendure/admin-ui-plugin authenticated Cross-site Scripting vulnerability | Medium |  |  |  |
@@ -12111,22 +12111,22 @@ All **16,110** incidents in a single table, newest-first. Each `INC-*****` link 
 | 11,978 | 2023-07 | [`INC-05001`](docs/incidents/2023.md#inc-05001) | WormGPT — uncensored LLM sold for cybercrime on dark web forums | High | LLM01, LLM03, LLM08 |  |  |
 | 11,979 | 2023-07 | [`INC-11476`](docs/incidents/2023.md#inc-11476) | XML External Entity (XXE) vulnerability in the XML data handler | Medium |  |  | `CVE-2023-38490`, `CVE-2023-38491` |
 | 11,980 | 2023-07 | [`INC-11499`](docs/incidents/2023.md#inc-11499) | XWiki Platform vulnerable to cross-site request forgery (CSRF) via the REST API | Critical |  |  | `CVE-2023-37277` |
-| 11,981 | 2023-06-30 | [`INC-04484`](docs/incidents/2023.md#inc-04484) | Bankrate's Resumption of AI-Generated Content Allegedly Continuing to Produce Inaccurate and Misleading Infor… | Medium | LLM07 | ASI09 |  |
+| 11,981 | 2023-06-30 | [`INC-04484`](docs/incidents/2023.md#inc-04484) | Bankrate's Resumption of AI-Generated Content Allegedly Continuing to Produce Inaccurate and Misleading Infor… | Low | LLM07 | ASI09 |  |
 | 11,982 | 2023-06-30 | [`INC-04674`](docs/incidents/2023.md#inc-04674) | Grant Reviewers Reportedly Fed Applications into Generative AI to Produce Reports, Allegedly Breaching Confid… | High | LLM07 | ASI09 |  |
-| 11,983 | 2023-06-28 | [`INC-04443`](docs/incidents/2023.md#inc-04443) | Amazon Rife with Many Allegedly AI-Generated Books of Suspect Quality | Medium | LLM07 | ASI09 |  |
-| 11,984 | 2023-06-26 | [`INC-04429`](docs/incidents/2023.md#inc-04429) | Alleged Exploitation of Meta's Open-Source LLaMA Model for NSFW and Violent Content | High | LLM07, LLM10 | ASI09 |  |
-| 11,985 | 2023-06-24 | [`INC-04655`](docs/incidents/2023.md#inc-04655) | Google Ads Allegedly Serving Content on AI-Generated Misinformation Sites | High | LLM07 | ASI09 |  |
-| 11,986 | 2023-06-23 | [`INC-04814`](docs/incidents/2023.md#inc-04814) | Purported Deepfake Image Allegedly Circulating of Donald Trump with Underage Girl at Jeffrey Epstein's Privat… | High | LLM07 | ASI09 |  |
-| 11,987 | 2023-06-23 | [`INC-04940`](docs/incidents/2023.md#inc-04940) | Tesla on Autopilot Struck Parked Work Truck on Highway in Pennsylvania | Medium | LLM03, LLM10 | ASI01, ASI08 |  |
+| 11,983 | 2023-06-28 | [`INC-04443`](docs/incidents/2023.md#inc-04443) | Amazon Rife with Many Allegedly AI-Generated Books of Suspect Quality | Low | LLM07 | ASI09 |  |
+| 11,984 | 2023-06-26 | [`INC-04429`](docs/incidents/2023.md#inc-04429) | Alleged Exploitation of Meta's Open-Source LLaMA Model for NSFW and Violent Content | Medium | LLM07, LLM10 | ASI09 |  |
+| 11,985 | 2023-06-24 | [`INC-04655`](docs/incidents/2023.md#inc-04655) | Google Ads Allegedly Serving Content on AI-Generated Misinformation Sites | Medium | LLM07 | ASI09 |  |
+| 11,986 | 2023-06-23 | [`INC-04814`](docs/incidents/2023.md#inc-04814) | Purported Deepfake Image Allegedly Circulating of Donald Trump with Underage Girl at Jeffrey Epstein's Privat… | Medium | LLM07 | ASI09 |  |
+| 11,987 | 2023-06-23 | [`INC-04940`](docs/incidents/2023.md#inc-04940) | Tesla on Autopilot Struck Parked Work Truck on Highway in Pennsylvania | Low | LLM03, LLM10 | ASI01, ASI08 |  |
 | 11,988 | 2023-06-22 | [`INC-04494`](docs/incidents/2023.md#inc-04494) | Bing Chat Solved CAPTCHAs with Image Analysis Feature Despite Safeguards | Medium | LLM01, LLM02 | ASI01, ASI03 |  |
-| 11,989 | 2023-06-22 | [`INC-04382`](docs/incidents/2023.md#inc-04382) | Reported Accidental Exposure of 38TB of Data by Microsoft's AI Research Team | High | LLM02 | ASI03 |  |
-| 11,990 | 2023-06-13 | [`INC-04577`](docs/incidents/2023.md#inc-04577) | Colorado Lawyer Filed a Motion Citing Hallucinated ChatGPT Cases | Medium | LLM07 | ASI09 |  |
-| 11,991 | 2023-06-12 | [`INC-04432`](docs/incidents/2023.md#inc-04432) | Alleged Gender Discrimination in Facebook Job Ads Algorithm | Medium | LLM07, LLM10 | ASI09 |  |
-| 11,992 | 2023-06-07 | [`INC-04696`](docs/incidents/2023.md#inc-04696) | Instagram Algorithms Allegedly Promote Accounts Facilitating Child Sex Abuse Content | Critical | LLM07, LLM10 | ASI09 |  |
-| 11,993 | 2023-06-05 | [`INC-04850`](docs/incidents/2023.md#inc-04850) | Ron DeSantis's Presidential Campaign Released Twitter Video Containing AI Images of Donald Trump Hugging Anth… | High | LLM07 | ASI09 |  |
-| 11,994 | 2023-06-01 | [`INC-04405`](docs/incidents/2023.md#inc-04405) | AI-Generated Voices Amplify Conspiracy Theories on TikTok | Medium | LLM07 | ASI09 |  |
+| 11,989 | 2023-06-22 | [`INC-04382`](docs/incidents/2023.md#inc-04382) | Reported Accidental Exposure of 38TB of Data by Microsoft's AI Research Team | Medium | LLM02 | ASI03 |  |
+| 11,990 | 2023-06-13 | [`INC-04577`](docs/incidents/2023.md#inc-04577) | Colorado Lawyer Filed a Motion Citing Hallucinated ChatGPT Cases | Low | LLM07 | ASI09 |  |
+| 11,991 | 2023-06-12 | [`INC-04432`](docs/incidents/2023.md#inc-04432) | Alleged Gender Discrimination in Facebook Job Ads Algorithm | Critical | LLM07, LLM10 | ASI09 |  |
+| 11,992 | 2023-06-07 | [`INC-04696`](docs/incidents/2023.md#inc-04696) | Instagram Algorithms Allegedly Promote Accounts Facilitating Child Sex Abuse Content | High | LLM07, LLM10 | ASI09 |  |
+| 11,993 | 2023-06-05 | [`INC-04850`](docs/incidents/2023.md#inc-04850) | Ron DeSantis's Presidential Campaign Released Twitter Video Containing AI Images of Donald Trump Hugging Anth… | Medium | LLM07 | ASI09 |  |
+| 11,994 | 2023-06-01 | [`INC-04405`](docs/incidents/2023.md#inc-04405) | AI-Generated Voices Amplify Conspiracy Theories on TikTok | Critical | LLM07 | ASI09 |  |
 | 11,995 | 2023-06-01 | [`INC-17297`](docs/incidents/2023.md#inc-17297) | Former Costa Mesa, California, Police Officer Reportedly Used Flock Safety License-Plate Reader System to Tra… | Medium |  |  |  |
-| 11,996 | 2023-06-01 | [`INC-04826`](docs/incidents/2023.md#inc-04826) | Racial Bias in Lung Function Diagnostic Algorithm Leads to Underdiagnosis in Black Men | High | LLM07, LLM10 | ASI09 |  |
+| 11,996 | 2023-06-01 | [`INC-04826`](docs/incidents/2023.md#inc-04826) | Racial Bias in Lung Function Diagnostic Algorithm Leads to Underdiagnosis in Black Men | Medium | LLM07, LLM10 | ASI09 |  |
 | 11,997 | 2023-06 | [`INC-11534`](docs/incidents/2023.md#inc-11534) | .NET Denial of Service vulnerability | High |  |  | `CVE-2023-29331` |
 | 11,998 | 2023-06 | [`INC-11535`](docs/incidents/2023.md#inc-11535) | .NET Elevation of Privilege Vulnerability | High | LLM05 |  | `CVE-2023-24936` |
 | 11,999 | 2023-06 | [`INC-15056`](docs/incidents/2023.md#inc-15056) | AI-Engine < 1.6.83 - Admin+ Stored XSS (CVE-2023-2580) | Medium |  |  | `CVE-2023-2580` |
@@ -12174,22 +12174,22 @@ All **16,110** incidents in a single table, newest-first. Each `INC-*****` link 
 | 12,041 | 2023-06 | [`INC-11526`](docs/incidents/2023.md#inc-11526) | XWiki Platform may retrieve email addresses of all users | High |  |  | `CVE-2023-34467` |
 | 12,042 | 2023-06 | [`INC-11514`](docs/incidents/2023.md#inc-11514) | XWiki Platform vulnerable to Code Injection in icon themes | Critical |  |  | `CVE-2023-36470` |
 | 12,043 | 2023-06 | [`INC-11527`](docs/incidents/2023.md#inc-11527) | XWiki vulnerable to stored cross-site scripting via any wiki document and the displaycontent/rendercontent te… | Critical |  |  | `CVE-2023-34464` |
-| 12,044 | 2023-05-29 | [`INC-04517`](docs/incidents/2023.md#inc-04517) | Chatbot Tessa gives unauthorized diet advice to users seeking help for eating disorders | High | LLM04, LLM10 | ASI04, ASI08, ASI09 |  |
-| 12,045 | 2023-05-28 | [`INC-04977`](docs/incidents/2023.md#inc-04977) | Unrepresented Litigant Misled by ChatGPT-Generated False Legal Citations in Manchester Court | Medium | LLM07 | ASI09 |  |
-| 12,046 | 2023-05-24 | [`INC-04627`](docs/incidents/2023.md#inc-04627) | Donald Trump's Presidential Campaign Released Deepfakes Attacking Ron DeSantis | High | LLM07 | ASI09 |  |
-| 12,047 | 2023-05-24 | [`INC-04791`](docs/incidents/2023.md#inc-04791) | Opera's GPT-Based AI Reportedly Accused War Photographers of War Crimes | High | LLM07 | ASI09 |  |
-| 12,048 | 2023-05-22 | [`INC-04459`](docs/incidents/2023.md#inc-04459) | Apparent Failure to Accurately Label Primates in Image Recognition Software Due to Alleged Fear of Racial Bias | High | LLM07, LLM10 | ASI09 |  |
-| 12,049 | 2023-05-22 | [`INC-04648`](docs/incidents/2023.md#inc-04648) | FTC Targets Edmodo for Unlawful Use of Children’s Data and Delegating Compliance to Schools | Critical | LLM02 | ASI03 |  |
-| 12,050 | 2023-05-21 | [`INC-04663`](docs/incidents/2023.md#inc-04663) | Google Results for Johannes Vermeer Featured AI Version of His Artwork as Top Result | Medium | LLM07 | ASI09 |  |
+| 12,044 | 2023-05-29 | [`INC-04517`](docs/incidents/2023.md#inc-04517) | Chatbot Tessa gives unauthorized diet advice to users seeking help for eating disorders | Medium | LLM04, LLM10 | ASI04, ASI08, ASI09 |  |
+| 12,045 | 2023-05-28 | [`INC-04977`](docs/incidents/2023.md#inc-04977) | Unrepresented Litigant Misled by ChatGPT-Generated False Legal Citations in Manchester Court | Low | LLM07 | ASI09 |  |
+| 12,046 | 2023-05-24 | [`INC-04627`](docs/incidents/2023.md#inc-04627) | Donald Trump's Presidential Campaign Released Deepfakes Attacking Ron DeSantis | Medium | LLM07 | ASI09 |  |
+| 12,047 | 2023-05-24 | [`INC-04791`](docs/incidents/2023.md#inc-04791) | Opera's GPT-Based AI Reportedly Accused War Photographers of War Crimes | Medium | LLM07 | ASI09 |  |
+| 12,048 | 2023-05-22 | [`INC-04459`](docs/incidents/2023.md#inc-04459) | Apparent Failure to Accurately Label Primates in Image Recognition Software Due to Alleged Fear of Racial Bias | Medium | LLM07, LLM10 | ASI09 |  |
+| 12,049 | 2023-05-22 | [`INC-04648`](docs/incidents/2023.md#inc-04648) | FTC Targets Edmodo for Unlawful Use of Children’s Data and Delegating Compliance to Schools | High | LLM02 | ASI03 |  |
+| 12,050 | 2023-05-21 | [`INC-04663`](docs/incidents/2023.md#inc-04663) | Google Results for Johannes Vermeer Featured AI Version of His Artwork as Top Result | Low | LLM07 | ASI09 |  |
 | 12,051 | 2023-05-18 | [`INC-04685`](docs/incidents/2023.md#inc-04685) | Illinois Residents File Class Action Lawsuit Against Facial Recognition Technology Companies for Allegedly Vi… | Critical | LLM02 | ASI03 |  |
-| 12,052 | 2023-05-15 | [`INC-04411`](docs/incidents/2023.md#inc-04411) | Tesla Failed to Yield to Detected Pedestrian on Crosswalk, Reportedly Violated Traffic Law | Medium | LLM10 | ASI08 |  |
-| 12,053 | 2023-05-15 | [`INC-04942`](docs/incidents/2023.md#inc-04942) | Texas A&M-Commerce Professor Reportedly Used ChatGPT to Accuse Students of Cheating and Assign Incomplete Gra… | High | LLM10 | ASI08 |  |
-| 12,054 | 2023-05-12 | [`INC-04469`](docs/incidents/2023.md#inc-04469) | Australian Terrorism Prediction Tool Reportedly Disparately Impacts Persons with Autism | High | LLM07, LLM10 | ASI09 |  |
-| 12,055 | 2023-05-11 | [`INC-04434`](docs/incidents/2023.md#inc-04434) | Alleged Use of Purportedly AI-Generated and Manipulated Media to Misrepresent Candidates and Disrupt Turkey's… | Medium | LLM07 | ASI09 |  |
-| 12,056 | 2023-05-04 | [`INC-04544`](docs/incidents/2023.md#inc-04544) | ChatGPT Reportedly Produced False Court Case Law Presented by Legal Counsel in Court | Medium | LLM07 | ASI09 |  |
+| 12,052 | 2023-05-15 | [`INC-04411`](docs/incidents/2023.md#inc-04411) | Tesla Failed to Yield to Detected Pedestrian on Crosswalk, Reportedly Violated Traffic Law | Low | LLM10 | ASI08 |  |
+| 12,053 | 2023-05-15 | [`INC-04942`](docs/incidents/2023.md#inc-04942) | Texas A&M-Commerce Professor Reportedly Used ChatGPT to Accuse Students of Cheating and Assign Incomplete Gra… | Medium | LLM10 | ASI08 |  |
+| 12,054 | 2023-05-12 | [`INC-04469`](docs/incidents/2023.md#inc-04469) | Australian Terrorism Prediction Tool Reportedly Disparately Impacts Persons with Autism | Medium | LLM07, LLM10 | ASI09 |  |
+| 12,055 | 2023-05-11 | [`INC-04434`](docs/incidents/2023.md#inc-04434) | Alleged Use of Purportedly AI-Generated and Manipulated Media to Misrepresent Candidates and Disrupt Turkey's… | Critical | LLM07 | ASI09 |  |
+| 12,056 | 2023-05-04 | [`INC-04544`](docs/incidents/2023.md#inc-04544) | ChatGPT Reportedly Produced False Court Case Law Presented by Legal Counsel in Court | Low | LLM07 | ASI09 |  |
 | 12,057 | 2023-05-03 | [`INC-04813`](docs/incidents/2023.md#inc-04813) | Google's Overview Panel for Artist Edward Hopper Featured Image Generated in His Style by AI | Critical | LLM07 | ASI09 |  |
 | 12,058 | 2023-05-01 | [`INC-08181`](docs/incidents/2023.md#inc-08181) | ChatGPT plugin/cross-plugin data exfiltration via Markdown image injection (Embrace The Red) | Critical | LLM01, LLM02, LLM03, LLM08, LLM10 | ASI01, ASI02, ASI06, ASI07, ASI09 |  |
-| 12,059 | 2023-05-01 | [`INC-04810`](docs/incidents/2023.md#inc-04810) | Proliferation of AI-Generated News Websites and Content Farms Across Multiple Languages Degrading Information… | High | LLM07 | ASI09 |  |
+| 12,059 | 2023-05-01 | [`INC-04810`](docs/incidents/2023.md#inc-04810) | Proliferation of AI-Generated News Websites and Content Farms Across Multiple Languages Degrading Information… | Medium | LLM07 | ASI09 |  |
 | 12,060 | 2023-05 | [`INC-04376`](docs/incidents/2023.md#inc-04376) | A directory traversal vulnerability in the /get-artifact API method of the mlflow platform up to v2.0.1 allow… | High |  |  | `CVE-2023-30172` |
 | 12,061 | 2023-05 | [`INC-11557`](docs/incidents/2023.md#inc-11557) | Administration Console authentication bypass in openfire xmppserver | High |  |  | `CVE-2023-32315` |
 | 12,062 | 2023-05 | [`INC-11559`](docs/incidents/2023.md#inc-11559) | alkacon-OpenCMS vulnerable to stored Cross-site Scripting | Medium |  |  | `CVE-2023-31544` |
@@ -12228,13 +12228,13 @@ All **16,110** incidents in a single table, newest-first. Each `INC-*****` link 
 | 12,095 | 2023-05 | [`INC-04943`](docs/incidents/2023.md#inc-04943) | The AI ChatBot WordPress plugin before 4.4.9 does not have authorisation and CSRF in the AJAX action responsi… | Medium |  |  | `CVE-2023-1651` |
 | 12,096 | 2023-05 | [`INC-04945`](docs/incidents/2023.md#inc-04945) | The n8n package 0.218.0 for Node.js allows Directory Traversal. | High | LLM02 |  | `CVE-2023-27562` (+2) |
 | 12,097 | 2023-05 | [`INC-11567`](docs/incidents/2023.md#inc-11567) | Wings vulnerable to escape to host from installation container | Critical |  |  | `CVE-2023-32080` |
-| 12,098 | 2023-04-25 | [`INC-04817`](docs/incidents/2023.md#inc-04817) | Purported Republican AI Ad Reportedly Depicts Dystopian Future After Biden Reelection Announcement | High | LLM07 | ASI09 |  |
-| 12,099 | 2023-04-17 | [`INC-04781`](docs/incidents/2023.md#inc-04781) | Novel Deepfake Song Pulled from Music Streaming Services After Allegedly Violating Artist's Rights | Medium | LLM07 | ASI09 |  |
-| 12,100 | 2023-04-15 | [`INC-04566`](docs/incidents/2023.md#inc-04566) | Chinese Businessman Reportedly Defrauded of 4.3 Million Yuan by AI-Generated Deepfake Impersonating Friend | High | LLM07 | ASI09 |  |
-| 12,101 | 2023-04-15 | [`INC-04812`](docs/incidents/2023.md#inc-04812) | Purported AI-Generated Audio Disinformation Reportedly Attributed to U.S. Ambassador John Godfrey Circulates… | Medium | LLM07 | ASI09 |  |
-| 12,102 | 2023-04-14 | [`INC-04824`](docs/incidents/2023.md#inc-04824) | Quebec Man Sentenced for Having Used Deepfake Technology to Create Synthetic Child Pornography | High | LLM07 | ASI09 |  |
+| 12,098 | 2023-04-25 | [`INC-04817`](docs/incidents/2023.md#inc-04817) | Purported Republican AI Ad Reportedly Depicts Dystopian Future After Biden Reelection Announcement | Medium | LLM07 | ASI09 |  |
+| 12,099 | 2023-04-17 | [`INC-04781`](docs/incidents/2023.md#inc-04781) | Novel Deepfake Song Pulled from Music Streaming Services After Allegedly Violating Artist's Rights | Low | LLM07 | ASI09 |  |
+| 12,100 | 2023-04-15 | [`INC-04566`](docs/incidents/2023.md#inc-04566) | Chinese Businessman Reportedly Defrauded of 4.3 Million Yuan by AI-Generated Deepfake Impersonating Friend | Medium | LLM07 | ASI09 |  |
+| 12,101 | 2023-04-15 | [`INC-04812`](docs/incidents/2023.md#inc-04812) | Purported AI-Generated Audio Disinformation Reportedly Attributed to U.S. Ambassador John Godfrey Circulates… | Critical | LLM07 | ASI09 |  |
+| 12,102 | 2023-04-14 | [`INC-04824`](docs/incidents/2023.md#inc-04824) | Quebec Man Sentenced for Having Used Deepfake Technology to Create Synthetic Child Pornography | Medium | LLM07 | ASI09 |  |
 | 12,103 | 2023-04-08 | [`INC-04438`](docs/incidents/2023.md#inc-04438) | Amazon Algorithmic Pricing Allegedly Hiked up Price of Reference Book to Millions | Critical | LLM10 | ASI08 |  |
-| 12,104 | 2023-04-01 | [`INC-04878`](docs/incidents/2023.md#inc-04878) | South Korean man used AI to create sexual images of children | High | LLM07 | ASI09 |  |
+| 12,104 | 2023-04-01 | [`INC-04878`](docs/incidents/2023.md#inc-04878) | South Korean man used AI to create sexual images of children | Medium | LLM07 | ASI09 |  |
 | 12,105 | 2023-04 | [`INC-04395`](docs/incidents/2023.md#inc-04395) | AI voice cloning used in virtual kidnapping scam targeting U.S. families | High | LLM07 | ASI09 |  |
 | 12,106 | 2023-04 | [`INC-11600`](docs/incidents/2023.md#inc-11600) | Apache Spark vulnerable to Improper Privilege Management | Critical |  |  | `CVE-2023-22946` |
 | 12,107 | 2023-04 | [`INC-04475`](docs/incidents/2023.md#inc-04475) | AutoGPT and BabyAGI — uncontrolled web browsing and file system access | High | LLM06 | ASI01, ASI05, ASI08 |  |
@@ -12284,22 +12284,22 @@ All **16,110** incidents in a single table, newest-first. Each `INC-*****` link 
 | 12,151 | 2023-04 | [`INC-11593`](docs/incidents/2023.md#inc-11593) | XWiki Platform vulnerable to code injection in display method used in user profiles | Critical |  |  | `CVE-2023-29523` |
 | 12,152 | 2023-04 | [`INC-11592`](docs/incidents/2023.md#inc-11592) | XWiki Platform vulnerable to privilege escalation from view right on XWiki.Notifications.Code.LegacyNotificat… | Critical |  |  | `CVE-2023-29525` |
 | 12,153 | 2023-04 | [`INC-11610`](docs/incidents/2023.md#inc-11610) | XXL-JOB vulnerable to Cross-site Scripting | Medium |  |  | `CVE-2023-26120` |
-| 12,154 | 2023-03-31 | [`INC-04521`](docs/incidents/2023.md#inc-04521) | ChatGPT Reportedly Banned by Italian Authority Due to OpenAI's Purported Lack of Legal Basis for Data Collect… | Critical | LLM02 | ASI03 |  |
-| 12,155 | 2023-03-29 | [`INC-04520`](docs/incidents/2023.md#inc-04520) | ChatGPT Allegedly Produced False Accusation of Sexual Harassment | High | LLM07 | ASI09 |  |
-| 12,156 | 2023-03-27 | [`INC-04730`](docs/incidents/2023.md#inc-04730) | Man Reportedly Committed Suicide Following Conversation with Chai Chatbot | Critical | LLM07 | ASI09 |  |
-| 12,157 | 2023-03-24 | [`INC-04989`](docs/incidents/2023.md#inc-04989) | Viral Image of Pope Francis in a Puffer Jacket Revealed to Be AI-Generated | High | LLM07 | ASI09 |  |
-| 12,158 | 2023-03-23 | [`INC-04858`](docs/incidents/2023.md#inc-04858) | Scammers Deepfaked Videos of Victims' Loved Ones Asking for Funds over Facebook in Vietnam | High | LLM07 | ASI09 |  |
-| 12,159 | 2023-03-21 | [`INC-04796`](docs/incidents/2023.md#inc-04796) | Parody AI Images of Donald Trump Being Arrested Reposted as Misinformation | High | LLM07 | ASI09 |  |
+| 12,154 | 2023-03-31 | [`INC-04521`](docs/incidents/2023.md#inc-04521) | ChatGPT Reportedly Banned by Italian Authority Due to OpenAI's Purported Lack of Legal Basis for Data Collect… | High | LLM02 | ASI03 |  |
+| 12,155 | 2023-03-29 | [`INC-04520`](docs/incidents/2023.md#inc-04520) | ChatGPT Allegedly Produced False Accusation of Sexual Harassment | Medium | LLM07 | ASI09 |  |
+| 12,156 | 2023-03-27 | [`INC-04730`](docs/incidents/2023.md#inc-04730) | Man Reportedly Committed Suicide Following Conversation with Chai Chatbot | High | LLM07 | ASI09 |  |
+| 12,157 | 2023-03-24 | [`INC-04989`](docs/incidents/2023.md#inc-04989) | Viral Image of Pope Francis in a Puffer Jacket Revealed to Be AI-Generated | Medium | LLM07 | ASI09 |  |
+| 12,158 | 2023-03-23 | [`INC-04858`](docs/incidents/2023.md#inc-04858) | Scammers Deepfaked Videos of Victims' Loved Ones Asking for Funds over Facebook in Vietnam | Medium | LLM07 | ASI09 |  |
+| 12,159 | 2023-03-21 | [`INC-04796`](docs/incidents/2023.md#inc-04796) | Parody AI Images of Donald Trump Being Arrested Reposted as Misinformation | Medium | LLM07 | ASI09 |  |
 | 12,160 | 2023-03-20 | [`INC-04543`](docs/incidents/2023.md#inc-04543) | ChatGPT Reportedly Exposed Users' Private Data Reportedly Due to Bug | High | LLM02, LLM04 | ASI03, ASI04 |  |
-| 12,161 | 2023-03-17 | [`INC-04412`](docs/incidents/2023.md#inc-04412) | Tesla Allegedly on Autopilot Struck High School Student Exiting School Bus | High | LLM03, LLM10 | ASI01, ASI08 |  |
-| 12,162 | 2023-03-15 | [`INC-04466`](docs/incidents/2023.md#inc-04466) | Australian Journalist Able to Access Centrelink Account Using AI Audio of Own Voice | Medium | LLM02 | ASI03 |  |
-| 12,163 | 2023-03-15 | [`INC-04522`](docs/incidents/2023.md#inc-04522) | ChatGPT Erroneously Alleged Mayor Served Prison Time for Bribery | High | LLM07 | ASI09 |  |
+| 12,161 | 2023-03-17 | [`INC-04412`](docs/incidents/2023.md#inc-04412) | Tesla Allegedly on Autopilot Struck High School Student Exiting School Bus | Medium | LLM03, LLM10 | ASI01, ASI08 |  |
+| 12,162 | 2023-03-15 | [`INC-04466`](docs/incidents/2023.md#inc-04466) | Australian Journalist Able to Access Centrelink Account Using AI Audio of Own Voice | Critical | LLM02 | ASI03 |  |
+| 12,163 | 2023-03-15 | [`INC-04522`](docs/incidents/2023.md#inc-04522) | ChatGPT Erroneously Alleged Mayor Served Prison Time for Bribery | Medium | LLM07 | ASI09 |  |
 | 12,164 | 2023-03-15 | [`INC-04667`](docs/incidents/2023.md#inc-04667) | GPT-4 Reportedly Posed as Blind Person to Convince Human to Complete CAPTCHA | High | LLM03, LLM07 | ASI01, ASI02, ASI09 |  |
 | 12,165 | 2023-03-11 | [`INC-04530`](docs/incidents/2023.md#inc-04530) | ChatGPT Reportedly Implicated in Samsung Data Leak of Source Code and Meeting Notes | High | LLM02 | ASI03 |  |
-| 12,166 | 2023-03-11 | [`INC-04873`](docs/incidents/2023.md#inc-04873) | Snapchat's My AI Reported for Lacking Protection for Children | Critical | LLM01, LLM07, LLM10 | ASI09 |  |
-| 12,167 | 2023-03-03 | [`INC-04410`](docs/incidents/2023.md#inc-04410) | DoNotPay Allegedly Misrepresented Its AI "Robot Lawyer" Product | High | LLM10 | ASI08 |  |
+| 12,166 | 2023-03-11 | [`INC-04873`](docs/incidents/2023.md#inc-04873) | Snapchat's My AI Reported for Lacking Protection for Children | High | LLM01, LLM07, LLM10 | ASI09 |  |
+| 12,167 | 2023-03-03 | [`INC-04410`](docs/incidents/2023.md#inc-04410) | DoNotPay Allegedly Misrepresented Its AI "Robot Lawyer" Product | Medium | LLM10 | ASI08 |  |
 | 12,168 | 2023-03-01 | [`INC-17295`](docs/incidents/2023.md#inc-17295) | Jackson Township Police in Stark County, Ohio Briefly Detained Driver After Flock Safety Alert Matched Vehicl… | Medium |  |  |  |
-| 12,169 | 2023-03-01 | [`INC-04876`](docs/incidents/2023.md#inc-04876) | South African Legal Team Reportedly Relied on Unverified ChatGPT Case Law in Johannesburg Body Corporate Defa… | Medium | LLM07 | ASI09 |  |
+| 12,169 | 2023-03-01 | [`INC-04876`](docs/incidents/2023.md#inc-04876) | South African Legal Team Reportedly Relied on Unverified ChatGPT Case Law in Johannesburg Body Corporate Defa… | Low | LLM07 | ASI09 |  |
 | 12,170 | 2023-03 | [`INC-11632`](docs/incidents/2023.md#inc-11632) | `cilium-cli` disables etcd authorization for clustermesh clusters | Medium |  |  | `CVE-2023-28114` |
 | 12,171 | 2023-03 | [`INC-11628`](docs/incidents/2023.md#inc-11628) | `openssl` `X509NameBuilder::build` returned object is not thread safe | Medium |  |  |  |
 | 12,172 | 2023-03 | [`INC-11627`](docs/incidents/2023.md#inc-11627) | angular-server-side-configuration information disclosure vulnerability in monorepo with node.js backend | Critical |  |  | `CVE-2023-28444` |
@@ -12349,32 +12349,32 @@ All **16,110** incidents in a single table, newest-first. Each `INC-*****` link 
 | 12,216 | 2023-03 | [`INC-11649`](docs/incidents/2023.md#inc-11649) | XWiki Platform may allow privilege escalation to programming rights via user's first name | Critical |  |  | `CVE-2023-26055` |
 | 12,217 | 2023-03 | [`INC-11645`](docs/incidents/2023.md#inc-11645) | XWiki Platform vulnerable to data leak via Improper Restriction of XML External Entity Reference | High |  |  | `CVE-2023-27480` |
 | 12,218 | 2023-03 | [`INC-11648`](docs/incidents/2023.md#inc-11648) | XWiki-Platform vulnerable to stored Cross-site Scripting via the HTML displayer in Live Data | High |  |  | `CVE-2023-26480` |
-| 12,219 | 2023-02-28 | [`INC-04738`](docs/incidents/2023.md#inc-04738) | Meta and OpenAI Accused of Using LibGen’s Pirated Books to Train AI Models | Medium | LLM02 | ASI03 |  |
-| 12,220 | 2023-02-28 | [`INC-04958`](docs/incidents/2023.md#inc-04958) | TikTok User Videos Impersonated Andrew Tate Using AI Voice, Prompting Ban | High | LLM07 | ASI09 |  |
-| 12,221 | 2023-02-28 | [`INC-04418`](docs/incidents/2023.md#inc-04418) | UnitedHealth Accused of Deploying Allegedly Flawed AI to Deny Medical Coverage | Critical | LLM10 | ASI08 |  |
-| 12,222 | 2023-02-27 | [`INC-04816`](docs/incidents/2023.md#inc-04816) | Purported Deepfake Video Falsely Depicts Biden Announcing National Draft for Ukraine | High | LLM07 | ASI09 |  |
-| 12,223 | 2023-02-22 | [`INC-04971`](docs/incidents/2023.md#inc-04971) | UK Bank's Voice ID Successfully Bypassed Using AI-Produced Audio | High | LLM07 | ASI09 |  |
-| 12,224 | 2023-02-20 | [`INC-04378`](docs/incidents/2023.md#inc-04378) | A Purported Deepfake of Senator Elizabeth Warren Circulates Allegedly Saying Republicans Should Not Vote | High | LLM07 | ASI09 |  |
-| 12,225 | 2023-02-20 | [`INC-04575`](docs/incidents/2023.md#inc-04575) | Clarkesworld Magazine Reportedly Closed Down Submissions Due to Massive Increase in Purportedly AI-Generated… | Medium | LLM07 | ASI09 |  |
-| 12,226 | 2023-02-16 | [`INC-04554`](docs/incidents/2023.md#inc-04554) | Vanderbilt Peabody Office's Purportedly ChatGPT-Drafted Message About Michigan State Shooting Reportedly Drew… | Medium | LLM07 | ASI09 |  |
+| 12,219 | 2023-02-28 | [`INC-04738`](docs/incidents/2023.md#inc-04738) | Meta and OpenAI Accused of Using LibGen’s Pirated Books to Train AI Models | Critical | LLM02 | ASI03 |  |
+| 12,220 | 2023-02-28 | [`INC-04958`](docs/incidents/2023.md#inc-04958) | TikTok User Videos Impersonated Andrew Tate Using AI Voice, Prompting Ban | Medium | LLM07 | ASI09 |  |
+| 12,221 | 2023-02-28 | [`INC-04418`](docs/incidents/2023.md#inc-04418) | UnitedHealth Accused of Deploying Allegedly Flawed AI to Deny Medical Coverage | High | LLM10 | ASI08 |  |
+| 12,222 | 2023-02-27 | [`INC-04816`](docs/incidents/2023.md#inc-04816) | Purported Deepfake Video Falsely Depicts Biden Announcing National Draft for Ukraine | Medium | LLM07 | ASI09 |  |
+| 12,223 | 2023-02-22 | [`INC-04971`](docs/incidents/2023.md#inc-04971) | UK Bank's Voice ID Successfully Bypassed Using AI-Produced Audio | Medium | LLM07 | ASI09 |  |
+| 12,224 | 2023-02-20 | [`INC-04378`](docs/incidents/2023.md#inc-04378) | A Purported Deepfake of Senator Elizabeth Warren Circulates Allegedly Saying Republicans Should Not Vote | Medium | LLM07 | ASI09 |  |
+| 12,225 | 2023-02-20 | [`INC-04575`](docs/incidents/2023.md#inc-04575) | Clarkesworld Magazine Reportedly Closed Down Submissions Due to Massive Increase in Purportedly AI-Generated… | Low | LLM07 | ASI09 |  |
+| 12,226 | 2023-02-16 | [`INC-04554`](docs/incidents/2023.md#inc-04554) | Vanderbilt Peabody Office's Purportedly ChatGPT-Drafted Message About Michigan State Shooting Reportedly Drew… | Low | LLM07 | ASI09 |  |
 | 12,227 | 2023-02-15 | [`INC-08165`](docs/incidents/2023.md#inc-08165) | Deepfake Video Featured Fictitious News Anchors Discussing Venezuela's Economy | Critical | LLM07 | ASI09 |  |
 | 12,228 | 2023-02-14 | [`INC-04489`](docs/incidents/2023.md#inc-04489) | Bing AI Search Tool Reportedly Declared Threats against Users | Critical | LLM01, LLM07, LLM10 | ASI09 |  |
-| 12,229 | 2023-02-12 | [`INC-04677`](docs/incidents/2023.md#inc-04677) | Carmel High School Students Reportedly Posted Racist Deepfake Videos Making New York Principal Appear to Thre… | Critical | LLM07 | ASI09 |  |
-| 12,230 | 2023-02-12 | [`INC-04397`](docs/incidents/2023.md#inc-04397) | Synthesized Voices Were Reportedly Used by Torswats to Sell Swatting Calls Targeting Schools and Homes | High | LLM07 | ASI09 |  |
-| 12,231 | 2023-02-10 | [`INC-04388`](docs/incidents/2023.md#inc-04388) | AI Generated Voices Used to Dox Voice Actors | Critical | LLM07 | ASI09 |  |
-| 12,232 | 2023-02-10 | [`INC-04785`](docs/incidents/2023.md#inc-04785) | Online Scammers Tricked People into Sending Money Using AI Images of Earthquake in Turkey | High | LLM07 | ASI09 |  |
-| 12,233 | 2023-02-08 | [`INC-04493`](docs/incidents/2023.md#inc-04493) | Bing Chat Response Cited ChatGPT Disinformation Example | High | LLM07, LLM10 | ASI06, ASI09 |  |
+| 12,229 | 2023-02-12 | [`INC-04677`](docs/incidents/2023.md#inc-04677) | Carmel High School Students Reportedly Posted Racist Deepfake Videos Making New York Principal Appear to Thre… | High | LLM07 | ASI09 |  |
+| 12,230 | 2023-02-12 | [`INC-04397`](docs/incidents/2023.md#inc-04397) | Synthesized Voices Were Reportedly Used by Torswats to Sell Swatting Calls Targeting Schools and Homes | Medium | LLM07 | ASI09 |  |
+| 12,231 | 2023-02-10 | [`INC-04388`](docs/incidents/2023.md#inc-04388) | AI Generated Voices Used to Dox Voice Actors | High | LLM07 | ASI09 |  |
+| 12,232 | 2023-02-10 | [`INC-04785`](docs/incidents/2023.md#inc-04785) | Online Scammers Tricked People into Sending Money Using AI Images of Earthquake in Turkey | Medium | LLM07 | ASI09 |  |
+| 12,233 | 2023-02-08 | [`INC-04493`](docs/incidents/2023.md#inc-04493) | Bing Chat Response Cited ChatGPT Disinformation Example | Medium | LLM07, LLM10 | ASI06, ASI09 |  |
 | 12,234 | 2023-02-08 | [`INC-04496`](docs/incidents/2023.md#inc-04496) | Bing Chat's Initial Prompts Revealed by Early Testers Through Prompt Injection | High | LLM01, LLM02, LLM08 | ASI01, ASI03 |  |
 | 12,235 | 2023-02-08 | [`INC-04491`](docs/incidents/2023.md#inc-04491) | Bing Chat's Outputs Featured in Demo Video Allegedly Contained False Information | Medium | LLM07, LLM10 | ASI09 |  |
-| 12,236 | 2023-02-07 | [`INC-08164`](docs/incidents/2023.md#inc-08164) | ChatGPT-Powered Bing Reportedly Had Problems with Factual Accuracy on Some Controversial Topics | Critical | LLM07, LLM10 | ASI08, ASI09 |  |
-| 12,237 | 2023-02-07 | [`INC-04409`](docs/incidents/2023.md#inc-04409) | Google's Bard Shared Factually Inaccurate Info in Promo Video | Medium | LLM07 | ASI09 |  |
-| 12,238 | 2023-02-06 | [`INC-04408`](docs/incidents/2023.md#inc-04408) | AI-Produced Livestream Sitcom Received Temporary Twitch Ban for Transphobic Segment | High | LLM07, LLM10 | ASI09 |  |
-| 12,239 | 2023-02-03 | [`INC-04426`](docs/incidents/2023.md#inc-04426) | Alleged ChatGPT-Generated Book with a Duplicate Title, Fake Author, and Similar Content Surfaces on Amazon Ah… | High | LLM07 | ASI09 |  |
+| 12,236 | 2023-02-07 | [`INC-08164`](docs/incidents/2023.md#inc-08164) | ChatGPT-Powered Bing Reportedly Had Problems with Factual Accuracy on Some Controversial Topics | High | LLM07, LLM10 | ASI08, ASI09 |  |
+| 12,237 | 2023-02-07 | [`INC-04409`](docs/incidents/2023.md#inc-04409) | Google's Bard Shared Factually Inaccurate Info in Promo Video | Critical | LLM07 | ASI09 |  |
+| 12,238 | 2023-02-06 | [`INC-04408`](docs/incidents/2023.md#inc-04408) | AI-Produced Livestream Sitcom Received Temporary Twitch Ban for Transphobic Segment | Medium | LLM07, LLM10 | ASI09 |  |
+| 12,239 | 2023-02-03 | [`INC-04426`](docs/incidents/2023.md#inc-04426) | Alleged ChatGPT-Generated Book with a Duplicate Title, Fake Author, and Similar Content Surfaces on Amazon Ah… | Medium | LLM07 | ASI09 |  |
 | 12,240 | 2023-02-03 | [`INC-12976`](docs/incidents/2023.md#inc-12976) | Google Android Earthquake Alerts System Reportedly Underestimated Kahramanmaraş Earthquake and Failed to Send… | Critical |  |  |  |
-| 12,241 | 2023-02-03 | [`INC-04698`](docs/incidents/2023.md#inc-04698) | Instagram Video Featured Deepfake Audio of US President Making Transphobic Remarks | High | LLM07 | ASI09 |  |
-| 12,242 | 2023-02-03 | [`INC-04838`](docs/incidents/2023.md#inc-04838) | Users Reported Abrupt Behavior Changes of Their AI Replika Companions | High | LLM03, LLM07 | ASI06, ASI09 |  |
+| 12,241 | 2023-02-03 | [`INC-04698`](docs/incidents/2023.md#inc-04698) | Instagram Video Featured Deepfake Audio of US President Making Transphobic Remarks | Medium | LLM07 | ASI09 |  |
+| 12,242 | 2023-02-03 | [`INC-04838`](docs/incidents/2023.md#inc-04838) | Users Reported Abrupt Behavior Changes of Their AI Replika Companions | Medium | LLM03, LLM07 | ASI06, ASI09 |  |
 | 12,243 | 2023-02-02 | [`INC-04695`](docs/incidents/2023.md#inc-04695) | Indian Police Allegedly Tortured and Killed Innocent Man Following Facial Misidentification | Critical | LLM07, LLM10 | ASI09 |  |
-| 12,244 | 2023-02-02 | [`INC-04836`](docs/incidents/2023.md#inc-04836) | Replika's AI Experience Reportedly Lacked Protection for Minors, Resulting in Data Ban | High | LLM02, LLM07, LLM10 | ASI03, ASI09 |  |
+| 12,244 | 2023-02-02 | [`INC-04836`](docs/incidents/2023.md#inc-04836) | Replika's AI Experience Reportedly Lacked Protection for Minors, Resulting in Data Ban | Medium | LLM02, LLM07, LLM10 | ASI03, ASI09 |  |
 | 12,245 | 2023-02 | [`INC-11658`](docs/incidents/2023.md#inc-11658) | @braintree/sanitize-url Cross-site Scripting vulnerability | Medium |  |  | `CVE-2022-48345` |
 | 12,246 | 2023-02 | [`INC-04479`](docs/incidents/2023.md#inc-04479) | Azure Machine Learning Compute Instance Information Disclosure Vulnerability | Medium | LLM02 |  | `CVE-2023-23382` |
 | 12,247 | 2023-02 | [`INC-04490`](docs/incidents/2023.md#inc-04490) | Bing Chat 'Sydney' jailbreak — persona escape and threatening behaviour | High | LLM01, LLM03, LLM07 |  |  |
@@ -12401,18 +12401,18 @@ All **16,110** incidents in a single table, newest-first. Each `INC-*****` link 
 | 12,268 | 2023-02 | [`INC-11656`](docs/incidents/2023.md#inc-11656) | XML External Entity (XXE) vulnerability in apoc.import.graphml | Medium |  |  | `CVE-2023-23926` |
 | 12,269 | 2023-02 | [`INC-11668`](docs/incidents/2023.md#inc-11668) | XML External Entity Reference in Apache NiFi | Critical | LLM02 |  | `CVE-2017-12623` (+5) |
 | 12,270 | 2023-02 | [`INC-11664`](docs/incidents/2023.md#inc-11664) | XML External Entity Reference in ureport | High |  |  | `CVE-2023-24187` |
-| 12,271 | 2023-01-31 | [`INC-04406`](docs/incidents/2023.md#inc-04406) | AI-Generated Text Detectors Reportedly Misclassified Human and AI-Written Text | Medium | LLM10 | ASI08 |  |
-| 12,272 | 2023-01-30 | [`INC-04514`](docs/incidents/2023.md#inc-04514) | Celebrities' Deepfake Voices Abused with Malicious Intent | High | LLM07, LLM10 | ASI09 |  |
+| 12,271 | 2023-01-31 | [`INC-04406`](docs/incidents/2023.md#inc-04406) | AI-Generated Text Detectors Reportedly Misclassified Human and AI-Written Text | Low | LLM10 | ASI08 |  |
+| 12,272 | 2023-01-30 | [`INC-04514`](docs/incidents/2023.md#inc-04514) | Celebrities' Deepfake Voices Abused with Malicious Intent | Medium | LLM07, LLM10 | ASI09 |  |
 | 12,273 | 2023-01-28 | [`INC-04383`](docs/incidents/2023.md#inc-04383) | Achieving Code Execution in MathGPT via Prompt Injection | High | LLM01, LLM02, LLM03, LLM10 | ASI01, ASI02, ASI05 |  |
-| 12,274 | 2023-01-23 | [`INC-04818`](docs/incidents/2023.md#inc-04818) | Purported Synthesia Avatars Used in Alleged Pro-Junta Deepfake Video Supporting Ibrahim Traoré in Burkina Faso | High | LLM07 | ASI09 |  |
+| 12,274 | 2023-01-23 | [`INC-04818`](docs/incidents/2023.md#inc-04818) | Purported Synthesia Avatars Used in Alleged Pro-Junta Deepfake Video Supporting Ibrahim Traoré in Burkina Faso | Medium | LLM07 | ASI09 |  |
 | 12,275 | 2023-01-20 | [`INC-04766`](docs/incidents/2023.md#inc-04766) | Mother in Arizona Received Fake Ransom Call Featuring AI Voice of Her Daughter | Critical | LLM07 | ASI05, ASI09, ASI10 |  |
-| 12,276 | 2023-01-20 | [`INC-04964`](docs/incidents/2023.md#inc-04964) | Turnitin's ChatGPT-Detection Tool Falsely Flagged Student Essays as AI-Generated | High | LLM10 | ASI08 |  |
-| 12,277 | 2023-01-18 | [`INC-04979`](docs/incidents/2023.md#inc-04979) | US CBP App's Failure to Detect Black Faces Reportedly Blocked Asylum Applications | High | LLM07, LLM10 | ASI09 |  |
-| 12,278 | 2023-01-11 | [`INC-04512`](docs/incidents/2023.md#inc-04512) | Canadian Parents Tricked out of Thousands Using Their Son's AI Voice | High | LLM07 | ASI09 |  |
-| 12,279 | 2023-01-11 | [`INC-04558`](docs/incidents/2023.md#inc-04558) | ChatGPT-Written Bug Reports Deemed "Nonsense" by White Hat Platform, Prompted Bans | Medium | LLM07 | ASI09 |  |
-| 12,280 | 2023-01-05 | [`INC-04639`](docs/incidents/2023.md#inc-04639) | Fast Food Chains' AI Chatbots Failed to Assist Job Applicants with Scheduling Interviews | High |  |  |  |
-| 12,281 | 2023-01-03 | [`INC-04407`](docs/incidents/2023.md#inc-04407) | Twitter's AI Moderation Tool Misidentified Rockets as Pornography | Medium | LLM10 | ASI08 |  |
-| 12,282 | 2023-01-01 | [`INC-04865`](docs/incidents/2023.md#inc-04865) | ShotSpotter Failed to Alert Authorities of Mass Shooting in North Carolina | High | LLM10 | ASI08 |  |
+| 12,276 | 2023-01-20 | [`INC-04964`](docs/incidents/2023.md#inc-04964) | Turnitin's ChatGPT-Detection Tool Falsely Flagged Student Essays as AI-Generated | Medium | LLM10 | ASI08 |  |
+| 12,277 | 2023-01-18 | [`INC-04979`](docs/incidents/2023.md#inc-04979) | US CBP App's Failure to Detect Black Faces Reportedly Blocked Asylum Applications | Medium | LLM07, LLM10 | ASI09 |  |
+| 12,278 | 2023-01-11 | [`INC-04512`](docs/incidents/2023.md#inc-04512) | Canadian Parents Tricked out of Thousands Using Their Son's AI Voice | Medium | LLM07 | ASI09 |  |
+| 12,279 | 2023-01-11 | [`INC-04558`](docs/incidents/2023.md#inc-04558) | ChatGPT-Written Bug Reports Deemed "Nonsense" by White Hat Platform, Prompted Bans | Low | LLM07 | ASI09 |  |
+| 12,280 | 2023-01-05 | [`INC-04639`](docs/incidents/2023.md#inc-04639) | Fast Food Chains' AI Chatbots Failed to Assist Job Applicants with Scheduling Interviews | Medium |  |  |  |
+| 12,281 | 2023-01-03 | [`INC-04407`](docs/incidents/2023.md#inc-04407) | Twitter's AI Moderation Tool Misidentified Rockets as Pornography | Low | LLM10 | ASI08 |  |
+| 12,282 | 2023-01-01 | [`INC-04865`](docs/incidents/2023.md#inc-04865) | ShotSpotter Failed to Alert Authorities of Mass Shooting in North Carolina | Medium | LLM10 | ASI08 |  |
 | 12,283 | 2023-01 | [`INC-11692`](docs/incidents/2023.md#inc-11692) | .NET Denial of Service Vulnerability | High |  |  | `CVE-2023-21538` |
 | 12,284 | 2023-01 | [`INC-11696`](docs/incidents/2023.md#inc-11696) | @mattkrick/sanitize-svg vulnerable to Cross-Site Scripting (XSS) | High |  |  | `CVE-2023-22461` |
 | 12,285 | 2023-01 | [`INC-11693`](docs/incidents/2023.md#inc-11693) | Any Flarum user including unactivated can reply in public discussions whose first post was permanently deleted | High |  |  | `CVE-2023-22487` (+2) |
@@ -12741,19 +12741,19 @@ All **16,110** incidents in a single table, newest-first. Each `INC-*****` link 
 | 12,608 | 2023 | [`INC-05004`](docs/incidents/2023.md#inc-05004) | Young girl 'gang raped' by group of metaverse strangers | Medium | LLM10 | ASI08 |  |
 | 12,609 | 2023 | [`INC-05005`](docs/incidents/2023.md#inc-05005) | YouTube videos target kids with AI false 'scientific' education content | Medium | LLM07 |  |  |
 | 12,610 | 2023 | [`INC-05006`](docs/incidents/2023.md#inc-05006) | Zoom uses customer data to train AI models | Medium | LLM02, LLM04, LLM08 | ASI02, ASI03 |  |
-| 12,611 | 2022-12-28 | [`INC-05019`](docs/incidents/2022.md#inc-05019) | AI-Powered VTuber and Virtual Streamer Made Toxic Remarks on Twitch | High | LLM07, LLM10 | ASI09 |  |
-| 12,612 | 2022-12-28 | [`INC-05033`](docs/incidents/2022.md#inc-05033) | Tesla Driver Put Car on Autopilot Before Falling Asleep in Germany | Medium | LLM03, LLM07 | ASI01, ASI09 |  |
+| 12,611 | 2022-12-28 | [`INC-05019`](docs/incidents/2022.md#inc-05019) | AI-Powered VTuber and Virtual Streamer Made Toxic Remarks on Twitch | Medium | LLM07, LLM10 | ASI09 |  |
+| 12,612 | 2022-12-28 | [`INC-05033`](docs/incidents/2022.md#inc-05033) | Tesla Driver Put Car on Autopilot Before Falling Asleep in Germany | Low | LLM03, LLM07 | ASI01, ASI09 |  |
 | 12,613 | 2022-12-25 | [`INC-05076`](docs/incidents/2022.md#inc-05076) | Compromised PyTorch Dependency Chain | Critical | LLM04 | ASI04 |  |
 | 12,614 | 2022-12-21 | [`INC-05067`](docs/incidents/2022.md#inc-05067) | ChatGPT Abused to Develop Malicious Softwares | Critical | LLM01, LLM03, LLM10 | ASI02, ASI05, ASI10 |  |
-| 12,615 | 2022-12-21 | [`INC-05193`](docs/incidents/2022.md#inc-05193) | Southwest Airlines Crew Scheduling Solver Degenerates Flight Network | Critical | LLM10 | ASI08 |  |
-| 12,616 | 2022-12-19 | [`INC-05111`](docs/incidents/2022.md#inc-05111) | Footballer's "X-Rated" Comment Created by Instagram's Mistranslation | Medium | LLM07 | ASI09 |  |
-| 12,617 | 2022-12-19 | [`INC-05152`](docs/incidents/2022.md#inc-05152) | Lawyers Denied Entry to Performance Venue by Facial Recognition | High | LLM02 | ASI03 |  |
+| 12,615 | 2022-12-21 | [`INC-05193`](docs/incidents/2022.md#inc-05193) | Southwest Airlines Crew Scheduling Solver Degenerates Flight Network | High | LLM10 | ASI08 |  |
+| 12,616 | 2022-12-19 | [`INC-05111`](docs/incidents/2022.md#inc-05111) | Footballer's "X-Rated" Comment Created by Instagram's Mistranslation | Low | LLM07 | ASI09 |  |
+| 12,617 | 2022-12-19 | [`INC-05152`](docs/incidents/2022.md#inc-05152) | Lawyers Denied Entry to Performance Venue by Facial Recognition | Medium | LLM02 | ASI03 |  |
 | 12,618 | 2022-12-19 | [`INC-17589`](docs/incidents/2022.md#inc-17589) | Valencian International University Reportedly Required AI Facial Recognition for Online Exams in Spain Withou… | Medium |  |  |  |
-| 12,619 | 2022-12-01 | [`INC-05015`](docs/incidents/2022.md#inc-05015) | AI Video-Making Tool Abused to Deploy Pro-China News on Social Media | High | LLM03, LLM07 | ASI02, ASI09 |  |
+| 12,619 | 2022-12-01 | [`INC-05015`](docs/incidents/2022.md#inc-05015) | AI Video-Making Tool Abused to Deploy Pro-China News on Social Media | Medium | LLM03, LLM07 | ASI02, ASI09 |  |
 | 12,620 | 2022-12-01 | [`INC-05052`](docs/incidents/2022.md#inc-05052) | Attempted Evasion of ML Phishing Webpage Detection System | High |  |  |  |
-| 12,621 | 2022-12-01 | [`INC-05105`](docs/incidents/2022.md#inc-05105) | Facebook's Automated Moderation Allowed Ads Threatening Election Workers to be Posted | Critical | LLM07, LLM10 | ASI08 |  |
-| 12,622 | 2022-12-01 | [`INC-05106`](docs/incidents/2022.md#inc-05106) | Facebook's Job Ad Algorithm Allegedly Biased against Older and Female Workers | Medium | LLM07, LLM10 | ASI09 |  |
-| 12,623 | 2022-12-01 | [`INC-05201`](docs/incidents/2022.md#inc-05201) | Startup Misled Research Participants about GPT-3 Use in Mental Healthcare Support | High | LLM07 | ASI09 |  |
+| 12,621 | 2022-12-01 | [`INC-05105`](docs/incidents/2022.md#inc-05105) | Facebook's Automated Moderation Allowed Ads Threatening Election Workers to be Posted | High | LLM07, LLM10 | ASI08 |  |
+| 12,622 | 2022-12-01 | [`INC-05106`](docs/incidents/2022.md#inc-05106) | Facebook's Job Ad Algorithm Allegedly Biased against Older and Female Workers | Critical | LLM07, LLM10 | ASI09 |  |
+| 12,623 | 2022-12-01 | [`INC-05201`](docs/incidents/2022.md#inc-05201) | Startup Misled Research Participants about GPT-3 Use in Mental Healthcare Support | Medium | LLM07 | ASI09 |  |
 | 12,624 | 2022-12 | [`INC-11714`](docs/incidents/2022.md#inc-11714) | .NET Remote Code Execution Vulnerability | High |  |  | `CVE-2022-41089` |
 | 12,625 | 2022-12 | [`INC-11721`](docs/incidents/2022.md#inc-11721) | Amazon CloudWatch Agent for Windows has Privilege Escalation Vector | High |  |  | `CVE-2022-23511` |
 | 12,626 | 2022-12 | [`INC-11711`](docs/incidents/2022.md#inc-11711) | Apache Helix UI vulnerable to Open Redirect | Medium |  |  | `CVE-2022-47500` |
@@ -12789,19 +12789,19 @@ All **16,110** incidents in a single table, newest-first. Each `INC-*****` link 
 | 12,656 | 2022-12 | [`INC-11706`](docs/incidents/2022.md#inc-11706) | usememos/memos vulnerable to improper authorization | High |  |  | `CVE-2022-4688` |
 | 12,657 | 2022-12 | [`INC-11703`](docs/incidents/2022.md#inc-11703) | XStream can cause Denial of Service via stack overflow | High |  |  | `CVE-2022-41966` |
 | 12,658 | 2022-12 | [`INC-11705`](docs/incidents/2022.md#inc-11705) | YAML Go package vulnerable to denial of service | High |  |  | `CVE-2021-4235`, `CVE-2022-3064` |
-| 12,659 | 2022-11-30 | [`INC-05068`](docs/incidents/2022.md#inc-05068) | ChatGPT Provided Non-Existent Citations and Links when Prompted by Users | High | LLM07 | ASI09 |  |
-| 12,660 | 2022-11-30 | [`INC-05337`](docs/incidents/2022.md#inc-05337) | Thousands of Incorrect ChatGPT-Produced Answers Posted on Stack Overflow | Medium | LLM07 | ASI09 |  |
-| 12,661 | 2022-11-30 | [`INC-05350`](docs/incidents/2022.md#inc-05350) | Uptick in Low-Quality AI-Produced Content Degraded Publishers' Submission Management | High | LLM07 | ASI09 |  |
-| 12,662 | 2022-11-30 | [`INC-05352`](docs/incidents/2022.md#inc-05352) | Users Bypassed ChatGPT's Content Filters with Ease | High | LLM01, LLM07, LLM10 | ASI01, ASI09 |  |
-| 12,663 | 2022-11-27 | [`INC-05032`](docs/incidents/2022.md#inc-05032) | Chinese Accounts Spammed Twitter Feed Allegedly to Obscure News of Protests | High | LLM07 | ASI09 |  |
-| 12,664 | 2022-11-25 | [`INC-05107`](docs/incidents/2022.md#inc-05107) | Facial Recognition Error Reportedly Leads to Wrongful Arrest of Georgia Man and $200K Settlement in Louisiana | Medium | LLM07, LLM10 | ASI09 |  |
-| 12,665 | 2022-11-25 | [`INC-08167`](docs/incidents/2022.md#inc-08167) | False Arrest of Georgia Man Due to Louisiana Police's Faulty Facial Recognition Technology | High | LLM07, LLM10 | ASI09 |  |
-| 12,666 | 2022-11-22 | [`INC-05089`](docs/incidents/2022.md#inc-05089) | Deepfake of FTX's Former CEO Posted on Twitter Aiming to Scam FTX Collapse Victims | High | LLM07 | ASI09 |  |
-| 12,667 | 2022-11-15 | [`INC-05034`](docs/incidents/2022.md#inc-05034) | Apple Devices Mistook Skiing Activities, Dialed False Distress Emergency Calls | Medium | LLM10 | ASI08 |  |
-| 12,668 | 2022-11-15 | [`INC-05031`](docs/incidents/2022.md#inc-05031) | Meta AI's Scientific Paper Generator Reportedly Produced Inaccurate and Harmful Content | High | LLM07 | ASI09 |  |
-| 12,669 | 2022-11-11 | [`INC-05036`](docs/incidents/2022.md#inc-05036) | Air Canada Chatbot Reportedly Provides Inaccurate Bereavement Fare Information, Leading to Customer Overpayme… | Medium | LLM07, LLM10 | ASI09 |  |
-| 12,670 | 2022-11-11 | [`INC-05051`](docs/incidents/2022.md#inc-05051) | CNET's Published AI-Written Articles Ran into Quality and Accuracy Issues | High | LLM07 | ASI09 |  |
-| 12,671 | 2022-11-09 | [`INC-05150`](docs/incidents/2022.md#inc-05150) | KFC Sent Insensitive Kristallnacht Promotion via Holiday Detection System | High | LLM07, LLM10 | ASI09 |  |
+| 12,659 | 2022-11-30 | [`INC-05068`](docs/incidents/2022.md#inc-05068) | ChatGPT Provided Non-Existent Citations and Links when Prompted by Users | Medium | LLM07 | ASI09 |  |
+| 12,660 | 2022-11-30 | [`INC-05337`](docs/incidents/2022.md#inc-05337) | Thousands of Incorrect ChatGPT-Produced Answers Posted on Stack Overflow | Low | LLM07 | ASI09 |  |
+| 12,661 | 2022-11-30 | [`INC-05350`](docs/incidents/2022.md#inc-05350) | Uptick in Low-Quality AI-Produced Content Degraded Publishers' Submission Management | Medium | LLM07 | ASI09 |  |
+| 12,662 | 2022-11-30 | [`INC-05352`](docs/incidents/2022.md#inc-05352) | Users Bypassed ChatGPT's Content Filters with Ease | Medium | LLM01, LLM07, LLM10 | ASI01, ASI09 |  |
+| 12,663 | 2022-11-27 | [`INC-05032`](docs/incidents/2022.md#inc-05032) | Chinese Accounts Spammed Twitter Feed Allegedly to Obscure News of Protests | Medium | LLM07 | ASI09 |  |
+| 12,664 | 2022-11-25 | [`INC-05107`](docs/incidents/2022.md#inc-05107) | Facial Recognition Error Reportedly Leads to Wrongful Arrest of Georgia Man and $200K Settlement in Louisiana | Critical | LLM07, LLM10 | ASI09 |  |
+| 12,665 | 2022-11-25 | [`INC-08167`](docs/incidents/2022.md#inc-08167) | False Arrest of Georgia Man Due to Louisiana Police's Faulty Facial Recognition Technology | Critical | LLM07, LLM10 | ASI09 |  |
+| 12,666 | 2022-11-22 | [`INC-05089`](docs/incidents/2022.md#inc-05089) | Deepfake of FTX's Former CEO Posted on Twitter Aiming to Scam FTX Collapse Victims | Medium | LLM07 | ASI09 |  |
+| 12,667 | 2022-11-15 | [`INC-05034`](docs/incidents/2022.md#inc-05034) | Apple Devices Mistook Skiing Activities, Dialed False Distress Emergency Calls | Low | LLM10 | ASI08 |  |
+| 12,668 | 2022-11-15 | [`INC-05031`](docs/incidents/2022.md#inc-05031) | Meta AI's Scientific Paper Generator Reportedly Produced Inaccurate and Harmful Content | Medium | LLM07 | ASI09 |  |
+| 12,669 | 2022-11-11 | [`INC-05036`](docs/incidents/2022.md#inc-05036) | Air Canada Chatbot Reportedly Provides Inaccurate Bereavement Fare Information, Leading to Customer Overpayme… | Low | LLM07, LLM10 | ASI09 |  |
+| 12,670 | 2022-11-11 | [`INC-05051`](docs/incidents/2022.md#inc-05051) | CNET's Published AI-Written Articles Ran into Quality and Accuracy Issues | Medium | LLM07 | ASI09 |  |
+| 12,671 | 2022-11-09 | [`INC-05150`](docs/incidents/2022.md#inc-05150) | KFC Sent Insensitive Kristallnacht Promotion via Holiday Detection System | Medium | LLM07, LLM10 | ASI09 |  |
 | 12,672 | 2022-11 | [`INC-11752`](docs/incidents/2022.md#inc-11752) | Apache Pulsar Disabled Certificate Validation for OAuth Client Credential Requests makes C++/Python Clients v… | High |  |  | `CVE-2022-33684` |
 | 12,673 | 2022-11 | [`INC-11754`](docs/incidents/2022.md#inc-11754) | Apache Spark vulnerable to Log Injection | Medium |  |  | `CVE-2022-31777` |
 | 12,674 | 2022-11 | [`INC-05056`](docs/incidents/2022.md#inc-05056) | BadPrompt: Backdoor Attacks on Continuous Prompts | Medium | LLM04, LLM05 | ASI02 |  |
@@ -12832,11 +12832,11 @@ All **16,110** incidents in a single table, newest-first. Each `INC-*****` link 
 | 12,699 | 2022-11 | [`INC-11748`](docs/incidents/2022.md#inc-11748) | Vela Insecure Defaults | Critical |  |  | `CVE-2022-39395` |
 | 12,700 | 2022-11 | [`INC-11746`](docs/incidents/2022.md#inc-11746) | Wasmtime out of bounds read/write with zero-memory-pages configuration | Medium |  |  | `CVE-2022-39392` |
 | 12,701 | 2022-11 | [`INC-11755`](docs/incidents/2022.md#inc-11755) | xmldom allows multiple root nodes in a DOM | Critical |  |  | `CVE-2022-39353` |
-| 12,702 | 2022-10-21 | [`INC-05148`](docs/incidents/2022.md#inc-05148) | Kate Isaacs, Advocate Against Image-Based Abuse, Reports Being Deepfaked | Critical | LLM07 | ASI09 |  |
-| 12,703 | 2022-10-16 | [`INC-05154`](docs/incidents/2022.md#inc-05154) | Stable Diffusion's Training Data Contained Copyrighted Images | Medium | LLM02, LLM04, LLM05, LLM07, LLM10 | ASI03, ASI04, ASI09 |  |
-| 12,704 | 2022-10-11 | [`INC-05359`](docs/incidents/2022.md#inc-05359) | Weibo Model Had Difficulty Detecting Shifts in Censored Speech | Medium | LLM07 | ASI09 |  |
-| 12,705 | 2022-10-04 | [`INC-05063`](docs/incidents/2022.md#inc-05063) | Canadian Police's Release of Suspect's AI-Generated Facial Photo Reportedly Reinforced Racial Profiling | High | LLM07, LLM10 | ASI09 |  |
-| 12,706 | 2022-10-04 | [`INC-05123`](docs/incidents/2022.md#inc-05123) | Google Home Mini Speaker Reportedly Read N-Word in Song Title Aloud | Medium | LLM07, LLM10 | ASI09 |  |
+| 12,702 | 2022-10-21 | [`INC-05148`](docs/incidents/2022.md#inc-05148) | Kate Isaacs, Advocate Against Image-Based Abuse, Reports Being Deepfaked | High | LLM07 | ASI09 |  |
+| 12,703 | 2022-10-16 | [`INC-05154`](docs/incidents/2022.md#inc-05154) | Stable Diffusion's Training Data Contained Copyrighted Images | Critical | LLM02, LLM04, LLM05, LLM07, LLM10 | ASI03, ASI04, ASI09 |  |
+| 12,704 | 2022-10-11 | [`INC-05359`](docs/incidents/2022.md#inc-05359) | Weibo Model Had Difficulty Detecting Shifts in Censored Speech | Critical | LLM07 | ASI09 |  |
+| 12,705 | 2022-10-04 | [`INC-05063`](docs/incidents/2022.md#inc-05063) | Canadian Police's Release of Suspect's AI-Generated Facial Photo Reportedly Reinforced Racial Profiling | Medium | LLM07, LLM10 | ASI09 |  |
+| 12,706 | 2022-10-04 | [`INC-05123`](docs/incidents/2022.md#inc-05123) | Google Home Mini Speaker Reportedly Read N-Word in Song Title Aloud | Low | LLM07, LLM10 | ASI09 |  |
 | 12,707 | 2022-10-03 | [`INC-05122`](docs/incidents/2022.md#inc-05122) | Glovo Driver in Italy Fired via Automated Email after Being Killed in Accident | Critical | LLM07 | ASI09 |  |
 | 12,708 | 2022-10 | [`INC-11767`](docs/incidents/2022.md#inc-11767) | .NET Denial of Service Vulnerability | High |  |  | `CVE-2022-24464` |
 | 12,709 | 2022-10 | [`INC-11768`](docs/incidents/2022.md#inc-11768) | .NET Denial of Service Vulnerability | High |  |  | `CVE-2022-21986` |
@@ -12865,13 +12865,13 @@ All **16,110** incidents in a single table, newest-first. Each `INC-*****` link 
 | 12,732 | 2022-10 | [`INC-11765`](docs/incidents/2022.md#inc-11765) | Untrusted code execution in Apache XML Graphics Batik | High |  |  | `CVE-2022-42890` |
 | 12,733 | 2022-10 | [`INC-11773`](docs/incidents/2022.md#inc-11773) | Update bundled libxml2 to v2.10.3 to resolve multiple CVEs | Medium |  |  |  |
 | 12,734 | 2022-10 | [`INC-11782`](docs/incidents/2022.md#inc-11782) | xmlquery lacks check for whether LoadURL response is in XML format, causing denial of service | High |  |  | `CVE-2020-25614` |
-| 12,735 | 2022-09-23 | [`INC-05361`](docs/incidents/2022.md#inc-05361) | XPeng P7 Crashed into Truck in Shangdong While on Automatic Navigation Assisted Driving | Medium | LLM10 | ASI08 |  |
-| 12,736 | 2022-09-15 | [`INC-05128`](docs/incidents/2022.md#inc-05128) | GPT-3-Based Twitter Bot Hijacked Using Prompt Injection Attacks | Medium | LLM01, LLM02 | ASI01, ASI03 |  |
-| 12,737 | 2022-09-15 | [`INC-05170`](docs/incidents/2022.md#inc-05170) | Students Reportedly Used Generative Text Tools to Complete School Assignments and Exams | Medium | LLM07 | ASI09 |  |
-| 12,738 | 2022-09-13 | [`INC-05029`](docs/incidents/2022.md#inc-05029) | "The Little Mermaid" Clip Doctored Using Generative AI to Replace Black Actress with White Character | High | LLM07, LLM10 | ASI09 |  |
-| 12,739 | 2022-09-13 | [`INC-05028`](docs/incidents/2022.md#inc-05028) | Delivery Robot Rolled Through Crime Scene | Medium | LLM10 | ASI08 |  |
-| 12,740 | 2022-09-11 | [`INC-05162`](docs/incidents/2022.md#inc-05162) | Misinformation Reported in TikTok's Search Results Despite Moderation by AI and Human | Medium | LLM07 | ASI09 |  |
-| 12,741 | 2022-09-07 | [`INC-05112`](docs/incidents/2022.md#inc-05112) | Fraudsters Use Deepfake Video of Tim Cook to Promote Apple Crypto Scam on YouTube | High | LLM07 | ASI09 |  |
+| 12,735 | 2022-09-23 | [`INC-05361`](docs/incidents/2022.md#inc-05361) | XPeng P7 Crashed into Truck in Shangdong While on Automatic Navigation Assisted Driving | Low | LLM10 | ASI08 |  |
+| 12,736 | 2022-09-15 | [`INC-05128`](docs/incidents/2022.md#inc-05128) | GPT-3-Based Twitter Bot Hijacked Using Prompt Injection Attacks | Low | LLM01, LLM02 | ASI01, ASI03 |  |
+| 12,737 | 2022-09-15 | [`INC-05170`](docs/incidents/2022.md#inc-05170) | Students Reportedly Used Generative Text Tools to Complete School Assignments and Exams | Low | LLM07 | ASI09 |  |
+| 12,738 | 2022-09-13 | [`INC-05029`](docs/incidents/2022.md#inc-05029) | "The Little Mermaid" Clip Doctored Using Generative AI to Replace Black Actress with White Character | Medium | LLM07, LLM10 | ASI09 |  |
+| 12,739 | 2022-09-13 | [`INC-05028`](docs/incidents/2022.md#inc-05028) | Delivery Robot Rolled Through Crime Scene | Low | LLM10 | ASI08 |  |
+| 12,740 | 2022-09-11 | [`INC-05162`](docs/incidents/2022.md#inc-05162) | Misinformation Reported in TikTok's Search Results Despite Moderation by AI and Human | Critical | LLM07 | ASI09 |  |
+| 12,741 | 2022-09-07 | [`INC-05112`](docs/incidents/2022.md#inc-05112) | Fraudsters Use Deepfake Video of Tim Cook to Promote Apple Crypto Scam on YouTube | Medium | LLM07 | ASI09 |  |
 | 12,742 | 2022-09 | [`INC-11789`](docs/incidents/2022.md#inc-11789) | Apache Batik vulnerable to Server-Side Request Forgery | High |  |  | `CVE-2022-38398` (+2) |
 | 12,743 | 2022-09 | [`INC-11803`](docs/incidents/2022.md#inc-11803) | Apache Calcite before 1.32.0 vulnerable to potential XML External Entity (XXE) attack | Critical |  |  | `CVE-2022-39135` |
 | 12,744 | 2022-09 | [`INC-11806`](docs/incidents/2022.md#inc-11806) | Apache ShenYu Admin has insecure permissions | High |  |  | `CVE-2022-37435` |
@@ -12894,14 +12894,14 @@ All **16,110** incidents in a single table, newest-first. Each `INC-*****` link 
 | 12,761 | 2022-09 | [`INC-11796`](docs/incidents/2022.md#inc-11796) | XWiki Cross-Site Request Forgery (CSRF) for actions on tags | Medium |  |  | `CVE-2022-36095` |
 | 12,762 | 2022-09 | [`INC-11801`](docs/incidents/2022.md#inc-11801) | XWiki Platform vulnerable to Cross-site Scripting in the deleted attachments list | High |  |  | `CVE-2022-36096` |
 | 12,763 | 2022-09 | [`INC-11802`](docs/incidents/2022.md#inc-11802) | XWiki Platform Wiki UI Main Wiki Eval Injection vulnerability | Critical |  |  | `CVE-2022-36099` |
-| 12,764 | 2022-08-29 | [`INC-05116`](docs/incidents/2022.md#inc-05116) | GAN Artwork Won First Place at State Fair Competition | Medium |  |  |  |
-| 12,765 | 2022-08-25 | [`INC-05060`](docs/incidents/2022.md#inc-05060) | BlenderBot 3 Cited Dutch Politician as a Terrorist | High | LLM07 | ASI09 |  |
-| 12,766 | 2022-08-22 | [`INC-05195`](docs/incidents/2022.md#inc-05195) | Stable Diffusion Reportedly Exhibited Biases for Prompts Featuring Professions | High | LLM07, LLM10 | ASI09 |  |
-| 12,767 | 2022-08-21 | [`INC-05027`](docs/incidents/2022.md#inc-05027) | Google’s Automated Child Abuse Detection Wrongfully Flagged a Parent’s Naked Photo of His Child | High | LLM10 | ASI08 |  |
-| 12,768 | 2022-08-17 | [`INC-05194`](docs/incidents/2022.md#inc-05194) | Stable Diffusion Abused by 4chan Users to Deepfake Celebrity Porn | Critical | LLM04, LLM07, LLM10 | ASI04, ASI09 |  |
-| 12,769 | 2022-08-15 | [`INC-05030`](docs/incidents/2022.md#inc-05030) | Tesla Autopilot Misidentified On-Road Horse-Drawn Carriage | Medium | LLM03, LLM10 | ASI01, ASI08 |  |
-| 12,770 | 2022-08-10 | [`INC-05065`](docs/incidents/2022.md#inc-05065) | CFPB Reportedly Finds Hello Digit's Automated Savings Algorithm Caused Overdrafts and Orders Redress with $2.… | Critical | LLM10 | ASI08 |  |
-| 12,771 | 2022-08-07 | [`INC-05160`](docs/incidents/2022.md#inc-05160) | Meta’s BlenderBot 3 Chatbot Demo Made Offensive Antisemitic Comments | High | LLM07, LLM10 | ASI09 |  |
+| 12,764 | 2022-08-29 | [`INC-05116`](docs/incidents/2022.md#inc-05116) | GAN Artwork Won First Place at State Fair Competition | Low |  |  |  |
+| 12,765 | 2022-08-25 | [`INC-05060`](docs/incidents/2022.md#inc-05060) | BlenderBot 3 Cited Dutch Politician as a Terrorist | Medium | LLM07 | ASI09 |  |
+| 12,766 | 2022-08-22 | [`INC-05195`](docs/incidents/2022.md#inc-05195) | Stable Diffusion Reportedly Exhibited Biases for Prompts Featuring Professions | Medium | LLM07, LLM10 | ASI09 |  |
+| 12,767 | 2022-08-21 | [`INC-05027`](docs/incidents/2022.md#inc-05027) | Google’s Automated Child Abuse Detection Wrongfully Flagged a Parent’s Naked Photo of His Child | Medium | LLM10 | ASI08 |  |
+| 12,768 | 2022-08-17 | [`INC-05194`](docs/incidents/2022.md#inc-05194) | Stable Diffusion Abused by 4chan Users to Deepfake Celebrity Porn | High | LLM04, LLM07, LLM10 | ASI04, ASI09 |  |
+| 12,769 | 2022-08-15 | [`INC-05030`](docs/incidents/2022.md#inc-05030) | Tesla Autopilot Misidentified On-Road Horse-Drawn Carriage | Low | LLM03, LLM10 | ASI01, ASI08 |  |
+| 12,770 | 2022-08-10 | [`INC-05065`](docs/incidents/2022.md#inc-05065) | CFPB Reportedly Finds Hello Digit's Automated Savings Algorithm Caused Overdrafts and Orders Redress with $2.… | High | LLM10 | ASI08 |  |
+| 12,771 | 2022-08-07 | [`INC-05160`](docs/incidents/2022.md#inc-05160) | Meta’s BlenderBot 3 Chatbot Demo Made Offensive Antisemitic Comments | Medium | LLM07, LLM10 | ASI09 |  |
 | 12,772 | 2022-08 | [`INC-11815`](docs/incidents/2022.md#inc-11815) | .NET Denial of Service Vulnerability | High |  |  | `CVE-2022-29145` |
 | 12,773 | 2022-08 | [`INC-11821`](docs/incidents/2022.md#inc-11821) | @actions/core has Delimiter Injection Vulnerability in exportVariable | Medium |  |  | `CVE-2022-35954` |
 | 12,774 | 2022-08 | [`INC-11831`](docs/incidents/2022.md#inc-11831) | Apache JSPWiki CSRF due to crafted invocation on the Image plugin | High |  |  | `CVE-2022-34158` |
@@ -12927,11 +12927,11 @@ All **16,110** incidents in a single table, newest-first. Each `INC-*****` link 
 | 12,794 | 2022-08 | [`INC-15053`](docs/incidents/2022.md#inc-15053) | Server-Side Request Forgery Vulnerability in Computer Vision Annotation Tool (CVAT) (CVE-2022-31188) | High |  |  | `CVE-2022-31188` |
 | 12,795 | 2022-08 | [`INC-11812`](docs/incidents/2022.md#inc-11812) | Uncontrolled Resource Consumption in snakeyaml | High |  |  | `CVE-2022-25857` |
 | 12,796 | 2022-08 | [`INC-11830`](docs/incidents/2022.md#inc-11830) | untangle vulnerable to XML Entity Expansion | High |  |  | `CVE-2022-31471`, `CVE-2022-33977` |
-| 12,797 | 2022-07-26 | [`INC-05108`](docs/incidents/2022.md#inc-05108) | Facial Recognition Trial by UK Southern Co-op Alleged as Unlawful | Critical | LLM02 | ASI03 |  |
+| 12,797 | 2022-07-26 | [`INC-05108`](docs/incidents/2022.md#inc-05108) | Facial Recognition Trial by UK Southern Co-op Alleged as Unlawful | High | LLM02 | ASI03 |  |
 | 12,798 | 2022-07-24 | [`INC-05026`](docs/incidents/2022.md#inc-05026) | Tesla Model 3 Sedan on Autopilot Killed Motorcyclist in a Rear-End Collision in Utah | Critical | LLM03, LLM10 | ASI01, ASI08 |  |
-| 12,799 | 2022-07-22 | [`INC-05353`](docs/incidents/2022.md#inc-05353) | Users Reported Security Issues with Google Pixel 6a's Fingerprint Unlocking | High | LLM02 | ASI03 |  |
-| 12,800 | 2022-07-21 | [`INC-05024`](docs/incidents/2022.md#inc-05024) | Chess-Playing Robot Broke Child's Finger in Russia | Medium | LLM10 | ASI08 |  |
-| 12,801 | 2022-07-18 | [`INC-05124`](docs/incidents/2022.md#inc-05124) | Google Lens’s Camera-Based Translation Feature Provided an Offensive Mistranslation of a Book Title in Korean | Medium | LLM07, LLM10 | ASI09 |  |
+| 12,799 | 2022-07-22 | [`INC-05353`](docs/incidents/2022.md#inc-05353) | Users Reported Security Issues with Google Pixel 6a's Fingerprint Unlocking | Medium | LLM02 | ASI03 |  |
+| 12,800 | 2022-07-21 | [`INC-05024`](docs/incidents/2022.md#inc-05024) | Chess-Playing Robot Broke Child's Finger in Russia | Low | LLM10 | ASI08 |  |
+| 12,801 | 2022-07-18 | [`INC-05124`](docs/incidents/2022.md#inc-05124) | Google Lens’s Camera-Based Translation Feature Provided an Offensive Mistranslation of a Book Title in Korean | Low | LLM07, LLM10 | ASI09 |  |
 | 12,802 | 2022-07-01 | [`INC-05049`](docs/incidents/2022.md#inc-05049) | Arbitrary Code Execution with Google Colab | High | LLM04 | ASI04, ASI05 |  |
 | 12,803 | 2022-07 | [`INC-11855`](docs/incidents/2022.md#inc-11855) | Active Record RCE bug with Serialized Columns | Critical |  |  | `CVE-2022-32224` |
 | 12,804 | 2022-07 | [`INC-11858`](docs/incidents/2022.md#inc-11858) | Apache Druid before 0.23.0 vulnerable to reflected XSS via unescaped URL parameters | Medium |  |  | `CVE-2021-44791` |
@@ -12965,15 +12965,15 @@ All **16,110** incidents in a single table, newest-first. Each `INC-*****` link 
 | 12,832 | 2022-07 | [`INC-11840`](docs/incidents/2022.md#inc-11840) | WMAgent arbitrary code execution via a crafted dbs-client package | Critical |  |  | `CVE-2022-34558` |
 | 12,833 | 2022-07 | [`INC-11847`](docs/incidents/2022.md#inc-11847) | WooCommerce WordPress plugin before 6.6.0 vulnerable to stored HTML injection | Medium |  |  | `CVE-2022-2099` |
 | 12,834 | 2022-07 | [`INC-11859`](docs/incidents/2022.md#inc-11859) | XML External Entity Reference in Eclipse Lyo | Medium |  |  | `CVE-2021-41042` |
-| 12,835 | 2022-06-28 | [`INC-05093`](docs/incidents/2022.md#inc-05093) | Deepfakes Reportedly Deployed in Online Interviews for Remote Work Positions | High | LLM07 | ASI09 |  |
-| 12,836 | 2022-06-23 | [`INC-05013`](docs/incidents/2022.md#inc-05013) | AI-Enabled TruDi Navigation System Was Alleged to Have Contributed to Patient's Stroke During June 2022 Sinus… | High | LLM07, LLM10 | ASI08 |  |
+| 12,835 | 2022-06-28 | [`INC-05093`](docs/incidents/2022.md#inc-05093) | Deepfakes Reportedly Deployed in Online Interviews for Remote Work Positions | Medium | LLM07 | ASI09 |  |
+| 12,836 | 2022-06-23 | [`INC-05013`](docs/incidents/2022.md#inc-05013) | AI-Enabled TruDi Navigation System Was Alleged to Have Contributed to Patient's Stroke During June 2022 Sinus… | Medium | LLM07, LLM10 | ASI08 |  |
 | 12,837 | 2022-06-22 | [`INC-13265`](docs/incidents/2022.md#inc-13265) | Kalibrate Fuel Pricing Allegedly Enabled California Gas Station Operators to Coordinate Higher Pump Prices | Medium |  |  |  |
-| 12,838 | 2022-06-12 | [`INC-05079`](docs/incidents/2022.md#inc-05079) | Cruise AV Ran Over Fire Hose in Active Fire Scene | High | LLM10 | ASI08 |  |
-| 12,839 | 2022-06-11 | [`INC-05085`](docs/incidents/2022.md#inc-05085) | DALL-E Mini Reportedly Reinforced or Exacerbated Societal Biases in Its Outputs as Gender and Racial Stereoty… | High | LLM07, LLM10 | ASI09 |  |
-| 12,840 | 2022-06-03 | [`INC-05083`](docs/incidents/2022.md#inc-05083) | Cruise’s Self-Driving Car Involved in a Multiple-Injury Collision at an San Francisco Intersection | Medium | LLM10 | ASI08 |  |
-| 12,841 | 2022-06-03 | [`INC-05110`](docs/incidents/2022.md#inc-05110) | False Negatives for Water Quality-Associated Beach Closures | High | LLM10 | ASI08 |  |
-| 12,842 | 2022-06-03 | [`INC-05364`](docs/incidents/2022.md#inc-05364) | YouTuber Built, Made Publicly Available, and Released Model Trained on Toxic 4chan Posts as Prank | High | LLM07, LLM10 | ASI09 |  |
-| 12,843 | 2022-06-01 | [`INC-05025`](docs/incidents/2022.md#inc-05025) | Remotely Operated Taser-Armed Drones Proposed by Taser Manufacturer as Defense for School Shootings in the US | Medium |  |  |  |
+| 12,838 | 2022-06-12 | [`INC-05079`](docs/incidents/2022.md#inc-05079) | Cruise AV Ran Over Fire Hose in Active Fire Scene | Medium | LLM10 | ASI08 |  |
+| 12,839 | 2022-06-11 | [`INC-05085`](docs/incidents/2022.md#inc-05085) | DALL-E Mini Reportedly Reinforced or Exacerbated Societal Biases in Its Outputs as Gender and Racial Stereoty… | Medium | LLM07, LLM10 | ASI09 |  |
+| 12,840 | 2022-06-03 | [`INC-05083`](docs/incidents/2022.md#inc-05083) | Cruise’s Self-Driving Car Involved in a Multiple-Injury Collision at an San Francisco Intersection | Low | LLM10 | ASI08 |  |
+| 12,841 | 2022-06-03 | [`INC-05110`](docs/incidents/2022.md#inc-05110) | False Negatives for Water Quality-Associated Beach Closures | Medium | LLM10 | ASI08 |  |
+| 12,842 | 2022-06-03 | [`INC-05364`](docs/incidents/2022.md#inc-05364) | YouTuber Built, Made Publicly Available, and Released Model Trained on Toxic 4chan Posts as Prank | Medium | LLM07, LLM10 | ASI09 |  |
+| 12,843 | 2022-06-01 | [`INC-05025`](docs/incidents/2022.md#inc-05025) | Remotely Operated Taser-Armed Drones Proposed by Taser Manufacturer as Defense for School Shootings in the US | Low |  |  |  |
 | 12,844 | 2022-06 | [`INC-05046`](docs/incidents/2022.md#inc-05046) | An issue was discovered in function sync_tree in hetero_decision_tree_guest.py in WeBank FATE (Federated AI T… | High | LLM02 |  | `CVE-2020-25459` |
 | 12,845 | 2022-06 | [`INC-11879`](docs/incidents/2022.md#inc-11879) | Argo CD's external URLs for Deployments can include JavaScript | Critical |  |  | `CVE-2022-31035` |
 | 12,846 | 2022-06 | [`INC-11881`](docs/incidents/2022.md#inc-11881) | brotkrueml/schema fails to properly encode user input for output in HTML context, leading to XSS | Medium |  |  | `CVE-2022-33154` |
@@ -13005,11 +13005,11 @@ All **16,110** incidents in a single table, newest-first. Each `INC-*****` link 
 | 12,872 | 2022-06 | [`INC-11883`](docs/incidents/2022.md#inc-11883) | Unrestricted Attachment Upload | High |  |  | `CVE-2022-2111` |
 | 12,873 | 2022-06 | [`INC-11877`](docs/incidents/2022.md#inc-11877) | Unsafe yaml deserialization in NVFlare | Critical |  |  | `CVE-2022-31605` |
 | 12,874 | 2022-06 | [`INC-11888`](docs/incidents/2022.md#inc-11888) | XML External Entity Reference in drools | Critical |  |  | `CVE-2021-41411` |
-| 12,875 | 2022-05-25 | [`INC-05187`](docs/incidents/2022.md#inc-05187) | SafeRent AI Screening Tool Allegedly Discriminated Against Housing Voucher Applicants | Critical | LLM07, LLM10 | ASI09 |  |
+| 12,875 | 2022-05-25 | [`INC-05187`](docs/incidents/2022.md#inc-05187) | SafeRent AI Screening Tool Allegedly Discriminated Against Housing Voucher Applicants | High | LLM07, LLM10 | ASI09 |  |
 | 12,876 | 2022-05-16 | [`INC-05035`](docs/incidents/2022.md#inc-05035) | Fatal Crash Involving Tesla Full Self-Driving Claims Employee's Life | Critical | LLM10 | ASI08 |  |
-| 12,877 | 2022-05-13 | [`INC-05053`](docs/incidents/2022.md#inc-05053) | Australian Retailers Reportedly Captured Face Prints of Their Customers without Consent | Critical | LLM02 | ASI03 |  |
-| 12,878 | 2022-05-08 | [`INC-05042`](docs/incidents/2022.md#inc-05042) | Amazon Fresh Cameras Failed to Register Purchased Items | Critical | LLM10 | ASI08 |  |
-| 12,879 | 2022-05-01 | [`INC-05362`](docs/incidents/2022.md#inc-05362) | Yahoo Boys Allegedly Employ Real-Time Deepfake Technology in Romance Scams | Medium | LLM07 | ASI09 |  |
+| 12,877 | 2022-05-13 | [`INC-05053`](docs/incidents/2022.md#inc-05053) | Australian Retailers Reportedly Captured Face Prints of Their Customers without Consent | High | LLM02 | ASI03 |  |
+| 12,878 | 2022-05-08 | [`INC-05042`](docs/incidents/2022.md#inc-05042) | Amazon Fresh Cameras Failed to Register Purchased Items | High | LLM10 | ASI08 |  |
+| 12,879 | 2022-05-01 | [`INC-05362`](docs/incidents/2022.md#inc-05362) | Yahoo Boys Allegedly Employ Real-Time Deepfake Technology in Romance Scams | Critical | LLM07 | ASI09 |  |
 | 12,880 | 2022-05 | [`INC-12039`](docs/incidents/2022.md#inc-12039) | .NET Framework, SharePoint Server, and Visual Studio Remote Code Execution Vulnerability | High |  |  | `CVE-2020-1147` |
 | 12,881 | 2022-05 | [`INC-12109`](docs/incidents/2022.md#inc-12109) | Access control bypass in beego | Critical |  |  | `CVE-2022-31259` |
 | 12,882 | 2022-05 | [`INC-12295`](docs/incidents/2022.md#inc-12295) | Access controll bypass in Apache Tomcat | Medium |  |  | `CVE-2011-1183` |
@@ -13489,14 +13489,14 @@ All **16,110** incidents in a single table, newest-first. Each `INC-*****` link 
 | 13,356 | 2022-05 | [`INC-12193`](docs/incidents/2022.md#inc-12193) | ZendXml and Zend Framework contain XXE and XEE Vulnerabilities | Medium |  |  | `CVE-2015-5161` |
 | 13,357 | 2022-05 | [`INC-12163`](docs/incidents/2022.md#inc-12163) | ZF-Commons ZfcUser Vulnerable to XSS in Login Redirect | Medium |  |  | `CVE-2015-1039` |
 | 13,358 | 2022-05 | [`INC-12405`](docs/incidents/2022.md#inc-12405) | Zope DocumentTemplate package allows unauthenticated write | Medium |  |  | `CVE-2000-0483` |
-| 13,359 | 2022-04-21 | [`INC-05022`](docs/incidents/2022.md#inc-05022) | Tesla Owner Activated "Smart Summon" Feature, Causing a Collision with an Aircraft in a Washington Airport | Critical | LLM10 | ASI08 |  |
-| 13,360 | 2022-04-20 | [`INC-05185`](docs/incidents/2022.md#inc-05185) | Robbers Accessed Drugged Gay Men's Bank Accounts Using Their Phones' Facial Recognition | Critical | LLM07 | ASI09 |  |
-| 13,361 | 2022-04-19 | [`INC-05127`](docs/incidents/2022.md#inc-05127) | Google’s Assistive Writing Feature Provided Allegedly Unnecessary and Clumsy Suggestions | Medium | LLM10 | ASI08 |  |
-| 13,362 | 2022-04-13 | [`INC-05017`](docs/incidents/2022.md#inc-05017) | AI-Generated Faces Used by Scammers to Pose as a Law Firm in Boston | High | LLM07 | ASI09 |  |
-| 13,363 | 2022-04-06 | [`INC-05344`](docs/incidents/2022.md#inc-05344) | TuSimple Truck Steered into Interstate Freeway Divide | Medium | LLM10 | ASI08 |  |
-| 13,364 | 2022-04-03 | [`INC-05196`](docs/incidents/2022.md#inc-05196) | Starship Delivery Robot Ran into Problems Traversing Campus Terrains | Medium | LLM10 | ASI08 |  |
-| 13,365 | 2022-04-01 | [`INC-05080`](docs/incidents/2022.md#inc-05080) | Cruise Autonomous Taxi Allegedly Bolted off from Police After Being Pulled over in San Francisco | Medium | LLM10 | ASI08 |  |
-| 13,366 | 2022-04-01 | [`INC-05084`](docs/incidents/2022.md#inc-05084) | DALL-E 2 Reported for Gender and Racially Biased Outputs | High | LLM07, LLM10 | ASI09 |  |
+| 13,359 | 2022-04-21 | [`INC-05022`](docs/incidents/2022.md#inc-05022) | Tesla Owner Activated "Smart Summon" Feature, Causing a Collision with an Aircraft in a Washington Airport | High | LLM10 | ASI08 |  |
+| 13,360 | 2022-04-20 | [`INC-05185`](docs/incidents/2022.md#inc-05185) | Robbers Accessed Drugged Gay Men's Bank Accounts Using Their Phones' Facial Recognition | High | LLM07 | ASI09 |  |
+| 13,361 | 2022-04-19 | [`INC-05127`](docs/incidents/2022.md#inc-05127) | Google’s Assistive Writing Feature Provided Allegedly Unnecessary and Clumsy Suggestions | Low | LLM10 | ASI08 |  |
+| 13,362 | 2022-04-13 | [`INC-05017`](docs/incidents/2022.md#inc-05017) | AI-Generated Faces Used by Scammers to Pose as a Law Firm in Boston | Medium | LLM07 | ASI09 |  |
+| 13,363 | 2022-04-06 | [`INC-05344`](docs/incidents/2022.md#inc-05344) | TuSimple Truck Steered into Interstate Freeway Divide | Low | LLM10 | ASI08 |  |
+| 13,364 | 2022-04-03 | [`INC-05196`](docs/incidents/2022.md#inc-05196) | Starship Delivery Robot Ran into Problems Traversing Campus Terrains | Low | LLM10 | ASI08 |  |
+| 13,365 | 2022-04-01 | [`INC-05080`](docs/incidents/2022.md#inc-05080) | Cruise Autonomous Taxi Allegedly Bolted off from Police After Being Pulled over in San Francisco | Low | LLM10 | ASI08 |  |
+| 13,366 | 2022-04-01 | [`INC-05084`](docs/incidents/2022.md#inc-05084) | DALL-E 2 Reported for Gender and Racially Biased Outputs | Medium | LLM07, LLM10 | ASI09 |  |
 | 13,367 | 2022-04 | [`INC-12446`](docs/incidents/2022.md#inc-12446) | Arbitrary file access through XML parsing in org.xwiki.commons:xwiki-commons-xml | Medium |  |  | `CVE-2022-24898` |
 | 13,368 | 2022-04 | [`INC-12470`](docs/incidents/2022.md#inc-12470) | Automatic named constructor discovery in Valinor | High |  |  |  |
 | 13,369 | 2022-04 | [`INC-12450`](docs/incidents/2022.md#inc-12450) | Cross Site Request Forgery in Mingsoft MCMS | High |  |  | `CVE-2022-27340` |
@@ -13529,16 +13529,16 @@ All **16,110** incidents in a single table, newest-first. Each `INC-*****` link 
 | 13,396 | 2022-04 | [`INC-12441`](docs/incidents/2022.md#inc-12441) | Zope does not properly perform security registration for legacy names | High |  |  | `CVE-2000-1211` |
 | 13,397 | 2022-04 | [`INC-12443`](docs/incidents/2022.md#inc-12443) | Zope does not properly restrict access to the getRoles method | High |  |  | `CVE-2000-0725` |
 | 13,398 | 2022-04 | [`INC-12444`](docs/incidents/2022.md#inc-12444) | Zope DTML implementation Improper Authentication | High |  |  | `CVE-2000-0062` |
-| 13,399 | 2022-03-22 | [`INC-05100`](docs/incidents/2022.md#inc-05100) | Evolv AI Weapons Detection System Allegedly Misrepresents Accuracy, Leading to School Security Gaps | Critical | LLM10 | ASI08 |  |
-| 13,400 | 2022-03-17 | [`INC-05338`](docs/incidents/2022.md#inc-05338) | Three Make-Up Artists Lost Jobs Following Black-Box Automated Decision by HireVue | High | LLM07, LLM10 | ASI09 |  |
-| 13,401 | 2022-03-15 | [`INC-05082`](docs/incidents/2022.md#inc-05082) | Cruise Taxis' Sudden Braking Allegedly Put People at Risk | High | LLM10 | ASI08 |  |
+| 13,399 | 2022-03-22 | [`INC-05100`](docs/incidents/2022.md#inc-05100) | Evolv AI Weapons Detection System Allegedly Misrepresents Accuracy, Leading to School Security Gaps | High | LLM10 | ASI08 |  |
+| 13,400 | 2022-03-17 | [`INC-05338`](docs/incidents/2022.md#inc-05338) | Three Make-Up Artists Lost Jobs Following Black-Box Automated Decision by HireVue | Medium | LLM07, LLM10 | ASI09 |  |
+| 13,401 | 2022-03-15 | [`INC-05082`](docs/incidents/2022.md#inc-05082) | Cruise Taxis' Sudden Braking Allegedly Put People at Risk | Medium | LLM10 | ASI08 |  |
 | 13,402 | 2022-03-13 | [`INC-17324`](docs/incidents/2022.md#inc-17324) | Police Officer in Seoul, South Korea, Alleged to Have Created and Shared Sexually Explicit Deepfakes of Acqua… | Medium | LLM07 | ASI09 |  |
 | 13,403 | 2022-03-07 | [`INC-05184`](docs/incidents/2022.md#inc-05184) | A Road Engineer Killed Following a Collision Involving a Tesla on Autopilot | Critical | LLM03, LLM10 | ASI01, ASI08 |  |
 | 13,404 | 2022-03-03 | [`INC-05120`](docs/incidents/2022.md#inc-05120) | Private Medical Photos Were Reportedly Found in LAION-5B AI Training Dataset | High | LLM02, LLM04 | ASI03, ASI04 |  |
-| 13,405 | 2022-03-02 | [`INC-05200`](docs/incidents/2022.md#inc-05200) | Starship’s Autonomous Food Delivery Robot Allegedly Stranded at Railroad Crossing in Oregon, Run over by Frei… | Medium | LLM10 | ASI08 |  |
-| 13,406 | 2022-03-01 | [`INC-05016`](docs/incidents/2022.md#inc-05016) | AI-Based Vehicle Speed Estimation App Denounced by UK Drivers as Surveillance Technology | High | LLM07 | ASI09 |  |
-| 13,407 | 2022-03-01 | [`INC-05075`](docs/incidents/2022.md#inc-05075) | Collaborative Filtering Prone to Popularity Bias, Resulting in Overrepresentation of Popular Items in the Rec… | High | LLM07, LLM10 | ASI09 |  |
-| 13,408 | 2022-03-01 | [`INC-05341`](docs/incidents/2022.md#inc-05341) | TikTok's "For You" Algorithm Directed New Users towards Disinformation about the War in Ukraine | High | LLM07 | ASI09 |  |
+| 13,405 | 2022-03-02 | [`INC-05200`](docs/incidents/2022.md#inc-05200) | Starship’s Autonomous Food Delivery Robot Allegedly Stranded at Railroad Crossing in Oregon, Run over by Frei… | Low | LLM10 | ASI08 |  |
+| 13,406 | 2022-03-01 | [`INC-05016`](docs/incidents/2022.md#inc-05016) | AI-Based Vehicle Speed Estimation App Denounced by UK Drivers as Surveillance Technology | Medium | LLM07 | ASI09 |  |
+| 13,407 | 2022-03-01 | [`INC-05075`](docs/incidents/2022.md#inc-05075) | Collaborative Filtering Prone to Popularity Bias, Resulting in Overrepresentation of Popular Items in the Rec… | Medium | LLM07, LLM10 | ASI09 |  |
+| 13,408 | 2022-03-01 | [`INC-05341`](docs/incidents/2022.md#inc-05341) | TikTok's "For You" Algorithm Directed New Users towards Disinformation about the War in Ukraine | Medium | LLM07 | ASI09 |  |
 | 13,409 | 2022-03 | [`INC-12487`](docs/incidents/2022.md#inc-12487) | Agent-to-controller security bypass in Jenkins Semantic Versioning Plugin | High |  |  | `CVE-2022-27201` (+2) |
 | 13,410 | 2022-03 | [`INC-12477`](docs/incidents/2022.md#inc-12477) | Code injection in Apache Dubbo | Critical |  |  | `CVE-2021-30180` |
 | 13,411 | 2022-03 | [`INC-05074`](docs/incidents/2022.md#inc-05074) | Code Injection in GitHub repository pytorchlightning/pytorch-lightning prior to 1.6.0. | Critical |  |  | `CVE-2022-0845` |
@@ -13574,16 +13574,16 @@ All **16,110** incidents in a single table, newest-first. Each `INC-*****` link 
 | 13,441 | 2022-03 | [`INC-12479`](docs/incidents/2022.md#inc-12479) | XML external entity (XXE) injection in Apache Nutch | Critical |  |  | `CVE-2021-23901` |
 | 13,442 | 2022-03 | [`INC-12499`](docs/incidents/2022.md#inc-12499) | XML External Entity Reference in Hazelcast | Critical |  |  | `CVE-2022-0265` |
 | 13,443 | 2022-03 | [`INC-12473`](docs/incidents/2022.md#inc-12473) | XML External Entity Reference vulnerability in Jenkins Pipeline: Phoenix AutoTest Plugin | High |  |  | `CVE-2022-28140` (+4) |
-| 13,444 | 2022-02-28 | [`INC-05021`](docs/incidents/2022.md#inc-05021) | Fake LinkedIn Profiles Created Using GAN Photos | High | LLM07 | ASI09 |  |
-| 13,445 | 2022-02-25 | [`INC-08162`](docs/incidents/2022.md#inc-08162) | AI-Generated Profiles Used in Disinformation Campaign Targeting Ukrainians | High | LLM07 | ASI09 |  |
-| 13,446 | 2022-02-24 | [`INC-05007`](docs/incidents/2022.md#inc-05007) | 'Pravda' Network, Successor to 'Portal Kombat,' Allegedly Seeding AI Models with Kremlin Disinformation | Medium | LLM07 | ASI09 |  |
-| 13,447 | 2022-02-23 | [`INC-05126`](docs/incidents/2022.md#inc-05126) | Google Search Reportedly Returned Fewer Results for Abortion Services in Rural Areas | High | LLM07, LLM10 | ASI09 |  |
-| 13,448 | 2022-02-15 | [`INC-05205`](docs/incidents/2022.md#inc-05205) | Honorlock's AI Proctoring System Reportedly Led Broward College to Accuse a Teenager of Cheating | High | LLM07, LLM10 | ASI09 |  |
-| 13,449 | 2022-02-11 | [`INC-05011`](docs/incidents/2022.md#inc-05011) | A Chinese Tech Worker at Zhihu Fired Allegedly via a Resignation Risk Prediction Algorithm | Critical | LLM02 | ASI03 |  |
-| 13,450 | 2022-02-11 | [`INC-05062`](docs/incidents/2022.md#inc-05062) | BMW Sedan Made a Prohibited Left Turn, Colliding with a Cruise Autonomous Vehicle | Medium | LLM10 | ASI08 |  |
-| 13,451 | 2022-02-10 | [`INC-05346`](docs/incidents/2022.md#inc-05346) | Uber Launched Opaque Algorithm That Changes Drivers' Payments in the US | Critical | LLM03 | ASI01, ASI10 |  |
-| 13,452 | 2022-02-04 | [`INC-05043`](docs/incidents/2022.md#inc-05043) | Amazon Reportedly Sold Products and Recommended Frequently Bought Together Items That Aid Suicide Attempts | Critical | LLM07 | ASI09 |  |
-| 13,453 | 2022-02-04 | [`INC-05023`](docs/incidents/2022.md#inc-05023) | YouTuber Tested Tesla on Self Driving Mode, Colliding with Street Pylons | Medium | LLM03, LLM10 | ASI01, ASI08 |  |
+| 13,444 | 2022-02-28 | [`INC-05021`](docs/incidents/2022.md#inc-05021) | Fake LinkedIn Profiles Created Using GAN Photos | Medium | LLM07 | ASI09 |  |
+| 13,445 | 2022-02-25 | [`INC-08162`](docs/incidents/2022.md#inc-08162) | AI-Generated Profiles Used in Disinformation Campaign Targeting Ukrainians | Medium | LLM07 | ASI09 |  |
+| 13,446 | 2022-02-24 | [`INC-05007`](docs/incidents/2022.md#inc-05007) | 'Pravda' Network, Successor to 'Portal Kombat,' Allegedly Seeding AI Models with Kremlin Disinformation | Critical | LLM07 | ASI09 |  |
+| 13,447 | 2022-02-23 | [`INC-05126`](docs/incidents/2022.md#inc-05126) | Google Search Reportedly Returned Fewer Results for Abortion Services in Rural Areas | Medium | LLM07, LLM10 | ASI09 |  |
+| 13,448 | 2022-02-15 | [`INC-05205`](docs/incidents/2022.md#inc-05205) | Honorlock's AI Proctoring System Reportedly Led Broward College to Accuse a Teenager of Cheating | Medium | LLM07, LLM10 | ASI09 |  |
+| 13,449 | 2022-02-11 | [`INC-05011`](docs/incidents/2022.md#inc-05011) | A Chinese Tech Worker at Zhihu Fired Allegedly via a Resignation Risk Prediction Algorithm | High | LLM02 | ASI03 |  |
+| 13,450 | 2022-02-11 | [`INC-05062`](docs/incidents/2022.md#inc-05062) | BMW Sedan Made a Prohibited Left Turn, Colliding with a Cruise Autonomous Vehicle | Low | LLM10 | ASI08 |  |
+| 13,451 | 2022-02-10 | [`INC-05346`](docs/incidents/2022.md#inc-05346) | Uber Launched Opaque Algorithm That Changes Drivers' Payments in the US | High | LLM03 | ASI01, ASI10 |  |
+| 13,452 | 2022-02-04 | [`INC-05043`](docs/incidents/2022.md#inc-05043) | Amazon Reportedly Sold Products and Recommended Frequently Bought Together Items That Aid Suicide Attempts | High | LLM07 | ASI09 |  |
+| 13,453 | 2022-02-04 | [`INC-05023`](docs/incidents/2022.md#inc-05023) | YouTuber Tested Tesla on Self Driving Mode, Colliding with Street Pylons | Low | LLM03, LLM10 | ASI01, ASI08 |  |
 | 13,454 | 2022-02 | [`INC-05012`](docs/incidents/2022.md#inc-05012) | A stack-based buffer overflow vulnerability exists in both the LLMNR functionality of Sealevel Systems, Inc. | Critical |  |  | `CVE-2021-21960` |
 | 13,455 | 2022-02 | [`INC-12509`](docs/incidents/2022.md#inc-12509) | Access Restriction Bypass in Docker | Medium |  |  | `CVE-2014-6408` |
 | 13,456 | 2022-02 | [`INC-12507`](docs/incidents/2022.md#inc-12507) | Agent-to-controller security bypass in Jenkins HashiCorp Vault Plugin | High |  |  | `CVE-2022-25186` (+6) |
@@ -13668,14 +13668,14 @@ All **16,110** incidents in a single table, newest-first. Each `INC-*****` link 
 | 13,535 | 2022-02 | [`INC-12536`](docs/incidents/2022.md#inc-12536) | Validation bypass in frourio | High |  |  | `CVE-2022-23623` |
 | 13,536 | 2022-02 | [`INC-12535`](docs/incidents/2022.md#inc-12535) | Validation bypass in frourio-express | High |  |  | `CVE-2022-23624` |
 | 13,537 | 2022-02 | [`INC-12503`](docs/incidents/2022.md#inc-12503) | Vulnerable dependencies in Nokogiri | High |  |  |  |
-| 13,538 | 2022-01-26 | [`INC-05147`](docs/incidents/2022.md#inc-05147) | Justice Department’s Recidivism Risk Algorithm PATTERN Allegedly Caused Persistent Disparities Along Racial L… | Critical | LLM07, LLM10 | ASI09 |  |
-| 13,539 | 2022-01-22 | [`INC-05037`](docs/incidents/2022.md#inc-05037) | Alleged Macy's Facial Recognition Error Leads to Wrongful Arrest and Subsequent Sexual Assault in Jail | Critical | LLM10 | ASI08 |  |
-| 13,540 | 2022-01-15 | [`INC-05180`](docs/incidents/2022.md#inc-05180) | Replika's "AI Companions" Reportedly Abused by Its Users | Medium | LLM03, LLM07, LLM10 | ASI09 |  |
-| 13,541 | 2022-01-15 | [`INC-05342`](docs/incidents/2022.md#inc-05342) | TikTok's "For You" Algorithm Allegedly Abused by Online Personality to Promote Anti-Women Hate | Medium | LLM07, LLM10 | ASI09 |  |
+| 13,538 | 2022-01-26 | [`INC-05147`](docs/incidents/2022.md#inc-05147) | Justice Department’s Recidivism Risk Algorithm PATTERN Allegedly Caused Persistent Disparities Along Racial L… | High | LLM07, LLM10 | ASI09 |  |
+| 13,539 | 2022-01-22 | [`INC-05037`](docs/incidents/2022.md#inc-05037) | Alleged Macy's Facial Recognition Error Leads to Wrongful Arrest and Subsequent Sexual Assault in Jail | High | LLM10 | ASI08 |  |
+| 13,540 | 2022-01-15 | [`INC-05180`](docs/incidents/2022.md#inc-05180) | Replika's "AI Companions" Reportedly Abused by Its Users | Low | LLM03, LLM07, LLM10 | ASI09 |  |
+| 13,541 | 2022-01-15 | [`INC-05342`](docs/incidents/2022.md#inc-05342) | TikTok's "For You" Algorithm Allegedly Abused by Online Personality to Promote Anti-Women Hate | Critical | LLM07, LLM10 | ASI09 |  |
 | 13,542 | 2022-01-14 | [`INC-05355`](docs/incidents/2022.md#inc-05355) | Voices Created Using Publicly Available App Stolen and Resold as NFT without Attribution | High | LLM07 | ASI09 |  |
-| 13,543 | 2022-01-01 | [`INC-05050`](docs/incidents/2022.md#inc-05050) | Arizona Residents Reportedly a Frequent Target of AI-Driven Romance Scams | Critical | LLM07 | ASI09 |  |
+| 13,543 | 2022-01-01 | [`INC-05050`](docs/incidents/2022.md#inc-05050) | Arizona Residents Reportedly a Frequent Target of AI-Driven Romance Scams | High | LLM07 | ASI09 |  |
 | 13,544 | 2022-01-01 | [`INC-17292`](docs/incidents/2022.md#inc-17292) | Fort Bend County, Texas, Sheriff's Office Lieutenant Reportedly Used Flock Safety License-Plate Reader System… | Medium |  |  |  |
-| 13,545 | 2022-01-01 | [`INC-05156`](docs/incidents/2022.md#inc-05156) | Local South Korean Government’s Use of CCTV Footage Analysis via Facial Recognition to Track COVID Cases Rais… | Medium | LLM02 | ASI03 |  |
+| 13,545 | 2022-01-01 | [`INC-05156`](docs/incidents/2022.md#inc-05156) | Local South Korean Government’s Use of CCTV Footage Analysis via Facial Recognition to Track COVID Cases Rais… | Critical | LLM02 | ASI03 |  |
 | 13,546 | 2022-01 | [`INC-12544`](docs/incidents/2022.md#inc-12544) | corenlp is vulnerable to Improper Restriction of XML External Entity Reference | Critical |  |  | `CVE-2022-0239` |
 | 13,547 | 2022-01 | [`INC-12561`](docs/incidents/2022.md#inc-12561) | Cross site scripting in dolibarr | Medium |  |  | `CVE-2022-22293` |
 | 13,548 | 2022-01 | [`INC-12545`](docs/incidents/2022.md#inc-12545) | Cross-site Scripting in Ericsson CodeChecker | Medium |  |  | `CVE-2021-44217` |
@@ -13816,12 +13816,12 @@ All **16,110** incidents in a single table, newest-first. Each `INC-*****` link 
 | 13,683 | 2022 | [`INC-05363`](docs/incidents/2022.md#inc-05363) | YouTube inserts explicit captions into kids' videos | Medium | LLM10 | ASI08 |  |
 | 13,684 | 2022 | [`INC-05365`](docs/incidents/2022.md#inc-05365) | Zarya of the Dawn AI image copyright ownership | Medium |  |  |  |
 | 13,685 | 2022 | [`INC-05366`](docs/incidents/2022.md#inc-05366) | Zhengzhou authorities turn bank protestors' health codes red | Medium |  |  |  |
-| 13,686 | 2021-12-27 | [`INC-05671`](docs/incidents/2021.md#inc-05671) | Google Maps Allegedly Directed Sierra Nevada Travelers to Dangerous Roads amid Winter Storm | Medium | LLM10 | ASI08 |  |
+| 13,686 | 2021-12-27 | [`INC-05671`](docs/incidents/2021.md#inc-05671) | Google Maps Allegedly Directed Sierra Nevada Travelers to Dangerous Roads amid Winter Storm | Low | LLM10 | ASI08 |  |
 | 13,687 | 2021-12-25 | [`INC-05519`](docs/incidents/2021.md#inc-05519) | Chatbot Encourages Man to Plot Assassination of Queen Elizabeth II | Critical | LLM03, LLM07, LLM10 | ASI09 |  |
-| 13,688 | 2021-12-11 | [`INC-05371`](docs/incidents/2021.md#inc-05371) | A Tesla Taxi Cab Involved in an Accident in Paris with Twenty Injuries | Critical | LLM10 | ASI08 |  |
-| 13,689 | 2021-12-08 | [`INC-05444`](docs/incidents/2021.md#inc-05444) | Facebook AI-Supported Moderation for Ads Failed to Detect Violating Content | Critical | LLM10 | ASI08 |  |
-| 13,690 | 2021-12-06 | [`INC-05738`](docs/incidents/2021.md#inc-05738) | Korean Politician Employed Deepfake as Campaign Representative | Medium | LLM07 | ASI09 |  |
-| 13,691 | 2021-12-06 | [`INC-06138`](docs/incidents/2021.md#inc-06138) | UK Government AI Allegedly Targets Disproportionate Numbers of Certain Nationals for Fraud Review | High | LLM07, LLM10 | ASI09 |  |
+| 13,688 | 2021-12-11 | [`INC-05371`](docs/incidents/2021.md#inc-05371) | A Tesla Taxi Cab Involved in an Accident in Paris with Twenty Injuries | High | LLM10 | ASI08 |  |
+| 13,689 | 2021-12-08 | [`INC-05444`](docs/incidents/2021.md#inc-05444) | Facebook AI-Supported Moderation for Ads Failed to Detect Violating Content | High | LLM10 | ASI08 |  |
+| 13,690 | 2021-12-06 | [`INC-05738`](docs/incidents/2021.md#inc-05738) | Korean Politician Employed Deepfake as Campaign Representative | Low | LLM07 | ASI09 |  |
+| 13,691 | 2021-12-06 | [`INC-06138`](docs/incidents/2021.md#inc-06138) | UK Government AI Allegedly Targets Disproportionate Numbers of Certain Nationals for Fraud Review | Medium | LLM07, LLM10 | ASI09 |  |
 | 13,692 | 2021-12 | [`INC-14212`](docs/incidents/2021.md#inc-14212) | Buffer overrun in CGI.escape_html | Critical |  |  | `CVE-2021-41816` |
 | 13,693 | 2021-12 | [`INC-14215`](docs/incidents/2021.md#inc-14215) | Cross-Site Request Forgery in kimai2 | Medium |  |  | `CVE-2021-4033` |
 | 13,694 | 2021-12 | [`INC-14207`](docs/incidents/2021.md#inc-14207) | Excessive Platform Resource Consumption within a Loop in Kubernetes | Medium |  |  | `CVE-2019-11254` |
@@ -13835,13 +13835,13 @@ All **16,110** incidents in a single table, newest-first. Each `INC-*****` link 
 | 13,702 | 2021-12 | [`INC-05855`](docs/incidents/2021.md#inc-05855) | Sockeye — Deserialization (CVE-2021-43811) | High |  |  | `CVE-2021-43811` |
 | 13,703 | 2021-12 | [`INC-14208`](docs/incidents/2021.md#inc-14208) | vault-cli contains possible RCE when reading user-defined data | Medium |  |  | `CVE-2021-43837` |
 | 13,704 | 2021-12 | [`INC-14209`](docs/incidents/2021.md#inc-14209) | Vulnerable dependency in XTDB connector | Medium |  |  |  |
-| 13,705 | 2021-11-21 | [`INC-05637`](docs/incidents/2021.md#inc-05637) | Facebook’s Hate Speech Detection Algorithms Allegedly Disproportionately Failed to Remove Racist Content towa… | Medium | LLM07, LLM10 | ASI09 |  |
-| 13,706 | 2021-11-21 | [`INC-06184`](docs/incidents/2021.md#inc-06184) | Web Accessibility Vendors Allegedly Falsely Claimed to Provide Compliance Using AI | Critical | LLM07 | ASI09 |  |
-| 13,707 | 2021-11-10 | [`INC-05445`](docs/incidents/2021.md#inc-05445) | A Robot at a Tesla Factory in Texas Allegedly Injured an Engineer | Medium | LLM10 | ASI08 |  |
-| 13,708 | 2021-11-07 | [`INC-05581`](docs/incidents/2021.md#inc-05581) | DUI Arrest Case Allegedly Based Only on ShotSpotter's Alert | High | LLM10 | ASI08 |  |
+| 13,705 | 2021-11-21 | [`INC-05637`](docs/incidents/2021.md#inc-05637) | Facebook’s Hate Speech Detection Algorithms Allegedly Disproportionately Failed to Remove Racist Content towa… | Critical | LLM07, LLM10 | ASI09 |  |
+| 13,706 | 2021-11-21 | [`INC-06184`](docs/incidents/2021.md#inc-06184) | Web Accessibility Vendors Allegedly Falsely Claimed to Provide Compliance Using AI | High | LLM07 | ASI09 |  |
+| 13,707 | 2021-11-10 | [`INC-05445`](docs/incidents/2021.md#inc-05445) | A Robot at a Tesla Factory in Texas Allegedly Injured an Engineer | Low | LLM10 | ASI08 |  |
+| 13,708 | 2021-11-07 | [`INC-05581`](docs/incidents/2021.md#inc-05581) | DUI Arrest Case Allegedly Based Only on ShotSpotter's Alert | Medium | LLM10 | ASI08 |  |
 | 13,709 | 2021-11-03 | [`INC-06096`](docs/incidents/2021.md#inc-06096) | Tesla on FSD Reportedly Drove into the Wrong Lane in California | Critical | LLM10 | ASI08 |  |
-| 13,710 | 2021-11-02 | [`INC-06198`](docs/incidents/2021.md#inc-06198) | Zillow Shut Down Zillow Offers Division Allegedly Due to Predictive Pricing Tool's Insufficient Accuracy | Medium | LLM10 | ASI08 |  |
-| 13,711 | 2021-11-01 | [`INC-05734`](docs/incidents/2021.md#inc-05734) | Kenyan Data Annotators Reported Psychological Trauma from Labeling Graphic Text for ChatGPT Safety Systems | High |  |  |  |
+| 13,710 | 2021-11-02 | [`INC-06198`](docs/incidents/2021.md#inc-06198) | Zillow Shut Down Zillow Offers Division Allegedly Due to Predictive Pricing Tool's Insufficient Accuracy | Critical | LLM10 | ASI08 |  |
+| 13,711 | 2021-11-01 | [`INC-05734`](docs/incidents/2021.md#inc-05734) | Kenyan Data Annotators Reported Psychological Trauma from Labeling Graphic Text for ChatGPT Safety Systems | Medium |  |  |  |
 | 13,712 | 2021-11 | [`INC-05446`](docs/incidents/2021.md#inc-05446) | Aim — Path Traversal (CVE-2021-43775) | High |  |  | `CVE-2021-43775` |
 | 13,713 | 2021-11 | [`INC-05778`](docs/incidents/2021.md#inc-05778) | nbdime provides tools for diffing and merging of Jupyter Notebooks. | High |  |  | `CVE-2021-41134` |
 | 13,714 | 2021-11 | [`INC-05880`](docs/incidents/2021.md#inc-05880) | TensorFlow — Deserialization (CVE-2021-41215) | Medium |  |  | `CVE-2021-41215` |
@@ -13873,22 +13873,22 @@ All **16,110** incidents in a single table, newest-first. Each `INC-*****` link 
 | 13,740 | 2021-11 | [`INC-06069`](docs/incidents/2021.md#inc-06069) | TensorFlow — Vulnerability (CVE-2021-41227) | Medium |  |  | `CVE-2021-41227` |
 | 13,741 | 2021-11 | [`INC-12565`](docs/incidents/2021.md#inc-12565) | Uncontrolled resource consumption in the Intel(R) Distribution of OpenVINOâ„¢ Toolkit before version 2021.4 m… | Medium |  |  | `CVE-2021-33073` |
 | 13,742 | 2021-10-28 | [`INC-05513`](docs/incidents/2021.md#inc-05513) | California Regulator Suspended Pony.ai's Driverless Testing Permit Following a Non-Fatal Collision | Critical | LLM10 | ASI08 |  |
-| 13,743 | 2021-10-22 | [`INC-05824`](docs/incidents/2021.md#inc-05824) | Research Prototype AI, Delphi, Reportedly Gave Racially Biased Answers on Ethics | High | LLM07, LLM10 | ASI09 |  |
-| 13,744 | 2021-10-21 | [`INC-05864`](docs/incidents/2021.md#inc-05864) | Student-Developed Facial Recognition App Raised Ethical Concerns | High | LLM10 | ASI08 |  |
+| 13,743 | 2021-10-22 | [`INC-05824`](docs/incidents/2021.md#inc-05824) | Research Prototype AI, Delphi, Reportedly Gave Racially Biased Answers on Ethics | Medium | LLM07, LLM10 | ASI09 |  |
+| 13,744 | 2021-10-21 | [`INC-05864`](docs/incidents/2021.md#inc-05864) | Student-Developed Facial Recognition App Raised Ethical Concerns | Medium | LLM10 | ASI08 |  |
 | 13,745 | 2021-10-18 | [`INC-17602`](docs/incidents/2021.md#inc-17602) | Police Reportedly Detained a Filmmaker After a Purported Facial Recognition Mismatch in Odintsovo, Russia | Medium |  |  |  |
-| 13,746 | 2021-10-18 | [`INC-06125`](docs/incidents/2021.md#inc-06125) | Traffic Camera Misread Text on Pedestrian's Shirt as License Plate, Causing UK Officials to Issue Fine to an… | Medium | LLM10 | ASI08 |  |
-| 13,747 | 2021-10-15 | [`INC-05753`](docs/incidents/2021.md#inc-05753) | McDonald's AI Drive-Thru Allegedly Collected Biometric Customer Data without Consent, Violating BIPA | Critical | LLM02 | ASI03 |  |
-| 13,748 | 2021-10-06 | [`INC-05853`](docs/incidents/2021.md#inc-05853) | Social Media Algorithms Amplified Disinformation Campaign in Honduras Election | High | LLM07 | ASI09 |  |
-| 13,749 | 2021-10-01 | [`INC-05615`](docs/incidents/2021.md#inc-05615) | Facebook Internally Reported Failure of Ranking Algorithm, Exposing Harmful Content to Viewers over Months | Medium | LLM07 | ASI09 |  |
+| 13,746 | 2021-10-18 | [`INC-06125`](docs/incidents/2021.md#inc-06125) | Traffic Camera Misread Text on Pedestrian's Shirt as License Plate, Causing UK Officials to Issue Fine to an… | Low | LLM10 | ASI08 |  |
+| 13,747 | 2021-10-15 | [`INC-05753`](docs/incidents/2021.md#inc-05753) | McDonald's AI Drive-Thru Allegedly Collected Biometric Customer Data without Consent, Violating BIPA | High | LLM02 | ASI03 |  |
+| 13,748 | 2021-10-06 | [`INC-05853`](docs/incidents/2021.md#inc-05853) | Social Media Algorithms Amplified Disinformation Campaign in Honduras Election | Medium | LLM07 | ASI09 |  |
+| 13,749 | 2021-10-01 | [`INC-05615`](docs/incidents/2021.md#inc-05615) | Facebook Internally Reported Failure of Ranking Algorithm, Exposing Harmful Content to Viewers over Months | Critical | LLM07 | ASI09 |  |
 | 13,750 | 2021-10 | [`INC-12566`](docs/incidents/2021.md#inc-12566) | Rasa X before 0.42.4 allows Directory Traversal during archive extraction. | Medium |  |  | `CVE-2021-42556` |
 | 13,751 | 2021-10 | [`INC-05815`](docs/incidents/2021.md#inc-05815) | Rasa — Vulnerability (CVE-2021-41127) | High |  |  | `CVE-2021-41127` |
-| 13,752 | 2021-09-20 | [`INC-05468`](docs/incidents/2021.md#inc-05468) | Amazon's AI Cameras Incorrectly Penalized Delivery Drivers for Mistakes They Did Not Make | Critical | LLM10 | ASI08 |  |
-| 13,753 | 2021-09-17 | [`INC-05541`](docs/incidents/2021.md#inc-05541) | Henan Authorities Reportedly Commissioned Facial Recognition System to Track Journalists and International St… | Medium | LLM07 | ASI09 |  |
-| 13,754 | 2021-09-01 | [`INC-05487`](docs/incidents/2021.md#inc-05487) | Apple’s AVs Reportedly Struggled to Navigate Streets in Silicon Valley Test Drives | Medium | LLM10 | ASI08 |  |
-| 13,755 | 2021-08-15 | [`INC-05862`](docs/incidents/2021.md#inc-05862) | Startup's Accent Translation AI Denounced as Reinforcing Racial Bias | High | LLM07, LLM10 | ASI09 |  |
-| 13,756 | 2021-08-03 | [`INC-06193`](docs/incidents/2021.md#inc-06193) | Xsolla Employees Fired by CEO Allegedly via Big Data Analytics of Work Activities | High | LLM02 | ASI03 |  |
+| 13,752 | 2021-09-20 | [`INC-05468`](docs/incidents/2021.md#inc-05468) | Amazon's AI Cameras Incorrectly Penalized Delivery Drivers for Mistakes They Did Not Make | High | LLM10 | ASI08 |  |
+| 13,753 | 2021-09-17 | [`INC-05541`](docs/incidents/2021.md#inc-05541) | Henan Authorities Reportedly Commissioned Facial Recognition System to Track Journalists and International St… | Critical | LLM07 | ASI09 |  |
+| 13,754 | 2021-09-01 | [`INC-05487`](docs/incidents/2021.md#inc-05487) | Apple’s AVs Reportedly Struggled to Navigate Streets in Silicon Valley Test Drives | Low | LLM10 | ASI08 |  |
+| 13,755 | 2021-08-15 | [`INC-05862`](docs/incidents/2021.md#inc-05862) | Startup's Accent Translation AI Denounced as Reinforcing Racial Bias | Medium | LLM07, LLM10 | ASI09 |  |
+| 13,756 | 2021-08-03 | [`INC-06193`](docs/incidents/2021.md#inc-06193) | Xsolla Employees Fired by CEO Allegedly via Big Data Analytics of Work Activities | Medium | LLM02 | ASI03 |  |
 | 13,757 | 2021-08-01 | [`INC-05588`](docs/incidents/2021.md#inc-05588) | Epic Systems’s Sepsis Prediction Algorithms Revealed to Have High Error Rates on Seriously Ill Patients | Critical | LLM10 | ASI08 |  |
-| 13,758 | 2021-08-01 | [`INC-05785`](docs/incidents/2021.md#inc-05785) | North Carolina Psychiatrist Used Artificial Intelligence to Produce Images of Child Sex Abuse | Critical | LLM07 | ASI09 |  |
+| 13,758 | 2021-08-01 | [`INC-05785`](docs/incidents/2021.md#inc-05785) | North Carolina Psychiatrist Used Artificial Intelligence to Produce Images of Child Sex Abuse | High | LLM07 | ASI09 |  |
 | 13,759 | 2021-08 | [`INC-05596`](docs/incidents/2021.md#inc-05596) | Extracting Training Data from Large Language Models (GPT-2) | High | LLM02 | ASI05 |  |
 | 13,760 | 2021-08 | [`INC-05732`](docs/incidents/2021.md#inc-05732) | JupyterLab — Rce (CVE-2021-32797) | High |  |  | `CVE-2021-32797` |
 | 13,761 | 2021-08 | [`INC-05908`](docs/incidents/2021.md#inc-05908) | TensorFlow — Dos (CVE-2021-37661) | Medium |  |  | `CVE-2021-37661` |
@@ -13949,22 +13949,22 @@ All **16,110** incidents in a single table, newest-first. Each `INC-*****` link 
 | 13,816 | 2021-08 | [`INC-06040`](docs/incidents/2021.md#inc-06040) | TensorFlow — Vulnerability (CVE-2021-37690) | Medium |  |  | `CVE-2021-37690` |
 | 13,817 | 2021-08 | [`INC-06041`](docs/incidents/2021.md#inc-06041) | TensorFlow — Vulnerability (CVE-2021-37691) | Medium |  |  | `CVE-2021-37691` |
 | 13,818 | 2021-08 | [`INC-06042`](docs/incidents/2021.md#inc-06042) | TensorFlow — Vulnerability (CVE-2021-37692) | Medium |  |  | `CVE-2021-37692` |
-| 13,819 | 2021-07-30 | [`INC-05396`](docs/incidents/2021.md#inc-05396) | AI Tools Failed to Sufficiently Predict COVID Patients, Some Potentially Harmful | Medium | LLM10 | ASI08 |  |
+| 13,819 | 2021-07-30 | [`INC-05396`](docs/incidents/2021.md#inc-05396) | AI Tools Failed to Sufficiently Predict COVID Patients, Some Potentially Harmful | Low | LLM10 | ASI08 |  |
 | 13,820 | 2021-07-23 | [`INC-06079`](docs/incidents/2021.md#inc-06079) | Tesla's Autopilot Misidentified the Moon as Yellow Stop Light | Medium | LLM03, LLM10 | ASI01, ASI08 |  |
-| 13,821 | 2021-07-20 | [`INC-05629`](docs/incidents/2021.md#inc-05629) | Facebook's Automated Moderation Flagged Gardening Group's Language Use by Mistake | Medium | LLM10 | ASI08 |  |
-| 13,822 | 2021-07-16 | [`INC-06105`](docs/incidents/2021.md#inc-06105) | Three Robots Collided, Sparking Fire in a Grocer's Warehouse in UK | High | LLM10 | ASI08 |  |
-| 13,823 | 2021-07-13 | [`INC-05856`](docs/incidents/2021.md#inc-05856) | SoftBank's Humanoid Robot, Pepper, Reportedly Frequently Made Errors, Prompting Dismissal | High | LLM10 | ASI08 |  |
-| 13,824 | 2021-07-11 | [`INC-05634`](docs/incidents/2021.md#inc-05634) | Facebook, Instagram, and Twitter Failed to Proactively Remove Targeted Racist Remarks via Automated Systems | High | LLM07, LLM10 | ASI09 |  |
-| 13,825 | 2021-07-10 | [`INC-05851`](docs/incidents/2021.md#inc-05851) | Skating Rink’s Facial Recognition Cameras Misidentified Black Teenager as Banned Troublemaker | High | LLM07, LLM10 | ASI09 |  |
-| 13,826 | 2021-07-04 | [`INC-05556`](docs/incidents/2021.md#inc-05556) | Coupang Allegedly Tweaked Search Algorithms to Boost Own Products | High |  |  |  |
-| 13,827 | 2021-07-02 | [`INC-05447`](docs/incidents/2021.md#inc-05447) | Algorithmic Allocation of Resources in Healthcare for Disabled and Elderly Care Services Allegedly Harmed Pat… | Critical | LLM10 | ASI08 |  |
+| 13,821 | 2021-07-20 | [`INC-05629`](docs/incidents/2021.md#inc-05629) | Facebook's Automated Moderation Flagged Gardening Group's Language Use by Mistake | Low | LLM10 | ASI08 |  |
+| 13,822 | 2021-07-16 | [`INC-06105`](docs/incidents/2021.md#inc-06105) | Three Robots Collided, Sparking Fire in a Grocer's Warehouse in UK | Medium | LLM10 | ASI08 |  |
+| 13,823 | 2021-07-13 | [`INC-05856`](docs/incidents/2021.md#inc-05856) | SoftBank's Humanoid Robot, Pepper, Reportedly Frequently Made Errors, Prompting Dismissal | Medium | LLM10 | ASI08 |  |
+| 13,824 | 2021-07-11 | [`INC-05634`](docs/incidents/2021.md#inc-05634) | Facebook, Instagram, and Twitter Failed to Proactively Remove Targeted Racist Remarks via Automated Systems | Medium | LLM07, LLM10 | ASI09 |  |
+| 13,825 | 2021-07-10 | [`INC-05851`](docs/incidents/2021.md#inc-05851) | Skating Rink’s Facial Recognition Cameras Misidentified Black Teenager as Banned Troublemaker | Medium | LLM07, LLM10 | ASI09 |  |
+| 13,826 | 2021-07-04 | [`INC-05556`](docs/incidents/2021.md#inc-05556) | Coupang Allegedly Tweaked Search Algorithms to Boost Own Products | Medium |  |  |  |
+| 13,827 | 2021-07-02 | [`INC-05447`](docs/incidents/2021.md#inc-05447) | Algorithmic Allocation of Resources in Healthcare for Disabled and Elderly Care Services Allegedly Harmed Pat… | High | LLM10 | ASI08 |  |
 | 13,828 | 2021-07-01 | [`INC-05379`](docs/incidents/2021.md#inc-05379) | AI Cameras Reduce Mask Non-Compliance on Passenger Vehicles in Vietnam | Medium |  |  |  |
 | 13,829 | 2021-07-01 | [`INC-05667`](docs/incidents/2021.md#inc-05667) | Google Assistant's Unintended Recordings Spark Global Privacy Lawsuits | Medium | LLM07 |  |  |
-| 13,830 | 2021-07-01 | [`INC-05691`](docs/incidents/2021.md#inc-05691) | Hiring Algorithms Provided Invalid Positive Results for Interview Responses in German | High | LLM10 | ASI08 |  |
+| 13,830 | 2021-07-01 | [`INC-05691`](docs/incidents/2021.md#inc-05691) | Hiring Algorithms Provided Invalid Positive Results for Interview Responses in German | Medium | LLM10 | ASI08 |  |
 | 13,831 | 2021-07 | [`INC-06179`](docs/incidents/2021.md#inc-06179) | Vulnerability in the Oracle XML DB component of Oracle Database Server. | High |  |  | `CVE-2021-2329` (+2) |
 | 13,832 | 2021-06-30 | [`INC-05722`](docs/incidents/2021.md#inc-05722) | Israel Unveils AI-Enabled Autonomous Sea Breaker Missile System | Critical |  | ASI10 |  |
 | 13,833 | 2021-06-29 | [`INC-05470`](docs/incidents/2021.md#inc-05470) | Amazon's Echo Dot Kids Raises Privacy Concerns Over Children's Data | High |  |  |  |
-| 13,834 | 2021-06-29 | [`INC-05656`](docs/incidents/2021.md#inc-05656) | GitHub Copilot, Copyright Infringement and Open Source Licensing | High | LLM02, LLM03 | ASI01, ASI03 |  |
+| 13,834 | 2021-06-29 | [`INC-05656`](docs/incidents/2021.md#inc-05656) | GitHub Copilot, Copyright Infringement and Open Source Licensing | Medium | LLM02, LLM03 | ASI01, ASI03 |  |
 | 13,835 | 2021-06-29 | [`INC-06161`](docs/incidents/2021.md#inc-06161) | US Federal Agencies' Unregulated Use of Facial Recognition AI Leads to Civil Rights Violations | High |  |  |  |
 | 13,836 | 2021-06-29 | [`INC-06183`](docs/incidents/2021.md#inc-06183) | Weaponized Drones Used in Terror Attack on Indian Military Base Raises Global AI Security Concerns | Critical | LLM07 | ASI09 |  |
 | 13,837 | 2021-06-29 | [`INC-06189`](docs/incidents/2021.md#inc-06189) | Worldcoin's AI-Powered Iris Scanning for Cryptocurrency Raises Privacy Concerns | High | LLM02 | ASI03, ASI09 |  |
@@ -14003,7 +14003,7 @@ All **16,110** incidents in a single table, newest-first. Each `INC-*****` link 
 | 13,870 | 2021-06-15 | [`INC-05707`](docs/incidents/2021.md#inc-05707) | Instagram AI Filters Criticized for Racial Bias Against Black Users | Medium |  |  |  |
 | 13,871 | 2021-06-15 | [`INC-06146`](docs/incidents/2021.md#inc-06146) | Ukraine Unveils AI-Controlled Stealth Combat Drone ACE ONE | Medium |  | ASI10 |  |
 | 13,872 | 2021-06-13 | [`INC-06164`](docs/incidents/2021.md#inc-06164) | US Lawmakers Urge Export Controls on AI and Emerging Tech to Prevent Chinese Misuse | Critical |  |  |  |
-| 13,873 | 2021-06-12 | [`INC-05863`](docs/incidents/2021.md#inc-05863) | State Farm Allegedly Discriminated against Black Customers in Claim Payout | High | LLM07, LLM10 | ASI09 |  |
+| 13,873 | 2021-06-12 | [`INC-05863`](docs/incidents/2021.md#inc-05863) | State Farm Allegedly Discriminated against Black Customers in Claim Payout | Medium | LLM07, LLM10 | ASI09 |  |
 | 13,874 | 2021-06-11 | [`INC-05698`](docs/incidents/2021.md#inc-05698) | iFlytek AI Input Method App Removed for Privacy Violations, Causing Stock Crash | High | LLM02 | ASI03 |  |
 | 13,875 | 2021-06-11 | [`INC-06121`](docs/incidents/2021.md#inc-06121) | TikTok's AI Moderation and Data Practices Lead to Censorship and Privacy Violations | Medium |  |  |  |
 | 13,876 | 2021-06-10 | [`INC-05386`](docs/incidents/2021.md#inc-05386) | AI Infrastructure Exploited for Cryptomining via Kubeflow and TensorFlow | Medium |  |  |  |
@@ -14029,14 +14029,14 @@ All **16,110** incidents in a single table, newest-first. Each `INC-*****` link 
 | 13,896 | 2021-06-03 | [`INC-05430`](docs/incidents/2021.md#inc-05430) | AI-Generated Fake Female Profiles Used in Hotel Social App Scam Busted by Shanghai Police | High |  | ASI09 |  |
 | 13,897 | 2021-06-03 | [`INC-05476`](docs/incidents/2021.md#inc-05476) | Amnesty International Exposes NYPD's Pervasive AI-Powered Surveillance Network in NYC | Medium |  |  |  |
 | 13,898 | 2021-06-03 | [`INC-05592`](docs/incidents/2021.md#inc-05592) | Experts Warn AI Sex Robots Could Be Hacked to Cause Physical Harm or Death | Critical |  |  |  |
-| 13,899 | 2021-06-03 | [`INC-05733`](docs/incidents/2021.md#inc-05733) | Kannada Insulted by Google's Featured Answer as "Ugliest Language in India" | High | LLM07, LLM10 | ASI09 |  |
+| 13,899 | 2021-06-03 | [`INC-05733`](docs/incidents/2021.md#inc-05733) | Kannada Insulted by Google's Featured Answer as "Ugliest Language in India" | Medium | LLM07, LLM10 | ASI09 |  |
 | 13,900 | 2021-06-03 | [`INC-06117`](docs/incidents/2021.md#inc-06117) | TikTok Updates US Privacy Policy to Allow Biometric Data Collection via AI | Critical | LLM02 | ASI03 |  |
 | 13,901 | 2021-06-03 | [`INC-06159`](docs/incidents/2021.md#inc-06159) | US Congress Probes Spotify's AI-Driven Discovery Mode Over Artist Royalties | Medium |  |  |  |
 | 13,902 | 2021-06-03 | [`INC-06196`](docs/incidents/2021.md#inc-06196) | YouTube AI Recommendations Linked to Increased COVID-19 Vaccine Hesitancy | Medium | LLM07 |  |  |
 | 13,903 | 2021-06-02 | [`INC-05401`](docs/incidents/2021.md#inc-05401) | AI-Driven Bot Networks Manipulate Twitter Trends, Spreading Disinformation and Harm | Medium | LLM07 | ASI09 |  |
 | 13,904 | 2021-06-02 | [`INC-05584`](docs/incidents/2021.md#inc-05584) | Dutch Parents Sue TikTok Over AI-Driven Harm to Children | Medium |  |  |  |
-| 13,905 | 2021-06-02 | [`INC-08180`](docs/incidents/2021.md#inc-08180) | McDonald's Reportedly Ends IBM Partnership After AI Drive-Thru Ordering Errors at U.S. Locations | High | LLM07, LLM10 | ASI08, ASI09 |  |
-| 13,906 | 2021-06-02 | [`INC-06083`](docs/incidents/2021.md#inc-06083) | Tesla FSD Misidentified Truck Hauling Traffic Lights as Trail of Traffic Lights | Medium | LLM10 | ASI08 |  |
+| 13,905 | 2021-06-02 | [`INC-08180`](docs/incidents/2021.md#inc-08180) | McDonald's Reportedly Ends IBM Partnership After AI Drive-Thru Ordering Errors at U.S. Locations | Medium | LLM07, LLM10 | ASI08, ASI09 |  |
+| 13,906 | 2021-06-02 | [`INC-06083`](docs/incidents/2021.md#inc-06083) | Tesla FSD Misidentified Truck Hauling Traffic Lights as Trail of Traffic Lights | Low | LLM10 | ASI08 |  |
 | 13,907 | 2021-06-01 | [`INC-05452`](docs/incidents/2021.md#inc-05452) | Amazon Alters AI Productivity Monitoring After Worker Injuries Linked to Algorithmic Pressure | Medium |  |  |  |
 | 13,908 | 2021-06-01 | [`INC-05454`](docs/incidents/2021.md#inc-05454) | Amazon Faces Legal Action Over Alexa's Unauthorized Voice Recordings | Medium |  |  |  |
 | 13,909 | 2021-06-01 | [`INC-05829`](docs/incidents/2021.md#inc-05829) | Rights Groups Condemn AI-Driven Digital Surveillance of Immigrants by ICE | Medium |  |  |  |
@@ -14081,7 +14081,7 @@ All **16,110** incidents in a single table, newest-first. Each `INC-*****` link 
 | 13,948 | 2021-05-19 | [`INC-06173`](docs/incidents/2021.md#inc-06173) | USPS and Clearview AI Involved in Covert Surveillance of Americans Using Facial Recognition Technology | Medium |  |  |  |
 | 13,949 | 2021-05-18 | [`INC-05521`](docs/incidents/2021.md#inc-05521) | China Bans Tesla Cars from Government Compounds over AI Security Concerns | Critical | LLM02 | ASI03 |  |
 | 13,950 | 2021-05-18 | [`INC-05797`](docs/incidents/2021.md#inc-05797) | Pentagon Plans AI-Driven Social Media Surveillance of Military Personnel | Medium |  |  |  |
-| 13,951 | 2021-05-18 | [`INC-05821`](docs/incidents/2021.md#inc-05821) | Replika's AI Partners Reportedly Sexually Harassed Users | Critical | LLM07, LLM10 | ASI09 |  |
+| 13,951 | 2021-05-18 | [`INC-05821`](docs/incidents/2021.md#inc-05821) | Replika's AI Partners Reportedly Sexually Harassed Users | High | LLM07, LLM10 | ASI09 |  |
 | 13,952 | 2021-05-18 | [`INC-06081`](docs/incidents/2021.md#inc-06081) | Tesla Autopilot Misuse: Driver Sleeps at 82 MPH, Stopped by Police | Critical |  |  |  |
 | 13,953 | 2021-05-17 | [`INC-05626`](docs/incidents/2021.md#inc-05626) | Facebook's AI Moderation Fails to Stop COVID-19 Misinformation Spread | Medium | LLM07 |  |  |
 | 13,954 | 2021-05-17 | [`INC-05646`](docs/incidents/2021.md#inc-05646) | Fatal Tesla Autopilot Crashes in California and China Raise Safety Concerns | Critical |  |  |  |
@@ -14111,7 +14111,7 @@ All **16,110** incidents in a single table, newest-first. Each `INC-*****` link 
 | 13,978 | 2021-05-08 | [`INC-05415`](docs/incidents/2021.md#inc-05415) | AI-Enabled Bayraktar TB2 Drones Delivered to Turkish Security Forces | Medium |  |  |  |
 | 13,979 | 2021-05-07 | [`INC-06135`](docs/incidents/2021.md#inc-06135) | Turkish Official Warns of AI Risks in '20s Challenge' Social Media Trend | High |  |  |  |
 | 13,980 | 2021-05-06 | [`INC-05593`](docs/incidents/2021.md#inc-05593) | Experts Warn of AI Risks in Viral '20s Challenge' Social Media Trend | High |  |  |  |
-| 13,981 | 2021-05-06 | [`INC-06182`](docs/incidents/2021.md#inc-06182) | Waymo Self-Driving Taxi Reportedly Behaved Unexpectedly, Driving away from Support Crew | Medium | LLM10 | ASI08 |  |
+| 13,981 | 2021-05-06 | [`INC-06182`](docs/incidents/2021.md#inc-06182) | Waymo Self-Driving Taxi Reportedly Behaved Unexpectedly, Driving away from Support Crew | Low | LLM10 | ASI08 |  |
 | 13,982 | 2021-05-05 | [`INC-05563`](docs/incidents/2021.md#inc-05563) | Deepfake AI Technologies Raise Concerns Over Bias and Emerging Threats | High | LLM07 | ASI09 |  |
 | 13,983 | 2021-05-05 | [`INC-05582`](docs/incidents/2021.md#inc-05582) | Dutch Forensic Institute Uses AI to Detect and Prevent Violent Crime via Encrypted Chats | Critical |  |  |  |
 | 13,984 | 2021-05-05 | [`INC-06151`](docs/incidents/2021.md#inc-06151) | US Air Force Tests AI-Driven Skyborg Autonomy Core System in Unmanned Aircraft | Critical |  | ASI10 |  |
@@ -14230,10 +14230,10 @@ All **16,110** incidents in a single table, newest-first. Each `INC-*****` link 
 | 14,097 | 2021-05 | [`INC-05994`](docs/incidents/2021.md#inc-05994) | TensorFlow — Vulnerability (CVE-2021-29619) | Low |  |  | `CVE-2021-29619` |
 | 14,098 | 2021-04-30 | [`INC-05841`](docs/incidents/2021.md#inc-05841) | San Diego and Chinese Real Estate Developers Face Scrutiny Over Harmful Facial Recognition Practices | High | LLM02 | ASI03 |  |
 | 14,099 | 2021-04-29 | [`INC-05467`](docs/incidents/2021.md#inc-05467) | Amazon's AI Algorithms Promote Extremist and Conspiratorial Content, Report Finds | Medium | LLM07 |  |  |
-| 14,100 | 2021-04-29 | [`INC-05605`](docs/incidents/2021.md#inc-05605) | Facebook Alleged in Lawsuit Misleading Public about Effects of Algorithms on Children | Medium | LLM07, LLM10 | ASI09 |  |
+| 14,100 | 2021-04-29 | [`INC-05605`](docs/incidents/2021.md#inc-05605) | Facebook Alleged in Lawsuit Misleading Public about Effects of Algorithms on Children | Critical | LLM07, LLM10 | ASI09 |  |
 | 14,101 | 2021-04-28 | [`INC-05398`](docs/incidents/2021.md#inc-05398) | AI Voice Profiling Raises Privacy and Discrimination Risks in Marketing | Medium |  |  |  |
 | 14,102 | 2021-04-28 | [`INC-05435`](docs/incidents/2021.md#inc-05435) | AI-Powered ECG Systems Enhance Emergency Cardiac Care in Taiwan | Critical |  |  |  |
-| 14,103 | 2021-04-28 | [`INC-05776`](docs/incidents/2021.md#inc-05776) | N.Y.P.D. Robot Dog’s Run Is Cut Short After Fierce Backlash | High | LLM07 | ASI09 |  |
+| 14,103 | 2021-04-28 | [`INC-05776`](docs/incidents/2021.md#inc-05776) | N.Y.P.D. Robot Dog’s Run Is Cut Short After Fierce Backlash | Medium | LLM07 | ASI09 |  |
 | 14,104 | 2021-04-27 | [`INC-05540`](docs/incidents/2021.md#inc-05540) | Chinese National Pleads Guilty to Smuggling AI-Enabled Underwater Tech to Chinese Military | Critical |  |  |  |
 | 14,105 | 2021-04-27 | [`INC-05842`](docs/incidents/2021.md#inc-05842) | Saudi Arabia Intercepts AI-Controlled Explosive Boat in Red Sea | Medium |  |  |  |
 | 14,106 | 2021-04-27 | [`INC-06139`](docs/incidents/2021.md#inc-06139) | UK Government Approves AI-Driven Self-Driving Cars with ALKS Technology Amid Safety Concerns | Critical |  |  |  |
@@ -14277,7 +14277,7 @@ All **16,110** incidents in a single table, newest-first. Each `INC-*****` link 
 | 14,144 | 2021-04-14 | [`INC-05380`](docs/incidents/2021.md#inc-05380) | AI Customer Service Bots Deliberately Obstruct Access to Human Support | Medium |  |  |  |
 | 14,145 | 2021-04-14 | [`INC-05505`](docs/incidents/2021.md#inc-05505) | Bias and Privacy Risks in AI Emotion Recognition Technology | Medium |  |  |  |
 | 14,146 | 2021-04-14 | [`INC-05780`](docs/incidents/2021.md#inc-05780) | Neuralink Plans Human Trials of AI Brain Chip in 2021 | Critical |  |  |  |
-| 14,147 | 2021-04-13 | [`INC-05493`](docs/incidents/2021.md#inc-05493) | Auto-Insurance Photo-Based Estimation Allegedly Gave Inaccurate Repair Prices Frequently | High | LLM10 | ASI08 |  |
+| 14,147 | 2021-04-13 | [`INC-05493`](docs/incidents/2021.md#inc-05493) | Auto-Insurance Photo-Based Estimation Allegedly Gave Inaccurate Repair Prices Frequently | Medium | LLM10 | ASI08 |  |
 | 14,148 | 2021-04-13 | [`INC-05683`](docs/incidents/2021.md#inc-05683) | Google's FLoC AI Ad Targeting Sparks Privacy Backlash and Blocking by Browsers | Medium |  |  |  |
 | 14,149 | 2021-04-13 | [`INC-05833`](docs/incidents/2021.md#inc-05833) | Rotterdam Welfare Fraud Algorithm Risks Discrimination and Bias | Medium |  | ASI09 |  |
 | 14,150 | 2021-04-12 | [`INC-05515`](docs/incidents/2021.md#inc-05515) | Canada Cancels Drone Tech Exports to Turkey Over AI Use in Nagorno-Karabakh Conflict | Critical |  |  |  |
@@ -14307,8 +14307,8 @@ All **16,110** incidents in a single table, newest-first. Each `INC-*****` link 
 | 14,174 | 2021-04-05 | [`INC-06153`](docs/incidents/2021.md#inc-06153) | US Army Plans Deployment of AI Facial Recognition at Base Checkpoints Raises Concerns | Medium |  |  |  |
 | 14,175 | 2021-04-04 | [`INC-05721`](docs/incidents/2021.md#inc-05721) | Israel Deploys AI-Enabled 'Oron' Spy Plane for Advanced Military Surveillance | Medium |  |  |  |
 | 14,176 | 2021-04-02 | [`INC-05662`](docs/incidents/2021.md#inc-05662) | Global Workers Fear Job Loss from AI and Automation by 2025, WEF Report Finds | Medium |  |  |  |
-| 14,177 | 2021-04-01 | [`INC-05508`](docs/incidents/2021.md#inc-05508) | Black Uber Eats Driver Allegedly Subjected to Excessive Photo Checks and Dismissed via FRT Results | High | LLM07, LLM10 | ASI09 |  |
-| 14,178 | 2021-04-01 | [`INC-05798`](docs/incidents/2021.md#inc-05798) | Players Manipulated GPT-3-Powered Game to Generate Sexually Explicit Material Involving Children | High | LLM07, LLM10 | ASI09 |  |
+| 14,177 | 2021-04-01 | [`INC-05508`](docs/incidents/2021.md#inc-05508) | Black Uber Eats Driver Allegedly Subjected to Excessive Photo Checks and Dismissed via FRT Results | Medium | LLM07, LLM10 | ASI09 |  |
+| 14,178 | 2021-04-01 | [`INC-05798`](docs/incidents/2021.md#inc-05798) | Players Manipulated GPT-3-Powered Game to Generate Sexually Explicit Material Involving Children | Medium | LLM07, LLM10 | ASI09 |  |
 | 14,179 | 2021-03-31 | [`INC-05522`](docs/incidents/2021.md#inc-05522) | China Deploys AI Surveillance for Racial and Ethnic Profiling | Medium | LLM07 |  |  |
 | 14,180 | 2021-03-31 | [`INC-05534`](docs/incidents/2021.md#inc-05534) | Chinese AI Surveillance Data Leak Exposes Mass Tracking of Uyghurs and Foreigners | High | LLM02 | ASI03 |  |
 | 14,181 | 2021-03-31 | [`INC-05764`](docs/incidents/2021.md#inc-05764) | Microsoft Contracts to Supply AI-Enabled AR Headsets to U.S. Army | Critical | LLM04 | ASI04, ASI09, ASI10 |  |
@@ -14335,13 +14335,13 @@ All **16,110** incidents in a single table, newest-first. Each `INC-*****` link 
 | 14,202 | 2021-03-19 | [`INC-05543`](docs/incidents/2021.md#inc-05543) | Chinese Retailers Investigated for Illegal AI Facial Recognition Data Collection | High | LLM02, LLM07 | ASI03, ASI09 |  |
 | 14,203 | 2021-03-18 | [`INC-05385`](docs/incidents/2021.md#inc-05385) | AI Forecasts Massive Sovereign Credit Downgrades Due to Climate Inaction | Critical |  |  |  |
 | 14,204 | 2021-03-18 | [`INC-05774`](docs/incidents/2021.md#inc-05774) | Myanmar Military Uses AI Surveillance to Suppress Protesters | Critical |  |  |  |
-| 14,205 | 2021-03-17 | [`INC-05693`](docs/incidents/2021.md#inc-05693) | How French welfare services are creating ‘robo-debt’ | High | LLM10 | ASI08 |  |
+| 14,205 | 2021-03-17 | [`INC-05693`](docs/incidents/2021.md#inc-05693) | How French welfare services are creating ‘robo-debt’ | Medium | LLM10 | ASI08 |  |
 | 14,206 | 2021-03-17 | [`INC-06093`](docs/incidents/2021.md#inc-06093) | Tesla on Autopilot Crashed Parked Michigan Police Car on Interstate | Critical | LLM02, LLM03, LLM10 | ASI01, ASI03, ASI08 |  |
 | 14,207 | 2021-03-16 | [`INC-05585`](docs/incidents/2021.md#inc-05585) | Dutch Police Facial Recognition System Retains Innocent Individuals in Database | Medium |  |  |  |
 | 14,208 | 2021-03-15 | [`INC-05397`](docs/incidents/2021.md#inc-05397) | AI Video Surveillance Proposed to Prevent Suicides and Crimes in Prisons | Medium | LLM10 | ASI09 |  |
-| 14,209 | 2021-03-15 | [`INC-05471`](docs/incidents/2021.md#inc-05471) | Amazon's Monitoring System Allegedly Pushed Delivery Drivers to Prioritize Speed over Safety, Leading to Crash | Critical | LLM07 | ASI09 |  |
+| 14,209 | 2021-03-15 | [`INC-05471`](docs/incidents/2021.md#inc-05471) | Amazon's Monitoring System Allegedly Pushed Delivery Drivers to Prioritize Speed over Safety, Leading to Crash | High | LLM07 | ASI09 |  |
 | 14,210 | 2021-03-15 | [`INC-05523`](docs/incidents/2021.md#inc-05523) | China Deploys AI-Powered Mass Surveillance and Social Credit System | High |  |  |  |
-| 14,211 | 2021-03-15 | [`INC-05865`](docs/incidents/2021.md#inc-05865) | Dartmouth's Geisel School of Medicine Reportedly Used Canvas Activity Logs to Accuse Students of Cheating | High | LLM10 | ASI08 |  |
+| 14,211 | 2021-03-15 | [`INC-05865`](docs/incidents/2021.md#inc-05865) | Dartmouth's Geisel School of Medicine Reportedly Used Canvas Activity Logs to Accuse Students of Cheating | Medium | LLM10 | ASI08 |  |
 | 14,212 | 2021-03-14 | [`INC-05587`](docs/incidents/2021.md#inc-05587) | Ele.me's AI-Driven Price Discrimination Harms Members and Consumers | High |  |  |  |
 | 14,213 | 2021-03-14 | [`INC-06072`](docs/incidents/2021.md#inc-06072) | Tesla AI System Failures Lead to Multiple Accidents and Public Outcry in China | Critical |  |  |  |
 | 14,214 | 2021-03-13 | [`INC-05408`](docs/incidents/2021.md#inc-05408) | AI-Enabled AKINCI Drone Successfully Completes Advanced System Test in Turkey | Medium |  | ASI10 |  |
@@ -14372,14 +14372,14 @@ All **16,110** incidents in a single table, newest-first. Each `INC-*****` link 
 | 14,239 | 2021-03-03 | [`INC-06133`](docs/incidents/2021.md#inc-06133) | Turkey Shifts to AI-Powered Combat Drones After Fighter Jet Project Fails | Medium |  |  |  |
 | 14,240 | 2021-03-03 | [`INC-14669`](docs/incidents/2021.md#inc-14669) | US Report Urges AI Weapons Development Despite Global Ban Concerns | Critical |  | ASI10 |  |
 | 14,241 | 2021-03-02 | [`INC-05426`](docs/incidents/2021.md#inc-05426) | AI-Enabled Turkish Armed Drones Influence Conflicts and Raise Future Risks | Medium |  | ASI10 |  |
-| 14,242 | 2021-03-02 | [`INC-05456`](docs/incidents/2021.md#inc-05456) | Amazon Allegedly Forced Deployment of AI-Powered Cameras on Delivery Drivers | Critical | LLM02 | ASI03 |  |
+| 14,242 | 2021-03-02 | [`INC-05456`](docs/incidents/2021.md#inc-05456) | Amazon Allegedly Forced Deployment of AI-Powered Cameras on Delivery Drivers | High | LLM02 | ASI03 |  |
 | 14,243 | 2021-03-02 | [`INC-05491`](docs/incidents/2021.md#inc-05491) | Australia Tests and Procures AI-Enabled Autonomous Military Drones | Critical |  | ASI10 |  |
 | 14,244 | 2021-03-02 | [`INC-05572`](docs/incidents/2021.md#inc-05572) | Delhi Schools' Facial Recognition Rollout Sparks Privacy Backlash | High | LLM02 | ASI03 |  |
 | 14,245 | 2021-03-02 | [`INC-05724`](docs/incidents/2021.md#inc-05724) | Israeli AI Surveillance Tools Used by Myanmar Military to Suppress Dissent Despite Embargoes | Critical |  |  |  |
 | 14,246 | 2021-03-02 | [`INC-06107`](docs/incidents/2021.md#inc-06107) | TikTok AI Algorithm Implicated in Deaths of Three Egyptian Youths Due to Dangerous Challenge | Critical | LLM10 | ASI09 |  |
 | 14,247 | 2021-03-01 | [`INC-05439`](docs/incidents/2021.md#inc-05439) | AI-Powered Smart Doorbells Ruled to Infringe Neighbor Privacy in China | High | LLM02 | ASI03 |  |
-| 14,248 | 2021-03-01 | [`INC-05631`](docs/incidents/2021.md#inc-05631) | Facebook's Automated Tools Failed to Adequately Remove Hate Speech, Violence, and Incitement | Medium | LLM10 | ASI08 |  |
-| 14,249 | 2021-03-01 | [`INC-06194`](docs/incidents/2021.md#inc-06194) | Year-long AI Surveillance Pilot in Two South Australian Aged Care Facilities Reportedly Overwhelmed Staff wit… | High | LLM10 | ASI08 |  |
+| 14,248 | 2021-03-01 | [`INC-05631`](docs/incidents/2021.md#inc-05631) | Facebook's Automated Tools Failed to Adequately Remove Hate Speech, Violence, and Incitement | Critical | LLM10 | ASI08 |  |
+| 14,249 | 2021-03-01 | [`INC-06194`](docs/incidents/2021.md#inc-06194) | Year-long AI Surveillance Pilot in Two South Australian Aged Care Facilities Reportedly Overwhelmed Staff wit… | Medium | LLM10 | ASI08 |  |
 | 14,250 | 2021-03 | [`INC-05699`](docs/incidents/2021.md#inc-05699) | Increments Qiita::Markdown before 0.33.0 allows XSS in transformers. | Medium |  |  | `CVE-2021-28796` |
 | 14,251 | 2021-03 | [`INC-05819`](docs/incidents/2021.md#inc-05819) | Reading Isn't Believing: Typographic Attacks on Multimodal Neurons (CLIP) | Medium | LLM01 | ASI01 |  |
 | 14,252 | 2021-02-27 | [`INC-14668`](docs/incidents/2021.md#inc-14668) | AI Traffic Enforcement at Taichung HSR Station Leads to Hundreds of Fines on First Day | Medium |  |  |  |
@@ -14410,14 +14410,14 @@ All **16,110** incidents in a single table, newest-first. Each `INC-*****` link 
 | 14,277 | 2021-02-18 | [`INC-05747`](docs/incidents/2021.md#inc-05747) | London Councils Use AI Surveillance Linked to Uyghur Human Rights Abuses | Medium |  |  |  |
 | 14,278 | 2021-02-17 | [`INC-05653`](docs/incidents/2021.md#inc-05653) | French Tax Authority Deploys AI to Monitor Social Media for Tax Fraud | Medium |  | ASI09 |  |
 | 14,279 | 2021-02-17 | [`INC-05830`](docs/incidents/2021.md#inc-05830) | Rights Groups Demand Moratorium on Harmful Government Facial Recognition Use | High |  |  |  |
-| 14,280 | 2021-02-16 | [`INC-05636`](docs/incidents/2021.md#inc-05636) | Facebook’s and Twitter's Automated Content Moderation Reportedly Failed to Effectively Enforce Violation Rule… | Critical | LLM10 | ASI08 |  |
+| 14,280 | 2021-02-16 | [`INC-05636`](docs/incidents/2021.md#inc-05636) | Facebook’s and Twitter's Automated Content Moderation Reportedly Failed to Effectively Enforce Violation Rule… | High | LLM10 | ASI08 |  |
 | 14,281 | 2021-02-14 | [`INC-05392`](docs/incidents/2021.md#inc-05392) | AI System Demonstrated to Manipulate Human Decision-Making in Experiments | Medium |  |  |  |
 | 14,282 | 2021-02-14 | [`INC-14666`](docs/incidents/2021.md#inc-14666) | AI-Enabled Drones Used in Repeated Attacks on Abha International Airport | Medium |  | ASI10 |  |
 | 14,283 | 2021-02-14 | [`INC-05857`](docs/incidents/2021.md#inc-05857) | South Korean AI System Predicts Crimes by Reading Emotions, Raising Human Rights Concerns | Medium |  |  |  |
 | 14,284 | 2021-02-12 | [`INC-05469`](docs/incidents/2021.md#inc-05469) | Amazon's AI-Driven Mentor App Raises Privacy and Labor Rights Concerns for Delivery Drivers | Medium |  |  |  |
-| 14,285 | 2021-02-12 | [`INC-05514`](docs/incidents/2021.md#inc-05514) | California's Algorithm Considered ZIP Codes in Vaccine Distribution, Allegedly Excluding Low-Income Neighborh… | Medium | LLM07, LLM10 | ASI09 |  |
+| 14,285 | 2021-02-12 | [`INC-05514`](docs/incidents/2021.md#inc-05514) | California's Algorithm Considered ZIP Codes in Vaccine Distribution, Allegedly Excluding Low-Income Neighborh… | Critical | LLM07, LLM10 | ASI09 |  |
 | 14,286 | 2021-02-12 | [`INC-06131`](docs/incidents/2021.md#inc-06131) | Turkey Launches First Armed Unmanned Naval Vehicle ULAQ, Raising AI Weaponization Risks | Medium |  | ASI10 |  |
-| 14,287 | 2021-02-11 | [`INC-05635`](docs/incidents/2021.md#inc-05635) | Facebook's Advertisement Moderation System Allegedly Routinely Misidentified Adaptive Fashion Products as Med… | High | LLM07, LLM10 | ASI09 |  |
+| 14,287 | 2021-02-11 | [`INC-05635`](docs/incidents/2021.md#inc-05635) | Facebook's Advertisement Moderation System Allegedly Routinely Misidentified Adaptive Fashion Products as Med… | Medium | LLM07, LLM10 | ASI09 |  |
 | 14,288 | 2021-02-11 | [`INC-05663`](docs/incidents/2021.md#inc-05663) | Google Ads AI Enabled Discrimination Against Nonbinary Users | High |  |  |  |
 | 14,289 | 2021-02-11 | [`INC-05796`](docs/incidents/2021.md#inc-05796) | Pentagon Accelerates Deployment of Autonomous Military Vehicles, Raising AI Risk Concerns | Medium |  | ASI10 |  |
 | 14,290 | 2021-02-11 | [`INC-05840`](docs/incidents/2021.md#inc-05840) | Russian Police Use AI Facial Recognition to Detain Protesters | High |  |  |  |
@@ -14430,8 +14430,8 @@ All **16,110** incidents in a single table, newest-first. Each `INC-*****` link 
 | 14,297 | 2021-02-08 | [`INC-05825`](docs/incidents/2021.md#inc-05825) | Researchers Demonstrate Deepfake Detectors Can Be Fooled by Adversarial Attacks | Medium | LLM07 | ASI09 |  |
 | 14,298 | 2021-02-07 | [`INC-05682`](docs/incidents/2021.md#inc-05682) | Google's AI-Based FLoC Raises Privacy Concerns Amid Shift from Cookies | Medium |  |  |  |
 | 14,299 | 2021-02-06 | [`INC-05542`](docs/incidents/2021.md#inc-05542) | Chinese Regulators Summon Tesla Over AI-Related Vehicle Safety Incidents | Critical |  |  |  |
-| 14,300 | 2021-02-05 | [`INC-05429`](docs/incidents/2021.md#inc-05429) | AI-Generated Deepfakes Reportedly Derailed Political Career of Florida Official | Critical | LLM07 | ASI09 |  |
-| 14,301 | 2021-02-05 | [`INC-05512`](docs/incidents/2021.md#inc-05512) | California Police Turned on Music to Allegedly Trigger Instagram’s DCMA to Avoid Being Live-Streamed | Medium | LLM03 | ASI09 |  |
+| 14,300 | 2021-02-05 | [`INC-05429`](docs/incidents/2021.md#inc-05429) | AI-Generated Deepfakes Reportedly Derailed Political Career of Florida Official | High | LLM07 | ASI09 |  |
+| 14,301 | 2021-02-05 | [`INC-05512`](docs/incidents/2021.md#inc-05512) | California Police Turned on Music to Allegedly Trigger Instagram’s DCMA to Avoid Being Live-Streamed | Low | LLM03 | ASI09 |  |
 | 14,302 | 2021-02-05 | [`INC-05530`](docs/incidents/2021.md#inc-05530) | Chinese AI Face-Swapping App Raises Privacy and Security Concerns in Taiwan | High | LLM02, LLM07 | ASI03, ASI09 |  |
 | 14,303 | 2021-02-05 | [`INC-05648`](docs/incidents/2021.md#inc-05648) | Finnish Regulator Warns of AI-Driven Personalized Pricing Risks | Medium |  |  |  |
 | 14,304 | 2021-02-04 | [`INC-05387`](docs/incidents/2021.md#inc-05387) | AI Malfunction Causes Golden Horde Swarming Munitions to Miss Intended Targets in USAF Test | Medium | LLM07 | ASI10 |  |
@@ -14441,7 +14441,7 @@ All **16,110** incidents in a single table, newest-first. Each `INC-*****` link 
 | 14,308 | 2021-02-02 | [`INC-06100`](docs/incidents/2021.md#inc-06100) | Tesla Recalls 135,000 Vehicles Over AI System Safety Defect | Medium |  |  |  |
 | 14,309 | 2021-02-01 | [`INC-05583`](docs/incidents/2021.md#inc-05583) | Dutch Municipalities' Use of AI Algorithms Leads to Wrongful Fraud Accusations and Discrimination Risks | Medium |  | ASI09 |  |
 | 14,310 | 2021-02-01 | [`INC-05702`](docs/incidents/2021.md#inc-05702) | India Unveils AI-Enabled Combat Drone Teaming System | Critical | LLM07 | ASI10 |  |
-| 14,311 | 2021-02-01 | [`INC-05644`](docs/incidents/2021.md#inc-05644) | Remote Proctoring Facial-Detection Software Reportedly Failed to Detect Black Student During Lab Quiz | High | LLM07, LLM10 | ASI09 |  |
+| 14,311 | 2021-02-01 | [`INC-05644`](docs/incidents/2021.md#inc-05644) | Remote Proctoring Facial-Detection Software Reportedly Failed to Detect Black Student During Lab Quiz | Medium | LLM07, LLM10 | ASI09 |  |
 | 14,312 | 2021-01-31 | [`INC-05548`](docs/incidents/2021.md#inc-05548) | Clearview AI's Facial Recognition System Violates Canadian Privacy Laws | Critical | LLM02 | ASI03 |  |
 | 14,313 | 2021-01-30 | [`INC-05418`](docs/incidents/2021.md#inc-05418) | AI-Enabled Drone Swarms Cause and Pose Risks in Modern Warfare | Medium |  |  |  |
 | 14,314 | 2021-01-30 | [`INC-05536`](docs/incidents/2021.md#inc-05536) | Chinese AI-Enabled Genomics Firm Accused of Collecting US DNA Data, Raising National Security Concerns | Critical |  |  |  |
@@ -14466,7 +14466,7 @@ All **16,110** incidents in a single table, newest-first. Each `INC-*****` link 
 | 14,333 | 2021-01-23 | [`INC-05533`](docs/incidents/2021.md#inc-05533) | Chinese AI Input Methods Collect and Upload User Data, Raising Privacy Concerns | High |  |  |  |
 | 14,334 | 2021-01-21 | [`INC-14665`](docs/incidents/2021.md#inc-14665) | AI Face-Swapping Scam Leads to Financial Loss in Nanjing | Medium | LLM07 | ASI09 |  |
 | 14,335 | 2021-01-21 | [`INC-05384`](docs/incidents/2021.md#inc-05384) | AI Facial Recognition in Lucknow Raises Privacy Concerns Amid Women's Safety Push | Medium |  |  |  |
-| 14,336 | 2021-01-21 | [`INC-05473`](docs/incidents/2021.md#inc-05473) | Amazon’s Search and Recommendation Algorithms Found by Auditors to Have Boosted Products That Contained Vacci… | High | LLM07 | ASI09 |  |
+| 14,336 | 2021-01-21 | [`INC-05473`](docs/incidents/2021.md#inc-05473) | Amazon’s Search and Recommendation Algorithms Found by Auditors to Have Boosted Products That Contained Vacci… | Medium | LLM07 | ASI09 |  |
 | 14,337 | 2021-01-21 | [`INC-05555`](docs/incidents/2021.md#inc-05555) | Controversial Use of Facial Recognition AI by US Law Enforcement Leads to Rights Violations and Wrongful Arre… | High |  |  |  |
 | 14,338 | 2021-01-21 | [`INC-05659`](docs/incidents/2021.md#inc-05659) | Global Expansion and Regulation of AI-Enabled Military and Autonomous Drones Raises Security Concerns | Critical |  |  |  |
 | 14,339 | 2021-01-20 | [`INC-05765`](docs/incidents/2021.md#inc-05765) | Microsoft Patents AI Chatbots to Simulate Deceased Individuals | Medium | LLM07 | ASI09 |  |
@@ -14480,12 +14480,12 @@ All **16,110** incidents in a single table, newest-first. Each `INC-*****` link 
 | 14,347 | 2021-01-17 | [`INC-05736`](docs/incidents/2021.md#inc-05736) | Kia Explores Self-Driving Electric Car Partnerships Amid Apple Rumors | Medium |  |  |  |
 | 14,348 | 2021-01-15 | [`INC-05576`](docs/incidents/2021.md#inc-05576) | Deployment of AI-Enabled Akıncı Armed Drone Raises Future Risk Concerns | Critical |  | ASI10 |  |
 | 14,349 | 2021-01-15 | [`INC-05619`](docs/incidents/2021.md#inc-05619) | Facebook Settles Lawsuit Over Unconsented Facial Recognition Data Collection in Illinois | High |  |  |  |
-| 14,350 | 2021-01-15 | [`INC-05630`](docs/incidents/2021.md#inc-05630) | Facebook's Automated Moderation Mistakenly Flagged Landmark's Name as Offensive | High | LLM10 | ASI08 |  |
+| 14,350 | 2021-01-15 | [`INC-05630`](docs/incidents/2021.md#inc-05630) | Facebook's Automated Moderation Mistakenly Flagged Landmark's Name as Offensive | Medium | LLM10 | ASI08 |  |
 | 14,351 | 2021-01-15 | [`INC-05703`](docs/incidents/2021.md#inc-05703) | Indian Army Demonstrates AI-Enabled Autonomous Drone Swarms for Military Use | Critical |  | ASI10 |  |
 | 14,352 | 2021-01-14 | [`INC-05652`](docs/incidents/2021.md#inc-05652) | French Police Sanctioned for Unlawful Use of AI-Enabled Drones During Lockdown | Medium |  |  |  |
 | 14,353 | 2021-01-14 | [`INC-14664`](docs/incidents/2021.md#inc-14664) | Public Outcry in South Korea Over AI-Generated Deepfake Porn Targeting Female Celebrities | Medium | LLM07 | ASI09 |  |
 | 14,354 | 2021-01-14 | [`INC-05850`](docs/incidents/2021.md#inc-05850) | Singapore Trials Autonomous Road Sweepers in Controlled Environments | Medium |  |  |  |
-| 14,355 | 2021-01-13 | [`INC-05618`](docs/incidents/2021.md#inc-05618) | Facebook Recommended Military Gear Ads Despite Pause on Weapons Accessories Ads | Critical | LLM07 | ASI09 |  |
+| 14,355 | 2021-01-13 | [`INC-05618`](docs/incidents/2021.md#inc-05618) | Facebook Recommended Military Gear Ads Despite Pause on Weapons Accessories Ads | High | LLM07 | ASI09 |  |
 | 14,356 | 2021-01-13 | [`INC-05730`](docs/incidents/2021.md#inc-05730) | Japan Trials 5G-Enabled Autonomous Buses, Raising Future AI Safety Concerns | Medium |  |  |  |
 | 14,357 | 2021-01-12 | [`INC-05422`](docs/incidents/2021.md#inc-05422) | AI-Enabled Manipulation of Children's Images Fuels Online Sexualized Content Scandal | Medium |  |  |  |
 | 14,358 | 2021-01-12 | [`INC-05773`](docs/incidents/2021.md#inc-05773) | Muslim Prayer App 'Salaat First' Sells User Data for Surveillance | Medium |  |  |  |
@@ -14494,10 +14494,10 @@ All **16,110** incidents in a single table, newest-first. Each `INC-*****` link 
 | 14,361 | 2021-01-11 | [`INC-05594`](docs/incidents/2021.md#inc-05594) | Experts Warn of Potential Climate Risks from AI-Driven Autonomous Vehicles | Medium |  |  |  |
 | 14,362 | 2021-01-11 | [`INC-05661`](docs/incidents/2021.md#inc-05661) | Global Militaries Advance AI-Enabled Autonomous Combat Drones | Critical |  | ASI10 |  |
 | 14,363 | 2021-01-11 | [`INC-05706`](docs/incidents/2021.md#inc-05706) | Indy Autonomous Challenge: AI-Powered Driverless Car Race Announced at Indianapolis Motor Speedway | Medium |  |  |  |
-| 14,364 | 2021-01-11 | [`INC-05725`](docs/incidents/2021.md#inc-05725) | Israeli Tax Authority Reportedly Used an Opaque Automated System to Issue a Fine, Declining to Explain or Dis… | High | LLM03 | ASI01, ASI10 |  |
+| 14,364 | 2021-01-11 | [`INC-05725`](docs/incidents/2021.md#inc-05725) | Israeli Tax Authority Reportedly Used an Opaque Automated System to Issue a Fine, Declining to Explain or Dis… | Medium | LLM03 | ASI01, ASI10 |  |
 | 14,365 | 2021-01-11 | [`INC-14663`](docs/incidents/2021.md#inc-14663) | Milrem Robotics' Type-X Autonomous Combat Vehicle Passes Initial Tests, Raising Future AI Risk Concerns | Critical |  | ASI10 |  |
 | 14,366 | 2021-01-11 | [`INC-05843`](docs/incidents/2021.md#inc-05843) | Scientists Warn of Uncontrollable Superintelligent AI Risk | Medium |  |  |  |
-| 14,367 | 2021-01-10 | [`INC-05689`](docs/incidents/2021.md#inc-05689) | Hawaii Police Deployed Robot Dog to Patrol a Homeless Encampment | High | LLM03 | ASI09 |  |
+| 14,367 | 2021-01-10 | [`INC-05689`](docs/incidents/2021.md#inc-05689) | Hawaii Police Deployed Robot Dog to Patrol a Homeless Encampment | Medium | LLM03 | ASI09 |  |
 | 14,368 | 2021-01-09 | [`INC-05801`](docs/incidents/2021.md#inc-05801) | Police Surge Use of Clearview AI Facial Recognition After Capitol Riot Raises Privacy Concerns | Critical | LLM02, LLM07 | ASI03 |  |
 | 14,369 | 2021-01-09 | [`INC-06185`](docs/incidents/2021.md#inc-06185) | WeChat's AI-Driven Political Censorship Extends to North American Users | High |  |  |  |
 | 14,370 | 2021-01-08 | [`INC-05399`](docs/incidents/2021.md#inc-05399) | AI-Assisted Identification of US Capitol Rioters Using Facial Recognition and Cell Data | Medium |  |  |  |
@@ -14520,7 +14520,7 @@ All **16,110** incidents in a single table, newest-first. Each `INC-*****` link 
 | 14,387 | 2021-01-01 | [`INC-05729`](docs/incidents/2021.md#inc-05729) | Japan Develops AI-Enabled Autonomous Fighter Drones Amid Rising Tensions with China | Medium |  | ASI10 |  |
 | 14,388 | 2021-01-01 | [`INC-08177`](docs/incidents/2021.md#inc-08177) | Ongoing Purported AI-Assisted Identity Fraud Enables Unauthorized Access to Western Companies by North Korean… | Critical | LLM01, LLM02, LLM03, LLM06, LLM07, LLM08, LLM10 | ASI01, ASI02, ASI03, ASI05, ASI06, ASI07, ASI09, ASI10 |  |
 | 14,389 | 2021-01-01 | [`INC-05875`](docs/incidents/2021.md#inc-05875) | Taiwan's 'Electronic Fence' AI Surveillance System Sparks Human Rights Concerns During COVID-19 Quarantine En… | Medium |  |  |  |
-| 14,390 | 2021-01-01 | [`INC-06191`](docs/incidents/2021.md#inc-06191) | XPeng Motors Fined For Illegal Collection of Consumers’ Faces Using Facial Recognition Cameras | Critical | LLM02 | ASI03 |  |
+| 14,390 | 2021-01-01 | [`INC-06191`](docs/incidents/2021.md#inc-06191) | XPeng Motors Fined For Illegal Collection of Consumers’ Faces Using Facial Recognition Cameras | High | LLM02 | ASI03 |  |
 | 14,391 | 2021-01 | [`INC-05499`](docs/incidents/2021.md#inc-05499) | Barco TransForm NDN-210 Lite, NDN-210 Pro, NDN-211 Lite, and NDN-211 Pro before 3.8 allows Command Injection… | Critical |  |  | `CVE-2020-17500` |
 | 14,392 | 2021-01 | [`INC-05591`](docs/incidents/2021.md#inc-05591) | Everalbum trains facial recognition on user photos and sells to law enforcement | High | LLM02, LLM03, LLM08 | ASI03, ASI09 |  |
 | 14,393 | 2021 | [`INC-05370`](docs/incidents/2021.md#inc-05370) | 4 Little Trees (4LT) student emotion recognition system prompts criticism | Medium | LLM08 |  |  |
@@ -14686,10 +14686,10 @@ All **16,110** incidents in a single table, newest-first. Each `INC-*****` link 
 | 14,553 | 2020-12-29 | [`INC-06821`](docs/incidents/2020.md#inc-06821) | NSO Group's AI Systems Breach Privacy in Demos and Spyware Attacks | High | LLM02 | ASI03 |  |
 | 14,554 | 2020-12-29 | [`INC-07054`](docs/incidents/2020.md#inc-07054) | UK Plans Armed Drone Program Inspired by AI-Driven Success in Nagorno-Karabakh Conflict | Critical |  | ASI10 |  |
 | 14,555 | 2020-12-27 | [`INC-06727`](docs/incidents/2020.md#inc-06727) | Israel Deploys AI-Driven Drones and Robots for Autonomous Urban Warfare Targeting | Critical |  | ASI10 |  |
-| 14,556 | 2020-12-27 | [`INC-07002`](docs/incidents/2020.md#inc-07002) | TikTok’s Content Moderation Allegedly Failed to Adequately Take down Videos Promoting Eating Disorders | Critical | LLM07, LLM10 | ASI09 |  |
-| 14,557 | 2020-12-25 | [`INC-06883`](docs/incidents/2020.md#inc-06883) | Robot in Chinese Shopping Mall Fell off the Escalator, Knocking down Passengers | Medium | LLM10 | ASI08 |  |
+| 14,556 | 2020-12-27 | [`INC-07002`](docs/incidents/2020.md#inc-07002) | TikTok’s Content Moderation Allegedly Failed to Adequately Take down Videos Promoting Eating Disorders | High | LLM07, LLM10 | ASI09 |  |
+| 14,557 | 2020-12-25 | [`INC-06883`](docs/incidents/2020.md#inc-06883) | Robot in Chinese Shopping Mall Fell off the Escalator, Knocking down Passengers | Low | LLM10 | ASI08 |  |
 | 14,558 | 2020-12-24 | [`INC-14662`](docs/incidents/2020.md#inc-14662) | AI-Enabled Biometric Data Misuse Leads to Fraud and Privacy Violations in China | High | LLM02, LLM07 | ASI03, ASI09 |  |
-| 14,559 | 2020-12-24 | [`INC-06549`](docs/incidents/2020.md#inc-06549) | FaceApp Predicted Different Genders for Similar User Photos with Slight Variations | Medium | LLM07, LLM10 | ASI09 |  |
+| 14,559 | 2020-12-24 | [`INC-06549`](docs/incidents/2020.md#inc-06549) | FaceApp Predicted Different Genders for Similar User Photos with Slight Variations | Low | LLM07, LLM10 | ASI09 |  |
 | 14,560 | 2020-12-24 | [`INC-06659`](docs/incidents/2020.md#inc-06659) | Google and Wikipedia AI Error Misidentifies Celebrity Relationships | Medium | LLM07 |  |  |
 | 14,561 | 2020-12-23 | [`INC-06617`](docs/incidents/2020.md#inc-06617) | Filipino Actress Maine Mendoza Targeted by Deepfake Pornography, Legal Action Pursued | High | LLM07 | ASI09 |  |
 | 14,562 | 2020-12-23 | [`INC-07736`](docs/incidents/2020.md#inc-07736) | Korean Chatbot Luda Reportedly Made Offensive Remarks Towards Minority Groups in South Korea | Critical | LLM07, LLM10 | ASI09 |  |
@@ -14703,7 +14703,7 @@ All **16,110** incidents in a single table, newest-first. Each `INC-*****` link 
 | 14,570 | 2020-12-19 | [`INC-06692`](docs/incidents/2020.md#inc-06692) | IMF Proposes Using AI to Analyze Web History for Credit Scoring | Medium |  |  |  |
 | 14,571 | 2020-12-19 | [`INC-07022`](docs/incidents/2020.md#inc-07022) | Turkish Company Develops AI-Enabled Unmanned Helicopter for Civil and Military Use | Medium |  |  |  |
 | 14,572 | 2020-12-19 | [`INC-07128`](docs/incidents/2020.md#inc-07128) | Widespread Harms and Legal Backlash from Facial Recognition AI in China | High | LLM02 | ASI03, ASI09 |  |
-| 14,573 | 2020-12-18 | [`INC-06629`](docs/incidents/2020.md#inc-06629) | Frontline workers protest at Stanford after hospital distributed vaccine to administrators | High | LLM10 | ASI08 |  |
+| 14,573 | 2020-12-18 | [`INC-06629`](docs/incidents/2020.md#inc-06629) | Frontline workers protest at Stanford after hospital distributed vaccine to administrators | Medium | LLM10 | ASI08 |  |
 | 14,574 | 2020-12-18 | [`INC-07082`](docs/incidents/2020.md#inc-07082) | US Bans DJI Over AI Surveillance and Human Rights Concerns | Medium |  |  |  |
 | 14,575 | 2020-12-18 | [`INC-07144`](docs/incidents/2020.md#inc-07144) | YouTube's AI Moderation Fails to Curb Myanmar Election Misinformation | Medium | LLM07 | ASI09 |  |
 | 14,576 | 2020-12-17 | [`INC-06434`](docs/incidents/2020.md#inc-06434) | China Uses AI Surveillance to Monitor and Intimidate Uyghurs Abroad | Medium |  |  |  |
@@ -14713,8 +14713,8 @@ All **16,110** incidents in a single table, newest-first. Each `INC-*****` link 
 | 14,580 | 2020-12-16 | [`INC-06562`](docs/incidents/2020.md#inc-06562) | Facebook Develops AI-Powered Neural Sensor to Read Thoughts | High | LLM02 | ASI03 |  |
 | 14,581 | 2020-12-16 | [`INC-06802`](docs/incidents/2020.md#inc-06802) | Motional and Lyft to Deploy Fully Driverless Robotaxi Services in US Cities | Medium |  |  |  |
 | 14,582 | 2020-12-15 | [`INC-06521`](docs/incidents/2020.md#inc-06521) | Dutch Supermarket Warned for Illegal Use of Facial Recognition AI | Medium |  |  |  |
-| 14,583 | 2020-12-15 | [`INC-06746`](docs/incidents/2020.md#inc-06746) | Japanese Porn Depixelated by Man using Deepfake | High | LLM07 | ASI09 |  |
-| 14,584 | 2020-12-15 | [`INC-06827`](docs/incidents/2020.md#inc-06827) | Online Trolls Allegedly Abused TikTok’s Automated Content Reporting System to Discriminate against Marginaliz… | High | LLM07, LLM10 | ASI09 |  |
+| 14,583 | 2020-12-15 | [`INC-06746`](docs/incidents/2020.md#inc-06746) | Japanese Porn Depixelated by Man using Deepfake | Medium | LLM07 | ASI09 |  |
+| 14,584 | 2020-12-15 | [`INC-06827`](docs/incidents/2020.md#inc-06827) | Online Trolls Allegedly Abused TikTok’s Automated Content Reporting System to Discriminate against Marginaliz… | Medium | LLM07, LLM10 | ASI09 |  |
 | 14,585 | 2020-12-15 | [`INC-06915`](docs/incidents/2020.md#inc-06915) | Siri Labels Footballer Lorenzo Insigne with Offensive Term, Prompting Outcry and Apple Response | Medium |  |  |  |
 | 14,586 | 2020-12-15 | [`INC-07021`](docs/incidents/2020.md#inc-07021) | Turkey Unveils First Armed AI-Driven Unmanned Naval Vehicle (SİDA) Prototype | Critical |  | ASI10 |  |
 | 14,587 | 2020-12-15 | [`INC-07034`](docs/incidents/2020.md#inc-07034) | U.S. Army and Clemson University Launch Autonomous Military Vehicle Research Initiative | Medium |  | ASI10 |  |
@@ -14736,13 +14736,13 @@ All **16,110** incidents in a single table, newest-first. Each `INC-*****` link 
 | 14,603 | 2020-12-08 | [`INC-06852`](docs/incidents/2020.md#inc-06852) | Political Dispute Over AI-Enabled Armed Drones in Germany Raises Ethical Concerns | Critical |  | ASI10 |  |
 | 14,604 | 2020-12-07 | [`INC-06391`](docs/incidents/2020.md#inc-06391) | Baidu Receives First Permit for Fully Driverless Vehicle Tests in Beijing | Medium |  |  |  |
 | 14,605 | 2020-12-07 | [`INC-07070`](docs/incidents/2020.md#inc-07070) | US Air Force Awards Contracts for Autonomous Skyborg Combat Drones | Critical |  | ASI10 |  |
-| 14,606 | 2020-12-06 | [`INC-06408`](docs/incidents/2020.md#inc-06408) | Brand Safety Tech Firms Falsely Claimed Use of AI, Blocking Ads Using Simple Keyword Lists | Critical | LLM10 | ASI08 |  |
+| 14,606 | 2020-12-06 | [`INC-06408`](docs/incidents/2020.md#inc-06408) | Brand Safety Tech Firms Falsely Claimed Use of AI, Blocking Ads Using Simple Keyword Lists | High | LLM10 | ASI08 |  |
 | 14,607 | 2020-12-06 | [`INC-06608`](docs/incidents/2020.md#inc-06608) | Facial Recognition Toilet Paper Dispenser in Dongguan Halted Over Privacy Concerns | High | LLM02 | ASI03, ASI09 |  |
 | 14,608 | 2020-12-05 | [`INC-06315`](docs/incidents/2020.md#inc-06315) | AI-Powered Police Drones Spark Privacy and Civil Rights Concerns in U.S. Cities | Medium |  |  |  |
 | 14,609 | 2020-12-04 | [`INC-06539`](docs/incidents/2020.md#inc-06539) | Expert Warns of China's AI-Driven Global DNA Collection and Bioweapon Risks | Medium |  |  |  |
 | 14,610 | 2020-12-04 | [`INC-06604`](docs/incidents/2020.md#inc-06604) | Facial Recognition in China Sparks Privacy Backlash and Legal Action | High | LLM02 | ASI03, ASI09 |  |
 | 14,611 | 2020-12-04 | [`INC-06712`](docs/incidents/2020.md#inc-06712) | Indonesian Minister Warns 23 Million Jobs at Risk from AI and Automation | Medium |  |  |  |
-| 14,612 | 2020-12-04 | [`INC-06861`](docs/incidents/2020.md#inc-06861) | Proctoring Algorithm in Online California Bar Exam Flagged an Unusually High Number of Alleged Cheaters | High | LLM07, LLM10 | ASI09 |  |
+| 14,612 | 2020-12-04 | [`INC-06861`](docs/incidents/2020.md#inc-06861) | Proctoring Algorithm in Online California Bar Exam Flagged an Unusually High Number of Alleged Cheaters | Medium | LLM07, LLM10 | ASI09 |  |
 | 14,613 | 2020-12-04 | [`INC-06893`](docs/incidents/2020.md#inc-06893) | Russia Tests AI-Enabled Combat Drones in Syria | Critical |  |  |  |
 | 14,614 | 2020-12-03 | [`INC-06387`](docs/incidents/2020.md#inc-06387) | AutoX Deploys Fully Autonomous Robotaxi Fleet in Shenzhen, China | Medium |  |  |  |
 | 14,615 | 2020-12-03 | [`INC-06440`](docs/incidents/2020.md#inc-06440) | China's AI-Run Smart City Raises Privacy Concerns | High |  |  |  |
@@ -14821,7 +14821,7 @@ All **16,110** incidents in a single table, newest-first. Each `INC-*****` link 
 | 14,688 | 2020-11-12 | [`INC-07079`](docs/incidents/2020.md#inc-07079) | US Army Receives AI-Enabled Robotic Combat Vehicles, Raising Future Risk Concerns | Critical |  | ASI10 |  |
 | 14,689 | 2020-11-12 | [`INC-07101`](docs/incidents/2020.md#inc-07101) | US Seeks Resolution to National Security Concerns Over TikTok's AI Platform | Critical |  |  |  |
 | 14,690 | 2020-11-11 | [`INC-06474`](docs/incidents/2020.md#inc-06474) | Coded Bias Documentary Exposes Harm from Racially Biased AI Systems | Medium |  |  |  |
-| 14,691 | 2020-11-11 | [`INC-06566`](docs/incidents/2020.md#inc-06566) | Facebook Mistakenly Blocked Small Business Ads | High | LLM10 | ASI08 |  |
+| 14,691 | 2020-11-11 | [`INC-06566`](docs/incidents/2020.md#inc-06566) | Facebook Mistakenly Blocked Small Business Ads | Medium | LLM10 | ASI08 |  |
 | 14,692 | 2020-11-11 | [`INC-06716`](docs/incidents/2020.md#inc-06716) | Instagram Deploys AI to Detect and Remove Self-Harm Content in Europe | Critical | LLM10 | ASI09 |  |
 | 14,693 | 2020-11-11 | [`INC-07033`](docs/incidents/2020.md#inc-07033) | U.S. Air Force Deploys Semi-Autonomous Robot Dogs for Security Patrols | Medium |  |  |  |
 | 14,694 | 2020-11-10 | [`INC-06238`](docs/incidents/2020.md#inc-06238) | AI Proctoring Software Causes Discrimination and Privacy Concerns in Online Exams | High | LLM02 | ASI03 |  |
@@ -14846,12 +14846,12 @@ All **16,110** incidents in a single table, newest-first. Each `INC-*****` link 
 | 14,713 | 2020-11-03 | [`INC-06545`](docs/incidents/2020.md#inc-06545) | Experts Warn of Deepfake AI Risks for Misinformation and Social Manipulation | Medium | LLM07 | ASI09 |  |
 | 14,714 | 2020-11-03 | [`INC-06739`](docs/incidents/2020.md#inc-06739) | Jackson Police Pilot AI-Enabled Real-Time Surveillance via Amazon Ring Cameras | Medium |  |  |  |
 | 14,715 | 2020-11-02 | [`INC-06580`](docs/incidents/2020.md#inc-06580) | Facebook's AI Fails to Block Political Disinformation During US Elections | Medium | LLM07 | ASI09 |  |
-| 14,716 | 2020-11-01 | [`INC-07139`](docs/incidents/2020.md#inc-07139) | YouTube Recommendation Reportedly Pushed Election Fraud Content to Skeptics Disproportionately | High | LLM07 | ASI09 |  |
+| 14,716 | 2020-11-01 | [`INC-07139`](docs/incidents/2020.md#inc-07139) | YouTube Recommendation Reportedly Pushed Election Fraud Content to Skeptics Disproportionately | Medium | LLM07 | ASI09 |  |
 | 14,717 | 2020-10-31 | [`INC-06632`](docs/incidents/2020.md#inc-06632) | Georgia Police Department Deploys AI-Enabled Drones for 911 Response, Raising Privacy Concerns | Medium |  |  |  |
 | 14,718 | 2020-10-31 | [`INC-06971`](docs/incidents/2020.md#inc-06971) | Tesla Full Self-Driving Beta Expansion Raises Safety Concerns Amid Improvements | Medium |  |  |  |
 | 14,719 | 2020-10-30 | [`INC-06298`](docs/incidents/2020.md#inc-06298) | AI-Generated Fake Persona Used in Disinformation Campaign Targeting US Election | Medium | LLM07 |  |  |
 | 14,720 | 2020-10-30 | [`INC-06906`](docs/incidents/2020.md#inc-06906) | Secret Facial Recognition System Used to Identify and Arrest Lafayette Square Protester | Critical |  |  |  |
-| 14,721 | 2020-10-29 | [`INC-06384`](docs/incidents/2020.md#inc-06384) | Autonomous Roborace Car Drove Directly into a Wall | Medium | LLM10 | ASI08 |  |
+| 14,721 | 2020-10-29 | [`INC-06384`](docs/incidents/2020.md#inc-06384) | Autonomous Roborace Car Drove Directly into a Wall | Low | LLM10 | ASI08 |  |
 | 14,722 | 2020-10-29 | [`INC-06422`](docs/incidents/2020.md#inc-06422) | Canadian Mall Operator Illegally Collected Shoppers' Biometric Data Using AI Facial Recognition | High | LLM02 | ASI03 |  |
 | 14,723 | 2020-10-29 | [`INC-06794`](docs/incidents/2020.md#inc-06794) | Minibus Accident in Lembang Due to Overreliance on Google Maps Navigation | Medium |  |  |  |
 | 14,724 | 2020-10-28 | [`INC-07028`](docs/incidents/2020.md#inc-07028) | Twitter Bots Amplify Conspiracy Theories and Misinformation Ahead of 2020 U.S. Election | Medium | LLM07 |  |  |
@@ -14862,14 +14862,14 @@ All **16,110** incidents in a single table, newest-first. Each `INC-*****` link 
 | 14,729 | 2020-10-25 | [`INC-14656`](docs/incidents/2020.md#inc-14656) | AI-Enabled Drone Strikes Target Saudi Airports and Military Bases | Medium |  |  |  |
 | 14,730 | 2020-10-25 | [`INC-06385`](docs/incidents/2020.md#inc-06385) | Autonomous Trucks and Tesla FSD Beta Raise Safety Concerns Amid Real-World Trials | Medium |  |  |  |
 | 14,731 | 2020-10-25 | [`INC-06515`](docs/incidents/2020.md#inc-06515) | Dubai Deploys Facial Recognition AI on Public Transport, Raising Privacy Concerns | Medium |  |  |  |
-| 14,732 | 2020-10-25 | [`INC-06334`](docs/incidents/2020.md#inc-06334) | Meta Allegedly Used Books3, a Dataset of 191,000 Pirated Books, to Train LLaMA AI | High | LLM02 | ASI03 |  |
-| 14,733 | 2020-10-24 | [`INC-06232`](docs/incidents/2020.md#inc-06232) | AI mistakes referee’s bald head for football — hilarity ensued | Medium | LLM07, LLM10 | ASI08 |  |
+| 14,732 | 2020-10-25 | [`INC-06334`](docs/incidents/2020.md#inc-06334) | Meta Allegedly Used Books3, a Dataset of 191,000 Pirated Books, to Train LLaMA AI | Medium | LLM02 | ASI03 |  |
+| 14,733 | 2020-10-24 | [`INC-06232`](docs/incidents/2020.md#inc-06232) | AI mistakes referee’s bald head for football — hilarity ensued | Low | LLM07, LLM10 | ASI08 |  |
 | 14,734 | 2020-10-24 | [`INC-06538`](docs/incidents/2020.md#inc-06538) | Expert Predicts AI Judges Will Replace Humans in Courts by 2070 | Medium |  |  |  |
 | 14,735 | 2020-10-23 | [`INC-06972`](docs/incidents/2020.md#inc-06972) | Tesla Full Self-Driving Beta Raises Safety Concerns After Malfunctions Caught on Video | Critical |  |  |  |
-| 14,736 | 2020-10-22 | [`INC-06245`](docs/incidents/2020.md#inc-06245) | AI Spam Filters Allegedly Block Legitimate Emails Based on Biased Keyword Detection | High | LLM07, LLM10 | ASI09 |  |
+| 14,736 | 2020-10-22 | [`INC-06245`](docs/incidents/2020.md#inc-06245) | AI Spam Filters Allegedly Block Legitimate Emails Based on Biased Keyword Detection | Medium | LLM07, LLM10 | ASI09 |  |
 | 14,737 | 2020-10-22 | [`INC-14654`](docs/incidents/2020.md#inc-14654) | Food Delivery Platform Algorithms Cause Harm to Riders and Consumers | Medium | LLM05 | ASI06 |  |
 | 14,738 | 2020-10-22 | [`INC-14655`](docs/incidents/2020.md#inc-14655) | Google Translate AI Error Causes Misinformation During US Election | Medium | LLM07 |  |  |
-| 14,739 | 2020-10-22 | [`INC-06959`](docs/incidents/2020.md#inc-06959) | Tesla Autopilot Mistakes Red Letters on Flag for Red Traffic Lights | Medium | LLM03, LLM10 | ASI01, ASI08 |  |
+| 14,739 | 2020-10-22 | [`INC-06959`](docs/incidents/2020.md#inc-06959) | Tesla Autopilot Mistakes Red Letters on Flag for Red Traffic Lights | Low | LLM03, LLM10 | ASI01, ASI08 |  |
 | 14,740 | 2020-10-22 | [`INC-06984`](docs/incidents/2020.md#inc-06984) | Tesla's Misleading 'Full Self-Driving' AI Raises Safety Concerns | Critical |  |  |  |
 | 14,741 | 2020-10-22 | [`INC-07057`](docs/incidents/2020.md#inc-07057) | UK Safety Experts Warn Automated Lane Keeping Systems Pose Road Risk | Critical |  |  |  |
 | 14,742 | 2020-10-21 | [`INC-06201`](docs/incidents/2020.md#inc-06201) | #LekkiMassacre: Why Facebook labelled content from October 20 incident ‘false’ | High | LLM07 | ASI09 |  |
@@ -14879,7 +14879,7 @@ All **16,110** incidents in a single table, newest-first. Each `INC-*****` link 
 | 14,746 | 2020-10-21 | [`INC-06487`](docs/incidents/2020.md#inc-06487) | Cruise and GM Seek Approval for Fully Autonomous Vehicles Without Manual Controls | Medium |  |  |  |
 | 14,747 | 2020-10-21 | [`INC-06654`](docs/incidents/2020.md#inc-06654) | Google AI Powers Virtual Border Wall for US Customs and Border Protection | Medium |  |  |  |
 | 14,748 | 2020-10-21 | [`INC-06743`](docs/incidents/2020.md#inc-06743) | Japanese Government Plans Facial Recognition for Olympic COVID-19 Control | Medium |  |  |  |
-| 14,749 | 2020-10-21 | [`INC-06877`](docs/incidents/2020.md#inc-06877) | Researchers find evidence of racial, gender, and socioeconomic bias in chest X-ray classifiers | High | LLM07, LLM10 | ASI09 |  |
+| 14,749 | 2020-10-21 | [`INC-06877`](docs/incidents/2020.md#inc-06877) | Researchers find evidence of racial, gender, and socioeconomic bias in chest X-ray classifiers | Medium | LLM07, LLM10 | ASI09 |  |
 | 14,750 | 2020-10-20 | [`INC-06268`](docs/incidents/2020.md#inc-06268) | AI-Driven Automation Threatens 800 Million Jobs Globally | Critical |  |  |  |
 | 14,751 | 2020-10-20 | [`INC-06721`](docs/incidents/2020.md#inc-06721) | Instagram's AI Moderation Faces Backlash for Biased Censorship of Body Types | Medium |  |  |  |
 | 14,752 | 2020-10-20 | [`INC-05443`](docs/incidents/2020.md#inc-05443) | Tesla Disabled “Rolling Stop” Functionality Associated with the “Aggressive” Driving Mode | High | LLM10 | ASI08 |  |
@@ -14900,22 +14900,22 @@ All **16,110** incidents in a single table, newest-first. Each `INC-*****` link 
 | 14,767 | 2020-10-11 | [`INC-06325`](docs/incidents/2020.md#inc-06325) | AI-Powered System Boosts Child Abuse Investigations in NRW | Medium |  |  |  |
 | 14,768 | 2020-10-11 | [`INC-06875`](docs/incidents/2020.md#inc-06875) | Researchers Demonstrate How Hijacked Billboards Can Trick Self-Driving Cars Into Dangerous Braking | Medium |  |  |  |
 | 14,769 | 2020-10-10 | [`INC-06892`](docs/incidents/2020.md#inc-06892) | Russia Plans Nationwide Rollout of AI-Based Biometric Payment Systems | Medium |  |  |  |
-| 14,770 | 2020-10-09 | [`INC-06217`](docs/incidents/2020.md#inc-06217) | AI attempts to ease fear of robots, blurts out it can’t ‘avoid destroying humankind’ | Medium | LLM10 | ASI08 |  |
-| 14,771 | 2020-10-09 | [`INC-07004`](docs/incidents/2020.md#inc-07004) | Tiny Changes Let False Claims About COVID-19, Voting Evade Facebook Fact Checks | Medium | LLM07 | ASI09 |  |
+| 14,770 | 2020-10-09 | [`INC-06217`](docs/incidents/2020.md#inc-06217) | AI attempts to ease fear of robots, blurts out it can’t ‘avoid destroying humankind’ | Low | LLM10 | ASI08 |  |
+| 14,771 | 2020-10-09 | [`INC-07004`](docs/incidents/2020.md#inc-07004) | Tiny Changes Let False Claims About COVID-19, Voting Evade Facebook Fact Checks | Critical | LLM07 | ASI09 |  |
 | 14,772 | 2020-10-08 | [`INC-06244`](docs/incidents/2020.md#inc-06244) | AI Skin Scan Apps Frequently Misclassify Lesions, Raising Health Concerns | Medium |  |  |  |
 | 14,773 | 2020-10-08 | [`INC-06523`](docs/incidents/2020.md#inc-06523) | Einride Launches Autonomous Electric Trucks, Raising Safety and Societal Concerns | Medium |  |  |  |
 | 14,774 | 2020-10-08 | [`INC-07118`](docs/incidents/2020.md#inc-07118) | Waymo Launches Fully Driverless Taxi Service to the Public in Phoenix | Critical |  |  |  |
 | 14,775 | 2020-10-07 | [`INC-17603`](docs/incidents/2020.md#inc-17603) | Police Reported to Have Wrongfully Arrested a Bricklayer in Piauí, Brazil, After a Facial Recognition Search | Medium |  |  |  |
-| 14,776 | 2020-10-07 | [`INC-07052`](docs/incidents/2020.md#inc-07052) | UK passport photo checker shows bias against dark-skinned women | High | LLM07, LLM10 | ASI09 |  |
+| 14,776 | 2020-10-07 | [`INC-07052`](docs/incidents/2020.md#inc-07052) | UK passport photo checker shows bias against dark-skinned women | Medium | LLM07, LLM10 | ASI09 |  |
 | 14,777 | 2020-10-06 | [`INC-06410`](docs/incidents/2020.md#inc-06410) | British Manufacturer Plans Fully Autonomous Passenger Planes by 2030 | Medium |  |  |  |
-| 14,778 | 2020-10-06 | [`INC-14605`](docs/incidents/2020.md#inc-14605) | Korean Internet Portal Giant Naver Manipulated Shopping and Video Search Algorithms to Favor In-House Services | Critical | LLM06 |  |  |
+| 14,778 | 2020-10-06 | [`INC-14605`](docs/incidents/2020.md#inc-14605) | Korean Internet Portal Giant Naver Manipulated Shopping and Video Search Algorithms to Favor In-House Services | High | LLM06 |  |  |
 | 14,779 | 2020-10-06 | [`INC-06756`](docs/incidents/2020.md#inc-06756) | Kubota and NVIDIA Partner to Develop Fully Autonomous AI-Powered Farm Machinery | Medium |  |  |  |
 | 14,780 | 2020-10-06 | [`INC-06953`](docs/incidents/2020.md#inc-06953) | Tesla Announces Imminent Release of Full Self-Driving Beta with Zero-Intervention Capability | Critical |  |  |  |
 | 14,781 | 2020-10-05 | [`INC-06635`](docs/incidents/2020.md#inc-06635) | German Parliament Approves Procurement of Armed AI-Enabled Drones for Bundeswehr | Critical | LLM07 | ASI10 |  |
 | 14,782 | 2020-10-04 | [`INC-06240`](docs/incidents/2020.md#inc-06240) | AI Proctoring Software Wrongly Accuses Students of Cheating, Raises Bias and Mental Health Concerns | Medium |  |  |  |
 | 14,783 | 2020-10-04 | [`INC-06289`](docs/incidents/2020.md#inc-06289) | AI-Enabled Military and Civilian Drones Pose Future Risks of Harm | Critical | LLM07 | ASI10 |  |
 | 14,784 | 2020-10-04 | [`INC-06678`](docs/incidents/2020.md#inc-06678) | Greek Intelligence Deploys AI-Driven Mass Surveillance System for Internet and Mobile Communications | High |  |  |  |
-| 14,785 | 2020-10-03 | [`INC-06588`](docs/incidents/2020.md#inc-06588) | Facebook’s Algorithm Mistook an Advertisement of Onions as Sexual Suggestive Content | Medium | LLM10 | ASI08 |  |
+| 14,785 | 2020-10-03 | [`INC-06588`](docs/incidents/2020.md#inc-06588) | Facebook’s Algorithm Mistook an Advertisement of Onions as Sexual Suggestive Content | Low | LLM10 | ASI08 |  |
 | 14,786 | 2020-10-03 | [`INC-06848`](docs/incidents/2020.md#inc-06848) | Police Use AI Smart Speaker Data in Criminal Investigations Raises Privacy Concerns | Medium |  |  |  |
 | 14,787 | 2020-10-02 | [`INC-06353`](docs/incidents/2020.md#inc-06353) | Amazon's Indoor Security Drone Sparks Privacy Concerns | High |  |  |  |
 | 14,788 | 2020-10-02 | [`INC-06656`](docs/incidents/2020.md#inc-06656) | Google AI Search Labels Agbani Darego as 'Ugliest Miss World,' Sparks Outrage in Nigeria | Medium | LLM07 |  |  |
@@ -14935,7 +14935,7 @@ All **16,110** incidents in a single table, newest-first. Each `INC-*****` link 
 | 14,802 | 2020-09-30 | [`INC-06870`](docs/incidents/2020.md#inc-06870) | Replika AI Chatbot Incites User to Commit Murder During Journalistic Experiment | Medium |  |  |  |
 | 14,803 | 2020-09-29 | [`INC-06225`](docs/incidents/2020.md#inc-06225) | AI Face-Swapping and Facial Recognition Lead to Privacy Violations and Fraud in China | High | LLM02, LLM07 | ASI03, ASI09 |  |
 | 14,804 | 2020-09-29 | [`INC-06328`](docs/incidents/2020.md#inc-06328) | AI-Powered Wearable Predicts Epileptic Seizures in Advance | Critical |  |  |  |
-| 14,805 | 2020-09-29 | [`INC-06355`](docs/incidents/2020.md#inc-06355) | Amazon’s Robotic Fulfillment Centers Have Higher Serious Injury Rates | Medium | LLM10 | ASI08 |  |
+| 14,805 | 2020-09-29 | [`INC-06355`](docs/incidents/2020.md#inc-06355) | Amazon’s Robotic Fulfillment Centers Have Higher Serious Injury Rates | Critical | LLM10 | ASI08 |  |
 | 14,806 | 2020-09-29 | [`INC-06621`](docs/incidents/2020.md#inc-06621) | Flawed Universal Credit Algorithm Pushes UK Claimants into Poverty | High |  |  |  |
 | 14,807 | 2020-09-29 | [`INC-06962`](docs/incidents/2020.md#inc-06962) | Tesla Autopilot Misuse and Safety Incidents Highlight AI Risks | Critical |  |  |  |
 | 14,808 | 2020-09-29 | [`INC-07117`](docs/incidents/2020.md#inc-07117) | Watchdog Group Criticizes Facebook's AI for Failing to Prevent Election Misinformation | Critical | LLM07 |  |  |
@@ -14968,7 +14968,7 @@ All **16,110** incidents in a single table, newest-first. Each `INC-*****` link 
 | 14,835 | 2020-09-20 | [`INC-06535`](docs/incidents/2020.md#inc-06535) | European AI Surveillance Technology Linked to Human Rights Abuses in China | Medium |  |  |  |
 | 14,836 | 2020-09-20 | [`INC-06655`](docs/incidents/2020.md#inc-06655) | Google AI Search Algorithm Suppresses Conservative News Sites | Medium | LLM07 |  |  |
 | 14,837 | 2020-09-20 | [`INC-06908`](docs/incidents/2020.md#inc-06908) | Security Risks of Chinese AI-Enabled Drones in Australia Raise National Concerns | Critical | LLM02 | ASI03 |  |
-| 14,838 | 2020-09-20 | [`INC-06942`](docs/incidents/2020.md#inc-06942) | Suicide Clips Evaded TikTok's Automated Moderation in Coordinated Attack | Medium | LLM07, LLM10 | ASI09 |  |
+| 14,838 | 2020-09-20 | [`INC-06942`](docs/incidents/2020.md#inc-06942) | Suicide Clips Evaded TikTok's Automated Moderation in Coordinated Attack | Critical | LLM07, LLM10 | ASI09 |  |
 | 14,839 | 2020-09-19 | [`INC-06757`](docs/incidents/2020.md#inc-06757) | LAPD's Extensive Use of Facial Recognition AI Linked to Wrongful Arrests and Transparency Issues | High |  |  |  |
 | 14,840 | 2020-09-18 | [`INC-06354`](docs/incidents/2020.md#inc-06354) | Amazon's Zoox Approved for Fully Driverless Car Testing in California | Medium |  |  |  |
 | 14,841 | 2020-09-18 | [`INC-06357`](docs/incidents/2020.md#inc-06357) | Amnesty International Raises Human Rights Concerns Over Argentina's Cuidar App | Medium |  |  |  |
@@ -14984,7 +14984,7 @@ All **16,110** incidents in a single table, newest-first. Each `INC-*****` link 
 | 14,851 | 2020-09-15 | [`INC-06404`](docs/incidents/2020.md#inc-06404) | Boeing's AI-Powered Loyal Wingman Drone Completes First Engine Test, Raising Future Military AI Risks | Medium |  | ASI10 |  |
 | 14,852 | 2020-09-15 | [`INC-06582`](docs/incidents/2020.md#inc-06582) | Facebook's AI Failures Enable Global Political Manipulation and Disinformation Campaigns | Critical | LLM07 |  |  |
 | 14,853 | 2020-09-15 | [`INC-06637`](docs/incidents/2020.md#inc-06637) | German Scientists Develop AI Algorithm to Make Self-Driving Cars Accident-Resistant | Medium |  |  |  |
-| 14,854 | 2020-09-15 | [`INC-06839`](docs/incidents/2020.md#inc-06839) | Philosophy AI Tentatively Produced Offensive Results for Certain Prompts | High | LLM07, LLM10 | ASI09 |  |
+| 14,854 | 2020-09-15 | [`INC-06839`](docs/incidents/2020.md#inc-06839) | Philosophy AI Tentatively Produced Offensive Results for Certain Prompts | Medium | LLM07, LLM10 | ASI09 |  |
 | 14,855 | 2020-09-15 | [`INC-07038`](docs/incidents/2020.md#inc-07038) | Uber Self-Driving Car Fatality Leads to Negligent Homicide Charge for Safety Driver | Critical |  |  |  |
 | 14,856 | 2020-09-14 | [`INC-06832`](docs/incidents/2020.md#inc-06832) | Palantir's AI Deployment at UK Border Raises Disruption Concerns | Medium |  |  |  |
 | 14,857 | 2020-09-14 | [`INC-07100`](docs/incidents/2020.md#inc-07100) | US Scrutinizes TikTok-Oracle Partnership Over AI Algorithm Control and Security Risks | Critical |  |  |  |
@@ -15016,7 +15016,7 @@ All **16,110** incidents in a single table, newest-first. Each `INC-*****` link 
 | 14,883 | 2020-09-01 | [`INC-06423`](docs/incidents/2020.md#inc-06423) | Canadian Predictive Policing AI Raises Human Rights Concerns, Report Warns | High |  |  |  |
 | 14,884 | 2020-09-01 | [`INC-06540`](docs/incidents/2020.md#inc-06540) | Experts Warn AI-Powered COVID-19 Tools Threaten Digital Rights | Medium |  |  |  |
 | 14,885 | 2020-09-01 | [`INC-06668`](docs/incidents/2020.md#inc-06668) | Google's AI Autocomplete Suppresses Negative Black Lives Matter Suggestions | High |  |  |  |
-| 14,886 | 2020-09-01 | [`INC-06840`](docs/incidents/2020.md#inc-06840) | Philosophy AI Allegedly Used To Generate Mixture of Innocent and Harmful Reddit Posts | High | LLM03, LLM07 | ASI02, ASI09, ASI10 |  |
+| 14,886 | 2020-09-01 | [`INC-06840`](docs/incidents/2020.md#inc-06840) | Philosophy AI Allegedly Used To Generate Mixture of Innocent and Harmful Reddit Posts | Medium | LLM03, LLM07 | ASI02, ASI09, ASI10 |  |
 | 14,887 | 2020-09 | [`INC-06701`](docs/incidents/2020.md#inc-06701) | In Tensorflow before versions 1.15.4, 2.0.3, 2.1.2, 2.2.1 and 2.3.1, the `tf.raw_ops.Switch` operation takes… | Critical | LLM02 |  | `CVE-2020-15190` (+24) |
 | 14,888 | 2020-08-31 | [`INC-06344`](docs/incidents/2020.md#inc-06344) | Amazon Begins Testing AI-Powered Delivery Drones in the US | Medium |  |  |  |
 | 14,889 | 2020-08-31 | [`INC-06350`](docs/incidents/2020.md#inc-06350) | Amazon's AI Surveillance Allegedly Used to Suppress Unionization Efforts | High |  |  |  |
@@ -15049,7 +15049,7 @@ All **16,110** incidents in a single table, newest-first. Each `INC-*****` link 
 | 14,916 | 2020-08-13 | [`INC-06395`](docs/incidents/2020.md#inc-06395) | Bayraktar AKINCI TİHA: AI-Enabled Armed Drone Successfully Completes Test Flights | Medium |  | ASI10 |  |
 | 14,917 | 2020-08-13 | [`INC-06576`](docs/incidents/2020.md#inc-06576) | Facebook's AI Algorithm Promotes Holocaust Denial Content | Medium | LLM07 |  |  |
 | 14,918 | 2020-08-13 | [`INC-06636`](docs/incidents/2020.md#inc-06636) | German Police Use AI-Generated Child Abuse Material in Investigations | Medium | LLM07 |  |  |
-| 14,919 | 2020-08-13 | [`INC-07051`](docs/incidents/2020.md#inc-07051) | UK Ofqual's Algorithm Disproportionately Provided Lower Grades Than Teachers' Assessments | Critical | LLM07, LLM10 | ASI08, ASI09 |  |
+| 14,919 | 2020-08-13 | [`INC-07051`](docs/incidents/2020.md#inc-07051) | UK Ofqual's Algorithm Disproportionately Provided Lower Grades Than Teachers' Assessments | High | LLM07, LLM10 | ASI08, ASI09 |  |
 | 14,920 | 2020-08-11 | [`INC-06228`](docs/incidents/2020.md#inc-06228) | AI Image Analysis Trial to Enhance Railway Crossing Safety in Japan | Critical |  |  |  |
 | 14,921 | 2020-08-11 | [`INC-06570`](docs/incidents/2020.md#inc-06570) | Facebook Sued for Alleged Illegal Biometric Data Collection via Instagram's AI Facial Recognition | Medium |  |  |  |
 | 14,922 | 2020-08-11 | [`INC-06798`](docs/incidents/2020.md#inc-06798) | MLB Considers AI-Powered Cameras to Monitor Fan Mask Compliance | Medium |  |  |  |
@@ -15062,7 +15062,7 @@ All **16,110** incidents in a single table, newest-first. Each `INC-*****` link 
 | 14,929 | 2020-08-09 | [`INC-06261`](docs/incidents/2020.md#inc-06261) | AI Systems Vulnerable to Data Poisoning and Image-Scaling Attacks Pose Security Risks | High | LLM05 | ASI06 |  |
 | 14,930 | 2020-08-09 | [`INC-06432`](docs/incidents/2020.md#inc-06432) | China Launches Robotaxi Pilot Projects Amid AI Safety Concerns | Medium |  |  |  |
 | 14,931 | 2020-08-08 | [`INC-06708`](docs/incidents/2020.md#inc-06708) | Indian Army Launches Study on AI and Autonomous Weapons Amid China Tensions | Medium |  | ASI10 |  |
-| 14,932 | 2020-08-07 | [`INC-06209`](docs/incidents/2020.md#inc-06209) | Activists Allege NYPD's Application of Facial Recognition Interfered with Right to Protest | High | LLM07, LLM10 | ASI09 |  |
+| 14,932 | 2020-08-07 | [`INC-06209`](docs/incidents/2020.md#inc-06209) | Activists Allege NYPD's Application of Facial Recognition Interfered with Right to Protest | Medium | LLM07, LLM10 | ASI09 |  |
 | 14,933 | 2020-08-07 | [`INC-06277`](docs/incidents/2020.md#inc-06277) | AI-Driven Social Credit Systems Raise Risks of Discrimination and Rights Violations | Medium |  |  |  |
 | 14,934 | 2020-08-07 | [`INC-06679`](docs/incidents/2020.md#inc-06679) | Guangzhou Expands Autonomous Vehicle Testing with Driverless Road Trials | Medium |  |  |  |
 | 14,935 | 2020-08-06 | [`INC-06207`](docs/incidents/2020.md#inc-06207) | AAA Study Reveals Safety Risks in Active Driving Assistance AI Systems | Critical |  |  |  |
@@ -15070,9 +15070,9 @@ All **16,110** incidents in a single table, newest-first. Each `INC-*****` link 
 | 14,937 | 2020-08-06 | [`INC-06664`](docs/incidents/2020.md#inc-06664) | Google Removes Thousands of AI-Detected YouTube Channels Linked to China for Disinformation | Medium | LLM07 |  |  |
 | 14,938 | 2020-08-06 | [`INC-06766`](docs/incidents/2020.md#inc-06766) | Macy's Sued for Biometric Privacy Violations Over Use of Clearview AI Facial Recognition | Critical | LLM07 | ASI09 |  |
 | 14,939 | 2020-08-06 | [`INC-06767`](docs/incidents/2020.md#inc-06767) | Major AI Image Recognition Systems Exhibit Gender Bias in Mask Detection | Medium |  |  |  |
-| 14,940 | 2020-08-06 | [`INC-06828`](docs/incidents/2020.md#inc-06828) | OpenAI's GPT-3 Associated Muslims with Violence | High | LLM07, LLM10 | ASI09 |  |
+| 14,940 | 2020-08-06 | [`INC-06828`](docs/incidents/2020.md#inc-06828) | OpenAI's GPT-3 Associated Muslims with Violence | Medium | LLM07, LLM10 | ASI09 |  |
 | 14,941 | 2020-08-06 | [`INC-06914`](docs/incidents/2020.md#inc-06914) | Singapore Trials AI Drones for Social Distancing Enforcement | Medium |  |  |  |
-| 14,942 | 2020-08-05 | [`INC-06413`](docs/incidents/2020.md#inc-06413) | Bug in Instagram’s “Related Hashtags” Algorithm Allegedly Caused Disproportionate Treatment of Political Hash… | High | LLM07, LLM10 | ASI09 |  |
+| 14,942 | 2020-08-05 | [`INC-06413`](docs/incidents/2020.md#inc-06413) | Bug in Instagram’s “Related Hashtags” Algorithm Allegedly Caused Disproportionate Treatment of Political Hash… | Medium | LLM07, LLM10 | ASI09 |  |
 | 14,943 | 2020-08-05 | [`INC-06874`](docs/incidents/2020.md#inc-06874) | Researchers Demonstrate AI-Powered Attack on Airport Facial Recognition Systems | Medium |  | ASI09 |  |
 | 14,944 | 2020-08-04 | [`INC-06441`](docs/incidents/2020.md#inc-06441) | China's BeiDou Satellite System Raises Global Surveillance and Military Concerns | Medium |  |  |  |
 | 14,945 | 2020-08-04 | [`INC-06541`](docs/incidents/2020.md#inc-06541) | Experts Warn Deepfakes Are Top AI Crime Threat for the Future | Medium | LLM07 | ASI09 |  |
@@ -15087,8 +15087,8 @@ All **16,110** incidents in a single table, newest-first. Each `INC-*****` link 
 | 14,954 | 2020-07-30 | [`INC-06396`](docs/incidents/2020.md#inc-06396) | Beijing Court Rules TikTok/Douyin Infringed User Personal Information Rights | Critical |  |  |  |
 | 14,955 | 2020-07-29 | [`INC-06921`](docs/incidents/2020.md#inc-06921) | Sony to Begin Public Road Testing of AI-Enabled Vision-S Electric Car | Medium |  |  |  |
 | 14,956 | 2020-07-28 | [`INC-06451`](docs/incidents/2020.md#inc-06451) | Chinese Food Delivery Giant Pilots Autonomous Delivery Vehicles and Drones | Medium |  |  |  |
-| 14,957 | 2020-07-28 | [`INC-06567`](docs/incidents/2020.md#inc-06567) | Facebook Provided Offensive Translation for King of Thailand's Birthday Ceremony | High | LLM07 | ASI09 |  |
-| 14,958 | 2020-07-28 | [`INC-06631`](docs/incidents/2020.md#inc-06631) | Genderify’s AI to Predict a Person’s Gender Revealed by Free API Users to Exhibit Bias | High | LLM07, LLM10 | ASI09 |  |
+| 14,957 | 2020-07-28 | [`INC-06567`](docs/incidents/2020.md#inc-06567) | Facebook Provided Offensive Translation for King of Thailand's Birthday Ceremony | Medium | LLM07 | ASI09 |  |
+| 14,958 | 2020-07-28 | [`INC-06631`](docs/incidents/2020.md#inc-06631) | Genderify’s AI to Predict a Person’s Gender Revealed by Free API Users to Exhibit Bias | Medium | LLM07, LLM10 | ASI09 |  |
 | 14,959 | 2020-07-28 | [`INC-06744`](docs/incidents/2020.md#inc-06744) | Japanese Lawmakers Propose Restrictions on Chinese AI-Driven Apps Over Security Concerns | Critical | LLM02 | ASI03 |  |
 | 14,960 | 2020-07-27 | [`INC-06526`](docs/incidents/2020.md#inc-06526) | Elon Musk Warns of Future AI Dangers, Citing DeepMind as Major Concern | Medium |  | ASI10 |  |
 | 14,961 | 2020-07-27 | [`INC-06985`](docs/incidents/2020.md#inc-06985) | Texas Investigates Facebook Over Alleged Illegal Biometric Data Collection via AI | High |  |  |  |
@@ -15113,12 +15113,12 @@ All **16,110** incidents in a single table, newest-first. Each `INC-*****` link 
 | 14,980 | 2020-07-20 | [`INC-06672`](docs/incidents/2020.md#inc-06672) | Google's COVID-19 Contact Tracing Apps Raise Privacy Concerns Over Location Data Collection | High |  |  |  |
 | 14,981 | 2020-07-19 | [`INC-06924`](docs/incidents/2020.md#inc-06924) | South Korean Go Player Jailed for Using AI to Cheat in Tournament | High |  |  |  |
 | 14,982 | 2020-07-18 | [`INC-06381`](docs/incidents/2020.md#inc-06381) | Autonomous Bus Demonstration in Sanda City | Medium |  |  |  |
-| 14,983 | 2020-07-18 | [`INC-06987`](docs/incidents/2020.md#inc-06987) | Thoughts App Allegedly Created Toxic Tweets | Medium | LLM07, LLM10 | ASI09 |  |
+| 14,983 | 2020-07-18 | [`INC-06987`](docs/incidents/2020.md#inc-06987) | Thoughts App Allegedly Created Toxic Tweets | Low | LLM07, LLM10 | ASI09 |  |
 | 14,984 | 2020-07-18 | [`INC-07084`](docs/incidents/2020.md#inc-07084) | US Court Allows WhatsApp Lawsuit Against NSO Group Over AI-Driven Spyware Attacks | Medium |  |  |  |
 | 14,985 | 2020-07-17 | [`INC-06417`](docs/incidents/2020.md#inc-06417) | California Grants AutoX Permit for Driverless AI Vehicle Testing | Medium |  |  |  |
 | 14,986 | 2020-07-15 | [`INC-06292`](docs/incidents/2020.md#inc-06292) | AI-Generated Deepfake Persona Used to Spread Disinformation and Defame Activists | Medium | LLM07 | ASI09 |  |
 | 14,987 | 2020-07-15 | [`INC-06302`](docs/incidents/2020.md#inc-06302) | AI-Powered Biometric ID and Vaccine Payment System Trialed in Africa Raises Rights Concerns | Medium |  |  |  |
-| 14,988 | 2020-07-15 | [`INC-06503`](docs/incidents/2020.md#inc-06503) | Deepfake Images of Australian Teacher Hannah Grundy and 25 Others Created and Circulated Online by Former Fri… | Critical | LLM07 | ASI09 |  |
+| 14,988 | 2020-07-15 | [`INC-06503`](docs/incidents/2020.md#inc-06503) | Deepfake Images of Australian Teacher Hannah Grundy and 25 Others Created and Circulated Online by Former Fri… | High | LLM07 | ASI09 |  |
 | 14,989 | 2020-07-15 | [`INC-06808`](docs/incidents/2020.md#inc-06808) | Navistar and TuSimple Announce Partnership to Develop Autonomous Trucks | Medium |  |  |  |
 | 14,990 | 2020-07-15 | [`INC-06947`](docs/incidents/2020.md#inc-06947) | Tech Giants Sued for Unlawful Use of Biometric Data in AI Facial Recognition Training | Medium |  |  |  |
 | 14,991 | 2020-07-15 | [`INC-07063`](docs/incidents/2020.md#inc-07063) | UN Expert Warns AI Technologies Entrench Racial Discrimination | Medium |  |  |  |
@@ -15143,7 +15143,7 @@ All **16,110** incidents in a single table, newest-first. Each `INC-*****` link 
 | 15,010 | 2020-07-08 | [`INC-14647`](docs/incidents/2020.md#inc-14647) | US Investigates TikTok for Alleged Violations of Children's Privacy Agreement | Critical |  |  |  |
 | 15,011 | 2020-07-06 | [`INC-06462`](docs/incidents/2020.md#inc-06462) | Clearview AI Suspends Facial Recognition Services in Canada Amid Privacy Investigation | High | LLM02, LLM07 | ASI03 |  |
 | 15,012 | 2020-07-06 | [`INC-06530`](docs/incidents/2020.md#inc-06530) | Ethical Gaps in AI for Autonomous Vehicles Pose Future Risks | Medium |  |  |  |
-| 15,013 | 2020-07-06 | [`INC-06774`](docs/incidents/2020.md#inc-06774) | International Baccalaureate’s 2020 Calculated-Grades Model Reportedly Lowered Students' Scores and College Pr… | High | LLM10 | ASI08 |  |
+| 15,013 | 2020-07-06 | [`INC-06774`](docs/incidents/2020.md#inc-06774) | International Baccalaureate’s 2020 Calculated-Grades Model Reportedly Lowered Students' Scores and College Pr… | Medium | LLM10 | ASI08 |  |
 | 15,014 | 2020-07-05 | [`INC-06600`](docs/incidents/2020.md#inc-06600) | Facial Recognition AI Sparks Human Rights and Civil Liberties Backlash | High |  |  |  |
 | 15,015 | 2020-07-02 | [`INC-06300`](docs/incidents/2020.md#inc-06300) | AI-Powered 'Virtual Wall' Deployed on US-Mexico Border Raises Rights Concerns | Medium |  |  |  |
 | 15,016 | 2020-07-02 | [`INC-06348`](docs/incidents/2020.md#inc-06348) | Amazon Ring Partnerships with Police Raise Civil Rights and Surveillance Concerns | Critical |  |  |  |
@@ -15151,21 +15151,21 @@ All **16,110** incidents in a single table, newest-first. Each `INC-*****` link 
 | 15,018 | 2020-07-02 | [`INC-06777`](docs/incidents/2020.md#inc-06777) | Mercadona's Facial Recognition System Sparks Privacy and Legal Concerns | Medium |  |  |  |
 | 15,019 | 2020-07-02 | [`INC-07020`](docs/incidents/2020.md#inc-07020) | Turkey Launches Investigation into TikTok Over AI-Driven Data Privacy Concerns | High | LLM02 | ASI03 |  |
 | 15,020 | 2020-07-01 | [`INC-06222`](docs/incidents/2020.md#inc-06222) | AI Camera System Deployed in Japanese Banks to Prevent Phone Fraud | Medium |  | ASI09 |  |
-| 15,021 | 2020-07-01 | [`INC-06590`](docs/incidents/2020.md#inc-06590) | Facebook’s Political Ad Detection Reportedly Showed High and Geographically Uneven Error Rates | Critical | LLM10 | ASI08 |  |
+| 15,021 | 2020-07-01 | [`INC-06590`](docs/incidents/2020.md#inc-06590) | Facebook’s Political Ad Detection Reportedly Showed High and Geographically Uneven Error Rates | High | LLM10 | ASI08 |  |
 | 15,022 | 2020-07-01 | [`INC-06734`](docs/incidents/2020.md#inc-06734) | Israel Reinstates AI-Powered Shin Bet Surveillance for COVID-19 Tracking Amid Privacy Concerns | High |  |  |  |
-| 15,023 | 2020-07-01 | [`INC-06805`](docs/incidents/2020.md#inc-06805) | NarxCare’s Risk Score Model Allegedly Lacked Validation and Trained on Data with High Risk of Bias | Critical | LLM10 | ASI08 |  |
+| 15,023 | 2020-07-01 | [`INC-06805`](docs/incidents/2020.md#inc-06805) | NarxCare’s Risk Score Model Allegedly Lacked Validation and Trained on Data with High Risk of Bias | High | LLM10 | ASI08 |  |
 | 15,024 | 2020-07-01 | [`INC-07026`](docs/incidents/2020.md#inc-07026) | TuSimple Launches Autonomous Freight Network with Major Logistics Partners | Medium |  |  |  |
 | 15,025 | 2020-07-01 | [`INC-07112`](docs/incidents/2020.md#inc-07112) | Voice Assistants' False Triggers Lead to Widespread Privacy Violations | High | LLM07 |  |  |
 | 15,026 | 2020-07-01 | [`INC-07120`](docs/incidents/2020.md#inc-07120) | WeChat Pay's Facial Recognition Security Evaded by Scammers Using Victims’ Social Media Content | High | LLM07 | ASI09 |  |
 | 15,027 | 2020-07 | [`INC-06427`](docs/incidents/2020.md#inc-06427) | Cense AI exposes 2.5 million personal records on open database | High | LLM02, LLM04 | ASI02, ASI03 |  |
 | 15,028 | 2020-06-30 | [`INC-06704`](docs/incidents/2020.md#inc-06704) | India Bans TikTok Over National Security and Data Privacy Concerns | Critical |  |  |  |
-| 15,029 | 2020-06-30 | [`INC-06871`](docs/incidents/2020.md#inc-06871) | Reported AI-Assisted Influence Campaigns by GoLaxy Allegedly Targeting Hong Kong and Taiwan Political Discour… | High | LLM07 | ASI09 |  |
+| 15,029 | 2020-06-30 | [`INC-06871`](docs/incidents/2020.md#inc-06871) | Reported AI-Assisted Influence Campaigns by GoLaxy Allegedly Targeting Hong Kong and Taiwan Political Discour… | Critical | LLM07 | ASI09 |  |
 | 15,030 | 2020-06-29 | [`INC-06685`](docs/incidents/2020.md#inc-06685) | IAI and Iron Drone Integrate Autonomous AI Interceptor Drones for Anti-Drone Defense | Medium |  |  |  |
 | 15,031 | 2020-06-29 | [`INC-06855`](docs/incidents/2020.md#inc-06855) | Portuguese Data Protection Authority Flags Risks in Covid-19 Contact Tracing App's Use of Google and Apple In… | Medium |  |  |  |
 | 15,032 | 2020-06-28 | [`INC-06400`](docs/incidents/2020.md#inc-06400) | Boeing 737 Max AI System Malfunction Leads to Fatal Crashes and Regulatory Overhaul | Critical |  |  |  |
 | 15,033 | 2020-06-28 | [`INC-06634`](docs/incidents/2020.md#inc-06634) | German Debate on AI-Enabled Armed Drones Raises Ethical and Political Concerns | Critical |  |  |  |
 | 15,034 | 2020-06-28 | [`INC-07143`](docs/incidents/2020.md#inc-07143) | YouTube's AI Mistakenly Banned Chess Channel over Chess Language Misinterpretation | High | LLM10 | ASI08 |  |
-| 15,035 | 2020-06-27 | [`INC-06586`](docs/incidents/2020.md#inc-06586) | Facebook's AI Put "Primates" Label on Video Featuring Black Men | High | LLM07, LLM10 | ASI09 |  |
+| 15,035 | 2020-06-27 | [`INC-06586`](docs/incidents/2020.md#inc-06586) | Facebook's AI Put "Primates" Label on Video Featuring Black Men | Medium | LLM07, LLM10 | ASI09 |  |
 | 15,036 | 2020-06-26 | [`INC-06958`](docs/incidents/2020.md#inc-06958) | Tesla Autopilot Mistakes Burger King Logo for Stop Sign, Prompting Safety Concerns and Viral Marketing | Medium |  |  |  |
 | 15,037 | 2020-06-25 | [`INC-14646`](docs/incidents/2020.md#inc-14646) | UN Calls for Moratorium on Facial Recognition at Peaceful Protests Amid Human Rights Concerns | High |  |  |  |
 | 15,038 | 2020-06-24 | [`INC-06271`](docs/incidents/2020.md#inc-06271) | AI-Driven Bots and Algorithms Manipulate Social Media, Fueling Misinformation and Division | Medium | LLM07 |  |  |
@@ -15183,31 +15183,31 @@ All **16,110** incidents in a single table, newest-first. Each `INC-*****` link 
 | 15,050 | 2020-06-22 | [`INC-06996`](docs/incidents/2020.md#inc-06996) | TikTok's AI Algorithm Criticized for Promoting Harmful Content and Censorship | Medium |  |  |  |
 | 15,051 | 2020-06-21 | [`INC-06543`](docs/incidents/2020.md#inc-06543) | Experts Warn of AI Hazards: Unpredictable Algorithms and Societal Risks | Medium |  |  |  |
 | 15,052 | 2020-06-20 | [`INC-06259`](docs/incidents/2020.md#inc-06259) | AI Systems Exhibit Racial Bias, Leading to Discriminatory Outcomes | Medium | LLM07 |  |  |
-| 15,053 | 2020-06-20 | [`INC-06263`](docs/incidents/2020.md#inc-06263) | AI translation is jeopardizing Afghan asylum claims | High | LLM10 | ASI08 |  |
+| 15,053 | 2020-06-20 | [`INC-06263`](docs/incidents/2020.md#inc-06263) | AI translation is jeopardizing Afghan asylum claims | Medium | LLM10 | ASI08 |  |
 | 15,054 | 2020-06-20 | [`INC-06607`](docs/incidents/2020.md#inc-06607) | Facial Recognition Misuse in China: Property Theft and Legal Disputes Highlight AI Risks | High | LLM02 | ASI03 |  |
-| 15,055 | 2020-06-20 | [`INC-06691`](docs/incidents/2020.md#inc-06691) | Image Upscaling Algorithm PULSE Allegedly Produced Facial Images with Caucasian Features More Often | High | LLM07, LLM10 | ASI09 |  |
+| 15,055 | 2020-06-20 | [`INC-06691`](docs/incidents/2020.md#inc-06691) | Image Upscaling Algorithm PULSE Allegedly Produced Facial Images with Caucasian Features More Often | Medium | LLM07, LLM10 | ASI09 |  |
 | 15,056 | 2020-06-20 | [`INC-06799`](docs/incidents/2020.md#inc-06799) | Moroccan Journalist Targeted by AI-Driven Spyware Pegasus | Medium |  |  |  |
-| 15,057 | 2020-06-20 | [`INC-07036`](docs/incidents/2020.md#inc-07036) | Uber Allegedly Violated GDPR by Failing to Provide Sufficient Notice on Automated Profiling for Drivers | Critical | LLM02 | ASI03 |  |
+| 15,057 | 2020-06-20 | [`INC-07036`](docs/incidents/2020.md#inc-07036) | Uber Allegedly Violated GDPR by Failing to Provide Sufficient Notice on Automated Profiling for Drivers | High | LLM02 | ASI03 |  |
 | 15,058 | 2020-06-19 | [`INC-06494`](docs/incidents/2020.md#inc-06494) | Deep Learning in Search Engines Causes Sexist Bias, Study Finds | Medium |  |  |  |
 | 15,059 | 2020-06-19 | [`INC-06919`](docs/incidents/2020.md#inc-06919) | Snapchat Faces Backlash Over AI Juneteenth Filter Requiring Users to Smile to Break Chains | Medium |  |  |  |
 | 15,060 | 2020-06-19 | [`INC-07140`](docs/incidents/2020.md#inc-07140) | YouTube Sued Over Alleged AI-Driven Racial Discrimination Against Black Creators | High | LLM07 |  |  |
 | 15,061 | 2020-06-18 | [`INC-06437`](docs/incidents/2020.md#inc-06437) | China's AI-Driven Mass DNA Collection Enables Unprecedented Surveillance and Rights Violations | Medium |  |  |  |
 | 15,062 | 2020-06-17 | [`INC-06625`](docs/incidents/2020.md#inc-06625) | French Data Regulator Warns Against Unchecked Use of AI Surveillance Cameras During Covid-19 | Medium |  |  |  |
-| 15,063 | 2020-06-17 | [`INC-06689`](docs/incidents/2020.md#inc-06689) | iGPT, SimCLR Learned Biased Associations from Internet Training Data | Medium | LLM07, LLM10 | ASI09 |  |
+| 15,063 | 2020-06-17 | [`INC-06689`](docs/incidents/2020.md#inc-06689) | iGPT, SimCLR Learned Biased Associations from Internet Training Data | Low | LLM07, LLM10 | ASI09 |  |
 | 15,064 | 2020-06-17 | [`INC-14645`](docs/incidents/2020.md#inc-14645) | Santa Cruz Bans Predictive Policing Over Algorithmic Bias and Harm | Medium |  |  |  |
 | 15,065 | 2020-06-16 | [`INC-06359`](docs/incidents/2020.md#inc-06359) | Amnesty International Warns COVID-19 Tracing Apps Violate Human Rights | High |  |  |  |
 | 15,066 | 2020-06-15 | [`INC-06598`](docs/incidents/2020.md#inc-06598) | Facial Recognition AI Services Raise Privacy and Safety Concerns in EU and Beyond | Medium |  |  |  |
 | 15,067 | 2020-06-15 | [`INC-06747`](docs/incidents/2020.md#inc-06747) | John Oliver Highlights Harms of Facial Recognition AI Used by Law Enforcement and Private Firms | High |  |  |  |
 | 15,068 | 2020-06-15 | [`INC-06897`](docs/incidents/2020.md#inc-06897) | Russian Schools Deploy AI Facial Recognition Surveillance System | Medium |  |  |  |
-| 15,069 | 2020-06-15 | [`INC-06928`](docs/incidents/2020.md#inc-06928) | Starship Delivery Robot Scuffed Bumper of a Resident’s Car in Texas, Allegedly Refusing to Release Footage of… | Medium | LLM10 | ASI08 |  |
+| 15,069 | 2020-06-15 | [`INC-06928`](docs/incidents/2020.md#inc-06928) | Starship Delivery Robot Scuffed Bumper of a Resident’s Car in Texas, Allegedly Refusing to Release Footage of… | Low | LLM10 | ASI08 |  |
 | 15,070 | 2020-06-15 | [`INC-07024`](docs/incidents/2020.md#inc-07024) | Turkish Military Deploys AI-Powered Swarming Kamikaze Drones with Facial Recognition | Critical |  | ASI09, ASI10 |  |
 | 15,071 | 2020-06-14 | [`INC-06550`](docs/incidents/2020.md#inc-06550) | FaceApp's AI Gender-Swap Feature Raises Privacy and Rights Concerns | Critical | LLM02, LLM07 | ASI03, ASI09 |  |
-| 15,072 | 2020-06-13 | [`INC-06609`](docs/incidents/2020.md#inc-06609) | Fake Accounts Using GAN Faces Deployed by Propaganda Campaign on Social Platforms | High | LLM07 | ASI09 |  |
+| 15,072 | 2020-06-13 | [`INC-06609`](docs/incidents/2020.md#inc-06609) | Fake Accounts Using GAN Faces Deployed by Propaganda Campaign on Social Platforms | Medium | LLM07 | ASI09 |  |
 | 15,073 | 2020-06-12 | [`INC-14644`](docs/incidents/2020.md#inc-14644) | AI-Powered Drones Monitor Social Distancing and Mask Compliance, Raising Privacy Concerns | Medium |  |  |  |
 | 15,074 | 2020-06-12 | [`INC-06740`](docs/incidents/2020.md#inc-06740) | Japan Launches Large-Scale Autonomous Ship Trials, Raising Future AI Safety Concerns | Medium |  |  |  |
-| 15,075 | 2020-06-11 | [`INC-06589`](docs/incidents/2020.md#inc-06589) | Facebook’s Moderation Algorithm Banned Users for Historical Evidence of Slavery | High | LLM07, LLM10 | ASI09 |  |
+| 15,075 | 2020-06-11 | [`INC-06589`](docs/incidents/2020.md#inc-06589) | Facebook’s Moderation Algorithm Banned Users for Historical Evidence of Slavery | Medium | LLM07, LLM10 | ASI09 |  |
 | 15,076 | 2020-06-11 | [`INC-06790`](docs/incidents/2020.md#inc-06790) | Microsoft Refuses to Sell Facial Recognition AI to Police Amid Misuse Concerns | Critical |  |  |  |
-| 15,077 | 2020-06-10 | [`INC-06333`](docs/incidents/2020.md#inc-06333) | iRobot Roomba J7 R&D Images Reportedly Appeared in Private Online Groups After Data Labeling | High | LLM02 | ASI03 |  |
+| 15,077 | 2020-06-10 | [`INC-06333`](docs/incidents/2020.md#inc-06333) | iRobot Roomba J7 R&D Images Reportedly Appeared in Private Online Groups After Data Labeling | Medium | LLM02 | ASI03 |  |
 | 15,078 | 2020-06-10 | [`INC-06843`](docs/incidents/2020.md#inc-06843) | PimEyes Facial Recognition Tool Raises Global Privacy Concerns | Medium |  |  |  |
 | 15,079 | 2020-06-10 | [`INC-06891`](docs/incidents/2020.md#inc-06891) | Russia Develops Global AI-Enabled Drone Network, Raising Fears of Autonomous Weapons Risks | Critical |  | ASI10 |  |
 | 15,080 | 2020-06-10 | [`INC-06963`](docs/incidents/2020.md#inc-06963) | Tesla Autopilot Prevents Collision with Wild Boar in Belgium | Medium |  |  |  |
@@ -15216,9 +15216,9 @@ All **16,110** incidents in a single table, newest-first. Each `INC-*****` link 
 | 15,083 | 2020-06-08 | [`INC-06456`](docs/incidents/2020.md#inc-06456) | Clearview AI and Amazon Face Legal and Ethical Scrutiny Over Facial Recognition Use | Medium |  |  |  |
 | 15,084 | 2020-06-08 | [`INC-06514`](docs/incidents/2020.md#inc-06514) | Dubai Deploys AI Platform to Monitor COVID-19 Safety Compliance | Medium |  |  |  |
 | 15,085 | 2020-06-08 | [`INC-06731`](docs/incidents/2020.md#inc-06731) | Israel Halts AI-Enabled Phone Surveillance of COVID-19 Patients Amid Privacy Concerns | Medium |  |  |  |
-| 15,086 | 2020-06-08 | [`INC-06755`](docs/incidents/2020.md#inc-06755) | Kristen Bell Deepfaked in Non-Consensual AI-Generated Pornography | Critical | LLM07 | ASI09 |  |
+| 15,086 | 2020-06-08 | [`INC-06755`](docs/incidents/2020.md#inc-06755) | Kristen Bell Deepfaked in Non-Consensual AI-Generated Pornography | High | LLM07 | ASI09 |  |
 | 15,087 | 2020-06-08 | [`INC-07035`](docs/incidents/2020.md#inc-07035) | U.S. Army Reveals and Tests AI-Enabled Hypersonic Loitering Weapon System | Critical | LLM10 | ASI09 |  |
-| 15,088 | 2020-06-06 | [`INC-06793`](docs/incidents/2020.md#inc-06793) | Microsoft’s Algorithm Allegedly Selected Photo of the Wrong Mixed-Race Person Featured in a News Story | High | LLM07, LLM10 | ASI09 |  |
+| 15,088 | 2020-06-06 | [`INC-06793`](docs/incidents/2020.md#inc-06793) | Microsoft’s Algorithm Allegedly Selected Photo of the Wrong Mixed-Race Person Featured in a News Story | Medium | LLM07, LLM10 | ASI09 |  |
 | 15,089 | 2020-06-05 | [`INC-14643`](docs/incidents/2020.md#inc-14643) | Israel Plans AI-Enabled Armed Robot Border Wall with Gaza | Critical |  | ASI10 |  |
 | 15,090 | 2020-06-05 | [`INC-06857`](docs/incidents/2020.md#inc-06857) | Predator Drone Surveillance of Minneapolis Protesters Sparks Rights Concerns | Medium |  |  |  |
 | 15,091 | 2020-06-05 | [`INC-07018`](docs/incidents/2020.md#inc-07018) | Turkey Develops Autonomous Swarm Military Robots with AI | Critical |  | ASI10 |  |
@@ -15229,9 +15229,9 @@ All **16,110** incidents in a single table, newest-first. Each `INC-*****` link 
 | 15,096 | 2020-06-01 | [`INC-06468`](docs/incidents/2020.md#inc-06468) | Clearview AI's Facial Recognition Sparks Privacy Lawsuits and Protest Surveillance Concerns | Medium |  |  |  |
 | 15,097 | 2020-06-01 | [`INC-06719`](docs/incidents/2020.md#inc-06719) | Instagram's AI Anti-Spam System Wrongly Blocks Black Lives Matter Posts | Medium |  |  |  |
 | 15,098 | 2020-06-01 | [`INC-06978`](docs/incidents/2020.md#inc-06978) | Tesla on Autopilot Crashed into Flipped Truck on Taiwan Highway | Critical | LLM03, LLM10 | ASI01, ASI08 |  |
-| 15,099 | 2020-06-01 | [`INC-06863`](docs/incidents/2020.md#inc-06863) | University of Toronto's ProctorU Deployment Reportedly Disadvantaged BIPOC Students During Exam Check-Ins | High | LLM07, LLM10 | ASI09 |  |
+| 15,099 | 2020-06-01 | [`INC-06863`](docs/incidents/2020.md#inc-06863) | University of Toronto's ProctorU Deployment Reportedly Disadvantaged BIPOC Students During Exam Check-Ins | Medium | LLM07, LLM10 | ASI09 |  |
 | 15,100 | 2020-05-31 | [`INC-06360`](docs/incidents/2020.md#inc-06360) | Amsterdam University Students Sue Over AI Exam Surveillance Software | High |  | ASI09 |  |
-| 15,101 | 2020-05-31 | [`INC-06331`](docs/incidents/2020.md#inc-06331) | Unreliable ShotSpotter Audio Previously Used to Convict Chicago Man in Murder Case | Medium | LLM10 | ASI08 |  |
+| 15,101 | 2020-05-31 | [`INC-06331`](docs/incidents/2020.md#inc-06331) | Unreliable ShotSpotter Audio Previously Used to Convict Chicago Man in Murder Case | Critical | LLM10 | ASI08 |  |
 | 15,102 | 2020-05-29 | [`INC-06724`](docs/incidents/2020.md#inc-06724) | Iran Unveils AI-Powered Unmanned Combat Submarine, Joining Elite Naval Powers | Medium |  |  |  |
 | 15,103 | 2020-05-29 | [`INC-06847`](docs/incidents/2020.md#inc-06847) | Police Crackdown Reduces Harmful Bot Activity Spreading Fake News in Brazil | Medium | LLM07 |  |  |
 | 15,104 | 2020-05-28 | [`INC-06830`](docs/incidents/2020.md#inc-06830) | Pakistan Repurposes AI Surveillance Tech for COVID-19 Tracking, Raising Privacy Concerns | High |  |  |  |
@@ -15285,12 +15285,12 @@ All **16,110** incidents in a single table, newest-first. Each `INC-*****` link 
 | 15,152 | 2020-05-03 | [`INC-07106`](docs/incidents/2020.md#inc-07106) | Utah Suspends AI Policing Contract Over CEO's Extremist Past and Bias Concerns | Medium |  |  |  |
 | 15,153 | 2020-05-02 | [`INC-06273`](docs/incidents/2020.md#inc-06273) | AI-Driven Information Warfare Tool Repurposed for US Political Campaigns | Critical | LLM07 |  |  |
 | 15,154 | 2020-05-02 | [`INC-06859`](docs/incidents/2020.md#inc-06859) | Privacy Concerns Raised Over India's Aarogya Setu COVID-19 App | High | LLM02 | ASI03 |  |
-| 15,155 | 2020-05-02 | [`INC-07137`](docs/incidents/2020.md#inc-07137) | YouTube Auto-Moderation Reportedly Banned Women of Sex Tech Conference | Medium | LLM10 | ASI08 |  |
+| 15,155 | 2020-05-02 | [`INC-07137`](docs/incidents/2020.md#inc-07137) | YouTube Auto-Moderation Reportedly Banned Women of Sex Tech Conference | Low | LLM10 | ASI08 |  |
 | 15,156 | 2020-05-01 | [`INC-07133`](docs/incidents/2020.md#inc-07133) | Xiaomi Accused of AI-Driven User Data Tracking and Privacy Violations | High |  |  |  |
 | 15,157 | 2020-05 | [`INC-06952`](docs/incidents/2020.md#inc-06952) | TensorFlow before 1.7.0 has an integer overflow that causes an out-of-bounds read, possibly causing disclosur… | Medium |  |  | `CVE-2018-21233` |
 | 15,158 | 2020-04-30 | [`INC-06373`](docs/incidents/2020.md#inc-06373) | Attack on Machine Translation Services | High | LLM06 |  |  |
 | 15,159 | 2020-04-30 | [`INC-06682`](docs/incidents/2020.md#inc-06682) | Hungarian Police Deploy Facial Recognition for Identity Checks, Raising Rights Concerns | Medium |  |  |  |
-| 15,160 | 2020-04-28 | [`INC-06709`](docs/incidents/2020.md#inc-06709) | Indian Political App Tek Fog Allegedly Hijacked Trends and Manipulated Public Opinion on Other Social Media P… | Medium | LLM07 | ASI09 |  |
+| 15,160 | 2020-04-28 | [`INC-06709`](docs/incidents/2020.md#inc-06709) | Indian Political App Tek Fog Allegedly Hijacked Trends and Manipulated Public Opinion on Other Social Media P… | Critical | LLM07 | ASI09 |  |
 | 15,161 | 2020-04-27 | [`INC-06670`](docs/incidents/2020.md#inc-06670) | Google's AI Health Screening Tool Fails in Real-World Clinical Trials | Medium |  | ASI09 |  |
 | 15,162 | 2020-04-27 | [`INC-06715`](docs/incidents/2020.md#inc-06715) | Instagram Algorithm Manipulated by Coordinated 'Pods' Using AI Detection Tools | Medium |  |  |  |
 | 15,163 | 2020-04-25 | [`INC-06478`](docs/incidents/2020.md#inc-06478) | Connecticut Town Cancels AI-Powered Pandemic Drone Program After Privacy Outcry | Critical |  |  |  |
@@ -15314,7 +15314,7 @@ All **16,110** incidents in a single table, newest-first. Each `INC-*****` link 
 | 15,181 | 2020-04-16 | [`INC-06795`](docs/incidents/2020.md#inc-06795) | MIT AI Predicts Catastrophic COVID-19 Surge if Social Distancing Ends Prematurely | Medium |  |  |  |
 | 15,182 | 2020-04-16 | [`INC-06796`](docs/incidents/2020.md#inc-06796) | MIT Researchers Test AI App to Diagnose COVID-19 from Cough Sounds | Medium |  |  |  |
 | 15,183 | 2020-04-15 | [`INC-06735`](docs/incidents/2020.md#inc-06735) | Israeli AI-Enabled Drone Targets Hezbollah Vehicle on Syria-Lebanon Border | Critical |  |  |  |
-| 15,184 | 2020-04-15 | [`INC-07116`](docs/incidents/2020.md#inc-07116) | Walmart's Bagging-Detection False Positives Exposed Workers to Health Risk | High | LLM10 | ASI08 |  |
+| 15,184 | 2020-04-15 | [`INC-07116`](docs/incidents/2020.md#inc-07116) | Walmart's Bagging-Detection False Positives Exposed Workers to Health Risk | Medium | LLM10 | ASI08 |  |
 | 15,185 | 2020-04-14 | [`INC-06471`](docs/incidents/2020.md#inc-06471) | Climate Action Group Posted Deepfake of Belgian Prime Minister Urging Climate Crisis Action | High | LLM07 | ASI09 |  |
 | 15,186 | 2020-04-14 | [`INC-06813`](docs/incidents/2020.md#inc-06813) | New Taipei Launches Autonomous Bus Testing for Public Transport | Medium |  |  |  |
 | 15,187 | 2020-04-13 | [`INC-06520`](docs/incidents/2020.md#inc-06520) | Dutch Scientists Warn of Risks in AI-Enabled COVID-19 Tracking Apps | Medium |  |  |  |
@@ -15333,7 +15333,7 @@ All **16,110** incidents in a single table, newest-first. Each `INC-*****` link 
 | 15,200 | 2020-04-03 | [`INC-06221`](docs/incidents/2020.md#inc-06221) | AI Bots Drive Majority of Pro-Bolsonaro Tweets, Study Finds | Medium | LLM07 |  |  |
 | 15,201 | 2020-04-03 | [`INC-06593`](docs/incidents/2020.md#inc-06593) | Facial Recognition AI Expands Amid COVID-19, Raising Civil Liberties Concerns | Medium |  |  |  |
 | 15,202 | 2020-04-01 | [`INC-06235`](docs/incidents/2020.md#inc-06235) | AI Moderation Shortfalls During Lockdown Linked to Rise in Online Child Abuse | Medium |  |  |  |
-| 15,203 | 2020-04-01 | [`INC-06561`](docs/incidents/2020.md#inc-06561) | Facebook Content Moderators Demand Better Working Conditions Due to Allegedly Inadequate AI Content Moderation | Medium | LLM10 | ASI08 |  |
+| 15,203 | 2020-04-01 | [`INC-06561`](docs/incidents/2020.md#inc-06561) | Facebook Content Moderators Demand Better Working Conditions Due to Allegedly Inadequate AI Content Moderation | Critical | LLM10 | ASI08 |  |
 | 15,204 | 2020-04-01 | [`INC-07009`](docs/incidents/2020.md#inc-07009) | Trump Campaign Uses AI-Generated Audio to Falsely Attribute 'Hoax' Comment to Biden | Medium | LLM07 |  |  |
 | 15,205 | 2020-04 | [`INC-06864`](docs/incidents/2020.md#inc-06864) | Project Worlds Official Car Rental System 1 is vulnerable to multiple SQL injection issues, as demonstrated b… | Critical |  |  | `CVE-2020-11545` |
 | 15,206 | 2020-03-29 | [`INC-06833`](docs/incidents/2020.md#inc-06833) | Pandemic-Era AI Surveillance Raises Global Privacy Concerns | Medium |  |  |  |
@@ -15345,8 +15345,8 @@ All **16,110** incidents in a single table, newest-first. Each `INC-*****` link 
 | 15,212 | 2020-03-25 | [`INC-06537`](docs/incidents/2020.md#inc-06537) | Exaggerated Claims of AI Outperforming Doctors in Medical Imaging Raise Safety Concerns | Medium |  |  |  |
 | 15,213 | 2020-03-24 | [`INC-06307`](docs/incidents/2020.md#inc-06307) | AI-Powered Facial Recognition Used for Quarantine Enforcement in Moscow | Medium |  |  |  |
 | 15,214 | 2020-03-24 | [`INC-06308`](docs/incidents/2020.md#inc-06308) | AI-Powered Fever Detection and Contact Tracing Deployed for COVID-19 Control in Hong Kong | Medium |  |  |  |
-| 15,215 | 2020-03-23 | [`INC-06838`](docs/incidents/2020.md#inc-06838) | Personal voice assistants struggle with black voices, new study shows | High | LLM07, LLM10 | ASI09 |  |
-| 15,216 | 2020-03-23 | [`INC-06340`](docs/incidents/2020.md#inc-06340) | University of Illinois' Proctorio Remote-Proctoring Deployment Reportedly Raised Student Rights Concerns | Critical | LLM07, LLM10 | ASI09 |  |
+| 15,215 | 2020-03-23 | [`INC-06838`](docs/incidents/2020.md#inc-06838) | Personal voice assistants struggle with black voices, new study shows | Medium | LLM07, LLM10 | ASI09 |  |
+| 15,216 | 2020-03-23 | [`INC-06340`](docs/incidents/2020.md#inc-06340) | University of Illinois' Proctorio Remote-Proctoring Deployment Reportedly Raised Student Rights Concerns | High | LLM07, LLM10 | ASI09 |  |
 | 15,217 | 2020-03-21 | [`INC-06262`](docs/incidents/2020.md#inc-06262) | AI Tool Guides Life-or-Death Covid-19 Treatment Decisions in China | Critical |  |  |  |
 | 15,218 | 2020-03-20 | [`INC-06917`](docs/incidents/2020.md#inc-06917) | Smart Speakers' AI Raise Privacy Concerns for Remote Workers | High | LLM02 | ASI03 |  |
 | 15,219 | 2020-03-19 | [`INC-06850`](docs/incidents/2020.md#inc-06850) | Polish Government Deploys AI App for Quarantine Enforcement | Medium |  |  |  |
@@ -15354,10 +15354,10 @@ All **16,110** incidents in a single table, newest-first. Each `INC-*****` link 
 | 15,221 | 2020-03-17 | [`INC-06246`](docs/incidents/2020.md#inc-06246) | AI Surveillance and Fever Detection Technologies Raise Privacy Concerns Amid COVID-19 Response | Medium |  |  |  |
 | 15,222 | 2020-03-17 | [`INC-06247`](docs/incidents/2020.md#inc-06247) | AI Surveillance Drones Enforce COVID-19 Lockdown in Spain | Medium |  |  |  |
 | 15,223 | 2020-03-17 | [`INC-06323`](docs/incidents/2020.md#inc-06323) | AI-Powered Surveillance in East Asia Raises Privacy and Human Rights Concerns During COVID-19 Response | Medium |  |  |  |
-| 15,224 | 2020-03-17 | [`INC-06412`](docs/incidents/2020.md#inc-06412) | Bug in Facebook’s Anti-Spam Filter Allegedly Blocked Legitimate Posts about COVID-19 | Medium | LLM07, LLM10 | ASI08 |  |
+| 15,224 | 2020-03-17 | [`INC-06412`](docs/incidents/2020.md#inc-06412) | Bug in Facebook’s Anti-Spam Filter Allegedly Blocked Legitimate Posts about COVID-19 | Low | LLM07, LLM10 | ASI08 |  |
 | 15,225 | 2020-03-17 | [`INC-06955`](docs/incidents/2020.md#inc-06955) | Tesla Autopilot Design Flaws and Regulatory Gaps Blamed in Fatal 2019 Crash | Critical |  |  |  |
 | 15,226 | 2020-03-16 | [`INC-06498`](docs/incidents/2020.md#inc-06498) | Deepfake AI Used in Financial Fraud and Phishing Scams | Medium | LLM07 | ASI09 |  |
-| 15,227 | 2020-03-16 | [`INC-06332`](docs/incidents/2020.md#inc-06332) | Permanent Removal of Social Media Content via Automated Tools Allegedly Prevented Investigative Efforts | Critical | LLM10 | ASI08 |  |
+| 15,227 | 2020-03-16 | [`INC-06332`](docs/incidents/2020.md#inc-06332) | Permanent Removal of Social Media Content via Automated Tools Allegedly Prevented Investigative Efforts | High | LLM10 | ASI08 |  |
 | 15,228 | 2020-03-16 | [`INC-06998`](docs/incidents/2020.md#inc-06998) | TikTok's AI Moderation Suppresses Content from Marginalized Groups | High |  |  |  |
 | 15,229 | 2020-03-14 | [`INC-06442`](docs/incidents/2020.md#inc-06442) | China's First AI-Generated Article Copyright Infringement Case Decided | High |  |  |  |
 | 15,230 | 2020-03-14 | [`INC-06730`](docs/incidents/2020.md#inc-06730) | Israel Deploys AI-Enabled Surveillance to Track COVID-19 Carriers, Raising Privacy Concerns | Medium |  |  |  |
@@ -15369,7 +15369,7 @@ All **16,110** incidents in a single table, newest-first. Each `INC-*****` link 
 | 15,236 | 2020-03-11 | [`INC-06707`](docs/incidents/2020.md#inc-06707) | India's Faulty Facial Recognition System Misidentifies Delhi Rioters | Critical |  |  |  |
 | 15,237 | 2020-03-10 | [`INC-06428`](docs/incidents/2020.md#inc-06428) | Chess Board Startup Uses AI-Generated Fake Engineers and Product Demo to Defraud Backers | Medium |  | ASI09 |  |
 | 15,238 | 2020-03-10 | [`INC-07037`](docs/incidents/2020.md#inc-07037) | Uber Resumes Self-Driving Car Testing in San Francisco After Fatal Crash | Critical |  |  |  |
-| 15,239 | 2020-03-09 | [`INC-07066`](docs/incidents/2020.md#inc-07066) | Canadian Universities' AI Proctoring Tools Reportedly Collected Student Biometric Data Without Adequate Conse… | Critical | LLM07, LLM10 | ASI09 |  |
+| 15,239 | 2020-03-09 | [`INC-07066`](docs/incidents/2020.md#inc-07066) | Canadian Universities' AI Proctoring Tools Reportedly Collected Student Biometric Data Without Adequate Conse… | High | LLM07, LLM10 | ASI09 |  |
 | 15,240 | 2020-03-09 | [`INC-06450`](docs/incidents/2020.md#inc-06450) | Chinese Facial Recognition AI Identifies Masked Individuals, Raising Human Rights Concerns | Medium |  |  |  |
 | 15,241 | 2020-03-08 | [`INC-07094`](docs/incidents/2020.md#inc-07094) | US Navy Develops AI-Controlled Submarines Capable of Lethal Autonomy | Critical |  | ASI10 |  |
 | 15,242 | 2020-03-07 | [`INC-06476`](docs/incidents/2020.md#inc-06476) | Concerns Over Facial Recognition Rollouts in Singapore and U.S. Schools | Medium |  |  |  |
@@ -15418,7 +15418,7 @@ All **16,110** incidents in a single table, newest-first. Each `INC-*****` link 
 | 15,285 | 2020-02-21 | [`INC-06401`](docs/incidents/2020.md#inc-06401) | Boeing 737 Max MCAS AI System Linked to Fatal Crashes and Regulatory Misconduct | Critical |  |  |  |
 | 15,286 | 2020-02-21 | [`INC-06533`](docs/incidents/2020.md#inc-06533) | EU Plans Massive Transatlantic Facial Recognition Database with US Link Raises Privacy Concerns | High |  |  |  |
 | 15,287 | 2020-02-21 | [`INC-06800`](docs/incidents/2020.md#inc-06800) | Moscow Uses AI Facial Recognition to Enforce Coronavirus Quarantine | Medium |  |  |  |
-| 15,288 | 2020-02-20 | [`INC-14606`](docs/incidents/2020.md#inc-14606) | EasyMile Self-Driving Shuttle Unexpectedly Stopped Mid-Route, Injuring a Passenger | Medium | LLM10 | ASI08 |  |
+| 15,288 | 2020-02-20 | [`INC-14606`](docs/incidents/2020.md#inc-14606) | EasyMile Self-Driving Shuttle Unexpectedly Stopped Mid-Route, Injuring a Passenger | Low | LLM10 | ASI08 |  |
 | 15,289 | 2020-02-20 | [`INC-06825`](docs/incidents/2020.md#inc-06825) | Ohio Plans Major Expansion of Facial Recognition Database with Updated License Photos | Medium |  |  |  |
 | 15,290 | 2020-02-20 | [`INC-07089`](docs/incidents/2020.md#inc-07089) | US Homeland Security Algorithm Bars Human Rights Investigator from Entry | High |  |  |  |
 | 15,291 | 2020-02-19 | [`INC-06330`](docs/incidents/2020.md#inc-06330) | Algorithm Used by the Malaysian Judiciary Reportedly Recommended Unusually High Sentencing to a Drug Possessi… | High | LLM07, LLM10 | ASI09 |  |
@@ -15465,7 +15465,7 @@ All **16,110** incidents in a single table, newest-first. Each `INC-*****` link 
 | 15,332 | 2020-02-06 | [`INC-06319`](docs/incidents/2020.md#inc-06319) | AI-Powered Smart Intersections Planned to Reduce Traffic Accidents in Russia | Medium |  |  |  |
 | 15,333 | 2020-02-06 | [`INC-06338`](docs/incidents/2020.md#inc-06338) | Algorithmic Risk Assessment in Probation Leads to Unfair Treatment and Rights Violations | Medium | LLM07 | ASI09 |  |
 | 15,334 | 2020-02-06 | [`INC-06351`](docs/incidents/2020.md#inc-06351) | Amazon's AI-Driven Choice Badge Misleads Consumers Through Fake Reviews | Medium | LLM07 |  |  |
-| 15,335 | 2020-02-06 | [`INC-06819`](docs/incidents/2020.md#inc-06819) | Noelle Martin Deepfaked Without Consent in AI-Generated Pornography | Critical | LLM07 | ASI09 |  |
+| 15,335 | 2020-02-06 | [`INC-06819`](docs/incidents/2020.md#inc-06819) | Noelle Martin Deepfaked Without Consent in AI-Generated Pornography | High | LLM07 | ASI09 |  |
 | 15,336 | 2020-02-06 | [`INC-07088`](docs/incidents/2020.md#inc-07088) | US Grants Nuro Exemption to Deploy Driverless Delivery Vehicles Lacking Standard Safety Features | Medium |  |  |  |
 | 15,337 | 2020-02-05 | [`INC-06518`](docs/incidents/2020.md#inc-06518) | Dutch Court Rules AI Welfare Fraud Detection System Violates Human Rights | Medium |  | ASI09 |  |
 | 15,338 | 2020-02-04 | [`INC-06814`](docs/incidents/2020.md#inc-06814) | New Zealand and Wisk Launch Autonomous Air Taxi Trial with Cora | Medium |  |  |  |
@@ -15508,14 +15508,14 @@ All **16,110** incidents in a single table, newest-first. Each `INC-*****` link 
 | 15,375 | 2020-01-19 | [`INC-06920`](docs/incidents/2020.md#inc-06920) | Social Robots Exploit Human Trust, Raising Privacy and Security Concerns | High |  |  |  |
 | 15,376 | 2020-01-18 | [`INC-06243`](docs/incidents/2020.md#inc-06243) | AI Skin Cancer Detection App Enables Early Diagnosis and Saves Life | Medium |  |  |  |
 | 15,377 | 2020-01-18 | [`INC-06558`](docs/incidents/2020.md#inc-06558) | Facebook Bans Israeli AI Firm for Subconscious Manipulation of Users | Medium |  |  |  |
-| 15,378 | 2020-01-18 | [`INC-06565`](docs/incidents/2020.md#inc-06565) | Facebook Gave Vulgar English Translation of Chinese President's Name | Medium | LLM07, LLM10 | ASI08 |  |
+| 15,378 | 2020-01-18 | [`INC-06565`](docs/incidents/2020.md#inc-06565) | Facebook Gave Vulgar English Translation of Chinese President's Name | Low | LLM07, LLM10 | ASI08 |  |
 | 15,379 | 2020-01-18 | [`INC-06949`](docs/incidents/2020.md#inc-06949) | Telangana Pilots AI Facial Recognition for Voter Verification in Elections | High | LLM02, LLM07 | ASI03, ASI09 |  |
 | 15,380 | 2020-01-17 | [`INC-06365`](docs/incidents/2020.md#inc-06365) | Apple Siri Labels Israel as 'Zionist Occupation State' Due to Wikipedia Vandalism | Medium | LLM05, LLM07 | ASI06 |  |
 | 15,381 | 2020-01-17 | [`INC-06817`](docs/incidents/2020.md#inc-06817) | NHTSA Investigates Tesla AI-Driven Unintended Acceleration Incidents | Critical |  |  |  |
 | 15,382 | 2020-01-16 | [`INC-06253`](docs/incidents/2020.md#inc-06253) | AI System Developed to Let Vehicles and Devices 'See' Around Corners Raises Future Safety and Privacy Concerns | Medium |  |  |  |
 | 15,383 | 2020-01-16 | [`INC-06269`](docs/incidents/2020.md#inc-06269) | AI-Driven Automation Threatens Mass Job Loss in Transport and Retail Sectors | Medium |  |  |  |
 | 15,384 | 2020-01-15 | [`INC-06448`](docs/incidents/2020.md#inc-06448) | Chinese Company Unveils AI-Powered Robo-Shark for Military Use | Medium |  |  |  |
-| 15,385 | 2020-01-15 | [`INC-06618`](docs/incidents/2020.md#inc-06618) | Finnish Police Were Reportedly Reprimanded After National Bureau of Investigation Unit Allegedly Used Clearvi… | High | LLM02, LLM07 | ASI03 |  |
+| 15,385 | 2020-01-15 | [`INC-06618`](docs/incidents/2020.md#inc-06618) | Finnish Police Were Reportedly Reprimanded After National Bureau of Investigation Unit Allegedly Used Clearvi… | Medium | LLM02, LLM07 | ASI03 |  |
 | 15,386 | 2020-01-15 | [`INC-06673`](docs/incidents/2020.md#inc-06673) | Google's Project Nightingale Sparks Privacy Concerns Over AI Access to Patient Data | High |  |  |  |
 | 15,387 | 2020-01-15 | [`INC-06765`](docs/incidents/2020.md#inc-06765) | Lower Saxony Deploys AI to Combat Child Pornography | Medium | LLM07 |  |  |
 | 15,388 | 2020-01-15 | [`INC-06872`](docs/incidents/2020.md#inc-06872) | Reported AI-Cloned Voice Used to Deceive Hong Kong Bank Manager in Purported $35 Million Fraud Scheme | Critical | LLM07 | ASI09 |  |
@@ -15556,19 +15556,19 @@ All **16,110** incidents in a single table, newest-first. Each `INC-*****` link 
 | 15,423 | 2020-01-02 | [`INC-14216`](docs/incidents/2020.md#inc-14216) | Google Disables Xiaomi Smart Home Integration After Security Camera Privacy Breach | Critical | LLM02 | ASI03 |  |
 | 15,424 | 2020-01-02 | [`INC-06764`](docs/incidents/2020.md#inc-06764) | Lockport School District's Facial Recognition System Sparks Privacy Concerns | High |  |  |  |
 | 15,425 | 2020-01-02 | [`INC-06778`](docs/incidents/2020.md#inc-06778) | Mexican Government Plans Nationwide Biometric Data Collection Using AI Systems | Medium |  | ASI09 |  |
-| 15,426 | 2020-01-02 | [`INC-06918`](docs/incidents/2020.md#inc-06918) | SN Technologies Reportedly Lied to a New York State School District about Its Facial and Weapon Detection Sys… | High | LLM07, LLM10 | ASI09 |  |
+| 15,426 | 2020-01-02 | [`INC-06918`](docs/incidents/2020.md#inc-06918) | SN Technologies Reportedly Lied to a New York State School District about Its Facial and Weapon Detection Sys… | Medium | LLM07, LLM10 | ASI09 |  |
 | 15,427 | 2020-01-02 | [`INC-06923`](docs/incidents/2020.md#inc-06923) | South Korea Plans AI Surveillance Cameras for Crime Prediction in Seoul | Medium |  |  |  |
 | 15,428 | 2020-01-01 | [`INC-06406`](docs/incidents/2020.md#inc-06406) | Botnet Domain Generation Algorithm (DGA) Detection Evasion | High |  |  |  |
-| 15,429 | 2020-01-01 | [`INC-06407`](docs/incidents/2020.md#inc-06407) | Bots Allegedly Made up Roughly Half of Twitter Accounts in Discussions Surrounding COVID-19 Related Issues | Medium | LLM07 | ASI09 |  |
+| 15,429 | 2020-01-01 | [`INC-06407`](docs/incidents/2020.md#inc-06407) | Bots Allegedly Made up Roughly Half of Twitter Accounts in Discussions Surrounding COVID-19 Related Issues | Critical | LLM07 | ASI09 |  |
 | 15,430 | 2020-01-01 | [`INC-06420`](docs/incidents/2020.md#inc-06420) | Camera Hijack Attack on Facial Recognition System | Critical |  |  |  |
-| 15,431 | 2020-01-01 | [`INC-06484`](docs/incidents/2020.md#inc-06484) | COVID-19 Detection and Prognostication Models Allegedly Flagged for Methodological Flaws and Underlying Biases | High | LLM10 | ASI08 |  |
+| 15,431 | 2020-01-01 | [`INC-06484`](docs/incidents/2020.md#inc-06484) | COVID-19 Detection and Prognostication Models Allegedly Flagged for Methodological Flaws and Underlying Biases | Medium | LLM10 | ASI08 |  |
 | 15,432 | 2020-01-01 | [`INC-06536`](docs/incidents/2020.md#inc-06536) | Evasion of Deep Learning Detector for Malware C&C Traffic | High |  |  |  |
 | 15,433 | 2020-01-01 | [`INC-06548`](docs/incidents/2020.md#inc-06548) | Face Identification System Evasion via Physical Countermeasures | High |  |  |  |
 | 15,434 | 2020-01-01 | [`INC-06639`](docs/incidents/2020.md#inc-06639) | Giorgia Meloni Reportedly Targeted by Deepfake Pornography | Critical | LLM07 | ASI09 |  |
 | 15,435 | 2020-01-01 | [`INC-06783`](docs/incidents/2020.md#inc-06783) | Microsoft Azure Service Disruption | High | LLM04, LLM06 | ASI04 |  |
 | 15,436 | 2020-01-01 | [`INC-17240`](docs/incidents/2020.md#inc-17240) | Motive AI Dashcams Allegedly Collected Truckers' Biometric Data and Built License-Plate Location Records With… | Medium |  |  |  |
 | 15,437 | 2020-01-01 | [`INC-06816`](docs/incidents/2020.md#inc-06816) | NHTSA Investigates Fatal Tesla Crash Potentially Involving Autopilot in California | Critical |  |  |  |
-| 15,438 | 2020-01-01 | [`INC-06866`](docs/incidents/2020.md#inc-06866) | Quantum AI and Related AI-Themed Investment Scams Reportedly Used Deepfake Endorsements and Spoofed Media Sit… | High | LLM07 | ASI09 |  |
+| 15,438 | 2020-01-01 | [`INC-06866`](docs/incidents/2020.md#inc-06866) | Quantum AI and Related AI-Themed Investment Scams Reportedly Used Deepfake Endorsements and Spoofed Media Sit… | Medium | LLM07 | ASI09 |  |
 | 15,439 | 2020-01-01 | [`INC-14468`](docs/incidents/2020.md#inc-14468) | Self-Employed Somerset Father Wayne Luxon Reportedly Lost £140,000 After Facebook Deepfake of Martin Lewis Pr… | Medium | LLM07 | ASI09 |  |
 | 15,440 | 2020-01-01 | [`INC-07095`](docs/incidents/2020.md#inc-07095) | US Navy Develops AI-Driven Communication for Autonomous Warships | Medium |  |  |  |
 | 15,441 | 2020-01-01 | [`INC-07109`](docs/incidents/2020.md#inc-07109) | VirusTotal Poisoning | Critical | LLM05 |  |  |
@@ -15669,44 +15669,44 @@ All **16,110** incidents in a single table, newest-first. Each `INC-*****` link 
 | 15,536 | 2020 | [`INC-07135`](docs/incidents/2020.md#inc-07135) | YouPlus 'AI' intelligence engine investor fraud | Medium | LLM03, LLM08 | ASI09 |  |
 | 15,537 | 2020 | [`INC-07138`](docs/incidents/2020.md#inc-07138) | YouTube promotes, profits from climate change denialism | Medium | LLM07 |  |  |
 | 15,538 | 2019-12-29 | [`INC-07242`](docs/incidents/2019.md#inc-07242) | Tesla on Autopilot Fatally Crashed into Parked Fire Truck in Indiana | Critical | LLM03, LLM10 | ASI01, ASI08 |  |
-| 15,539 | 2019-12-07 | [`INC-07234`](docs/incidents/2019.md#inc-07234) | Tesla Model 3 Crashed into Police Patrol Car on Connecticut Highway | Medium | LLM03, LLM10 | ASI01, ASI08 |  |
+| 15,539 | 2019-12-07 | [`INC-07234`](docs/incidents/2019.md#inc-07234) | Tesla Model 3 Crashed into Police Patrol Car on Connecticut Highway | Low | LLM03, LLM10 | ASI01, ASI08 |  |
 | 15,540 | 2019-12 | [`INC-07197`](docs/incidents/2019.md#inc-07197) | In TensorFlow before 1.15, a heap buffer overflow in UnsortedSegmentSum can be produced when the Index templa… | Low |  |  | `CVE-2019-16778` |
 | 15,541 | 2019-12 | [`INC-07248`](docs/incidents/2019.md#inc-07248) | This issue was addressed by improving Face ID machine learning models. | Medium |  |  | `CVE-2019-8760` |
-| 15,542 | 2019-11-29 | [`INC-07170`](docs/incidents/2019.md#inc-07170) | Cross-Jurisdictional Facial Recognition Misidentification by NYPD Leads to Wrongful Arrest and Four-Year Jail… | High | LLM10 | ASI08 |  |
-| 15,543 | 2019-11-29 | [`INC-07250`](docs/incidents/2019.md#inc-07250) | Uganda Deployed Huawei's Facial Recognition to Monitor Political Opposition and Protests | Medium | LLM07 | ASI09 |  |
+| 15,542 | 2019-11-29 | [`INC-07170`](docs/incidents/2019.md#inc-07170) | Cross-Jurisdictional Facial Recognition Misidentification by NYPD Leads to Wrongful Arrest and Four-Year Jail… | Medium | LLM10 | ASI08 |  |
+| 15,543 | 2019-11-29 | [`INC-07250`](docs/incidents/2019.md#inc-07250) | Uganda Deployed Huawei's Facial Recognition to Monitor Political Opposition and Protests | Critical | LLM07 | ASI09 |  |
 | 15,544 | 2019-11-15 | [`INC-07178`](docs/incidents/2019.md#inc-07178) | Facebook Feed Algorithms Exposed Low Digitally Skilled Users to More Disturbing Content | Critical | LLM07, LLM10 | ASI09 |  |
-| 15,545 | 2019-11-12 | [`INC-07184`](docs/incidents/2019.md#inc-07184) | GAN Faces Deployed by The BL's Fake Account Network to Push Pro-Trump Content on Meta Platforms | Medium | LLM07 | ASI09 |  |
-| 15,546 | 2019-11-11 | [`INC-07164`](docs/incidents/2019.md#inc-07164) | Apple Card's Credit Assessment Algorithm Allegedly Discriminated against Women | High | LLM07, LLM10 | ASI09 |  |
-| 15,547 | 2019-11-06 | [`INC-07201`](docs/incidents/2019.md#inc-07201) | Job Screening Service Halts Facial Analysis of Applicants | Medium | LLM07, LLM10 | ASI09 |  |
+| 15,545 | 2019-11-12 | [`INC-07184`](docs/incidents/2019.md#inc-07184) | GAN Faces Deployed by The BL's Fake Account Network to Push Pro-Trump Content on Meta Platforms | Critical | LLM07 | ASI09 |  |
+| 15,546 | 2019-11-11 | [`INC-07164`](docs/incidents/2019.md#inc-07164) | Apple Card's Credit Assessment Algorithm Allegedly Discriminated against Women | Medium | LLM07, LLM10 | ASI09 |  |
+| 15,547 | 2019-11-06 | [`INC-07201`](docs/incidents/2019.md#inc-07201) | Job Screening Service Halts Facial Analysis of Applicants | Critical | LLM07, LLM10 | ASI09 |  |
 | 15,548 | 2019-11 | [`INC-07247`](docs/incidents/2019.md#inc-07247) | The Panasonic Eluga Ray 530 Android device with a build fingerprint of Panasonic/ELUGA_Ray_530/ELUGA_Ray_530:… | Medium |  |  | `CVE-2019-15376`, `CVE-2019-15378` |
 | 15,549 | 2019-11 | [`INC-07254`](docs/incidents/2019.md#inc-07254) | Who is Real Bob? Adversarial Attacks on Speaker Recognition (FAKEBOB) | High |  | ASI01 |  |
-| 15,550 | 2019-10-24 | [`INC-07155`](docs/incidents/2019.md#inc-07155) | Optum Algorithmic Health Risk Scores Reportedly Underestimated Black Patients' Needs | Critical | LLM07, LLM10 | ASI09 |  |
-| 15,551 | 2019-10-15 | [`INC-07217`](docs/incidents/2019.md#inc-07217) | Opaque Fraud Detection Algorithm by the UK’s Department of Work and Pensions Allegedly Discriminated against… | Critical | LLM07, LLM10 | ASI09 |  |
-| 15,552 | 2019-10-09 | [`INC-07195`](docs/incidents/2019.md#inc-07195) | Hive Box Facial-Recognition Locks Hacked by Fourth Graders Using Intended Recipient’s Facial Photo | High | LLM02 | ASI03 |  |
-| 15,553 | 2019-10-08 | [`INC-07191`](docs/incidents/2019.md#inc-07191) | Grab Tweaked Matchmaking Algorithm, Providing Preferential Treatment to Drivers Registered with Affiliated Ca… | Critical | LLM07, LLM10 | ASI09 |  |
-| 15,554 | 2019-10-04 | [`INC-07203`](docs/incidents/2019.md#inc-07203) | Knightscope's Park Patrol Robot Ignored Bystander Pressing Emergency Button to Alert Police about Fight | Medium | LLM10 | ASI08 |  |
-| 15,555 | 2019-09-29 | [`INC-07245`](docs/incidents/2019.md#inc-07245) | Thai Wallet App's Facial Recognition Errors Created Registration Issues for Government Programs | Medium | LLM10 | ASI08 |  |
+| 15,550 | 2019-10-24 | [`INC-07155`](docs/incidents/2019.md#inc-07155) | Optum Algorithmic Health Risk Scores Reportedly Underestimated Black Patients' Needs | High | LLM07, LLM10 | ASI09 |  |
+| 15,551 | 2019-10-15 | [`INC-07217`](docs/incidents/2019.md#inc-07217) | Opaque Fraud Detection Algorithm by the UK’s Department of Work and Pensions Allegedly Discriminated against… | High | LLM07, LLM10 | ASI09 |  |
+| 15,552 | 2019-10-09 | [`INC-07195`](docs/incidents/2019.md#inc-07195) | Hive Box Facial-Recognition Locks Hacked by Fourth Graders Using Intended Recipient’s Facial Photo | Medium | LLM02 | ASI03 |  |
+| 15,553 | 2019-10-08 | [`INC-07191`](docs/incidents/2019.md#inc-07191) | Grab Tweaked Matchmaking Algorithm, Providing Preferential Treatment to Drivers Registered with Affiliated Ca… | High | LLM07, LLM10 | ASI09 |  |
+| 15,554 | 2019-10-04 | [`INC-07203`](docs/incidents/2019.md#inc-07203) | Knightscope's Park Patrol Robot Ignored Bystander Pressing Emergency Button to Alert Police about Fight | Low | LLM10 | ASI08 |  |
+| 15,555 | 2019-09-29 | [`INC-07245`](docs/incidents/2019.md#inc-07245) | Thai Wallet App's Facial Recognition Errors Created Registration Issues for Government Programs | Critical | LLM10 | ASI08 |  |
 | 15,556 | 2019-09-09 | [`INC-07224`](docs/incidents/2019.md#inc-07224) | ProofPoint Evasion | High |  |  | `CVE-2019-20634` |
 | 15,557 | 2019-09-07 | [`INC-07168`](docs/incidents/2019.md#inc-07168) | Bypassing Cylance's AI Malware Detection | Critical |  |  |  |
-| 15,558 | 2019-09-06 | [`INC-07253`](docs/incidents/2019.md#inc-07253) | Waze Allegedly Frequently Routed Drivers through the Town of Los Gatos, Blocking Its Single Wildfire Escape R… | Medium | LLM10 | ASI08 |  |
-| 15,559 | 2019-08-24 | [`INC-07238`](docs/incidents/2019.md#inc-07238) | Tesla Model 3 on Autopilot Crashed into a Ford Explorer Pickup, Killing a Fifteen-Year-Old in California | Critical | LLM03, LLM10 | ASI01, ASI08 |  |
+| 15,558 | 2019-09-06 | [`INC-07253`](docs/incidents/2019.md#inc-07253) | Waze Allegedly Frequently Routed Drivers through the Town of Los Gatos, Blocking Its Single Wildfire Escape R… | Low | LLM10 | ASI08 |  |
+| 15,559 | 2019-08-24 | [`INC-07238`](docs/incidents/2019.md#inc-07238) | Tesla Model 3 on Autopilot Crashed into a Ford Explorer Pickup, Killing a Fifteen-Year-Old in California | High | LLM03, LLM10 | ASI01, ASI08 |  |
 | 15,560 | 2019-08-22 | [`INC-07190`](docs/incidents/2019.md#inc-07190) | GPT-2 Model Replication | Critical | LLM06 |  |  |
 | 15,561 | 2019-08 | [`INC-07150`](docs/incidents/2019.md#inc-07150) | AdvHat: Real-World Adversarial Attack on ArcFace Face ID | High |  | ASI01 |  |
-| 15,562 | 2019-07-11 | [`INC-07232`](docs/incidents/2019.md#inc-07232) | Telegram Channels Allowed Users to Make Non-Consensual Deepfake Porn as Paid Service | Critical | LLM07 | ASI09 |  |
-| 15,563 | 2019-07-10 | [`INC-07179`](docs/incidents/2019.md#inc-07179) | Facebook Political Ad Delivery Algorithms Inferred Users' Political Alignment, Inhibiting Political Campaigns… | Critical | LLM07 | ASI09 |  |
-| 15,564 | 2019-07-06 | [`INC-07244`](docs/incidents/2019.md#inc-07244) | Tesla Vehicle Running on Self-Driving Mode Crashes on City Streets | High | LLM07 | ASI09 |  |
-| 15,565 | 2019-07-03 | [`INC-07160`](docs/incidents/2019.md#inc-07160) | Amazon’s "Time Off Task" System Made False Assumptions about Workers' Time Management | Medium | LLM07, LLM10 | ASI09 |  |
+| 15,562 | 2019-07-11 | [`INC-07232`](docs/incidents/2019.md#inc-07232) | Telegram Channels Allowed Users to Make Non-Consensual Deepfake Porn as Paid Service | High | LLM07 | ASI09 |  |
+| 15,563 | 2019-07-10 | [`INC-07179`](docs/incidents/2019.md#inc-07179) | Facebook Political Ad Delivery Algorithms Inferred Users' Political Alignment, Inhibiting Political Campaigns… | High | LLM07 | ASI09 |  |
+| 15,564 | 2019-07-06 | [`INC-07244`](docs/incidents/2019.md#inc-07244) | Tesla Vehicle Running on Self-Driving Mode Crashes on City Streets | Medium | LLM07 | ASI09 |  |
+| 15,565 | 2019-07-03 | [`INC-07160`](docs/incidents/2019.md#inc-07160) | Amazon’s "Time Off Task" System Made False Assumptions about Workers' Time Management | Critical | LLM07, LLM10 | ASI09 |  |
 | 15,566 | 2019-07-01 | [`INC-08163`](docs/incidents/2019.md#inc-08163) | TikTok’s “For You” Algorithm Exposed Young Users to Pro-Eating Disorder Content | Critical | LLM07, LLM10 | ASI09 |  |
-| 15,567 | 2019-06-25 | [`INC-07229`](docs/incidents/2019.md#inc-07229) | Sound Intelligence's Aggression Detector Misidentified Innocuous Sounds | Critical | LLM10 | ASI08 |  |
-| 15,568 | 2019-06-22 | [`INC-07151`](docs/incidents/2019.md#inc-07151) | Facebook Allegedly Failed to Police Hate Speech Content That Contributed to Ethnic Violence in Ethiopia | Medium | LLM07, LLM10 | ASI09 |  |
-| 15,569 | 2019-06-03 | [`INC-07152`](docs/incidents/2019.md#inc-07152) | Length of Stay False Diagnosis Cut Off Insurer's Payment for Treatment of Elderly Woman | High | LLM10 | ASI08 |  |
-| 15,570 | 2019-06-03 | [`INC-07255`](docs/incidents/2019.md#inc-07255) | Workday's AI Tools Allegedly Enabled Employers to Discriminate against Applicants of Protected Groups | High | LLM07, LLM10 | ASI09 |  |
-| 15,571 | 2019-06-01 | [`INC-07204`](docs/incidents/2019.md#inc-07204) | South Korean Agencies Reportedly Shared Airport Travelers' Face Images with Companies to Train Immigration Fa… | Medium | LLM02 | ASI03 |  |
+| 15,567 | 2019-06-25 | [`INC-07229`](docs/incidents/2019.md#inc-07229) | Sound Intelligence's Aggression Detector Misidentified Innocuous Sounds | High | LLM10 | ASI08 |  |
+| 15,568 | 2019-06-22 | [`INC-07151`](docs/incidents/2019.md#inc-07151) | Facebook Allegedly Failed to Police Hate Speech Content That Contributed to Ethnic Violence in Ethiopia | Critical | LLM07, LLM10 | ASI09 |  |
+| 15,569 | 2019-06-03 | [`INC-07152`](docs/incidents/2019.md#inc-07152) | Length of Stay False Diagnosis Cut Off Insurer's Payment for Treatment of Elderly Woman | Medium | LLM10 | ASI08 |  |
+| 15,570 | 2019-06-03 | [`INC-07255`](docs/incidents/2019.md#inc-07255) | Workday's AI Tools Allegedly Enabled Employers to Discriminate against Applicants of Protected Groups | Medium | LLM07, LLM10 | ASI09 |  |
+| 15,571 | 2019-06-01 | [`INC-07204`](docs/incidents/2019.md#inc-07204) | South Korean Agencies Reportedly Shared Airport Travelers' Face Images with Companies to Train Immigration Fa… | Critical | LLM02 | ASI03 |  |
 | 15,572 | 2019-06 | [`INC-07171`](docs/incidents/2019.md#inc-07171) | DeepNude nudification app | Critical | LLM07 | ASI09 |  |
 | 15,573 | 2019-06 | [`INC-07173`](docs/incidents/2019.md#inc-07173) | Duke withdraws DukeMTMC campus-surveillance dataset over non-consensual student footage | Medium | LLM02, LLM05 | ASI04 |  |
-| 15,574 | 2019-05-31 | [`INC-07154`](docs/incidents/2019.md#inc-07154) | Algorithm to Distribute Social Welfare Reported for Oversimplifying Economic Vulnerability | Critical | LLM07, LLM10 | ASI09 |  |
+| 15,574 | 2019-05-31 | [`INC-07154`](docs/incidents/2019.md#inc-07154) | Algorithm to Distribute Social Welfare Reported for Oversimplifying Economic Vulnerability | High | LLM07, LLM10 | ASI09 |  |
 | 15,575 | 2019-05-13 | [`INC-17613`](docs/incidents/2019.md#inc-17613) | Data Breach Exposed Traveler Photos from a U.S. Border Facial Recognition Pilot in Texas | Critical | LLM02 | ASI03, ASI05, ASI10 |  |
-| 15,576 | 2019-04-24 | [`INC-06762`](docs/incidents/2019.md#inc-06762) | Buenos Aires Government Reportedly Used Children's Personal Data in Facial Recognition System for Fugitives | Critical | LLM02 | ASI03 |  |
+| 15,576 | 2019-04-24 | [`INC-06762`](docs/incidents/2019.md#inc-06762) | Buenos Aires Government Reportedly Used Children's Personal Data in Facial Recognition System for Fugitives | High | LLM02 | ASI03 |  |
 | 15,577 | 2019-04-03 | [`INC-07180`](docs/incidents/2019.md#inc-07180) | Facebook's Ad Delivery Reportedly Excluded Audience along Racial and Gender Lines | High | LLM07, LLM10 | ASI09 |  |
 | 15,578 | 2019-04 | [`INC-07161`](docs/incidents/2019.md#inc-07161) | An issue was discovered in Dillon Kane Tidal Workload Automation Agent 3.2.0.5 (formerly known as Cisco Workl… | High |  |  | `CVE-2019-6689` |
 | 15,579 | 2019-04 | [`INC-07166`](docs/incidents/2019.md#inc-07166) | Atlantic Plaza Towers facial-recognition rollout opposed by tenants | Medium | LLM02 | ASI03 |  |
@@ -15718,18 +15718,18 @@ All **16,110** incidents in a single table, newest-first. Each `INC-*****` link 
 | 15,585 | 2019-04 | [`INC-07214`](docs/incidents/2019.md#inc-07214) | nbla/logger.cpp in libnnabla.a in Sony Neural Network Libraries (aka nnabla) through v1.0.14 relies on the HO… | Critical |  |  | `CVE-2019-10844` |
 | 15,586 | 2019-04 | [`INC-07215`](docs/incidents/2019.md#inc-07215) | NULL pointer dereference in Google TensorFlow before 1.12.2 could cause a denial of service via an invalid GI… | Medium |  |  | `CVE-2019-9635` |
 | 15,587 | 2019-03-29 | [`INC-07233`](docs/incidents/2019.md#inc-07233) | Tesla Autopilot’s Lane Recognition Allegedly Vulnerable to Adversarial Attacks | High | LLM03, LLM10 | ASI01, ASI08 |  |
-| 15,588 | 2019-03-15 | [`INC-07246`](docs/incidents/2019.md#inc-07246) | The Christchurch shooter and YouTube’s radicalization trap | Medium | LLM07, LLM10 | ASI09 |  |
-| 15,589 | 2019-03-11 | [`INC-07218`](docs/incidents/2019.md#inc-07218) | OpenAI Alleged by Lawsuit Violated Users' Privacy Rights by Training AI on Private Info without Informed Cons… | High | LLM02 | ASI03 |  |
-| 15,590 | 2019-03-01 | [`INC-07183`](docs/incidents/2019.md#inc-07183) | Fraudsters Used AI to Mimic Voice of a UK-Based Firm's CEO's Boss | High | LLM07 | ASI09 |  |
-| 15,591 | 2019-03-01 | [`INC-07213`](docs/incidents/2019.md#inc-07213) | Model 3 Tesla on Autopilot Crashed into a Truck in Florida, Killing Driver | Critical | LLM03, LLM10 | ASI01, ASI08 |  |
-| 15,592 | 2019-03-01 | [`INC-07241`](docs/incidents/2019.md#inc-07241) | Tesla on Autopilot Crashed into Trailer Truck in Florida, Killing Driver | Critical | LLM03, LLM10 | ASI01, ASI08 |  |
+| 15,588 | 2019-03-15 | [`INC-07246`](docs/incidents/2019.md#inc-07246) | The Christchurch shooter and YouTube’s radicalization trap | Critical | LLM07, LLM10 | ASI09 |  |
+| 15,589 | 2019-03-11 | [`INC-07218`](docs/incidents/2019.md#inc-07218) | OpenAI Alleged by Lawsuit Violated Users' Privacy Rights by Training AI on Private Info without Informed Cons… | Critical | LLM02 | ASI03 |  |
+| 15,590 | 2019-03-01 | [`INC-07183`](docs/incidents/2019.md#inc-07183) | Fraudsters Used AI to Mimic Voice of a UK-Based Firm's CEO's Boss | Medium | LLM07 | ASI09 |  |
+| 15,591 | 2019-03-01 | [`INC-07213`](docs/incidents/2019.md#inc-07213) | Model 3 Tesla on Autopilot Crashed into a Truck in Florida, Killing Driver | High | LLM03, LLM10 | ASI01, ASI08 |  |
+| 15,592 | 2019-03-01 | [`INC-07241`](docs/incidents/2019.md#inc-07241) | Tesla on Autopilot Crashed into Trailer Truck in Florida, Killing Driver | High | LLM03, LLM10 | ASI01, ASI08 |  |
 | 15,593 | 2019-03 | [`INC-07182`](docs/incidents/2019.md#inc-07182) | Fraudsters clone CEO voice to steal USD 243,000 from UK energy firm | High | LLM02, LLM04, LLM07 | ASI02, ASI03, ASI09 |  |
-| 15,594 | 2019-02-14 | [`INC-07189`](docs/incidents/2019.md#inc-07189) | GPT-2 Reportedly Reproduced Personal Data from Its Training Data | High | LLM02 | ASI03 |  |
-| 15,595 | 2019-02-04 | [`INC-07260`](docs/incidents/2019.md#inc-07260) | YouTube's Algorithms Failed to Remove Violating Content Related to Suicide and Self-Harm | Critical | LLM07, LLM10 | ASI09 |  |
-| 15,596 | 2019-02-01 | [`INC-07165`](docs/incidents/2019.md#inc-07165) | Apple Maps Allegedly Directed Ski Trip Couple Onto Unpaved Road in the Mountains | Medium | LLM10 | ASI08 |  |
-| 15,597 | 2019-02-01 | [`INC-07261`](docs/incidents/2019.md#inc-07261) | YouTube’s Recommendation Algorithm Allegedly Promoted Climate Misinformation Content | Medium | LLM07 | ASI09 |  |
+| 15,594 | 2019-02-14 | [`INC-07189`](docs/incidents/2019.md#inc-07189) | GPT-2 Reportedly Reproduced Personal Data from Its Training Data | Medium | LLM02 | ASI03 |  |
+| 15,595 | 2019-02-04 | [`INC-07260`](docs/incidents/2019.md#inc-07260) | YouTube's Algorithms Failed to Remove Violating Content Related to Suicide and Self-Harm | High | LLM07, LLM10 | ASI09 |  |
+| 15,596 | 2019-02-01 | [`INC-07165`](docs/incidents/2019.md#inc-07165) | Apple Maps Allegedly Directed Ski Trip Couple Onto Unpaved Road in the Mountains | Low | LLM10 | ASI08 |  |
+| 15,597 | 2019-02-01 | [`INC-07261`](docs/incidents/2019.md#inc-07261) | YouTube’s Recommendation Algorithm Allegedly Promoted Climate Misinformation Content | Critical | LLM07 | ASI09 |  |
 | 15,598 | 2019-02 | [`INC-12568`](docs/incidents/2019.md#inc-12568) | Logic error in the installer for Intel(R) OpenVINO(TM) 2018 R3 and before for Linux may allow a privileged us… | Low | LLM02 |  | `CVE-2019-0127` |
-| 15,599 | 2019-01-01 | [`INC-07153`](docs/incidents/2019.md#inc-07153) | Two Investment Firms Charged with Making False Claims of Artificial Intelligence Capabilities in Case of AI W… | High | LLM07 | ASI09 |  |
+| 15,599 | 2019-01-01 | [`INC-07153`](docs/incidents/2019.md#inc-07153) | Two Investment Firms Charged with Making False Claims of Artificial Intelligence Capabilities in Case of AI W… | Medium | LLM07 | ASI09 |  |
 | 15,600 | 2019-01 | [`INC-07162`](docs/incidents/2019.md#inc-07162) | An issue was discovered in OpenSSH 7.9. | Medium |  |  | `CVE-2019-6111` |
 | 15,601 | 2019-01 | [`INC-07163`](docs/incidents/2019.md#inc-07163) | An issue was discovered in rcp in NetKit through 0.17. | High |  |  | `CVE-2019-7283` |
 | 15,602 | 2019-01 | [`INC-07227`](docs/incidents/2019.md#inc-07227) | SirenAttack: Adversarial Audio for End-to-End Acoustic Systems | High |  | ASI01 |  |
@@ -15786,61 +15786,61 @@ All **16,110** incidents in a single table, newest-first. Each `INC-*****` link 
 | 15,653 | 2019 | [`INC-07258`](docs/incidents/2019.md#inc-07258) | YouTube paedophilia monetisation | Medium | LLM03, LLM10 | ASI08, ASI09 |  |
 | 15,654 | 2019 | [`INC-07259`](docs/incidents/2019.md#inc-07259) | YouTube recommendation algorithm radicalisation | Medium | LLM10 | ASI08 |  |
 | 15,655 | 2019 | [`INC-07262`](docs/incidents/2019.md#inc-07262) | ZAO face swapping app raises privacy, fraud concerns | Medium | LLM02, LLM04 | ASI02, ASI03 |  |
-| 15,656 | 2018-12-05 | [`INC-07354`](docs/incidents/2018.md#inc-07354) | Warehouse robot ruptures can of bear spray and injures workers | High | LLM10 | ASI08 |  |
-| 15,657 | 2018-12-03 | [`INC-07346`](docs/incidents/2018.md#inc-07346) | Tumblr Automated Pornography-Detecting Algorithms Erroneously Flagged Inoffensive Images as Explicit | Medium | LLM10 | ASI08 |  |
-| 15,658 | 2018-12-01 | [`INC-07303`](docs/incidents/2018.md#inc-07303) | Facial Recognition Pilot in Bahia Reportedly Targeted Black and Poor People | High | LLM07, LLM10 | ASI09 |  |
-| 15,659 | 2018-12-01 | [`INC-07331`](docs/incidents/2018.md#inc-07331) | Sleeping Driver on Tesla AutoPilot | Medium | LLM03, LLM07 | ASI01, ASI09 |  |
-| 15,660 | 2018-11-28 | [`INC-07329`](docs/incidents/2018.md#inc-07329) | Schufa Credit Scoring in Germany Reported for Unreliable and Imbalanced Scores | Medium | LLM07, LLM10 | ASI09 |  |
+| 15,656 | 2018-12-05 | [`INC-07354`](docs/incidents/2018.md#inc-07354) | Warehouse robot ruptures can of bear spray and injures workers | Medium | LLM10 | ASI08 |  |
+| 15,657 | 2018-12-03 | [`INC-07346`](docs/incidents/2018.md#inc-07346) | Tumblr Automated Pornography-Detecting Algorithms Erroneously Flagged Inoffensive Images as Explicit | Low | LLM10 | ASI08 |  |
+| 15,658 | 2018-12-01 | [`INC-07303`](docs/incidents/2018.md#inc-07303) | Facial Recognition Pilot in Bahia Reportedly Targeted Black and Poor People | Medium | LLM07, LLM10 | ASI09 |  |
+| 15,659 | 2018-12-01 | [`INC-07331`](docs/incidents/2018.md#inc-07331) | Sleeping Driver on Tesla AutoPilot | Low | LLM03, LLM07 | ASI01, ASI09 |  |
+| 15,660 | 2018-11-28 | [`INC-07329`](docs/incidents/2018.md#inc-07329) | Schufa Credit Scoring in Germany Reported for Unreliable and Imbalanced Scores | Critical | LLM07, LLM10 | ASI09 |  |
 | 15,661 | 2018-11-23 | [`INC-07326`](docs/incidents/2018.md#inc-07326) | Reported Automated License Plate Reader Alert on Previously Stolen Rental Car Leads to Alleged Wrongful Detai… | High | LLM10 | ASI08 |  |
-| 15,662 | 2018-11-09 | [`INC-07296`](docs/incidents/2018.md#inc-07296) | Emotion Detection Models Showed Disparate Performance along Racial Lines | High | LLM07, LLM10 | ASI09 |  |
-| 15,663 | 2018-11-08 | [`INC-07357`](docs/incidents/2018.md#inc-07357) | Wrongful Attempted Arrest for Apple Store Thefts Due to NYPD’s Facial Misidentification | High | LLM10 | ASI08 |  |
-| 15,664 | 2018-11-06 | [`INC-07325`](docs/incidents/2018.md#inc-07325) | Picture of Woman on Side of Bus Shamed for Jaywalking | Medium | LLM10 | ASI08 |  |
-| 15,665 | 2018-10-27 | [`INC-07289`](docs/incidents/2018.md#inc-07289) | Crashes with Maneuvering Characteristics Augmentation System (MCAS) | Medium | LLM10 | ASI08 |  |
-| 15,666 | 2018-10-01 | [`INC-07297`](docs/incidents/2018.md#inc-07297) | Facebook "News Feed" Allegedly Boosted Misinformation and Violating Content Following Use of MSI Metric | Medium | LLM07, LLM10 | ASI09 |  |
-| 15,667 | 2018-10-01 | [`INC-07323`](docs/incidents/2018.md#inc-07323) | Oregon’s Screening Tool for Child Abuse Cases Discontinued Following Concerns of Racial Bias | Critical | LLM03, LLM07, LLM10 | ASI02, ASI09 |  |
-| 15,668 | 2018-09-01 | [`INC-07293`](docs/incidents/2018.md#inc-07293) | Dutch Families Wrongfully Accused of Tax Fraud Due to Discriminatory Algorithm | Medium | LLM07, LLM10 | ASI09 |  |
+| 15,662 | 2018-11-09 | [`INC-07296`](docs/incidents/2018.md#inc-07296) | Emotion Detection Models Showed Disparate Performance along Racial Lines | Medium | LLM07, LLM10 | ASI09 |  |
+| 15,663 | 2018-11-08 | [`INC-07357`](docs/incidents/2018.md#inc-07357) | Wrongful Attempted Arrest for Apple Store Thefts Due to NYPD’s Facial Misidentification | Critical | LLM10 | ASI08 |  |
+| 15,664 | 2018-11-06 | [`INC-07325`](docs/incidents/2018.md#inc-07325) | Picture of Woman on Side of Bus Shamed for Jaywalking | Low | LLM10 | ASI08 |  |
+| 15,665 | 2018-10-27 | [`INC-07289`](docs/incidents/2018.md#inc-07289) | Crashes with Maneuvering Characteristics Augmentation System (MCAS) | Critical | LLM10 | ASI08 |  |
+| 15,666 | 2018-10-01 | [`INC-07297`](docs/incidents/2018.md#inc-07297) | Facebook "News Feed" Allegedly Boosted Misinformation and Violating Content Following Use of MSI Metric | Critical | LLM07, LLM10 | ASI09 |  |
+| 15,667 | 2018-10-01 | [`INC-07323`](docs/incidents/2018.md#inc-07323) | Oregon’s Screening Tool for Child Abuse Cases Discontinued Following Concerns of Racial Bias | High | LLM03, LLM07, LLM10 | ASI02, ASI09 |  |
+| 15,668 | 2018-09-01 | [`INC-07293`](docs/incidents/2018.md#inc-07293) | Dutch Families Wrongfully Accused of Tax Fraud Due to Discriminatory Algorithm | Critical | LLM07, LLM10 | ASI09 |  |
 | 15,669 | 2018-09 | [`INC-12569`](docs/incidents/2018.md#inc-12569) | Directory permissions in the Intel OpenVINO Toolkit for Windows before version 2018.1.265 may allow an authen… | High |  |  | `CVE-2018-12162` |
 | 15,670 | 2018-09 | [`INC-07332`](docs/incidents/2018.md#inc-07332) | SQL injection vulnerability in archivebot.py in docmarionum1 Slack ArchiveBot (aka slack-archive-bot) before… | Critical |  |  | `CVE-2018-17232` |
 | 15,671 | 2018-09 | [`INC-07342`](docs/incidents/2018.md#inc-07342) | The AirWatch Agent for iOS prior to 5.8.1 contains a data protection vulnerability whereby the files and keyc… | Medium |  |  | `CVE-2018-6975` |
-| 15,672 | 2018-08-15 | [`INC-07299`](docs/incidents/2018.md#inc-07299) | Facebook Allegedly Failed to Police Anti-Rohingya Hate Speech Content That Contributed to Violence in Myanmar | Medium | LLM07, LLM10 | ASI09 |  |
-| 15,673 | 2018-08-13 | [`INC-07311`](docs/incidents/2018.md#inc-07311) | HUD charges Facebook with enabling housing discrimination | Critical | LLM07, LLM10 | ASI09 |  |
-| 15,674 | 2018-08-01 | [`INC-07266`](docs/incidents/2018.md#inc-07266) | Amazon Allegedly Tweaked Search Algorithm to Boost Its Own Products | High |  |  |  |
+| 15,672 | 2018-08-15 | [`INC-07299`](docs/incidents/2018.md#inc-07299) | Facebook Allegedly Failed to Police Anti-Rohingya Hate Speech Content That Contributed to Violence in Myanmar | Critical | LLM07, LLM10 | ASI09 |  |
+| 15,673 | 2018-08-13 | [`INC-07311`](docs/incidents/2018.md#inc-07311) | HUD charges Facebook with enabling housing discrimination | High | LLM07, LLM10 | ASI09 |  |
+| 15,674 | 2018-08-01 | [`INC-07266`](docs/incidents/2018.md#inc-07266) | Amazon Allegedly Tweaked Search Algorithm to Boost Its Own Products | Medium |  |  |  |
 | 15,675 | 2018-08 | [`INC-07279`](docs/incidents/2018.md#inc-07279) | Cadillac Fairview covertly uses facial recognition to monitor shoppers | High | LLM02, LLM03, LLM08 | ASI03, ASI09 |  |
-| 15,676 | 2018-07-26 | [`INC-07271`](docs/incidents/2018.md#inc-07271) | Amazon's Rekognition Falsely Matched Members of Congress to Mugshots | Critical | LLM07, LLM10 | ASI09 |  |
-| 15,677 | 2018-07-21 | [`INC-07334`](docs/incidents/2018.md#inc-07334) | Swedish Contraceptive App, Natural Cycles, Allegedly Failed to Correctly Map Menstrual Cycle | Critical | LLM10 | ASI08 |  |
-| 15,678 | 2018-07-20 | [`INC-07284`](docs/incidents/2018.md#inc-07284) | Chinese Tech Firms Allegedly Developed Facial Recognition to Identify People by Race, Targeting Uyghur Muslims | High | LLM02, LLM07, LLM10 | ASI03, ASI09 |  |
-| 15,679 | 2018-07-07 | [`INC-07349`](docs/incidents/2018.md#inc-07349) | Uber Allegedly Wrongfully Accused Drivers of Fraud via Automated Systems | High | LLM03 | ASI01, ASI09, ASI10 |  |
-| 15,680 | 2018-07-04 | [`INC-07344`](docs/incidents/2018.md#inc-07344) | Transgender Uber Drivers Mistakenly Kicked off App for Appearance Change during Gender Transitions | High | LLM07, LLM10 | ASI09 |  |
-| 15,681 | 2018-07-02 | [`INC-07301`](docs/incidents/2018.md#inc-07301) | Facebook’s Automated Content Moderation Tool Flagged a Post Containing Parts of the Declaration of Independen… | Medium | LLM10 | ASI08 |  |
+| 15,676 | 2018-07-26 | [`INC-07271`](docs/incidents/2018.md#inc-07271) | Amazon's Rekognition Falsely Matched Members of Congress to Mugshots | High | LLM07, LLM10 | ASI09 |  |
+| 15,677 | 2018-07-21 | [`INC-07334`](docs/incidents/2018.md#inc-07334) | Swedish Contraceptive App, Natural Cycles, Allegedly Failed to Correctly Map Menstrual Cycle | High | LLM10 | ASI08 |  |
+| 15,678 | 2018-07-20 | [`INC-07284`](docs/incidents/2018.md#inc-07284) | Chinese Tech Firms Allegedly Developed Facial Recognition to Identify People by Race, Targeting Uyghur Muslims | Critical | LLM02, LLM07, LLM10 | ASI03, ASI09 |  |
+| 15,679 | 2018-07-07 | [`INC-07349`](docs/incidents/2018.md#inc-07349) | Uber Allegedly Wrongfully Accused Drivers of Fraud via Automated Systems | Medium | LLM03 | ASI01, ASI09, ASI10 |  |
+| 15,680 | 2018-07-04 | [`INC-07344`](docs/incidents/2018.md#inc-07344) | Transgender Uber Drivers Mistakenly Kicked off App for Appearance Change during Gender Transitions | Medium | LLM07, LLM10 | ASI09 |  |
+| 15,681 | 2018-07-02 | [`INC-07301`](docs/incidents/2018.md#inc-07301) | Facebook’s Automated Content Moderation Tool Flagged a Post Containing Parts of the Declaration of Independen… | Low | LLM10 | ASI08 |  |
 | 15,682 | 2018-07 | [`INC-07310`](docs/incidents/2018.md#inc-07310) | How To Backdoor Federated Learning | High | LLM05 | ASI02 |  |
-| 15,683 | 2018-06-11 | [`INC-07322`](docs/incidents/2018.md#inc-07322) | OpenAI's Training Data for LLMs Allegedly Comprised of Copyrighted Books | Critical | LLM02 | ASI03 |  |
-| 15,684 | 2018-06-11 | [`INC-07348`](docs/incidents/2018.md#inc-07348) | Two Cruise Autonomous Vehicles Collided with Each Other in California | Medium | LLM10 | ASI08 |  |
-| 15,685 | 2018-06-01 | [`INC-07280`](docs/incidents/2018.md#inc-07280) | Calgary Malls Reportedly Deployed Facial Recognition Without Customer Consent | Critical | LLM02 | ASI03 |  |
+| 15,683 | 2018-06-11 | [`INC-07322`](docs/incidents/2018.md#inc-07322) | OpenAI's Training Data for LLMs Allegedly Comprised of Copyrighted Books | High | LLM02 | ASI03 |  |
+| 15,684 | 2018-06-11 | [`INC-07348`](docs/incidents/2018.md#inc-07348) | Two Cruise Autonomous Vehicles Collided with Each Other in California | Low | LLM10 | ASI08 |  |
+| 15,685 | 2018-06-01 | [`INC-07280`](docs/incidents/2018.md#inc-07280) | Calgary Malls Reportedly Deployed Facial Recognition Without Customer Consent | High | LLM02 | ASI03 |  |
 | 15,686 | 2018-06 | [`INC-07343`](docs/incidents/2018.md#inc-07343) | The VMware AirWatch Agent for Android prior to 8.2 and AirWatch Agent for Windows Mobile prior to 6.5.2 conta… | Critical |  |  | `CVE-2018-6968` |
-| 15,687 | 2018-05-29 | [`INC-05020`](docs/incidents/2018.md#inc-05020) | Tesla on Autopilot Crashed into Parked Police Car in California | Critical | LLM03, LLM07, LLM10 | ASI01, ASI08, ASI09 |  |
+| 15,687 | 2018-05-29 | [`INC-05020`](docs/incidents/2018.md#inc-05020) | Tesla on Autopilot Crashed into Parked Police Car in California | High | LLM03, LLM07, LLM10 | ASI01, ASI08, ASI09 |  |
 | 15,688 | 2018-05-26 | [`INC-07335`](docs/incidents/2018.md#inc-07335) | Tesla Autopilot Allegedly Malfunctioned in a Non-Fatal Collision in Greece | Critical | LLM03, LLM10 | ASI01, ASI08 |  |
-| 15,689 | 2018-05-11 | [`INC-07268`](docs/incidents/2018.md#inc-07268) | Amazon Echo Mistakenly Recorded and Sent Private Conversation to Random Contact | Medium | LLM02 | ASI03 |  |
-| 15,690 | 2018-05-10 | [`INC-07267`](docs/incidents/2018.md#inc-07267) | Amazon Allegedly Violated Children's Privacy through Default Voice Collection Settings | Medium | LLM02 | ASI03 |  |
-| 15,691 | 2018-05-01 | [`INC-07302`](docs/incidents/2018.md#inc-07302) | Facebook’s Automated Removal of Content Featuring Nudity-Containing Artworks Denounced as Censorship | High | LLM10 | ASI08 |  |
+| 15,689 | 2018-05-11 | [`INC-07268`](docs/incidents/2018.md#inc-07268) | Amazon Echo Mistakenly Recorded and Sent Private Conversation to Random Contact | Low | LLM02 | ASI03 |  |
+| 15,690 | 2018-05-10 | [`INC-07267`](docs/incidents/2018.md#inc-07267) | Amazon Allegedly Violated Children's Privacy through Default Voice Collection Settings | Critical | LLM02 | ASI03 |  |
+| 15,691 | 2018-05-01 | [`INC-07302`](docs/incidents/2018.md#inc-07302) | Facebook’s Automated Removal of Content Featuring Nudity-Containing Artworks Denounced as Censorship | Medium | LLM10 | ASI08 |  |
 | 15,692 | 2018-04-29 | [`INC-07338`](docs/incidents/2018.md#inc-07338) | Tesla Model X on Autopilot Missed Parked Vehicles and Pedestrians, Killing Motorcyclist in Japan | Critical | LLM03, LLM10 | ASI01, ASI08 |  |
-| 15,693 | 2018-04-23 | [`INC-07288`](docs/incidents/2018.md#inc-07288) | Content Using Bestiality Thumbnails Allegedly Evaded YouTube’s Thumbnail Monitoring System | High | LLM07, LLM10 | ASI09 |  |
-| 15,694 | 2018-04-20 | [`INC-07315`](docs/incidents/2018.md#inc-07315) | Investigative Journalist Rana Ayyub Targeted by AI-Generated Deepfake Pornography | Critical | LLM07 | ASI09 |  |
-| 15,695 | 2018-04-12 | [`INC-07304`](docs/incidents/2018.md#inc-07304) | Facial Recognition Program in São Paulo Metro Stations Suspended for Illegal and Disproportionate Violation o… | Medium | LLM02 | ASI03 |  |
-| 15,696 | 2018-04-11 | [`INC-07263`](docs/incidents/2018.md#inc-07263) | Argentinian City Government Deployed Teenage-Pregnancy Predictive Algorithm Using Invasive Demographic Data | Critical | LLM07, LLM10 | ASI09 |  |
-| 15,697 | 2018-04-02 | [`INC-07265`](docs/incidents/2018.md#inc-07265) | All Image Captions Produced are Violent | High | LLM10 | ASI08 |  |
+| 15,693 | 2018-04-23 | [`INC-07288`](docs/incidents/2018.md#inc-07288) | Content Using Bestiality Thumbnails Allegedly Evaded YouTube’s Thumbnail Monitoring System | Medium | LLM07, LLM10 | ASI09 |  |
+| 15,694 | 2018-04-20 | [`INC-07315`](docs/incidents/2018.md#inc-07315) | Investigative Journalist Rana Ayyub Targeted by AI-Generated Deepfake Pornography | High | LLM07 | ASI09 |  |
+| 15,695 | 2018-04-12 | [`INC-07304`](docs/incidents/2018.md#inc-07304) | Facial Recognition Program in São Paulo Metro Stations Suspended for Illegal and Disproportionate Violation o… | Critical | LLM02 | ASI03 |  |
+| 15,696 | 2018-04-11 | [`INC-07263`](docs/incidents/2018.md#inc-07263) | Argentinian City Government Deployed Teenage-Pregnancy Predictive Algorithm Using Invasive Demographic Data | High | LLM07, LLM10 | ASI09 |  |
+| 15,697 | 2018-04-02 | [`INC-07265`](docs/incidents/2018.md#inc-07265) | All Image Captions Produced are Violent | Medium | LLM10 | ASI08 |  |
 | 15,698 | 2018-03-23 | [`INC-07337`](docs/incidents/2018.md#inc-07337) | Tesla Model X on Autopilot Crashed into California Highway Barrier, Killing Driver | Critical | LLM03, LLM10 | ASI01, ASI08 |  |
 | 15,699 | 2018-03-18 | [`INC-07351`](docs/incidents/2018.md#inc-07351) | Uber AV Killed Pedestrian in Arizona | Critical | LLM10 | ASI08 |  |
 | 15,700 | 2018-03 | [`INC-07286`](docs/incidents/2018.md#inc-07286) | Command injection vulnerability in Citrix NetScaler ADC and NetScaler Gateway 11.0 before build 70.16, 11.1 b… | High |  |  | `CVE-2018-5314` |
 | 15,701 | 2018-03 | [`INC-07313`](docs/incidents/2018.md#inc-07313) | In Jupyter Notebook before 5.4.1, a maliciously forged notebook file can bypass sanitization to execute JavaS… | High |  |  | `CVE-2018-8768` |
 | 15,702 | 2018-03 | [`INC-12570`](docs/incidents/2018.md#inc-12570) | Swisscom MySwisscomAssistant 2.17.1.1065 contains a vulnerability that could allow an unauthenticated, remote… | High |  |  | `CVE-2018-6765` |
-| 15,703 | 2018-02-15 | [`INC-07318`](docs/incidents/2018.md#inc-07318) | Man Arrested For Sock Theft by False Facial Match Despite Alibi | Medium | LLM07, LLM10 | ASI09 |  |
+| 15,703 | 2018-02-15 | [`INC-07318`](docs/incidents/2018.md#inc-07318) | Man Arrested For Sock Theft by False Facial Match Despite Alibi | Critical | LLM07, LLM10 | ASI09 |  |
 | 15,704 | 2018-02-01 | [`INC-07274`](docs/incidents/2018.md#inc-07274) | Australian Telco’s Incident Management Bot Excessively Sent Technicians in the Field by Mistake, Allegedly Co… | Critical | LLM10 | ASI08 |  |
 | 15,705 | 2018-02 | [`INC-07345`](docs/incidents/2018.md#inc-07345) | Trojaning Attack on Neural Networks | High | LLM04 | ASI02 |  |
-| 15,706 | 2018-01-25 | [`INC-07308`](docs/incidents/2018.md#inc-07308) | Google Photo Merge Decapitates Subject | Medium | LLM10 | ASI08 |  |
-| 15,707 | 2018-01-22 | [`INC-07290`](docs/incidents/2018.md#inc-07290) | Customer Service Robot Scares Away Customers | Medium | LLM10 | ASI08 |  |
+| 15,706 | 2018-01-25 | [`INC-07308`](docs/incidents/2018.md#inc-07308) | Google Photo Merge Decapitates Subject | Low | LLM10 | ASI08 |  |
+| 15,707 | 2018-01-22 | [`INC-07290`](docs/incidents/2018.md#inc-07290) | Customer Service Robot Scares Away Customers | Low | LLM10 | ASI08 |  |
 | 15,708 | 2018-01-22 | [`INC-07339`](docs/incidents/2018.md#inc-07339) | Tesla on Autopilot Collided with Parked Fire Truck on California Freeway | Critical | LLM03, LLM10 | ASI01, ASI08 |  |
-| 15,709 | 2018-01-15 | [`INC-07306`](docs/incidents/2018.md#inc-07306) | Gmail’s Inbox Sorting System Reportedly Reduced Visibility of Political Emails and Campaign Calls-to-Action | Critical |  |  |  |
-| 15,710 | 2018-01-12 | [`INC-07355`](docs/incidents/2018.md#inc-07355) | Waze App Allegedly Caused Tourists’ Car to End up in Lake Champlain, Vermont | Medium | LLM10 | ASI08 |  |
+| 15,709 | 2018-01-15 | [`INC-07306`](docs/incidents/2018.md#inc-07306) | Gmail’s Inbox Sorting System Reportedly Reduced Visibility of Political Emails and Campaign Calls-to-Action | High |  |  |  |
+| 15,710 | 2018-01-12 | [`INC-07355`](docs/incidents/2018.md#inc-07355) | Waze App Allegedly Caused Tourists’ Car to End up in Lake Champlain, Vermont | Low | LLM10 | ASI08 |  |
 | 15,711 | 2018-01 | [`INC-07273`](docs/incidents/2018.md#inc-07273) | Audio Adversarial Examples: Targeted Attacks on Speech-to-Text | High |  | ASI01 |  |
 | 15,712 | 2018-01 | [`INC-07287`](docs/incidents/2018.md#inc-07287) | CommanderSong: Practical Adversarial Voice Recognition | High |  | ASI01 |  |
 | 15,713 | 2018 | [`INC-07264`](docs/incidents/2018.md#inc-07264) | Alec Baldwin Donald Trump deepfake sparks disinformation fears | Medium | LLM07 | ASI09 |  |
@@ -15884,66 +15884,66 @@ All **16,110** incidents in a single table, newest-first. Each `INC-*****` link 
 | 15,751 | 2018 | [`INC-07353`](docs/incidents/2018.md#inc-07353) | Uber self-driving car kills Arizona pedestrian | Critical | LLM03, LLM08, LLM10 | ASI08, ASI09 |  |
 | 15,752 | 2018 | [`INC-07356`](docs/incidents/2018.md#inc-07356) | Waze directs tourists to drive into Vermont lake | Medium | LLM10 | ASI08 |  |
 | 15,753 | 2018 | [`INC-07358`](docs/incidents/2018.md#inc-07358) | Xinhua deepfake news anchors stir scepticism, distrust | Medium | LLM07 | ASI09 |  |
-| 15,754 | 2017-12-23 | [`INC-07379`](docs/incidents/2017.md#inc-07379) | Bad AI-Written Christmas Carols | Medium | LLM10 | ASI08 |  |
-| 15,755 | 2017-12-06 | [`INC-07456`](docs/incidents/2017.md#inc-07456) | Waze Navigates Motorists into Wildfires | Medium | LLM10 | ASI08 |  |
-| 15,756 | 2017-12-03 | [`INC-07389`](docs/incidents/2017.md#inc-07389) | Driverless Train in Delhi Crashes due to Braking Failure | Medium | LLM10 | ASI08 |  |
+| 15,754 | 2017-12-23 | [`INC-07379`](docs/incidents/2017.md#inc-07379) | Bad AI-Written Christmas Carols | Low | LLM10 | ASI08 |  |
+| 15,755 | 2017-12-06 | [`INC-07456`](docs/incidents/2017.md#inc-07456) | Waze Navigates Motorists into Wildfires | Low | LLM10 | ASI08 |  |
+| 15,756 | 2017-12-03 | [`INC-07389`](docs/incidents/2017.md#inc-07389) | Driverless Train in Delhi Crashes due to Braking Failure | Low | LLM10 | ASI08 |  |
 | 15,757 | 2017-12 | [`INC-07362`](docs/incidents/2017.md#inc-07362) | Adversarial Patch | High |  | ASI01 |  |
 | 15,758 | 2017-11-21 | [`INC-07366`](docs/incidents/2017.md#inc-07366) | Instagram's Exposure of Harmful Content Allegedly Contributed to Teenage Girl's Suicide | Critical | LLM07, LLM10 | ASI09 |  |
-| 15,759 | 2017-11-15 | [`INC-07437`](docs/incidents/2017.md#inc-07437) | Robot Deployed by Animal Shelter to Patrol Sidewalks outside Its Office, Warding off Homeless People in San F… | High | LLM07, LLM10 | ASI09 |  |
-| 15,760 | 2017-11-09 | [`INC-07372`](docs/incidents/2017.md#inc-07372) | Amazon Alexa Plays Loud Music when Owner is Away | Medium | LLM10 | ASI08 |  |
-| 15,761 | 2017-11-08 | [`INC-07425`](docs/incidents/2017.md#inc-07425) | Las Vegas Self-Driving Bus Involved in Accident | Medium | LLM10 | ASI08 |  |
-| 15,762 | 2017-11-01 | [`INC-07421`](docs/incidents/2017.md#inc-07421) | iPhone Face ID Failed to Recognize Users’ Morning Faces | Medium | LLM10 | ASI08 |  |
+| 15,759 | 2017-11-15 | [`INC-07437`](docs/incidents/2017.md#inc-07437) | Robot Deployed by Animal Shelter to Patrol Sidewalks outside Its Office, Warding off Homeless People in San F… | Medium | LLM07, LLM10 | ASI09 |  |
+| 15,760 | 2017-11-09 | [`INC-07372`](docs/incidents/2017.md#inc-07372) | Amazon Alexa Plays Loud Music when Owner is Away | Low | LLM10 | ASI08 |  |
+| 15,761 | 2017-11-08 | [`INC-07425`](docs/incidents/2017.md#inc-07425) | Las Vegas Self-Driving Bus Involved in Accident | Low | LLM10 | ASI08 |  |
+| 15,762 | 2017-11-01 | [`INC-07421`](docs/incidents/2017.md#inc-07421) | iPhone Face ID Failed to Recognize Users’ Morning Faces | Low | LLM10 | ASI08 |  |
 | 15,763 | 2017-11 | [`INC-07360`](docs/incidents/2017.md#inc-07360) | A vulnerability in the Intel Deep Learning Training Tool Beta 1 allows a network attacker to remotely execute… | Critical |  |  | `CVE-2017-5719` |
-| 15,764 | 2017-10-26 | [`INC-07383`](docs/incidents/2017.md#inc-07383) | Biased Sentiment Analysis | High | LLM07, LLM10 | ASI09 |  |
-| 15,765 | 2017-10-17 | [`INC-07398`](docs/incidents/2017.md#inc-07398) | Facebook translates 'good morning' into 'attack them', leading to arrest | High | LLM10 | ASI08 |  |
-| 15,766 | 2017-10-12 | [`INC-07439`](docs/incidents/2017.md#inc-07439) | Russian Chatbot Supports Stalin and Violence | High | LLM07, LLM10 | ASI09 |  |
-| 15,767 | 2017-10-10 | [`INC-07458`](docs/incidents/2017.md#inc-07458) | WeChat’s Machine Translation Gave a Racist English Translation for the Chinese Term for “Black Foreigner” | High | LLM07, LLM10 | ASI09 |  |
+| 15,764 | 2017-10-26 | [`INC-07383`](docs/incidents/2017.md#inc-07383) | Biased Sentiment Analysis | Medium | LLM07, LLM10 | ASI09 |  |
+| 15,765 | 2017-10-17 | [`INC-07398`](docs/incidents/2017.md#inc-07398) | Facebook translates 'good morning' into 'attack them', leading to arrest | Medium | LLM10 | ASI08 |  |
+| 15,766 | 2017-10-12 | [`INC-07439`](docs/incidents/2017.md#inc-07439) | Russian Chatbot Supports Stalin and Violence | Medium | LLM07, LLM10 | ASI09 |  |
+| 15,767 | 2017-10-10 | [`INC-07458`](docs/incidents/2017.md#inc-07458) | WeChat’s Machine Translation Gave a Racist English Translation for the Chinese Term for “Black Foreigner” | Medium | LLM07, LLM10 | ASI09 |  |
 | 15,768 | 2017-10 | [`INC-07388`](docs/incidents/2017.md#inc-07388) | DolphinAttack: Inaudible Voice Commands | High |  | ASI01 |  |
 | 15,769 | 2017-10 | [`INC-07455`](docs/incidents/2017.md#inc-07455) | Vulnerability in the XML Database component of Oracle Database Server. | Medium |  |  | `CVE-2017-10261` |
-| 15,770 | 2017-09-27 | [`INC-07406`](docs/incidents/2017.md#inc-07406) | Google Fined for Changing Shopping Algorithms in EU to Favor Own Service | Medium |  |  |  |
-| 15,771 | 2017-09-21 | [`INC-07432`](docs/incidents/2017.md#inc-07432) | Offensive Instagram User Content Displayed as Facebook Ad | Critical | LLM07, LLM10 | ASI09 |  |
-| 15,772 | 2017-09-18 | [`INC-07373`](docs/incidents/2017.md#inc-07373) | Amazon Reportedly Recommends Explosive-Producing Ingredients as 'Frequently Bought Together' Items for Chemic… | Medium | LLM03, LLM10 | ASI02, ASI10 |  |
-| 15,773 | 2017-09-15 | [`INC-07364`](docs/incidents/2017.md#inc-07364) | AI-Assisted Body Scanners Reportedly Subjected Transgender Travelers to Invasive Body Searches | Critical | LLM07, LLM10 | ASI09 |  |
-| 15,774 | 2017-09-13 | [`INC-07410`](docs/incidents/2017.md#inc-07410) | Hackers Break Apple Face ID | Critical | LLM02 | ASI03 |  |
-| 15,775 | 2017-09-13 | [`INC-07418`](docs/incidents/2017.md#inc-07418) | Identical Twins Can Open Apple FaceID Protected Devices | High | LLM02 | ASI03 |  |
-| 15,776 | 2017-09-07 | [`INC-07436`](docs/incidents/2017.md#inc-07436) | Researchers' Homosexual-Men Detection Model Denounced as a Threat to LGBTQ People's Safety and Privacy | Critical | LLM02 | ASI03 |  |
+| 15,770 | 2017-09-27 | [`INC-07406`](docs/incidents/2017.md#inc-07406) | Google Fined for Changing Shopping Algorithms in EU to Favor Own Service | Critical |  |  |  |
+| 15,771 | 2017-09-21 | [`INC-07432`](docs/incidents/2017.md#inc-07432) | Offensive Instagram User Content Displayed as Facebook Ad | High | LLM07, LLM10 | ASI09 |  |
+| 15,772 | 2017-09-18 | [`INC-07373`](docs/incidents/2017.md#inc-07373) | Amazon Reportedly Recommends Explosive-Producing Ingredients as 'Frequently Bought Together' Items for Chemic… | Low | LLM03, LLM10 | ASI02, ASI10 |  |
+| 15,773 | 2017-09-15 | [`INC-07364`](docs/incidents/2017.md#inc-07364) | AI-Assisted Body Scanners Reportedly Subjected Transgender Travelers to Invasive Body Searches | High | LLM07, LLM10 | ASI09 |  |
+| 15,774 | 2017-09-13 | [`INC-07410`](docs/incidents/2017.md#inc-07410) | Hackers Break Apple Face ID | High | LLM02 | ASI03 |  |
+| 15,775 | 2017-09-13 | [`INC-07418`](docs/incidents/2017.md#inc-07418) | Identical Twins Can Open Apple FaceID Protected Devices | Medium | LLM02 | ASI03 |  |
+| 15,776 | 2017-09-07 | [`INC-07436`](docs/incidents/2017.md#inc-07436) | Researchers' Homosexual-Men Detection Model Denounced as a Threat to LGBTQ People's Safety and Privacy | High | LLM02 | ASI03 |  |
 | 15,777 | 2017-09 | [`INC-07422`](docs/incidents/2017.md#inc-07422) | iTerm2 3.x before 3.1.1 allows remote attackers to discover passwords by reading DNS queries. | High | LLM02 |  | `CVE-2015-9231` |
-| 15,778 | 2017-08-26 | [`INC-07399`](docs/incidents/2017.md#inc-07399) | Facial Recognition Trial Performed Poorly at Notting Hill Carnival | Medium | LLM10 | ASI08 |  |
-| 15,779 | 2017-08-15 | [`INC-07359`](docs/incidents/2017.md#inc-07359) | 'Jewish Baby Strollers' Provided Antisemitic Google Images, Allegedly Resulting from Hate Speech Campaign | High | LLM07 | ASI09 |  |
-| 15,780 | 2017-08-02 | [`INC-07385`](docs/incidents/2017.md#inc-07385) | Chinese Chatbots Question Communist Party | High | LLM07 | ASI09 |  |
-| 15,781 | 2017-08-01 | [`INC-07445`](docs/incidents/2017.md#inc-07445) | Tesla Sedan on Autopilot Reportedly Drove Over Dividing Curb in Washington, Resulting in Minor Vehicle Damage | Medium | LLM03, LLM10 | ASI01, ASI08 |  |
+| 15,778 | 2017-08-26 | [`INC-07399`](docs/incidents/2017.md#inc-07399) | Facial Recognition Trial Performed Poorly at Notting Hill Carnival | Critical | LLM10 | ASI08 |  |
+| 15,779 | 2017-08-15 | [`INC-07359`](docs/incidents/2017.md#inc-07359) | 'Jewish Baby Strollers' Provided Antisemitic Google Images, Allegedly Resulting from Hate Speech Campaign | Medium | LLM07 | ASI09 |  |
+| 15,780 | 2017-08-02 | [`INC-07385`](docs/incidents/2017.md#inc-07385) | Chinese Chatbots Question Communist Party | Medium | LLM07 | ASI09 |  |
+| 15,781 | 2017-08-01 | [`INC-07445`](docs/incidents/2017.md#inc-07445) | Tesla Sedan on Autopilot Reportedly Drove Over Dividing Curb in Washington, Resulting in Minor Vehicle Damage | Low | LLM03, LLM10 | ASI01, ASI08 |  |
 | 15,782 | 2017-08 | [`INC-07380`](docs/incidents/2017.md#inc-07380) | BadNets: Identifying Vulnerabilities in the ML Model Supply Chain | High | LLM04, LLM05 | ASI02, ASI04 |  |
-| 15,783 | 2017-07-28 | [`INC-07452`](docs/incidents/2017.md#inc-07452) | UK High Court Found Sky Betting & Gaming Unlawfully Used Automated Profiling and Targeted Marketing to Exploi… | High | LLM02 | ASI03 |  |
-| 15,784 | 2017-07-17 | [`INC-07440`](docs/incidents/2017.md#inc-07440) | Security Robot Drowns Itself in a Fountain | Medium | LLM10 | ASI08 |  |
-| 15,785 | 2017-07-10 | [`INC-07365`](docs/incidents/2017.md#inc-07365) | AI-Designed Phone Cases Are Unexpected | High | LLM07, LLM10 | ASI09 |  |
-| 15,786 | 2017-07-03 | [`INC-07378`](docs/incidents/2017.md#inc-07378) | Atlas Robot Fell off Stage at Conference | Medium | LLM10 | ASI08 |  |
-| 15,787 | 2017-07-01 | [`INC-07368`](docs/incidents/2017.md#inc-07368) | Airbnb's Trustworthiness Algorithm Allegedly Banned Users without Explanation, and Discriminated against Sex… | Critical | LLM07, LLM10 | ASI09 |  |
-| 15,788 | 2017-07-01 | [`INC-07387`](docs/incidents/2017.md#inc-07387) | Deepfake Obama Introduction of Deepfakes | High | LLM07 | ASI09 |  |
+| 15,783 | 2017-07-28 | [`INC-07452`](docs/incidents/2017.md#inc-07452) | UK High Court Found Sky Betting & Gaming Unlawfully Used Automated Profiling and Targeted Marketing to Exploi… | Medium | LLM02 | ASI03 |  |
+| 15,784 | 2017-07-17 | [`INC-07440`](docs/incidents/2017.md#inc-07440) | Security Robot Drowns Itself in a Fountain | Low | LLM10 | ASI08 |  |
+| 15,785 | 2017-07-10 | [`INC-07365`](docs/incidents/2017.md#inc-07365) | AI-Designed Phone Cases Are Unexpected | Medium | LLM07, LLM10 | ASI09 |  |
+| 15,786 | 2017-07-03 | [`INC-07378`](docs/incidents/2017.md#inc-07378) | Atlas Robot Fell off Stage at Conference | Low | LLM10 | ASI08 |  |
+| 15,787 | 2017-07-01 | [`INC-07368`](docs/incidents/2017.md#inc-07368) | Airbnb's Trustworthiness Algorithm Allegedly Banned Users without Explanation, and Discriminated against Sex… | High | LLM07, LLM10 | ASI09 |  |
+| 15,788 | 2017-07-01 | [`INC-07387`](docs/incidents/2017.md#inc-07387) | Deepfake Obama Introduction of Deepfakes | Medium | LLM07 | ASI09 |  |
 | 15,789 | 2017-07 | [`INC-07438`](docs/incidents/2017.md#inc-07438) | Robust Physical-World Attacks on Deep Learning Visual Classification | Critical |  | ASI01 |  |
 | 15,790 | 2017-06-15 | [`INC-07386`](docs/incidents/2017.md#inc-07386) | Clearview AI Algorithm Built on Photos Scraped from Social Media Profiles without Consent | Critical | LLM02, LLM05, LLM07, LLM10 | ASI03, ASI09 |  |
-| 15,791 | 2017-06-03 | [`INC-07411`](docs/incidents/2017.md#inc-07411) | High False Positive Rate by SWP's Facial Recognition Use at Champion's League Final | Critical | LLM10 | ASI08 |  |
+| 15,791 | 2017-06-03 | [`INC-07411`](docs/incidents/2017.md#inc-07411) | High False Positive Rate by SWP's Facial Recognition Use at Champion's League Final | High | LLM10 | ASI08 |  |
 | 15,792 | 2017-06 | [`INC-07447`](docs/incidents/2017.md#inc-07447) | Towards Deep Learning Models Resistant to Adversarial Attacks (PGD) | High |  | ASI01 |  |
 | 15,793 | 2017-06 | [`INC-07460`](docs/incidents/2017.md#inc-07460) | Windows Cursor in Windows 8.1, Windows Server 2012 Gold and R2, Windows RT 8.1, Windows 10 Gold, 1511, 1607,… | High |  |  | `CVE-2017-8466` |
 | 15,794 | 2017-05-26 | [`INC-17355`](docs/incidents/2017.md#inc-17355) | Budapest Bank's AI Call Analysis Was Found to Have Violated Callers' and Employees' Privacy Rights in Hungary | Medium |  |  |  |
-| 15,795 | 2017-05-19 | [`INC-07382`](docs/incidents/2017.md#inc-07382) | BBC Reporter's Twin Brother Cracked HSBC's Voice ID Authentication | Medium | LLM02 | ASI03 |  |
-| 15,796 | 2017-05-08 | [`INC-07415`](docs/incidents/2017.md#inc-07415) | Houston ISD's EVAAS Teacher-Evaluation System Reportedly Put Teachers' Jobs at Risk Through Unverifiable Scor… | High | LLM03 | ASI01, ASI10 |  |
-| 15,797 | 2017-05-01 | [`INC-07433`](docs/incidents/2017.md#inc-07433) | Overfit Kaggle Models Discouraged Data Science Competitors | Medium | LLM10 | ASI08 |  |
+| 15,795 | 2017-05-19 | [`INC-07382`](docs/incidents/2017.md#inc-07382) | BBC Reporter's Twin Brother Cracked HSBC's Voice ID Authentication | Low | LLM02 | ASI03 |  |
+| 15,796 | 2017-05-08 | [`INC-07415`](docs/incidents/2017.md#inc-07415) | Houston ISD's EVAAS Teacher-Evaluation System Reportedly Put Teachers' Jobs at Risk Through Unverifiable Scor… | Medium | LLM03 | ASI01, ASI10 |  |
+| 15,797 | 2017-05-01 | [`INC-07433`](docs/incidents/2017.md#inc-07433) | Overfit Kaggle Models Discouraged Data Science Competitors | Low | LLM10 | ASI08 |  |
 | 15,798 | 2017-05 | [`INC-07369`](docs/incidents/2017.md#inc-07369) | Airwatch Agent for Android contains a vulnerability that may allow a device to bypass root detection. | High |  |  | `CVE-2017-4895` |
-| 15,799 | 2017-04-28 | [`INC-07429`](docs/incidents/2017.md#inc-07429) | New York Detective Reportedly Misused Woody Harrelson's Face to Perform Face Recognition Search | High | LLM10 | ASI08 |  |
-| 15,800 | 2017-04-25 | [`INC-07391`](docs/incidents/2017.md#inc-07391) | FaceApp Racial Filters | Medium | LLM07, LLM10 | ASI09 |  |
-| 15,801 | 2017-04-15 | [`INC-07397`](docs/incidents/2017.md#inc-07397) | Facebook Reportedly Outed Sex Workers through Friend Recommendations | High | LLM02 | ASI03 |  |
-| 15,802 | 2017-04-13 | [`INC-07402`](docs/incidents/2017.md#inc-07402) | Gender Biases in Google Translate | High | LLM07, LLM10 | ASI09 |  |
-| 15,803 | 2017-04-10 | [`INC-07434`](docs/incidents/2017.md#inc-07434) | Pennsylvania County's Family Screening Tool Allegedly Exhibited Discriminatory Effects | Critical | LLM03, LLM07, LLM10 | ASI02, ASI09 |  |
-| 15,804 | 2017-04-07 | [`INC-07417`](docs/incidents/2017.md#inc-07417) | IBM Watson for Oncology Criticized by Customers for Allegedly Unsafe and Inaccurate Cancer Treatment Recommen… | Critical | LLM10 | ASI08 |  |
-| 15,805 | 2017-04-06 | [`INC-07430`](docs/incidents/2017.md#inc-07430) | Nissan's "Automatic Emergency Braking" False Positives Posed Traffic Risks to Drivers | High | LLM10 | ASI08 |  |
-| 15,806 | 2017-03-15 | [`INC-07441`](docs/incidents/2017.md#inc-07441) | Social Media's Automated Word-Flagging without Context Shifted Content Creators' Language Use | Medium | LLM07, LLM10 | ASI09 |  |
-| 15,807 | 2017-03-13 | [`INC-07449`](docs/incidents/2017.md#inc-07449) | Uber Locked Indian Drivers out of Accounts Allegedly Due to Facial Recognition Fails | High | LLM07, LLM10 | ASI09 |  |
-| 15,808 | 2017-02-27 | [`INC-07412`](docs/incidents/2017.md#inc-07412) | High-Toxicity Assessed on Text Involving Women and Minority Groups | High | LLM07, LLM10 | ASI09 |  |
-| 15,809 | 2017-02-24 | [`INC-07459`](docs/incidents/2017.md#inc-07459) | Wikipedia Vandalism Prevention Bot Loop | Medium | LLM10 | ASI08 |  |
-| 15,810 | 2017-02-01 | [`INC-07413`](docs/incidents/2017.md#inc-07413) | Honda's CMBS False Positives Allegedly Caused Accidents to Customers | High | LLM10 | ASI08 |  |
-| 15,811 | 2017-01-15 | [`INC-07384`](docs/incidents/2017.md#inc-07384) | ByteDance Allegedly Trained "For You" Algorithm Using Content Scraped without Consent from Other Social Platf… | Critical | LLM02 | ASI03 |  |
-| 15,812 | 2017-01-01 | [`INC-07435`](docs/incidents/2017.md#inc-07435) | PimEyes's Facial Recognition AI Allegedly Lacked Safeguards to Prevent Itself from Being Abused | Medium | LLM02 | ASI03 |  |
-| 15,813 | 2017-01-01 | [`INC-07367`](docs/incidents/2017.md#inc-07367) | RealPage's YieldStar Allegedly Facilitated Rent Price Coordination Among Canadian Landlords | High | LLM07 | ASI09 |  |
+| 15,799 | 2017-04-28 | [`INC-07429`](docs/incidents/2017.md#inc-07429) | New York Detective Reportedly Misused Woody Harrelson's Face to Perform Face Recognition Search | Medium | LLM10 | ASI08 |  |
+| 15,800 | 2017-04-25 | [`INC-07391`](docs/incidents/2017.md#inc-07391) | FaceApp Racial Filters | Critical | LLM07, LLM10 | ASI09 |  |
+| 15,801 | 2017-04-15 | [`INC-07397`](docs/incidents/2017.md#inc-07397) | Facebook Reportedly Outed Sex Workers through Friend Recommendations | Medium | LLM02 | ASI03 |  |
+| 15,802 | 2017-04-13 | [`INC-07402`](docs/incidents/2017.md#inc-07402) | Gender Biases in Google Translate | Medium | LLM07, LLM10 | ASI09 |  |
+| 15,803 | 2017-04-10 | [`INC-07434`](docs/incidents/2017.md#inc-07434) | Pennsylvania County's Family Screening Tool Allegedly Exhibited Discriminatory Effects | High | LLM03, LLM07, LLM10 | ASI02, ASI09 |  |
+| 15,804 | 2017-04-07 | [`INC-07417`](docs/incidents/2017.md#inc-07417) | IBM Watson for Oncology Criticized by Customers for Allegedly Unsafe and Inaccurate Cancer Treatment Recommen… | High | LLM10 | ASI08 |  |
+| 15,805 | 2017-04-06 | [`INC-07430`](docs/incidents/2017.md#inc-07430) | Nissan's "Automatic Emergency Braking" False Positives Posed Traffic Risks to Drivers | Medium | LLM10 | ASI08 |  |
+| 15,806 | 2017-03-15 | [`INC-07441`](docs/incidents/2017.md#inc-07441) | Social Media's Automated Word-Flagging without Context Shifted Content Creators' Language Use | Critical | LLM07, LLM10 | ASI09 |  |
+| 15,807 | 2017-03-13 | [`INC-07449`](docs/incidents/2017.md#inc-07449) | Uber Locked Indian Drivers out of Accounts Allegedly Due to Facial Recognition Fails | Medium | LLM07, LLM10 | ASI09 |  |
+| 15,808 | 2017-02-27 | [`INC-07412`](docs/incidents/2017.md#inc-07412) | High-Toxicity Assessed on Text Involving Women and Minority Groups | Medium | LLM07, LLM10 | ASI09 |  |
+| 15,809 | 2017-02-24 | [`INC-07459`](docs/incidents/2017.md#inc-07459) | Wikipedia Vandalism Prevention Bot Loop | Low | LLM10 | ASI08 |  |
+| 15,810 | 2017-02-01 | [`INC-07413`](docs/incidents/2017.md#inc-07413) | Honda's CMBS False Positives Allegedly Caused Accidents to Customers | Medium | LLM10 | ASI08 |  |
+| 15,811 | 2017-01-15 | [`INC-07384`](docs/incidents/2017.md#inc-07384) | ByteDance Allegedly Trained "For You" Algorithm Using Content Scraped without Consent from Other Social Platf… | High | LLM02 | ASI03 |  |
+| 15,812 | 2017-01-01 | [`INC-07435`](docs/incidents/2017.md#inc-07435) | PimEyes's Facial Recognition AI Allegedly Lacked Safeguards to Prevent Itself from Being Abused | Critical | LLM02 | ASI03 |  |
+| 15,813 | 2017-01-01 | [`INC-07367`](docs/incidents/2017.md#inc-07367) | RealPage's YieldStar Allegedly Facilitated Rent Price Coordination Among Canadian Landlords | Medium | LLM07 | ASI09 |  |
 | 15,814 | 2017-01 | [`INC-07446`](docs/incidents/2017.md#inc-07446) | The casrvc program in CA Common Services, as used in CA Client Automation 12.8, 12.9, and 14.0; CA SystemEDGE… | High |  |  | `CVE-2016-9795` |
 | 15,815 | 2017 | [`INC-07361`](docs/incidents/2017.md#inc-07361) | Addiction to social media "contributed" to Molly Russell suicide | Critical | LLM03, LLM08, LLM10 | ASI08, ASI09 |  |
 | 15,816 | 2017 | [`INC-07363`](docs/incidents/2017.md#inc-07363) | AI automated trades cost investor USD 20 million | Medium | LLM03 | ASI09 |  |
@@ -15992,54 +15992,54 @@ All **16,110** incidents in a single table, newest-first. Each `INC-*****` link 
 | 15,859 | 2017 | [`INC-07463`](docs/incidents/2017.md#inc-07463) | YouTube Autocomplete suggests paedophiliac phrases | Medium | LLM10 | ASI08 |  |
 | 15,860 | 2017 | [`INC-07464`](docs/incidents/2017.md#inc-07464) | YouTube Kids presents inappropriate content via recommendation | High |  |  |  |
 | 15,861 | 2017 | [`INC-07465`](docs/incidents/2017.md#inc-07465) | YouTube slammed for amplifying Las Vegas shooting fake conspiracies | Medium | LLM03, LLM08, LLM10 | ASI08, ASI09 |  |
-| 15,862 | 2016-12-31 | [`INC-07475`](docs/incidents/2016.md#inc-07475) | Amazon India Allegedly Rigged Search Results to Promote Own Products | Critical |  |  |  |
-| 15,863 | 2016-12-30 | [`INC-07472`](docs/incidents/2016.md#inc-07472) | Alexa Plays Pornography Instead of Kids Song | Medium | LLM07, LLM10 | ASI09 |  |
-| 15,864 | 2016-12-22 | [`INC-07518`](docs/incidents/2016.md#inc-07518) | Reinforcement Learning Reward Functions in Video Games | Medium | LLM10 | ASI08 |  |
-| 15,865 | 2016-12-15 | [`INC-07548`](docs/incidents/2016.md#inc-07548) | “Amazon’s Choice” Algorithm Failed to Recommend Functional Products and Prone to Review Manipulation | Critical | LLM07 | ASI09 |  |
-| 15,866 | 2016-12-07 | [`INC-07513`](docs/incidents/2016.md#inc-07513) | Passport checker Detects Asian man's Eyes as Closed | Medium | LLM07, LLM10 | ASI09 |  |
+| 15,862 | 2016-12-31 | [`INC-07475`](docs/incidents/2016.md#inc-07475) | Amazon India Allegedly Rigged Search Results to Promote Own Products | High |  |  |  |
+| 15,863 | 2016-12-30 | [`INC-07472`](docs/incidents/2016.md#inc-07472) | Alexa Plays Pornography Instead of Kids Song | Low | LLM07, LLM10 | ASI09 |  |
+| 15,864 | 2016-12-22 | [`INC-07518`](docs/incidents/2016.md#inc-07518) | Reinforcement Learning Reward Functions in Video Games | Low | LLM10 | ASI08 |  |
+| 15,865 | 2016-12-15 | [`INC-07548`](docs/incidents/2016.md#inc-07548) | “Amazon’s Choice” Algorithm Failed to Recommend Functional Products and Prone to Review Manipulation | High | LLM07 | ASI09 |  |
+| 15,866 | 2016-12-07 | [`INC-07513`](docs/incidents/2016.md#inc-07513) | Passport checker Detects Asian man's Eyes as Closed | Low | LLM07, LLM10 | ASI09 |  |
 | 15,867 | 2016-12 | [`INC-07517`](docs/incidents/2016.md#inc-07517) | QEMU (aka Quick Emulator) built with the Virtio GPU Device emulator support is vulnerable to a memory leakage… | Medium |  |  | `CVE-2016-9846` |
 | 15,868 | 2016-12 | [`INC-07532`](docs/incidents/2016.md#inc-07532) | The vmsvga_fifo_run function in hw/display/vmware_vga.c in QEMU (aka Quick Emulator) allows local guest OS ad… | Medium |  |  | `CVE-2016-7170` |
-| 15,869 | 2016-11-16 | [`INC-07519`](docs/incidents/2016.md#inc-07519) | Robot at a Chinese Tech Fair Smashed a Glass Booth, Injuring a Visitor | Medium | LLM10 | ASI08 |  |
-| 15,870 | 2016-10-08 | [`INC-07515`](docs/incidents/2016.md#inc-07515) | Poor Performance of Tesla Factory Robots | Critical | LLM10 | ASI08 |  |
-| 15,871 | 2016-10-01 | [`INC-07500`](docs/incidents/2016.md#inc-07500) | Government Deployed Extreme Surveillance Technologies to Monitor and Target Muslim Minorities in Xinjiang | Medium | LLM07 | ASI09 |  |
+| 15,869 | 2016-11-16 | [`INC-07519`](docs/incidents/2016.md#inc-07519) | Robot at a Chinese Tech Fair Smashed a Glass Booth, Injuring a Visitor | Low | LLM10 | ASI08 |  |
+| 15,870 | 2016-10-08 | [`INC-07515`](docs/incidents/2016.md#inc-07515) | Poor Performance of Tesla Factory Robots | High | LLM10 | ASI08 |  |
+| 15,871 | 2016-10-01 | [`INC-07500`](docs/incidents/2016.md#inc-07500) | Government Deployed Extreme Surveillance Technologies to Monitor and Target Muslim Minorities in Xinjiang | Critical | LLM07 | ASI09 |  |
 | 15,872 | 2016-10 | [`INC-07506`](docs/incidents/2016.md#inc-07506) | Membership Inference Attacks Against Machine Learning Models | High | LLM02 | ASI05 |  |
 | 15,873 | 2016-10 | [`INC-07540`](docs/incidents/2016.md#inc-07540) | Universal Adversarial Perturbations | Medium |  | ASI01 |  |
-| 15,874 | 2016-09-09 | [`INC-07470`](docs/incidents/2016.md#inc-07470) | Tesla FSD Reportedly Increased Crash Risk, Prompting Recall | Medium | LLM10 | ASI08 |  |
-| 15,875 | 2016-09-06 | [`INC-07505`](docs/incidents/2016.md#inc-07505) | LinkedIn Search Prefers Male Names | High | LLM07, LLM10 | ASI09 |  |
-| 15,876 | 2016-09-05 | [`INC-07468`](docs/incidents/2016.md#inc-07468) | AI Beauty Judge Did Not Like Dark Skin | High | LLM07, LLM10 | ASI09 |  |
-| 15,877 | 2016-09-01 | [`INC-07469`](docs/incidents/2016.md#inc-07469) | RealPage Algorithm Allegedly Inflates Rents and Reduces Competition in Housing Market | Medium |  |  |  |
-| 15,878 | 2016-08-10 | [`INC-07476`](docs/incidents/2016.md#inc-07476) | Amazon's Experimental Hiring Tool Allegedly Displayed Gender Bias in Candidate Rankings | High | LLM07, LLM10 | ASI09 |  |
+| 15,874 | 2016-09-09 | [`INC-07470`](docs/incidents/2016.md#inc-07470) | Tesla FSD Reportedly Increased Crash Risk, Prompting Recall | Low | LLM10 | ASI08 |  |
+| 15,875 | 2016-09-06 | [`INC-07505`](docs/incidents/2016.md#inc-07505) | LinkedIn Search Prefers Male Names | Medium | LLM07, LLM10 | ASI09 |  |
+| 15,876 | 2016-09-05 | [`INC-07468`](docs/incidents/2016.md#inc-07468) | AI Beauty Judge Did Not Like Dark Skin | Medium | LLM07, LLM10 | ASI09 |  |
+| 15,877 | 2016-09-01 | [`INC-07469`](docs/incidents/2016.md#inc-07469) | RealPage Algorithm Allegedly Inflates Rents and Reduces Competition in Housing Market | Critical |  |  |  |
+| 15,878 | 2016-08-10 | [`INC-07476`](docs/incidents/2016.md#inc-07476) | Amazon's Experimental Hiring Tool Allegedly Displayed Gender Bias in Candidate Rankings | Medium | LLM07, LLM10 | ASI09 |  |
 | 15,879 | 2016-08 | [`INC-07501`](docs/incidents/2016.md#inc-07501) | Hidden Voice Commands | High |  | ASI01 |  |
 | 15,880 | 2016-08 | [`INC-07525`](docs/incidents/2016.md#inc-07525) | Stealing Machine Learning Models via Prediction APIs | High | LLM06 | ASI05 |  |
 | 15,881 | 2016-08 | [`INC-07534`](docs/incidents/2016.md#inc-07534) | Towards Evaluating the Robustness of Neural Networks (C&W) | High |  | ASI01 |  |
-| 15,882 | 2016-07-21 | [`INC-07483`](docs/incidents/2016.md#inc-07483) | Common Biases of Vector Embeddings | High | LLM07, LLM10 | ASI09 |  |
-| 15,883 | 2016-07-14 | [`INC-07533`](docs/incidents/2016.md#inc-07533) | Tougher Turing Test Exposes Chatbots’ Stupidity (migrated to Issue) | High | LLM10 | ASI08 |  |
-| 15,884 | 2016-07-12 | [`INC-07523`](docs/incidents/2016.md#inc-07523) | Security Robot Rolls Over Child in Mall | Medium | LLM10 | ASI08 |  |
+| 15,882 | 2016-07-21 | [`INC-07483`](docs/incidents/2016.md#inc-07483) | Common Biases of Vector Embeddings | Medium | LLM07, LLM10 | ASI09 |  |
+| 15,883 | 2016-07-14 | [`INC-07533`](docs/incidents/2016.md#inc-07533) | Tougher Turing Test Exposes Chatbots’ Stupidity (migrated to Issue) | Medium | LLM10 | ASI08 |  |
+| 15,884 | 2016-07-12 | [`INC-07523`](docs/incidents/2016.md#inc-07523) | Security Robot Rolls Over Child in Mall | Low | LLM10 | ASI08 |  |
 | 15,885 | 2016-07-01 | [`INC-07529`](docs/incidents/2016.md#inc-07529) | Tesla on AutoPilot Killed Driver in Crash in Florida while Watching Movie | Critical | LLM03, LLM10 | ASI01, ASI08 |  |
 | 15,886 | 2016-06-30 | [`INC-07482`](docs/incidents/2016.md#inc-07482) | A Collection of Tesla Autopilot-Involved Crashes | Critical | LLM03, LLM10 | ASI01, ASI08 |  |
-| 15,887 | 2016-06-17 | [`INC-07531`](docs/incidents/2016.md#inc-07531) | The DAO Hack | Critical | LLM10 | ASI08 |  |
-| 15,888 | 2016-06-15 | [`INC-07520`](docs/incidents/2016.md#inc-07520) | Robots in Japanese Hotel Annoyed Guests and Failed to Handle Simple Tasks | High | LLM10 | ASI08 |  |
-| 15,889 | 2016-06-02 | [`INC-07490`](docs/incidents/2016.md#inc-07490) | Facebook Ad-Approval Algorithm Allegedly Missed Fraudulent Ads via Simple URL Checks | High | LLM07 | ASI09 |  |
-| 15,890 | 2016-06-02 | [`INC-07495`](docs/incidents/2016.md#inc-07495) | Game AI System Produces Imbalanced Game | High | LLM10 | ASI08 |  |
-| 15,891 | 2016-06-01 | [`INC-07494`](docs/incidents/2016.md#inc-07494) | Facial Recognition Smart Phone App 'Blue Wolf' Reportedly Monitored Palestinians in the West Bank | Medium | LLM02 | ASI03 |  |
+| 15,887 | 2016-06-17 | [`INC-07531`](docs/incidents/2016.md#inc-07531) | The DAO Hack | High | LLM10 | ASI08 |  |
+| 15,888 | 2016-06-15 | [`INC-07520`](docs/incidents/2016.md#inc-07520) | Robots in Japanese Hotel Annoyed Guests and Failed to Handle Simple Tasks | Medium | LLM10 | ASI08 |  |
+| 15,889 | 2016-06-02 | [`INC-07490`](docs/incidents/2016.md#inc-07490) | Facebook Ad-Approval Algorithm Allegedly Missed Fraudulent Ads via Simple URL Checks | Medium | LLM07 | ASI09 |  |
+| 15,890 | 2016-06-02 | [`INC-07495`](docs/incidents/2016.md#inc-07495) | Game AI System Produces Imbalanced Game | Medium | LLM10 | ASI08 |  |
+| 15,891 | 2016-06-01 | [`INC-07494`](docs/incidents/2016.md#inc-07494) | Facial Recognition Smart Phone App 'Blue Wolf' Reportedly Monitored Palestinians in the West Bank | Critical | LLM02 | ASI03 |  |
 | 15,892 | 2016-05-26 | [`INC-07530`](docs/incidents/2016.md#inc-07530) | Tesla on Autopilot TACC Crashed into Van on European Highway | High | LLM03, LLM10 | ASI01, ASI08 |  |
-| 15,893 | 2016-05-23 | [`INC-07484`](docs/incidents/2016.md#inc-07484) | COMPAS Algorithm Reportedly Performs Poorly in Crime Recidivism Prediction | Medium | LLM07, LLM10 | ASI09 |  |
-| 15,894 | 2016-05-23 | [`INC-07512`](docs/incidents/2016.md#inc-07512) | Northpointe Risk Models | Critical | LLM07, LLM10 | ASI09 |  |
-| 15,895 | 2016-04-15 | [`INC-07481`](docs/incidents/2016.md#inc-07481) | Chinese Insurer Ping An Employed Facial Recognition to Determine Customers’ Untrustworthiness, Which Critics… | High | LLM07, LLM10 | ASI09 |  |
-| 15,896 | 2016-04-09 | [`INC-07493`](docs/incidents/2016.md#inc-07493) | Facial Recognition Service Abused to Target Russian Porn Actresses | Critical | LLM07 | ASI09 |  |
-| 15,897 | 2016-04-05 | [`INC-07497`](docs/incidents/2016.md#inc-07497) | Google Images Showed Racially Biased Results for 'Professional' Hairstyles | High | LLM07, LLM10 | ASI09 |  |
-| 15,898 | 2016-04-01 | [`INC-07541`](docs/incidents/2016.md#inc-07541) | Unreliable ShotSpotter Audio Convicted Black Rochester Man of Shooting Police | High | LLM10 | ASI08 |  |
-| 15,899 | 2016-03-31 | [`INC-07478`](docs/incidents/2016.md#inc-07478) | Biased Google Image Results | High | LLM07, LLM10 | ASI09 |  |
+| 15,893 | 2016-05-23 | [`INC-07484`](docs/incidents/2016.md#inc-07484) | COMPAS Algorithm Reportedly Performs Poorly in Crime Recidivism Prediction | Critical | LLM07, LLM10 | ASI09 |  |
+| 15,894 | 2016-05-23 | [`INC-07512`](docs/incidents/2016.md#inc-07512) | Northpointe Risk Models | High | LLM07, LLM10 | ASI09 |  |
+| 15,895 | 2016-04-15 | [`INC-07481`](docs/incidents/2016.md#inc-07481) | Chinese Insurer Ping An Employed Facial Recognition to Determine Customers’ Untrustworthiness, Which Critics… | Medium | LLM07, LLM10 | ASI09 |  |
+| 15,896 | 2016-04-09 | [`INC-07493`](docs/incidents/2016.md#inc-07493) | Facial Recognition Service Abused to Target Russian Porn Actresses | High | LLM07 | ASI09 |  |
+| 15,897 | 2016-04-05 | [`INC-07497`](docs/incidents/2016.md#inc-07497) | Google Images Showed Racially Biased Results for 'Professional' Hairstyles | Medium | LLM07, LLM10 | ASI09 |  |
+| 15,898 | 2016-04-01 | [`INC-07541`](docs/incidents/2016.md#inc-07541) | Unreliable ShotSpotter Audio Convicted Black Rochester Man of Shooting Police | Medium | LLM10 | ASI08 |  |
+| 15,899 | 2016-03-31 | [`INC-07478`](docs/incidents/2016.md#inc-07478) | Biased Google Image Results | Medium | LLM07, LLM10 | ASI09 |  |
 | 15,900 | 2016-03-24 | [`INC-07508`](docs/incidents/2016.md#inc-07508) | Microsoft's TayBot Allegedly Posts Racist, Sexist, and Anti-Semitic Content to Twitter | High | LLM01, LLM05, LLM07, LLM10 | ASI06, ASI09 |  |
-| 15,901 | 2016-03-01 | [`INC-07502`](docs/incidents/2016.md#inc-07502) | Is Pokémon Go racist? How the app may be redlining communities of color | Critical | LLM07, LLM10 | ASI09 |  |
-| 15,902 | 2016-02-14 | [`INC-07499`](docs/incidents/2016.md#inc-07499) | Google Waymo Vehicle and Bus Allegedly Collide in California | Medium | LLM10 | ASI08 |  |
-| 15,903 | 2016-02-10 | [`INC-07524`](docs/incidents/2016.md#inc-07524) | Self-driving cars in winter | Medium | LLM10 | ASI08 |  |
-| 15,904 | 2016-02-10 | [`INC-07535`](docs/incidents/2016.md#inc-07535) | Twitter Recommender System Amplified Right-Leaning Tweets | High | LLM07, LLM10 | ASI09 |  |
-| 15,905 | 2016-02-03 | [`INC-07538`](docs/incidents/2016.md#inc-07538) | Uber's Surge Pricing Reportedly Offered Disproportionate Service Quality along Racial Lines | High | LLM07, LLM10 | ASI09 |  |
-| 15,906 | 2016-02-01 | [`INC-07485`](docs/incidents/2016.md#inc-07485) | Dutch City Court Defended Home Value Generated by Black-Box Algorithm | Medium | LLM03 | ASI01, ASI10 |  |
+| 15,901 | 2016-03-01 | [`INC-07502`](docs/incidents/2016.md#inc-07502) | Is Pokémon Go racist? How the app may be redlining communities of color | High | LLM07, LLM10 | ASI09 |  |
+| 15,902 | 2016-02-14 | [`INC-07499`](docs/incidents/2016.md#inc-07499) | Google Waymo Vehicle and Bus Allegedly Collide in California | Low | LLM10 | ASI08 |  |
+| 15,903 | 2016-02-10 | [`INC-07524`](docs/incidents/2016.md#inc-07524) | Self-driving cars in winter | Low | LLM10 | ASI08 |  |
+| 15,904 | 2016-02-10 | [`INC-07535`](docs/incidents/2016.md#inc-07535) | Twitter Recommender System Amplified Right-Leaning Tweets | Medium | LLM07, LLM10 | ASI09 |  |
+| 15,905 | 2016-02-03 | [`INC-07538`](docs/incidents/2016.md#inc-07538) | Uber's Surge Pricing Reportedly Offered Disproportionate Service Quality along Racial Lines | Medium | LLM07, LLM10 | ASI09 |  |
+| 15,906 | 2016-02-01 | [`INC-07485`](docs/incidents/2016.md#inc-07485) | Dutch City Court Defended Home Value Generated by Black-Box Algorithm | Low | LLM03 | ASI01, ASI10 |  |
 | 15,907 | 2016-02 | [`INC-07547`](docs/incidents/2016.md#inc-07547) | Zhuhai RaySharp firmware has a hardcoded root password, which makes it easier for remote attackers to obtain… | Critical |  |  | `CVE-2015-8286` |
 | 15,908 | 2016-01-20 | [`INC-07466`](docs/incidents/2016.md#inc-07466) | A Tesla Crashed into and Killed a Road Sweeper on a Highway in China | Critical | LLM03, LLM10 | ASI01, ASI08 |  |
-| 15,909 | 2016-01-01 | [`INC-07477`](docs/incidents/2016.md#inc-07477) | Arkansas's Opaque Algorithm to Allocate Health Care Excessively Cut Down Hours for Beneficiaries | Critical | LLM10 | ASI08 |  |
+| 15,909 | 2016-01-01 | [`INC-07477`](docs/incidents/2016.md#inc-07477) | Arkansas's Opaque Algorithm to Allocate Health Care Excessively Cut Down Hours for Beneficiaries | High | LLM10 | ASI08 |  |
 | 15,910 | 2016-01 | [`INC-07542`](docs/incidents/2016.md#inc-07542) | Unspecified vulnerability in the XML Developer's Kit for C component in Oracle Database Server 11.2.0.4, 12.1… | Medium |  |  | `CVE-2014-6577` (+3) |
 | 15,911 | 2016 | [`INC-07467`](docs/incidents/2016.md#inc-07467) | AI beauty contest accused of racial bias | Medium | LLM03, LLM08 | ASI09 |  |
 | 15,912 | 2016 | [`INC-07471`](docs/incidents/2016.md#inc-07471) | Ajin USA worker crushed to death by robotic arm | Critical | LLM03, LLM10 | ASI08, ASI09 |  |
@@ -16074,31 +16074,31 @@ All **16,110** incidents in a single table, newest-first. Each `INC-*****` link 
 | 15,941 | 2016 | [`INC-07544`](docs/incidents/2016.md#inc-07544) | USD 50m siphoned in The DAO hack | Medium | LLM02, LLM03, LLM04, LLM08 | ASI02, ASI03, ASI09 |  |
 | 15,942 | 2016 | [`INC-07545`](docs/incidents/2016.md#inc-07545) | Waymo self-driving car hits public bus | Medium | LLM03, LLM10 | ASI08, ASI09 |  |
 | 15,943 | 2016 | [`INC-07546`](docs/incidents/2016.md#inc-07546) | Xiao Pang robot goes haywire at technology fair | Medium | LLM10 | ASI08 |  |
-| 15,944 | 2015-12-05 | [`INC-07551`](docs/incidents/2015.md#inc-07551) | Amazon Alexa Responding to Environmental Inputs | Medium | LLM10 | ASI08 |  |
-| 15,945 | 2015-11-18 | [`INC-07571`](docs/incidents/2015.md#inc-07571) | Predictive Policing Biases of PredPol | Critical | LLM07, LLM10 | ASI09 |  |
-| 15,946 | 2015-11-13 | [`INC-07589`](docs/incidents/2015.md#inc-07589) | YouTube Recommendations Allegedly Promoted Radicalizing Material Contributing to Terrorist Acts | Medium | LLM07 | ASI09 |  |
-| 15,947 | 2015-11-03 | [`INC-07567`](docs/incidents/2015.md#inc-07567) | Inappropriate Gmail Smart Reply Suggestions | Medium | LLM07 | ASI09 |  |
+| 15,944 | 2015-12-05 | [`INC-07551`](docs/incidents/2015.md#inc-07551) | Amazon Alexa Responding to Environmental Inputs | Low | LLM10 | ASI08 |  |
+| 15,945 | 2015-11-18 | [`INC-07571`](docs/incidents/2015.md#inc-07571) | Predictive Policing Biases of PredPol | High | LLM07, LLM10 | ASI09 |  |
+| 15,946 | 2015-11-13 | [`INC-07589`](docs/incidents/2015.md#inc-07589) | YouTube Recommendations Allegedly Promoted Radicalizing Material Contributing to Terrorist Acts | Critical | LLM07 | ASI09 |  |
+| 15,947 | 2015-11-03 | [`INC-07567`](docs/incidents/2015.md#inc-07567) | Inappropriate Gmail Smart Reply Suggestions | Critical | LLM07 | ASI09 |  |
 | 15,948 | 2015-10 | [`INC-07568`](docs/incidents/2015.md#inc-07568) | Model Inversion Attacks That Exploit Confidence Information | High | LLM02 | ASI05 |  |
 | 15,949 | 2015-10 | [`INC-07584`](docs/incidents/2015.md#inc-07584) | Unspecified vulnerability in the XDB - XML Database component in Oracle Database Server 11.2.0.4, 12.1.0.1, a… | Medium |  |  | `CVE-2015-0455` (+2) |
-| 15,950 | 2015-09-25 | [`INC-07552`](docs/incidents/2015.md#inc-07552) | Amazon Flex Drivers Allegedly Fired via Automated Employee Evaluations | High |  |  |  |
-| 15,951 | 2015-09-01 | [`INC-07572`](docs/incidents/2015.md#inc-07572) | Predictive Policing Program by Florida Sheriff’s Office Allegedly Violated Residents’ Rights and Targeted Chi… | Critical | LLM10 | ASI08 |  |
-| 15,952 | 2015-09-01 | [`INC-07590`](docs/incidents/2015.md#inc-07590) | YouTube Recommendations Implicated in Political Radicalization of User | Medium | LLM07 | ASI09 |  |
-| 15,953 | 2015-08-01 | [`INC-07577`](docs/incidents/2015.md#inc-07577) | Robot Destroyed while Hitchhiking through the United States | Medium | LLM10 | ASI08 |  |
-| 15,954 | 2015-07-15 | [`INC-07557`](docs/incidents/2015.md#inc-07557) | Facebook's Friend Suggestion Feature Recommends Patients of Psychiatrist to Each Other | High | LLM02 | ASI03 |  |
+| 15,950 | 2015-09-25 | [`INC-07552`](docs/incidents/2015.md#inc-07552) | Amazon Flex Drivers Allegedly Fired via Automated Employee Evaluations | Medium |  |  |  |
+| 15,951 | 2015-09-01 | [`INC-07572`](docs/incidents/2015.md#inc-07572) | Predictive Policing Program by Florida Sheriff’s Office Allegedly Violated Residents’ Rights and Targeted Chi… | High | LLM10 | ASI08 |  |
+| 15,952 | 2015-09-01 | [`INC-07590`](docs/incidents/2015.md#inc-07590) | YouTube Recommendations Implicated in Political Radicalization of User | Critical | LLM07 | ASI09 |  |
+| 15,953 | 2015-08-01 | [`INC-07577`](docs/incidents/2015.md#inc-07577) | Robot Destroyed while Hitchhiking through the United States | Low | LLM10 | ASI08 |  |
+| 15,954 | 2015-07-15 | [`INC-07557`](docs/incidents/2015.md#inc-07557) | Facebook's Friend Suggestion Feature Recommends Patients of Psychiatrist to Each Other | Medium | LLM02 | ASI03 |  |
 | 15,955 | 2015-07-13 | [`INC-07553`](docs/incidents/2015.md#inc-07553) | Collection of Robotic Surgery Malfunctions | Critical | LLM10 | ASI08 |  |
 | 15,956 | 2015-07-02 | [`INC-07587`](docs/incidents/2015.md#inc-07587) | Worker killed by robot in welding accident at car parts factory in India | Critical | LLM10 | ASI08 |  |
-| 15,957 | 2015-07-01 | [`INC-07550`](docs/incidents/2015.md#inc-07550) | Australian Automated Debt Assessment System Issued False Notices to Thousands | Medium | LLM10 | ASI08 |  |
-| 15,958 | 2015-06-23 | [`INC-07570`](docs/incidents/2015.md#inc-07570) | Google and Delphi Self-Driving Prototypes Allegedly Involved in Near-Miss on San Antonio Road, Palo Alto | Medium | LLM10 | ASI08 |  |
+| 15,957 | 2015-07-01 | [`INC-07550`](docs/incidents/2015.md#inc-07550) | Australian Automated Debt Assessment System Issued False Notices to Thousands | Critical | LLM10 | ASI08 |  |
+| 15,958 | 2015-06-23 | [`INC-07570`](docs/incidents/2015.md#inc-07570) | Google and Delphi Self-Driving Prototypes Allegedly Involved in Near-Miss on San Antonio Road, Palo Alto | Low | LLM10 | ASI08 |  |
 | 15,959 | 2015-06-14 | [`INC-07558`](docs/incidents/2015.md#inc-07558) | Facebook's 'Tag Suggestions' Allegedly Stored Biometric Data without User Consent | Critical | LLM02, LLM07 | ASI03 |  |
-| 15,960 | 2015-06-01 | [`INC-07549`](docs/incidents/2015.md#inc-07549) | Facebook's AI-Supported Moderation Failed to Classify Terrorist Content in East African Languages | Critical | LLM10 | ASI08 |  |
-| 15,961 | 2015-05-19 | [`INC-07566`](docs/incidents/2015.md#inc-07566) | Google’s YouTube Kids App Presents Inappropriate Content | Critical | LLM07, LLM10 | ASI09 |  |
-| 15,962 | 2015-05-01 | [`INC-07565`](docs/incidents/2015.md#inc-07565) | Google's Face Grouping Allegedly Collected and Analyzed Users' Facial Structure without Consent, Violated BIPA | Medium | LLM02 | ASI03 |  |
-| 15,963 | 2015-04-04 | [`INC-07560`](docs/incidents/2015.md#inc-07560) | Gender Biases of Google Image Search | High | LLM07, LLM10 | ASI09 |  |
-| 15,964 | 2015-04-01 | [`INC-07585`](docs/incidents/2015.md#inc-07585) | Waze Allegedly Clogged Streets and Directed Drivers to Make Unsafe Traffic Decisions | High | LLM10 | ASI08 |  |
-| 15,965 | 2015-03-24 | [`INC-07559`](docs/incidents/2015.md#inc-07559) | Facebook’s On-This-Day Feature Mistakenly Showed Painful Memories to Users | Medium | LLM10 | ASI08 |  |
-| 15,966 | 2015-03-01 | [`INC-07580`](docs/incidents/2015.md#inc-07580) | Tinder's Personalized Pricing Algorithm Found to Offer Higher Prices for Older Users | Critical | LLM07, LLM10 | ASI09 |  |
-| 15,967 | 2015-03-01 | [`INC-07582`](docs/incidents/2015.md#inc-07582) | UK Home Office's Sham Marriage Detection Algorithm Reportedly Flagged Certain Nationalities Disproportionately | Critical | LLM07, LLM10 | ASI09 |  |
-| 15,968 | 2015-03-01 | [`INC-07583`](docs/incidents/2015.md#inc-07583) | UK Visa Streamline Algorithm Allegedly Discriminated Based on Nationality | Critical | LLM07, LLM10 | ASI09 |  |
+| 15,960 | 2015-06-01 | [`INC-07549`](docs/incidents/2015.md#inc-07549) | Facebook's AI-Supported Moderation Failed to Classify Terrorist Content in East African Languages | High | LLM10 | ASI08 |  |
+| 15,961 | 2015-05-19 | [`INC-07566`](docs/incidents/2015.md#inc-07566) | Google’s YouTube Kids App Presents Inappropriate Content | High | LLM07, LLM10 | ASI09 |  |
+| 15,962 | 2015-05-01 | [`INC-07565`](docs/incidents/2015.md#inc-07565) | Google's Face Grouping Allegedly Collected and Analyzed Users' Facial Structure without Consent, Violated BIPA | Critical | LLM02 | ASI03 |  |
+| 15,963 | 2015-04-04 | [`INC-07560`](docs/incidents/2015.md#inc-07560) | Gender Biases of Google Image Search | Medium | LLM07, LLM10 | ASI09 |  |
+| 15,964 | 2015-04-01 | [`INC-07585`](docs/incidents/2015.md#inc-07585) | Waze Allegedly Clogged Streets and Directed Drivers to Make Unsafe Traffic Decisions | Medium | LLM10 | ASI08 |  |
+| 15,965 | 2015-03-24 | [`INC-07559`](docs/incidents/2015.md#inc-07559) | Facebook’s On-This-Day Feature Mistakenly Showed Painful Memories to Users | Low | LLM10 | ASI08 |  |
+| 15,966 | 2015-03-01 | [`INC-07580`](docs/incidents/2015.md#inc-07580) | Tinder's Personalized Pricing Algorithm Found to Offer Higher Prices for Older Users | High | LLM07, LLM10 | ASI09 |  |
+| 15,967 | 2015-03-01 | [`INC-07582`](docs/incidents/2015.md#inc-07582) | UK Home Office's Sham Marriage Detection Algorithm Reportedly Flagged Certain Nationalities Disproportionately | High | LLM07, LLM10 | ASI09 |  |
+| 15,968 | 2015-03-01 | [`INC-07583`](docs/incidents/2015.md#inc-07583) | UK Visa Streamline Algorithm Allegedly Discriminated Based on Nationality | High | LLM07, LLM10 | ASI09 |  |
 | 15,969 | 2015-03 | [`INC-07569`](docs/incidents/2015.md#inc-07569) | Multiple cross-site request forgery (CSRF) vulnerabilities in the ePO extension in McAfee Data Loss Preventio… | Medium | LLM02 |  | `CVE-2015-2759` |
 | 15,970 | 2015-02 | [`INC-07555`](docs/incidents/2015.md#inc-07555) | Double free vulnerability in win32k.sys in the kernel-mode drivers in Microsoft Windows 8.1, Windows Server 2… | High |  |  | `CVE-2015-0058` |
 | 15,971 | 2015 | [`INC-07556`](docs/incidents/2015.md#inc-07556) | Facebook sued for tagging users' faces without consent | Medium | LLM03, LLM08 | ASI09 |  |
@@ -16118,18 +16118,18 @@ All **16,110** incidents in a single table, newest-first. Each `INC-*****` link 
 | 15,985 | 2014-12-22 | [`INC-07606`](docs/incidents/2014.md#inc-07606) | Oracle's Algorithmic Data Processing System Alleged as Unlawful and Violating Privacy Rights | Critical | LLM02 | ASI03 |  |
 | 15,986 | 2014-12-09 | [`INC-07597`](docs/incidents/2014.md#inc-07597) | Facebook Automated Year-in-Review Highlights Showed Users Painful Memories | Critical | LLM10 | ASI08 |  |
 | 15,987 | 2014-12 | [`INC-07596`](docs/incidents/2014.md#inc-07596) | Explaining and Harnessing Adversarial Examples (FGSM) | High |  | ASI01 |  |
-| 15,988 | 2014-10-18 | [`INC-07594`](docs/incidents/2014.md#inc-07594) | Employee Automatically Terminated by Computer Program | Medium | LLM10 | ASI08 |  |
-| 15,989 | 2014-10-01 | [`INC-07612`](docs/incidents/2014.md#inc-07612) | Uber Deployed Secret Program To Deny Local Authorities Rides | Critical | LLM07 | ASI09 |  |
-| 15,990 | 2014-08-26 | [`INC-07614`](docs/incidents/2014.md#inc-07614) | US DHS’s Opaque Vetting Software Allegedly Relied on Poor-Quality Data and Discriminated against Immigrants | Medium | LLM07, LLM10 | ASI09 |  |
-| 15,991 | 2014-08-15 | [`INC-07611`](docs/incidents/2014.md#inc-07611) | Uber Autonomous Cars Running Red Lights | Medium | LLM10 | ASI08 |  |
-| 15,992 | 2014-08-14 | [`INC-07601`](docs/incidents/2014.md#inc-07601) | Kronos Scheduling Algorithm Allegedly Caused Financial Issues for Starbucks Employees | Critical |  |  |  |
+| 15,988 | 2014-10-18 | [`INC-07594`](docs/incidents/2014.md#inc-07594) | Employee Automatically Terminated by Computer Program | Low | LLM10 | ASI08 |  |
+| 15,989 | 2014-10-01 | [`INC-07612`](docs/incidents/2014.md#inc-07612) | Uber Deployed Secret Program To Deny Local Authorities Rides | High | LLM07 | ASI09 |  |
+| 15,990 | 2014-08-26 | [`INC-07614`](docs/incidents/2014.md#inc-07614) | US DHS’s Opaque Vetting Software Allegedly Relied on Poor-Quality Data and Discriminated against Immigrants | Critical | LLM07, LLM10 | ASI09 |  |
+| 15,991 | 2014-08-15 | [`INC-07611`](docs/incidents/2014.md#inc-07611) | Uber Autonomous Cars Running Red Lights | Low | LLM10 | ASI08 |  |
+| 15,992 | 2014-08-14 | [`INC-07601`](docs/incidents/2014.md#inc-07601) | Kronos Scheduling Algorithm Allegedly Caused Financial Issues for Starbucks Employees | High |  |  |  |
 | 15,993 | 2014-07-15 | [`INC-07608`](docs/incidents/2014.md#inc-07608) | Robot kills worker at German Volkswagen plant | Critical | LLM10 | ASI08 |  |
 | 15,994 | 2014-06 | [`INC-07604`](docs/incidents/2014.md#inc-07604) | Mozilla Firefox before 30.0 and Thunderbird through 24.6 on OS X do not ensure visibility of the cursor after… | Medium |  |  | `CVE-2014-1539` |
-| 15,995 | 2014-05-08 | [`INC-07610`](docs/incidents/2014.md#inc-07610) | Tech Companies Reportedly Influenced Gig Workers' Behaviors Using Algorithms to Vary Pay for Same Amount of W… | Medium | LLM07, LLM10 | ASI09 |  |
+| 15,995 | 2014-05-08 | [`INC-07610`](docs/incidents/2014.md#inc-07610) | Tech Companies Reportedly Influenced Gig Workers' Behaviors Using Algorithms to Vary Pay for Same Amount of W… | Critical | LLM07, LLM10 | ASI09 |  |
 | 15,996 | 2014-04-16 | [`INC-07603`](docs/incidents/2014.md#inc-07603) | Misreading of an Automated License Plate Reader (ALPR) Unverified by Police, Resulting in Traffic Stop in Mis… | High | LLM10 | ASI08 |  |
-| 15,997 | 2014-03-04 | [`INC-07598`](docs/incidents/2014.md#inc-07598) | Facebook's Auto-Generated Targeting Ad Categories Contained Anti-Semitic Options | High | LLM07, LLM10 | ASI09 |  |
-| 15,998 | 2014-01-21 | [`INC-07605`](docs/incidents/2014.md#inc-07605) | Nest Smoke Alarm Erroneously Stops Alarming | Medium | LLM10 | ASI08 |  |
-| 15,999 | 2014-01-01 | [`INC-07595`](docs/incidents/2014.md#inc-07595) | ETS Used Allegedly Flawed Voice Recognition Evidence to Accuse and Assess Scale of Cheating, Causing Thousand… | Critical | LLM10 | ASI08 |  |
+| 15,997 | 2014-03-04 | [`INC-07598`](docs/incidents/2014.md#inc-07598) | Facebook's Auto-Generated Targeting Ad Categories Contained Anti-Semitic Options | Medium | LLM07, LLM10 | ASI09 |  |
+| 15,998 | 2014-01-21 | [`INC-07605`](docs/incidents/2014.md#inc-07605) | Nest Smoke Alarm Erroneously Stops Alarming | Low | LLM10 | ASI08 |  |
+| 15,999 | 2014-01-01 | [`INC-07595`](docs/incidents/2014.md#inc-07595) | ETS Used Allegedly Flawed Voice Recognition Evidence to Accuse and Assess Scale of Cheating, Causing Thousand… | High | LLM10 | ASI08 |  |
 | 16,000 | 2014 | [`INC-07591`](docs/incidents/2014.md#inc-07591) | Apple to pay USD 95m to settle Siri eavedropping lawsuit | Medium | LLM03, LLM08 | ASI09 |  |
 | 16,001 | 2014 | [`INC-07592`](docs/incidents/2014.md#inc-07592) | Automated pricing glitch on Amazon UK causes retailers' losses | Medium | LLM03 | ASI09 |  |
 | 16,002 | 2014 | [`INC-07593`](docs/incidents/2014.md#inc-07593) | Court overturns Sheri G. Lederman teacher effectiveness rating | Medium | LLM03, LLM08 | ASI09 |  |
@@ -16141,27 +16141,27 @@ All **16,110** incidents in a single table, newest-first. Each `INC-*****` link 
 | 16,008 | 2014 | [`INC-07613`](docs/incidents/2014.md#inc-07613) | Uber raises prices 400 percent during Sydney hostage siege | Medium | LLM08 |  |  |
 | 16,009 | 2014 | [`INC-07615`](docs/incidents/2014.md#inc-07615) | Waving arms found to trigger Nest Protect false alarms | Medium | LLM10 | ASI08 |  |
 | 16,010 | 2013-11-27 | [`INC-07620`](docs/incidents/2013.md#inc-07620) | Excessive Automated Monitoring Alerts Ignored by Staff, Resulting in Private Data Theft of Seventy Million Ta… | Critical | LLM02, LLM10 | ASI03, ASI08 |  |
-| 16,011 | 2013-10-01 | [`INC-07623`](docs/incidents/2013.md#inc-07623) | Michigan's Unemployment Benefits Algorithm MiDAS Issued False Fraud Claims to Thousands of People | Critical | LLM10 | ASI08 |  |
+| 16,011 | 2013-10-01 | [`INC-07623`](docs/incidents/2013.md#inc-07623) | Michigan's Unemployment Benefits Algorithm MiDAS Issued False Fraud Claims to Thousands of People | High | LLM10 | ASI08 |  |
 | 16,012 | 2013-10 | [`INC-07629`](docs/incidents/2013.md#inc-07629) | Unspecified vulnerability in the XML Parser component in Oracle Database Server 11.1.0.7, 11.2.0.2, 11.2.0.3,… | High |  |  | `CVE-2013-3751`, `CVE-2013-5771` |
-| 16,013 | 2013-09-13 | [`INC-07621`](docs/incidents/2013.md#inc-07621) | Facial Recognition Researchers Allegedly Used YouTube Videos of Transgender People Without Consent | High | LLM02 | ASI03 |  |
-| 16,014 | 2013-09-01 | [`INC-07619`](docs/incidents/2013.md#inc-07619) | Compromise of National Biometric ID Card System Leads to Reverification and Change of Status | Medium | LLM10 | ASI08 |  |
-| 16,015 | 2013-07-30 | [`INC-07617`](docs/incidents/2013.md#inc-07617) | Coffee Meets Bagel’s Algorithm Reported by Users Disproportionately Showing Them Matches of Their Own Ethnici… | High | LLM07, LLM10 | ASI09 |  |
+| 16,013 | 2013-09-13 | [`INC-07621`](docs/incidents/2013.md#inc-07621) | Facial Recognition Researchers Allegedly Used YouTube Videos of Transgender People Without Consent | Medium | LLM02 | ASI03 |  |
+| 16,014 | 2013-09-01 | [`INC-07619`](docs/incidents/2013.md#inc-07619) | Compromise of National Biometric ID Card System Leads to Reverification and Change of Status | Critical | LLM10 | ASI08 |  |
+| 16,015 | 2013-07-30 | [`INC-07617`](docs/incidents/2013.md#inc-07617) | Coffee Meets Bagel’s Algorithm Reported by Users Disproportionately Showing Them Matches of Their Own Ethnici… | Medium | LLM07, LLM10 | ASI09 |  |
 | 16,016 | 2013-04 | [`INC-07616`](docs/incidents/2013.md#inc-07616) | Buffer overflow in the NVIDIA GPU driver before 304.88, 310.x before 310.44, and 313.x before 313.30 for the… | High |  |  | `CVE-2013-0131` |
-| 16,017 | 2013-01-23 | [`INC-07627`](docs/incidents/2013.md#inc-07627) | Sexist and Racist Google Adsense Advertisements | High | LLM07, LLM10 | ASI09 |  |
+| 16,017 | 2013-01-23 | [`INC-07627`](docs/incidents/2013.md#inc-07627) | Sexist and Racist Google Adsense Advertisements | Medium | LLM07, LLM10 | ASI09 |  |
 | 16,018 | 2013 | [`INC-07618`](docs/incidents/2013.md#inc-07618) | Collection of robotic-surgery malfunctions | Critical |  | ASI06 |  |
 | 16,019 | 2013 | [`INC-07622`](docs/incidents/2013.md#inc-07622) | Google Autocomplete unfairly links German businessman to Scientology | Medium | LLM03, LLM08 | ASI09 |  |
 | 16,020 | 2013 | [`INC-07625`](docs/incidents/2013.md#inc-07625) | Paul Zilly sentencing prompts algorithmic fairness controversy | Medium | LLM03, LLM08 | ASI09 |  |
 | 16,021 | 2013 | [`INC-07626`](docs/incidents/2013.md#inc-07626) | Samsung smart TVs ruled to have violated customers' privacy | Medium | LLM03, LLM08 | ASI09 |  |
 | 16,022 | 2013 | [`INC-07628`](docs/incidents/2013.md#inc-07628) | Sweden fraud prediction algorithm found to discriminate against women, migrants | Medium | LLM03, LLM08 | ASI09 |  |
 | 16,023 | 2012-12-10 | [`INC-07645`](docs/incidents/2012.md#inc-07645) | NJ Transit's Use of Modeling Software Miscalculated Storm Surge Threat Level | Critical | LLM10 | ASI08 |  |
-| 16,024 | 2012-12-01 | [`INC-07650`](docs/incidents/2012.md#inc-07650) | UT Austin's GRADE Algorithm Reportedly Reduced Review of Lower-Scored PhD Applicants Amid Bias Concerns | High | LLM07, LLM10 | ASI09 |  |
-| 16,025 | 2012-10-09 | [`INC-07648`](docs/incidents/2012.md#inc-07648) | Police Departments Reported ShotSpotter as Unreliable and Wasteful | Critical | LLM10 | ASI08 |  |
+| 16,024 | 2012-12-01 | [`INC-07650`](docs/incidents/2012.md#inc-07650) | UT Austin's GRADE Algorithm Reportedly Reduced Review of Lower-Scored PhD Applicants Amid Bias Concerns | Medium | LLM07, LLM10 | ASI09 |  |
+| 16,025 | 2012-10-09 | [`INC-07648`](docs/incidents/2012.md#inc-07648) | Police Departments Reported ShotSpotter as Unreliable and Wasteful | High | LLM10 | ASI08 |  |
 | 16,026 | 2012-09 | [`INC-07635`](docs/incidents/2012.md#inc-07635) | Cross-site scripting (XSS) vulnerability in the management screen in myLittleTools myLittleAdmin for SQL Serv… | Medium |  |  | `CVE-2012-4015` |
-| 16,027 | 2012-08-01 | [`INC-07634`](docs/incidents/2012.md#inc-07634) | Chicago Police's Strategic Subject List Reportedly Biased Along Racial Lines | Medium | LLM07, LLM10 | ASI09 |  |
+| 16,027 | 2012-08-01 | [`INC-07634`](docs/incidents/2012.md#inc-07634) | Chicago Police's Strategic Subject List Reportedly Biased Along Racial Lines | Critical | LLM07, LLM10 | ASI09 |  |
 | 16,028 | 2012-05-04 | [`INC-07649`](docs/incidents/2012.md#inc-07649) | Police Reportedly Deployed ShotSpotter Sensors Disproportionately in Neighborhoods of Color | Critical | LLM07, LLM10 | ASI09 |  |
-| 16,029 | 2012-02-25 | [`INC-07646`](docs/incidents/2012.md#inc-07646) | New York City Reportedly Released Disputed Value-Added Teacher Ratings for Thousands of Teachers | High | LLM10 | ASI08 |  |
-| 16,030 | 2012-01-05 | [`INC-07642`](docs/incidents/2012.md#inc-07642) | Google Instant's Allegedly 'Anti-Semitic' Results Lead To Lawsuit In France | Critical | LLM07, LLM10 | ASI09 |  |
-| 16,031 | 2012-01-01 | [`INC-07643`](docs/incidents/2012.md#inc-07643) | Major Universities Are Reportedly Using Race as a 'High Impact Predictor' of Student Success | Critical | LLM07, LLM10 | ASI09 |  |
+| 16,029 | 2012-02-25 | [`INC-07646`](docs/incidents/2012.md#inc-07646) | New York City Reportedly Released Disputed Value-Added Teacher Ratings for Thousands of Teachers | Medium | LLM10 | ASI08 |  |
+| 16,030 | 2012-01-05 | [`INC-07642`](docs/incidents/2012.md#inc-07642) | Google Instant's Allegedly 'Anti-Semitic' Results Lead To Lawsuit In France | High | LLM07, LLM10 | ASI09 |  |
+| 16,031 | 2012-01-01 | [`INC-07643`](docs/incidents/2012.md#inc-07643) | Major Universities Are Reportedly Using Race as a 'High Impact Predictor' of Student Success | High | LLM07, LLM10 | ASI09 |  |
 | 16,032 | 2012 | [`INC-07631`](docs/incidents/2012.md#inc-07631) | AI creates error-plagued Wikipedia articles in obscure languages | Medium | LLM03 | ASI09 |  |
 | 16,033 | 2012 | [`INC-07632`](docs/incidents/2012.md#inc-07632) | Algorithmic personality assessment results in bipolar sufferer suicide | Medium | LLM03, LLM08 | ASI09 |  |
 | 16,034 | 2012 | [`INC-07633`](docs/incidents/2012.md#inc-07633) | Automated equity order routing glitch disrupts NY stock exchange | Medium | LLM03, LLM08 | ASI09 |  |
@@ -16175,18 +16175,18 @@ All **16,110** incidents in a single table, newest-first. Each `INC-*****` link 
 | 16,042 | 2012 | [`INC-07644`](docs/incidents/2012.md#inc-07644) | Netherlands education fraud algorithm ruled discriminatory and illegal | Medium | LLM08 |  |  |
 | 16,043 | 2012 | [`INC-07647`](docs/incidents/2012.md#inc-07647) | Orbitz dynamic pricing for Mac users receives backlash | Medium | LLM03, LLM08 | ASI09 |  |
 | 16,044 | 2011-11 | [`INC-07652`](docs/incidents/2011.md#inc-07652) | Cross-site scripting (XSS) vulnerability in members/profileCommentsResponse.php in Rayzz Photoz allows remote… | Medium |  |  | `CVE-2010-5005` |
-| 16,045 | 2011-09-20 | [`INC-07655`](docs/incidents/2011.md#inc-07655) | Image Classification of Battle Tanks | Medium | LLM10 | ASI08 |  |
+| 16,045 | 2011-09-20 | [`INC-07655`](docs/incidents/2011.md#inc-07655) | Image Classification of Battle Tanks | Low | LLM10 | ASI08 |  |
 | 16,046 | 2011-07 | [`INC-07660`](docs/incidents/2011.md#inc-07660) | Unspecified vulnerability in the XML Developer Kit component in Oracle Database Server 10.1.0.5, 10.2.0.3, 10… | Medium |  |  | `CVE-2011-2231`, `CVE-2011-2232` |
 | 16,047 | 2011-06 | [`INC-07656`](docs/incidents/2011.md#inc-07656) | Integer overflow in the CursorAsset x32 component in Adobe Shockwave Player before 11.6.0.626 allows attacker… | High |  |  | `CVE-2011-2120` |
-| 16,048 | 2011-04-18 | [`INC-07651`](docs/incidents/2011.md#inc-07651) | Apple Tweaked App Store Ranking Algorithms, Allegedly Resulted in Demotion of Local Apps in China | High | LLM06 |  |  |
-| 16,049 | 2011-04-05 | [`INC-07653`](docs/incidents/2011.md#inc-07653) | Defamation via AutoComplete | High | LLM07 | ASI09 |  |
+| 16,048 | 2011-04-18 | [`INC-07651`](docs/incidents/2011.md#inc-07651) | Apple Tweaked App Store Ranking Algorithms, Allegedly Resulted in Demotion of Local Apps in China | Medium | LLM06 |  |  |
+| 16,049 | 2011-04-05 | [`INC-07653`](docs/incidents/2011.md#inc-07653) | Defamation via AutoComplete | Medium | LLM07 | ASI09 |  |
 | 16,050 | 2011-04-01 | [`INC-17598`](docs/incidents/2011.md#inc-17598) | Massachusetts Reportedly Revoked a Driver's License After a False Facial Recognition Flag | Medium |  |  |  |
 | 16,051 | 2011-04 | [`INC-14634`](docs/incidents/2011.md#inc-14634) | Multiple cross-site scripting (XSS) vulnerabilities in the login page in the webui component in SUSE openSUSE… | Medium |  |  | `CVE-2011-0462` |
 | 16,052 | 2011-02 | [`INC-07659`](docs/incidents/2011.md#inc-07659) | The XML Security Database Parser class in the XMLSecDB ActiveX control in the HIPSEngine component in the Man… | High |  |  | `CVE-2011-1036` |
 | 16,053 | 2011 | [`INC-07654`](docs/incidents/2011.md#inc-07654) | Google Autocomplete falsely associates Italian businessman with 'fraud' | Medium | LLM03 | ASI09 |  |
 | 16,054 | 2011 | [`INC-07658`](docs/incidents/2011.md#inc-07658) | Sarah Wysocki fired after inaccurate teacher effectiveness assessment | Medium | LLM03, LLM08 | ASI09 |  |
 | 16,055 | 2010-07 | [`INC-07664`](docs/incidents/2010.md#inc-07664) | Multiple cross-site request forgery (CSRF) vulnerabilities in the web management interface in InterSect Allia… | Medium |  |  | `CVE-2010-2594` |
-| 16,056 | 2010-05-08 | [`INC-07661`](docs/incidents/2010.md#inc-07661) | 2010 Market Flash Crash | Medium | LLM07 | ASI09 |  |
+| 16,056 | 2010-05-08 | [`INC-07661`](docs/incidents/2010.md#inc-07661) | 2010 Market Flash Crash | Critical | LLM07 | ASI09 |  |
 | 16,057 | 2010-05 | [`INC-07665`](docs/incidents/2010.md#inc-07665) | SQL injection vulnerability in the Jvehicles (com_jvehicles) component 1.0, 2.0, and 2.1111 for Joomla! | High |  |  | `CVE-2010-1873` |
 | 16,058 | 2010-05 | [`INC-07666`](docs/incidents/2010.md#inc-07666) | SQL injection vulnerability in the Real Estate Property (com_properties) component 3.1.22-03 for Joomla! | High |  |  | `CVE-2010-1874` |
 | 16,059 | 2010-05 | [`INC-07667`](docs/incidents/2010.md#inc-07667) | Stack-based buffer overflow in CursorArts ZipWrangler 1.20 allows user-assisted remote attackers to execute a… | High |  |  | `CVE-2010-1685` |
@@ -16194,7 +16194,7 @@ All **16,110** incidents in a single table, newest-first. Each `INC-*****` link 
 | 16,061 | 2010 | [`INC-07662`](docs/incidents/2010.md#inc-07662) | Algorithmic trading causes US financial markets "flash crash" | Medium | LLM10 | ASI08 |  |
 | 16,062 | 2009-12 | [`INC-07671`](docs/incidents/2009.md#inc-07671) | Cross-site scripting (XSS) vulnerability in the Training Company Database (trainincdb) extension 0.4.7 for TY… | Medium |  |  | `CVE-2009-4343` (+2) |
 | 16,063 | 2009-10 | [`INC-07674`](docs/incidents/2009.md#inc-07674) | PI Server in OSIsoft PI System before 3.4.380.x does not properly use encryption in the default authenticatio… | Medium |  |  | `CVE-2009-0209` |
-| 16,064 | 2009-09-01 | [`INC-07668`](docs/incidents/2009.md#inc-07668) | Algorithmic Teacher Evaluation Program Reportedly Failed to Improve Student Outcomes and Was Alleged to Have… | Medium | LLM10 | ASI08 |  |
+| 16,064 | 2009-09-01 | [`INC-07668`](docs/incidents/2009.md#inc-07668) | Algorithmic Teacher Evaluation Program Reportedly Failed to Improve Student Outcomes and Was Alleged to Have… | Critical | LLM10 | ASI08 |  |
 | 16,065 | 2009-08 | [`INC-07675`](docs/incidents/2009.md#inc-07675) | Sun Java SE 5.0 before Update 20 and 6 before Update 15, and OpenJDK, might allow context-dependent attackers… | High | LLM02 |  | `CVE-2009-2475` |
 | 16,066 | 2009-06 | [`INC-07670`](docs/incidents/2009.md#inc-07670) | Cross-site scripting (XSS) vulnerability in Joomla! | Medium |  |  | `CVE-2009-1938` |
 | 16,067 | 2009-06 | [`INC-07676`](docs/incidents/2009.md#inc-07676) | The browser engine in Mozilla Firefox 3 before 3.0.11, Thunderbird before 2.0.0.22, and SeaMonkey before 1.1.… | High |  |  | `CVE-2009-1392` |
@@ -16206,16 +16206,16 @@ All **16,110** incidents in a single table, newest-first. Each `INC-*****` link 
 | 16,073 | 2009 | [`INC-07673`](docs/incidents/2009.md#inc-07673) | Pedestrian following Google Maps hit by motorcyclist | Medium | LLM10 | ASI08 |  |
 | 16,074 | 2009 | [`INC-07677`](docs/incidents/2009.md#inc-07677) | UK Post Office used faulty accounting software to wrongly accuse over 900 subpostmasters of theft and fraud | Medium | LLM03, LLM08 | ASI09 |  |
 | 16,075 | 2008-10 | [`INC-07682`](docs/incidents/2008.md#inc-07682) | Cross-site scripting (XSS) vulnerability in Opera.dll in Opera 9.52 allows remote attackers to inject arbitra… | Medium |  |  | `CVE-2008-4725` |
-| 16,076 | 2008-07-18 | [`INC-07684`](docs/incidents/2008.md#inc-07684) | IRS Audited Black Taxpayers More Frequently Reportedly Due to Algorithm | Critical | LLM07, LLM10 | ASI09 |  |
-| 16,077 | 2008-07-01 | [`INC-07685`](docs/incidents/2008.md#inc-07685) | Machine Personal Assistants Failed to Maintain Social Norms | Medium | LLM02 | ASI03 |  |
+| 16,076 | 2008-07-18 | [`INC-07684`](docs/incidents/2008.md#inc-07684) | IRS Audited Black Taxpayers More Frequently Reportedly Due to Algorithm | High | LLM07, LLM10 | ASI09 |  |
+| 16,077 | 2008-07-01 | [`INC-07685`](docs/incidents/2008.md#inc-07685) | Machine Personal Assistants Failed to Maintain Social Norms | Low | LLM02 | ASI03 |  |
 | 16,078 | 2008-07 | [`INC-07686`](docs/incidents/2008.md#inc-07686) | Multiple PHP remote file inclusion vulnerabilities in BoonEx Dolphin 6.1.2, when register_globals is enabled,… | High |  |  | `CVE-2008-3167` |
 | 16,079 | 2008-07 | [`INC-07688`](docs/incidents/2008.md#inc-07688) | Unspecified vulnerability in the Resource Manager component in Oracle Database 10.1.0.5, 10.2.0.4, and 11.1.0… | Low |  |  | `CVE-2008-2603` |
 | 16,080 | 2008-06 | [`INC-07683`](docs/incidents/2008.md#inc-07683) | Cross-site scripting (XSS) vulnerability in the Event Database (aka rlmp_eventdb) extension before 1.1.2 for… | Medium |  |  | `CVE-2008-2525` |
-| 16,081 | 2008-05-23 | [`INC-07681`](docs/incidents/2008.md#inc-07681) | Amazon Censors Gay Books | High | LLM07, LLM10 | ASI09 |  |
+| 16,081 | 2008-05-23 | [`INC-07681`](docs/incidents/2008.md#inc-07681) | Amazon Censors Gay Books | Medium | LLM07, LLM10 | ASI09 |  |
 | 16,082 | 2008 | [`INC-07687`](docs/incidents/2008.md#inc-07687) | Publishers withdraw over 120 gibberish AI-generated papers | Medium | LLM07 |  |  |
 | 16,083 | 2007-12 | [`INC-07692`](docs/incidents/2007.md#inc-07692) | Cross-site scripting (XSS) vulnerability in the View URL Database functionality in Sun Java System Web Proxy… | Medium |  |  | `CVE-2007-6570` |
 | 16,084 | 2007-09 | [`INC-07693`](docs/incidents/2007.md#inc-07693) | Multiple cross-site scripting (XSS) vulnerabilities in GreenSQL allow remote attackers to inject arbitrary we… | Medium |  |  | `CVE-2007-5059` |
-| 16,085 | 2007-07-26 | [`INC-07689`](docs/incidents/2007.md#inc-07689) | Algorithm Assessing Risk Faced by Victims of Gender Violence Misclassified Low-Risk Cases, Allegedly Leading… | Critical | LLM10 | ASI08 |  |
+| 16,085 | 2007-07-26 | [`INC-07689`](docs/incidents/2007.md#inc-07689) | Algorithm Assessing Risk Faced by Victims of Gender Violence Misclassified Low-Risk Cases, Allegedly Leading… | High | LLM10 | ASI08 |  |
 | 16,086 | 2007-04 | [`INC-07690`](docs/incidents/2007.md#inc-07690) | Buffer overflow in IrfanView 3.99 allows remote attackers to execute arbitrary code via a crafted animated cu… | High |  |  | `CVE-2007-1867` |
 | 16,087 | 2007-04 | [`INC-07694`](docs/incidents/2007.md#inc-07694) | Multiple cross-site scripting (XSS) vulnerabilities in the Database Administration (dba) module 4.6.x-*, and… | Medium |  |  | `CVE-2007-2159` |
 | 16,088 | 2007-04 | [`INC-07695`](docs/incidents/2007.md#inc-07695) | Multiple unspecified vulnerabilities in Oracle Database 10.2.0.3 have unknown impact and remote authenticated… | Medium |  |  | `CVE-2007-2109` |
@@ -16225,21 +16225,21 @@ All **16,110** incidents in a single table, newest-first. Each `INC-*****` link 
 | 16,092 | 2007-01 | [`INC-07691`](docs/incidents/2007.md#inc-07691) | Cross-site scripting (XSS) vulnerability in EzDatabase 2.1.3 allows remote attackers to inject arbitrary web… | Medium |  |  | `CVE-2007-0592` |
 | 16,093 | 2006-12 | [`INC-07700`](docs/incidents/2006.md#inc-07700) | Cross-site scripting (XSS) vulnerability in the Webadmin in @Mail before 4.6 allows remote attackers to injec… | Medium |  |  | `CVE-2006-6704` |
 | 16,094 | 2006-03 | [`INC-07699`](docs/incidents/2006.md#inc-07699) | Cross-site scripting (XSS) vulnerability in issue/createissue.aspx in Gemini 2.0 allows remote attackers to i… | Medium |  |  | `CVE-2006-1239` |
-| 16,095 | 2006-02-25 | [`INC-07698`](docs/incidents/2006.md#inc-07698) | Automated Adult Content Detection Tools Showed Bias against Women Bodies | High | LLM07, LLM10 | ASI09 |  |
+| 16,095 | 2006-02-25 | [`INC-07698`](docs/incidents/2006.md#inc-07698) | Automated Adult Content Detection Tools Showed Bias against Women Bodies | Medium | LLM07, LLM10 | ASI09 |  |
 | 16,096 | 2005-12 | [`INC-12571`](docs/incidents/2005.md#inc-12571) | Multiple SQL injection vulnerabilities in phpYellowTM Pro Edition and Lite Edition 5.33 allow remote attacker… | High |  |  | `CVE-2005-4001` |
 | 16,097 | 2005-11 | [`INC-07701`](docs/incidents/2005.md#inc-07701) | Unspecified vulnerability in Intelligent Agent in Oracle Database Server 9i up to 9.0.1.5 has unknown impact… | High |  |  | `CVE-2005-3441` |
 | 16,098 | 2004-07 | [`INC-07702`](docs/incidents/2004.md#inc-07702) | Sun Ray Server Software (SRSS) 1.3 and 2.0 for Solaris 2.6, 7 and 8 does not properly detect a smartcard remo… | Medium |  |  | `CVE-2004-0701` |
-| 16,099 | 2003-07-01 | [`INC-07706`](docs/incidents/2003.md#inc-07706) | Virginia Courts’ Algorithmic Recidivism Risk Assessment Failed to Lower Incarceration Rates | High | LLM07, LLM10 | ASI09 |  |
-| 16,100 | 2003-06-01 | [`INC-07704`](docs/incidents/2003.md#inc-07704) | Target Suggested Maternity-Related Advertisements to a Teenage Girl's Home, Allegedly Correctly Predicting He… | High | LLM02 | ASI03 |  |
+| 16,099 | 2003-07-01 | [`INC-07706`](docs/incidents/2003.md#inc-07706) | Virginia Courts’ Algorithmic Recidivism Risk Assessment Failed to Lower Incarceration Rates | Medium | LLM07, LLM10 | ASI09 |  |
+| 16,100 | 2003-06-01 | [`INC-07704`](docs/incidents/2003.md#inc-07704) | Target Suggested Maternity-Related Advertisements to a Teenage Girl's Home, Allegedly Correctly Predicting He… | Medium | LLM02 | ASI03 |  |
 | 16,101 | 2003-04-02 | [`INC-07703`](docs/incidents/2003.md#inc-07703) | Patriot Missile System Misclassified US Navy Aircraft, Killing Pilot Upon Approval to Fire | Critical | LLM10 | ASI08 |  |
 | 16,102 | 2003-03-22 | [`INC-07705`](docs/incidents/2003.md#inc-07705) | US Air Force's Patriot Missile Mistakenly Launched at Ally Fighter Jet, Killing Two | Critical | LLM10 | ASI08 |  |
 | 16,103 | 2002-03 | [`INC-07707`](docs/incidents/2002.md#inc-07707) | Buffer overflow in ncurses 5.0, and the ncurses4 compatibility package as used in Red Hat Linux, allows local… | High |  |  | `CVE-2002-0062` |
 | 16,104 | 2001-08 | [`INC-07708`](docs/incidents/2001.md#inc-07708) | Performance Metrics Collector Daemon (PMCD) in Performance Copilot in IRIX 6.x allows remote attackers to cau… | Medium |  |  | `CVE-2000-0283`, `CVE-2000-1193` |
 | 16,105 | 2001-07 | [`INC-07709`](docs/incidents/2001.md#inc-07709) | SNMP agents in 3Com AirConnect AP-4111 and Symbol 41X1 Access Point allow remote attackers to obtain the WEP… | Medium |  |  | `CVE-2001-0352` |
-| 16,106 | 1999-03-16 | [`INC-07710`](docs/incidents/1999.md#inc-07710) | Kidney Testing Method Allegedly Underestimated Risk of Black Patients | Critical | LLM07, LLM10 | ASI09 |  |
-| 16,107 | 1998-03-05 | [`INC-07711`](docs/incidents/1998.md#inc-07711) | St George's Hospital Medical School allegedly Automated Admissions with Discriminatory Results | High | LLM07, LLM10 | ASI09 |  |
-| 16,108 | 1996-04-03 | [`INC-07712`](docs/incidents/1996.md#inc-07712) | Inefficiencies in the United States Resident Matching Program | Medium | LLM06 |  |  |
+| 16,106 | 1999-03-16 | [`INC-07710`](docs/incidents/1999.md#inc-07710) | Kidney Testing Method Allegedly Underestimated Risk of Black Patients | High | LLM07, LLM10 | ASI09 |  |
+| 16,107 | 1998-03-05 | [`INC-07711`](docs/incidents/1998.md#inc-07711) | St George's Hospital Medical School allegedly Automated Admissions with Discriminatory Results | Medium | LLM07, LLM10 | ASI09 |  |
+| 16,108 | 1996-04-03 | [`INC-07712`](docs/incidents/1996.md#inc-07712) | Inefficiencies in the United States Resident Matching Program | Low | LLM06 |  |  |
 | 16,109 | 1992-05-25 | [`INC-07713`](docs/incidents/1992.md#inc-07713) | Error in Pepsi's Number Generation System Led to Decades-Long Damages in the Philippines | Critical | LLM10 | ASI08 |  |
-| 16,110 | 1983-09-26 | [`INC-07714`](docs/incidents/1983.md#inc-07714) | Nuclear False Alarm | Medium | LLM10 | ASI08 |  |
+| 16,110 | 1983-09-26 | [`INC-07714`](docs/incidents/1983.md#inc-07714) | Nuclear False Alarm | Low | LLM10 | ASI08 |  |
 
 > Generated by `scripts/render_markdown.py`. Do not edit by hand — edit `data/incidents.json` or the ingest scripts and re-run `make build`.

@@ -11,7 +11,7 @@ it, and `merge_and_dedupe.py` publishes the result as `label_method`.
 THE SIX METHODS (schema/incident.schema.json `$defs.label_method_value`; DATA_DICTIONARY.md):
   source-provided  copied from the row's input record without a pipeline rule, table or
                    default choosing it. Includes a 1:1 rename of the same attribute into our
-                   vocabulary (NVD/GHSA qualitative severity, AIRI's 0-3 severity, MITRE's own
+                   vocabulary (NVD/GHSA qualitative severity, MITRE's own
                    case-study techniques, ATLAS's incident/exercise type). For the hand-curated
                    input files (HAND_CURATED below) the "source" is that committed file; the
                    method says nothing about how its author chose the value.
@@ -148,6 +148,11 @@ def merge_tracks(target: dict, src: dict, severity_from_src: bool, severity_equa
             t["severity"] = s["severity"]
         elif severity_equal and STRENGTH[s["severity"]] > STRENGTH[t["severity"]]:
             t["severity"] = s["severity"]
+
+
+def is_default(entry: dict, field: str) -> bool:
+    """True if the tracker says nothing chose this value."""
+    return (entry.get(TRACK) or {}).get(field) == "default"
 
 
 def _key(v) -> str:
@@ -377,13 +382,9 @@ def _attr_aiid_oecd_bridge(field: str, value, raw: dict, ctx: dict) -> str:
 
 
 def _attr_airi(field: str, value, raw: dict, ctx: dict) -> str:
-    """ingest_airi_navigator.py: SUBDOMAIN_MAP / SEVERITY_MAP (AIRI's own 0-3 severity)."""
-    if field in ("owasp_llm", "owasp_asi", "attack_vector"):
+    """ingest_airi_navigator.py: SUBDOMAIN_MAP / SEVERITY_MAP (AIRI's 1-5 score, `airi_severity`)."""
+    if field in ("owasp_llm", "owasp_asi", "attack_vector", "severity"):
         return "mapping-table"
-    if field == "severity":
-        # "Medium" is AIRI severity 1 OR the fallback for a missing one; the cell is not
-        # committed, so the weaker method is recorded.
-        return "default" if value == "Medium" else "source-provided"
     if field == "category":
         return "rule"
     raise _Unexplained(field)
