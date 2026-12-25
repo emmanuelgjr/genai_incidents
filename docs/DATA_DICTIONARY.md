@@ -230,7 +230,7 @@ struct with one column per distinct code in Arrow, Hugging Face or SQL.
   `severity` follows the value merge keeps (the higher one); on a tie the stronger method wins.
   So a member's own lower rating (for example an AIAAIC `Low`) can lose to another member's
   defaulted `Medium`, and the row then reads `default`. Entries with an AIRI rating are the
-  exception: there a `default` severity never beats a stated one.
+  exception: when either row being merged carries one, a `default` severity does not beat a stated one.
 - Where the committed inputs cannot tell two paths apart, the weaker method is recorded,
   with one exception: an NVD severity on a row with a CVSS score reads `source-provided`
   even when NVD gave no `baseSeverity` and the ingest derived it from the score's CVSS band

@@ -41,10 +41,15 @@ test, and the published U8 figures still describe v2.15.0.
 ## Limits
 
 - The merge keeps the higher of two stated severities. A keyword rule on AIID text ("dead", "millions") still outranks AIRI's
-  score on 143 entries, 14 of which AIRI scores 1 and we publish as Critical.
+  score on 143 entries, 14 of which AIRI scores 1 and we publish as Critical. Another 32 entries sit above AIRI's level because
+  a different source states a higher severity.
+- AIRI's highest score covers direct harm only. On 313 incidents on the page, an indirect or inferred harm scores higher.
 - AIRI's scores have not been reviewed here.
-- The same placeholder problem exists outside AIRI. A general rule would change 8 more entries: INC-03148, INC-04258,
-  INC-04528, INC-04792, INC-06373, INC-06406, INC-06785 and INC-07256. They are outside this approval and unchanged.
+- The same problem exists outside AIRI. A general rule would change 8 more entries: a `Medium` placeholder hides a stated Low on
+  INC-03148, INC-04258, INC-04528 and INC-07256, and ATLAS's constant `High` hides a stated Medium on INC-04792, INC-06373,
+  INC-06406 and INC-06785. They are outside this approval and unchanged.
+- The exception applies only once an AIRI row is one of the two being merged, so it depends on merge order in principle. No
+  current entry is affected.
 
 ## Guard
 

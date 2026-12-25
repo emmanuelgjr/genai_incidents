@@ -48,8 +48,9 @@ run and the numbered defects. Long evidence goes in `docs/audits/`. Archive this
 
 ## Open follow-ups
 
-- From U9: a keyword rule on AIID text outranks AIRI's score on 143 entries, and a `Medium` placeholder hides a stated severity
-  on 8 entries without AIRI data. Both need a ruling.
+- From U9: a keyword rule on AIID text outranks AIRI's score on 143 entries, and a placeholder hides a lower stated severity on
+  8 entries without AIRI data (`Medium` on 4, ATLAS's constant `High` on 4). Both need a ruling. A general rule would also stop
+  the AIRI exception from depending on merge order, which affects no entry today.
 - D204: small D200-family fixes. D205: split the 18 grandfathered #88 merges; needs a per-ID list the user authorises.
 - D206: 187 multi-advisory rows outside #88. D207: the #88 suppress list also drops GenAI CVEs such as CVE-2025-53773;
   needs a ruling.
