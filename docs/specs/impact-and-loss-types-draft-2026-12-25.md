@@ -1,6 +1,6 @@
 # Draft: impact, compliance and loss types, and AI incidents we are missing
 
-**Draft for the user's decision, 2026-12-25. Nothing here is in the dataset yet.** The profiles in section 3 are a first
+**Two-layer design approved 2026-12-25 (D215). The profile table still needs the user's check. Nothing here is in the dataset yet.** The profiles in section 3 are a first
 proposal written by an AI assistant, not measured results.
 
 ## 1. What to add
