@@ -84,13 +84,14 @@ def test_summary_is_evidence_only_and_never_written():
 
 def test_record_matches_the_pinned_hashes():
     doc = json.loads(RECORD.read_text(encoding="utf-8"))
-    pins = m.APPROVED_HELD_LABEL_CHANGE
+    pins = m.APPROVED_HELD_LABEL_CHANGES[0]
     assert (doc["base_sha256"], doc["result_sha256"]) == (pins["base_sha256"], pins["result_sha256"])
 
 
 def _pin(monkeypatch, a: bytes, b: bytes, name="oecd_aim_full_incidents.json"):
-    monkeypatch.setattr(m, "APPROVED_HELD_LABEL_CHANGE", {
-        "file": name, "base_sha256": hashlib.sha256(a).hexdigest(), "result_sha256": hashlib.sha256(b).hexdigest()})
+    monkeypatch.setattr(m, "APPROVED_HELD_LABEL_CHANGES", ({
+        **m.APPROVED_HELD_LABEL_CHANGES[0],
+        "file": name, "base_sha256": hashlib.sha256(a).hexdigest(), "result_sha256": hashlib.sha256(b).hexdigest()},))
 
 
 def test_guard_accepts_only_the_pinned_label_change(monkeypatch):

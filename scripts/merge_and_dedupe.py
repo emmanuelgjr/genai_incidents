@@ -3092,25 +3092,35 @@ _PAIR_INPUT_FILES = (
 # row, id, title, date or reference may move, so it cannot drive the merges that the
 # D114 suppression precondition guards against. Valid only for these exact bytes on
 # both sides, so it expires by itself once committed.
-APPROVED_HELD_LABEL_CHANGE = {
-    "file": "oecd_aim_full_incidents.json",
-    "base_sha256": "835600e07ee38b659f263993fa0e5b47962148512353a928368938c7ae8fc715",
-    "result_sha256": "cd37381aa22d33624ea42f31a1de2b3b95b63e94550a8e67bc904ac66e358f54",
-}
-_HELD_LABEL_FIELDS = {"attack_vector", "severity", "owasp_llm", "owasp_asi", "description"}
+#
+# Plan U9 (user approval 2026-12-25): the same, for the frozen AIRI file, by
+# scripts/rescale_airi_severity.py. Only the severity label and AIRI's score may differ.
+APPROVED_HELD_LABEL_CHANGES = (
+    {
+        "file": "oecd_aim_full_incidents.json",
+        "base_sha256": "835600e07ee38b659f263993fa0e5b47962148512353a928368938c7ae8fc715",
+        "result_sha256": "cd37381aa22d33624ea42f31a1de2b3b95b63e94550a8e67bc904ac66e358f54",
+        "fields": {"attack_vector", "severity", "owasp_llm", "owasp_asi", "description"},
+    },
+    {
+        "file": "airi_navigator_incidents.json",
+        "base_sha256": "0fe3cffe71c217ed54a63f30100227b24653f132be128bdffe9e5e3785176f1e",
+        "result_sha256": "af226a17161429f139a104e2c82ddb05e14fc419442cba4eb6b93689e26b0ea0",
+        "fields": {"severity", "airi_severity"},
+    },
+)
 
 
 def _is_approved_label_change(name: str, committed: bytes, working: bytes) -> bool:
-    """True only for the D214 change: pinned bytes AND nothing but label fields differ."""
-    ok = APPROVED_HELD_LABEL_CHANGE
-    if (name, hashlib.sha256(committed).hexdigest(), hashlib.sha256(working).hexdigest()) != (
-        ok["file"], ok["base_sha256"], ok["result_sha256"]
-    ):
+    """True only for an approved change: pinned bytes AND nothing but its label fields differ."""
+    key = (name, hashlib.sha256(committed).hexdigest(), hashlib.sha256(working).hexdigest())
+    ok = next((c for c in APPROVED_HELD_LABEL_CHANGES if key == (c["file"], c["base_sha256"], c["result_sha256"])), None)
+    if ok is None:
         return False
     a, b = json.loads(committed), json.loads(working)
 
     def fixed(rows: list[dict]) -> list[dict]:
-        return [{k: v for k, v in r.items() if k not in _HELD_LABEL_FIELDS} for r in rows]
+        return [{k: v for k, v in r.items() if k not in ok["fields"]} for r in rows]
 
     return fixed(a) == fixed(b)
 
@@ -4484,7 +4494,8 @@ def merge_into(target: dict, src: dict):
         if u and u not in seen:
             seen[u] = r
     target["references"] = list(seen.values())
-    # Pick higher severity
+    # Pick higher severity. On AIRI-rated entries a placeholder never beats a stated value (plan U9):
+    # the AIID import gives every unrated incident Medium, which hid AIRI's Low. Elsewhere it still can.
     order = ["Info", "Low", "Medium", "High", "Critical"]
     src_sev = src.get("severity") or "Medium"
     tgt_sev = target.get("severity") or "Medium"
@@ -4492,7 +4503,12 @@ def merge_into(target: dict, src: dict):
         src_sev = "Medium"
     if tgt_sev not in order:
         tgt_sev = "Medium"
-    sev_from_src = order.index(src_sev) > order.index(tgt_sev)
+    src_default, tgt_default = lp.is_default(src, "severity"), lp.is_default(target, "severity")
+    airi = any("airi-navigator" in (e.get("tags") or []) for e in (src, target))
+    if airi and lp.active(src) and lp.active(target) and src_default != tgt_default:
+        sev_from_src = tgt_default
+    else:
+        sev_from_src = order.index(src_sev) > order.index(tgt_sev)
     if sev_from_src:
         target["severity"] = src_sev
     # C1: list values union with the stronger method; severity's method follows its value.

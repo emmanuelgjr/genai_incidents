@@ -22,6 +22,7 @@ run and the numbered defects. Long evidence goes in `docs/audits/`. Archive this
 | U6 MIT harm severity | In progress. Robots matching and the MIT exception **merged** as `e3b35ea6` (#174), all 11 checks green on `0998d832`, R1 PASS on `32147c85` (later commits: two test fixes and wording). Schema, import step, licence rows and notices are on `ws3/u6-harm-severity-schema`. User ruling 2026-12-24: do not wait for MIT; publish the 13 category names credited to MIT and CSET | The user runs the fetch; then the category map, the build, the field delta and one R2 gate |
 | U7 outreach | Five drafts in `docs/outreach/u7-drafts-2026-12-24.md` | User sends them and logs the dates |
 | U8 label check | **Done** 2026-12-24: #172 and #175 merged (`c585e3c2`), R1 PASS on `8386e4f1`, main green, result live on the site. The user labelled 100 landmark entries with AI help: attack type matches on 48 of 100, severity on 35 of 99 | Proposed next plan task: severity runs too high (55 above the check, 9 below) |
+| U9 fix severity | **Merged** 2026-12-25 as `f9961d62` (#177, includes #176), all 11 checks green on `77385e03`. R2 gate: BOUNCE on `f47d6d46` (1: hand-made AIRI page read not registered, invariant 5), PASS on `77385e03`. 1,181 severities corrected, same ID set | Done |
 
 ## Decisions waiting on the user
 
@@ -42,8 +43,14 @@ run and the numbered defects. Long evidence goes in `docs/audits/`. Archive this
 - **2026-12-24 (confirms D210):** build U6 now and do not wait for MIT. The user was told that the pilot API states no terms of
   use and that its robots.txt cannot be read.
 
+- **2026-12-25 (U9):** one severity-only correction to the frozen AIRI file is approved, with the missing scores taken from
+  AIRI's public page. AIRI stays retired (D108).
+
 ## Open follow-ups
 
+- From U9: a keyword rule on AIID text outranks AIRI's score on 143 entries, and a placeholder hides a lower stated severity on
+  8 entries without AIRI data (`Medium` on 4, ATLAS's constant `High` on 4). Both need a ruling. A general rule would also stop
+  the AIRI exception from depending on merge order, which affects no entry today.
 - D204: small D200-family fixes. D205: split the 18 grandfathered #88 merges; needs a per-ID list the user authorises.
 - D206: 187 multi-advisory rows outside #88. D207: the #88 suppress list also drops GenAI CVEs such as CVE-2025-53773;
   needs a ruling.
@@ -70,3 +77,7 @@ run and the numbered defects. Long evidence goes in `docs/audits/`. Archive this
   because the older bar charts put data into the page as HTML.
 - 2026-12-23: merged on the user's instruction, each with every PR check green: #161 `f9e90b62`, #164 `bf7b49a1`, #163
   `078b91b0`, #166 (review rules, D213) `bd98281e`, #165 `b39fe317`. #162 closed as merged through #165.
+- 2026-12-25: U9 cause measured by matching AIRI's public page (read once, nothing stored in the repo) to
+  `ingest/airi_navigator_incidents.json`. All 1,456 rows found on both fit: 1 `Medium` (296), 2 `High` (701), 3 `Critical` (301),
+  4 `Medium` (145), 5 `Medium` (13). AIRI's labels: 1 Negligible, 2 Minor, 3 Substantial, 4 Severe, 5 Catastrophic.
+- 2026-12-25: draft PR #178 proposes loss types, CIA and compliance, and lists 27 AI incidents to check. Waiting on the user.

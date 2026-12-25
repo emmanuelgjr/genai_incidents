@@ -208,9 +208,9 @@ committed `ingest/*.json` file to the ingest code that produced them.
 
 | Method | Meaning | Examples |
 |---|---|---|
-| `source-provided` | Copied from the row's input record; no pipeline rule, table or default chose it. Includes a 1:1 rename of the same attribute into this vocabulary. | NVD `baseSeverity`; GHSA's rating (`MODERATE` is renamed `Medium`); AIRI's 0-3 severity; MITRE's own case-study techniques and tactics; codes in a hand-curated input file |
+| `source-provided` | Copied from the row's input record; no pipeline rule, table or default chose it. Includes a 1:1 rename of the same attribute into this vocabulary. | NVD `baseSeverity`; GHSA's rating (`MODERATE` is renamed `Medium`); MITRE's own case-study techniques and tactics; codes in a hand-curated input file |
 | `rule` | A deterministic rule over the row's own content: a keyword, regex or name pattern, a condition on other fields, or a per-source constant that is an assessment. | the attack-vector regexes; OECD/AIID keyword tables; `quality_tier` and `corpus` classifiers; every NVD row is `vulnerability-disclosure` |
-| `mapping-table` | A crosswalk from another label or an upstream category value. | OWASP to ATLAS/NIST (`fill_taxonomy`); attack_vector to OWASP; CWE to attack_vector; ATLAS technique to tactic (pinned release); AIAAIC ethical issue or AIRI subdomain to OWASP |
+| `mapping-table` | A crosswalk from another label or an upstream category value. | OWASP to ATLAS/NIST (`fill_taxonomy`); attack_vector to OWASP; CWE to attack_vector; ATLAS technique to tactic (pinned release); AIAAIC ethical issue or AIRI subdomain to OWASP; AIRI's 1-5 severity score to `severity` |
 | `default` | The pipeline could not show that any source, rule or table chose the value: a fallback branch, an unconditional placeholder that fires on every row regardless of content, or a value the committed inputs cannot tell apart from one (see the ambiguity rule below). | `severity: Medium` when no severity was found; `attack_vector: other`; `corpus: security` when no keyword fired |
 | `override` | Set by [`data/curation_overrides.json`](../data/curation_overrides.json). | a maintainer's severity or `quality_tier` decision |
 | `assisted` | Reserved for model-proposed labels applied through the override path (plan C4). | none yet |
@@ -230,12 +230,13 @@ struct with one column per distinct code in Arrow, Hugging Face or SQL.
   the order `default` < `mapping-table` < `rule` < `assisted` < `source-provided` < `override`.
   `severity` follows the value merge keeps (the higher one); on a tie the stronger method wins.
   So a member's own lower rating (for example an AIAAIC `Low`) can lose to another member's
-  defaulted `Medium`, and the row then reads `default`.
+  defaulted `Medium`, and the row then reads `default`. Entries with an AIRI rating are the
+  exception: when either row being merged carries one, a `default` severity does not beat a stated one.
 - Where the committed inputs cannot tell two paths apart, the weaker method is recorded,
   with one exception: an NVD severity on a row with a CVSS score reads `source-provided`
   even when NVD gave no `baseSeverity` and the ingest derived it from the score's CVSS band
   (`scripts/ingest_cve_nvd_expanded.py`, the threshold fallback in `nvd_to_record`); the
-  committed row cannot say which happened. The weaker-method cases are: AIRI and AIAAIC
+  committed row cannot say which happened. The weaker-method cases are: AIAAIC
   `severity: Medium` (a table cell or the fallback; the deciding cell is not committed),
   OECD `corpus: security` without a security keyword in the committed title or tags (keyword
   hit or fall-through; the narrative is not committed), AIAAIC OWASP codes produced by both
@@ -295,7 +296,7 @@ ingest file missing from this table fails `tests/test_label_method.py`):
 | `oecd_aim_full_incidents.json` | `ingest_oecd_aim.py` keyword table and severity lists | codes, vector, category `rule`; `severity` High/Critical `rule`, Medium `default`; `corpus` see the ambiguity rule above |
 | `aiid_full.json` | `scrape_aiid.py` `TAXONOMY_RULES` / `severity_for` | codes, vector, category `rule`; `severity` Medium `default`, else `rule` |
 | `aiid_oecd_relationships.json` | `ingest_external.py` bridge placeholders | `severity` `default`; `category` `rule` |
-| `airi_navigator_incidents.json` | `ingest_airi_navigator.py` `SUBDOMAIN_MAP` / `SEVERITY_MAP` | codes and vector `mapping-table`; `severity` `source-provided`, Medium `default` |
+| `airi_navigator_incidents.json` | `ingest_airi_navigator.py` `SUBDOMAIN_MAP` / `SEVERITY_MAP` | codes, vector and `severity` `mapping-table`. AIRI's score is kept in the file as `airi_severity`: 1 Negligible is `Low`, 2 Minor `Medium`, 3 Substantial `High`, 4 Severe and 5 Catastrophic `Critical` |
 | `aiaaic_sheet_incidents.json` | `ingest_aiaaic_sheet.py` ethical-issue tables, headline keywords, consequence table | codes `mapping-table` or `rule` per value; `severity` Critical/High `mapping-table`, Medium `default`; vector, category `rule` |
 | `wave13_hackingincidents.json` | `ingest_hackingincidents.py` `ROLE_VECTOR` | vector `mapping-table`; corpus, `quality_tier`, category `rule` |
 | `wave14_swarmproof.json` | `ingest_swarmproof.py` (`incident_type` to category) | category and `quality_tier` `rule`; `severity` `default` (Medium); vector and corpus from the merger's own classifiers, no OWASP / ATLAS / NIST code is emitted by the ingest (a row that carries one aborts the build: no attribution) |

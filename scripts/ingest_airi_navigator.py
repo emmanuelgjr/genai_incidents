@@ -68,8 +68,9 @@ SUBDOMAIN_MAP: dict[str, tuple[list[str], list[str], str]] = {
     "7.4": (["LLM03"], ["ASI01", "ASI10"], "agent-hijack"),
 }
 
-# Map AIRI's `severity_highest` (0-3) to our severity label.
-SEVERITY_MAP = {"0": "Low", "1": "Medium", "2": "High", "3": "Critical"}
+# AIRI's `severity_highest` runs 1 to 5: Negligible, Minor, Substantial, Severe, Catastrophic. Until plan U9
+# it was read as 0-3, which raised 2 and 3 by one level and dropped 4 and 5 to the Medium default.
+SEVERITY_MAP = {"1": "Low", "2": "Medium", "3": "High", "4": "Critical", "5": "Critical"}
 
 
 def download_zip() -> tuple[Path, bool]:
@@ -115,7 +116,9 @@ def normalize_row(row: dict) -> dict | None:
     sub = (row.get("subdomain_id") or "").strip()
     llm, asi, attack_vector = SUBDOMAIN_MAP.get(sub, ([], [], "other"))
 
-    sev = SEVERITY_MAP.get((row.get("severity_highest") or "").strip(), "Medium")
+    score = (row.get("severity_highest") or "").strip()
+    if score not in SEVERITY_MAP:
+        raise ValueError(f"AIID-{aiid_id}: unknown AIRI severity {score!r}, expected 1 to 5")
 
     aiid_url = (row.get("aiid_url") or "").strip() or f"https://incidentdatabase.ai/cite/{aiid_id}"
     if not aiid_url.endswith("/"):
@@ -144,7 +147,8 @@ def normalize_row(row: dict) -> dict | None:
         "description": desc[:1500],
         "attack_vector": attack_vector,
         "affected": affected,
-        "severity": sev,
+        "severity": SEVERITY_MAP[score],
+        "airi_severity": int(score),
         "owasp_llm": llm,
         "owasp_asi": asi,
         "mitre_atlas": [],

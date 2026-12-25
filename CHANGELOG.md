@@ -12,6 +12,14 @@ ingest expansions, patch bumps for routine refreshes and bug fixes.
 - An optional field for the MIT AI Incident Tracker's 13 direct harm ratings and its highest score, one record per AI Incident Database id. The ratings are model-generated upstream, not reviewed by us, not comparable with `severity`, and never an input to it. See `docs/DATA_DICTIONARY.md`.
 - This change adds the schema, the validator rule and the documentation only. It changes no entry.
 
+### Fixed - severity on 1,181 entries rated by AIRI (plan U9)
+
+- **Cause:** AIRI scores severity from 1 (Negligible) to 5 (Catastrophic), and the importer read the score as 0 to 3. Minor cases were published as `High`, substantial ones as `Critical`, and the most severe ones often as `Medium`.
+- **Effect:** `High` to `Medium` 593, `Medium` to `Low` 243, `Critical` to `High` 225, `Medium` to `Critical` 106, `High` to `Critical` 14. If you filter by severity, expect different results.
+- **`label_method`:** the `severity` method changes on 1,256 entries. AIRI's value is now `mapping-table`, not `source-provided` or `default`.
+- **Unchanged:** entry count, IDs, titles, descriptions, dates, references, taxonomy codes, corpus and tier.
+- Record: `docs/audits/U9-airi-severity-2026-12-25.md`.
+
 ## [2.15.0] — 2026-12-24
 
 ### Added - 34 AI Incident Database entries

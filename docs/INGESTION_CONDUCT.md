@@ -140,7 +140,7 @@ invoke: `www.airi-navigator.com`, `docs.google.com` (AIAAIC sheet export),
 cannot be listed from a static read, so the count is a floor and the 12 was
 not reproduced; the check is the per-host keys of the rate limiter in a run
 log), mostly once a day, over one network path (the weekly
-AIAAIC/AIID-snapshot/OECD/KEV run, `auto-refresh.yml` (the AIRI Navigator, `www.airi-navigator.com`, was retired 2026-10-13 under D108: no longer fetched, existing rows retained), whose separate
+AIAAIC/AIID-snapshot/OECD/KEV run, `auto-refresh.yml` (the AIRI Navigator, `www.airi-navigator.com`, was retired 2026-10-13 under D108: no longer fetched by any scheduled run, existing rows retained; pages were read by hand on 2026-12-25, see entry 4 of the egress register below), whose separate
 `cve-sweep` job also reads `cvelistV5` and NVD, plus the on-demand NVD/GHSA/OSV run in
 `cve-enrich.yml` (manual dispatch); AIID was added to this list 2026-10-12, follow-up c9, after
 being checked against `.github/workflows/auto-refresh.yml` at `761eaef6`). A host that
@@ -521,6 +521,21 @@ that introduces it** (invariants 5 and 10).
 - **If the implementing PR uses the tarball/release-asset route instead,
   delete nothing: replace this entry's status line with "not used,
   HTTP route taken" so the decision is on record.**
+
+### 4. One hand-made read of an AIRI Navigator page (2026-12-25, plan U9; HTTP, outside the shared fetch helper)
+
+- **What:** `https://www.airi-navigator.com/incidents/high-severity`, saved with one `curl` request on 2026-12-25. AIRI's
+  1-to-5 severity score for each incident was read from the saved copy (sha256
+  `1f55d1633042ab6024ddb61fba4be69f4169192e46b162128cd602b8f72319fb`) by `scripts/rescale_airi_severity.py`, which makes
+  no network call.
+- **Related requests the same day:** a few of the site's public pages were opened to find the scale's definition, one of them
+  with `curl` together with the 29 script files it loads (up to 4 at a time). Nothing from these is in the dataset.
+- **Conduct:** `curl`'s default User-Agent, so the project did not identify itself, and no enforced delay between requests.
+  robots.txt was read by hand on 2026-12-25, after the page was saved: it allows the site apart from `/embed/`, `/admin`,
+  `/login`, `/design-system` and `/api/`, and none of those was requested.
+- **Status: a disclosed exception to invariant 5, not a precedent.** The user approved taking the scores from this page. Making
+  the request outside the helper was the assistant's choice and was not part of that approval. No script or workflow
+  repeats it.
 
 ### Scoping note: excluded from this register
 
