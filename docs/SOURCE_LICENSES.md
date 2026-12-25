@@ -306,7 +306,7 @@ were done with AI assistance. The evidence for every case, including the ones no
 |---|---|
 | License | **UNKNOWN (not read).** No publisher's terms were read for these rows. The sources are victim notices, regulators, vendors and news outlets, and their text is their own copyright by default. |
 | Scrape-permitted | N/A for the project: no script fetches these pages. The one-time reads are registered in `docs/INGESTION_CONDUCT.md`, egress register entry 5. |
-| Redistribute-verbatim | **NO claim.** Each row holds facts, a summary in the project's own words, and links. Reference titles are the publishers' headlines. |
+| Redistribute-verbatim | **NO claim.** Each row holds facts, a summary in the project's own words, and links. Reference titles are the publishers' headlines, shortened headlines or the project's own English versions of them. |
 | Relicense-compatible | **Accepted as facts + the project's own summary + a link**, the posture ruled for §1.7 and §1.8 (D98). Per-publisher terms UNKNOWN. |
 | Lead list | The cases were found through the tracker at `nigelwalsh.com/cyber`, which states no licence. **Nothing from it is in the dataset:** no text, severity or figures. It is not a source of any row. |
 | Action | User approved the import on 2026-12-25 (D215). |

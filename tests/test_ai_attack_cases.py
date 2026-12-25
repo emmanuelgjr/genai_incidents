@@ -16,8 +16,12 @@ FILE = "ai_attack_cases_2026.json"
 ROWS = json.loads((ROOT / "ingest" / FILE).read_text(encoding="utf-8"))
 ATTACH = json.loads((ROOT / "ingest" / "ai_attack_cases_2026.attach.json").read_text(encoding="utf-8"))
 CASES = json.loads((ROOT / "docs/audits/import-ai-attack-cases-2026-12-25.json").read_text(encoding="utf-8"))["cases"]
-# Sites that refused automated reading; nobody may cite a page read from them in this import.
-REFUSED = {"bleepingcomputer.com", "theregister.com", "expreso.com.pe", "rocket-boys.co.jp", "nigelwalsh.com"}
+# Sites that refused any of the tools used (docs/INGESTION_CONDUCT.md, register entry 5), and the lead list.
+REFUSED = {
+    "bleepingcomputer.com", "theregister.com", "expreso.com.pe", "rocket-boys.co.jp", "computerweekly.com", "sec.gov",
+    "lainyzine.com", "socradar.io", "govinfosecurity.com", "darkreading.com", "fourweekmba.com", "esecurityplanet.com",
+    "topclassactions.com", "chapro.jp", "nigelwalsh.com",
+}
 
 
 def _published():
@@ -50,6 +54,18 @@ def test_references_were_opened_and_come_from_allowed_sites():
         for r in row["references"]:
             assert r["url"] in opened
             assert urlparse(r["url"]).netloc.lower().removeprefix("www.") not in REFUSED
+
+
+def test_refused_sites_match_the_access_register():
+    text = (ROOT / "docs/INGESTION_CONDUCT.md").read_text(encoding="utf-8")
+    entry = text.split("### 5. One-time reads of news")[1].split("\n### ")[0]
+    assert sorted(s for s in REFUSED if f"`{s}`" not in entry and s != "nigelwalsh.com") == []
+
+
+def test_every_row_says_what_ai_had_to_do_with_it():
+    import re
+    said = re.compile(r"\bAI\b|\bAI-|agentic|chatbot|language model|LLM|QommonsAI|generative", re.I)
+    assert [r["source_id"] for r in ROWS if not said.search(r["title"] + " " + r["description"])] == []
 
 
 def test_no_row_claims_a_severity():

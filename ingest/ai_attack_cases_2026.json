@@ -5,15 +5,10 @@
     "date": "2026-11-18",
     "year": 2026,
     "category": "real-world",
-    "description": "Allstate noticed suspicious activity in its systems from 18 November 2026 and took applications offline in response. Customer service, agent support and new sales were disrupted, while claims and roadside assistance ran on backup arrangements. In a 15 December securities filing the insurer said it believes AI-driven cyberattacks were responsible. The filing does not mention data theft and says the full scope is not yet known.",
+    "description": "Allstate identified suspicious activity in its systems from 18 November 2026, took applications offline and suspended access to other systems. Its website could not serve customers, who were unable to reach their accounts. In a 15 December securities filing, reported by TechCrunch, the insurer said it now believes the attacks were AI-driven. A letter from its chief executive states this as fact. The full scope is not yet known, and exposure of customer data has not been confirmed.",
     "affected": "Allstate",
     "corpus": "security",
     "references": [
-      {
-        "title": "The Allstate Corporation / US SEC: Form 8-K, Item 8.01",
-        "url": "https://www.sec.gov/Archives/edgar/data/0000899051/000089905126000166/all-20261215.htm",
-        "type": "disclosure"
-      },
       {
         "title": "FOX 5 Atlanta: Allstate says 'almost continuous' AI cyberattacks caused recent outages",
         "url": "https://www.fox5atlanta.com/news/allstate-says-almost-continuous-ai-cyberattacks-caused-recent-outages",
@@ -341,7 +336,7 @@
     "year": 2026,
     "category": "real-world",
     "description": "HelloFresh Group, a meal kit company based in Berlin, said on 24 December 2026 that unauthorised actors had used AI-powered methods to reach some customer information across its brands. Customer emails listed names, contact details, postal and billing addresses and order information as possibly exposed. The company said passwords and full payment details were not exposed and that operations were not affected. It learned of the incident on 21 December and was notifying affected customers.",
-    "attack_vector": "data-exfiltration",
+    "attack_vector": "info-disclosure",
     "affected": "HelloFresh Group and customers of its brands",
     "corpus": "security",
     "references": [
@@ -439,7 +434,7 @@
     "date": "2026-12-17",
     "year": 2026,
     "category": "real-world",
-    "description": "Ivanti saw suspicious activity in its hosted IT service management platform from 17 December 2026 and suspended the whole cloud service on 21 December. A database holding credentials that customers had shared for integrations was accessed. Microsoft observed the actor it calls Storm-3429 signing in to customer Entra ID tenants with such credentials, mapping accounts, searching mailboxes and adding its own secrets for later access. Ivanti said it did not believe a zero-day flaw was involved.",
+    "description": "Ivanti saw suspicious activity in its hosted IT service management platform from 17 December 2026 and suspended the whole cloud service on 20 or 21 December (sources differ). A database holding credentials that customers had shared for integrations was accessed. Ivanti attributes the activity to AI-driven tools, including one called ARTEX, but has published no evidence for this. Microsoft, which calls the actor Storm-3429, assesses that it used an agentic offensive framework. It saw the actor sign in to customer Entra ID tenants, map accounts, search mailboxes and add its own secrets for later access. Ivanti said it did not believe a zero-day flaw was involved.",
     "attack_vector": "data-exfiltration",
     "affected": "Ivanti (Neurons for ITSM cloud) and its customers",
     "corpus": "security",
@@ -618,11 +613,6 @@
         "title": "Polimill: Emergency shutdown of QommonsAI and Surfvote (first to fifth reports on one page)",
         "url": "https://polimill.jp/261222-3/",
         "type": "disclosure"
-      },
-      {
-        "title": "LAINYZINE: Personal data leaks in December 2026 (Japanese)",
-        "url": "https://www.lainyzine.com/ja/article/personal-data-breach-2026-12-live/",
-        "type": "reference"
       }
     ],
     "tags": [

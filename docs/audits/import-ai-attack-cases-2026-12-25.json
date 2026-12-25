@@ -337,15 +337,6 @@
           "kind": "victim",
           "opened": true,
           "supports": "Timeline, count, data types, LLM use by the intruder, OpenAI alert, regulator and police contact, shutdown"
-        },
-        {
-          "url": "https://www.lainyzine.com/ja/article/personal-data-breach-2026-12-live/",
-          "title": "Personal data leaks in December 2026 (Japanese)",
-          "publisher": "LAINYZINE",
-          "published": "2026-12-08, updated 2026-12-25",
-          "kind": "other",
-          "opened": true,
-          "supports": "Lists the case with the same 8,271 count, citing Polimill's notice; not independent. Read by the page reader only."
         }
       ],
       "open_questions": [
@@ -353,7 +344,8 @@
         "The way in was a flaw in Surfvote, not in the AI service.",
         "OpenAI's alert concerned suspected key misuse; no cost is reported.",
         "First disclosure was 22 Dec; 23 Dec is the third report.",
-        "A decision on proxy reporting by Polimill was expected by 28 Dec."
+        "A decision on proxy reporting by Polimill was expected by 28 Dec.",
+        "LAINYZINE, which lists the case by citing Polimill's notice, was opened by the web-reading tool, but its robots.txt disallows the page for scripts. It is not used as a source."
       ]
     },
     {
@@ -1112,7 +1104,7 @@
       "sector": "Insurance",
       "people_affected": null,
       "people_affected_basis": null,
-      "description": "Allstate noticed suspicious activity in its systems from 18 November 2026 and took applications offline in response. Customer service, agent support and new sales were disrupted, while claims and roadside assistance ran on backup arrangements. In a 15 December securities filing the insurer said it believes AI-driven cyberattacks were responsible. The filing does not mention data theft and says the full scope is not yet known.",
+      "description": "Allstate identified suspicious activity in its systems from 18 November 2026, took applications offline and suspended access to other systems. Its website could not serve customers, who were unable to reach their accounts. In a 15 December securities filing, reported by TechCrunch, the insurer said it now believes the attacks were AI-driven. A letter from its chief executive states this as fact. The full scope is not yet known, and exposure of customer data has not been confirmed.",
       "ai_role": "attacker-tool",
       "ai_evidence": "suspected",
       "ai_evidence_by": "Victim: the SEC filing says the company now believes the attacks were AI-driven, while the chief executive's customer letter states it as fact. No technical evidence published.",
@@ -1127,8 +1119,8 @@
           {
             "type": "Business interruption",
             "status": "reported",
-            "note": "Customer service, agent support and new business sales were disrupted; the company does not consider the effect financially material.",
-            "source_url": "https://www.sec.gov/Archives/edgar/data/0000899051/000089905126000166/all-20261215.htm"
+            "note": "Applications were taken offline and customers could not use the website or reach their accounts; the company does not consider the effect financially material.",
+            "source_url": "https://techcrunch.com/2026/12/15/allstate-finally-admits-massive-tech-outage-was-caused-by-ai-driven-cyberattacks/"
           },
           {
             "type": "Reputational harm",
@@ -1139,15 +1131,6 @@
         ]
       },
       "sources": [
-        {
-          "url": "https://www.sec.gov/Archives/edgar/data/0000899051/000089905126000166/all-20261215.htm",
-          "title": "Form 8-K, Item 8.01",
-          "publisher": "The Allstate Corporation / US SEC",
-          "published": "2026-12-15",
-          "kind": "victim",
-          "opened": true,
-          "supports": "Dates, AI role as a belief, disruption, law enforcement notified, regulator inquiries, not considered material"
-        },
         {
           "url": "https://www.fox5atlanta.com/news/allstate-says-almost-continuous-ai-cyberattacks-caused-recent-outages",
           "title": "Allstate says 'almost continuous' AI cyberattacks caused recent outages",
@@ -1171,7 +1154,8 @@
         "Allstate says it is answering inquiries from regulatory authorities. None is named, so compliance is empty.",
         "TechCrunch's sources say agents were offered 500 to 15,000 US dollars each. The loss list has no clear type for this, so it is recorded here only.",
         "Allstate promised to make good customer losses; no amount is reported.",
-        "A search result mentioned a separate Allstate breach in July 2026. It was not opened and should not be merged with this event."
+        "A search result mentioned a separate Allstate breach in July 2026. It was not opened and should not be merged with this event.",
+        "The securities filing itself is not used as a source: the web-reading tool opened it, but sec.gov refused a curl request the same day. The filing is cited through TechCrunch."
       ]
     },
     {
@@ -1252,7 +1236,7 @@
       "sector": "Technology (IT service management software)",
       "people_affected": null,
       "people_affected_basis": null,
-      "description": "Ivanti saw suspicious activity in its hosted IT service management platform from 17 December 2026 and suspended the whole cloud service on 21 December. A database holding credentials that customers had shared for integrations was accessed. Microsoft observed the actor it calls Storm-3429 signing in to customer Entra ID tenants with such credentials, mapping accounts, searching mailboxes and adding its own secrets for later access. Ivanti said it did not believe a zero-day flaw was involved.",
+      "description": "Ivanti saw suspicious activity in its hosted IT service management platform from 17 December 2026 and suspended the whole cloud service on 20 or 21 December (sources differ). A database holding credentials that customers had shared for integrations was accessed. Ivanti attributes the activity to AI-driven tools, including one called ARTEX, but has published no evidence for this. Microsoft, which calls the actor Storm-3429, assesses that it used an agentic offensive framework. It saw the actor sign in to customer Entra ID tenants, map accounts, search mailboxes and add its own secrets for later access. Ivanti said it did not believe a zero-day flaw was involved.",
       "ai_role": "attacker-tool",
       "ai_evidence": "suspected",
       "ai_evidence_by": "Vendor and victim: Microsoft assesses that an agentic offensive framework automated the activity, and Ivanti attributes it to AI-driven tools including ARTEX. The Hacker News notes that Ivanti's advisory gives no evidence for this.",
@@ -1387,15 +1371,6 @@
           "kind": "vendor",
           "opened": true,
           "supports": "Context on suspected agentic activity in wider exploitation of the flaw; does not cover these victims"
-        },
-        {
-          "url": "https://socradar.io/blog/global-nemesiis-campaign-cve-2026-142748/",
-          "title": null,
-          "publisher": "SOCRadar",
-          "published": null,
-          "kind": "vendor",
-          "opened": false,
-          "supports": "Not used: site returned 403"
         }
       ],
       "open_questions": [
@@ -2097,7 +2072,7 @@
       "ai_role": "attacker-tool",
       "ai_evidence": "confirmed",
       "ai_evidence_by": "Victim (group statement and customer emails). The AI role is stated by the victim; no technical evidence or independent verification has been published.",
-      "attack_type_suggestion": "data-exfiltration",
+      "attack_type_suggestion": "info-disclosure",
       "actor": null,
       "impact": {
         "cia": [
@@ -2147,7 +2122,7 @@
       "open_questions": [
         "Number and location of affected customers not disclosed.",
         "Start of the access not stated.",
-        "The sources speak of access and possible exposure; copying of data is not confirmed, so data-exfiltration is a suggestion only."
+        "The sources speak of access and possible exposure; copying of data is not confirmed, so the attack type is info-disclosure."
       ]
     }
   ]
