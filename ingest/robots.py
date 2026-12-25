@@ -1,7 +1,9 @@
 """robots.txt rules as RFC 9309 defines them (D208).
 
-The standard library's ``urllib.robotparser`` differs from the RFC in two ways
-that let a fetch through when the host refused it:
+In many Python versions we support (3.12.10, for example) the standard library's
+``urllib.robotparser`` differs from the RFC in two ways that let a fetch through
+when the host refused it. The newest 3.13 release gets both right, so the answer
+used to depend on the Python version:
 
 * it treats ``*`` and ``$`` in a path as ordinary characters, so
   ``Disallow: /*/*/download/`` never matches anything;

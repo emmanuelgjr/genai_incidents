@@ -1,0 +1,643 @@
+{
+ "sample_id": "u8-2026-12",
+ "commit": "b77b0a42e8f4dfe6b4dc4983584a2ba48cde9ece",
+ "frame_size": 2123,
+ "labelled_by": "ai-assisted",
+ "attack_vector": {
+  "judged": 100,
+  "cant_tell": 0,
+  "correct": 48,
+  "low": 0.3846,
+  "high": 0.5768,
+  "always_guess": {
+   "label": "other",
+   "correct": 22
+  },
+  "by_method": {
+   "default": {
+    "judged": 50,
+    "correct": 18
+   },
+   "rule": {
+    "judged": 50,
+    "correct": 30
+   }
+  },
+  "errors": [
+   {
+    "id": "INC-02267",
+    "published": "other",
+    "person": "data-exfiltration"
+   },
+   {
+    "id": "INC-17375",
+    "published": "other",
+    "person": "tool-abuse"
+   },
+   {
+    "id": "INC-07711",
+    "published": "other",
+    "person": "algorithmic-bias"
+   },
+   {
+    "id": "INC-14607",
+    "published": "other",
+    "person": "deepfake"
+   },
+   {
+    "id": "INC-07639",
+    "published": "misinformation",
+    "person": "algorithmic-bias"
+   },
+   {
+    "id": "INC-03227",
+    "published": "other",
+    "person": "hallucination"
+   },
+   {
+    "id": "INC-17275",
+    "published": "data-exfiltration",
+    "person": "tool-abuse"
+   },
+   {
+    "id": "INC-01070",
+    "published": "other",
+    "person": "misinformation"
+   },
+   {
+    "id": "INC-05680",
+    "published": "misinformation",
+    "person": "algorithmic-bias"
+   },
+   {
+    "id": "INC-05867",
+    "published": "other",
+    "person": "algorithmic-bias"
+   },
+   {
+    "id": "INC-03636",
+    "published": "misinformation",
+    "person": "hallucination"
+   },
+   {
+    "id": "INC-07137",
+    "published": "other",
+    "person": "algorithmic-bias"
+   },
+   {
+    "id": "INC-17258",
+    "published": "other",
+    "person": "tool-abuse"
+   },
+   {
+    "id": "INC-17281",
+    "published": "other",
+    "person": "privacy-violation"
+   },
+   {
+    "id": "INC-04785",
+    "published": "other",
+    "person": "phishing"
+   },
+   {
+    "id": "INC-01542",
+    "published": "other",
+    "person": "privacy-violation"
+   },
+   {
+    "id": "INC-03929",
+    "published": "privacy-violation",
+    "person": "other"
+   },
+   {
+    "id": "INC-02700",
+    "published": "data-exfiltration",
+    "person": "rce"
+   },
+   {
+    "id": "INC-17251",
+    "published": "other",
+    "person": "tool-abuse"
+   },
+   {
+    "id": "INC-06838",
+    "published": "other",
+    "person": "algorithmic-bias"
+   },
+   {
+    "id": "INC-02296",
+    "published": "other",
+    "person": "misinformation"
+   },
+   {
+    "id": "INC-03802",
+    "published": "other",
+    "person": "phishing"
+   },
+   {
+    "id": "INC-07180",
+    "published": "other",
+    "person": "algorithmic-bias"
+   },
+   {
+    "id": "INC-05039",
+    "published": "privacy-violation",
+    "person": "other"
+   },
+   {
+    "id": "INC-04796",
+    "published": "misinformation",
+    "person": "deepfake"
+   },
+   {
+    "id": "INC-05060",
+    "published": "other",
+    "person": "hallucination"
+   },
+   {
+    "id": "INC-14469",
+    "published": "other",
+    "person": "tool-abuse"
+   },
+   {
+    "id": "INC-06692",
+    "published": "other",
+    "person": "privacy-violation"
+   },
+   {
+    "id": "INC-02848",
+    "published": "supply-chain",
+    "person": "backdoor"
+   },
+   {
+    "id": "INC-05813",
+    "published": "other",
+    "person": "algorithmic-bias"
+   },
+   {
+    "id": "INC-04824",
+    "published": "deepfake",
+    "person": "csam-generation"
+   },
+   {
+    "id": "INC-03009",
+    "published": "other",
+    "person": "tool-abuse"
+   },
+   {
+    "id": "INC-00860",
+    "published": "ssrf",
+    "person": "sandbox-escape"
+   },
+   {
+    "id": "INC-01371",
+    "published": "privacy-violation",
+    "person": "other"
+   },
+   {
+    "id": "INC-03754",
+    "published": "other",
+    "person": "hallucination"
+   },
+   {
+    "id": "INC-17350",
+    "published": "data-exfiltration",
+    "person": "tool-abuse"
+   },
+   {
+    "id": "INC-02846",
+    "published": "tool-abuse",
+    "person": "csam-generation"
+   },
+   {
+    "id": "INC-17376",
+    "published": "data-exfiltration",
+    "person": "tool-abuse"
+   },
+   {
+    "id": "INC-02455",
+    "published": "prompt-injection",
+    "person": "indirect-prompt-injection"
+   },
+   {
+    "id": "INC-03308",
+    "published": "deepfake",
+    "person": "csam-generation"
+   },
+   {
+    "id": "INC-04674",
+    "published": "other",
+    "person": "data-exfiltration"
+   },
+   {
+    "id": "INC-07394",
+    "published": "other",
+    "person": "algorithmic-bias"
+   },
+   {
+    "id": "INC-02411",
+    "published": "other",
+    "person": "unsafe-advice"
+   },
+   {
+    "id": "INC-02817",
+    "published": "other",
+    "person": "unsafe-advice"
+   },
+   {
+    "id": "INC-14679",
+    "published": "other",
+    "person": "algorithmic-bias"
+   },
+   {
+    "id": "INC-07646",
+    "published": "other",
+    "person": "algorithmic-bias"
+   },
+   {
+    "id": "INC-03497",
+    "published": "other",
+    "person": "misinformation"
+   },
+   {
+    "id": "INC-04873",
+    "published": "other",
+    "person": "unsafe-advice"
+   },
+   {
+    "id": "INC-05639",
+    "published": "privacy-violation",
+    "person": "other"
+   },
+   {
+    "id": "INC-04888",
+    "published": "deepfake",
+    "person": "csam-generation"
+   },
+   {
+    "id": "INC-06949",
+    "published": "data-exfiltration",
+    "person": "privacy-violation"
+   },
+   {
+    "id": "INC-06586",
+    "published": "other",
+    "person": "algorithmic-bias"
+   }
+  ],
+  "correct_with_second": 57,
+  "blind": {
+   "judged": 94,
+   "correct": 45
+  }
+ },
+ "severity": {
+  "judged": 99,
+  "cant_tell": 1,
+  "correct": 35,
+  "low": 0.2664,
+  "high": 0.4516,
+  "always_guess": {
+   "label": "Medium",
+   "correct": 37
+  },
+  "by_method": {
+   "default": {
+    "judged": 46,
+    "correct": 22
+   },
+   "rule": {
+    "judged": 6,
+    "correct": 2
+   },
+   "source-provided": {
+    "judged": 47,
+    "correct": 11
+   }
+  },
+  "errors": [
+   {
+    "id": "INC-03305",
+    "published": "High",
+    "person": "Medium"
+   },
+   {
+    "id": "INC-04612",
+    "published": "High",
+    "person": "Low"
+   },
+   {
+    "id": "INC-07639",
+    "published": "Medium",
+    "person": "Low"
+   },
+   {
+    "id": "INC-03122",
+    "published": "Critical",
+    "person": "Low"
+   },
+   {
+    "id": "INC-07365",
+    "published": "High",
+    "person": "Info"
+   },
+   {
+    "id": "INC-02288",
+    "published": "High",
+    "person": "Medium"
+   },
+   {
+    "id": "INC-04545",
+    "published": "Medium",
+    "person": "Info"
+   },
+   {
+    "id": "INC-01693",
+    "published": "High",
+    "person": "Medium"
+   },
+   {
+    "id": "INC-01695",
+    "published": "High",
+    "person": "Medium"
+   },
+   {
+    "id": "INC-03156",
+    "published": "Critical",
+    "person": "High"
+   },
+   {
+    "id": "INC-17584",
+    "published": "Medium",
+    "person": "High"
+   },
+   {
+    "id": "INC-07402",
+    "published": "High",
+    "person": "Low"
+   },
+   {
+    "id": "INC-03636",
+    "published": "Critical",
+    "person": "Medium"
+   },
+   {
+    "id": "INC-17258",
+    "published": "Medium",
+    "person": "Low"
+   },
+   {
+    "id": "INC-04785",
+    "published": "High",
+    "person": "Medium"
+   },
+   {
+    "id": "INC-03929",
+    "published": "Medium",
+    "person": "Info"
+   },
+   {
+    "id": "INC-03995",
+    "published": "High",
+    "person": "Low"
+   },
+   {
+    "id": "INC-17251",
+    "published": "Medium",
+    "person": "Low"
+   },
+   {
+    "id": "INC-06838",
+    "published": "High",
+    "person": "Medium"
+   },
+   {
+    "id": "INC-02296",
+    "published": "High",
+    "person": "Low"
+   },
+   {
+    "id": "INC-07180",
+    "published": "High",
+    "person": "Medium"
+   },
+   {
+    "id": "INC-05039",
+    "published": "Medium",
+    "person": "High"
+   },
+   {
+    "id": "INC-04796",
+    "published": "High",
+    "person": "Medium"
+   },
+   {
+    "id": "INC-05060",
+    "published": "High",
+    "person": "Low"
+   },
+   {
+    "id": "INC-14469",
+    "published": "Medium",
+    "person": "High"
+   },
+   {
+    "id": "INC-03119",
+    "published": "Critical",
+    "person": "High"
+   },
+   {
+    "id": "INC-17295",
+    "published": "Medium",
+    "person": "Low"
+   },
+   {
+    "id": "INC-06692",
+    "published": "Medium",
+    "person": "Info"
+   },
+   {
+    "id": "INC-02848",
+    "published": "Critical",
+    "person": "High"
+   },
+   {
+    "id": "INC-05112",
+    "published": "High",
+    "person": "Low"
+   },
+   {
+    "id": "INC-03009",
+    "published": "Medium",
+    "person": "Low"
+   },
+   {
+    "id": "INC-07469",
+    "published": "Medium",
+    "person": "High"
+   },
+   {
+    "id": "INC-00860",
+    "published": "Critical",
+    "person": "High"
+   },
+   {
+    "id": "INC-03536",
+    "published": "Medium",
+    "person": "High"
+   },
+   {
+    "id": "INC-03754",
+    "published": "Medium",
+    "person": "Low"
+   },
+   {
+    "id": "INC-17350",
+    "published": "Medium",
+    "person": "High"
+   },
+   {
+    "id": "INC-02846",
+    "published": "Critical",
+    "person": "High"
+   },
+   {
+    "id": "INC-07560",
+    "published": "High",
+    "person": "Low"
+   },
+   {
+    "id": "INC-17376",
+    "published": "Medium",
+    "person": "Low"
+   },
+   {
+    "id": "INC-02455",
+    "published": "Medium",
+    "person": "High"
+   },
+   {
+    "id": "INC-04130",
+    "published": "High",
+    "person": "Medium"
+   },
+   {
+    "id": "INC-03308",
+    "published": "Critical",
+    "person": "High"
+   },
+   {
+    "id": "INC-04674",
+    "published": "High",
+    "person": "Medium"
+   },
+   {
+    "id": "INC-14478",
+    "published": "Medium",
+    "person": "Low"
+   },
+   {
+    "id": "INC-05487",
+    "published": "Medium",
+    "person": "Low"
+   },
+   {
+    "id": "INC-02776",
+    "published": "High",
+    "person": "Info"
+   },
+   {
+    "id": "INC-02411",
+    "published": "High",
+    "person": "Critical"
+   },
+   {
+    "id": "INC-01697",
+    "published": "High",
+    "person": "Low"
+   },
+   {
+    "id": "INC-07432",
+    "published": "Critical",
+    "person": "Low"
+   },
+   {
+    "id": "INC-07646",
+    "published": "High",
+    "person": "Medium"
+   },
+   {
+    "id": "INC-04025",
+    "published": "Critical",
+    "person": "High"
+   },
+   {
+    "id": "INC-03497",
+    "published": "Critical",
+    "person": "Medium"
+   },
+   {
+    "id": "INC-04873",
+    "published": "Critical",
+    "person": "Low"
+   },
+   {
+    "id": "INC-05639",
+    "published": "Medium",
+    "person": "High"
+   },
+   {
+    "id": "INC-06408",
+    "published": "Critical",
+    "person": "Medium"
+   },
+   {
+    "id": "INC-04411",
+    "published": "Medium",
+    "person": "Low"
+   },
+   {
+    "id": "INC-04888",
+    "published": "Critical",
+    "person": "High"
+   },
+   {
+    "id": "INC-06949",
+    "published": "High",
+    "person": "Info"
+   },
+   {
+    "id": "INC-01940",
+    "published": "Medium",
+    "person": "Info"
+   },
+   {
+    "id": "INC-06083",
+    "published": "Medium",
+    "person": "Low"
+   },
+   {
+    "id": "INC-06586",
+    "published": "High",
+    "person": "Medium"
+   },
+   {
+    "id": "INC-07445",
+    "published": "Medium",
+    "person": "Low"
+   },
+   {
+    "id": "INC-03520",
+    "published": "High",
+    "person": "Low"
+   },
+   {
+    "id": "INC-03540",
+    "published": "Critical",
+    "person": "High"
+   }
+  ],
+  "published_higher": 55,
+  "published_lower": 9
+ }
+}

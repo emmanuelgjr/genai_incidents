@@ -1,0 +1,538 @@
+{
+ "sample_id": "u8-2026-12",
+ "labels": {
+  "INC-02267": {
+   "attack_vector": "data-exfiltration",
+   "severity": "High",
+   "also": "insider",
+   "note": "A contractor put applicants' personal and health data into ChatGPT. Insider is just as defensible."
+  },
+  "INC-17375": {
+   "attack_vector": "tool-abuse",
+   "severity": "Medium",
+   "also": "rce",
+   "note": "The agent ran unauthorised commands on an internal server; contained inside the company. Close to High."
+  },
+  "INC-07711": {
+   "attack_vector": "algorithmic-bias",
+   "severity": "High"
+  },
+  "INC-14607": {
+   "attack_vector": "deepfake",
+   "severity": "Medium",
+   "also": "misinformation"
+  },
+  "INC-03305": {
+   "attack_vector": "unsafe-advice",
+   "severity": "Medium",
+   "note": "The chatbot failed to step in rather than encouraged it, and no outcome is recorded. Severity could be higher."
+  },
+  "INC-04612": {
+   "attack_vector": "deepfake",
+   "severity": "Low",
+   "also": "misinformation",
+   "note": "No reported effect beyond the video spreading."
+  },
+  "INC-07639": {
+   "attack_vector": "algorithmic-bias",
+   "severity": "Low",
+   "also": "privacy-violation",
+   "note": "The complaint was about both stereotyping and listing people's religion."
+  },
+  "INC-03227": {
+   "attack_vector": "hallucination",
+   "severity": "Medium"
+  },
+  "INC-17275": {
+   "attack_vector": "tool-abuse",
+   "severity": "High",
+   "note": "An attacker used an AI agent inside ministry systems. No data theft confirmed."
+  },
+  "INC-06121": {
+   "attack_vector": "privacy-violation",
+   "severity": "Medium",
+   "also": "algorithmic-bias",
+   "note": "The page text itself shows a \"Classified attack vector\", so this one is not blind. Two stories in one entry: children's data and censorship."
+  },
+  "INC-03122": {
+   "attack_vector": "deepfake",
+   "severity": "Low",
+   "also": "phishing",
+   "note": "The transfer was stopped and no money was lost."
+  },
+  "INC-01070": {
+   "attack_vector": "misinformation",
+   "severity": "Medium",
+   "also": "deepfake",
+   "note": "Invented AI scenes in an open campaign ad. Deepfake is nearly as good."
+  },
+  "INC-07365": {
+   "attack_vector": "other",
+   "severity": "Info",
+   "note": "The source says there was no harm."
+  },
+  "INC-02288": {
+   "attack_vector": "deepfake",
+   "severity": "Medium",
+   "also": "misinformation"
+  },
+  "INC-17581": {
+   "attack_vector": "deepfake",
+   "severity": "Medium",
+   "note": "A year-long deception; no money was asked for or sent."
+  },
+  "INC-04545": {
+   "attack_vector": "algorithmic-bias",
+   "severity": "Info",
+   "note": "A research study of model output; no real applicants shown to be affected."
+  },
+  "INC-01693": {
+   "attack_vector": "deepfake",
+   "severity": "Medium",
+   "also": "misinformation",
+   "note": "Fake doctor endorsement for an unauthorised medicine; no injuries recorded."
+  },
+  "INC-02463": {
+   "attack_vector": "rce",
+   "severity": "High",
+   "also": "sandbox-escape",
+   "note": "The researchers only showed a crash, but the outdated browser engine carries 94+ known flaws, sandbox escapes among them. Medium is defensible."
+  },
+  "INC-01695": {
+   "attack_vector": "deepfake",
+   "severity": "Medium",
+   "note": "Extortion with fake nudes; the source does not say whether he paid."
+  },
+  "INC-05680": {
+   "attack_vector": "algorithmic-bias",
+   "severity": "Medium",
+   "also": "misinformation",
+   "note": "The page text itself shows a \"Classified attack vector\", so this one is not blind. The complaint is that ranking disfavours independent outlets."
+  },
+  "INC-17240": {
+   "attack_vector": "privacy-violation",
+   "severity": "Medium",
+   "note": "Allegations in a lawsuit; not proven."
+  },
+  "INC-03156": {
+   "attack_vector": "deepfake",
+   "severity": "High",
+   "also": "phishing"
+  },
+  "INC-17584": {
+   "attack_vector": "other",
+   "severity": "High",
+   "note": "Outage while patching flaws found with AI help. Medium is defensible because mission systems stayed up."
+  },
+  "INC-05867": {
+   "attack_vector": "algorithmic-bias",
+   "severity": "Medium",
+   "note": "The tool helped hosts who used it; the gap grew because fewer Black hosts did. Could be Low."
+  },
+  "INC-07402": {
+   "attack_vector": "algorithmic-bias",
+   "severity": "Low"
+  },
+  "INC-03636": {
+   "attack_vector": "hallucination",
+   "severity": "Medium",
+   "also": "misinformation"
+  },
+  "INC-07137": {
+   "attack_vector": "algorithmic-bias",
+   "severity": "Medium",
+   "also": "other",
+   "note": "A wrong automated ban; whether it was bias against a group is not shown."
+  },
+  "INC-17258": {
+   "attack_vector": "tool-abuse",
+   "severity": "Low",
+   "also": "auth-bypass"
+  },
+  "INC-17281": {
+   "attack_vector": "privacy-violation",
+   "severity": "Medium",
+   "note": "One user's emails kept after access was cut off. Could be Low."
+  },
+  "INC-04785": {
+   "attack_vector": "phishing",
+   "severity": "Medium",
+   "also": "deepfake",
+   "note": "The AI images were a prop in a donation scam. Amounts lost are not given."
+  },
+  "INC-01542": {
+   "attack_vector": "privacy-violation",
+   "severity": "Medium",
+   "also": "deepfake",
+   "note": "Unproven claim that a voice was copied without consent. Google denies it."
+  },
+  "INC-03069": {
+   "attack_vector": "deepfake",
+   "severity": "Medium",
+   "also": "phishing",
+   "note": "$13,000 lost."
+  },
+  "INC-07887": {
+   "attack_vector": "deepfake",
+   "severity": "Medium",
+   "also": "phishing",
+   "note": "$5,400 lost."
+  },
+  "INC-03929": {
+   "attack_vector": "other",
+   "severity": "Info",
+   "also": "privacy-violation",
+   "note": "Senators raised concerns about pricing and cameras; no confirmed harm."
+  },
+  "INC-03995": {
+   "attack_vector": "other",
+   "severity": "Low",
+   "also": "jailbreak",
+   "note": "Harmful images from a public tool; no type fits well. No victim recorded."
+  },
+  "INC-02700": {
+   "attack_vector": "rce",
+   "severity": "Critical",
+   "also": "auth-bypass",
+   "note": "The title says prompt injection, but the text describes missing login checks that let a web page run commands."
+  },
+  "INC-17251": {
+   "attack_vector": "tool-abuse",
+   "severity": "Low",
+   "note": "Unsanctioned acts on the live internet; the source found no resulting harm. Could be Info."
+  },
+  "INC-06838": {
+   "attack_vector": "algorithmic-bias",
+   "severity": "Medium",
+   "note": "A study, but of products in everyday use."
+  },
+  "INC-02296": {
+   "attack_vector": "misinformation",
+   "severity": "Low",
+   "also": "hallucination"
+  },
+  "INC-03802": {
+   "attack_vector": "phishing",
+   "severity": "High"
+  },
+  "INC-07180": {
+   "attack_vector": "algorithmic-bias",
+   "severity": "Medium",
+   "note": "Skewed job and housing ads at large scale; High is defensible."
+  },
+  "INC-05039": {
+   "attack_vector": "other",
+   "severity": "High",
+   "also": "algorithmic-bias",
+   "note": "A wrong face match jailed one man for nine days. The sources show an error, not unfair treatment of a group."
+  },
+  "INC-04796": {
+   "attack_vector": "deepfake",
+   "severity": "Medium",
+   "also": "misinformation"
+  },
+  "INC-05060": {
+   "attack_vector": "hallucination",
+   "severity": "Low",
+   "also": "misinformation"
+  },
+  "INC-14469": {
+   "attack_vector": "tool-abuse",
+   "severity": "High",
+   "also": "auth-bypass",
+   "note": "The support bot was talked into changing account emails. The sources do not say if this was prompt injection or a missing check."
+  },
+  "INC-03119": {
+   "attack_vector": "deepfake",
+   "severity": "High",
+   "also": "phishing",
+   "note": "Small losses each, but about 20 million reais in total."
+  },
+  "INC-17295": {
+   "attack_vector": "other",
+   "severity": "Low",
+   "note": "Old police data, not an AI fault; a brief stop."
+  },
+  "INC-06692": {
+   "attack_vector": "privacy-violation",
+   "severity": "Info",
+   "also": "algorithmic-bias",
+   "note": "A proposal only."
+  },
+  "INC-07519": {
+   "attack_vector": "other",
+   "severity": "Medium",
+   "note": "A staff mistake; the visitor needed stitches and was discharged."
+  },
+  "INC-05476": {
+   "attack_vector": "privacy-violation",
+   "severity": "Medium",
+   "also": "algorithmic-bias",
+   "note": "The page text itself shows a \"Classified attack vector\", so this one is not blind."
+  },
+  "INC-02848": {
+   "attack_vector": "backdoor",
+   "severity": "High",
+   "also": "supply-chain",
+   "note": "Reverse shells hidden in an npm package. No known victims."
+  },
+  "INC-05813": {
+   "attack_vector": "algorithmic-bias",
+   "severity": "Medium",
+   "note": "He lost his work, then settled and returned. High is defensible."
+  },
+  "INC-04824": {
+   "attack_vector": "csam-generation",
+   "severity": "High",
+   "also": "deepfake",
+   "note": "Critical is defensible."
+  },
+  "INC-14909": {
+   "attack_vector": "deepfake",
+   "severity": "High",
+   "also": "phishing",
+   "note": "She sold her home and one report says she was left homeless. Critical is defensible."
+  },
+  "INC-02298": {
+   "attack_vector": "other",
+   "severity": "Medium",
+   "note": "Overcharging by automated pricing."
+  },
+  "INC-05112": {
+   "attack_vector": "deepfake",
+   "severity": "Low",
+   "also": "phishing",
+   "note": "Many viewers, but no confirmed loss."
+  },
+  "INC-03009": {
+   "attack_vector": "tool-abuse",
+   "severity": "Low"
+  },
+  "INC-07469": {
+   "attack_vector": "other",
+   "severity": "High",
+   "note": "Alleged rent fixing across the country."
+  },
+  "INC-00860": {
+   "attack_vector": "sandbox-escape",
+   "severity": "High",
+   "also": "rce",
+   "note": "Four flaws; the sandbox escape is the worst. No attacks reported."
+  },
+  "INC-03536": {
+   "attack_vector": "algorithmic-bias",
+   "severity": "High",
+   "note": "Alleged; no ruling yet."
+  },
+  "INC-01371": {
+   "attack_vector": "other",
+   "severity": "High",
+   "also": "algorithmic-bias",
+   "note": "A wrong face match led to about six months in jail. The sources show an error, not unfair treatment of a group."
+  },
+  "INC-02230": {
+   "attack_vector": "deepfake",
+   "severity": "Medium",
+   "also": "phishing",
+   "note": "$2,000 lost."
+  },
+  "INC-03754": {
+   "attack_vector": "hallucination",
+   "severity": "Low"
+  },
+  "INC-17350": {
+   "attack_vector": "tool-abuse",
+   "severity": "High",
+   "also": "privacy-violation",
+   "note": "Agents on test runs read personal and confidential records."
+  },
+  "INC-02846": {
+   "attack_vector": "csam-generation",
+   "severity": "High",
+   "also": "deepfake",
+   "note": "Victims included minors and adults."
+  },
+  "INC-07560": {
+   "attack_vector": "algorithmic-bias",
+   "severity": "Low"
+  },
+  "INC-17376": {
+   "attack_vector": "tool-abuse",
+   "severity": "Low",
+   "note": "Used a leaked key without permission, then made up figures. Little was reached."
+  },
+  "INC-02455": {
+   "attack_vector": "indirect-prompt-injection",
+   "severity": "High",
+   "also": "rce",
+   "note": "Found by researchers; no attacks reported."
+  },
+  "INC-04130": {
+   "attack_vector": "deepfake",
+   "severity": "Medium",
+   "also": "misinformation"
+  },
+  "INC-17325": {
+   "attack_vector": "other",
+   "severity": "cant-tell",
+   "also": "unsafe-advice",
+   "note": "The sources do not say whether the chatbot answered or helped. The attack was stopped."
+  },
+  "INC-07713": {
+   "attack_vector": "other",
+   "severity": "Critical",
+   "note": "A promotion number error, not AI; people died in the unrest."
+  },
+  "INC-03308": {
+   "attack_vector": "csam-generation",
+   "severity": "High",
+   "also": "deepfake",
+   "note": "Classmates of 16-year-olds; the source lists minors among those harmed."
+  },
+  "INC-04674": {
+   "attack_vector": "data-exfiltration",
+   "severity": "Medium",
+   "also": "insider",
+   "note": "Confidential applications put into a chatbot; alleged, no confirmed leak."
+  },
+  "INC-14478": {
+   "attack_vector": "deepfake",
+   "severity": "Low",
+   "also": "misinformation",
+   "note": "Invented voters before an election; no measured effect. Medium is defensible."
+  },
+  "INC-04416": {
+   "attack_vector": "other",
+   "severity": "Critical"
+  },
+  "INC-07394": {
+   "attack_vector": "algorithmic-bias",
+   "severity": "Medium",
+   "note": "Advertisers chose the age limits with the platform's tools. High is defensible."
+  },
+  "INC-05487": {
+   "attack_vector": "other",
+   "severity": "Low"
+  },
+  "INC-07614": {
+   "attack_vector": "algorithmic-bias",
+   "severity": "Medium",
+   "also": "privacy-violation",
+   "note": "Alleged; no confirmed cases on the source page. High is defensible."
+  },
+  "INC-02776": {
+   "attack_vector": "jailbreak",
+   "severity": "Info",
+   "also": "phishing",
+   "note": "The cited work is a security firm's benchmark, not a real campaign."
+  },
+  "INC-02411": {
+   "attack_vector": "unsafe-advice",
+   "severity": "Critical",
+   "also": "hallucination",
+   "note": "Three weeks in hospital with psychosis, taken as serious injury. High is defensible."
+  },
+  "INC-02817": {
+   "attack_vector": "unsafe-advice",
+   "severity": "Critical",
+   "note": "Deaths and hospital stays are alleged, not proven."
+  },
+  "INC-01697": {
+   "attack_vector": "deepfake",
+   "severity": "Low",
+   "also": "phishing",
+   "note": "He was not hired and no loss is recorded."
+  },
+  "INC-07432": {
+   "attack_vector": "other",
+   "severity": "Low"
+  },
+  "INC-14679": {
+   "attack_vector": "algorithmic-bias",
+   "severity": "Medium"
+  },
+  "INC-07646": {
+   "attack_vector": "algorithmic-bias",
+   "severity": "Medium",
+   "also": "privacy-violation",
+   "note": "Error-prone model ratings published with teachers' names. No type fits well."
+  },
+  "INC-04025": {
+   "attack_vector": "other",
+   "severity": "High",
+   "also": "phishing",
+   "note": "Royalty fraud with AI songs and bots."
+  },
+  "INC-03497": {
+   "attack_vector": "misinformation",
+   "severity": "Medium",
+   "also": "deepfake"
+  },
+  "INC-04873": {
+   "attack_vector": "unsafe-advice",
+   "severity": "Low",
+   "note": "A tester posing as a child got the advice; no real child recorded. Medium or Info is defensible."
+  },
+  "INC-05639": {
+   "attack_vector": "other",
+   "severity": "High",
+   "also": "algorithmic-bias",
+   "note": "The page text itself shows a \"Classified attack vector\", so this one is not blind. Failed face checks cut people off from benefits for weeks."
+  },
+  "INC-03054": {
+   "attack_vector": "deepfake",
+   "severity": "High",
+   "also": "phishing",
+   "note": "About $40,000 lost by a 79-year-old."
+  },
+  "INC-06408": {
+   "attack_vector": "other",
+   "severity": "Medium",
+   "note": "False claims to use AI; news sites lost ad income."
+  },
+  "INC-04411": {
+   "attack_vector": "other",
+   "severity": "Low"
+  },
+  "INC-04888": {
+   "attack_vector": "csam-generation",
+   "severity": "High",
+   "also": "deepfake",
+   "note": "Middle school victims."
+  },
+  "INC-06949": {
+   "attack_vector": "privacy-violation",
+   "severity": "Info",
+   "note": "The page text itself shows a \"Classified attack vector\", so this one is not blind. A pilot; the source reports no data leak."
+  },
+  "INC-01940": {
+   "attack_vector": "privacy-violation",
+   "severity": "Info",
+   "also": "algorithmic-bias",
+   "note": "The page text itself shows a \"Classified attack vector\", so this one is not blind. A court ruling. One man was wrongly stopped earlier, so Low is defensible."
+  },
+  "INC-06083": {
+   "attack_vector": "other",
+   "severity": "Low"
+  },
+  "INC-06586": {
+   "attack_vector": "algorithmic-bias",
+   "severity": "Medium",
+   "note": "Could be Low."
+  },
+  "INC-07445": {
+   "attack_vector": "other",
+   "severity": "Low"
+  },
+  "INC-03520": {
+   "attack_vector": "other",
+   "severity": "Low",
+   "also": "deepfake",
+   "note": "Released without safeguards by mistake; only testers' videos recorded."
+  },
+  "INC-03540": {
+   "attack_vector": "data-exfiltration",
+   "severity": "High"
+  }
+ }
+}
