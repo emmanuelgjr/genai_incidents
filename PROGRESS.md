@@ -46,6 +46,11 @@ run and the numbered defects. Long evidence goes in `docs/audits/`. Archive this
 - **2026-12-25 (U9):** one severity-only correction to the frozen AIRI file is approved, with the missing scores taken from
   AIRI's public page. AIRI stays retired (D108).
 
+- **D216, 2026-12-25:** late-2026 attacks checked against original reporting, such as DWP, Interbank and Uber, count as
+  landmark (plan U10).
+- **D217, 2026-12-25:** the user asked to add OWASP AIVSS. Added to `docs/TAXONOMIES.md` as a reference; scoring entries starts with
+  a pilot (plan U11).
+
 ## Open follow-ups
 
 - From U9: a keyword rule on AIID text outranks AIRI's score on 143 entries, and a placeholder hides a lower stated severity on

@@ -82,6 +82,21 @@ through to `Medium`. AIID-826, a teenager's suicide, scores 4 and was read as `M
 - **Done when:** a test fails on an unknown score instead of using `Medium`; IDs and entry count are unchanged; the
   field-level delta is published; and `docs/LABEL_QUALITY.md` says which release its figures describe.
 
+### U10 · Checked attack cases count as landmark (R2, small) · approved 2026-12-25 (D216)
+Security cases that were each checked against original reporting (`CASE-2026-` rows, PR #179) land in the feed, although they are the
+kind of case people cite.
+- Add them to the landmark rule in `_derive_tier`, the schema's `x-derivation`, `INCLUSION.md` section 5 and the public descriptions.
+- **Done when:** only `tier` changes, on exactly those entries; the published landmark count is updated everywhere; and no
+  other entry moves.
+
+### U11 · Try OWASP AIVSS on a small set (R2, small) · requested 2026-12-25 (D217)
+[AIVSS v1.0](https://aivss.owasp.org) (OWASP, 2026-12-22, CC BY-SA 4.0) adjusts a CVSS v4.0 score for flaws in AI agents.
+- Pilot on the 24 entries that have a CVSS v4.0 vector and an agent-related attack type. A person or an AI assistant judges the
+  five metrics from the entry's sources, and the record says which. Use "insufficient evidence" instead of guessing.
+- Store the version, vector, effect class, score and assessor in a separate field. It never feeds `severity`.
+- **Done when:** each score is reproduced by OWASP's own calculator, a sample has been judged twice independently and the agreement is
+  published, and the user has decided whether to go wider.
+
 ## Success, checked 2027-03-31
 
 | Measure | Now | Target |
