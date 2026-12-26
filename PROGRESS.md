@@ -25,8 +25,9 @@ run and the numbered defects. Long evidence goes in `docs/audits/`. Archive this
 | U9 fix severity | **Merged** as `f9961d62` (#177), all 11 checks green on `77385e03`, main green on the merge. R2 gate: BOUNCE on `f47d6d46` (1: page read not in the access register), PASS on `77385e03`. 1,181 severities corrected, same ID set | Done |
 | D215 import and U10 landmark rule | **Merged** as `13c60ff2` (#181, contains #179), all 11 checks green on `d522b707`. R2 gates: #179 BOUNCE on `7dae41b3` (4: a refused source not disclosed, Ivanti did not mention AI, HelloFresh attack type, a licence sentence), PASS on `db610de4`, `8bcfbee0` and `e281aa05`; #181 PASS on `d522b707`. 22 new entries, INC-17701 to INC-17722 | Reviewer's wording notes go with the impact data |
 | U11 AIVSS pilot | Planned (D217) | After U12's schema |
-| U12 impact on every entry | Rule and first test merged as `fe22e28d` (#182). Fields built (#184). First sourced records ready: 22 entries, 32 CIA effects, 15 compliance records, 36 losses. R2 gate: BOUNCE on `6112b6c3` (4: INC-17717, INC-17704 and INC-17712 said more than the linked page; compliance definition, settled by D221) | One R2 gate on fields and records together, then the technical and rated levels |
-| U13 MIT risk domains as a field | Ruled (D222). 1,687 entries hold the label as a tag | Schema and build step, then R2 gate |
+| U12 impact on every entry | Rule merged as `fe22e28d` (#182). Fields and first records **merged** as `11d12cd1` (#185, contains #184), all 11 checks green on `d7b3c324`. R2 gate: BOUNCE on `6112b6c3` (4: three summaries said more than the linked page; compliance definition), PASS on `d7b3c324`. 22 entries, 32 CIA effects, 15 compliance records, 36 losses | Say in the `cost_stated` definition that a charge given up counts; then the technical and rated levels |
+| U13 MIT risk domains as a field | Ruled (D222). Built on `ws3/mit-risk-domain-2026-12` | PR and R2 gate |
+| Comparison pages | `docs/RELATED_WORK.md`, taxonomies side by side, taxonomy review (#186). First CI run failed on one missing "(ASI)"; fixed | CI, then merge (R0) |
 
 ## Decisions waiting on the user
 

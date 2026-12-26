@@ -14,9 +14,10 @@ query, pivot, and cite incidents instead of re-scraping scattered trackers.
 An entry has a code only where something in it supports one, so many CVE entries
 have none.
 See TAXONOMIES.md for the full picture, including which taxonomies are
-core, companion, or experimental. This dataset draws on other incident
-trackers (AIID, MIT AI Risk Repository, AVID, and others; see the
-Collection section below) as upstream sources rather than replacing them.
+core, companion, or experimental. This dataset draws on other collections
+(AIID, AIAAIC, OECD AIM, AVID, and others; see the Collection section below)
+as upstream sources rather than replacing them. [RELATED_WORK.md](RELATED_WORK.md)
+compares them and says when another one is the better choice.
 
 ## Composition
 - **Instances:** consolidated incidents (<!-- stats:incident_count -->16,132<!-- /stats:incident_count -->,
