@@ -192,9 +192,9 @@ Full notes: [`docs/releases/v2.15.0.md`](https://github.com/emmanuelgjr/genai_in
 
 ---
 
-## ✨ How it differs from AIID / MIT AI Risk Repository / AVID
+## ✨ How it differs from AIID, AVID and MIT's AI risk work
 
-AIID, the MIT AI Risk Repository, and AVID are themselves primary or aggregated incident trackers, and this dataset draws on several of them as upstream sources (see [`docs/SOURCE_LICENSES.md`](https://github.com/emmanuelgjr/genai_incidents/blob/main/docs/SOURCE_LICENSES.md)) rather than replacing them. What this project adds is normalization onto security-oriented taxonomies (OWASP Top 10 for LLM Applications, OWASP Top 10 for Agentic Applications, NIST AI RMF, MITRE ATLAS) across sources that don't share a common schema. A full side-by-side positioning comparison is planned but not yet written.
+AIID and AVID collect AI incidents, reports and vulnerabilities, and the MIT AI Risk Initiative classifies risks and rates AIID incidents. This dataset draws on all three (see [`docs/SOURCE_LICENSES.md`](https://github.com/emmanuelgjr/genai_incidents/blob/main/docs/SOURCE_LICENSES.md)) rather than replacing them. What this project adds is normalization onto security-oriented taxonomies (OWASP Top 10 for LLM Applications, OWASP Top 10 for Agentic Applications, NIST AI RMF, MITRE ATLAS) across sources that don't share a common schema. For a sourced comparison, including where another dataset is the better choice, see [Related work](https://github.com/emmanuelgjr/genai_incidents/blob/main/docs/RELATED_WORK.md). For the taxonomies side by side, see [Taxonomies](https://github.com/emmanuelgjr/genai_incidents/blob/main/docs/TAXONOMIES.md#side-by-side).
 
 Beyond the obvious title/description/severity fields, a few worth knowing about before you build on this data:
 
