@@ -28,7 +28,7 @@ see [INCLUSION.md](../INCLUSION.md).
 | Taxonomy | Describes | Publisher and edition | Licence | Share of all entries | Share of landmark | How a code gets here |
 |---|---|---|---|---|---|---|
 | **OWASP Top 10 for LLM Applications** | Risk in an LLM application | OWASP, 2026 | CC BY-SA 4.0 | 36% | 84% | Rules and mapping tables; some from the source |
-| **OWASP Top 10 for Agentic Applications** | Risk in an AI agent | OWASP, 2026 | CC BY-SA 4.0 | 37% | 81% | Rules and mapping tables; some from the source |
+| **OWASP Top 10 for Agentic Applications (ASI)** | Risk in an AI agent | OWASP, 2026 | CC BY-SA 4.0 | 37% | 81% | Rules and mapping tables; some from the source |
 | **NIST AI RMF** | Which management task failed or should respond | NIST AI 100-1, 1.0 | See NIST's copyright statement | 48% | 88% | Mapping tables from the OWASP codes |
 | **MITRE ATLAS** | What the attacker did to the AI system | MITRE, 2026.11 | Apache 2.0 | 66% | 84% | Mostly mapping tables |
 | **CWE** | The weakness in the code or design | MITRE | MITRE terms of use | 48% | 1% | From the vulnerability record |
