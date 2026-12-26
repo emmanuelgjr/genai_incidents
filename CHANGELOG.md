@@ -32,7 +32,7 @@ ingest expansions, patch bumps for routine refreshes and bug fixes.
 - A `losses` record says that a source reported the event, not that we measured a financial loss. `cost_stated` says whether the source mentions a cost (ruling D220).
 - `cia` keeps `observed` (a source says so) apart from `potential` (derived from the CVSS vector: what a flaw could do, not what happened).
 - A missing field means **not recorded**, not "no impact". See `docs/DATA_DICTIONARY.md`.
-- This change adds the schema, the validator rules and the documentation only. It changes no entry, and the free-text `impact` field stays as it is.
+- First records, on 22 of the 23 entries checked on 2026-12-25 (INC-17701 to INC-17722 and INC-17591). INC-17703 has none and INC-17719 has only a compliance record, because their sources only suggest an effect. What was left out, and why: `docs/audits/impact-records-2026-12-25.json`. The free-text `impact` field stays as it is.
 
 ### Fixed - severity on 1,181 entries rated by AIRI (plan U9)
 
