@@ -86,7 +86,8 @@ through to `Medium`. AIID-826, a teenager's suicide, scores 4 and was read as `M
 Security cases that were each checked against original reporting (`CASE-2026-` rows, PR #179) land in the feed, although they are the
 kind of case people cite.
 - Add them to the landmark rule in `_derive_tier`, the schema's `x-derivation`, `INCLUSION.md` section 5 and the public descriptions.
-- **Done when:** only `tier` changes, on exactly those entries; the published landmark count is updated everywhere; and no
+- Added by D218: an entry tagged `ai-evidence:suspected` has `medium` confidence at most, and Notta is imported.
+- **Done when:** only `tier` and that `confidence` change, on exactly those entries; the published landmark count is updated everywhere; and no
   other entry moves.
 
 ### U11 · Try OWASP AIVSS on a small set (R2, small) · requested 2026-12-25 (D217)

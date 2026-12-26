@@ -23,8 +23,8 @@ run and the numbered defects. Long evidence goes in `docs/audits/`. Archive this
 | U7 outreach | Five drafts in `docs/outreach/u7-drafts-2026-12-24.md` | User sends them and logs the dates |
 | U8 label check | **Done** 2026-12-24: #172 and #175 merged (`c585e3c2`), R1 PASS on `8386e4f1`, main green, result live on the site. The user labelled 100 landmark entries with AI help: attack type matches on 48 of 100, severity on 35 of 99 | Proposed next plan task: severity runs too high (55 above the check, 9 below) |
 | U9 fix severity | **Merged** as `f9961d62` (#177), all 11 checks green on `77385e03`, main green on the merge. R2 gate: BOUNCE on `f47d6d46` (1: page read not in the access register), PASS on `77385e03`. 1,181 severities corrected, same ID set | Done |
-| D215 import of AI attack cases | PR #179: 21 new entries from 27 candidates | R2 gate and CI running |
-| U10 landmark rule | Approved (D216) | After #179 merges |
+| D215 import of AI attack cases | 22 new entries from 27 candidates (INC-17701 to INC-17722). R2 gate on #179: BOUNCE on `7dae41b3` (4: a refused source not disclosed, Ivanti did not mention AI, HelloFresh attack type, a licence sentence), PASS on `db610de4` and `8bcfbee0` | Lands together with U10 |
+| U10 landmark rule | Built on `ws1/landmark-checked-cases` with the confidence cap (D216, D218) | R2 gate and CI |
 | U11 AIVSS pilot | Planned (D217) | After U10 |
 
 ## Decisions waiting on the user
@@ -58,6 +58,8 @@ run and the numbered defects. Long evidence goes in `docs/audits/`. Archive this
   landmark (plan U10).
 - **D217, 2026-12-25:** the user asked to add OWASP AIVSS. Added to `docs/TAXONOMIES.md` as a reference; scoring entries starts with
   a pilot (plan U11).
+- **D218, 2026-12-25 (user: "do it"):** entries whose AI role is only suspected show `medium` confidence at most, and Notta is imported
+  as an AI service that was the target. QANDA stays rejected; Logz.io and CJ Logistics stay on hold.
 
 ## Open follow-ups
 

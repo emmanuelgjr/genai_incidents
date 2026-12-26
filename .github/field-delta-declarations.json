@@ -1,4 +1,31 @@
 {
   "schema": 1,
-  "declarations": []
+  "declarations": [
+    {
+      "field": "@added",
+      "count": 22,
+      "reason": "D215, D216, D218: 22 attack cases checked against original reporting; sources added to INC-17591"
+    },
+    {
+      "field": "last_seen",
+      "ids": [
+        "INC-17591"
+      ],
+      "reason": "D215, D216, D218: 22 attack cases checked against original reporting; sources added to INC-17591"
+    },
+    {
+      "field": "references",
+      "ids": [
+        "INC-17591"
+      ],
+      "reason": "D215, D216, D218: 22 attack cases checked against original reporting; sources added to INC-17591"
+    },
+    {
+      "field": "updated",
+      "ids": [
+        "INC-17591"
+      ],
+      "reason": "D215, D216, D218: 22 attack cases checked against original reporting; sources added to INC-17591"
+    }
+  ]
 }

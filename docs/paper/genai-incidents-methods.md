@@ -49,7 +49,8 @@ real-world harm; and **(iii) evidence** — at least one resolvable primary
 source. Records failing any gate are excluded regardless of keyword matches.
 Two tiers are surfaced explicitly. The **landmark** tier is the
 headline-citation set: rows that are hand-curated, catalogued in the AI
-Incident Database, or AI-harm cases; the **feed** is every other row, mainly
+Incident Database, AI-harm cases, or attack cases each checked against original
+reporting; the **feed** is every other row, mainly
 the CVE/GHSA/OSV vulnerability and advisory stream plus OECD-sourced rows. The tier is derived and is a different axis from
 the vetting level `quality_tier`. Headline claims cite the landmark count
 rather than the raw total.

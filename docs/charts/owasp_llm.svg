@@ -5,14 +5,14 @@
 <rect x="220" y="36" width="104.6" height="14" fill="#0a58ca" rx="2"><title>Prompt Injection: 562</title></rect>
 <text x="330.6" y="47" fill="#666">562</text>
 <text x="212" y="69" text-anchor="end" fill="#333">LLM02 · Sensitive Information Disclosure</text>
-<rect x="220" y="58" width="202.3" height="14" fill="#0a58ca" rx="2"><title>Sensitive Information Disclosure: 1,087</title></rect>
-<text x="428.3" y="69" fill="#666">1,087</text>
+<rect x="220" y="58" width="204.0" height="14" fill="#0a58ca" rx="2"><title>Sensitive Information Disclosure: 1,096</title></rect>
+<text x="430.0" y="69" fill="#666">1,096</text>
 <text x="212" y="91" text-anchor="end" fill="#333">LLM03 · Excessive Agency</text>
 <rect x="220" y="80" width="147.8" height="14" fill="#0a58ca" rx="2"><title>Excessive Agency: 794</title></rect>
 <text x="373.8" y="91" fill="#666">794</text>
 <text x="212" y="113" text-anchor="end" fill="#333">LLM04 · Supply Chain</text>
-<rect x="220" y="102" width="105.9" height="14" fill="#0a58ca" rx="2"><title>Supply Chain: 569</title></rect>
-<text x="331.9" y="113" fill="#666">569</text>
+<rect x="220" y="102" width="106.3" height="14" fill="#0a58ca" rx="2"><title>Supply Chain: 571</title></rect>
+<text x="332.3" y="113" fill="#666">571</text>
 <text x="212" y="135" text-anchor="end" fill="#333">LLM05 · Data and Model Poisoning</text>
 <rect x="220" y="124" width="34.6" height="14" fill="#0a58ca" rx="2"><title>Data and Model Poisoning: 186</title></rect>
 <text x="260.6" y="135" fill="#666">186</text>
@@ -29,6 +29,6 @@
 <rect x="220" y="212" width="4.1" height="14" fill="#0a58ca" rx="2"><title>Vector and Embedding Weaknesses: 22</title></rect>
 <text x="230.1" y="223" fill="#666">22</text>
 <text x="212" y="245" text-anchor="end" fill="#333">LLM10 · Improper Output Handling</text>
-<rect x="220" y="234" width="254.8" height="14" fill="#0a58ca" rx="2"><title>Improper Output Handling: 1,369</title></rect>
-<text x="480.8" y="245" fill="#666">1,369</text>
+<rect x="220" y="234" width="255.2" height="14" fill="#0a58ca" rx="2"><title>Improper Output Handling: 1,371</title></rect>
+<text x="481.2" y="245" fill="#666">1,371</text>
 </svg>

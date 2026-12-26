@@ -102,7 +102,7 @@ LEDGER_PAGE = "https://hackingincidents.ai/incident/{slug}/"
 SOURCE_PREFIX = "HIAI-"
 # source-id prefixes of ingest waves added AFTER this one; their rows are not the corpus this ingest
 # dedupes against (see CorpusMatcher)
-LATER_WAVE_PREFIXES = ("SWARMPROOF-",)
+LATER_WAVE_PREFIXES = ("SWARMPROOF-", "CASE-2026-")
 EVENT_SIM = 0.25
 LICENSE_STRING = ("MIT License, Copyright (c) 2025 Daniel Miessler "
                   "(stated at https://hackingincidents.ai/data/; third-party quotes remain "

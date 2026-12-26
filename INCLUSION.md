@@ -113,7 +113,9 @@ record:
 - **Landmark** (`tier: landmark`) is the headline-citation set. A row is
   landmark if it is hand-curated (`quality_tier: curated`), **or** is
   catalogued in the AI Incident Database (`aiid_id` present), **or** is an
-  AI-harm case (`corpus: ai-harm`).
+  AI-harm case (`corpus: ai-harm`), **or** is an attack case checked against
+  original reporting (a `source_ids` value starting `CASE-`; added 2026-12-25,
+  D216).
 - **Comprehensive feed** (`tier: feed`) is every other row. It is mainly the
   broad CVE/GHSA/OSV vulnerability and advisory stream, plus `security`-corpus
   rows from other sources such as OECD. High recall, lighter review.

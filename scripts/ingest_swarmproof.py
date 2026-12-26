@@ -94,6 +94,9 @@ TREE_API_URL = f"https://api.github.com/repos/{REPO}/git/trees/{TAG}?recursive=1
 RECORD_URL = f"https://github.com/{REPO}/blob/{TAG}/incidents/{{slug}}.yaml"
 
 SOURCE_PREFIX = "SWARMPROOF-"
+# Rows of sources added after this one was pinned are not "the corpus" it dedupes against (D215:
+# two CASE-2026 rows cite the Fireworks AI bulletin that a row of this source also cites).
+LATER_WAVE_PREFIXES = ("CASE-2026-",)
 SOURCE_SLUG = "swarmproof"
 PAGE_TITLE = "agent-postmortems record {slug} (Swarm Proof)"
 
@@ -540,7 +543,7 @@ class CorpusMatcher:
         self.titles: dict[str, list[tuple[int, str]]] = defaultdict(list)
         for e in corpus:
             sids = e.get("source_ids") or []
-            if any(str(s).startswith(SOURCE_PREFIX) for s in sids):
+            if any(str(s).startswith((SOURCE_PREFIX,) + LATER_WAVE_PREFIXES) for s in sids):
                 continue  # our own earlier output is not "the corpus" (idempotent reruns)
             eid = e["id"]
             self.by_id[eid] = e
