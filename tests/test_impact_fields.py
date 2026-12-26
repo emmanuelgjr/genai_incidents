@@ -115,7 +115,6 @@ def test_every_loss_type_is_accepted(name):
     (("cia", "observed"), ["integrity"]),
     (("cia", "observed", 0, "property"), "safety"),
     (("cia", "observed", 0, "basis"), "potential"),
-    (("cia", "potential"), []),
     (("cia", "potential"), ["C"]),
     (("cia", "potential"), ["integrity", "integrity"]),
     (("cia", "potential"), [{"property": "integrity", "source": A}]),

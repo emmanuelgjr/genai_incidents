@@ -155,7 +155,7 @@
     },
     "cia": {
       "type": "object",
-      "description": "Which of confidentiality, integrity and availability were affected. Two kinds of statement, kept under separate keys and never mixed: `observed` is what a source says happened in this incident, with its link; `potential` is what the flaw could do according to this entry's `cvss_vector`, and says nothing about what happened. Do not combine the two lists. Absence of the field, of a key or of a property means not recorded, NOT that there was no impact. Rules a schema cannot express are in scripts/validate.py::check_impact_fields (user ruling D215).",
+      "description": "Which of confidentiality, integrity and availability were affected. Two kinds of statement, kept under separate keys and never mixed: `observed` is what a source says happened in this incident, with its link; `potential` is what the flaw could do according to this entry's `cvss_vector`, and says nothing about what happened. Do not combine the two lists. Absence of the field, of a key or of a property in `observed` means not recorded, NOT that there was no impact. A property missing from `potential` means the CVSS vector gives it no impact. Rules a schema cannot express are in scripts/validate.py::check_impact_fields (user ruling D215).",
       "minProperties": 1,
       "additionalProperties": false,
       "properties": {
@@ -175,8 +175,7 @@
         },
         "potential": {
           "type": "array",
-          "description": "POTENTIAL, NOT OBSERVED: what the flaw could affect, derived from this entry's `cvss_vector`, which must be present. It is not evidence that anything was affected.",
-          "minItems": 1,
+          "description": "POTENTIAL, NOT OBSERVED: what the flaw could affect, derived from this entry's `cvss_vector`, which must be present. It is not evidence that anything was affected. AN EMPTY LIST MEANS THE VECTOR SAYS NONE; an absent key means the entry has no vector. A property is listed when its base impact is above None; for CVSS 4.0, when that is so for the vulnerable system or for a subsequent system. Recomputed on every build (scripts/impact_levels.py).",
           "uniqueItems": true,
           "items": { "$ref": "#/$defs/cia_property" }
         }
@@ -208,11 +207,20 @@
         "properties": {
           "type": { "$ref": "#/$defs/loss_type" },
           "status": { "type": "string", "enum": ["reported", "alleged"], "description": "reported: the source states the event as fact. alleged: the source attributes it to a claim that is not established, such as a pending lawsuit." },
-          "cost_stated": { "type": "boolean", "description": "true: the source mentions lost revenue, extra cost, a refund, a charge or another amount or expense tied to this loss. false: the source reports the event without a cost, which does not mean there was none. DO NOT read a record with false as a proven financial loss." },
+          "cost_stated": { "type": "boolean", "description": "true: the source mentions lost revenue, extra cost, a refund, a charge or another amount or expense tied to this loss, including a charge the company gave up, such as a waived late fee. false: the source reports the event without a cost, which does not mean there was none. DO NOT read a record with false as a proven financial loss." },
           "summary": { "type": "string", "minLength": 10, "maxLength": 240, "pattern": "^(?![\\s\\S]*[\\r\\n])\\S", "description": "One line on what happened or was lost, in this project's own words, never text copied from the source." },
           "source": { "$ref": "#/$defs/impact_source" }
         }
       }
+    },
+    "impact_evidence": {
+      "type": "array",
+      "description": "Which kinds of impact evidence this entry holds, strongest first. sourced: a source says or alleges what happened (`cia.observed`, `compliance` or `losses`). rated: a third party's language model rated the harm in this incident (`harm_severity`). technical: a CVSS vector says what the flaw COULD affect (`cia.potential`), not what happened. not-assessed: none of these; it always stands alone, and it does NOT mean there was no impact. ONLY `sourced` MAY BE DESCRIBED AS WHAT HAPPENED, and only as what the source says. A level says that evidence exists, not that there was an impact: a rating can be zero and a vector can say none. Never add levels together in one count. Every entry in the published file has the field, whatever its `status`. DERIVED on every build by scripts/impact_levels.py, checked by scripts/validate.py::check_impact_levels, and never an input to `severity`, `corpus`, `tier`, `quality_tier`, `confidence`, `attack_vector`, tags or any taxonomy code (user ruling D219).",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": { "type": "string", "enum": ["sourced", "rated", "technical", "not-assessed"] },
+      "if": { "contains": { "const": "not-assessed" } },
+      "then": { "maxItems": 1 }
     },
     "reversibility_class": {
       "type": "string",
