@@ -3,47 +3,29 @@
   "declarations": [
     {
       "field": "@added",
-      "count": 1,
-      "reason": "D216 and D218: checked attack cases are landmark, suspected AI roles cap confidence, Notta imported"
+      "count": 22,
+      "reason": "D215, D216, D218: 22 attack cases checked against original reporting; sources added to INC-17591"
     },
     {
-      "field": "confidence",
+      "field": "last_seen",
       "ids": [
-        "INC-17701",
-        "INC-17704",
-        "INC-17705",
-        "INC-17712",
-        "INC-17719",
-        "INC-17721"
+        "INC-17591"
       ],
-      "reason": "D216 and D218: checked attack cases are landmark, suspected AI roles cap confidence, Notta imported"
+      "reason": "D215, D216, D218: 22 attack cases checked against original reporting; sources added to INC-17591"
     },
     {
-      "field": "tier",
+      "field": "references",
       "ids": [
-        "INC-17701",
-        "INC-17702",
-        "INC-17703",
-        "INC-17704",
-        "INC-17705",
-        "INC-17706",
-        "INC-17707",
-        "INC-17708",
-        "INC-17709",
-        "INC-17710",
-        "INC-17711",
-        "INC-17712",
-        "INC-17713",
-        "INC-17714",
-        "INC-17715",
-        "INC-17716",
-        "INC-17717",
-        "INC-17718",
-        "INC-17719",
-        "INC-17720",
-        "INC-17721"
+        "INC-17591"
       ],
-      "reason": "D216 and D218: checked attack cases are landmark, suspected AI roles cap confidence, Notta imported"
+      "reason": "D215, D216, D218: 22 attack cases checked against original reporting; sources added to INC-17591"
+    },
+    {
+      "field": "updated",
+      "ids": [
+        "INC-17591"
+      ],
+      "reason": "D215, D216, D218: 22 attack cases checked against original reporting; sources added to INC-17591"
     }
   ]
 }

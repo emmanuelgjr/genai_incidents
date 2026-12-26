@@ -428,6 +428,7 @@ The mapping files in `mappings/` document the controlled vocabulary used in this
 - NIST AI 600-1 Generative AI Profile: <https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.600-1.pdf>
 - MITRE ATLAS: <https://atlas.mitre.org/>
 - MAESTRO (companion): <https://genai.owasp.org/resource/genai-security-project-maestro/>
+- OWASP AIVSS v1.0 (severity scoring for AI agents; reference only, no entry is scored yet): <https://aivss.owasp.org>
 
 When a framework releases a new version, update the mapping JSON in `mappings/` and re-run merge + validate.
 
