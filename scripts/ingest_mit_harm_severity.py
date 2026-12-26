@@ -11,11 +11,12 @@ The first three records are a layout check: if a payload does not look as expect
 fetched and the script prints the field names and types it saw, without any text values.
 
 It stops at once if the host answers 401, 403 or 429. Not part of `make build`, `make ingest-all` or the
-weekly refresh. Conduct and licence: docs/INGESTION_CONDUCT.md, docs/SOURCE_LICENSES.md section 1.11.
+weekly refresh. Conduct and licence: docs/INGESTION_CONDUCT.md, docs/SOURCE_LICENSES.md section 1.12.
 """
 from __future__ import annotations
 
 import argparse
+import contextlib
 import json
 import re
 import sys
@@ -114,6 +115,25 @@ def capture(payload, aiid: int) -> dict:
         if not (number or label):
             raise Layout(f"{k} is {type(v).__name__}, not a whole number, null or short label")
     return out
+
+
+@contextlib.contextmanager
+def only_one(path: Path):
+    """Refuse to run beside another fetch: the pacing works within one process only. The system releases the
+    lock when the process ends, however it ends."""
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with open(path, "a+b") as fh:
+        try:
+            fh.seek(0)
+            if sys.platform == "win32":
+                import msvcrt
+                msvcrt.locking(fh.fileno(), msvcrt.LK_NBLCK, 1)
+            else:
+                import fcntl
+                fcntl.flock(fh, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        except OSError:
+            raise SystemExit("[mit-harm] another fetch is already running; not starting a second one.")
+        yield
 
 
 def load_captures(path: Path) -> dict[int, dict]:
@@ -224,7 +244,8 @@ def main() -> int:
     from ingest.common import fetch_once
 
     ids = wanted_ids(json.loads(CORPUS.read_text(encoding="utf-8"))["incidents"])
-    done = run(ids, fetch_once)
+    with only_one(CAPTURE.with_suffix(".lock")):
+        done = run(ids, fetch_once)
     have = [done[i]["fields"] for i in ids if i in done and done[i]["fields"]]
     keys = sorted({k for f in have for k in f if RATING.search(k)})
     values = sorted({json.dumps(f[k]) for f in have for k in keys if k in f})

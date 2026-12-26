@@ -104,6 +104,25 @@ def test_stops_after_repeated_failures(tmp_path):
     assert seen == list(range(1, 3 + mit.MAX_BAD_IN_A_ROW + 1))
 
 
+def test_a_second_fetch_does_not_start(tmp_path):
+    lock = tmp_path / "x" / "c.lock"
+    with mit.only_one(lock):
+        with pytest.raises(SystemExit, match="already running"):
+            with mit.only_one(lock):
+                pass
+    with mit.only_one(lock):  # released afterwards
+        pass
+
+
+def test_the_fetch_takes_the_lock(monkeypatch, tmp_path):
+    monkeypatch.setattr(mit, "CAPTURE", tmp_path / "captures.jsonl")
+    monkeypatch.setattr(mit, "wanted_ids", lambda rows: [])
+    monkeypatch.setattr(mit, "run", lambda *a: pytest.fail("fetched beside another copy"))
+    monkeypatch.setattr(sys, "argv", ["x", "--fetch"])
+    with mit.only_one(tmp_path / "captures.lock"), pytest.raises(SystemExit, match="already running"):
+        mit.main()
+
+
 def test_wanted_ids_reads_every_aiid_id_once():
     rows = [{"source_ids": ["AIID-5", "CVE-1"]}, {"source_ids": ["AIID-5", "AIID-2", "AIID-7-OECD"]}, {}]
     assert mit.wanted_ids(rows) == [2, 5]
