@@ -803,7 +803,7 @@
     },
     {
       "key": "notta",
-      "verdict": "hold",
+      "verdict": "import",
       "reason": "A cyberattack that took this whole AI transcription service offline for about two days is confirmed. No source opened says the attacker used AI or that a model or AI component was the target or way in; the reports describe a broad infrastructure effect. Losing an AI service to an attack of unknown kind does not by itself show an AI role. The method and affected component are undisclosed, so this is a hold and not a reject. Standard applied to Logz.io, Notta and QANDA alike: import needs a source for an AI role; hold if the cause is still undisclosed; reject if the cause is known and involves no AI.",
       "duplicate_of": null,
       "related_ids": [],
@@ -816,10 +816,10 @@
       "sector": "Technology (AI transcription)",
       "people_affected": null,
       "people_affected_basis": null,
-      "description": "Notta's web, mobile and desktop transcription services became unavailable on 20 December 2026. The next day the company said it had detected an external attack and was keeping the service down while it checked system safety. Service returned early on 22 December Japan time. A later update reportedly said that no effect on stored data and no outside leak had been confirmed as of 23 December.",
-      "ai_role": "none",
-      "ai_evidence": null,
-      "ai_evidence_by": null,
+      "description": "An attack took down Notta's AI transcription service on 20 December 2026. Its web, mobile and desktop versions were all unavailable. The next day the company said it had detected an external attack and was keeping the service down while it checked system safety. Service returned early on 22 December Japan time. The entry route and the affected component have not been published, and no source says that AI was used in the attack. A later update reportedly said that, as of 23 December, there was no confirmed effect on stored customer information.",
+      "ai_role": "target",
+      "ai_evidence": "suspected",
+      "ai_evidence_by": "The attacked service is itself an AI transcription service. No source says that AI was used in the attack or that an AI component was reached.",
       "attack_type_suggestion": "other",
       "actor": null,
       "impact": {
@@ -887,7 +887,8 @@
         "Attack type, entry route and affected component are unpublished.",
         "Notta's own notice refused automated reading (403). A person could open it in a browser to settle the AI question.",
         "Customers were offered plan extensions. That is goodwill compensation, not evidence of a contractual penalty, so it is not recorded as a loss."
-      ]
+      ],
+      "ruling": "User, 2026-12-25 (D218): import, tagged as an AI service that was the target, on the same footing as ChatPlus. The reason above is the earlier assessment and is kept as written."
     },
     {
       "key": "mathpresso-qanda",

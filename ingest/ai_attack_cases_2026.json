@@ -604,6 +604,50 @@
     "disclosure_date": "2026-11-13"
   },
   {
+    "source_id": "CASE-2026-notta",
+    "title": "Cyberattack takes Notta's AI transcription service offline for about two days",
+    "date": "2026-12-20",
+    "year": 2026,
+    "category": "real-world",
+    "description": "An attack took down Notta's AI transcription service on 20 December 2026. Its web, mobile and desktop versions were all unavailable. The next day the company said it had detected an external attack and was keeping the service down while it checked system safety. Service returned early on 22 December Japan time. The entry route and the affected component have not been published, and no source says that AI was used in the attack. A later update reportedly said that, as of 23 December, there was no confirmed effect on stored customer information.",
+    "affected": "Notta",
+    "corpus": "security",
+    "references": [
+      {
+        "title": "ITmedia NEWS: AI文字起こしツール「Notta」、サイバー攻撃でサービス停止　顧客データへの影響を調査中",
+        "url": "https://www.itmedia.co.jp/news/article/2612/21/2000004260/",
+        "type": "news"
+      },
+      {
+        "title": "ITmedia AI+: AI文字起こし「Notta」2日ぶり復旧 (page 2)",
+        "url": "https://www.itmedia.co.jp/aiplus/article/2612/22/2000004268/2",
+        "type": "news"
+      },
+      {
+        "title": "innovatopia: AI文字起こしのNotta、攻撃による停止から復旧 データへの影響は調査中",
+        "url": "https://innovatopia.jp/cyber-security/cyber-security-news/123702/",
+        "type": "news"
+      },
+      {
+        "title": "SmartScope: Nottaは復旧し補償を発表",
+        "url": "https://smartscope.blog/blog/notta-down-service-suspended-after-external-attack-recovery-2026/",
+        "type": "reference"
+      },
+      {
+        "title": "Business+IT: Notta、外部攻撃で止めたサービスが復旧　データへの影響は調査中、法人に後日説明",
+        "url": "https://www.sbbit.jp/article/cont1/189538",
+        "type": "news"
+      }
+    ],
+    "tags": [
+      "ai-attack-case-2026",
+      "ai-role:target",
+      "ai-evidence:suspected"
+    ],
+    "description_provenance": "original",
+    "disclosure_date": "2026-12-21"
+  },
+  {
     "source_id": "CASE-2026-polimill-qommonsai",
     "title": "Intruder reads user data and AI chats from Polimill's QommonsAI government service",
     "date": "2026-12-22",

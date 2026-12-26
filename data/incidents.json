@@ -1,9 +1,9 @@
 {
   "version": "2.15.0",
-  "generated": "2026-12-25",
+  "generated": "2026-12-26",
   "description": "A consolidated, machine-readable index of GenAI and agentic AI security incidents. Every applicable entry is mapped to four core taxonomies: OWASP LLM Top 10 (2026), OWASP Top 10 for Agentic Applications, NIST AI RMF (AI 100-1), and MITRE ATLAS. A companion MAESTRO architectural-layer mapping is carried where the source provides it, and an experimental VERIS 1.4.1 crosswalk is computed at export time (see docs/TAXONOMIES.md).",
   "schema": "schema/incident.schema.json",
-  "incident_count": 16131,
+  "incident_count": 16132,
   "retracted_count": 29,
   "unverified_count": 12,
   "incidents": [
@@ -24309,7 +24309,7 @@
       "description_provenance": "original",
       "corpus": "security",
       "quality_tier": "reviewed",
-      "tier": "feed",
+      "tier": "landmark",
       "label_method": {
         "severity": "default",
         "attack_vector": "default",
@@ -24318,7 +24318,7 @@
         "quality_tier": "rule"
       },
       "source_count": 1,
-      "confidence": "high",
+      "confidence": "medium",
       "source_status": "active",
       "first_seen": "2026-12-25",
       "last_seen": "2026-12-25"
@@ -24358,7 +24358,7 @@
       "description_provenance": "original",
       "corpus": "security",
       "quality_tier": "reviewed",
-      "tier": "feed",
+      "tier": "landmark",
       "label_method": {
         "severity": "default",
         "attack_vector": "default",
@@ -24422,7 +24422,7 @@
       "description_provenance": "original",
       "corpus": "security",
       "quality_tier": "reviewed",
-      "tier": "feed",
+      "tier": "landmark",
       "label_method": {
         "severity": "default",
         "attack_vector": "default",
@@ -24500,7 +24500,7 @@
         "AML.TA0005"
       ],
       "quality_tier": "reviewed",
-      "tier": "feed",
+      "tier": "landmark",
       "label_method": {
         "severity": "default",
         "attack_vector": "source-provided",
@@ -24521,7 +24521,7 @@
         ]
       },
       "source_count": 1,
-      "confidence": "high",
+      "confidence": "medium",
       "source_status": "active",
       "first_seen": "2026-12-25",
       "last_seen": "2026-12-25"
@@ -24586,7 +24586,7 @@
       "description_provenance": "original",
       "corpus": "security",
       "quality_tier": "reviewed",
-      "tier": "feed",
+      "tier": "landmark",
       "label_method": {
         "severity": "default",
         "attack_vector": "default",
@@ -24595,7 +24595,7 @@
         "quality_tier": "rule"
       },
       "source_count": 1,
-      "confidence": "high",
+      "confidence": "medium",
       "source_status": "active",
       "first_seen": "2026-12-25",
       "last_seen": "2026-12-25"
@@ -24654,7 +24654,7 @@
         "AML.TA0009"
       ],
       "quality_tier": "reviewed",
-      "tier": "feed",
+      "tier": "landmark",
       "label_method": {
         "severity": "default",
         "attack_vector": "source-provided",
@@ -24725,7 +24725,7 @@
       "description_provenance": "original",
       "corpus": "security",
       "quality_tier": "reviewed",
-      "tier": "feed",
+      "tier": "landmark",
       "label_method": {
         "severity": "default",
         "attack_vector": "default",
@@ -24793,7 +24793,7 @@
         "AML.TA0009"
       ],
       "quality_tier": "reviewed",
-      "tier": "feed",
+      "tier": "landmark",
       "label_method": {
         "severity": "default",
         "attack_vector": "source-provided",
@@ -24878,7 +24878,7 @@
         "AML.TA0009"
       ],
       "quality_tier": "reviewed",
-      "tier": "feed",
+      "tier": "landmark",
       "label_method": {
         "severity": "default",
         "attack_vector": "source-provided",
@@ -24963,7 +24963,7 @@
         "AML.TA0009"
       ],
       "quality_tier": "reviewed",
-      "tier": "feed",
+      "tier": "landmark",
       "label_method": {
         "severity": "default",
         "attack_vector": "source-provided",
@@ -25059,7 +25059,7 @@
       "description_provenance": "original",
       "corpus": "security",
       "quality_tier": "reviewed",
-      "tier": "feed",
+      "tier": "landmark",
       "label_method": {
         "severity": "default",
         "attack_vector": "default",
@@ -25132,7 +25132,7 @@
         "AML.TA0009"
       ],
       "quality_tier": "reviewed",
-      "tier": "feed",
+      "tier": "landmark",
       "label_method": {
         "severity": "default",
         "attack_vector": "source-provided",
@@ -25153,7 +25153,7 @@
         ]
       },
       "source_count": 1,
-      "confidence": "high",
+      "confidence": "medium",
       "source_status": "active",
       "first_seen": "2026-12-25",
       "last_seen": "2026-12-25"
@@ -25217,7 +25217,7 @@
         "AML.TA0009"
       ],
       "quality_tier": "reviewed",
-      "tier": "feed",
+      "tier": "landmark",
       "label_method": {
         "severity": "default",
         "attack_vector": "source-provided",
@@ -25297,7 +25297,7 @@
         "AML.TA0009"
       ],
       "quality_tier": "reviewed",
-      "tier": "feed",
+      "tier": "landmark",
       "label_method": {
         "severity": "default",
         "attack_vector": "source-provided",
@@ -25402,7 +25402,7 @@
         "AML.TA0004"
       ],
       "quality_tier": "reviewed",
-      "tier": "feed",
+      "tier": "landmark",
       "label_method": {
         "severity": "default",
         "attack_vector": "source-provided",
@@ -25427,6 +25427,75 @@
       "source_status": "active",
       "first_seen": "2026-12-25",
       "last_seen": "2026-12-25"
+    },
+    {
+      "id": "INC-17722",
+      "source_ids": [
+        "CASE-2026-notta"
+      ],
+      "title": "Cyberattack takes Notta's AI transcription service offline for about two days",
+      "date": "2026-12-20",
+      "year": 2026,
+      "category": "real-world",
+      "description": "An attack took down Notta's AI transcription service on 20 December 2026. Its web, mobile and desktop versions were all unavailable. The next day the company said it had detected an external attack and was keeping the service down while it checked system safety. Service returned early on 22 December Japan time. The entry route and the affected component have not been published, and no source says that AI was used in the attack. A later update reportedly said that, as of 23 December, there was no confirmed effect on stored customer information.",
+      "attack_vector": "other",
+      "affected": "Notta",
+      "severity": "Medium",
+      "owasp_llm": [],
+      "owasp_asi": [],
+      "nist_ai_rmf": [],
+      "mitre_atlas": [],
+      "references": [
+        {
+          "title": "ITmedia NEWS: AI文字起こしツール「Notta」、サイバー攻撃でサービス停止　顧客データへの影響を調査中",
+          "url": "https://www.itmedia.co.jp/news/article/2612/21/2000004260/",
+          "type": "news"
+        },
+        {
+          "title": "ITmedia AI+: AI文字起こし「Notta」2日ぶり復旧 (page 2)",
+          "url": "https://www.itmedia.co.jp/aiplus/article/2612/22/2000004268/2",
+          "type": "news"
+        },
+        {
+          "title": "innovatopia: AI文字起こしのNotta、攻撃による停止から復旧 データへの影響は調査中",
+          "url": "https://innovatopia.jp/cyber-security/cyber-security-news/123702/",
+          "type": "news"
+        },
+        {
+          "title": "SmartScope: Nottaは復旧し補償を発表",
+          "url": "https://smartscope.blog/blog/notta-down-service-suspended-after-external-attack-recovery-2026/",
+          "type": "reference"
+        },
+        {
+          "title": "Business+IT: Notta、外部攻撃で止めたサービスが復旧　データへの影響は調査中、法人に後日説明",
+          "url": "https://www.sbbit.jp/article/cont1/189538",
+          "type": "news"
+        }
+      ],
+      "tags": [
+        "ai-attack-case-2026",
+        "ai-role:target",
+        "ai-evidence:suspected"
+      ],
+      "added": "2026-12-25",
+      "updated": "2026-12-26",
+      "disclosure_date": "2026-12-21",
+      "description_provenance": "original",
+      "corpus": "security",
+      "quality_tier": "reviewed",
+      "tier": "landmark",
+      "label_method": {
+        "severity": "default",
+        "attack_vector": "default",
+        "category": "source-provided",
+        "corpus": "source-provided",
+        "quality_tier": "rule"
+      },
+      "source_count": 1,
+      "confidence": "medium",
+      "source_status": "active",
+      "first_seen": "2026-12-25",
+      "last_seen": "2026-12-26"
     },
     {
       "id": "INC-17716",
@@ -25472,7 +25541,7 @@
         "AML.TA0009"
       ],
       "quality_tier": "reviewed",
-      "tier": "feed",
+      "tier": "landmark",
       "label_method": {
         "severity": "default",
         "attack_vector": "source-provided",
@@ -25548,7 +25617,7 @@
       "description_provenance": "original",
       "corpus": "security",
       "quality_tier": "reviewed",
-      "tier": "feed",
+      "tier": "landmark",
       "label_method": {
         "severity": "default",
         "attack_vector": "default",
@@ -25631,7 +25700,7 @@
         "AML.TA0004"
       ],
       "quality_tier": "reviewed",
-      "tier": "feed",
+      "tier": "landmark",
       "label_method": {
         "severity": "default",
         "attack_vector": "source-provided",
@@ -25716,7 +25785,7 @@
         "AML.TA0005"
       ],
       "quality_tier": "reviewed",
-      "tier": "feed",
+      "tier": "landmark",
       "label_method": {
         "severity": "default",
         "attack_vector": "source-provided",
@@ -25737,7 +25806,7 @@
         ]
       },
       "source_count": 1,
-      "confidence": "high",
+      "confidence": "medium",
       "source_status": "active",
       "first_seen": "2026-12-25",
       "last_seen": "2026-12-25"
@@ -25796,7 +25865,7 @@
         "AML.TA0009"
       ],
       "quality_tier": "reviewed",
-      "tier": "feed",
+      "tier": "landmark",
       "label_method": {
         "severity": "default",
         "attack_vector": "source-provided",
@@ -25872,7 +25941,7 @@
       "description_provenance": "original",
       "corpus": "security",
       "quality_tier": "reviewed",
-      "tier": "feed",
+      "tier": "landmark",
       "label_method": {
         "severity": "default",
         "attack_vector": "default",
@@ -25881,7 +25950,7 @@
         "quality_tier": "rule"
       },
       "source_count": 1,
-      "confidence": "high",
+      "confidence": "medium",
       "source_status": "active",
       "first_seen": "2026-12-25",
       "last_seen": "2026-12-25"

@@ -1,4 +1,4 @@
-"""D215: the 21 hand-checked AI attack cases (ingest/ai_attack_cases_2026.json)."""
+"""D215, D216, D218: the 22 hand-checked AI attack cases (ingest/ai_attack_cases_2026.json)."""
 import copy
 import json
 import re
@@ -33,8 +33,8 @@ def _published():
 def test_every_row_is_its_own_published_entry():
     pub = _published()
     ids = [r["source_id"] for r in ROWS]
-    assert len(ids) == len(set(ids)) == 21
-    assert len({pub[s]["id"] for s in ids}) == 21
+    assert len(ids) == len(set(ids)) == 22
+    assert len({pub[s]["id"] for s in ids}) == 22
     assert all(pub[s]["source_ids"] == [s] for s in ids)
 
 
@@ -77,6 +77,21 @@ def test_every_row_says_what_ai_had_to_do_with_it():
     assert [r["source_id"] for r in ROWS if not said.search(r["title"] + " " + r["description"])] == []
 
 
+def test_attack_type_is_only_what_the_file_states():
+    # A row without one must stay `other`: the keyword rules once read "no data leak" as a leak.
+    pub = _published()
+    assert {r["source_id"]: pub[r["source_id"]]["attack_vector"] for r in ROWS} == {
+        r["source_id"]: r.get("attack_vector", "other") for r in ROWS}
+
+
+def test_checked_cases_are_landmark_and_suspected_ones_are_not_high_confidence():
+    pub = _published()
+    assert {pub[r["source_id"]]["tier"] for r in ROWS} == {"landmark"}
+    got = {r["source_id"]: pub[r["source_id"]]["confidence"] for r in ROWS}
+    assert got == {r["source_id"]: "medium" if "ai-evidence:suspected" in r["tags"] else "high" for r in ROWS}
+    assert sorted(got.values()).count("medium") == 7
+
+
 def test_no_row_claims_a_severity():
     for row in ROWS:
         assert "severity" not in row
@@ -87,7 +102,7 @@ def test_no_row_claims_a_severity():
 def test_verdicts_match_what_was_imported():
     verdicts = [c["verdict"] for c in CASES]
     assert (len(CASES), verdicts.count("import"), verdicts.count("hold"), verdicts.count("reject"),
-            verdicts.count("duplicate")) == (27, 22, 3, 1, 1)
+            verdicts.count("duplicate")) == (27, 23, 2, 1, 1)
     assert [a["target"]["inc_id"] for a in ATTACH["attachments"]] == ["INC-17591"]
 
 

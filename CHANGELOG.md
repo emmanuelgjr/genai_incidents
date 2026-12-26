@@ -13,7 +13,13 @@ ingest expansions, patch bumps for routine refreshes and bug fixes.
 - **Who says AI was used:** usually the victim or an authority, without published technical evidence. The tag `ai-evidence:suspected` marks the cases where even that party hedges. `ai-evidence:stated-by-source` means stated as fact, not proven.
 - **Severity is a placeholder** (`Medium`, method `default`), because no source rates these cases.
 - INC-17591 (European Commission) gains sources; nothing else on it changes apart from its dates of update.
-- Of 27 candidates checked, 22 were imported as 21 entries, 1 was already here, 3 are on hold and 1 was rejected. Record: `docs/audits/import-ai-attack-cases-2026-12-25.json`.
+- Of 27 candidates checked, 22 were imported as 21 entries, 1 was already here, 3 are on hold and 1 was rejected. (Notta was imported afterwards; see the next section.) Record: `docs/audits/import-ai-attack-cases-2026-12-25.json`.
+
+### Changed - checked attack cases count as landmark (D216, D218)
+
+- **`tier`:** the 21 cases above move from `feed` to `landmark`, and so does Notta (new, INC-17722). The published landmark count rises by 22. No other entry's tier changes. The rule: any entry with a `source_ids` value starting `CASE-`.
+- **`confidence`:** an entry tagged `ai-evidence:suspected` is now `medium` at most. This lowers six entries from `high`: Allstate, ChatPlus, CSG Forte, Ivanti, the US government campaign and Wyoming.
+- **Notta (INC-17722):** an attack took this AI transcription service offline for about two days. No source says AI was used in the attack or that an AI component was reached.
 
 ### Fixed - severity on 1,181 entries rated by AIRI (plan U9)
 

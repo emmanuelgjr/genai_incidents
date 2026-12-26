@@ -1,11 +1,11 @@
 {
-  "incident_count": 16131,
+  "incident_count": 16132,
   "retracted_count": 29,
   "unverified_count": 12,
   "disputed_count": 22,
-  "landmark_count": 2123,
+  "landmark_count": 2145,
   "version": "2.15.0+main",
-  "generated": "2026-12-25",
+  "generated": "2026-12-26",
   "year_min": 1983,
   "year_max": 2026,
   "taxonomy_versions": {
