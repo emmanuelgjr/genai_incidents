@@ -220,7 +220,7 @@ review, and the Heuristic labels bullet below for known gaps.
   Incident Tracker (MIT AI Risk Initiative) under the CC BY 4.0 licence its page declares;
   MIT has not confirmed that this covers the address they came from. A language model assigned
   them, nobody here has reviewed them, and they are not comparable with `severity`. See
-  `NOTICE-DATA` and [`docs/SOURCE_LICENSES.md`](SOURCE_LICENSES.md) §1.11.
+  `NOTICE-DATA` and [`docs/SOURCE_LICENSES.md`](SOURCE_LICENSES.md) §1.12.
 - **AVID-derived rows carry an MIT notice obligation.** AVID's MIT copyright and
   permission notice (Copyright (c) 2022 AI Vulnerability Database (AVID)) must accompany
   copies; it covers AVID-authored content only. See `NOTICE-DATA` and
