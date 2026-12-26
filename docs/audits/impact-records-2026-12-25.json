@@ -1,0 +1,361 @@
+{
+ "record": "Impact records for 23 entries, 2026-12-25 (D219, D220). Dated record: do not regenerate.",
+ "method": "Each claim was matched to a saved copy of a page the entry links to, by an AI reader; the choice of what to record was then reviewed against the quotes. A loss is recorded only when a source reports the event; cost_stated says whether that source mentions a cost. One record per loss type and entry.",
+ "entries": [
+  {
+   "id": "INC-17591",
+   "recorded": {
+    "cia": 2,
+    "compliance": 1,
+    "losses": 1
+   },
+   "losses_not_recorded": [],
+   "cia_not_recorded_because_the_source_is_unsure": []
+  },
+  {
+   "id": "INC-17701",
+   "recorded": {
+    "cia": 1,
+    "compliance": 1,
+    "losses": 2
+   },
+   "losses_not_recorded": [
+    {
+     "loss_type": "Third-party liability",
+     "finding": "Allstate said it will make good losses the incident caused its customers.",
+     "reason": "A promise to make good customer losses, not a claim against the company."
+    },
+    {
+     "loss_type": "Regulatory fines and penalties",
+     "finding": "Allstate said it is answering questions from regulators about the incident.",
+     "reason": "Answering regulators' questions; no enforcement action is reported."
+    }
+   ],
+   "cia_not_recorded_because_the_source_is_unsure": []
+  },
+  {
+   "id": "INC-17702",
+   "recorded": {
+    "cia": 1,
+    "losses": 2
+   },
+   "losses_not_recorded": [],
+   "cia_not_recorded_because_the_source_is_unsure": [
+    {
+     "property": "confidentiality",
+     "source": "https://status.alteryxcloud.com/"
+    }
+   ]
+  },
+  {
+   "id": "INC-17703",
+   "recorded": {},
+   "losses_not_recorded": [],
+   "cia_not_recorded_because_the_source_is_unsure": [
+    {
+     "property": "confidentiality",
+     "source": "https://www.bmi.gv.at/news50cc.html?id=6a53575a534b494d372f553d"
+    }
+   ]
+  },
+  {
+   "id": "INC-17704",
+   "recorded": {
+    "cia": 2,
+    "compliance": 1,
+    "losses": 2
+   },
+   "losses_not_recorded": [],
+   "cia_not_recorded_because_the_source_is_unsure": [
+    {
+     "property": "confidentiality",
+     "source": "https://chatplus.jp/news/news2026121/"
+    },
+    {
+     "property": "availability",
+     "source": "https://www.elecom.co.jp/news/important/20261207-02/"
+    }
+   ]
+  },
+  {
+   "id": "INC-17705",
+   "recorded": {
+    "cia": 1,
+    "losses": 3
+   },
+   "losses_not_recorded": [
+    {
+     "loss_type": "Supplier business interruption",
+     "finding": "Greensboro suspended late fees and halted water cutoff notices because its bill printer, CSG, was attacked.",
+     "reason": "A second example of a loss type already recorded on this entry."
+    }
+   ],
+   "cia_not_recorded_because_the_source_is_unsure": [
+    {
+     "property": "confidentiality",
+     "source": "https://www.forethreat.com/news/csg-forte-security-outage-dec-2026/"
+    }
+   ]
+  },
+  {
+   "id": "INC-17706",
+   "recorded": {
+    "cia": 1
+   },
+   "losses_not_recorded": [],
+   "cia_not_recorded_because_the_source_is_unsure": []
+  },
+  {
+   "id": "INC-17707",
+   "recorded": {
+    "cia": 2,
+    "compliance": 1,
+    "losses": 2
+   },
+   "losses_not_recorded": [],
+   "cia_not_recorded_because_the_source_is_unsure": []
+  },
+  {
+   "id": "INC-17708",
+   "recorded": {
+    "cia": 2,
+    "losses": 3
+   },
+   "losses_not_recorded": [
+    {
+     "loss_type": "Third-party liability",
+     "finding": "Expert Inc. promised to repay in full the API charges customers incurred through the stolen keys, and opened a claims form.",
+     "reason": "Repayment of the charges already recorded under fraud and extortion."
+    }
+   ],
+   "cia_not_recorded_because_the_source_is_unsure": []
+  },
+  {
+   "id": "INC-17709",
+   "recorded": {
+    "cia": 2,
+    "compliance": 1,
+    "losses": 2
+   },
+   "losses_not_recorded": [],
+   "cia_not_recorded_because_the_source_is_unsure": []
+  },
+  {
+   "id": "INC-17710",
+   "recorded": {
+    "cia": 1,
+    "losses": 1
+   },
+   "losses_not_recorded": [],
+   "cia_not_recorded_because_the_source_is_unsure": []
+  },
+  {
+   "id": "INC-17711",
+   "recorded": {
+    "cia": 1,
+    "compliance": 4,
+    "losses": 1
+   },
+   "losses_not_recorded": [
+    {
+     "loss_type": "Regulatory fines and penalties",
+     "finding": "The consumer authority Indecopi opened a preliminary investigation that could lead to a fine; none has been imposed.",
+     "reason": "No fine is reported for this incident. The consumer authority's preliminary investigation is recorded under compliance; the extra capital requirement rests on wider supervision."
+    },
+    {
+     "loss_type": "Regulatory fines and penalties",
+     "finding": "The banking supervisor had imposed extra capital of over 200 million soles for operational risk, based on its wider supervision.",
+     "reason": "No fine is reported for this incident. The consumer authority's preliminary investigation is recorded under compliance; the extra capital requirement rests on wider supervision."
+    },
+    {
+     "loss_type": "Breach response costs",
+     "finding": "The banking supervisor will require Interbank to hire an outside forensic audit of the incident.",
+     "reason": "The audit is a future requirement, not work already done."
+    }
+   ],
+   "cia_not_recorded_because_the_source_is_unsure": [
+    {
+     "property": "confidentiality",
+     "source": "https://rpp.pe/economia/economia/sbs-sobre-ciberataque-a-interbank-querian-capturar-las-claves-de-manejo-del-banco-que-mueven-todas-las-transacciones-agregadas-noticia-1724168"
+    }
+   ]
+  },
+  {
+   "id": "INC-17712",
+   "recorded": {
+    "cia": 3,
+    "losses": 2
+   },
+   "losses_not_recorded": [
+    {
+     "loss_type": "Fraud and extortion",
+     "finding": "The attackers signed in to customers' Microsoft 365 tenants with stolen application credentials and read selected mail.",
+     "reason": "Misused application credentials, with no theft of money or extortion reported."
+    }
+   ],
+   "cia_not_recorded_because_the_source_is_unsure": []
+  },
+  {
+   "id": "INC-17713",
+   "recorded": {
+    "cia": 2,
+    "losses": 2
+   },
+   "losses_not_recorded": [
+    {
+     "loss_type": "Intellectual property loss",
+     "finding": "A dozen or so of the files taken were confidential, some about business partners.",
+     "reason": "The source says confidential, not trade secrets, proprietary data or models."
+    }
+   ],
+   "cia_not_recorded_because_the_source_is_unsure": []
+  },
+  {
+   "id": "INC-17714",
+   "recorded": {
+    "cia": 1,
+    "losses": 1
+   },
+   "losses_not_recorded": [
+    {
+     "loss_type": "Business interruption",
+     "finding": "The team is closing the hosted demo on 30 December and names the breach as part of the reason.",
+     "reason": "A planned closure of the demo, not an outage caused by the attack."
+    }
+   ],
+   "cia_not_recorded_because_the_source_is_unsure": [
+    {
+     "property": "integrity",
+     "source": "https://mikeoss.com/articles/incident-report-13-december-2026"
+    }
+   ]
+  },
+  {
+   "id": "INC-17715",
+   "recorded": {
+    "cia": 2,
+    "compliance": 1,
+    "losses": 2
+   },
+   "losses_not_recorded": [
+    {
+     "loss_type": "Intellectual property loss",
+     "finding": "Intruders reached datasets, models or secrets belonging to a small number of Fireworks AI customers.",
+     "reason": "Concerns other customers of the same supplier."
+    }
+   ],
+   "cia_not_recorded_because_the_source_is_unsure": [
+    {
+     "property": "confidentiality",
+     "source": "https://www.cmicgroup.com/news/notice/2026/20261113/"
+    },
+    {
+     "property": "confidentiality",
+     "source": "https://cover-corp.com/news/detail/c2026122301"
+    }
+   ]
+  },
+  {
+   "id": "INC-17716",
+   "recorded": {
+    "cia": 2,
+    "compliance": 1,
+    "losses": 2
+   },
+   "losses_not_recorded": [
+    {
+     "loss_type": "Fraud and extortion",
+     "finding": "OpenAI warned Polimill that one of its API keys appeared to be misused; Polimill disabled and replaced the key.",
+     "reason": "A warning that one key appeared to be misused; no loss is stated."
+    }
+   ],
+   "cia_not_recorded_because_the_source_is_unsure": []
+  },
+  {
+   "id": "INC-17717",
+   "recorded": {
+    "cia": 1,
+    "losses": 1
+   },
+   "losses_not_recorded": [],
+   "cia_not_recorded_because_the_source_is_unsure": []
+  },
+  {
+   "id": "INC-17718",
+   "recorded": {
+    "cia": 1,
+    "compliance": 3,
+    "losses": 2
+   },
+   "losses_not_recorded": [
+    {
+     "loss_type": "Breach response costs",
+     "finding": "Fireworks AI had the security firm Unit 42 carry out a forensic investigation.",
+     "reason": "Work by the supplier; Uber's own response is recorded."
+    },
+    {
+     "loss_type": "Intellectual property loss",
+     "finding": "Intruders reached secrets, model files and datasets of a small number of Fireworks AI customers.",
+     "reason": "Concerns other customers of the same supplier."
+    }
+   ],
+   "cia_not_recorded_because_the_source_is_unsure": []
+  },
+  {
+   "id": "INC-17719",
+   "recorded": {
+    "compliance": 1
+   },
+   "losses_not_recorded": [],
+   "cia_not_recorded_because_the_source_is_unsure": [
+    {
+     "property": "confidentiality",
+     "source": "https://virginiabusiness.com/ai-hacking-wave-hits-nasa-energy-department-patent-office/"
+    }
+   ]
+  },
+  {
+   "id": "INC-17720",
+   "recorded": {
+    "cia": 2,
+    "losses": 1
+   },
+   "losses_not_recorded": [],
+   "cia_not_recorded_because_the_source_is_unsure": []
+  },
+  {
+   "id": "INC-17721",
+   "recorded": {
+    "cia": 1,
+    "losses": 2
+   },
+   "losses_not_recorded": [],
+   "cia_not_recorded_because_the_source_is_unsure": [
+    {
+     "property": "confidentiality",
+     "source": "https://statescoop.com/wyoming-links-weekend-cyberattack-to-ai-assisted-exploitation-of-server-vulnerabilities/"
+    }
+   ]
+  },
+  {
+   "id": "INC-17722",
+   "recorded": {
+    "cia": 1,
+    "losses": 2
+   },
+   "losses_not_recorded": [
+    {
+     "loss_type": "Contractual penalties",
+     "finding": "Notta said it would give paying customers a seven-day plan extension, and free users a limited perk, to make up for the outage.",
+     "reason": "A goodwill extension; no contractual obligation is reported."
+    }
+   ],
+   "cia_not_recorded_because_the_source_is_unsure": [
+    {
+     "property": "confidentiality",
+     "source": "https://innovatopia.jp/cyber-security/cyber-security-news/123702/"
+    }
+   ]
+  }
+ ]
+}

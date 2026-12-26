@@ -24304,10 +24304,41 @@
         "ai-evidence:suspected"
       ],
       "added": "2026-12-25",
-      "updated": "2026-12-25",
+      "updated": "2026-12-26",
       "disclosure_date": "2026-12-15",
       "description_provenance": "original",
       "corpus": "security",
+      "cia": {
+        "observed": [
+          {
+            "property": "availability",
+            "source": "https://techcrunch.com/2026/12/15/allstate-finally-admits-massive-tech-outage-was-caused-by-ai-driven-cyberattacks/"
+          }
+        ]
+      },
+      "compliance": [
+        {
+          "regime": "US SEC cybersecurity incident disclosure (Form 8-K)",
+          "status": "cited",
+          "source": "https://techcrunch.com/2026/12/15/allstate-finally-admits-massive-tech-outage-was-caused-by-ai-driven-cyberattacks/"
+        }
+      ],
+      "losses": [
+        {
+          "type": "Business interruption",
+          "status": "reported",
+          "cost_stated": true,
+          "summary": "Allstate took applications offline after suspicious activity that began on 18 November, and its agencies ran up operating expenses during the outage.",
+          "source": "https://techcrunch.com/2026/12/15/allstate-finally-admits-massive-tech-outage-was-caused-by-ai-driven-cyberattacks/"
+        },
+        {
+          "type": "Reputational harm",
+          "status": "reported",
+          "cost_stated": true,
+          "summary": "Allstate agents lost business because of the outages and because customers were frustrated and distrustful.",
+          "source": "https://techcrunch.com/2026/12/15/allstate-finally-admits-massive-tech-outage-was-caused-by-ai-driven-cyberattacks/"
+        }
+      ],
       "quality_tier": "reviewed",
       "tier": "landmark",
       "label_method": {
@@ -24321,7 +24352,7 @@
       "confidence": "medium",
       "source_status": "active",
       "first_seen": "2026-12-25",
-      "last_seen": "2026-12-25"
+      "last_seen": "2026-12-26"
     },
     {
       "id": "INC-17702",
@@ -24353,10 +24384,34 @@
         "ai-evidence:stated-by-source"
       ],
       "added": "2026-12-25",
-      "updated": "2026-12-25",
+      "updated": "2026-12-26",
       "disclosure_date": "2026-12-18",
       "description_provenance": "original",
       "corpus": "security",
+      "cia": {
+        "observed": [
+          {
+            "property": "availability",
+            "source": "https://status.alteryxcloud.com/"
+          }
+        ]
+      },
+      "losses": [
+        {
+          "type": "Business interruption",
+          "status": "reported",
+          "cost_stated": false,
+          "summary": "Alteryx kept shared cloud jobs in Alteryx One paused until 22 December, after trouble that began on 13 December.",
+          "source": "https://status.alteryxcloud.com/"
+        },
+        {
+          "type": "Breach response costs",
+          "status": "reported",
+          "cost_stated": false,
+          "summary": "Alteryx notified a small number of customers and brought in outside specialists to check its findings.",
+          "source": "https://status.alteryxcloud.com/"
+        }
+      ],
       "quality_tier": "reviewed",
       "tier": "landmark",
       "label_method": {
@@ -24370,7 +24425,7 @@
       "confidence": "high",
       "source_status": "active",
       "first_seen": "2026-12-25",
-      "last_seen": "2026-12-25"
+      "last_seen": "2026-12-26"
     },
     {
       "id": "INC-17703",
@@ -24492,12 +24547,47 @@
         "ai-evidence:suspected"
       ],
       "added": "2026-12-25",
-      "updated": "2026-12-25",
+      "updated": "2026-12-26",
       "disclosure_date": "2026-11-17",
       "description_provenance": "original",
       "corpus": "security",
       "mitre_atlas_tactics": [
         "AML.TA0005"
+      ],
+      "cia": {
+        "observed": [
+          {
+            "property": "confidentiality",
+            "source": "https://chatplus.jp/news/news20261208/"
+          },
+          {
+            "property": "integrity",
+            "source": "https://chatplus.jp/news/news20261208/"
+          }
+        ]
+      },
+      "compliance": [
+        {
+          "regime": "Japan personal data breach reporting (Personal Information Protection Commission)",
+          "status": "cited",
+          "source": "https://chatplus.jp/news/news20261208/"
+        }
+      ],
+      "losses": [
+        {
+          "type": "Supplier business interruption",
+          "status": "reported",
+          "cost_stated": false,
+          "summary": "Elecom stopped taking web exchange and refund requests from 17 November to 2 December after the breach at its supplier ChatPlus.",
+          "source": "https://www.elecom.co.jp/news/important/20261207-02/"
+        },
+        {
+          "type": "Breach response costs",
+          "status": "reported",
+          "cost_stated": false,
+          "summary": "ChatPlus had an outside firm carry out a forensic investigation, and said it would contact the affected client companies.",
+          "source": "https://chatplus.jp/news/news20261208/"
+        }
       ],
       "quality_tier": "reviewed",
       "tier": "landmark",
@@ -24524,7 +24614,7 @@
       "confidence": "medium",
       "source_status": "active",
       "first_seen": "2026-12-25",
-      "last_seen": "2026-12-25"
+      "last_seen": "2026-12-26"
     },
     {
       "id": "INC-17705",
@@ -24581,10 +24671,41 @@
         "ai-evidence:suspected"
       ],
       "added": "2026-12-25",
-      "updated": "2026-12-25",
+      "updated": "2026-12-26",
       "disclosure_date": "2026-12-17",
       "description_provenance": "original",
       "corpus": "security",
+      "cia": {
+        "observed": [
+          {
+            "property": "availability",
+            "source": "https://www.csgi.com/csg-service-update/"
+          }
+        ]
+      },
+      "losses": [
+        {
+          "type": "Business interruption",
+          "status": "reported",
+          "cost_stated": false,
+          "summary": "CSG took its systems offline after an attack in mid-December and was still bringing services back in stages on 25 December.",
+          "source": "https://www.forethreat.com/news/csg-forte-security-outage-dec-2026/"
+        },
+        {
+          "type": "Supplier business interruption",
+          "status": "reported",
+          "cost_stated": true,
+          "summary": "Rent platforms and local governments lost card, bank or online payments while the payment processor CSG Forte was down, and one platform paused late fees.",
+          "source": "https://dysruptionhub.com/csg-forte-cyber-government-payments/"
+        },
+        {
+          "type": "Breach response costs",
+          "status": "reported",
+          "cost_stated": false,
+          "summary": "CSG hired outside cybersecurity firms to help it recover from the attack.",
+          "source": "https://www.csgi.com/csg-service-update/"
+        }
+      ],
       "quality_tier": "reviewed",
       "tier": "landmark",
       "label_method": {
@@ -24598,7 +24719,7 @@
       "confidence": "medium",
       "source_status": "active",
       "first_seen": "2026-12-25",
-      "last_seen": "2026-12-25"
+      "last_seen": "2026-12-26"
     },
     {
       "id": "INC-17706",
@@ -24646,13 +24767,21 @@
         "ai-evidence:stated-by-source"
       ],
       "added": "2026-12-25",
-      "updated": "2026-12-25",
+      "updated": "2026-12-26",
       "disclosure_date": "2026-12-24",
       "description_provenance": "original",
       "corpus": "security",
       "mitre_atlas_tactics": [
         "AML.TA0009"
       ],
+      "cia": {
+        "observed": [
+          {
+            "property": "confidentiality",
+            "source": "https://www.ekathimerini.com/news/1325544/dias-interbank-payment-system-targeted-in-ai-assisted-cyberattack/"
+          }
+        ]
+      },
       "quality_tier": "reviewed",
       "tier": "landmark",
       "label_method": {
@@ -24678,7 +24807,7 @@
       "confidence": "high",
       "source_status": "active",
       "first_seen": "2026-12-25",
-      "last_seen": "2026-12-25"
+      "last_seen": "2026-12-26"
     },
     {
       "id": "INC-17707",
@@ -24720,10 +24849,45 @@
         "ai-evidence:stated-by-source"
       ],
       "added": "2026-12-25",
-      "updated": "2026-12-25",
+      "updated": "2026-12-26",
       "disclosure_date": "2026-11-27",
       "description_provenance": "original",
       "corpus": "security",
+      "cia": {
+        "observed": [
+          {
+            "property": "confidentiality",
+            "source": "https://www.gov.uk/government/news/temporary-disruption-to-some-dwp-online-services"
+          },
+          {
+            "property": "availability",
+            "source": "https://www.gov.uk/government/news/temporary-disruption-to-some-dwp-online-services"
+          }
+        ]
+      },
+      "compliance": [
+        {
+          "regime": "UK GDPR",
+          "status": "cited",
+          "source": "https://www.gov.uk/government/news/temporary-disruption-to-some-dwp-online-services"
+        }
+      ],
+      "losses": [
+        {
+          "type": "Business interruption",
+          "status": "reported",
+          "cost_stated": false,
+          "summary": "The department took online benefit and pension services offline on 26 November and had restored most of them by 18 December.",
+          "source": "https://www.gov.uk/government/news/temporary-disruption-to-some-dwp-online-services"
+        },
+        {
+          "type": "Breach response costs",
+          "status": "reported",
+          "cost_stated": false,
+          "summary": "The department used independent cyber and forensic experts in its investigation.",
+          "source": "https://www.gov.uk/government/news/temporary-disruption-to-some-dwp-online-services"
+        }
+      ],
       "quality_tier": "reviewed",
       "tier": "landmark",
       "label_method": {
@@ -24737,7 +24901,7 @@
       "confidence": "high",
       "source_status": "active",
       "first_seen": "2026-12-25",
-      "last_seen": "2026-12-25"
+      "last_seen": "2026-12-26"
     },
     {
       "id": "INC-17708",
@@ -24785,12 +24949,47 @@
         "ai-evidence:stated-by-source"
       ],
       "added": "2026-12-25",
-      "updated": "2026-12-25",
+      "updated": "2026-12-26",
       "disclosure_date": "2026-12-16",
       "description_provenance": "original",
       "corpus": "security",
       "mitre_atlas_tactics": [
         "AML.TA0009"
+      ],
+      "cia": {
+        "observed": [
+          {
+            "property": "confidentiality",
+            "source": "https://expt7.com/info-1218"
+          },
+          {
+            "property": "availability",
+            "source": "https://expt7.com/info-1218"
+          }
+        ]
+      },
+      "losses": [
+        {
+          "type": "Fraud and extortion",
+          "status": "reported",
+          "cost_stated": true,
+          "summary": "Outsiders used stolen API keys and ran up charges on some customers' AI service accounts; the amount is not stated.",
+          "source": "https://expt7.com/info-1218"
+        },
+        {
+          "type": "Business interruption",
+          "status": "reported",
+          "cost_stated": false,
+          "summary": "Two running services, one of them an AI tool, were suspended and came back on 17 December.",
+          "source": "https://expt7.com/info-1218"
+        },
+        {
+          "type": "Breach response costs",
+          "status": "reported",
+          "cost_stated": false,
+          "summary": "Expert Inc. contacted every customer whose API key was confirmed as leaked.",
+          "source": "https://expt7.com/info-1218"
+        }
       ],
       "quality_tier": "reviewed",
       "tier": "landmark",
@@ -24817,7 +25016,7 @@
       "confidence": "high",
       "source_status": "active",
       "first_seen": "2026-12-25",
-      "last_seen": "2026-12-25"
+      "last_seen": "2026-12-26"
     },
     {
       "id": "INC-17709",
@@ -24870,12 +25069,47 @@
         "ai-evidence:stated-by-source"
       ],
       "added": "2026-12-25",
-      "updated": "2026-12-25",
+      "updated": "2026-12-26",
       "disclosure_date": "2026-12-22",
       "description_provenance": "original",
       "corpus": "security",
       "mitre_atlas_tactics": [
         "AML.TA0009"
+      ],
+      "cia": {
+        "observed": [
+          {
+            "property": "confidentiality",
+            "source": "https://fimlab.fi/ajankohtaista/fimlabin-lomakepalveluun-on-kohdistunut-tietomurto-ei-koske-tutkimustuloksia/"
+          },
+          {
+            "property": "availability",
+            "source": "https://fimlab.fi/ajankohtaista/fimlabin-lomakepalveluun-on-kohdistunut-tietomurto-ei-koske-tutkimustuloksia/"
+          }
+        ]
+      },
+      "compliance": [
+        {
+          "regime": "Finland personal data breach reporting (Data Protection Ombudsman)",
+          "status": "cited",
+          "source": "https://yle.fi/a/74-20263764"
+        }
+      ],
+      "losses": [
+        {
+          "type": "Business interruption",
+          "status": "reported",
+          "cost_stated": false,
+          "summary": "Fimlab closed its online order form service after the breach, and it was still out of use on 23 December.",
+          "source": "https://fimlab.fi/ajankohtaista/fimlabin-lomakepalveluun-on-kohdistunut-tietomurto-ei-koske-tutkimustuloksia/"
+        },
+        {
+          "type": "Breach response costs",
+          "status": "reported",
+          "cost_stated": false,
+          "summary": "Fimlab reported the breach to the authorities and the police, and affected people are to be told.",
+          "source": "https://fimlab.fi/ajankohtaista/fimlabin-lomakepalveluun-on-kohdistunut-tietomurto-ei-koske-tutkimustuloksia/"
+        }
       ],
       "quality_tier": "reviewed",
       "tier": "landmark",
@@ -24902,7 +25136,7 @@
       "confidence": "high",
       "source_status": "active",
       "first_seen": "2026-12-25",
-      "last_seen": "2026-12-25"
+      "last_seen": "2026-12-26"
     },
     {
       "id": "INC-17710",
@@ -24955,12 +25189,29 @@
         "ai-evidence:stated-by-source"
       ],
       "added": "2026-12-25",
-      "updated": "2026-12-25",
+      "updated": "2026-12-26",
       "disclosure_date": "2026-12-24",
       "description_provenance": "original",
       "corpus": "security",
       "mitre_atlas_tactics": [
         "AML.TA0009"
+      ],
+      "cia": {
+        "observed": [
+          {
+            "property": "confidentiality",
+            "source": "https://assets.ctfassets.net/irplh84t0tdt/5IqvmwH3znoiuCm2Vc7ynj/5ff6ce674dfc5f5de3d575637c4a8c01/Security_Incident_-_Group_Page__3_.pdf"
+          }
+        ]
+      },
+      "losses": [
+        {
+          "type": "Breach response costs",
+          "status": "reported",
+          "cost_stated": false,
+          "summary": "HelloFresh opened an investigation with outside cybersecurity experts and is notifying affected customers.",
+          "source": "https://assets.ctfassets.net/irplh84t0tdt/5IqvmwH3znoiuCm2Vc7ynj/5ff6ce674dfc5f5de3d575637c4a8c01/Security_Incident_-_Group_Page__3_.pdf"
+        }
       ],
       "quality_tier": "reviewed",
       "tier": "landmark",
@@ -24987,7 +25238,7 @@
       "confidence": "high",
       "source_status": "active",
       "first_seen": "2026-12-25",
-      "last_seen": "2026-12-25"
+      "last_seen": "2026-12-26"
     },
     {
       "id": "INC-17711",
@@ -25054,10 +25305,49 @@
         "ai-evidence:stated-by-source"
       ],
       "added": "2026-12-25",
-      "updated": "2026-12-25",
+      "updated": "2026-12-26",
       "disclosure_date": "2026-12-23",
       "description_provenance": "original",
       "corpus": "security",
+      "cia": {
+        "observed": [
+          {
+            "property": "availability",
+            "source": "https://rpp.pe/economia/economia/sbs-sobre-ciberataque-a-interbank-querian-capturar-las-claves-de-manejo-del-banco-que-mueven-todas-las-transacciones-agregadas-noticia-1724168"
+          }
+        ]
+      },
+      "compliance": [
+        {
+          "regime": "Peru banking supervision (SBS)",
+          "status": "investigation",
+          "source": "https://rpp.pe/economia/economia/sbs-sobre-ciberataque-a-interbank-querian-capturar-las-claves-de-manejo-del-banco-que-mueven-todas-las-transacciones-agregadas-noticia-1724168"
+        },
+        {
+          "regime": "Peru payment system rules (BCRP)",
+          "status": "cited",
+          "source": "https://elcomercio.pe/economia/peru/bcr-sobre-caso-interbank-si-hubo-un-ciberataque-noticia/"
+        },
+        {
+          "regime": "Peru consumer protection (Indecopi)",
+          "status": "investigation",
+          "source": "https://infomercado.pe/interbank-reconoce-ciberataque-potenciado-por-inteligencia-artificial/"
+        },
+        {
+          "regime": "Peru securities market disclosure (SMV)",
+          "status": "cited",
+          "source": "https://www.swissinfo.ch/spa/ciberataque-con-ia-llev%c3%b3-a-un-banco-peruano-a-apagar-dos-d%c3%adas-sus-canales-digitales/92590438"
+        }
+      ],
+      "losses": [
+        {
+          "type": "Business interruption",
+          "status": "reported",
+          "cost_stated": true,
+          "summary": "Interbank shut its channels from 20 December, restored the last ones on 22 December, and said it would refund costs customers incurred.",
+          "source": "https://infomercado.pe/interbank-reconoce-ciberataque-potenciado-por-inteligencia-artificial/"
+        }
+      ],
       "quality_tier": "reviewed",
       "tier": "landmark",
       "label_method": {
@@ -25071,7 +25361,7 @@
       "confidence": "high",
       "source_status": "active",
       "first_seen": "2026-12-25",
-      "last_seen": "2026-12-25"
+      "last_seen": "2026-12-26"
     },
     {
       "id": "INC-17712",
@@ -25124,12 +25414,44 @@
         "ai-evidence:suspected"
       ],
       "added": "2026-12-25",
-      "updated": "2026-12-25",
+      "updated": "2026-12-26",
       "disclosure_date": "2026-12-21",
       "description_provenance": "original",
       "corpus": "security",
       "mitre_atlas_tactics": [
         "AML.TA0009"
+      ],
+      "cia": {
+        "observed": [
+          {
+            "property": "confidentiality",
+            "source": "https://www.microsoft.com/en-us/security/blog/2026/12/22/storm-3429-aofs-targets-ivanti-integration-credentials-microsoft-graph-reconnaissance-mailbox-access/"
+          },
+          {
+            "property": "integrity",
+            "source": "https://www.microsoft.com/en-us/security/blog/2026/12/22/storm-3429-aofs-targets-ivanti-integration-credentials-microsoft-graph-reconnaissance-mailbox-access/"
+          },
+          {
+            "property": "availability",
+            "source": "https://thehackernews.com/2026/12/ivanti-takes-cloud-itsm-offline-after.html"
+          }
+        ]
+      },
+      "losses": [
+        {
+          "type": "Business interruption",
+          "status": "reported",
+          "cost_stated": false,
+          "summary": "Ivanti suspended its whole hosted ITSM service around 20 December and gave no date for its return.",
+          "source": "https://thehackernews.com/2026/12/ivanti-takes-cloud-itsm-offline-after.html"
+        },
+        {
+          "type": "Breach response costs",
+          "status": "reported",
+          "cost_stated": false,
+          "summary": "Ivanti told all commercial ITSM customers to treat shared credentials as compromised and replace them.",
+          "source": "https://thehackernews.com/2026/12/microsoft-links-ivanti-credential-abuse.html"
+        }
       ],
       "quality_tier": "reviewed",
       "tier": "landmark",
@@ -25156,7 +25478,7 @@
       "confidence": "medium",
       "source_status": "active",
       "first_seen": "2026-12-25",
-      "last_seen": "2026-12-25"
+      "last_seen": "2026-12-26"
     },
     {
       "id": "INC-17713",
@@ -25209,12 +25531,40 @@
         "ai-evidence:stated-by-source"
       ],
       "added": "2026-12-25",
-      "updated": "2026-12-25",
+      "updated": "2026-12-26",
       "disclosure_date": "2026-12-18",
       "description_provenance": "original",
       "corpus": "security",
       "mitre_atlas_tactics": [
         "AML.TA0009"
+      ],
+      "cia": {
+        "observed": [
+          {
+            "property": "confidentiality",
+            "source": "https://www.futureinn.co.jp/news/1002014.html"
+          },
+          {
+            "property": "availability",
+            "source": "https://www.futureinn.co.jp/news/1002014.html"
+          }
+        ]
+      },
+      "losses": [
+        {
+          "type": "Business interruption",
+          "status": "reported",
+          "cost_stated": false,
+          "summary": "Future Inn suspended its KeepMIRAI generative AI service on 18 December and had announced no return date.",
+          "source": "https://www.futureinn.co.jp/news/1002014.html"
+        },
+        {
+          "type": "Breach response costs",
+          "status": "reported",
+          "cost_stated": false,
+          "summary": "Future Inn is investigating the breach and contacting the business partners affected.",
+          "source": "https://www.futureinn.co.jp/news/1002015.html"
+        }
       ],
       "quality_tier": "reviewed",
       "tier": "landmark",
@@ -25241,7 +25591,7 @@
       "confidence": "high",
       "source_status": "active",
       "first_seen": "2026-12-25",
-      "last_seen": "2026-12-25"
+      "last_seen": "2026-12-26"
     },
     {
       "id": "INC-17714",
@@ -25289,12 +25639,29 @@
         "ai-evidence:stated-by-source"
       ],
       "added": "2026-12-25",
-      "updated": "2026-12-25",
+      "updated": "2026-12-26",
       "disclosure_date": "2026-12-14",
       "description_provenance": "original",
       "corpus": "security",
       "mitre_atlas_tactics": [
         "AML.TA0009"
+      ],
+      "cia": {
+        "observed": [
+          {
+            "property": "confidentiality",
+            "source": "https://mikeoss.com/articles/incident-report-13-december-2026"
+          }
+        ]
+      },
+      "losses": [
+        {
+          "type": "Breach response costs",
+          "status": "reported",
+          "cost_stated": false,
+          "summary": "The Mike team replaced every production secret, emailed affected users and worked with AI providers to revoke keys.",
+          "source": "https://mikeoss.com/articles/incident-report-13-december-2026"
+        }
       ],
       "quality_tier": "reviewed",
       "tier": "landmark",
@@ -25321,7 +25688,7 @@
       "confidence": "high",
       "source_status": "active",
       "first_seen": "2026-12-25",
-      "last_seen": "2026-12-25"
+      "last_seen": "2026-12-26"
     },
     {
       "id": "INC-17715",
@@ -25394,12 +25761,47 @@
         "ai-evidence:stated-by-source"
       ],
       "added": "2026-12-25",
-      "updated": "2026-12-25",
+      "updated": "2026-12-26",
       "disclosure_date": "2026-11-13",
       "description_provenance": "original",
       "corpus": "security",
       "mitre_atlas_tactics": [
         "AML.TA0004"
+      ],
+      "cia": {
+        "observed": [
+          {
+            "property": "confidentiality",
+            "source": "https://fireworks.ai/security/bulletins/october-2026-security-incident-update"
+          },
+          {
+            "property": "availability",
+            "source": "https://www.notion.com/ja/security/advisories/security-incident-involving-a-third-party-ai-vendor"
+          }
+        ]
+      },
+      "compliance": [
+        {
+          "regime": "Japan personal data breach reporting (Personal Information Protection Commission)",
+          "status": "cited",
+          "source": "https://www.cmicgroup.com/news/notice/2026/20261224/"
+        }
+      ],
+      "losses": [
+        {
+          "type": "Supplier business interruption",
+          "status": "reported",
+          "cost_stated": false,
+          "summary": "Notion switched off its AI Insights feature and some AI models after the breach at its supplier Fireworks AI.",
+          "source": "https://www.notion.com/ja/security/advisories/security-incident-involving-a-third-party-ai-vendor"
+        },
+        {
+          "type": "Breach response costs",
+          "status": "reported",
+          "cost_stated": false,
+          "summary": "CMIC finished contacting the people whose data may have leaked by 16 December.",
+          "source": "https://www.cmicgroup.com/news/notice/2026/20261224/"
+        }
       ],
       "quality_tier": "reviewed",
       "tier": "landmark",
@@ -25426,7 +25828,7 @@
       "confidence": "high",
       "source_status": "active",
       "first_seen": "2026-12-25",
-      "last_seen": "2026-12-25"
+      "last_seen": "2026-12-26"
     },
     {
       "id": "INC-17722",
@@ -25482,6 +25884,30 @@
       "disclosure_date": "2026-12-21",
       "description_provenance": "original",
       "corpus": "security",
+      "cia": {
+        "observed": [
+          {
+            "property": "availability",
+            "source": "https://www.itmedia.co.jp/news/article/2612/21/2000004260/"
+          }
+        ]
+      },
+      "losses": [
+        {
+          "type": "Business interruption",
+          "status": "reported",
+          "cost_stated": false,
+          "summary": "Notta's AI transcription service was unavailable from 20 December until early on 22 December.",
+          "source": "https://innovatopia.jp/cyber-security/cyber-security-news/123702/"
+        },
+        {
+          "type": "Breach response costs",
+          "status": "reported",
+          "cost_stated": false,
+          "summary": "Notta replaced the system credentials it had identified in its production environment.",
+          "source": "https://smartscope.blog/blog/notta-down-service-suspended-after-external-attack-recovery-2026/"
+        }
+      ],
       "quality_tier": "reviewed",
       "tier": "landmark",
       "label_method": {
@@ -25533,12 +25959,47 @@
         "ai-evidence:stated-by-source"
       ],
       "added": "2026-12-25",
-      "updated": "2026-12-25",
+      "updated": "2026-12-26",
       "disclosure_date": "2026-12-22",
       "description_provenance": "original",
       "corpus": "security",
       "mitre_atlas_tactics": [
         "AML.TA0009"
+      ],
+      "cia": {
+        "observed": [
+          {
+            "property": "confidentiality",
+            "source": "https://polimill.jp/261222-3/"
+          },
+          {
+            "property": "availability",
+            "source": "https://polimill.jp/261222-3/"
+          }
+        ]
+      },
+      "compliance": [
+        {
+          "regime": "Japan Act on the Protection of Personal Information (APPI)",
+          "status": "cited",
+          "source": "https://polimill.jp/261222-3/"
+        }
+      ],
+      "losses": [
+        {
+          "type": "Business interruption",
+          "status": "reported",
+          "cost_stated": false,
+          "summary": "Polimill stopped its QommonsAI and Surfvote services on 22 December and did not expect to restart them before the end of the year.",
+          "source": "https://polimill.jp/261222-3/"
+        },
+        {
+          "type": "Breach response costs",
+          "status": "reported",
+          "cost_stated": false,
+          "summary": "Polimill is investigating the breach, has disabled credentials that may have been stolen and is contacting affected public bodies.",
+          "source": "https://polimill.jp/261222-3/"
+        }
       ],
       "quality_tier": "reviewed",
       "tier": "landmark",
@@ -25565,7 +26026,7 @@
       "confidence": "high",
       "source_status": "active",
       "first_seen": "2026-12-25",
-      "last_seen": "2026-12-25"
+      "last_seen": "2026-12-26"
     },
     {
       "id": "INC-17717",
@@ -25612,10 +26073,27 @@
         "ai-evidence:stated-by-source"
       ],
       "added": "2026-12-25",
-      "updated": "2026-12-25",
+      "updated": "2026-12-26",
       "disclosure_date": "2026-12-22",
       "description_provenance": "original",
       "corpus": "security",
+      "cia": {
+        "observed": [
+          {
+            "property": "availability",
+            "source": "https://www.stuttgarter-zeitung.de/wirtschaft/sparda-bank-baden-wuerttemberg-cyberangriff-auf-sparda-bank-welche-massnahmen-sie-jetzt-empfiehlt-79888660.html"
+          }
+        ]
+      },
+      "losses": [
+        {
+          "type": "Supplier business interruption",
+          "status": "reported",
+          "cost_stated": false,
+          "summary": "A service provider halted the bank's Blue Debit cards; shop payments worked again on 23 December while online use was still limited.",
+          "source": "https://www.stuttgarter-zeitung.de/wirtschaft/sparda-bank-baden-wuerttemberg-cyberangriff-auf-sparda-bank-abgewehrt-eine-einschraenkung-besteht-aber-noch-79892620.html"
+        }
+      ],
       "quality_tier": "reviewed",
       "tier": "landmark",
       "label_method": {
@@ -25629,7 +26107,7 @@
       "confidence": "high",
       "source_status": "active",
       "first_seen": "2026-12-25",
-      "last_seen": "2026-12-25"
+      "last_seen": "2026-12-26"
     },
     {
       "id": "INC-17718",
@@ -25692,12 +26170,53 @@
         "ai-evidence:stated-by-source"
       ],
       "added": "2026-12-25",
-      "updated": "2026-12-25",
+      "updated": "2026-12-26",
       "disclosure_date": "2026-11-10",
       "description_provenance": "original",
       "corpus": "security",
       "mitre_atlas_tactics": [
         "AML.TA0004"
+      ],
+      "cia": {
+        "observed": [
+          {
+            "property": "confidentiality",
+            "source": "https://www.iowaattorneygeneral.gov/media/cms/11102026_Uber_Technologies_Inc_089721E61CBAB.pdf"
+          }
+        ]
+      },
+      "compliance": [
+        {
+          "regime": "Iowa breach notification (filing to the Attorney General)",
+          "status": "cited",
+          "source": "https://www.iowaattorneygeneral.gov/media/cms/11102026_Uber_Technologies_Inc_089721E61CBAB.pdf"
+        },
+        {
+          "regime": "California data breach notification (SB 24)",
+          "status": "cited",
+          "source": "https://oag.ca.gov/ecrime/databreach/reports/sb24-632751"
+        },
+        {
+          "regime": "Oregon breach notification (filing to the Attorney General)",
+          "status": "cited",
+          "source": "https://techcrunch.com/2026/11/16/uber-confirms-hackers-stole-thousands-of-drivers-license-information-in-data-breach/"
+        }
+      ],
+      "losses": [
+        {
+          "type": "Privacy liability",
+          "status": "alleged",
+          "cost_stated": false,
+          "summary": "A proposed class action says Uber and Fireworks AI negligently failed to protect drivers' personal data.",
+          "source": "https://www.classaction.org/news/data-breach-lawsuit-alleges-uber-fireworks-failed-to-protect-sensitive-driver-info"
+        },
+        {
+          "type": "Breach response costs",
+          "status": "reported",
+          "cost_stated": false,
+          "summary": "Uber notified drivers and gave them credit monitoring and fraud help at no charge.",
+          "source": "https://www.iowaattorneygeneral.gov/media/cms/11102026_Uber_Technologies_Inc_089721E61CBAB.pdf"
+        }
       ],
       "quality_tier": "reviewed",
       "tier": "landmark",
@@ -25724,7 +26243,7 @@
       "confidence": "high",
       "source_status": "active",
       "first_seen": "2026-12-25",
-      "last_seen": "2026-12-25"
+      "last_seen": "2026-12-26"
     },
     {
       "id": "INC-17719",
@@ -25777,12 +26296,19 @@
         "ai-evidence:suspected"
       ],
       "added": "2026-12-25",
-      "updated": "2026-12-25",
+      "updated": "2026-12-26",
       "disclosure_date": "2026-12-14",
       "description_provenance": "original",
       "corpus": "security",
       "mitre_atlas_tactics": [
         "AML.TA0005"
+      ],
+      "compliance": [
+        {
+          "regime": "US CISA Binding Operational Directive 26-04",
+          "status": "cited",
+          "source": "https://policyquant.com/news/nasa-energy-patent-office-ai-hacks-iis-nemesiis-cisa-kev-2026/"
+        }
       ],
       "quality_tier": "reviewed",
       "tier": "landmark",
@@ -25809,7 +26335,7 @@
       "confidence": "medium",
       "source_status": "active",
       "first_seen": "2026-12-25",
-      "last_seen": "2026-12-25"
+      "last_seen": "2026-12-26"
     },
     {
       "id": "INC-17720",
@@ -25857,12 +26383,33 @@
         "ai-evidence:stated-by-source"
       ],
       "added": "2026-12-25",
-      "updated": "2026-12-25",
+      "updated": "2026-12-26",
       "disclosure_date": "2026-12-22",
       "description_provenance": "original",
       "corpus": "security",
       "mitre_atlas_tactics": [
         "AML.TA0009"
+      ],
+      "cia": {
+        "observed": [
+          {
+            "property": "confidentiality",
+            "source": "https://www.finanzwire.com/press-release/vaudoise-assurances-etr-la-vaudoise-assurances-confrontee-a-un-vol-de-donnees-gxDwG1VDlAS"
+          },
+          {
+            "property": "availability",
+            "source": "https://www.finanzwire.com/press-release/vaudoise-assurances-etr-la-vaudoise-assurances-confrontee-a-un-vol-de-donnees-gxDwG1VDlAS"
+          }
+        ]
+      },
+      "losses": [
+        {
+          "type": "Breach response costs",
+          "status": "reported",
+          "cost_stated": false,
+          "summary": "Vaudoise opened an investigation and will write to the people whose claims data was stolen.",
+          "source": "https://www.finanzwire.com/press-release/vaudoise-assurances-etr-la-vaudoise-assurances-confrontee-a-un-vol-de-donnees-gxDwG1VDlAS"
+        }
       ],
       "quality_tier": "reviewed",
       "tier": "landmark",
@@ -25889,7 +26436,7 @@
       "confidence": "high",
       "source_status": "active",
       "first_seen": "2026-12-25",
-      "last_seen": "2026-12-25"
+      "last_seen": "2026-12-26"
     },
     {
       "id": "INC-17721",
@@ -25936,10 +26483,34 @@
         "ai-evidence:suspected"
       ],
       "added": "2026-12-25",
-      "updated": "2026-12-25",
+      "updated": "2026-12-26",
       "disclosure_date": "2026-12-20",
       "description_provenance": "original",
       "corpus": "security",
+      "cia": {
+        "observed": [
+          {
+            "property": "availability",
+            "source": "https://content.govdelivery.com/accounts/WYGOV/bulletins/43719bf"
+          }
+        ]
+      },
+      "losses": [
+        {
+          "type": "Business interruption",
+          "status": "reported",
+          "cost_stated": false,
+          "summary": "Wyoming took a group of web servers offline, which made some state websites and online services unavailable with no return date.",
+          "source": "https://content.govdelivery.com/accounts/WYGOV/bulletins/43719bf"
+        },
+        {
+          "type": "Breach response costs",
+          "status": "reported",
+          "cost_stated": false,
+          "summary": "Wyoming is investigating with security partners and checking each application and server before reconnecting it.",
+          "source": "https://statescoop.com/wyoming-links-weekend-cyberattack-to-ai-assisted-exploitation-of-server-vulnerabilities/"
+        }
+      ],
       "quality_tier": "reviewed",
       "tier": "landmark",
       "label_method": {
@@ -25953,7 +26524,7 @@
       "confidence": "medium",
       "source_status": "active",
       "first_seen": "2026-12-25",
-      "last_seen": "2026-12-25"
+      "last_seen": "2026-12-26"
     },
     {
       "id": "INC-04359",
@@ -382788,13 +383359,41 @@
         "mit-risk-domain:4-malicious-actors-misuse"
       ],
       "added": "2026-12-14",
-      "updated": "2026-12-25",
+      "updated": "2026-12-26",
       "aiid_id": 1847,
       "mitre_atlas_tactics": [
         "AML.TA0004",
         "AML.TA0009",
         "AML.TA0012",
         "AML.TA0015"
+      ],
+      "cia": {
+        "observed": [
+          {
+            "property": "confidentiality",
+            "source": "https://ny1.com/nyc/all-boroughs/ap-top-news/2026/11/23/european-commission-warns-eu-academy-users-of-data-leak-after-ai-driven-cyberattack"
+          },
+          {
+            "property": "availability",
+            "source": "https://www.infosecurity-magazine.com/news/commission-ai-attack-systems/"
+          }
+        ]
+      },
+      "compliance": [
+        {
+          "regime": "EU institutions data breach notification (European Data Protection Supervisor)",
+          "status": "cited",
+          "source": "https://www.infosecurity-magazine.com/news/commission-ai-attack-systems/"
+        }
+      ],
+      "losses": [
+        {
+          "type": "Business interruption",
+          "status": "reported",
+          "cost_stated": false,
+          "summary": "The Commission took several applications offline as a precaution; most were back by 19 November.",
+          "source": "https://www.infosecurity-magazine.com/news/commission-ai-attack-systems/"
+        }
       ],
       "quality_tier": "reviewed",
       "corpus": "security",
@@ -382830,7 +383429,7 @@
       "confidence": "high",
       "source_status": "active",
       "first_seen": "2026-12-14",
-      "last_seen": "2026-12-25",
+      "last_seen": "2026-12-26",
       "harm_severity": [
         {
           "aiid_id": 1847,
