@@ -58,6 +58,7 @@ STATIC: dict[str, tuple[tuple[str, str], ...]] = {
     "mappings/cwe_attack_vector.json": (("cwe_to_vector", "len"),),
     "ingest/cisa_kev.json": (("vulnerabilities", "len"),),
     "ingest/cve_rejections.json": (("states", "len"),),
+    "ingest/mit_harm_severity.json": (("records", "len"),),
     "docs/audits/ID-silent-ids-appends-2026-10-09.json": (("entries", "len"),),
     "docs/audits/ID-group-ids-appends-2026-10-10.json": (("entries", "len"),),
     "docs/audits/WS4-T19-authorized-splits-2026-09-18.json": (("entries", "len"),),

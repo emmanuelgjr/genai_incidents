@@ -254,13 +254,23 @@ reproduced. The operator publishes the data under CC BY 4.0; the attribution str
 provisional ("agent-postmortems, Swarm Proof (github.com/swarmproof/agent-postmortems), CC BY
 4.0") and the operator has not confirmed it. See `NOTICE-DATA` (shipped in this repository)
 and `docs/SOURCE_LICENSES.md` §1.10 in the source repository.
+
+The **`harm_severity`** field carries ratings from the **MIT AI Incident Tracker** (MIT AI Risk
+Initiative, airisk.mit.edu/ai-incident-tracker), used with attribution under the CC BY 4.0 licence its
+page declares; MIT has not confirmed that this covers the address they came from. A language model
+assigned the ratings and nobody here has reviewed them. Do not compare them with `severity`: the scale,
+method and purpose differ, and only entries that cite an AI Incident Database incident have them. Ten
+of the 13 category names are based on the CSET AI Harm Taxonomy. See `NOTICE-DATA` (shipped in this repository)
+and `docs/SOURCE_LICENSES.md` §1.12 in the source repository.
+
 **AVID**'s MIT copyright and permission notice (`NOTICE-DATA`; `docs/SOURCE_LICENSES.md`
 §6.1) must likewise accompany copies of AVID-derived content.
 
 `NOTICE-DATA`, `LICENSE-DATA`, `LICENSES/Apache-2.0.txt` and `LICENSES/CC-BY-4.0.txt` ship in this repository beside
 `incidents.jsonl`, byte-identical to the source repository's files and listed in
 `SHA256SUMS`. They carry the MITRE CVE Terms of Use notice, the AVID MIT notice, the
-hackingincidents.ai MIT notice, the swarmproof/agent-postmortems CC BY 4.0 notice, the Apache-2.0
+hackingincidents.ai MIT notice, the swarmproof/agent-postmortems CC BY 4.0 notice, the MIT AI Incident Tracker CC BY 4.0
+attribution, the Apache-2.0
 notices for MITRE ATLAS and garak text, and the NVD API and GitHub Advisory Database (CC BY 4.0) notices, which must accompany any
 copy of the rows they cover. Row-level `content_license` markers are a convenience, not
 the mechanism: rows carrying NVD, GitHub Advisory Database or OSV text may carry none.

@@ -167,6 +167,53 @@
       "type": "string",
       "enum": ["Critical", "High", "Medium", "Low", "Info"]
     },
+    "harm_severity": {
+      "type": "array",
+      "description": "Direct-harm severity ratings copied from the MIT AI Incident Tracker, one record per AI Incident Database (AIID) id on this entry. MODEL-GENERATED UPSTREAM: a language model assigned every rating, and this project has not reviewed them. NOT COMPARABLE with `severity`: a different scale, method and purpose, and it exists only on entries with an AIID id, so it cannot rank the whole dataset. NEVER AN INPUT to `severity`, nor to `corpus`, `tier`, `quality_tier`, `confidence`, `attack_vector`, tags or any taxonomy code (user ruling D210). Ratings for different AIID ids are kept apart, never merged or averaged. Upstream re-rates incidents, so each record is a copy as of `retrieved`. Indirect ratings and upstream narrative text are not carried. Absence of the field means no ratings were imported for this entry, not that there was no harm. Records are in ascending `aiid_id` order without repeats, and each `aiid_id` is one of the entry's `source_ids` (scripts/validate.py::check_harm_severity).",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["aiid_id", "upstream_set", "retrieved", "model", "prompt_version", "classified_at", "confidence", "highest_severity_score", "ratings"],
+        "additionalProperties": false,
+        "properties": {
+          "aiid_id": { "type": "integer", "minimum": 1, "description": "The AIID incident these ratings belong to: 23 means the `AIID-23` element of `source_ids`. Not always the entry's own top-level `aiid_id`, which holds only one id." },
+          "upstream_set": { "type": "string", "enum": ["incidents-arcola", "incidents"], "description": "Upstream's name for the dataset the ratings came from. `incidents-arcola` is the current pilot set (13 categories, documented scale 1 to 5). `incidents` is the older set (10 categories, scale 0 to 5). The two sets can rate the same incident differently." },
+          "retrieved": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$", "description": "UTC date the ratings were fetched from upstream." },
+          "model": { "type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9._:/@+-]{0,99}$", "description": "Upstream `model`: the language model that assigned the ratings, as upstream names it." },
+          "prompt_version": { "type": ["string", "null"], "pattern": "^[A-Za-z0-9][A-Za-z0-9._:/@+-]{0,99}$", "description": "Upstream `promptVersion`. Null when upstream gives none, as in the older set." },
+          "classified_at": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(\\.[0-9]+)?Z$", "description": "Upstream `classifiedAt`: when the model rated the incident (UTC)." },
+          "confidence": { "type": "string", "pattern": "^[A-Za-z][A-Za-z -]{0,19}$", "description": "Upstream `confidence`: the label upstream attaches to its own rating, e.g. High. Unrelated to this entry's top-level `confidence`." },
+          "highest_severity_score": { "type": "integer", "minimum": 0, "maximum": 5, "description": "Upstream `highestSeverityScore`: its highest direct rating in any one category. Copied, not computed here. Categories measure different harms, so use it for sorting, not as an overall severity." },
+          "ratings": {
+            "type": "object",
+            "description": "Upstream's DIRECT rating in each of its 13 harm categories: 1 Negligible, 2 Minor, 3 Substantial, 4 Severe, 5 Catastrophic. All 13 keys are always present. An integer is the rating upstream returned, including a literal 0; null means NOT RATED (upstream returned null or omitted the category). A null is never written as 0, and a 0 never as null. In the older set 0 means no harm; the pilot set documents no meaning for 0. At least one category is rated.",
+            "required": [
+              "physical_harm", "psychological_harm", "infrastructure_damage", "property_damage",
+              "financial_loss", "environmental_damage", "toxic_or_malicious_content", "differential_treatment",
+              "human_and_civil_rights", "democratic_norms", "epistemic_harm", "privacy",
+              "child_sexual_exploitation_and_abuse"
+            ],
+            "additionalProperties": false,
+            "not": { "additionalProperties": { "type": "null" } },
+            "properties": {
+              "physical_harm": { "$ref": "#/$defs/harm_severity_rating" },
+              "psychological_harm": { "$ref": "#/$defs/harm_severity_rating" },
+              "infrastructure_damage": { "$ref": "#/$defs/harm_severity_rating" },
+              "property_damage": { "$ref": "#/$defs/harm_severity_rating" },
+              "financial_loss": { "$ref": "#/$defs/harm_severity_rating" },
+              "environmental_damage": { "$ref": "#/$defs/harm_severity_rating" },
+              "toxic_or_malicious_content": { "$ref": "#/$defs/harm_severity_rating" },
+              "differential_treatment": { "$ref": "#/$defs/harm_severity_rating" },
+              "human_and_civil_rights": { "$ref": "#/$defs/harm_severity_rating" },
+              "democratic_norms": { "$ref": "#/$defs/harm_severity_rating" },
+              "epistemic_harm": { "$ref": "#/$defs/harm_severity_rating" },
+              "privacy": { "$ref": "#/$defs/harm_severity_rating" },
+              "child_sexual_exploitation_and_abuse": { "$ref": "#/$defs/harm_severity_rating" }
+            }
+          }
+        }
+      }
+    },
     "quality_tier": {
       "type": "string",
       "description": "How well-vetted the entry is. `curated` = hand-written or maintainer-reviewed; `reviewed` = sourced from a maintained research catalogue; `auto` = bulk-ingested.",
@@ -399,6 +446,12 @@
     }
   },
   "$defs": {
+    "harm_severity_rating": {
+      "type": ["integer", "null"],
+      "minimum": 0,
+      "maximum": 5,
+      "description": "One upstream direct-harm rating. Integer 0 to 5 = the rating upstream returned; null = not rated."
+    },
     "label_method_value": {
       "type": "string",
       "description": "How a label value was assigned. source-provided: copied from the row's input record without a pipeline rule, table or default choosing it (includes a 1:1 rename of the same attribute, e.g. NVD/GHSA qualitative severity). rule: a deterministic rule over the row's own content (keyword, regex, name pattern, condition, or a per-source constant that is an assessment). mapping-table: a crosswalk from another label or upstream category value (OWASP to ATLAS/NIST, attack_vector to OWASP, CWE to attack_vector, ATLAS technique to tactic, AIAAIC ethical issue or AIRI subdomain to OWASP). default: the pipeline could not show that any source, rule or table chose the value (a fallback, an unconditional placeholder, or a value the committed inputs cannot tell apart from one). override: set by data/curation_overrides.json. assisted: reserved for model-proposed labels applied through the override path; no row carries it yet.",

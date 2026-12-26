@@ -7,6 +7,11 @@ ingest expansions, patch bumps for routine refreshes and bug fixes.
 
 ## [Unreleased]
 
+### Added - MIT harm ratings in a new field, `harm_severity` (plan U6, ruling D210)
+
+- An optional field for the MIT AI Incident Tracker's 13 direct harm ratings and its highest score, one record per AI Incident Database id. The ratings are model-generated upstream, not reviewed by us, not comparable with `severity`, and never an input to it. See `docs/DATA_DICTIONARY.md`.
+- 1,688 entries carry ratings for 1,769 AIID incidents, fetched on 2026-12-25 and 2026-12-26 (UTC). No other field changes on any entry.
+
 ### Added - 21 incidents from late 2026 where AI was the attacker's tool or the target (D215)
 
 - INC-17701 to INC-17721. They include the attacks on the UK Department for Work and Pensions, Allstate, Interbank and Ivanti, the campaign against about 80 US government bodies, and the breaches that exposed Uber and Notion AI data through Fireworks AI.
