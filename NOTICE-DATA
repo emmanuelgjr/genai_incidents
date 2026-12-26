@@ -276,7 +276,7 @@ entries. Upstream text is not reproduced. MIT states that ten of the 13
 category names are based on the CSET AI Harm Taxonomy (Center for
 Security and Emerging Technology, Georgetown University); only the names
 are used, not its definitions. No endorsement by MIT or CSET is implied.
-See docs/SOURCE_LICENSES.md (sections 1.11 and 3.2).
+See docs/SOURCE_LICENSES.md (sections 1.12 and 3.2).
 
 OWASP Top 10 for Agentic Applications (ASI). The risk codes ASI01-ASI10
 and the ten risk names are from "OWASP Top 10 For Agentic Applications

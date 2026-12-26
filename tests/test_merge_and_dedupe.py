@@ -1009,6 +1009,12 @@ def test_derive_confidence_rule():
     assert m._derive_confidence({"quality_tier": "auto", "source_ids": ["A"],
                                  "cvss_score": 7.5}) == "medium"
     assert m._derive_confidence({"quality_tier": "auto", "source_ids": ["A"]}) == "low"
+    # D218: a suspected AI role caps the entry at medium, and never raises it
+    sus = {"tags": ["ai-evidence:suspected"]}
+    assert m._derive_confidence({"quality_tier": "reviewed", **sus}) == "medium"
+    assert m._derive_confidence({"quality_tier": "auto", "source_ids": ["A", "B"], **sus}) == "medium"
+    assert m._derive_confidence({"quality_tier": "auto", "source_ids": ["A"], **sus}) == "low"
+    assert m._derive_confidence({"quality_tier": "reviewed", "tags": ["ai-evidence:stated-by-source"]}) == "high"
 
 
 def test_provenance_fields_not_in_content_snapshot():

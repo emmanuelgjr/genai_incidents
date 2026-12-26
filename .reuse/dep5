@@ -166,7 +166,7 @@ Comment: This dataset aggregates entries from many upstream sources, each
  not confirmed the declaration covers them. Attribution: "MIT AI Incident
  Tracker, MIT AI Risk Initiative (airisk.mit.edu/ai-incident-tracker), CC BY
  4.0"; category names also credited to the CSET AI Harm Taxonomy. The notice is
- in NOTICE-DATA. See docs/SOURCE_LICENSES.md sections 1.11 and 3.2.
+ in NOTICE-DATA. See docs/SOURCE_LICENSES.md sections 1.12 and 3.2.
 
 Files: mappings/owasp_asi_top10.json
 Copyright: OWASP Gen AI Security Project (risk codes and names)

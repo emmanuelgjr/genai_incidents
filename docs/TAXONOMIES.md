@@ -16,6 +16,7 @@ An entry has a code only where something in it supports one. Many CVE entries, s
 | What data was exposed, poisoned or mishandled? | **OWASP GenAI Data Security (DSGAI)** (companion, sparse) |
 | Does response get paged or queued — could the closing action be undone? | **Reversibility class** (landmark tier) |
 | Which detection investment surfaced it? | **Discovery method** (landmark tier) |
+| How severe is a vulnerability in an AI agent? | **OWASP AIVSS** (reference only, no entry is scored yet) |
 
 ---
 
@@ -257,6 +258,23 @@ Not a per-incident schema field: a hand-curated crosswalk in [`mappings/veris.js
 Curation rules: closest defensible enum only — values with no honest VERIS equivalent (`algorithmic-bias`, `adversarial-input`, `other`) stay unmapped; the LLM-application asset tag is attached only to vectors that by definition target an LLM/agent app. Deliberately **not** derived by chaining ATLAS→ATT&CK→VERIS: only ~20% of ATLAS techniques have ATT&CK anchors, and none of the AI-native ones do.
 
 **Use it when:** consuming the MISP feed alongside VERIS-coded corpora (DBIR, VCDB) or FAIR-style risk tooling. Note MISP's bundled `veris` taxonomy predates VERIS 1.4.1, so the AI-specific tags render as plain tags until upstream refreshes it.
+
+---
+
+## OWASP AIVSS (severity scoring, reference only)
+
+Source: *Agentic AI Vulnerability Scoring System v1.0*, OWASP, published 2026-12-22: <https://aivss.owasp.org>, repository
+<https://github.com/OWASP/www-project-artificial-intelligence-vulnerability-scoring-system>. The specification is licensed
+[CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Its licence file says that storing AIVSS values, vectors and scores
+with attribution is intended use.
+
+AIVSS is not a taxonomy and not a source of incidents. It takes a CVSS v4.0 score and raises it when the flaw is worse because an AI
+agent is involved. Five properties decide that: whether text can steer the agent, whether its memory persists, whether the
+effect spreads to other agents, whether it games its reward, and how open its extensions are.
+
+**No entry carries an AIVSS score today.** Someone has to judge those five properties for each attack path, so a score cannot be
+derived from the fields we hold. Few entries have both a CVSS v4.0 vector and an agent-related attack type, so a small pilot on
+those is planned first (plan U11). AIVSS scores vulnerabilities, not real-world harm, so it will never feed `severity`.
 
 ---
 

@@ -1,0 +1,45 @@
+{
+  "version": 1,
+  "source": "ai-attack-cases-2026",
+  "attachments": [
+    {
+      "from": "CASE-2026-european-commission",
+      "target": {
+        "inc_id": "INC-17591",
+        "source_ids": [
+          "AIID-1847"
+        ]
+      },
+      "level": "event",
+      "basis": [
+        "reviewed"
+      ],
+      "references": [
+        {
+          "title": "BreachNews: European Commission Confirms AI-Driven Cyberattack That Took Staff Systems Offline",
+          "url": "https://breachnews.com/cyber-attacks/european-commission-ai-cyberattack-artex-hr-systems/",
+          "type": "news"
+        },
+        {
+          "title": "Euronews: EU Commission hit by large-scale cyberattack with data leakage unknown",
+          "url": "https://www.euronews.com/next/2026/11/19/eu-commission-hit-by-large-scale-cyberattack-with-data-leakage-unknown",
+          "type": "news"
+        },
+        {
+          "title": "Infosecurity Magazine: European Commission Confirms AI-Driven Cyber-Attack Took Systems Offline",
+          "url": "https://www.infosecurity-magazine.com/news/commission-ai-attack-systems/",
+          "type": "news"
+        },
+        {
+          "title": "Associated Press via NY1: European Commission warns EU Academy users of data leak after AI-driven cyberattack",
+          "url": "https://ny1.com/nyc/all-boroughs/ap-top-news/2026/11/23/european-commission-warns-eu-academy-users-of-data-leak-after-ai-driven-cyberattack",
+          "type": "news"
+        }
+      ]
+    }
+  ],
+  "fold_exempt_urls": [
+    "fireworks.ai/security/bulletins/october-2026-security-incident-update",
+    "legalagent.co.jp/en/legal-lab/security-incidents"
+  ]
+}

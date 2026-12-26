@@ -22,7 +22,10 @@ run and the numbered defects. Long evidence goes in `docs/audits/`. Archive this
 | U6 MIT harm severity | In progress. Robots matching and the MIT exception **merged** as `e3b35ea6` (#174), all 11 checks green on `0998d832`, R1 PASS on `32147c85` (later commits: two test fixes and wording). Schema, import step, licence rows and notices are on `ws3/u6-harm-severity-schema`. User ruling 2026-12-24: do not wait for MIT; publish the 13 category names credited to MIT and CSET | The user runs the fetch; then the category map, the build, the field delta and one R2 gate |
 | U7 outreach | Five drafts in `docs/outreach/u7-drafts-2026-12-24.md` | User sends them and logs the dates |
 | U8 label check | **Done** 2026-12-24: #172 and #175 merged (`c585e3c2`), R1 PASS on `8386e4f1`, main green, result live on the site. The user labelled 100 landmark entries with AI help: attack type matches on 48 of 100, severity on 35 of 99 | Proposed next plan task: severity runs too high (55 above the check, 9 below) |
-| U9 fix severity | **Merged** 2026-12-25 as `f9961d62` (#177, includes #176), all 11 checks green on `77385e03`. R2 gate: BOUNCE on `f47d6d46` (1: hand-made AIRI page read not registered, invariant 5), PASS on `77385e03`. 1,181 severities corrected, same ID set | Done |
+| U9 fix severity | **Merged** as `f9961d62` (#177), all 11 checks green on `77385e03`, main green on the merge. R2 gate: BOUNCE on `f47d6d46` (1: page read not in the access register), PASS on `77385e03`. 1,181 severities corrected, same ID set | Done |
+| D215 import of AI attack cases | 22 new entries from 27 candidates (INC-17701 to INC-17722). R2 gate on #179: BOUNCE on `7dae41b3` (4: a refused source not disclosed, Ivanti did not mention AI, HelloFresh attack type, a licence sentence), PASS on `db610de4` and `8bcfbee0` | Lands together with U10 |
+| U10 landmark rule | Built on `ws1/landmark-checked-cases` with the confidence cap (D216, D218) | R2 gate and CI |
+| U11 AIVSS pilot | Planned (D217) | After U10 |
 
 ## Decisions waiting on the user
 
@@ -40,11 +43,23 @@ run and the numbered defects. Long evidence goes in `docs/audits/`. Archive this
 - **D214, 2026-12-23 (closes RU-06):** one label-only change to the frozen OECD file is approved, to remove the false
   "remote code execution" labels. OECD stays held otherwise (D114).
 
+- **D215, 2026-12-25 (user: "approved, import the 27 cases and merge the dependabot PRs"):** the impact design in
+  `docs/specs/impact-and-loss-types-draft-2026-12-25.md` is approved: a loss profile per attack type, kept separate from the
+  impact a source reports for one incident. The 27 candidate incidents are to be checked against original reporting and
+  imported if they hold up. The user confirmed that the loss-type descriptions are their own work, so they may be published. The user
+  asked for the profile table to be checked: it was revised (compliance areas, who bears the loss, 3 missing types).
 - **2026-12-24 (confirms D210):** build U6 now and do not wait for MIT. The user was told that the pilot API states no terms of
   use and that its robots.txt cannot be read.
 
 - **2026-12-25 (U9):** one severity-only correction to the frozen AIRI file is approved, with the missing scores taken from
   AIRI's public page. AIRI stays retired (D108).
+
+- **D216, 2026-12-25:** late-2026 attacks checked against original reporting, such as DWP, Interbank and Uber, count as
+  landmark (plan U10).
+- **D217, 2026-12-25:** the user asked to add OWASP AIVSS. Added to `docs/TAXONOMIES.md` as a reference; scoring entries starts with
+  a pilot (plan U11).
+- **D218, 2026-12-25 (user: "do it"):** entries whose AI role is only suspected show `medium` confidence at most, and Notta is imported
+  as an AI service that was the target. QANDA stays rejected; Logz.io and CJ Logistics stay on hold.
 
 ## Open follow-ups
 

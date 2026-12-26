@@ -127,12 +127,18 @@ def test_load_dataset_on_the_built_folder_like_the_hub(built, tmp_path):
 
 def test_the_load_test_fires_on_the_v2_14_0_shape(built, tmp_path):
     """Control: the pre-fix verbatim dump (sparse keys, no declared schema)
-    must fail to load, else the test above could pass vacuously."""
+    must fail to load, else the test above could pass vacuously.
+
+    The failure needs a sparse key that is absent from the loader's first
+    block. Rows carrying `disclosure_date` are therefore written last, as they
+    fell in v2.14.0, instead of relying on where today's data puts them (the
+    D215 rows carry the key and sort first, which made this control pass)."""
     ds_mod = _datasets()
     old = tmp_path / "old"
     old.mkdir()
     rows = json.loads((DATA / "incidents.json").read_text(encoding="utf-8"))["incidents"]
     from entry_status import stands
+    rows = sorted(rows, key=lambda e: "disclosure_date" in e)  # stable: order is otherwise kept
     with (old / "incidents.jsonl").open("w", encoding="utf-8", newline="\n") as fh:
         for e in rows:
             if stands(e):
