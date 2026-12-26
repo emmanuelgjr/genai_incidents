@@ -1,4 +1,10 @@
 {
   "schema": 1,
-  "declarations": []
+  "declarations": [
+    {
+      "field": "mit_risk_domains",
+      "count": 1687,
+      "reason": "U13: MIT AI risk domain copied from the AIID label on entries that have one (D222)"
+    }
+  ]
 }

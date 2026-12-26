@@ -16,6 +16,7 @@ An entry has a code only where something in it supports one. Many CVE entries, s
 | What coding or design weakness caused the flaw? | **CWE** (`cwe_ids`, mostly on CVE entries) |
 | What general attack pattern exploits that weakness? | **CAPEC** (`capec_ids`, derived from the CWE) |
 | What data was exposed, poisoned or mishandled? | **OWASP GenAI Data Security (DSGAI)** (companion, sparse) |
+| What kind of harm or risk to people is this? | **MIT AI risk domains** (`mit_risk_domains`, AIID incidents only) |
 | Does response get paged or queued — could the closing action be undone? | **Reversibility class** (landmark tier) |
 | Which detection investment surfaced it? | **Discovery method** (landmark tier) |
 | How severe is a vulnerability in an AI agent? | **OWASP AIVSS** (reference only, no entry is scored yet) |
@@ -35,6 +36,7 @@ see [INCLUSION.md](../INCLUSION.md).
 | **CAPEC** | The general attack pattern | MITRE | MITRE terms of use | 42% | 1% | Derived from the CWE |
 | **MAESTRO** | Which layer of the system | See below, 1.0 | Not confirmed | 0.5% | 2% | From the source only |
 | **OWASP DSGAI** | The risk to data | OWASP, 2026 | CC BY-SA 4.0 | 0.4% | 1.5% | From the source only |
+| **MIT AI risk domains** | The kind of AI risk, in seven domains | MIT AI Risk Repository | CC BY 4.0 | 10% | 79% | Copied from AIID, where a model assigned it |
 | **VERIS** | The incident in DBIR terms | VERIS 1.4.1 | See its repository | Export only | Export only | Our own table, from the attack type |
 
 **What each is good for, and where it falls short**
@@ -46,15 +48,19 @@ see [INCLUSION.md](../INCLUSION.md).
 | MITRE ATLAS | Threat hunting, red teaming | Ordinary web flaws in AI products, and attackers who use AI against non-AI systems |
 | CWE and CAPEC | Finding and fixing the flaw in software | Real-world incidents, which rarely have a CVE |
 | MAESTRO, DSGAI | Architecture and data reviews | Statistics: too few entries have a code |
+| MIT AI risk domains | Sorting incidents by kind of harm, including some with no security code | Vulnerabilities, which have none, and detail: seven broad groups that nobody here has checked |
 | VERIS | Comparing with breach data | AI-specific causes |
 
 **How far to trust the codes.** Most are set by rules, not read by a person. On MITRE's own case studies, 21% of the ATLAS techniques we
 publish match MITRE's and we find 15% of the techniques MITRE lists. The other taxonomies have not been measured. See
 [LABEL_QUALITY.md](LABEL_QUALITY.md), and check `label_method` on the entry before you rely on a code.
 
-**Also carried, as tags.** Entries from the AI Incident Database have an MIT risk domain (`mit-risk-domain:*`), assigned by a model at
-the source. It covers 79% of landmark entries. We plan to turn it into a proper field: see the
-[taxonomy review of 2026-12-25](audits/taxonomy-review-2026-12-25.md), which also covers the taxonomies we looked at and did not add.
+**MIT AI risk domains.** The [MIT AI Risk Repository](https://airisk.mit.edu/risks) sorts AI risks into seven domains. We copy the label
+that the AI Incident Database gives its incidents into `mit_risk_domains`. A model assigned the labels there and we have not checked
+them. The older `mit-risk-domain:*` tags stay for one more release. It is a companion set, not one of the six taxonomies above. Values
+and limits: [data dictionary](DATA_DICTIONARY.md#mit-risk-domains-mit_risk_domains).
+
+The [taxonomy review of 2026-12-25](audits/taxonomy-review-2026-12-25.md) covers the taxonomies we looked at and did not add.
 
 ---
 

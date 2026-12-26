@@ -327,6 +327,18 @@ were done with AI assistance. The evidence for every case, including the ones no
 | Action | **Ingest, separate field, facts only.** The ratings never feed `severity` or any other field. Remove the field and the exception if MIT objects; replace the fetch if MIT publishes an export. |
 | Date-checked | 2026-12-23 (licence declaration, robots.txt, address); 2026-12-24 (robots.txt again). Ratings fetched 2026-12-25 and 2026-12-26. All dates UTC. |
 
+### 1.13 MIT AI Risk Repository domain names (MIT AI Risk Initiative) — added 2026-12-25 (D222)
+*Used by:* `scripts/mit_risk_domains.py`, for the `mit_risk_domains` field; also behind the older `mit-risk-domain:*` tags. Nothing is fetched from MIT: the label on each incident comes from the AI Incident Database snapshot (section 1.2a).
+
+| Field | Value |
+|---|---|
+| License | **CC BY 4.0.** The footer of `airisk.mit.edu` and of `airisk.mit.edu/risks` reads: *"Data from the AI Risk Initiative is licensed under CC BY 4.0"*. The second page is the one that presents the repository and its taxonomies. |
+| Scrape-permitted | **Not applicable.** No automated fetch. |
+| Redistribute-verbatim | **Domain numbers and names only.** No definition, subdomain or risk entry is copied. |
+| Relicense-compatible | **YES with attribution** (the project's position on CC BY 4.0 material in a CC BY-SA 4.0 collection; not legal advice). The labels themselves are AIID data under CC BY-SA 4.0. |
+| Action | **Attribute.** MIT asks users to cite Slattery et al. (2026), *Patterns* 7(5), 101517, https://doi.org/10.1016/j.patter.2026.101517. The credit is in `NOTICE-DATA`, `.reuse/dep5` and the Hugging Face card. |
+| Date-checked | 2026-12-25 (both pages). |
+
 ## 2. Vulnerability / advisory sources
 
 ### 2.1 CISA Known Exploited Vulnerabilities (KEV) catalog

@@ -34,6 +34,7 @@ Every incident in [`data/incidents.json`](../data/incidents.json) follows
 | `category` **R** | enum | `real-world`, `research`, `research-demonstrated`, `red-team`, `vulnerability-disclosure`, `threat-report`, `policy`, `regulatory`, `report`. |
 | `severity` **R** | enum | `Critical`, `High`, `Medium`, `Low`, `Info`. |
 | `harm_severity` | object[] | Direct-harm ratings copied from the MIT AI Incident Tracker, one record per AIID id on the entry. **Model-generated upstream, not reviewed by this project, not comparable with `severity`, and never an input to it.** Absence means no ratings were imported, not that there was no harm. Shape and limits: [MIT harm-severity ratings](#mit-harm-severity-ratings-harm_severity) below. |
+| `mit_risk_domains` | object[] | MIT AI risk domain of each AIID incident on the entry, copied from AIID. **Assigned by a model upstream and not checked by this project.** Absence means no label was given, not that no domain fits. Shape and limits: [MIT risk domains](#mit-risk-domains-mit_risk_domains) below. |
 | `attack_vector` | string | Controlled vocabulary (see schema `examples`): `prompt-injection`, `rce`, `data-exfiltration`, `deepfake`, `privacy-violation`, `algorithmic-bias`, `csam-generation`, `unsafe-advice`, `other`, … |
 | `affected` | string | Vendor / product / organization / system affected (free text). |
 | `impact` | string | Real-world consequence summary. |
@@ -371,6 +372,48 @@ without a record has no imported ratings.
 **Verify.** `python scripts/validate.py` checks the shape, the record order, and that every
 `aiid_id` is in `source_ids`. `python -m pytest tests/test_harm_severity.py` shows each rule
 rejecting a bad record.
+
+## MIT risk domains (`mit_risk_domains`)
+
+The MIT AI Risk Repository sorts AI risks into seven domains. The AI Incident Database (AIID)
+publishes a domain for its incidents, and this field copies it (user ruling D222).
+
+**Limits.**
+- An automated classifier assigned the labels upstream. **This project has not checked them.**
+- Only entries whose AIID incident has a label carry the field. No domain is guessed for other
+  entries, so **absence means no label was given**, not that no domain fits.
+- The field never feeds `severity`, `corpus`, `tier`, `quality_tier`, `confidence`, `attack_vector`,
+  tags or any taxonomy code. `corpus` does use an older, frozen copy of the same AIID labels
+  (`ingest/pins/aiid_mit_domain.json`), so agreement between the two is not independent evidence.
+- AIID re-runs its classifier, so a label can change in a weekly refresh. While the tags stay, that moves
+  `updated`, because the tag changes too. The field on its own does not move it.
+
+**Shape.** An array with one record per labelled AIID id, in ascending order. An entry that covers
+several AIID incidents has several records, and their domains can differ.
+
+| Key | Type | Notes |
+|---|---|---|
+| `aiid_id` | integer | The incident labelled: 23 means the `AIID-23` element of `source_ids`. |
+| `domain` | enum | MIT's domain number and name, from the list below. |
+
+| Domain |
+|---|
+| `1. Discrimination and Toxicity` |
+| `2. Privacy & Security` |
+| `3. Misinformation` |
+| `4. Malicious Actors & Misuse` |
+| `5. Human-Computer Interaction` |
+| `6. Socioeconomic & Environmental Harms` |
+| `7. AI system safety, failures, and limitations` |
+
+The names are spelled as in AIID's own data (`Risk Domain` in the snapshot of 2026-09-28, checked on 2026-12-25).
+
+**Where it appears.** The full JSON and the Hugging Face export. The `mit-risk-domain:*` tags hold
+the same labels without the AIID id. They stay for one more release; use the field instead.
+
+**Verify.** `python scripts/validate.py` checks that every entry has exactly the labels in the
+committed AIID snapshot. `python -m pytest tests/test_mit_risk_domains.py` shows it rejecting a
+missing, extra and wrong domain.
 
 ## Reported impact (`cia`, `compliance`, `losses`)
 

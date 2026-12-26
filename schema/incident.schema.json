@@ -275,6 +275,32 @@
         }
       }
     },
+    "mit_risk_domains": {
+      "type": "array",
+      "description": "The MIT AI Risk Repository domain of each AI Incident Database (AIID) incident on this entry, copied from the label AIID publishes, one record per labelled AIID id. ASSIGNED BY A MODEL UPSTREAM: an automated classifier chose the label and this project has not checked it. Copied only where AIID gives a label, never guessed for another entry (user ruling D222). NEVER AN INPUT to `severity`, `corpus`, `tier`, `quality_tier`, `confidence`, `attack_vector`, tags or any taxonomy code. (`corpus` does use an older, frozen copy of the same AIID labels, so the two are not independent.) Absence means no label was given, NOT that the incident fits no domain. Records are in ascending `aiid_id` order without repeats, and match the committed AIID snapshot exactly (scripts/validate.py::check_mit_risk_domains). The `mit-risk-domain:*` tags hold the same labels without the AIID id and stay for one more release.",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["aiid_id", "domain"],
+        "additionalProperties": false,
+        "properties": {
+          "aiid_id": { "type": "integer", "minimum": 1, "description": "The AIID incident the label belongs to: 23 means the `AIID-23` element of `source_ids`." },
+          "domain": {
+            "type": "string",
+            "description": "MIT's domain number and name. scripts/mit_risk_domains.py::DOMAINS holds the same list.",
+            "enum": [
+              "1. Discrimination and Toxicity",
+              "2. Privacy & Security",
+              "3. Misinformation",
+              "4. Malicious Actors & Misuse",
+              "5. Human-Computer Interaction",
+              "6. Socioeconomic & Environmental Harms",
+              "7. AI system safety, failures, and limitations"
+            ]
+          }
+        }
+      }
+    },
     "quality_tier": {
       "type": "string",
       "description": "How well-vetted the entry is. `curated` = hand-written or maintainer-reviewed; `reviewed` = sourced from a maintained research catalogue; `auto` = bulk-ingested.",

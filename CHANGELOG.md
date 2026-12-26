@@ -26,6 +26,11 @@ ingest expansions, patch bumps for routine refreshes and bug fixes.
 - **`confidence`:** an entry tagged `ai-evidence:suspected` is now `medium` at most. This lowers six entries from `high`: Allstate, ChatPlus, CSG Forte, Ivanti, the US government campaign and Wyoming.
 - **Notta (INC-17722):** an attack took this AI transcription service offline for about two days. No source says AI was used in the attack or that an AI component was reached.
 
+### Added - MIT AI risk domains in a new field, `mit_risk_domains` (plan U13, ruling D222)
+
+- 1,687 entries carry the MIT risk domain that the AI Incident Database gives their incidents, one record per incident. A model assigned the labels upstream and we have not checked them. No domain is guessed for other entries, so absence means no label was given.
+- The field feeds no other field. The `mit-risk-domain:*` tags hold the same labels and stay for one more release; switch filters to the field. See `docs/DATA_DICTIONARY.md`.
+
 ### Added - schema fields `cia`, `compliance` and `losses` (ruling D215)
 
 - Three optional fields for what a source reports about one incident's impact: whether confidentiality, integrity or availability was affected, which laws or regimes are named, and which of 12 loss types occurred. Each statement links to one of the entry's references.

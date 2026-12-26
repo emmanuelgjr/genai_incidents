@@ -122,6 +122,9 @@ Key fields per record (full reference in the data dictionary):
   says nothing about vetting level. Cite the landmark count, not the corpus total,
   when you mean "headline incidents"
 - `corpus` — `security` or `ai-harm`
+- `mit_risk_domains` — MIT AI risk domain of each AI Incident Database incident on the row, copied
+  from that database. A model assigned it upstream and nobody here has checked it. Null means no
+  label was given, not that no domain fits
 - `label_method` — how each label was assigned: `source-provided`, `rule`, `mapping-table`,
   `default`, `override` (or `assisted`, reserved). One method per scalar label and one per value
   of each list label, aligned with that list (`label_method.owasp_llm[i]` is about `owasp_llm[i]`).
@@ -263,14 +266,19 @@ method and purpose differ, and only entries that cite an AI Incident Database in
 of the 13 category names are based on the CSET AI Harm Taxonomy. See `NOTICE-DATA` (shipped in this repository)
 and `docs/SOURCE_LICENSES.md` §1.12 in the source repository.
 
+The seven domain names in **`mit_risk_domains`** are from the **MIT AI Risk Repository** (MIT AI Risk
+Initiative, airisk.mit.edu/risks), CC BY 4.0. Credit: Slattery et al. (2026), "The AI risk repository",
+*Patterns* 7(5), https://doi.org/10.1016/j.patter.2026.101517. The label on each incident comes from
+the AI Incident Database (CC BY-SA 4.0). See `NOTICE-DATA` and `docs/SOURCE_LICENSES.md` §1.13.
+
 **AVID**'s MIT copyright and permission notice (`NOTICE-DATA`; `docs/SOURCE_LICENSES.md`
 §6.1) must likewise accompany copies of AVID-derived content.
 
 `NOTICE-DATA`, `LICENSE-DATA`, `LICENSES/Apache-2.0.txt` and `LICENSES/CC-BY-4.0.txt` ship in this repository beside
 `incidents.jsonl`, byte-identical to the source repository's files and listed in
 `SHA256SUMS`. They carry the MITRE CVE Terms of Use notice, the AVID MIT notice, the
-hackingincidents.ai MIT notice, the swarmproof/agent-postmortems CC BY 4.0 notice, the MIT AI Incident Tracker CC BY 4.0
-attribution, the Apache-2.0
+hackingincidents.ai MIT notice, the swarmproof/agent-postmortems CC BY 4.0 notice, the MIT AI Incident Tracker and
+MIT AI Risk Repository CC BY 4.0 attributions, the Apache-2.0
 notices for MITRE ATLAS and garak text, and the NVD API and GitHub Advisory Database (CC BY 4.0) notices, which must accompany any
 copy of the rows they cover. Row-level `content_license` markers are a convenience, not
 the mechanism: rows carrying NVD, GitHub Advisory Database or OSV text may carry none.

@@ -51,8 +51,9 @@ the OWASP Top 10 for LLM Applications and the OWASP Gen AI incident
 round-ups (CC BY-SA 4.0 attribution; see the OWASP paragraphs below),
 the AIAAIC Repository, the AI Incident Database (AIID), the OECD AI
 Incidents and Hazards Monitor (AIM), the hackingincidents.ai ledger
-(MIT, attribution; facts and links only), the MIT AI Incident Tracker
-(CC BY 4.0 as declared, attribution; ratings only), and the swarmproof/agent-postmortems
+(MIT, attribution; facts and links only), the MIT AI Risk Initiative
+(CC BY 4.0 as declared, attribution; AI Incident Tracker ratings and the
+AI Risk Repository's seven domain names only), and the swarmproof/agent-postmortems
 records (CC BY 4.0, attribution; facts and links only).
 The NVD API is listed separately: NVD asks for a displayed notice, which
 is reproduced below; it is a request in the NVD terms of use, not a
@@ -277,6 +278,23 @@ category names are based on the CSET AI Harm Taxonomy (Center for
 Security and Emerging Technology, Georgetown University); only the names
 are used, not its definitions. No endorsement by MIT or CSET is implied.
 See docs/SOURCE_LICENSES.md (sections 1.12 and 3.2).
+
+MIT AI Risk Repository (MIT AI Risk Initiative). The seven domain names in
+the mit_risk_domains field, and in the mit-risk-domain tags, are from the
+Domain Taxonomy of the MIT AI Risk Repository, https://airisk.mit.edu/risks .
+MIT's site states "Data from the AI Risk Initiative is licensed under CC BY
+4.0", https://creativecommons.org/licenses/by/4.0/ (legal code in
+LICENSES/CC-BY-4.0.txt). Attribution, as MIT asks:
+Slattery, P., Saeri, A. K., Grundy, E. A. C., Graham, J.,
+Noetel, M., Uuk, R., Dao, J., Pour, S., Casper, S., & Thompson, N. (2026).
+"The AI risk repository: A meta-review, database, and taxonomy of risks
+from artificial intelligence." Patterns, 7(5), 101517.
+https://doi.org/10.1016/j.patter.2026.101517
+Changes made: only the domain numbers and names are used, in the spelling
+of the AI Incident Database (AIID); no definition, subdomain or risk is
+copied. The label on each incident comes from AIID, not from MIT: a model
+assigned it, and this project has not checked it. No endorsement by MIT
+or AIID is implied. See docs/SOURCE_LICENSES.md (sections 1.2a and 1.13).
 
 OWASP Top 10 for Agentic Applications (ASI). The risk codes ASI01-ASI10
 and the ten risk names are from "OWASP Top 10 For Agentic Applications
@@ -506,7 +524,7 @@ AIID). For eleven of the other twelve (MITRE ATLAS, garak, the CVE
 Program, the GitHub Advisory Database, AVID, the OWASP Top 10 for Agentic Applications, OWASP GenAI
 Data Security Risks and Mitigations, the OWASP Top 10 for LLM
 Applications, the hackingincidents.ai ledger, the swarmproof/agent-postmortems records and, as
-declared, the MIT AI Incident Tracker), the grant covers the material reproduced
+declared, the MIT AI Risk Initiative), the grant covers the material reproduced
 (for the OWASP mapping files, subject to the OWASP attribution above), and the
 obligation is attribution or a notice that accompanies copies. Some
 rows also carry a row-level content_license marker as a convenience:

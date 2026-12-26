@@ -75,7 +75,7 @@ Comment: This dataset aggregates entries from many upstream sources, each
  CVE Program, the GitHub Advisory Database, AVID, the OWASP Top 10 for Agentic Applications, OWASP
  GenAI Data Security Risks and Mitigations, the OWASP Top 10 for LLM
  Applications, the hackingincidents.ai ledger, the swarmproof/agent-postmortems records and, as
- declared, the MIT AI Incident Tracker), the grant (for the five OWASP
+ declared, the MIT AI Risk Initiative), the grant (for the five OWASP
  mapping files, the attribution stanzas below) covers the material reproduced, and the obligation is attribution or a notice that accompanies copies.
  Some rows also carry a row-level content_license marker as a
  convenience: rows whose surviving text came from the CVE Program's
@@ -167,6 +167,14 @@ Comment: This dataset aggregates entries from many upstream sources, each
  Tracker, MIT AI Risk Initiative (airisk.mit.edu/ai-incident-tracker), CC BY
  4.0"; category names also credited to the CSET AI Harm Taxonomy. The notice is
  in NOTICE-DATA. See docs/SOURCE_LICENSES.md sections 1.12 and 3.2.
+ .
+ The seven domain names in the mit_risk_domains field and the mit-risk-domain
+ tags are from the MIT AI Risk Repository (MIT AI Risk Initiative,
+ airisk.mit.edu/risks), used under CC BY 4.0. Attribution: Slattery et al.
+ (2026), "The AI risk repository", Patterns, 7(5), 101517,
+ https://doi.org/10.1016/j.patter.2026.101517. The label on each incident
+ comes from the AI Incident Database. The full notice is in NOTICE-DATA. See
+ docs/SOURCE_LICENSES.md section 1.13.
 
 Files: mappings/owasp_asi_top10.json
 Copyright: OWASP Gen AI Security Project (risk codes and names)
