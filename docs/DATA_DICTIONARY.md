@@ -385,7 +385,8 @@ publishes a domain for its incidents, and this field copies it (user ruling D222
 - The field never feeds `severity`, `corpus`, `tier`, `quality_tier`, `confidence`, `attack_vector`,
   tags or any taxonomy code. `corpus` does use an older, frozen copy of the same AIID labels
   (`ingest/pins/aiid_mit_domain.json`), so agreement between the two is not independent evidence.
-- AIID re-runs its classifier, so a label can change in a weekly refresh. That does not move `updated`.
+- AIID re-runs its classifier, so a label can change in a weekly refresh. While the tags stay, that moves
+  `updated`, because the tag changes too. The field on its own does not move it.
 
 **Shape.** An array with one record per labelled AIID id, in ascending order. An entry that covers
 several AIID incidents has several records, and their domains can differ.
