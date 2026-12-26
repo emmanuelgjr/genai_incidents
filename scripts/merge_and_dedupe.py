@@ -206,7 +206,8 @@ def _derive_purls(entry: dict) -> list[str]:
 def _derive_tier(entry: dict) -> str:
     """Two-tier split: the LANDMARK set (the headline-citation set) vs the
     comprehensive FEED. landmark = rows that are hand-curated, catalogued in
-    the AI Incident Database (`aiid_id`), or AI-harm cases; feed = every other
+    the AI Incident Database (`aiid_id`), AI-harm cases, or attack cases each
+    checked against original reporting (`CASE-` source ids, D216); feed = every other
     row, mainly the CVE/GHSA/OSV advisory stream plus OECD-sourced rows. (The `real-world` *category* is deliberately
     NOT used — it also tags exploited CVEs, which belong in the feed.) Headline
     claims should cite the landmark count, not the raw total.
@@ -231,7 +232,8 @@ def _derive_tier(entry: dict) -> str:
     record, and §5 is a description of it, not a specification."""
     if (entry.get("quality_tier") == "curated"
             or entry.get("aiid_id")
-            or entry.get("corpus") == "ai-harm"):
+            or entry.get("corpus") == "ai-harm"
+            or any(str(s).startswith("CASE-") for s in entry.get("source_ids") or [])):
         return "landmark"
     return "feed"
 
@@ -241,13 +243,15 @@ def _derive_confidence(entry: dict) -> str:
       high   = curated/reviewed tier, OR 2+ distinct sources AND a CVE;
       medium = 2+ distinct sources, OR has a CVE / CVSS score;
       low    = a single auto-tier source with no CVE.
+    An entry tagged ``ai-evidence:suspected`` is capped at medium (D218): its
+    sources were checked, but the AI role they report is not established.
     A rule, not an opinion — disputable via the corrections process."""
     n_src = len(entry.get("source_ids") or [])
     has_cve = bool(entry.get("cve_ids"))
     has_cvss = entry.get("cvss_score") is not None
     tier = entry.get("quality_tier")
     if tier in ("curated", "reviewed") or (n_src >= 2 and has_cve):
-        return "high"
+        return "medium" if "ai-evidence:suspected" in (entry.get("tags") or []) else "high"
     if n_src >= 2 or has_cve or has_cvss:
         return "medium"
     return "low"

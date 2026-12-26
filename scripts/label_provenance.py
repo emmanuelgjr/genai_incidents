@@ -235,7 +235,7 @@ def adopt_published(entry: dict) -> None:
 HAND_CURATED = frozenset({
     "aiaaic_incidents.json", "aiid_incidents.json", "arxiv_incidents.json",
     "atlas_incidents.json", "avid_owasp_incidents.json", "cve_incidents.json",
-    "research_incidents.json", "threat_reports_incidents.json",
+    "research_incidents.json", "threat_reports_incidents.json", "ai_attack_cases_2026.json",
 })
 
 # The CVE-family and AIAAIC tables are read LIVE from the ingest scripts (merge_and_dedupe.py

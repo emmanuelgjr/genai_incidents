@@ -7,10 +7,24 @@ ingest expansions, patch bumps for routine refreshes and bug fixes.
 
 ## [Unreleased]
 
-### Added - schema field `harm_severity` (plan U6, ruling D210)
+### Added - MIT harm ratings in a new field, `harm_severity` (plan U6, ruling D210)
 
 - An optional field for the MIT AI Incident Tracker's 13 direct harm ratings and its highest score, one record per AI Incident Database id. The ratings are model-generated upstream, not reviewed by us, not comparable with `severity`, and never an input to it. See `docs/DATA_DICTIONARY.md`.
-- This change adds the schema, the validator rule and the documentation only. It changes no entry.
+- 1,688 entries carry ratings for 1,769 AIID incidents, fetched on 2026-12-25 and 2026-12-26 (UTC). No other field changes on any entry.
+
+### Added - 21 incidents from late 2026 where AI was the attacker's tool or the target (D215)
+
+- INC-17701 to INC-17721. They include the attacks on the UK Department for Work and Pensions, Allstate, Interbank and Ivanti, the campaign against about 80 US government bodies, and the breaches that exposed Uber and Notion AI data through Fireworks AI.
+- **Who says AI was used:** usually the victim or an authority, without published technical evidence. The tag `ai-evidence:suspected` marks the cases where even that party hedges. `ai-evidence:stated-by-source` means stated as fact, not proven.
+- **Severity is a placeholder** (`Medium`, method `default`), because no source rates these cases.
+- INC-17591 (European Commission) gains sources; nothing else on it changes apart from its dates of update.
+- Of 27 candidates checked, 22 were imported as 21 entries, 1 was already here, 3 are on hold and 1 was rejected. (Notta was imported afterwards; see the next section.) Record: `docs/audits/import-ai-attack-cases-2026-12-25.json`.
+
+### Changed - checked attack cases count as landmark (D216, D218)
+
+- **`tier`:** the 21 cases above move from `feed` to `landmark`, and so does Notta (new, INC-17722). The published landmark count rises by 22. No other entry's tier changes. The rule: any entry with a `source_ids` value starting `CASE-`.
+- **`confidence`:** an entry tagged `ai-evidence:suspected` is now `medium` at most. This lowers six entries from `high`: Allstate, ChatPlus, CSG Forte, Ivanti, the US government campaign and Wyoming.
+- **Notta (INC-17722):** an attack took this AI transcription service offline for about two days. No source says AI was used in the attack or that an AI component was reached.
 
 ### Added - schema fields `cia`, `compliance` and `losses` (ruling D215)
 

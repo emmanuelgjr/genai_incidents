@@ -537,6 +537,35 @@ that introduces it** (invariants 5 and 10).
   the request outside the helper was the assistant's choice and was not part of that approval. No script or workflow
   repeats it.
 
+### 5. One-time reads of news, victim and vendor pages (2026-12-25, D215; HTTP, outside the shared fetch helper)
+
+- **What:** public pages read on one day to check 27 candidate incidents before import, some of them with more than one tool. The sources used are listed per case in
+  `docs/audits/import-ai-attack-cases-2026-12-25.json`. The lead list, `nigelwalsh.com/cyber`, was also read. No script or workflow
+  repeats any of this.
+- **How:** AI research agents used a web-reading tool, whose requests were not counted (whether it checks robots.txt or how it
+  identifies itself is not known), and:
+  - a Python script sending `research-reader/1.0`: 50 page requests and 51 for robots.txt;
+  - a Python script sending `Mozilla/5.0 (compatible; source-check/1.0)`: about 120 requests, about 64 of them for pages;
+  - `curl` with its default User-Agent: 34 page requests to 29 sites. Redirects brought that to about 90, about 50 of them a
+    redirect loop at `staradvertiser.com`.
+- **robots.txt:** both scripts checked it for each site and skipped disallowed pages, but went ahead when the file could not be read
+  because of some errors (for `source-check/1.0`, also a timeout). The `curl` requests did not check it at all, and neither did the
+  download of one company statement (a PDF).
+- **Identification and pacing:** no script or `curl` request carried a project name or a contact address. The `curl` requests ran one after another with
+  no set delay.
+- **Pages opened after a refusal:** `bleepingcomputer.com`, `theregister.com`, `expreso.com.pe` and `rocket-boys.co.jp` had refused the
+  web-reading tool and were then opened with a script or `curl`. `computerweekly.com` was also tried again with `curl`, which it
+  blocked. That should not have happened.
+- **Pages opened by one tool and refused to another:** the web-reading tool opened a filing at `sec.gov`, which blocked `curl`, and a page
+  at `lainyzine.com`, whose robots.txt disallows it for the script.
+- **Other sites that refused `curl` or a script:** `socradar.io`, `govinfosecurity.com`, `darkreading.com`, `fourweekmba.com`,
+  `esecurityplanet.com`, `topclassactions.com`, `marketscreener.com` and one page at `chapro.jp`. robots.txt at `cjlogistics.com`
+  disallowed a notice for the script.
+- **Effect on the data:** none of the sites in the last three points is cited as a source, and no published fact rests on a page from
+  them. `tests/test_ai_attack_cases.py` checks the citations.
+- **Status: a disclosed exception to invariant 5, not a precedent.** The user approved checking and importing the cases. How the pages
+  were read was the assistant's choice and was not part of that approval.
+
 ### Scoping note: excluded from this register
 
 `scripts/persist_refresh_state.sh:66`'s own `git clone` (invoked from

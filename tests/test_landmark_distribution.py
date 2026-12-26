@@ -108,6 +108,9 @@ def _predicate_from(criteria: list[dict]):
             if "equals" in c:
                 if value == c["equals"]:
                     return "landmark"
+            elif "any_starts_with" in c:
+                if any(str(v).startswith(c["any_starts_with"]) for v in value or []):
+                    return "landmark"
             elif c.get("present") and value:
                 return "landmark"
         return "feed"
@@ -121,6 +124,7 @@ _TRUTH_TABLE_DOMAIN = {
     "aiid_id": [None, 1234],
     "corpus": ["security", "ai-harm", None],
     "category": ["real-world", "vulnerability-disclosure", None],
+    "source_ids": [None, ["CVE-2026-1"], ["CASE-2026-x"], ["CVE-2026-1", "CASE-2026-x"], ["XCASE-1"]],
 }
 
 

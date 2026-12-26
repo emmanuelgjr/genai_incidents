@@ -1,6 +1,6 @@
 # Draft: impact, compliance and loss types, and AI incidents we are missing
 
-**Two-layer design approved 2026-12-25 (D215). The profile table still needs the user's check. Nothing here is in the dataset yet.** The profiles in section 3 are a first
+**Two-layer design approved 2026-12-25 (D215). The 12 loss types and their descriptions are the user's own work (confirmed 2026-12-25). The profile table was checked and revised the same day. Nothing here is in the dataset yet.** The profiles in section 3 are a first
 proposal written by an AI assistant, not measured results.
 
 ## 1. What to add
@@ -34,34 +34,65 @@ filled in automatically. Someone has to open the source.
 Rules: up to six per profile, strongest first; each is Primary (usually caused) or Secondary (some cases); one line on how;
 names exactly as written.
 
-## 3. Loss profile and CIA by attack type
+## 3. Loss profile, CIA and compliance by attack type
 
 C is confidentiality, I integrity, A availability. For false or harmful AI output, I means the output cannot be trusted.
 
-| Attack type | CIA | Loss types |
-|---|---|---|
-| `data-exfiltration`, `info-disclosure` | C | **Privacy liability** (Primary): People whose data was taken can claim.<br>**Breach response costs** (Primary): Someone must investigate, notify and rotate credentials.<br>**Regulatory fines and penalties** (Secondary): Personal data loss can trigger enforcement.<br>**Intellectual property loss** (Secondary): The stolen data may be source code, prompts or trade secrets.<br>**Fraud and extortion** (Secondary): Stolen data is used for ransom demands. |
-| `privacy-violation` | C | **Regulatory fines and penalties** (Primary): Unlawful collection or use of personal data draws regulators.<br>**Privacy liability** (Primary): Affected people sue, often as a group.<br>**Reputational harm** (Secondary): Public surveillance stories cost trust. |
-| `prompt-injection`, `indirect-prompt-injection` | C I | **Breach response costs** (Primary): The exposure must be traced and access revoked.<br>**Privacy liability** (Secondary): The model hands over personal data it can read.<br>**Third-party liability** (Secondary): The system acts wrongly for a customer.<br>**Intellectual property loss** (Secondary): Internal documents leave through the model. |
-| `jailbreak` | I | **Reputational harm** (Primary): Harmful output is published as the brand's own.<br>**Content and media liability** (Secondary): The output defames someone or copies protected work. |
-| `tool-abuse`, `agent-hijack` | I A | **Data and model restoration** (Primary): The agent deletes or changes data that must be rebuilt.<br>**Business interruption** (Primary): Work stops while systems are restored.<br>**Third-party liability** (Secondary): A wrong action harms a customer or partner.<br>**Fraud and extortion** (Secondary): A hijacked agent moves money or credentials. |
-| `rce`, `command-injection`, `deserialization`, `sandbox-escape` | C I A | **Breach response costs** (Primary): Full compromise needs forensics and a rebuild.<br>**Business interruption** (Primary): Systems are taken offline.<br>**Fraud and extortion** (Secondary): Access is used for ransomware or theft.<br>**Data and model restoration** (Secondary): Models and data must be re-validated.<br>**Intellectual property loss** (Secondary): Models and code can be copied. |
-| `auth-bypass` | C I | **Breach response costs** (Primary): Every account and key reached must be reviewed.<br>**Privacy liability** (Secondary): Other customers' data was readable.<br>**Fraud and extortion** (Secondary): Accounts are taken over. |
-| `dos` | A | **Business interruption** (Primary): The service is down.<br>**Contractual penalties** (Secondary): Missed service levels lead to credits.<br>**Supplier business interruption** (Secondary): Customers of the provider lose service too. |
-| `supply-chain`, `malware`, `backdoor` | C I A | **Breach response costs** (Primary): Every install must be found and cleaned.<br>**Supplier business interruption** (Primary): The compromise is at a supplier.<br>**Data and model restoration** (Secondary): Affected models and builds must be replaced.<br>**Third-party liability** (Secondary): Customers were infected through the product. |
-| `model-poisoning`, `memory-poisoning` | I | **Data and model restoration** (Primary): Data must be cleaned and the model retrained.<br>**Third-party liability** (Secondary): Wrong outputs harm customers.<br>**Business interruption** (Secondary): The system is withdrawn while it is checked. |
-| `model-theft`, `model-extraction` | C | **Intellectual property loss** (Primary): The model is copied. |
-| `deepfake` | I | **Fraud and extortion** (Primary): A cloned face or voice obtains money.<br>**Reputational harm** (Primary): The person or brand shown is damaged.<br>**Content and media liability** (Secondary): The tool or platform faces claims over the content. |
-| `misinformation` | I | **Reputational harm** (Primary): The publisher or the subject loses trust.<br>**Content and media liability** (Secondary): False statements about people lead to defamation claims. |
-| `hallucination` | I | **Third-party liability** (Primary): A customer acts on a wrong answer.<br>**Content and media liability** (Secondary): The invented statement defames someone.<br>**Reputational harm** (Secondary): Public errors cost trust. |
-| `unsafe-advice` | I | **Third-party liability** (Primary): A user is hurt after following the output.<br>**Regulatory fines and penalties** (Secondary): Consumer or child-safety regulators act.<br>**Reputational harm** (Secondary): Serious harm draws wide coverage. |
-| `algorithmic-bias` | I | **Third-party liability** (Primary): People wrongly refused or flagged claim damages.<br>**Regulatory fines and penalties** (Primary): Discrimination law applies.<br>**Reputational harm** (Secondary): Public findings of bias cost trust. |
-| `csam-generation` | I | **Regulatory fines and penalties** (Primary): Authorities act against the provider.<br>**Content and media liability** (Primary): Victims claim over the content.<br>**Reputational harm** (Secondary): Partners and app stores withdraw. |
-| `phishing` | C | **Fraud and extortion** (Primary): Money or account access is stolen.<br>**Breach response costs** (Secondary): Accounts must be reset and reviewed. |
-| `xss`, `ssrf`, `sql-injection`, `path-traversal` | C I | **Breach response costs** (Primary): Reachable data and accounts must be reviewed.<br>**Privacy liability** (Secondary): Personal data was readable. |
+**Revised 2026-12-25 after a check against the data.** The first version followed the rules in section 2 but had gaps:
 
-`other`, `insider` and `adversarial-input` get no profile: they are too mixed. More than half of the landmark entries are
-`other`, so a better attack type matters more than a longer table.
+- It had no compliance column, although compliance was part of the request.
+- It did not say who bears the loss. In a deepfake scam that is the person deceived, not the company that made the tool.
+- It left out `ransomware`, `membership-inference` and `model-inversion`, and it gave hijacked agents no confidentiality loss.
+- It missed likely losses, such as privacy claims over a cloned face or voice.
+
+**How far the data supports it.** A keyword count over the landmark entries supports two rows: 108 of 491 `deepfake` entries
+mention money or fraud, and 22 of 28 `unsafe-advice` entries mention death or injury. For the other types too few entries mention
+a loss to confirm or reject the row, so those rows are judgement. Publish the table as expert judgement, not as statistics.
+
+"Laws to check" names areas of law, not laws that were broken.
+
+| Area | Examples |
+|---|---|
+| data protection | GDPR, Swiss revDSG, CCPA, HIPAA, breach notification laws |
+| cybersecurity | NIS2, DORA |
+| AI rules | EU AI Act |
+| consumer and child safety | FTC Act, UK Online Safety Act |
+| equal treatment | Employment, credit and housing discrimination law |
+| content and copyright | Defamation, copyright, laws on intimate images |
+| payments and finance | PCI DSS, PSD2, anti-fraud rules |
+
+| Attack type | CIA | Who usually bears the loss | Loss types | Laws to check |
+|---|---|---|---|---|
+| `data-exfiltration`, `info-disclosure` | C | Operator | **Privacy liability** (Primary): People whose data was taken can claim.<br>**Breach response costs** (Primary): Someone must investigate, notify and rotate credentials.<br>**Regulatory fines and penalties** (Secondary): Personal data loss can trigger enforcement.<br>**Intellectual property loss** (Secondary): The stolen data may be source code, prompts or trade secrets.<br>**Fraud and extortion** (Secondary): Stolen data is used for ransom demands.<br>**Reputational harm** (Secondary): Customers learn that their data was taken. | data protection, cybersecurity |
+| `privacy-violation` | C | Operator | **Regulatory fines and penalties** (Primary): Unlawful collection or use of personal data draws regulators.<br>**Privacy liability** (Primary): Affected people sue, often as a group.<br>**Reputational harm** (Secondary): Public surveillance stories cost trust. | data protection, AI rules |
+| `membership-inference`, `model-inversion` | C | Operator | **Privacy liability** (Primary): Facts about people in the training data can be recovered.<br>**Regulatory fines and penalties** (Secondary): A model that reveals personal data can fall under data protection law. | data protection, AI rules |
+| `prompt-injection`, `indirect-prompt-injection` | C I | Operator | **Breach response costs** (Primary): The exposure must be traced and access revoked.<br>**Privacy liability** (Secondary): The model hands over personal data it can read.<br>**Third-party liability** (Secondary): The system acts wrongly for a customer.<br>**Intellectual property loss** (Secondary): Internal documents leave through the model. | data protection, cybersecurity |
+| `jailbreak` | I | Operator | **Reputational harm** (Primary): Harmful output is published as the brand's own.<br>**Content and media liability** (Secondary): The output defames someone or copies protected work.<br>**Third-party liability** (Secondary): Someone is harmed with help the system should have refused. | AI rules, consumer and child safety, content and copyright |
+| `tool-abuse`, `agent-hijack` | C I A | Operator | **Breach response costs** (Primary): Every action and credential the agent used must be traced.<br>**Data and model restoration** (Primary): The agent deletes or changes data that must be rebuilt.<br>**Business interruption** (Secondary): Work stops while systems are restored.<br>**Third-party liability** (Secondary): A wrong action harms a customer or partner.<br>**Fraud and extortion** (Secondary): A hijacked agent moves money or credentials.<br>**Privacy liability** (Secondary): The agent sends out personal data it can reach. | cybersecurity, data protection |
+| `rce`, `command-injection`, `deserialization`, `sandbox-escape` | C I A | Operator | **Breach response costs** (Primary): Full compromise needs forensics and a rebuild.<br>**Business interruption** (Primary): Systems are taken offline.<br>**Fraud and extortion** (Secondary): Access is used for ransomware or theft.<br>**Data and model restoration** (Secondary): Models and data must be re-validated.<br>**Intellectual property loss** (Secondary): Models and code can be copied.<br>**Privacy liability** (Secondary): Personal data on the system was readable. | cybersecurity, data protection |
+| `ransomware` | C I A | Operator | **Fraud and extortion** (Primary): The attacker demands payment.<br>**Business interruption** (Primary): Encrypted systems stop work.<br>**Data and model restoration** (Secondary): Data and models are restored from backup or rebuilt.<br>**Breach response costs** (Secondary): Forensics, legal advice and notification follow.<br>**Privacy liability** (Secondary): Data is often stolen before it is encrypted.<br>**Contractual penalties** (Secondary): Missed deliveries breach contracts. | cybersecurity, data protection |
+| `auth-bypass` | C I | Operator | **Breach response costs** (Primary): Every account and key reached must be reviewed.<br>**Privacy liability** (Secondary): Other customers' data was readable.<br>**Fraud and extortion** (Secondary): Accounts are taken over. | cybersecurity, data protection |
+| `dos` | A | Operator | **Business interruption** (Primary): The service is down.<br>**Contractual penalties** (Secondary): Missed service levels lead to credits.<br>**Supplier business interruption** (Secondary): Customers of the provider lose service too. | cybersecurity |
+| `supply-chain`, `malware`, `backdoor` | C I A | Operator and its customers | **Breach response costs** (Primary): Every install must be found and cleaned.<br>**Supplier business interruption** (Primary): The compromise is at a supplier.<br>**Data and model restoration** (Secondary): Affected models and builds must be replaced.<br>**Third-party liability** (Secondary): Customers were infected through the product.<br>**Contractual penalties** (Secondary): The supplier missed agreed security or service terms. | cybersecurity, data protection |
+| `model-poisoning`, `memory-poisoning` | I | Operator | **Data and model restoration** (Primary): Data must be cleaned and the model retrained.<br>**Third-party liability** (Secondary): Wrong outputs harm customers.<br>**Business interruption** (Secondary): The system is withdrawn while it is checked. | AI rules, cybersecurity |
+| `model-theft`, `model-extraction` | C | Operator | **Intellectual property loss** (Primary): The model is copied.<br>**Breach response costs** (Secondary): The access used to copy it must be found and closed. | cybersecurity |
+| `deepfake` | I | Person or firm deceived or shown; the platform | **Fraud and extortion** (Primary): A cloned face or voice obtains money.<br>**Reputational harm** (Primary): The person or brand shown is damaged.<br>**Content and media liability** (Secondary): The tool or platform faces claims over the content.<br>**Privacy liability** (Secondary): A real person's face or voice is used without consent.<br>**Regulatory fines and penalties** (Secondary): Regulators act on fake intimate images and unlabelled fakes. | content and copyright, AI rules, data protection, payments and finance |
+| `misinformation` | I | Publisher or subject | **Reputational harm** (Primary): The publisher or the subject loses trust.<br>**Content and media liability** (Secondary): False statements about people lead to defamation claims. | content and copyright, AI rules |
+| `hallucination` | I | Operator | **Third-party liability** (Primary): A customer acts on a wrong answer.<br>**Content and media liability** (Secondary): The invented statement defames someone.<br>**Regulatory fines and penalties** (Secondary): A court or regulator penalises a filing with invented content.<br>**Reputational harm** (Secondary): Public errors cost trust. | AI rules, consumer and child safety, content and copyright |
+| `unsafe-advice` | I | Operator | **Third-party liability** (Primary): A user is hurt after following the output.<br>**Regulatory fines and penalties** (Secondary): Consumer or child-safety regulators act.<br>**Reputational harm** (Secondary): Serious harm draws wide coverage. | consumer and child safety, AI rules |
+| `algorithmic-bias` | I | Operator | **Third-party liability** (Primary): People wrongly refused or flagged claim damages.<br>**Regulatory fines and penalties** (Primary): Discrimination law applies.<br>**Reputational harm** (Secondary): Public findings of bias cost trust. | equal treatment, AI rules, data protection |
+| `csam-generation` | I | Operator and platform | **Regulatory fines and penalties** (Primary): Authorities act against the provider.<br>**Content and media liability** (Primary): Victims claim over the content.<br>**Reputational harm** (Secondary): Partners and app stores withdraw. | consumer and child safety, content and copyright, AI rules |
+| `phishing` | C I | Person or firm deceived | **Fraud and extortion** (Primary): Money or account access is stolen.<br>**Breach response costs** (Secondary): Accounts must be reset and reviewed.<br>**Privacy liability** (Secondary): The stolen accounts hold personal data. | payments and finance, data protection, cybersecurity |
+| `xss`, `ssrf`, `sql-injection`, `path-traversal` | C I | Operator | **Breach response costs** (Primary): Reachable data and accounts must be reviewed.<br>**Privacy liability** (Secondary): Personal data was readable. | cybersecurity, data protection |
+
+"Operator" is the organisation that runs the affected system. For CVE entries, use the CIA values from the CVSS vector instead of
+this table.
+
+`other`, `insider`, `adversarial-input` and `evasion` get no profile: they are too mixed. More than half of the landmark entries
+are `other`, so a better attack type matters more than a longer table.
+
+**AI used by the attacker is not an attack type.** Many of the new cases are ordinary intrusions made faster with AI. Their losses
+follow from what happened (data theft, outage), so they need a separate marker for the role AI played.
 
 ## 4. Observed impact on an entry
 
@@ -78,6 +109,10 @@ CVSS already gives C, I and A for 6,916 entries. That is what a flaw could do, n
 the airline responsible for what its chatbot told a customer; no compliance regime.
 
 ## 5. AI incidents we are missing
+
+**Update, 2026-12-25 (later the same day):** all 27 have now been checked against original reporting. 22 are imported as 21
+entries in PR #179, 3 are on hold (Notta, Logz.io, CJ Logistics) and QANDA is rejected. The European Commission case was not missing:
+it is INC-17591. The list below is kept as first written.
 
 Found through Nigel Walsh's [Cyber Attack Tracker](https://nigelwalsh.com/cyber) (921 general cyber incidents, read once on
 2026-12-25). 44 mention AI. The tracker states no licence, so take no text, severity or figures from it: use it to find cases,

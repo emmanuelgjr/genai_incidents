@@ -115,7 +115,8 @@ Key fields per record (full reference in the data dictionary):
 - `references` — source URLs · `source_ids` — upstream provenance
 - `quality_tier` — `curated` / `reviewed` / `auto` (filter by vetting level)
 - `tier` — `landmark` (the headline-citation set: rows that are hand-curated, catalogued
-  in the AI Incident Database, or AI-harm cases) or `feed` (everything else: mostly
+  in the AI Incident Database, AI-harm cases, or attack cases each checked against original
+  reporting) or `feed` (everything else: mostly
   CVE/GHSA/OSV advisories, plus OECD AI Incidents and Hazards Monitor incident reports). A **different axis** from `quality_tier`, not a rename of it:
   most landmark rows qualify by being catalogued in the AI Incident Database, which
   says nothing about vetting level. Cite the landmark count, not the corpus total,

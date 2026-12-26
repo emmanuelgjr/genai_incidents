@@ -1,4 +1,10 @@
 {
   "schema": 1,
-  "declarations": []
+  "declarations": [
+    {
+      "field": "harm_severity",
+      "count": 1688,
+      "reason": "U6: MIT AI Incident Tracker ratings added to entries that cite an AIID incident (D210)"
+    }
+  ]
 }

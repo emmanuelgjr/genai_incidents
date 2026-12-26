@@ -297,7 +297,24 @@ Typhoon"), which are attributions by the vendor, not project inventions.
 
 ---
 
-### 1.11 MIT AI Incident Tracker harm-severity ratings (MIT AI Risk Initiative) — added 2026-12-24 (D209 evaluation, D210 ruling)
+### 1.11 AI attack cases checked against original reporting (`ingest/ai_attack_cases_2026.json`, 22 rows) — added 2026-12-25 (D215)
+*Ingested by:* **nothing.** Hand-curated file with no ingest script; `source_id` begins `CASE-2026-`. The research and the summaries
+were done with AI assistance. The evidence for every case, including the ones not imported, is in
+`docs/audits/import-ai-attack-cases-2026-12-25.json`.
+
+| Field | Value |
+|---|---|
+| License | **UNKNOWN (not read).** No publisher's terms were read for these rows. The sources are victim notices, regulators, vendors and news outlets, and their text is their own copyright by default. |
+| Scrape-permitted | N/A for the project: no script fetches these pages. The one-time reads are registered in `docs/INGESTION_CONDUCT.md`, egress register entry 5. |
+| Redistribute-verbatim | **NO claim.** Each row holds facts, a summary in the project's own words, and links. Reference titles are the publishers' headlines, shortened headlines or the project's own English versions of them. |
+| Relicense-compatible | **Accepted as facts + the project's own summary + a link**, the posture ruled for §1.7 and §1.8 (D98). Per-publisher terms UNKNOWN. |
+| Lead list | The cases were found through the tracker at `nigelwalsh.com/cyber`, which states no licence. **Nothing from it is in the dataset:** no text, severity or figures. It is not a source of any row. |
+| Action | User approved the import on 2026-12-25 (D215), and Notta later the same day (D218). |
+| Date-checked | 2026-12-25 |
+
+---
+
+### 1.12 MIT AI Incident Tracker harm-severity ratings (MIT AI Risk Initiative) — added 2026-12-24 (D209 evaluation, D210 ruling)
 *Ingested by:* `scripts/ingest_mit_harm_severity.py` (`--fetch` is the only network path and goes through the shared fetch helper; `--build` is offline). Source: `https://airi-echarts-visualizations.vercel.app/api/data/incidents`, upstream set `incidents-arcola`, one request per AIID incident that a published entry cites. Output: `ingest/mit_harm_severity.json`, which `merge_and_dedupe.py` attaches to existing entries as `harm_severity`. It adds no entry. Not part of `make ingest-all` or the weekly refresh.
 
 | Field | Value |
@@ -309,8 +326,6 @@ Typhoon"), which are attributions by the vendor, not project inventions.
 | Category names | The 13 names are MIT's. MIT says ten are based on the CSET AI Harm Taxonomy, whose repository carries no licence (section 3.2). The names are short factual labels, credited to both; no CSET or MIT definition is copied. **Ruled by the user on 2026-12-24:** publish the names with that credit, without asking CSET first. |
 | Action | **Ingest, separate field, facts only.** The ratings never feed `severity` or any other field. Remove the field and the exception if MIT objects; replace the fetch if MIT publishes an export. |
 | Date-checked | 2026-12-23 (licence declaration, robots.txt, address); 2026-12-24 (robots.txt again). All dates UTC. |
-
----
 
 ## 2. Vulnerability / advisory sources
 
