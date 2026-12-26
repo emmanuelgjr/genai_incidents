@@ -26,6 +26,14 @@ ingest expansions, patch bumps for routine refreshes and bug fixes.
 - **`confidence`:** an entry tagged `ai-evidence:suspected` is now `medium` at most. This lowers six entries from `high`: Allstate, ChatPlus, CSG Forte, Ivanti, the US government campaign and Wyoming.
 - **Notta (INC-17722):** an attack took this AI transcription service offline for about two days. No source says AI was used in the attack or that an AI component was reached.
 
+### Added - schema fields `cia`, `compliance` and `losses` (ruling D215)
+
+- Three optional fields for what a source reports about one incident's impact: whether confidentiality, integrity or availability was affected, which laws or regimes are named, and which of 12 loss types occurred. Each statement links to one of the entry's references.
+- A `losses` record says that a source reported the event, not that we measured a financial loss. `cost_stated` says whether the source mentions a cost (ruling D220).
+- `cia` keeps `observed` (a source says so) apart from `potential` (derived from the CVSS vector: what a flaw could do, not what happened).
+- A missing field means **not recorded**, not "no impact". See `docs/DATA_DICTIONARY.md`.
+- First records, on 22 of the 23 entries checked on 2026-12-25 (INC-17701 to INC-17722 and INC-17591). INC-17703 has none and INC-17719 has only a compliance record, because their sources only suggest an effect. What was left out, and why: `docs/audits/impact-records-2026-12-25.json`. The free-text `impact` field stays as it is.
+
 ### Fixed - severity on 1,181 entries rated by AIRI (plan U9)
 
 - **Cause:** AIRI scores severity from 1 (Negligible) to 5 (Catastrophic), and the importer read the score as 0 to 3. Minor cases were published as `High`, substantial ones as `Critical`, and the most severe ones often as `Medium`.

@@ -25,7 +25,8 @@ run and the numbered defects. Long evidence goes in `docs/audits/`. Archive this
 | U9 fix severity | **Merged** as `f9961d62` (#177), all 11 checks green on `77385e03`, main green on the merge. R2 gate: BOUNCE on `f47d6d46` (1: page read not in the access register), PASS on `77385e03`. 1,181 severities corrected, same ID set | Done |
 | D215 import and U10 landmark rule | **Merged** as `13c60ff2` (#181, contains #179), all 11 checks green on `d522b707`. R2 gates: #179 BOUNCE on `7dae41b3` (4: a refused source not disclosed, Ivanti did not mention AI, HelloFresh attack type, a licence sentence), PASS on `db610de4`, `8bcfbee0` and `e281aa05`; #181 PASS on `d522b707`. 22 new entries, INC-17701 to INC-17722 | Reviewer's wording notes go with the impact data |
 | U11 AIVSS pilot | Planned (D217) | After U12's schema |
-| U12 impact on every entry | Rule and first test written (D219). The attack-type table fails: loss predictions are close to chance | U6, then the impact fields |
+| U12 impact on every entry | Rule and first test merged as `fe22e28d` (#182). Fields built (#184). First sourced records ready: 22 entries, 32 CIA effects, 15 compliance records, 36 losses. R2 gate: BOUNCE on `6112b6c3` (4: INC-17717, INC-17704 and INC-17712 said more than the linked page; compliance definition, settled by D221) | One R2 gate on fields and records together, then the technical and rated levels |
+| U13 MIT risk domains as a field | Ruled (D222). 1,687 entries hold the label as a tag | Schema and build step, then R2 gate |
 
 ## Decisions waiting on the user
 
@@ -62,6 +63,12 @@ run and the numbered defects. Long evidence goes in `docs/audits/`. Archive this
   as an AI service that was the target. QANDA stays rejected; Logz.io and CJ Logistics stay on hold.
 - **D219, 2026-12-25 (user: "I want to apply to all entries, add to the rule and check robustness"):** impact applies to every entry,
   not only landmark (changes D215). Each record names its evidence level (plan U12).
+- **D220, 2026-12-25 (user: "yes, widen them"):** business interruption, supplier business interruption and breach response costs cover any
+  system, not only AI. The event is recorded when a source reports it, and `cost_stated` says whether the source mentions a cost.
+- **D221, 2026-12-25 (user: "keep them"):** a compliance record may name the authority that was notified or is acting when the source
+  names no law. We never fill in the law ourselves.
+- **D222, 2026-12-25 (user: "add the domains"):** MIT's AI risk domains become a field on the entries whose source already gives the
+  label, marked as assigned by a model and not checked by us. No domain is guessed for other entries.
 
 ## Open follow-ups
 

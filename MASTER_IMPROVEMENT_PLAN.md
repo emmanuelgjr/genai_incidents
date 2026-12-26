@@ -106,6 +106,12 @@ pass marks: `docs/specs/impact-on-every-entry-2026-12-25.md`.
 - **Done when:** every entry has a level; each published level meets its pass mark on entries not used to design it; the measured
   errors are published; and no surface presents a derived impact as something that happened.
 
+### U13 · MIT AI risk domains as a field (R2, small) · ruled 2026-12-25 (D222)
+Entries from the AI Incident Database carry MIT's risk domain only as a tag. Give it a proper field, filled only from the label the
+source gives.
+- **Done when:** every entry with the tag has the field and no other entry does; every surface says a model assigned it and we have
+  not checked it; the old tags stay for one release; and `docs/TAXONOMIES.md` lists it.
+
 ## Success, checked 2027-03-31
 
 | Measure | Now | Target |

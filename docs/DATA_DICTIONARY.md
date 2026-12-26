@@ -37,6 +37,9 @@ Every incident in [`data/incidents.json`](../data/incidents.json) follows
 | `attack_vector` | string | Controlled vocabulary (see schema `examples`): `prompt-injection`, `rce`, `data-exfiltration`, `deepfake`, `privacy-violation`, `algorithmic-bias`, `csam-generation`, `unsafe-advice`, `other`, … |
 | `affected` | string | Vendor / product / organization / system affected (free text). |
 | `impact` | string | Real-world consequence summary. |
+| `cia` | object | Whether confidentiality, integrity or availability was affected: `observed` (a source says so, with its link) and `potential` (derived from `cvss_vector`: what the flaw could do, not what happened). **Absence means not recorded, not "no impact".** See [Reported impact](#reported-impact-cia-compliance-losses) below. |
+| `compliance` | object[] | Laws or regimes a source names or, when it names no law, the authority notified or acting, each `cited`, `investigation` or `penalty`, with a link. **Absence means not recorded, not "no regime applies".** Same section. |
+| `losses` | object[] | Loss types whose event a source reports, from a closed list of 12, each `reported` or `alleged`, with `cost_stated`, one line and a link. A record is not a measured financial loss. **Absence means not recorded, not "no loss".** Same section. |
 | `reversibility_class` | enum | Reversibility of the incident's **closing action**, ordered least→most severe: `read-only` → `reversible` → `external-reversible` → `irreversible` (see [TAXONOMIES.md](TAXONOMIES.md#reversibility-class), #74). Landmark-tier only, assigned via `data/curation_overrides.json` where source evidence describes the closing action (evidence + review date in the override `_note`). **Absence means unassessed, not `read-only`.** |
 | `discovery_method` | enum | How the incident was first surfaced: `security-researcher`, `actor-disclosure`, `customer-report`, `media-report`, `law-enforcement`, `internal-monitoring`, `internal-report`, `vendor-monitoring`, `other` (see [TAXONOMIES.md](TAXONOMIES.md#discovery-method); lineage: VERIS 1.4.1 `discovery_method`, flattened). Landmark-tier only, evidence-gated via `data/curation_overrides.json`. **Absence means unassessed, not internally detected.** |
 
@@ -175,7 +178,7 @@ aborts the build (nothing is written).
 | Key | Effect | The build fails when |
 |---|---|---|
 | `"references_remove": ["<url>", ...]` | Drops those URLs from the row's references after they are assembled from all sources; remaining references keep their order and upstream additions survive. Matching is **exact string** equality on `url` (no trailing-slash, case or scheme folding: a near-miss is a different reference); every occurrence is removed. | a listed URL is not on the row (upstream changed it, or it is mistyped), with the one retained-row exception below; the row would be left with no reference; the override also carries `references`; the list is empty, has duplicates, or has a non-string or whitespace-padded item; its key is no entry's `source_id` |
-| `"fields_clear": ["<field>", ...]` | Removes the field from the row. Clearing an already-absent field is a no-op (the goal state holds, and the override stays retirable once the value's own source goes away). A JSON `null` value is **not** a clear. | a field is not in the allowlist (`discovery_method`, `reversibility_class`, `mitre_atlas_tactics`: optional labels that are in the content-field set, so a change bumps `updated`); the same override also sets that field; the list is empty or has duplicates; its key is no entry's `source_id` |
+| `"fields_clear": ["<field>", ...]` | Removes the field from the row. Clearing an already-absent field is a no-op (the goal state holds, and the override stays retirable once the value's own source goes away). A JSON `null` value is **not** a clear. | a field is not in the allowlist (`discovery_method`, `reversibility_class`, `mitre_atlas_tactics`, `cia`, `compliance`, `losses`: optional labels that are in the content-field set, so a change bumps `updated`); the same override also sets that field; the list is empty or has duplicates; its key is no entry's `source_id` |
 
 **Retained rows (step 6c, user rulings D140 and D141).** A row whose upstream source dropped it is carried forward verbatim from the working-tree `data/incidents.json`, so it bypasses the normal override step; both keys are re-applied to it afterwards. For `references_remove` on a retained row, a listed URL that is not on the row is accepted only if (a) the same row (matched by `id`, which is stable) carries it in `<baseline>:data/incidents.json`, i.e. this change removes it, or (b) `<baseline>:data/curation_overrides.json` already lists that exact URL under the same key, i.e. it was removed earlier. Anything else (a mistyped URL, one that was never there) fails the build, so it cannot pass forever. The test is per URL and per key: re-keying a URL makes it new again, and a URL on a different row does not count. When the baseline has no such file, there is no git metadata, or the key is not in it, nothing is accepted (strict); a shallow or unreadable repository fails closed, as the D71 baseline does. `data/incidents.json` at the baseline is large; it is read once, and only when a retained row has a missing listed URL. The baseline revision is `$GENAI_OVERRIDE_BASELINE` when set, otherwise `HEAD`. It is resolved on every build, before any row is looked at: a set variable that is empty, does not resolve to a commit, or has no git metadata fails the build with `[FATAL] D140`, never falling back to `HEAD`. Per job:
 
@@ -368,6 +371,69 @@ without a record has no imported ratings.
 **Verify.** `python scripts/validate.py` checks the shape, the record order, and that every
 `aiid_id` is in `source_ids`. `python -m pytest tests/test_harm_severity.py` shows each rule
 rejecting a bad record.
+
+## Reported impact (`cia`, `compliance`, `losses`)
+
+Three optional fields for what a source reports about the effect of one incident (user ruling
+D215). **If a field, key or value is absent, it is not recorded. It does not mean there was no
+impact, no loss or no regulator involved**, so do not count absences as zeros.
+
+`observed`, `compliance` and `losses` are recorded only when a source says so. They are never
+inferred from the attack type. The free-text `impact` field is separate and unchanged.
+
+**`cia`**: `confidentiality`, `integrity` and `availability`, under two keys that must not be combined.
+
+| Key | Type | Meaning |
+|---|---|---|
+| `observed` | object[] | What a source says was affected in this incident. One record per `property`, with its `source`. |
+| `potential` | string[] | What the flaw could affect, derived from the entry's `cvss_vector`, which must be present. **Not evidence that anything was affected.** |
+
+**`compliance`**: one record per regime and status. When the source names no law, the record names the
+authority that was notified or is acting. This project never fills in the law itself (user ruling D221).
+
+| Key | Type | Notes |
+|---|---|---|
+| `regime` | string | The law or regime as commonly named, e.g. `GDPR`. When the source names no law, the authority, with what it covers in plain words, e.g. `Finland personal data breach reporting (Data Protection Ombudsman)`. Free text, so one regime can appear under two spellings across entries. |
+| `status` | enum | `cited` (the source names the regime without reporting an investigation or penalty), `investigation` (an authority opened an investigation or proceeding) or `penalty` (a fine, sanction or order). |
+| `source` | URL | See below. |
+
+**`losses`**: one record per loss type. A record says that a source reported the event the loss type
+covers, not that this project measured a financial loss. Business interruption, supplier business
+interruption and breach response costs apply to any system, not only AI (user ruling D220).
+
+| Key | Type | Notes |
+|---|---|---|
+| `type` | enum | One of the 12 names below. |
+| `status` | enum | `reported` (the source states the event as fact) or `alleged` (a claim that is not established, such as a pending lawsuit). |
+| `cost_stated` | boolean | `true` when the source mentions lost revenue, extra cost, a refund, a charge or another amount or expense tied to that loss. `false` when it reports the event without a cost, which does not mean there was none. **Do not read a record with `false` as a proven financial loss.** |
+| `summary` | string | One line, 10 to 240 characters, in this project's own words. |
+| `source` | URL | See below. |
+
+| Loss type | What it covers |
+|---|---|
+| Privacy liability | Claims and settlements from people whose personal data was exposed or misused |
+| Regulatory fines and penalties | Enforcement action and the cost of responding to it, for example under GDPR, Swiss revDSG, HIPAA, CCPA or the EU AI Act |
+| Breach response costs | Work to respond to a breach, and what it costs: investigation and forensics, notification, legal advice, credit monitoring, credential rotation |
+| Business interruption | Services down or degraded, and the revenue lost and extra cost that follow |
+| Supplier business interruption | The same when the outage or compromise is at a supplier, such as a model provider, plugin or data supplier |
+| Data and model restoration | Recovering or rebuilding data, indexes and embeddings; retraining or re-validating models |
+| Intellectual property loss | Trade secrets, proprietary data or models disclosed or copied, and the competitive advantage lost |
+| Third-party liability | Claims from customers or partners harmed by wrong outputs, wrong actions or a failure to deliver |
+| Content and media liability | Claims over what the system produced or was trained on: defamation, copyright or licence breaches |
+| Contractual penalties | Service credits, breach-of-contract damages, payment card assessments |
+| Fraud and extortion | Financial theft, account takeover, ransom or blackmail demands |
+| Reputational harm | Lost customers, lost deals and the cost of rebuilding trust after a public incident |
+
+**`source`** is exactly the `url` of one of the entry's `references`, so the title and type of the
+source are there.
+
+**Where they appear.** The full JSON and the Hugging Face export. Not in `incidents.min.json`, the
+site's CSV download, STIX, TAXII or MISP. A change to `observed`, `compliance` or `losses` moves the
+entry's `updated` date; a change to `potential` alone does not.
+
+**Verify.** `python scripts/validate.py` checks the shape, that nothing is repeated within an entry,
+and that every `source` is one of its references. `python -m pytest tests/test_impact_fields.py`
+shows each rule rejecting a bad record.
 
 ## Reproducing the landmark count
 
