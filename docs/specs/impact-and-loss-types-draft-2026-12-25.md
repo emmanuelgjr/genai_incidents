@@ -3,6 +3,9 @@
 **Two-layer design approved 2026-12-25 (D215). The 12 loss types and their descriptions are the user's own work (confirmed 2026-12-25). The profile table was checked and revised the same day. Nothing here is in the dataset yet.** The profiles in section 3 are a first
 proposal written by an AI assistant, not measured results.
 
+**Update, 2026-12-25 (D219):** impact now applies to every entry, not only landmark. The table in section 3 failed its first robustness
+test, so do not publish it on entries. See [impact-on-every-entry-2026-12-25.md](impact-on-every-entry-2026-12-25.md).
+
 ## 1. What to add
 
 | Part | Applies to | What it says |

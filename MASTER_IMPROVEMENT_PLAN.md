@@ -98,6 +98,14 @@ kind of case people cite.
 - **Done when:** each score is reproduced by OWASP's own calculator, a sample has been judged twice independently and the agreement is
   published, and the user has decided whether to go wider.
 
+### U12 · Impact on every entry, with its evidence level (R2, large) · ruled 2026-12-25 (D219)
+Every entry, landmark or feed, shows what supports its impact: sourced, rated, technical, typical or not assessed. Rule, first test and
+pass marks: `docs/specs/impact-on-every-entry-2026-12-25.md`.
+- Order: U6 (MIT ratings), then the `cia`, `compliance` and `losses` fields, then this.
+- The attack-type table failed its first test, so it is not published on entries until it passes.
+- **Done when:** every entry has a level; each published level meets its pass mark on entries not used to design it; the measured
+  errors are published; and no surface presents a derived impact as something that happened.
+
 ## Success, checked 2027-03-31
 
 | Measure | Now | Target |

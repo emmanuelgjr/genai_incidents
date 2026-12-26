@@ -19,13 +19,13 @@ run and the numbered defects. Long evidence goes in `docs/audits/`. Archive this
 | U3 false `rce` labels | **Done** 2026-12-23: PR #164 merged as `bf7b49a1` | - |
 | U4 CVE default codes | **Merged** as `2eb8ff35` (#169), all 11 checks green on `38d3066b`. R2 gate: BOUNCE on `d05fb9f8` (3 defects), PASS on `38d3066b`. 8,037 rows changed, same ID set, 2,401 lost every code. Known miss: `grunt-autogen-bemdecl` gets ASI codes from the word "autogen" | Done |
 | U5 release v2.15.0 | **Released** 2026-12-24, approved by the user. Merged as `b77b0a42` (#170), all 11 checks green on `a86e2700`, main green on the merge. Gate: BOUNCE on `f1705179` (5) and `46c86f04` (1, ruled by the user), PASS on `a86e2700`. Checked after publishing: GitHub Release body and 9 assets against `SHA256SUMS`, PyPI install, Hugging Face card, Zenodo `10.5281/zenodo.25609341`, live site and STIX. Follow-ups: the release-label test should assert that the marker tag equals "v" plus the version, and check that the tag exists rather than that its file can be read | Done |
-| U6 MIT harm severity | In progress. Robots matching and the MIT exception **merged** as `e3b35ea6` (#174), all 11 checks green on `0998d832`, R1 PASS on `32147c85` (later commits: two test fixes and wording). Schema, import step, licence rows and notices are on `ws3/u6-harm-severity-schema`. User ruling 2026-12-24: do not wait for MIT; publish the 13 category names credited to MIT and CSET | Fetch done 2026-12-25: 1,769 of 1,769 incidents, ratings on 1,688 entries (#183). R2 gate: BOUNCE on `3ba08d1a` (1: three licence notices cited section 1.11 instead of 1.12); the data passed. Two copies of the fetch overlapped at the start, so the spacing was not guaranteed there; disclosed in SOURCE_LICENSES 1.12, and the script now takes a lock. Next: re-check of the changed lines and CI |
+| U6 MIT harm severity | **Merged** 2026-12-25 as `0ecd1b5c` (#183), all 11 checks green on `15ce7f96`. R2 gate: BOUNCE on `3ba08d1a` (1: three licence notices cited section 1.11 instead of 1.12), PASS on `15ce7f96`. Ratings for 1,769 incidents on 1,688 entries, no other field changed. Two copies of the fetch overlapped at the start; disclosed in SOURCE_LICENSES 1.12, and the script now takes a lock | Next data PR: add the fetch dates to 1.12 |
 | U7 outreach | Five drafts in `docs/outreach/u7-drafts-2026-12-24.md` | User sends them and logs the dates |
 | U8 label check | **Done** 2026-12-24: #172 and #175 merged (`c585e3c2`), R1 PASS on `8386e4f1`, main green, result live on the site. The user labelled 100 landmark entries with AI help: attack type matches on 48 of 100, severity on 35 of 99 | Proposed next plan task: severity runs too high (55 above the check, 9 below) |
 | U9 fix severity | **Merged** as `f9961d62` (#177), all 11 checks green on `77385e03`, main green on the merge. R2 gate: BOUNCE on `f47d6d46` (1: page read not in the access register), PASS on `77385e03`. 1,181 severities corrected, same ID set | Done |
-| D215 import of AI attack cases | 22 new entries from 27 candidates (INC-17701 to INC-17722). R2 gate on #179: BOUNCE on `7dae41b3` (4: a refused source not disclosed, Ivanti did not mention AI, HelloFresh attack type, a licence sentence), PASS on `db610de4` and `8bcfbee0` | Lands together with U10 |
-| U10 landmark rule | Built on `ws1/landmark-checked-cases` with the confidence cap (D216, D218) | R2 gate and CI |
-| U11 AIVSS pilot | Planned (D217) | After U10 |
+| D215 import and U10 landmark rule | **Merged** as `13c60ff2` (#181, contains #179), all 11 checks green on `d522b707`. R2 gates: #179 BOUNCE on `7dae41b3` (4: a refused source not disclosed, Ivanti did not mention AI, HelloFresh attack type, a licence sentence), PASS on `db610de4`, `8bcfbee0` and `e281aa05`; #181 PASS on `d522b707`. 22 new entries, INC-17701 to INC-17722 | Reviewer's wording notes go with the impact data |
+| U11 AIVSS pilot | Planned (D217) | After U12's schema |
+| U12 impact on every entry | Rule and first test written (D219). The attack-type table fails: loss predictions are close to chance | U6, then the impact fields |
 
 ## Decisions waiting on the user
 
@@ -60,6 +60,8 @@ run and the numbered defects. Long evidence goes in `docs/audits/`. Archive this
   a pilot (plan U11).
 - **D218, 2026-12-25 (user: "do it"):** entries whose AI role is only suspected show `medium` confidence at most, and Notta is imported
   as an AI service that was the target. QANDA stays rejected; Logz.io and CJ Logistics stay on hold.
+- **D219, 2026-12-25 (user: "I want to apply to all entries, add to the rule and check robustness"):** impact applies to every entry,
+  not only landmark (changes D215). Each record names its evidence level (plan U12).
 
 ## Open follow-ups
 
