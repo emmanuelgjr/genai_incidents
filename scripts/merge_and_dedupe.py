@@ -49,6 +49,7 @@ except ImportError:  # pragma: no cover - script path fallback
 # C1: per-label provenance (`label_method`); see scripts/label_provenance.py.
 import harm_severity  # noqa: E402
 import label_provenance as lp  # noqa: E402  (scripts/ is on sys.path by now)
+import mit_risk_domains  # noqa: E402
 
 
 def _load_committed_json(path, default=None, required: bool = False):
@@ -4076,6 +4077,9 @@ def main():
     # U6 (D210): last on purpose, so no other step can read the ratings.
     n_harm = harm_severity.attach(deduped, harm_severity.load(INGEST / harm_severity.SNAPSHOT.name))
     print(f"[harm-severity] MIT ratings on {n_harm} entr(ies)")
+    # U13 (D222): last for the same reason.
+    n_domain = mit_risk_domains.attach(deduped, mit_risk_domains.load(INGEST / mit_risk_domains.SNAPSHOT.name))
+    print(f"[mit-domains] MIT risk domains on {n_domain} entr(ies)")
 
     print(f"\n[total]  {len(all_entries)} input -> {len(deduped)} unique")
     # D130-1 advisory B: after the retained-prior pass, so a decision keyed to

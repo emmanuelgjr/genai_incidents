@@ -122,6 +122,9 @@ Key fields per record (full reference in the data dictionary):
   says nothing about vetting level. Cite the landmark count, not the corpus total,
   when you mean "headline incidents"
 - `corpus` — `security` or `ai-harm`
+- `mit_risk_domains` — MIT AI risk domain of each AI Incident Database incident on the row, copied
+  from that database. A model assigned it upstream and nobody here has checked it. Null means no
+  label was given, not that no domain fits
 - `label_method` — how each label was assigned: `source-provided`, `rule`, `mapping-table`,
   `default`, `override` (or `assisted`, reserved). One method per scalar label and one per value
   of each list label, aligned with that list (`label_method.owasp_llm[i]` is about `owasp_llm[i]`).

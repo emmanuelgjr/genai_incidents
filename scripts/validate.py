@@ -139,6 +139,28 @@ def check_harm_severity(data: dict) -> list[str]:
     return problems
 
 
+# U13 (D222): mit_risk_domains. The schema checks the shape and the closed list; this compares
+# each row with the label AIID gives for that row's own incidents.
+def check_mit_risk_domains(data: dict, labels: dict[int, str]) -> list[str]:
+    """The field equals the committed AIID labels for the row's AIID ids: none missing, extra or
+    different. A retained row keeps its published records, so there only the ids are checked."""
+    from mit_risk_domains import records
+    problems: list[str] = []
+    for e in data.get("incidents", []):
+        have = e.get("mit_risk_domains") or []
+        if e.get("source_status") == "retained":
+            ids = [r.get("aiid_id") for r in have if isinstance(r, dict)]
+            on_row = [i for i in ids if f"AIID-{i}" in (e.get("source_ids") or [])]
+            ok = ids == on_row and ids == sorted(set(ids))
+            want = "ascending AIID ids from source_ids"
+        else:
+            want = records(e, labels)
+            ok = have == want
+        if not ok:
+            problems.append(f"{e.get('id', '?')}: mit_risk_domains is {have}, expected {want}")
+    return problems
+
+
 # D215: cia, compliance, losses. The schema checks each record's shape; these are the rules
 # that compare records with each other and with the row.
 def check_impact_fields(data: dict) -> list[str]:
@@ -1105,6 +1127,8 @@ def main():
     problems += check_label_method(data)
     problems += check_harm_severity(data)
     problems += check_impact_fields(data)
+    from mit_risk_domains import load as _mit_labels
+    problems += check_mit_risk_domains(data, _mit_labels())
     from taxonomy_versions import taxonomy_versions as _derive_tv
     problems += check_taxonomy_versions(
         json.loads((ROOT / "data" / "stats.json").read_text(encoding="utf-8")), _derive_tv()
