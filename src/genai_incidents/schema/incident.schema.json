@@ -184,14 +184,14 @@
     },
     "compliance": {
       "type": "array",
-      "description": "Laws or regimes that a source names in connection with this incident. Recorded only when a source names the regime, never inferred from the kind of incident. It does not say whether anyone complied. Absence means not recorded, NOT that no regime applies or that no regulator acted. The same regime and status appear together at most once, ignoring case and spacing, and each `source` is the `url` of one of this entry's `references` (scripts/validate.py::check_impact_fields; user ruling D215).",
+      "description": "Laws or regimes that a source names in connection with this incident or, when the source names no law, the authority it says was notified or is acting. Recorded only when a source says so, never inferred from the kind of incident; this project never fills in the law itself (user ruling D221). It does not say whether anyone complied. Absence means not recorded, NOT that no regime applies or that no regulator acted. The same regime and status appear together at most once, ignoring case and spacing, and each `source` is the `url` of one of this entry's `references` (scripts/validate.py::check_impact_fields; user ruling D215).",
       "minItems": 1,
       "items": {
         "type": "object",
         "required": ["regime", "status", "source"],
         "additionalProperties": false,
         "properties": {
-          "regime": { "type": "string", "maxLength": 100, "pattern": "^(?![\\s\\S]*[\\r\\n])\\S", "description": "The law or regime as commonly named, e.g. GDPR. One regime per record, on one line." },
+          "regime": { "type": "string", "maxLength": 100, "pattern": "^(?![\\s\\S]*[\\r\\n])\\S", "description": "The law or regime as commonly named, e.g. GDPR. When the source names no law, the authority that was notified or is acting, with what it covers in plain words, e.g. Finland personal data breach reporting (Data Protection Ombudsman). Such a value does not name a law. One regime per record, on one line." },
           "status": { "type": "string", "enum": ["cited", "investigation", "penalty"], "description": "cited: the source names the regime without reporting an investigation or penalty under it. investigation: the source reports that an authority opened an investigation or proceeding under it. penalty: the source reports a fine, sanction or order under it." },
           "source": { "$ref": "#/$defs/impact_source" }
         }

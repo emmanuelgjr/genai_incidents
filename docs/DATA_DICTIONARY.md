@@ -38,7 +38,7 @@ Every incident in [`data/incidents.json`](../data/incidents.json) follows
 | `affected` | string | Vendor / product / organization / system affected (free text). |
 | `impact` | string | Real-world consequence summary. |
 | `cia` | object | Whether confidentiality, integrity or availability was affected: `observed` (a source says so, with its link) and `potential` (derived from `cvss_vector`: what the flaw could do, not what happened). **Absence means not recorded, not "no impact".** See [Reported impact](#reported-impact-cia-compliance-losses) below. |
-| `compliance` | object[] | Laws or regimes a source names, each `cited`, `investigation` or `penalty`, with a link. **Absence means not recorded, not "no regime applies".** Same section. |
+| `compliance` | object[] | Laws or regimes a source names or, when it names no law, the authority notified or acting, each `cited`, `investigation` or `penalty`, with a link. **Absence means not recorded, not "no regime applies".** Same section. |
 | `losses` | object[] | Loss types whose event a source reports, from a closed list of 12, each `reported` or `alleged`, with `cost_stated`, one line and a link. A record is not a measured financial loss. **Absence means not recorded, not "no loss".** Same section. |
 | `reversibility_class` | enum | Reversibility of the incident's **closing action**, ordered least→most severe: `read-only` → `reversible` → `external-reversible` → `irreversible` (see [TAXONOMIES.md](TAXONOMIES.md#reversibility-class), #74). Landmark-tier only, assigned via `data/curation_overrides.json` where source evidence describes the closing action (evidence + review date in the override `_note`). **Absence means unassessed, not `read-only`.** |
 | `discovery_method` | enum | How the incident was first surfaced: `security-researcher`, `actor-disclosure`, `customer-report`, `media-report`, `law-enforcement`, `internal-monitoring`, `internal-report`, `vendor-monitoring`, `other` (see [TAXONOMIES.md](TAXONOMIES.md#discovery-method); lineage: VERIS 1.4.1 `discovery_method`, flattened). Landmark-tier only, evidence-gated via `data/curation_overrides.json`. **Absence means unassessed, not internally detected.** |
@@ -388,11 +388,12 @@ inferred from the attack type. The free-text `impact` field is separate and unch
 | `observed` | object[] | What a source says was affected in this incident. One record per `property`, with its `source`. |
 | `potential` | string[] | What the flaw could affect, derived from the entry's `cvss_vector`, which must be present. **Not evidence that anything was affected.** |
 
-**`compliance`**: one record per regime and status.
+**`compliance`**: one record per regime and status. When the source names no law, the record names the
+authority that was notified or is acting. This project never fills in the law itself (user ruling D221).
 
 | Key | Type | Notes |
 |---|---|---|
-| `regime` | string | The law or regime as commonly named, e.g. `GDPR`. Free text, so one regime can appear under two spellings across entries. |
+| `regime` | string | The law or regime as commonly named, e.g. `GDPR`. When the source names no law, the authority, with what it covers in plain words, e.g. `Finland personal data breach reporting (Data Protection Ombudsman)`. Free text, so one regime can appear under two spellings across entries. |
 | `status` | enum | `cited` (the source names the regime without reporting an investigation or penalty), `investigation` (an authority opened an investigation or proceeding) or `penalty` (a fine, sanction or order). |
 | `source` | URL | See below. |
 
