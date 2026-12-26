@@ -48,7 +48,7 @@ see [INCLUSION.md](../INCLUSION.md).
 | MITRE ATLAS | Threat hunting, red teaming | Ordinary web flaws in AI products, and attackers who use AI against non-AI systems |
 | CWE and CAPEC | Finding and fixing the flaw in software | Real-world incidents, which rarely have a CVE |
 | MAESTRO, DSGAI | Architecture and data reviews | Statistics: too few entries have a code |
-| MIT AI risk domains | Sorting incidents by kind of harm, including the many with no security code | Vulnerabilities, which have none, and detail: seven broad groups that nobody here has checked |
+| MIT AI risk domains | Sorting incidents by kind of harm, including some with no security code | Vulnerabilities, which have none, and detail: seven broad groups that nobody here has checked |
 | VERIS | Comparing with breach data | AI-specific causes |
 
 **How far to trust the codes.** Most are set by rules, not read by a person. On MITRE's own case studies, 21% of the ATLAS techniques we
