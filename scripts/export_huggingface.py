@@ -125,6 +125,14 @@ Key fields per record (full reference in the data dictionary):
 - `mit_risk_domains` — MIT AI risk domain of each AI Incident Database incident on the row, copied
   from that database. A model assigned it upstream and nobody here has checked it. Null means no
   label was given, not that no domain fits
+- `impact_evidence` — which kinds of impact evidence the row holds, strongest first: `sourced`,
+  `rated`, `technical`, or `not-assessed` when there is none. **Only `sourced` may be described as
+  what happened.** `rated` is a language model's rating of the harm. `technical` is what a flaw
+  could do. `not-assessed` does not mean there was no impact. Do not add levels together in one count
+- `cia.observed`, `compliance`, `losses` — what a source reports, each with its link
+- `cia.potential` — confidentiality, integrity or availability the flaw **could** affect according to
+  `cvss_vector`. **It does not say that anything happened.** An empty list means the vector says
+  none; null means the row has no vector
 - `label_method` — how each label was assigned: `source-provided`, `rule`, `mapping-table`,
   `default`, `override` (or `assisted`, reserved). One method per scalar label and one per value
   of each list label, aligned with that list (`label_method.owasp_llm[i]` is about `owasp_llm[i]`).

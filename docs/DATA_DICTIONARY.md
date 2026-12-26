@@ -41,6 +41,7 @@ Every incident in [`data/incidents.json`](../data/incidents.json) follows
 | `cia` | object | Whether confidentiality, integrity or availability was affected: `observed` (a source says so, with its link) and `potential` (derived from `cvss_vector`: what the flaw could do, not what happened). **Absence means not recorded, not "no impact".** See [Reported impact](#reported-impact-cia-compliance-losses) below. |
 | `compliance` | object[] | Laws or regimes a source names or, when it names no law, the authority notified or acting, each `cited`, `investigation` or `penalty`, with a link. **Absence means not recorded, not "no regime applies".** Same section. |
 | `losses` | object[] | Loss types whose event a source reports, from a closed list of 12, each `reported` or `alleged`, with `cost_stated`, one line and a link. A record is not a measured financial loss. **Absence means not recorded, not "no loss".** Same section. |
+| `impact_evidence` | enum[] | Which kinds of impact evidence the entry holds, strongest first: `sourced`, `rated`, `technical`, or `not-assessed` alone. On every entry. **Only `sourced` may be described as what happened.** See [Impact evidence](#impact-evidence-impact_evidence) below. |
 | `reversibility_class` | enum | Reversibility of the incident's **closing action**, ordered least→most severe: `read-only` → `reversible` → `external-reversible` → `irreversible` (see [TAXONOMIES.md](TAXONOMIES.md#reversibility-class), #74). Landmark-tier only, assigned via `data/curation_overrides.json` where source evidence describes the closing action (evidence + review date in the override `_note`). **Absence means unassessed, not `read-only`.** |
 | `discovery_method` | enum | How the incident was first surfaced: `security-researcher`, `actor-disclosure`, `customer-report`, `media-report`, `law-enforcement`, `internal-monitoring`, `internal-report`, `vendor-monitoring`, `other` (see [TAXONOMIES.md](TAXONOMIES.md#discovery-method); lineage: VERIS 1.4.1 `discovery_method`, flattened). Landmark-tier only, evidence-gated via `data/curation_overrides.json`. **Absence means unassessed, not internally detected.** |
 
@@ -419,7 +420,8 @@ missing, extra and wrong domain.
 
 Three optional fields for what a source reports about the effect of one incident (user ruling
 D215). **If a field, key or value is absent, it is not recorded. It does not mean there was no
-impact, no loss or no regulator involved**, so do not count absences as zeros.
+impact, no loss or no regulator involved**, so do not count absences as zeros. The one exception is
+`potential`: a property missing from that list means the CVSS vector gives it no impact.
 
 `observed`, `compliance` and `losses` are recorded only when a source says so. They are never
 inferred from the attack type. The free-text `impact` field is separate and unchanged.
@@ -429,7 +431,12 @@ inferred from the attack type. The free-text `impact` field is separate and unch
 | Key | Type | Meaning |
 |---|---|---|
 | `observed` | object[] | What a source says was affected in this incident. One record per `property`, with its `source`. |
-| `potential` | string[] | What the flaw could affect, derived from the entry's `cvss_vector`, which must be present. **Not evidence that anything was affected.** |
+| `potential` | string[] | What the flaw **could** affect, derived from the entry's `cvss_vector`. **Not evidence that anything was affected.** On every entry that has a vector, and on no other. An empty list means the vector says none. |
+
+`potential` lists a property when the vector's base impact on it is above None. CVSS 3.0 and 3.1 give
+one value per property (`C`, `I`, `A`). CVSS 4.0 gives two, and either one counts: the vulnerable system
+(`VC`, `VI`, `VA`) or a subsequent system, meaning one behind it (`SC`, `SI`, `SA`). Temporal, threat and
+environmental metrics are ignored. A vector that cannot be parsed stops the build.
 
 **`compliance`**: one record per regime and status. When the source names no law, the record names the
 authority that was notified or is acting. This project never fills in the law itself (user ruling D221).
@@ -448,7 +455,7 @@ interruption and breach response costs apply to any system, not only AI (user ru
 |---|---|---|
 | `type` | enum | One of the 12 names below. |
 | `status` | enum | `reported` (the source states the event as fact) or `alleged` (a claim that is not established, such as a pending lawsuit). |
-| `cost_stated` | boolean | `true` when the source mentions lost revenue, extra cost, a refund, a charge or another amount or expense tied to that loss. `false` when it reports the event without a cost, which does not mean there was none. **Do not read a record with `false` as a proven financial loss.** |
+| `cost_stated` | boolean | `true` when the source mentions lost revenue, extra cost, a refund, a charge or another amount or expense tied to that loss, including a charge the company gave up, such as a waived late fee. `false` when it reports the event without a cost, which does not mean there was none. **Do not read a record with `false` as a proven financial loss.** |
 | `summary` | string | One line, 10 to 240 characters, in this project's own words. |
 | `source` | URL | See below. |
 
@@ -477,6 +484,37 @@ entry's `updated` date; a change to `potential` alone does not.
 **Verify.** `python scripts/validate.py` checks the shape, that nothing is repeated within an entry,
 and that every `source` is one of its references. `python -m pytest tests/test_impact_fields.py`
 shows each rule rejecting a bad record.
+
+## Impact evidence (`impact_evidence`)
+
+Every entry says what kind of evidence it has about impact (user ruling D219). Levels are listed
+strongest first and are never merged.
+
+| Level | Means | Where the evidence is |
+|---|---|---|
+| `sourced` | A source says or alleges what happened | `cia.observed`, `compliance`, `losses` |
+| `rated` | A third party's language model rated the harm in this incident | `harm_severity` |
+| `technical` | A CVSS vector says what the flaw could affect, not what happened | `cia.potential` |
+| `not-assessed` | None of these. Always alone | none |
+
+**How to read it.**
+- **Only `sourced` may be described as what happened**, and only as what the source says.
+- A level says that evidence exists, not that there was an impact. A rating can be negligible, and a vector
+  can say none.
+- `not-assessed` does not mean there was no impact.
+- Do not add levels together in one count. An entry can hold more than one level.
+- The field never feeds `severity`, `corpus`, `tier`, `quality_tier`, `confidence`, `attack_vector`,
+  tags or any taxonomy code, and it does not move `updated`.
+
+**Entries that do not stand.** Retracted and unverified entries follow the same rule, because the level
+describes the evidence on the record, not whether the record stands; `status` says that. Count levels on
+standing entries only. Retained entries are recomputed too, from the values they were published with.
+
+**Where it appears.** The full JSON and the Hugging Face export (which leaves out retracted and
+unverified entries). Not in `incidents.min.json`, the site, STIX, TAXII or MISP.
+
+**Verify.** `python scripts/validate.py` recomputes the levels and `cia.potential` for every entry.
+`python -m pytest tests/test_impact_levels.py` shows it rejecting wrong values on published entries.
 
 ## Reproducing the landmark count
 

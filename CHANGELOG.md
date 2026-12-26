@@ -7,6 +7,14 @@ ingest expansions, patch bumps for routine refreshes and bug fixes.
 
 ## [Unreleased]
 
+### Added - how strong the impact evidence is, on every entry: `impact_evidence` (plan U12, ruling D219)
+
+- Every entry now lists the kinds of impact evidence it holds, strongest first: `sourced`, `rated`, `technical`, or `not-assessed` when there is none. Only `sourced` may be described as what happened.
+- `cia.potential` is filled on the 6,916 entries with a CVSS vector: what the flaw **could** affect, not what happened. An empty list (13 entries) means the vector says none.
+- Entries that stand: 22 `sourced` (one of them also `rated`), 1,687 `rated` only, 6,891 `technical`, 7,532 `not-assessed`. `not-assessed` does not mean there was no impact.
+- `cost_stated` on a loss is also true for a charge the company gave up, such as a waived late fee. No record changes.
+- No other field changes on any entry. See `docs/DATA_DICTIONARY.md`.
+
 ### Added - MIT harm ratings in a new field, `harm_severity` (plan U6, ruling D210)
 
 - An optional field for the MIT AI Incident Tracker's 13 direct harm ratings and its highest score, one record per AI Incident Database id. The ratings are model-generated upstream, not reviewed by us, not comparable with `severity`, and never an input to it. See `docs/DATA_DICTIONARY.md`.

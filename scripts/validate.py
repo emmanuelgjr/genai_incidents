@@ -195,6 +195,28 @@ def check_impact_fields(data: dict) -> list[str]:
     return problems
 
 
+# U12 (D219): impact_evidence and cia.potential. Both restate other values on the row.
+def check_impact_levels(data: dict) -> list[str]:
+    """Every row, whatever its status, has exactly the levels its own evidence gives, and
+    ``cia.potential`` is exactly what its ``cvss_vector`` says (absent without a vector)."""
+    from impact_levels import levels, potential
+    problems: list[str] = []
+    for e in data.get("incidents", []):
+        iid = e.get("id", "?")
+        vector = e.get("cvss_vector")
+        try:
+            want = potential(vector) if vector else None
+        except ValueError as ex:
+            problems.append(f"{iid}: {ex}")
+            continue
+        cia = e["cia"] if isinstance(e.get("cia"), dict) else {}
+        if cia.get("potential") != want:
+            problems.append(f"{iid}: cia.potential is {cia.get('potential')}, but cvss_vector {vector!r} gives {want}")
+        if e.get("impact_evidence") != levels({**e, "cia": cia}):
+            problems.append(f"{iid}: impact_evidence is {e.get('impact_evidence')}, expected {levels({**e, 'cia': cia})}")
+    return problems
+
+
 def check_status(data: dict, rejected: set[str] | None = None,
                  disputed: set[str] | None = None) -> list[str]:
     """WS4-T2 status/retraction invariants (never-delete: a retracted entry
@@ -1127,6 +1149,7 @@ def main():
     problems += check_label_method(data)
     problems += check_harm_severity(data)
     problems += check_impact_fields(data)
+    problems += check_impact_levels(data)
     from mit_risk_domains import load as _mit_labels
     problems += check_mit_risk_domains(data, _mit_labels())
     from taxonomy_versions import taxonomy_versions as _derive_tv
