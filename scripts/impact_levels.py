@@ -58,6 +58,7 @@ def attach(rows: list[dict]) -> dict[str, int]:
                 raise SystemExit(f"[FATAL] {row.get('id')}: {ex}. Nothing was written.") from ex
         if cia:
             row["cia"] = cia
+        row.pop("impact_evidence", None)  # re-added last, so a retained row keeps its key order
         row["impact_evidence"] = levels(row)
         for level in row["impact_evidence"]:
             counts[level] += 1

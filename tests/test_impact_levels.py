@@ -112,6 +112,28 @@ def test_attach_drops_leftovers_and_keeps_observed():
     assert shared["potential"] == [C, A]  # the override's own object is not changed
 
 
+def test_attaching_twice_gives_the_same_bytes():
+    """A retained row arrives with the last build's copy. Its key order must not change on a rebuild."""
+    rows = [{"id": "INC-1", "cvss_vector": V3.format(*"HNN"), "source_status": "retained"}, {"id": "INC-2"}]
+    il.attach(rows)
+    first = json.dumps(rows)
+    il.attach(rows)
+    assert json.dumps(rows) == first
+
+
+def test_only_the_presence_of_ratings_counts_never_their_values(corpus):
+    """D219 with D210: `impact_evidence` may say that ratings exist, not what they say."""
+    row = _pick(corpus, REAL["rated"])
+    assert _check(row) == []
+    for value in (None, 0, 5):
+        for record in row["harm_severity"]:
+            record["highest_severity_score"] = value
+            record["ratings"] = dict.fromkeys(record["ratings"], value)
+        assert il.levels(row) == ["rated"] and _check(row) == []
+    del row["harm_severity"]
+    assert il.levels(row) == ["not-assessed"] and _check(row)
+
+
 def test_neither_value_moves_updated(corpus):
     row = _pick(corpus, lambda e: e.get("cvss_vector") and e["cia"]["potential"])
     bare = {k: x for k, x in row.items() if k not in ("cia", "impact_evidence")}
