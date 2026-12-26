@@ -12,11 +12,11 @@ LOSS_TYPES = {
     "Regulatory fines and penalties":
         "Enforcement action and the cost of responding to it, for example under GDPR, Swiss revDSG, HIPAA, CCPA or the EU AI Act",
     "Breach response costs":
-        "Investigation and forensics, notification, legal advice, credit monitoring, credential rotation",
+        "Work to respond to a breach, and what it costs: investigation and forensics, notification, legal advice, credit monitoring, credential rotation",
     "Business interruption":
-        "Revenue lost and extra cost while an AI system or the data behind it is down or degraded",
+        "Services down or degraded, and the revenue lost and extra cost that follow",
     "Supplier business interruption":
-        "The same loss when the outage or compromise is at a model provider, plugin or data supplier",
+        "The same when the outage or compromise is at a supplier, such as a model provider, plugin or data supplier",
     "Data and model restoration":
         "Recovering or rebuilding data, indexes and embeddings; retraining or re-validating models",
     "Intellectual property loss":

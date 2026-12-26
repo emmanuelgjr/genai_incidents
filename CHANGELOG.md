@@ -29,6 +29,7 @@ ingest expansions, patch bumps for routine refreshes and bug fixes.
 ### Added - schema fields `cia`, `compliance` and `losses` (ruling D215)
 
 - Three optional fields for what a source reports about one incident's impact: whether confidentiality, integrity or availability was affected, which laws or regimes are named, and which of 12 loss types occurred. Each statement links to one of the entry's references.
+- A `losses` record says that a source reported the event, not that we measured a financial loss. `cost_stated` says whether the source mentions a cost (ruling D220).
 - `cia` keeps `observed` (a source says so) apart from `potential` (derived from the CVSS vector: what a flaw could do, not what happened).
 - A missing field means **not recorded**, not "no impact". See `docs/DATA_DICTIONARY.md`.
 - This change adds the schema, the validator rules and the documentation only. It changes no entry, and the free-text `impact` field stays as it is.

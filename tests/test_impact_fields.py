@@ -40,9 +40,9 @@ def _row():
         "compliance": [{"regime": "GDPR", "status": "investigation", "source": A},
                        {"regime": "GDPR", "status": "penalty", "source": B}],
         "losses": [
-            {"type": "Third-party liability", "status": "reported", "source": A,
+            {"type": "Third-party liability", "status": "reported", "cost_stated": True, "source": A,
              "summary": "A tribunal ordered the operator to pay the customer."},
-            {"type": "Reputational harm", "status": "alleged", "source": B,
+            {"type": "Reputational harm", "status": "alleged", "cost_stated": False, "source": B,
              "summary": "The customer says trust in the service fell."},
         ],
     }
@@ -131,6 +131,7 @@ def test_every_loss_type_is_accepted(name):
     (("losses", 0, "type"), "third-party liability"),
     (("losses", 0, "type"), "Ransom"),
     (("losses", 0, "status"), "potential"),
+    *((("losses", 0, "cost_stated"), x) for x in (None, "true", "no", 0, 1, 650)),
     (("losses", 0, "summary"), "Paid."),
     (("losses", 0, "summary"), "First line of text.\n"),
     (("losses", 0, "summary"), "First line.\nSecond line."),
@@ -149,7 +150,7 @@ def test_schema_rejects_each_bad_value(path, value):
 @pytest.mark.parametrize("path, key", [
     *((("cia", "observed", 0), k) for k in ("property", "source")),
     *((("compliance", 0), k) for k in ("regime", "status", "source")),
-    *((("losses", 0), k) for k in ("type", "status", "summary", "source")),
+    *((("losses", 0), k) for k in ("type", "status", "cost_stated", "summary", "source")),
 ])
 def test_every_record_key_is_required(path, key):
     row = _row()
@@ -247,6 +248,7 @@ def _updated_after(change):
     lambda r: r["cia"]["observed"].pop(),
     lambda r: r["compliance"].pop(),
     lambda r: r["losses"].pop(),
+    lambda r: r["losses"][0].update(cost_stated=False),
 ])
 def test_a_change_in_what_a_source_reports_moves_updated(change):
     assert _updated_after(lambda r: None) == "2026-02-02"
@@ -302,6 +304,9 @@ def test_slim_stix_and_misp_do_not_change_when_a_row_has_the_fields(tmp_path, mo
 def test_descriptions_state_the_limits():
     for f in FIELDS:
         assert "not recorded, NOT that" in PROPS[f]["description"], f
+    assert "NOT that this project measured a financial loss" in PROPS["losses"]["description"]
+    cost = PROPS["losses"]["items"]["properties"]["cost_stated"]["description"]
+    assert "does not mean there was none" in cost and "DO NOT read a record with false as a proven" in cost
     cia = PROPS["cia"]["properties"]
     assert cia["observed"]["description"].startswith("OBSERVED:")
     assert cia["potential"]["description"].startswith("POTENTIAL, NOT OBSERVED:")
@@ -311,6 +316,7 @@ def test_dictionary_documents_every_key_and_value():
     doc = (ROOT / "docs" / "DATA_DICTIONARY.md").read_text(encoding="utf-8")
     section = doc.split("## Reported impact (`cia`, `compliance`, `losses`)")[1].split("\n## ")[0]
     assert "it is not recorded. It does not mean there was no impact" in " ".join(section.split())
+    assert "Do not read a record with `false` as a proven financial loss" in section
     names = [*FIELDS, *PROPS["cia"]["properties"], *DEFS["cia_property"]["enum"]]
     for f in ("compliance", "losses"):
         keys = PROPS[f]["items"]["properties"]

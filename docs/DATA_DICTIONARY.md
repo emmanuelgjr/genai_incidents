@@ -39,7 +39,7 @@ Every incident in [`data/incidents.json`](../data/incidents.json) follows
 | `impact` | string | Real-world consequence summary. |
 | `cia` | object | Whether confidentiality, integrity or availability was affected: `observed` (a source says so, with its link) and `potential` (derived from `cvss_vector`: what the flaw could do, not what happened). **Absence means not recorded, not "no impact".** See [Reported impact](#reported-impact-cia-compliance-losses) below. |
 | `compliance` | object[] | Laws or regimes a source names, each `cited`, `investigation` or `penalty`, with a link. **Absence means not recorded, not "no regime applies".** Same section. |
-| `losses` | object[] | Losses a source describes, from a closed list of 12 types, each `reported` or `alleged`, with one line and a link. **Absence means not recorded, not "no loss".** Same section. |
+| `losses` | object[] | Loss types whose event a source reports, from a closed list of 12, each `reported` or `alleged`, with `cost_stated`, one line and a link. A record is not a measured financial loss. **Absence means not recorded, not "no loss".** Same section. |
 | `reversibility_class` | enum | Reversibility of the incident's **closing action**, ordered least→most severe: `read-only` → `reversible` → `external-reversible` → `irreversible` (see [TAXONOMIES.md](TAXONOMIES.md#reversibility-class), #74). Landmark-tier only, assigned via `data/curation_overrides.json` where source evidence describes the closing action (evidence + review date in the override `_note`). **Absence means unassessed, not `read-only`.** |
 | `discovery_method` | enum | How the incident was first surfaced: `security-researcher`, `actor-disclosure`, `customer-report`, `media-report`, `law-enforcement`, `internal-monitoring`, `internal-report`, `vendor-monitoring`, `other` (see [TAXONOMIES.md](TAXONOMIES.md#discovery-method); lineage: VERIS 1.4.1 `discovery_method`, flattened). Landmark-tier only, evidence-gated via `data/curation_overrides.json`. **Absence means unassessed, not internally detected.** |
 
@@ -396,12 +396,15 @@ inferred from the attack type. The free-text `impact` field is separate and unch
 | `status` | enum | `cited` (the source names the regime without reporting an investigation or penalty), `investigation` (an authority opened an investigation or proceeding) or `penalty` (a fine, sanction or order). |
 | `source` | URL | See below. |
 
-**`losses`**: one record per loss type.
+**`losses`**: one record per loss type. A record says that a source reported the event the loss type
+covers, not that this project measured a financial loss. Business interruption, supplier business
+interruption and breach response costs apply to any system, not only AI (user ruling D220).
 
 | Key | Type | Notes |
 |---|---|---|
 | `type` | enum | One of the 12 names below. |
-| `status` | enum | `reported` (the source states the loss as fact) or `alleged` (a claim that is not established, such as a pending lawsuit). |
+| `status` | enum | `reported` (the source states the event as fact) or `alleged` (a claim that is not established, such as a pending lawsuit). |
+| `cost_stated` | boolean | `true` when the source mentions lost revenue, extra cost, a refund, a charge or another amount or expense tied to that loss. `false` when it reports the event without a cost, which does not mean there was none. **Do not read a record with `false` as a proven financial loss.** |
 | `summary` | string | One line, 10 to 240 characters, in this project's own words. |
 | `source` | URL | See below. |
 
@@ -409,9 +412,9 @@ inferred from the attack type. The free-text `impact` field is separate and unch
 |---|---|
 | Privacy liability | Claims and settlements from people whose personal data was exposed or misused |
 | Regulatory fines and penalties | Enforcement action and the cost of responding to it, for example under GDPR, Swiss revDSG, HIPAA, CCPA or the EU AI Act |
-| Breach response costs | Investigation and forensics, notification, legal advice, credit monitoring, credential rotation |
-| Business interruption | Revenue lost and extra cost while an AI system or the data behind it is down or degraded |
-| Supplier business interruption | The same loss when the outage or compromise is at a model provider, plugin or data supplier |
+| Breach response costs | Work to respond to a breach, and what it costs: investigation and forensics, notification, legal advice, credit monitoring, credential rotation |
+| Business interruption | Services down or degraded, and the revenue lost and extra cost that follow |
+| Supplier business interruption | The same when the outage or compromise is at a supplier, such as a model provider, plugin or data supplier |
 | Data and model restoration | Recovering or rebuilding data, indexes and embeddings; retraining or re-validating models |
 | Intellectual property loss | Trade secrets, proprietary data or models disclosed or copied, and the competitive advantage lost |
 | Third-party liability | Claims from customers or partners harmed by wrong outputs, wrong actions or a failure to deliver |
