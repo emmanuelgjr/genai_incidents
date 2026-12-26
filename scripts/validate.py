@@ -117,6 +117,28 @@ def check_label_method(data: dict) -> list[str]:
     return problems
 
 
+# U6 (D210): harm_severity. The schema checks each record's shape; these are the rules
+# that compare records with each other and with the row.
+def check_harm_severity(data: dict) -> list[str]:
+    """Each record's AIID id is one of the row's ``source_ids``; ids strictly ascend
+    (so no id has two records and the order is deterministic)."""
+    problems: list[str] = []
+    for e in data.get("incidents", []):
+        records = e.get("harm_severity")
+        if not isinstance(records, list):
+            continue  # absent, or a wrong type the schema check reports
+        iid = e.get("id", "?")
+        ids = [r.get("aiid_id") for r in records if isinstance(r, dict)]
+        ids = [i for i in ids if isinstance(i, int)]
+        sids = set(e.get("source_ids") or [])
+        for i in ids:
+            if f"AIID-{i}" not in sids:
+                problems.append(f"{iid}: harm_severity rates AIID-{i}, which is not in source_ids")
+        if any(b <= a for a, b in zip(ids, ids[1:])):
+            problems.append(f"{iid}: harm_severity aiid_id values are not strictly ascending: {ids}")
+    return problems
+
+
 def check_status(data: dict, rejected: set[str] | None = None,
                  disputed: set[str] | None = None) -> list[str]:
     """WS4-T2 status/retraction invariants (never-delete: a retracted entry
@@ -1047,6 +1069,7 @@ def main():
         disputed = None
     problems += check_status(data, rejected, disputed)
     problems += check_label_method(data)
+    problems += check_harm_severity(data)
     from taxonomy_versions import taxonomy_versions as _derive_tv
     problems += check_taxonomy_versions(
         json.loads((ROOT / "data" / "stats.json").read_text(encoding="utf-8")), _derive_tv()

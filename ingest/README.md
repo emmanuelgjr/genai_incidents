@@ -90,6 +90,7 @@ ATLAS snapshot `atlas/ATLAS-*.yaml` is Apache-2.0 (its own `.reuse/dep5` stanza)
 | `cisa_kev.json` | CISA Known Exploited Vulnerabilities | §2.1 |
 | `cve_incidents.json`, `cve_nvd_expanded.json` | NVD, GitHub Security Advisories, OSV | §2.2, §2.3, §2.4 |
 | `cve_rejections.json` | CVE Program record state (cvelistV5); project-derived state (check dates, dispute signals), no CVE text, CC BY-SA 4.0 (D104) | §2.5 |
+| `mit_harm_severity.json` | MIT AI Incident Tracker: model-generated harm ratings per AIID incident, attached to existing entries, never a row or an input to `severity` | §1.12 |
 | `wave12_cvelistv5.json` | CVE Program (cvelistV5, CVE Terms of Use) | §6.2 |
 | `atlas_full.json`, `atlas_incidents.json` | MITRE ATLAS (Apache-2.0) | §3.1 |
 | `garak_probes.json` | NVIDIA garak | §3.3 |
