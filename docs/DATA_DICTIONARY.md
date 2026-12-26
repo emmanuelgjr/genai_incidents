@@ -499,7 +499,7 @@ strongest first and are never merged.
 
 **How to read it.**
 - **Only `sourced` may be described as what happened**, and only as what the source says.
-- A level says that evidence exists, not that there was an impact. A rating can be zero, and a vector
+- A level says that evidence exists, not that there was an impact. A rating can be negligible, and a vector
   can say none.
 - `not-assessed` does not mean there was no impact.
 - Do not add levels together in one count. An entry can hold more than one level.
