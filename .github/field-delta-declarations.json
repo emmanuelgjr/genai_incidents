@@ -2,31 +2,6 @@
   "schema": 1,
   "declarations": [
     {
-      "field": "cia",
-      "count": 21,
-      "reason": "Impact records for 23 checked entries (D219, D220)"
-    },
-    {
-      "field": "compliance",
-      "count": 10,
-      "reason": "Impact records for 23 checked entries (D219, D220)"
-    },
-    {
-      "field": "last_seen",
-      "count": 21,
-      "reason": "Impact records for 23 checked entries (D219, D220)"
-    },
-    {
-      "field": "losses",
-      "count": 20,
-      "reason": "Impact records for 23 checked entries (D219, D220)"
-    },
-    {
-      "field": "updated",
-      "count": 21,
-      "reason": "Impact records for 23 checked entries (D219, D220)"
-    },
-    {
       "field": "mit_risk_domains",
       "count": 1687,
       "reason": "U13: MIT AI risk domain copied from the AIID label on entries that have one (D222)"
