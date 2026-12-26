@@ -3,7 +3,7 @@
 The AI Incident Database (AIID) publishes an automated MIT classification of its incidents. Its risk
 domain reaches us as one `mit-risk-domain:*` tag per incident in `ingest/aiid_full.json`.
 `merge_and_dedupe.py` calls `attach` as its last step on the finished rows, for the same reasons as
-harm_severity.py: nothing in the build can read the field, and each row's labels are looked up from
+the MIT harm ratings: nothing in the build can read the field, and each row's labels are looked up from
 its own AIID ids, so merging or splitting rows can neither lose a label nor leave one on the wrong row.
 The field does not move `updated` itself, but the tag with the same label does while it stays.
 """
