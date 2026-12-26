@@ -211,6 +211,17 @@ def _drop_upstream(data, ingest):
     return _by_cve(data)
 
 
+def test_a_wrong_impact_record_can_be_cleared_from_a_retained_row(tmp_path, monkeypatch):
+    impact = {"compliance": [{"regime": "GDPR", "status": "cited", "source": "https://example.org/a"}]}
+    data, ingest = _build_rows(tmp_path, monkeypatch, [_cve_row("CVE-2025-0003")], impact)
+    assert _by_cve(data)["CVE-2025-0003"]["compliance"] == impact["compliance"]
+    ov = data / "curation_overrides.json"
+    ov.write_text('{"overrides": {}}', encoding="utf-8")
+    assert "compliance" in _drop_upstream(data, ingest)["CVE-2025-0003"], "control: retained rows keep the record"
+    ov.write_text(json.dumps({"overrides": {"CVE-2025-0003": {"fields_clear": ["compliance"]}}}), encoding="utf-8")
+    assert "compliance" not in _drop_upstream(data, ingest)["CVE-2025-0003"]
+
+
 @pytest.fixture(autouse=True)
 def _no_release_tags(monkeypatch):
     """These scratch git repos are not release repositories (no v* tags with a corpus): the

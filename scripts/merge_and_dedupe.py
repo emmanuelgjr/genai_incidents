@@ -1747,6 +1747,8 @@ _DELETE_OVERRIDE_KEYS = frozenset({_REFS_REMOVE_KEY, _CLEAR_KEY})
 # it is not in _CONTENT_FIELDS, so clearing it would not bump `updated`.
 _CLEARABLE_FIELDS = frozenset({
     "discovery_method", "reversibility_class", "mitre_atlas_tactics",
+    # D219: a wrong impact record must be removable from a retained row too.
+    "cia", "compliance", "losses",
 })
 
 

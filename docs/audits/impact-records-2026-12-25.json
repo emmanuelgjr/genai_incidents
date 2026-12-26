@@ -199,9 +199,15 @@
    "id": "INC-17713",
    "recorded": {
     "cia": 2,
-    "losses": 3
+    "losses": 2
    },
-   "losses_not_recorded": [],
+   "losses_not_recorded": [
+    {
+     "loss_type": "Intellectual property loss",
+     "finding": "A dozen or so of the files taken were confidential, some about business partners.",
+     "reason": "The source says confidential, not trade secrets, proprietary data or models."
+    }
+   ],
    "cia_not_recorded_because_the_source_is_unsure": []
   },
   {

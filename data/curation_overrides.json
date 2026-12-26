@@ -1599,7 +1599,7 @@
           "type": "Breach response costs",
           "status": "reported",
           "cost_stated": false,
-          "summary": "ChatPlus had an outside firm carry out a forensic investigation, and it is notifying the people and businesses affected.",
+          "summary": "ChatPlus had an outside firm carry out a forensic investigation, and said it would contact the affected client companies.",
           "source": "https://chatplus.jp/news/news20261208/"
         }
       ],
@@ -1625,8 +1625,8 @@
         {
           "type": "Supplier business interruption",
           "status": "reported",
-          "cost_stated": false,
-          "summary": "Rent platforms and local governments lost card, bank or online payments while the payment processor CSG Forte was down.",
+          "cost_stated": true,
+          "summary": "Rent platforms and local governments lost card, bank or online payments while the payment processor CSG Forte was down, and one platform paused late fees.",
           "source": "https://dysruptionhub.com/csg-forte-cyber-government-payments/"
         },
         {
@@ -1796,8 +1796,8 @@
       "compliance": [
         {
           "regime": "Peru banking supervision (SBS)",
-          "status": "cited",
-          "source": "https://infomercado.pe/interbank-reconoce-ciberataque-potenciado-por-inteligencia-artificial/"
+          "status": "investigation",
+          "source": "https://rpp.pe/economia/economia/sbs-sobre-ciberataque-a-interbank-querian-capturar-las-claves-de-manejo-del-banco-que-mueven-todas-las-transacciones-agregadas-noticia-1724168"
         },
         {
           "regime": "Peru payment system rules (BCRP)",
@@ -1848,7 +1848,7 @@
           "type": "Business interruption",
           "status": "reported",
           "cost_stated": false,
-          "summary": "Ivanti suspended its whole hosted ITSM service on 21 December and gave no date for its return.",
+          "summary": "Ivanti suspended its whole hosted ITSM service around 20 December and gave no date for its return.",
           "source": "https://thehackernews.com/2026/12/ivanti-takes-cloud-itsm-offline-after.html"
         },
         {
@@ -1881,13 +1881,6 @@
           "cost_stated": false,
           "summary": "Future Inn suspended its KeepMIRAI generative AI service on 18 December and had announced no return date.",
           "source": "https://www.futureinn.co.jp/news/1002014.html"
-        },
-        {
-          "type": "Intellectual property loss",
-          "status": "reported",
-          "cost_stated": false,
-          "summary": "The files taken include a dozen or so that hold confidential company information, some of it about business partners.",
-          "source": "https://www.futureinn.co.jp/news/1002015.html"
         },
         {
           "type": "Breach response costs",
@@ -2010,7 +2003,7 @@
           "status": "reported",
           "cost_stated": false,
           "summary": "A service provider halted the bank's Blue Debit cards; shop payments worked again on 23 December while online use was still limited.",
-          "source": "https://www.stuttgarter-zeitung.de/wirtschaft/sparda-bank-baden-wuerttemberg-cyberangriff-auf-sparda-bank-welche-massnahmen-sie-jetzt-empfiehlt-79888660.html"
+          "source": "https://www.stuttgarter-zeitung.de/wirtschaft/sparda-bank-baden-wuerttemberg-cyberangriff-auf-sparda-bank-abgewehrt-eine-einschraenkung-besteht-aber-noch-79892620.html"
         }
       ],
       "_note": "Impact records (D219, D220), checked with AI help against the linked sources on 2026-12-25. Evidence notes: docs/audits/impact-records-2026-12-25.json"
