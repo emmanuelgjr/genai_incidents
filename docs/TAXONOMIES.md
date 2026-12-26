@@ -1,6 +1,6 @@
 # Taxonomies
 
-This dataset maps incidents to six taxonomies: four core (OWASP LLM Top 10 2026, OWASP Top 10 for Agentic Applications, NIST AI RMF, MITRE ATLAS), a companion MAESTRO architectural-layer mapping, and an experimental VERIS 1.4.1 crosswalk. A further companion code set, OWASP GenAI Data Security Risks and Mitigations 2026 (`owasp_dsgai`), is carried in the data but is not counted among the six. They don't compete — they describe **different facets** of the same incident.
+This dataset maps incidents to six taxonomies: four core (OWASP LLM Top 10 2026, OWASP Top 10 for Agentic Applications, NIST AI RMF, MITRE ATLAS), a companion MAESTRO architectural-layer mapping, and an experimental VERIS 1.4.1 crosswalk. A further companion code set, OWASP GenAI Data Security Risks and Mitigations 2026 (`owasp_dsgai`), is carried in the data but is not counted among the six. CVE-based entries also carry **CWE** and **CAPEC** codes. They don't compete — they describe **different facets** of the same incident.
 
 An entry has a code only where something in it supports one. Many CVE entries, such as a flaw in a general-purpose library, have none.
 
@@ -13,10 +13,48 @@ An entry has a code only where something in it supports one. Many CVE entries, s
 | What organizational risk function should respond? | **NIST AI RMF** |
 | What adversary tactic/technique was used? | **MITRE ATLAS** |
 | Where in the architecture did it originate / impact? | **MAESTRO** (companion) |
+| What coding or design weakness caused the flaw? | **CWE** (`cwe_ids`, mostly on CVE entries) |
+| What general attack pattern exploits that weakness? | **CAPEC** (`capec_ids`, derived from the CWE) |
 | What data was exposed, poisoned or mishandled? | **OWASP GenAI Data Security (DSGAI)** (companion, sparse) |
 | Does response get paged or queued — could the closing action be undone? | **Reversibility class** (landmark tier) |
 | Which detection investment surfaced it? | **Discovery method** (landmark tier) |
 | How severe is a vulnerability in an AI agent? | **OWASP AIVSS** (reference only, no entry is scored yet) |
+
+## Side by side
+
+Shares are of the entries that stand, measured on 2026-12-25 on v2.15.0 plus later changes. "Landmark" entries are the checked ones;
+see [INCLUSION.md](../INCLUSION.md).
+
+| Taxonomy | Describes | Publisher and edition | Licence | Share of all entries | Share of landmark | How a code gets here |
+|---|---|---|---|---|---|---|
+| **OWASP Top 10 for LLM Applications** | Risk in an LLM application | OWASP, 2026 | CC BY-SA 4.0 | 36% | 84% | Rules and mapping tables; some from the source |
+| **OWASP Top 10 for Agentic Applications** | Risk in an AI agent | OWASP, 2026 | CC BY-SA 4.0 | 37% | 81% | Rules and mapping tables; some from the source |
+| **NIST AI RMF** | Which management task failed or should respond | NIST AI 100-1, 1.0 | See NIST's copyright statement | 48% | 88% | Mapping tables from the OWASP codes |
+| **MITRE ATLAS** | What the attacker did to the AI system | MITRE, 2026.11 | Apache 2.0 | 66% | 84% | Mostly mapping tables |
+| **CWE** | The weakness in the code or design | MITRE | MITRE terms of use | 48% | 1% | From the vulnerability record |
+| **CAPEC** | The general attack pattern | MITRE | MITRE terms of use | 42% | 1% | Derived from the CWE |
+| **MAESTRO** | Which layer of the system | See below, 1.0 | Not confirmed | 0.5% | 2% | From the source only |
+| **OWASP DSGAI** | The risk to data | OWASP, 2026 | CC BY-SA 4.0 | 0.4% | 1.5% | From the source only |
+| **VERIS** | The incident in DBIR terms | VERIS 1.4.1 | See its repository | Export only | Export only | Our own table, from the attack type |
+
+**What each is good for, and where it falls short**
+
+| Taxonomy | Best for | Weak at |
+|---|---|---|
+| OWASP LLM and Agentic | Talking to developers and product teams | Harm to people, and attacks where AI is only the attacker's tool |
+| NIST AI RMF | Reporting to risk and governance teams | Detail: the codes follow from the OWASP ones, so they add little new evidence |
+| MITRE ATLAS | Threat hunting, red teaming | Ordinary web flaws in AI products, and attackers who use AI against non-AI systems |
+| CWE and CAPEC | Finding and fixing the flaw in software | Real-world incidents, which rarely have a CVE |
+| MAESTRO, DSGAI | Architecture and data reviews | Statistics: too few entries have a code |
+| VERIS | Comparing with breach data | AI-specific causes |
+
+**How far to trust the codes.** Most are set by rules, not read by a person. On MITRE's own case studies, 21% of the ATLAS techniques we
+publish match MITRE's and we find 15% of the techniques MITRE lists. The other taxonomies have not been measured. See
+[LABEL_QUALITY.md](LABEL_QUALITY.md), and check `label_method` on the entry before you rely on a code.
+
+**Also carried, as tags.** Entries from the AI Incident Database have an MIT risk domain (`mit-risk-domain:*`), assigned by a model at
+the source. It covers 79% of landmark entries. We plan to turn it into a proper field: see the
+[taxonomy review of 2026-12-25](audits/taxonomy-review-2026-12-25.md), which also covers the taxonomies we looked at and did not add.
 
 ---
 
