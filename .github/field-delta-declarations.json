@@ -5,6 +5,16 @@
       "field": "mit_risk_domains",
       "count": 1687,
       "reason": "U13: MIT AI risk domain copied from the AIID label on entries that have one (D222)"
+    },
+    {
+      "field": "cia",
+      "count": 6916,
+      "reason": "U12: cia.potential derived from cvss_vector (D219); cia.observed is unchanged"
+    },
+    {
+      "field": "impact_evidence",
+      "count": 16173,
+      "reason": "U12: evidence level on every entry (D219)"
     }
   ]
 }
