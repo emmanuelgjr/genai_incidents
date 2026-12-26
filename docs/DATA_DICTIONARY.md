@@ -403,7 +403,10 @@ several AIID incidents has several records, and their domains can differ.
 | `4. Malicious Actors & Misuse` |
 | `5. Human-Computer Interaction` |
 | `6. Socioeconomic & Environmental Harms` |
-| `7. AI System Safety, Failures, and Limitations` |
+| `7. AI system safety, failures, and limitations` |
+
+The names follow AIID's labels, checked for 1 to 4 and 7 on 2026-12-25; 5 and 6 are our capitalisation of the
+same words.
 
 **Where it appears.** The full JSON and the Hugging Face export. The `mit-risk-domain:*` tags hold
 the same labels without the AIID id. They stay for one more release; use the field instead.

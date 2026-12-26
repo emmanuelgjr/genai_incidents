@@ -27,7 +27,7 @@ DOMAINS = (
     "4. Malicious Actors & Misuse",
     "5. Human-Computer Interaction",
     "6. Socioeconomic & Environmental Harms",
-    "7. AI System Safety, Failures, and Limitations",
+    "7. AI system safety, failures, and limitations",
 )
 
 
