@@ -1,6 +1,6 @@
 {
-  "catalogVersion": "2026.12.18",
-  "count": 1861,
+  "catalogVersion": "2026.12.23",
+  "count": 1867,
   "vulnerabilities": {
     "CVE-2002-0367": {
       "dateAdded": "2022-03-03",
@@ -6538,6 +6538,10 @@
       "dateAdded": "2026-11-10",
       "knownRansomwareCampaignUse": "Unknown"
     },
+    "CVE-2026-125615": {
+      "dateAdded": "2026-12-23",
+      "knownRansomwareCampaignUse": "Unknown"
+    },
     "CVE-2026-12569": {
       "dateAdded": "2026-06-25",
       "knownRansomwareCampaignUse": "Known"
@@ -6622,6 +6626,10 @@
       "dateAdded": "2026-12-10",
       "knownRansomwareCampaignUse": "Unknown"
     },
+    "CVE-2026-138442": {
+      "dateAdded": "2026-12-22",
+      "knownRansomwareCampaignUse": "Unknown"
+    },
     "CVE-2026-139934": {
       "dateAdded": "2026-12-04",
       "knownRansomwareCampaignUse": "Unknown"
@@ -6644,6 +6652,14 @@
     },
     "CVE-2026-144435": {
       "dateAdded": "2026-12-09",
+      "knownRansomwareCampaignUse": "Unknown"
+    },
+    "CVE-2026-144980": {
+      "dateAdded": "2026-12-23",
+      "knownRansomwareCampaignUse": "Unknown"
+    },
+    "CVE-2026-145459": {
+      "dateAdded": "2026-12-22",
       "knownRansomwareCampaignUse": "Unknown"
     },
     "CVE-2026-145693": {
@@ -6716,6 +6732,14 @@
     },
     "CVE-2026-155117": {
       "dateAdded": "2026-12-18",
+      "knownRansomwareCampaignUse": "Unknown"
+    },
+    "CVE-2026-156441": {
+      "dateAdded": "2026-12-23",
+      "knownRansomwareCampaignUse": "Unknown"
+    },
+    "CVE-2026-156442": {
+      "dateAdded": "2026-12-23",
       "knownRansomwareCampaignUse": "Unknown"
     },
     "CVE-2026-1603": {

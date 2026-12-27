@@ -20,7 +20,7 @@ as upstream sources rather than replacing them. [RELATED_WORK.md](RELATED_WORK.m
 compares them and says when another one is the better choice.
 
 ## Composition
-- **Instances:** consolidated incidents (<!-- stats:incident_count -->16,132<!-- /stats:incident_count -->,
+- **Instances:** consolidated incidents (<!-- stats:incident_count -->16,147<!-- /stats:incident_count -->,
   of which <!-- stats:disputed_count -->22<!-- /stats:disputed_count --> are CVE-disputed and still counted,
   as of this build — authoritative live count in
   [`data/stats.json`](../data/stats.json)), each an alleged
