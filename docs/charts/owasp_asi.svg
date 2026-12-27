@@ -2,20 +2,20 @@
 <rect x="0" y="0" width="100%" height="100%" fill="white"/>
 <text x="12" y="18" font-weight="600">OWASP Top 10 for Agentic Applications (ASI) — incident coverage</text>
 <text x="212" y="47" text-anchor="end" fill="#333">ASI01 · Agent Goal Hijack</text>
-<rect x="220" y="36" width="74.3" height="14" fill="#0a58ca" rx="2"><title>Agent Goal Hijack: 427</title></rect>
-<text x="300.3" y="47" fill="#666">427</text>
+<rect x="220" y="36" width="74.4" height="14" fill="#0a58ca" rx="2"><title>Agent Goal Hijack: 428</title></rect>
+<text x="300.4" y="47" fill="#666">428</text>
 <text x="212" y="69" text-anchor="end" fill="#333">ASI02 · Tool Misuse &amp; Exploitation</text>
 <rect x="220" y="58" width="92.5" height="14" fill="#0a58ca" rx="2"><title>Tool Misuse &amp; Exploitation: 532</title></rect>
 <text x="318.5" y="69" fill="#666">532</text>
 <text x="212" y="91" text-anchor="end" fill="#333">ASI03 · Identity &amp; Privilege Abuse</text>
-<rect x="220" y="80" width="263.0" height="14" fill="#0a58ca" rx="2"><title>Identity &amp; Privilege Abuse: 1,512</title></rect>
-<text x="489.0" y="91" fill="#666">1,512</text>
+<rect x="220" y="80" width="263.7" height="14" fill="#0a58ca" rx="2"><title>Identity &amp; Privilege Abuse: 1,516</title></rect>
+<text x="489.7" y="91" fill="#666">1,516</text>
 <text x="212" y="113" text-anchor="end" fill="#333">ASI04 · Agentic Supply Chain Vulnerabilities</text>
 <rect x="220" y="102" width="55.8" height="14" fill="#0a58ca" rx="2"><title>Agentic Supply Chain Vulnerabilities: 321</title></rect>
 <text x="281.8" y="113" fill="#666">321</text>
 <text x="212" y="135" text-anchor="end" fill="#333">ASI05 · Unexpected Code Execution (RCE)</text>
-<rect x="220" y="124" width="121.7" height="14" fill="#0a58ca" rx="2"><title>Unexpected Code Execution (RCE): 700</title></rect>
-<text x="347.7" y="135" fill="#666">700</text>
+<rect x="220" y="124" width="121.9" height="14" fill="#0a58ca" rx="2"><title>Unexpected Code Execution (RCE): 701</title></rect>
+<text x="347.9" y="135" fill="#666">701</text>
 <text x="212" y="157" text-anchor="end" fill="#333">ASI06 · Memory &amp; Context Poisoning</text>
 <rect x="220" y="146" width="24.2" height="14" fill="#0a58ca" rx="2"><title>Memory &amp; Context Poisoning: 139</title></rect>
 <text x="250.2" y="157" fill="#666">139</text>
@@ -29,6 +29,6 @@
 <rect x="220" y="212" width="480.0" height="14" fill="#0a58ca" rx="2"><title>Human-Agent Trust Exploitation: 2,760</title></rect>
 <text x="706.0" y="223" fill="#666">2,760</text>
 <text x="212" y="245" text-anchor="end" fill="#333">ASI10 · Rogue Agents</text>
-<rect x="220" y="234" width="80.2" height="14" fill="#0a58ca" rx="2"><title>Rogue Agents: 461</title></rect>
-<text x="306.2" y="245" fill="#666">461</text>
+<rect x="220" y="234" width="80.3" height="14" fill="#0a58ca" rx="2"><title>Rogue Agents: 462</title></rect>
+<text x="306.3" y="245" fill="#666">462</text>
 </svg>
