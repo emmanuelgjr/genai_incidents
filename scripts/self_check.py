@@ -6,15 +6,15 @@
 Runs, in order, and exits non-zero if ANY fails (a step that cannot run counts as a failure):
 
   1  text hygiene      scripts/check_text_hygiene.py      control bytes + mojibake (pinned baseline)
-  2  stats + prose     scripts/check_stats_drift.py       marked drift, unmarked totals (incl. unseparated),
+  2  link hygiene      scripts/check_link_hygiene.py      relative-link + heading-anchor check across live docs
+  3  stats + prose     scripts/check_stats_drift.py       marked drift, unmarked totals (incl. unseparated),
                                                           live-doc sweep (every live doc), version metadata
-  3  slim projection   scripts/check_slim_projection.py   every incidents.min.json row == _slim_entry(full row)
-  4  field delta       scripts/check_field_delta.py       declared-field per-entity delta vs --base-ref
-  5  schema            scripts/validate.py                schema + corpus invariants
-  6  doc-guard tests   pytest on the naming guard, notice/dist, release-tense and the guards above
-  7  export verify     scripts/verify_data_integrity.py   only with --with-exports (needs the built trees)
+  4  slim projection   scripts/check_slim_projection.py   every incidents.min.json row == _slim_entry(full row)
+  5  field delta       scripts/check_field_delta.py       declared-field per-entity delta vs --base-ref
+  6  schema            scripts/validate.py                schema + corpus invariants
+  7  doc-guard tests   pytest on the naming guard, notice/dist, release-tense and the guards above
+  8  export verify     scripts/verify_data_integrity.py   only with --with-exports (needs the built trees)
 
-Not included because it does not exist yet: link hygiene (relative-link resolution across live docs).
 Everything is offline and read-only; no network and no model call.
 """
 from __future__ import annotations
@@ -29,15 +29,16 @@ ROOT = Path(__file__).resolve().parents[1]
 PY = sys.executable
 
 DOC_GUARD_TESTS = [
-    "tests/test_no_control_bytes.py", "tests/test_live_docs_sweep.py", "tests/test_output_guards.py",
-    "tests/test_owasp_asi_naming.py", "tests/test_notice_distribution.py", "tests/test_latest_release_drift.py",
-    "tests/test_stats_docs.py", "tests/test_export_content_verify.py",
+    "tests/test_no_control_bytes.py", "tests/test_link_hygiene.py", "tests/test_live_docs_sweep.py",
+    "tests/test_output_guards.py", "tests/test_owasp_asi_naming.py", "tests/test_notice_distribution.py",
+    "tests/test_latest_release_drift.py", "tests/test_stats_docs.py", "tests/test_export_content_verify.py",
 ]
 
 
 def steps(base_ref: str, with_exports: bool, quick: bool) -> list[tuple[str, list[str]]]:
     s = [
         ("text hygiene", [PY, "scripts/check_text_hygiene.py"]),
+        ("link hygiene", [PY, "scripts/check_link_hygiene.py"]),
         ("stats drift + live-doc sweep", [PY, "scripts/check_stats_drift.py"]),
         ("slim projection", [PY, "scripts/check_slim_projection.py"]),
         ("field delta vs " + base_ref, [PY, "scripts/check_field_delta.py", "--base-ref", base_ref]),

@@ -177,8 +177,11 @@ def load_deprecations() -> dict[str, str | list[str]]:
     Release-scoped records (``valid_for_releases``, v2.13.0) are not in this
     mapping; it is the release-independent view. Use
     ``resolve_id_status(id, release=...)`` for a per-release answer.
+
+    Returns a deep copy: mutating the dict or any list-valued target does not
+    corrupt the cached deprecation table used by later calls.
     """
-    return dict(_load_deprecations())
+    return deepcopy(_load_deprecations())
 
 
 def _canonical_release(release: str) -> str:
