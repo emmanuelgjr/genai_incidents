@@ -25,6 +25,6 @@ def test_unrunnable_step_counts_as_failure(tmp_path):
 
 def test_plan_names_every_guard():
     names = " ".join(n for n, _ in sc.steps("origin/main", True, False))
-    for want in ("text hygiene", "stats drift", "slim projection", "field delta", "schema", "doc-guard", "export verify"):
+    for want in ("text hygiene", "link hygiene", "stats drift", "slim projection", "field delta", "schema", "doc-guard", "export verify"):
         assert want in names
     assert all(Path(sc.ROOT / t).is_file() for t in sc.DOC_GUARD_TESTS)

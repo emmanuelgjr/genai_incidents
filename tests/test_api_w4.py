@@ -63,6 +63,24 @@ def test_accessors_return_copies_not_the_shared_cache():
     assert all(e["title"] != "MUTATED" for e in gi.by_cve(c["cve_ids"][0]))
 
 
+def test_load_deprecations_returns_deep_copy_of_list_values():
+    """R62 completeness: load_deprecations() holds list[str] targets for split
+    records; mutating a returned list must not corrupt the cached deprecation
+    table or subsequent resolve_id_group() calls."""
+    deprec = gi.load_deprecations()
+    list_key = next(k for k, v in deprec.items() if isinstance(v, list))
+    original = list(deprec[list_key])
+    original_group = gi.resolve_id_group(list_key)
+
+    deprec[list_key].append("INC-99999999")
+    deprec["INC-99999999"] = "INC-00001"
+
+    again = gi.load_deprecations()
+    assert again[list_key] == original
+    assert "INC-99999999" not in again
+    assert gi.resolve_id_group(list_key) == original_group
+
+
 def test_resolve_id_status_does_not_call_non_standing_rows_live():
     ns = _non_standing()
     kinds = {e["status"] for e in ns}
