@@ -217,7 +217,7 @@ jobs:
         if: steps.changed.outputs.changed == 'true'
         # Pinned to a full commit SHA for supply-chain safety (same pin as
         # auto-refresh.yml); bump deliberately rather than tracking a mutable tag.
-        uses: peter-evans/create-pull-request@197560e40247a4a511e4a792e6dbcfbcabd37b03 # v8.1.4
+        uses: peter-evans/create-pull-request@e5b5aa8e18f676760a46ca8f5678522165749f77 # v8.1.5
         with:
           commit-message: "chore(data): monthly ATLAS refresh to ${{ steps.pin.outputs.version }}"
           branch: atlas-refresh/monthly
