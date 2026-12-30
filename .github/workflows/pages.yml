@@ -115,7 +115,7 @@ jobs:
       # so the build no longer finished at 12k+. Our docs/Gemfile pulls only
       # Jekyll core + minima (no relative-links / optional-front-matter /
       # readme-index / titles-from-headings / …), so the build scales.
-      - uses: ruby/setup-ruby@d04e0ade5751d863a3a446549819cebffb0a6973 # v1.349.0
+      - uses: ruby/setup-ruby@34b365e1e32b15356c6b9ac5c747c8bcfc9ffd5b # v1.353.0
         with:
           ruby-version: "3.3"
           bundler-cache: true
